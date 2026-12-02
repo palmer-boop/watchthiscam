@@ -186,10 +186,16 @@ const THEMES = [
   ['squares-and-markets', 'Squares & markets', '⛲', /\bmarket\b|\bsquare\b|\bplaza\b|piazza|\bplatz\b|\bplace d[eu]\b|\bpra[cç]a\b|rynek/i],
   ['piers-and-boardwalks', 'Piers & boardwalks', '🎡', /\bpier\b|boardwalk|promenade|seafront/i],
   ['castles', 'Castles', '🏰', /\bcastle\b|\bschloss\b|\bburg\b|ch[aâ]teau|\bcastello\b|\bcastillo\b/i],
+  ['churches', 'Churches & shrines', '⛪', /\bchurch\b(?! st(?:reet)?\b| road\b| lane\b)|cathedral(?! peak| rock| city| cove| range| valley)|\bchapel\b(?! hill)|\bparish\b|\babbey\b(?! road)|monastery|\bshrine\b|\bbasilica\b|\bconvent\b|medjugorje|St Bridget's Baillieston/i],
+  ['indoors', 'Indoors', '🚪', /Jazzle House|Puppy Playroom|Full House Puppy/i],
 ].map(([slug, name, icon, re]) => ({ slug, name, icon, re }));
 // A lake or castle named in a road camera's title does not make it a lake cam.
-const NOT_FOR_ROADS = new Set(['lakes-and-rivers', 'waterfalls', 'castles', 'squares-and-markets', 'national-parks', 'glaciers', 'lighthouses']);
+const NOT_FOR_ROADS = new Set(['lakes-and-rivers', 'waterfalls', 'castles', 'squares-and-markets', 'national-parks', 'glaciers', 'lighthouses', 'churches']);
 for (const c of cams) c.themes = THEMES.filter(t => (t.re.test(c.name || '') && !(c.category === 'traffic' && NOT_FOR_ROADS.has(t.slug))) || (t.slug === 'national-parks' && /nps\.gov/.test(c.imageUrl || ''))).map(t => t.slug);
+// Hand-picked members of a themed page, by YouTube video id (research/theme-picks.json): the name alone does not say "this is indoors".
+{ let TP = {}; try { TP = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'theme-picks.json'))); } catch (e) {}
+  for (const t of THEMES) { const ids = new Set(Array.isArray(TP[t.slug]) ? TP[t.slug] : []); if (ids.size) for (const c of cams) if (c.videoId && ids.has(c.videoId) && !c.themes.includes(t.slug)) c.themes.push(t.slug); } }
+for (const c of cams) if (c.themes.includes('churches') && isYT(c)) c.blurb = `A live view of a place of worship${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''}. A service, a wedding or a funeral may be on camera, so please be respectful.`;
 const fmtName = c => c.name;
 
 // The official address is the www one: it is the host Google has indexed since the original 2011 site.
@@ -1091,6 +1097,8 @@ const THEME_COPY = {
   'squares-and-markets': ['Live Town Square Webcams', 'Town squares, plazas and markets'],
   'piers-and-boardwalks': ['Live Pier & Boardwalk Webcams', 'Piers, promenades and boardwalks'],
   'castles': ['Live Castle Webcams', 'Castles and the towns below them'],
+  'churches': ['Live Church Webcams', 'Parish churches, cathedrals, chapels and shrines from around the world'],
+  'indoors': ['Live Indoor Webcams', 'Bars, barns, cat rooms and workshops, streamed in the open by the people who run the cameras'],
 };
 fs.mkdirSync(path.join(DIST, 'theme'), { recursive: true });
 for (const t of hubThemes) {
@@ -1313,6 +1321,55 @@ const ARTICLES = [
       { id: 'fremont-street-camera-2-brand-new-view-o', why: 'Fremont Street in downtown Las Vegas, which throws a street party every New Year’s Eve.' },
       { id: 'san-francisco-oakland-bay-bridge-camera', why: 'The Bay Bridge in San Francisco. The city’s fireworks are fired from barges off the waterfront nearby.' },
       { m: /Waikiki/i, why: 'Waikiki in Honolulu, one of the last big cities to reach midnight.' },
+    ],
+  },
+  {
+    slug: 'irish-church-webcams', keepOrder: true, title: "Homesick? Step inside these Irish parish churches, live",
+    metaTitle: "Irish church webcams: parish churches streaming live | Watch This Cam",
+    desc: "Live webcams from inside Irish parish churches in Carlow, Kildare, Louth, Galway and Sligo. Each one is streamed by the parish itself and is free to watch.",
+    lede: "Each of these Irish parish churches keeps a camera running inside, all day. The parish runs it, so what you get is the real thing: the altar, the candles, and whoever has called in to say a prayer. You might land on a Mass, a wedding or a funeral, so go gently.",
+    picks: [
+      { vid: 'SeaZ38SZrBs', why: "St Brigid's in Dunleer, Co. Louth. The parish streams its liturgies from here." },
+      { vid: '3EL69Tkg4zo', why: "The Church of the Immaculate Conception in Oranmore, on Galway Bay just east of Galway city." },
+      { vid: 'f45J_sIkZpE', why: "The Church of the Assumption in Sooey, Co. Sligo." },
+      { vid: 'emd7vwtlSjo', why: "St Brigid's in Suncroft, a village beside the Curragh in Co. Kildare." },
+      { vid: '9WSbe2sdmhQ', why: "The Church of the Blessed Trinity in Moone, the Kildare village known for its high cross." },
+      { vid: 'f9b1w-plToQ', why: "St Clare's in Graiguecullen, across the River Barrow from Carlow town." },
+      { vid: 'OqD7UZmdVD8', why: "St Mary's in Bennekerry, just outside Carlow town." },
+      { vid: 'a4Y2RvlwqIU', why: "Sacred Heart Church in Borris, Co. Carlow." },
+      { vid: 'WoO_Fc63svs', why: "The Church of the Exaltation of the Holy Cross in Myshall, at the foot of Mount Leinster." },
+      { vid: 'n-Judttc_IE', why: "The parish church of Leighlin, Co. Carlow." },
+      { id: 'bagenalstown-parish-church', why: "The parish church in Bagenalstown, on the River Barrow in Co. Carlow." },
+      { vid: '0WFM7jM_Ysg', why: "St Fintan's in Ballinabranna, Co. Carlow." },
+    ],
+  },
+  {
+    slug: 'nosy-live-cams', keepOrder: true, title: "Nosy? Live cams from inside bars, barns, cat rooms and one house full of raccoons",
+    metaTitle: "Weird live cams: inside bars, barns, cat rooms and more | Watch This Cam",
+    desc: "Live cams from inside real places: a Key West bar, kitten rooms, a goat barn, a curling club and an abandoned house taken over by raccoons. All streamed in the open by the people who run them.",
+    lede: "Every camera here is streamed in the open by the people who run it. Nothing hacked and nothing hidden: they want you to look. So go on, have a nosy.",
+    picks: [
+      { vid: '-cyNWUJmTxE', why: "Raccoons have taken over an abandoned house in the USA, and somebody feeds them in its rooms. This is the woodshed." },
+      { id: 'camera-inside-jazzle-house-united-kingdo', why: "Someone in England streams the inside of their own house, all day. That is the whole show." },
+      { vid: 'rbMK4p6zUwI', why: "Sloppy Joe's in Key West, on the corner of Duval and Greene since 1937. Best after dark, Florida time." },
+      { vid: 'YWs0HMRVCBY', why: "The dance floor at the Elbo Room in Fort Lauderdale, where the bands play." },
+      { vid: 'FMGBBjFh6_w', why: "A Japanese hot-spring inn where the cats have their own room. This one belongs to Omochi." },
+      { vid: 'R8MRTG0pYdc', why: "The living room of a cat rescue on the Dutch island of Texel. The cats own every chair." },
+      { vid: 'JmrzmmUD_es', why: "A sanctuary for feral cats in Faribault, Minnesota. Count them if you can." },
+      { vid: 'tbuRTSnDUS8', why: "Rescue kittens being looked after around the clock in Canada." },
+      { vid: 'JcD52D6lSow', why: "Japanese Akita puppies at a family kennel in Spokane, Washington." },
+      { vid: '1suAgaip2GY', why: "The indoor play area of a dog daycare. Organised chaos." },
+      { vid: 'ka04MQWMlI8', why: "Boris the rooster and his hens in Sweden. You can pay to fire popcorn at them." },
+      { vid: 'xNw-aQ3RwQI', why: "A goat barn in Connecticut, on all day and all night." },
+      { vid: 'WvEDJPPb5I8', why: "A horse stall in Washington State, set up so people can watch foals being born." },
+      { vid: 'SnHke968zAA', why: "The sheep barn at Farm Sanctuary, where the rescued animals bed down." },
+      { vid: 'HaxnYyI7YvI', why: "Al Johnson's Swedish restaurant in Sister Bay, Wisconsin, keeps goats on its grass roof. This is their camera." },
+      { vid: '7Y16dpih5Fo', why: "Sheet 1 at the St Paul Curling Club in Minnesota." },
+      { vid: 'JrAq3Cbl9bE', why: "The elections warehouse in Pima County, Arizona. The county has to stream its ballot counting room by law, and it shows the warehouse as well." },
+      { vid: 'qbAMePGp0ks', why: "The studio of a local American radio station." },
+      { vid: 'L8UIy7leloU', why: "Squirt the turtle lives in a tank at Chinn Park Library in Virginia, and the library streams it." },
+      { vid: 'dBzbfKXQDjI', why: "Inside a honey bee hive in Buchloe, Germany." },
+      { vid: '1X836IyOHL8', why: "A big model railroad layout with the trains running." },
     ],
   },
   {
@@ -1583,7 +1640,7 @@ const ARTICLES = [
 const articleUrls = [];
 for (const a of ARTICLES) {
   const resolved = [], seen = new Set();
-  for (const pk of a.picks) { const c = pk.id ? cams.find(x => x.id === pk.id) : pickCam(pk.m, pk.cat, pk.country); if (c && !seen.has(c.id)) { seen.add(c.id); resolved.push({ c, why: pk.why, tz: pk.tz }); } }
+  for (const pk of a.picks) { const c = pk.vid ? cams.find(x => x.videoId === pk.vid) : pk.id ? cams.find(x => x.id === pk.id) : pickCam(pk.m, pk.cat, pk.country); if (c && !seen.has(c.id)) { seen.add(c.id); resolved.push({ c, why: pk.why, tz: pk.tz }); } }
   if (resolved.length < 3) continue;
   if (a.moment) { for (const r of resolved) r.at = (r.c.tz || r.tz) ? zonedInstant(a.moment, r.c.tz || r.tz) : null; resolved.sort((x, y) => (x.at || 9e15) - (y.at || 9e15)); }
   else if (!a.keepOrder) resolved.sort((x, y) => (x.c.type === 'image' ? 1 : 0) - (y.c.type === 'image' ? 1 : 0)); // live video first (list order otherwise kept)
@@ -1694,7 +1751,7 @@ ${hubFooter}
   fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('<!--HAPPENING-->', strip)); }
 
 // Homepage guide cards (see the marker in the homepage template).
-const GUIDE_TAGS = {"christmas-live-cams":"Santa, markets and lights","new-years-eve-live-cams":"Follow midnight round the world","ireland-live-cams":"☘️ For the Irish abroad","wildest-live-cams":"The wild &amp; weird","best-live-cams":"Our pick of the lot","live-volcano-cams":"Active &amp; erupting","northern-lights-live-cams":"Aurora webcams","best-beach-cams":"Borrow some sun","live-ski-resort-cams":"Check the snow"};
+const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-live-cams":"Bars, barns and cat rooms","christmas-live-cams":"Santa, markets and lights","new-years-eve-live-cams":"Follow midnight round the world","ireland-live-cams":"☘️ For the Irish abroad","wildest-live-cams":"The wild &amp; weird","best-live-cams":"Our pick of the lot","live-volcano-cams":"Active &amp; erupting","northern-lights-live-cams":"Aurora webcams","best-beach-cams":"Borrow some sun","live-ski-resort-cams":"Check the snow"};
 { const f = path.join(DIST, 'index.html');
   fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('<!--HOME_GUIDES-->', articleUrls.slice(0, 12).map(a => `<a class="guidecard" href="${a.p}"><b>${esc(a.title)}</b><span>${GUIDE_TAGS[a.slug] || a.n + ' cams'}</span></a>`).join('\n'))); }
 

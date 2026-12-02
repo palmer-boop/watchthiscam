@@ -13,3 +13,4 @@ research/*.pre-heal.json
 research/dead.json
 research/sweep-flags.json
 research/sweep-log.txt
+research/grow6-candidates.json
