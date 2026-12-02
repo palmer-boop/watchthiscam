@@ -163,6 +163,17 @@
   "source": "https://www.youtube.com/watch?v=G8RIAgPxaMc"
  },
  {
+  "id": "alveus-sanctuary-animal-ambassadors",
+  "name": "Alveus Sanctuary animal ambassadors",
+  "country": "US",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "XELu3xr35aY",
+  "channel": "Alveus Sanctuary",
+  "watching": "471 watching",
+  "source": "https://www.youtube.com/watch?v=XELu3xr35aY"
+ },
+ {
   "id": "en-vivo-z-calo-de-la-ciudad-de-m-xico",
   "name": "En vivo Zócalo de la Ciudad de México",
   "country": "MX",
@@ -972,6 +983,17 @@
   "channel": "Explore Oceans",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=uWiJ9qCYxoo"
+ },
+ {
+  "id": "tinykittens-hq-kitten-room",
+  "name": "TinyKittens HQ kitten room",
+  "country": "CA",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "tbuRTSnDUS8",
+  "channel": "TinyKittens HQ",
+  "watching": "411 watching",
+  "source": "https://www.youtube.com/watch?v=tbuRTSnDUS8"
  },
  {
   "id": "american-barn-owl-florida-1",
@@ -3408,6 +3430,17 @@
   "source": "https://www.youtube.com/watch?v=hMWSUCXkj6w"
  },
  {
+  "id": "kitten-rescue-sanctuary-felv-room",
+  "name": "Kitten Rescue Sanctuary: FeLV room",
+  "country": "US",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "aWvHfzO3MMY",
+  "channel": "Explore Tiger & Kitten Cams",
+  "watching": "4 watching",
+  "source": "https://www.youtube.com/watch?v=aWvHfzO3MMY"
+ },
+ {
   "id": "banff-centre-spray-valley",
   "name": "Banff Centre Spray Valley",
   "country": "CA",
@@ -3933,6 +3966,17 @@
   "channel": "littlehooves",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=WvEDJPPb5I8"
+ },
+ {
+  "id": "sheep-barn-at-farm-sanctuary",
+  "name": "Sheep barn at Farm Sanctuary",
+  "country": "US",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "SnHke968zAA",
+  "channel": "Explore Farm Life",
+  "watching": "35 watching",
+  "source": "https://www.youtube.com/watch?v=SnHke968zAA"
  },
  {
   "id": "dexter-mo",
@@ -7927,6 +7971,17 @@
   "channel": "Friends of Midway Atoll NWR",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=L3iKvwoXZ38"
+ },
+ {
+  "id": "wkdz-studio-cam",
+  "name": "WKDZ studio cam",
+  "country": "US",
+  "category": "other",
+  "type": "youtube",
+  "videoId": "qbAMePGp0ks",
+  "channel": "WKDZNEWS",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=qbAMePGp0ks"
  },
  {
   "id": "camera-inside-jazzle-house-united-kingdo",
@@ -13418,58 +13473,58 @@
   "source": "https://www.youtube.com/watch?v=ljRIiZitl3s"
  },
  {
-  "id": "alveus-sanctuary-animal-ambassadors",
-  "name": "Alveus Sanctuary animal ambassadors",
-  "country": "US",
-  "category": "wildlife",
-  "type": "youtube",
-  "videoId": "XELu3xr35aY",
-  "channel": "Alveus Sanctuary",
-  "watching": "471 watching",
-  "source": "https://www.youtube.com/watch?v=XELu3xr35aY"
- },
- {
-  "id": "tinykittens-hq-kitten-room",
-  "name": "TinyKittens HQ kitten room",
-  "country": "CA",
-  "category": "wildlife",
-  "type": "youtube",
-  "videoId": "tbuRTSnDUS8",
-  "channel": "TinyKittens HQ",
-  "watching": "411 watching",
-  "source": "https://www.youtube.com/watch?v=tbuRTSnDUS8"
- },
- {
-  "id": "kitten-rescue-sanctuary-felv-room",
-  "name": "Kitten Rescue Sanctuary: FeLV room",
-  "country": "US",
-  "category": "wildlife",
-  "type": "youtube",
-  "videoId": "aWvHfzO3MMY",
-  "channel": "Explore Tiger & Kitten Cams",
-  "watching": "4 watching",
-  "source": "https://www.youtube.com/watch?v=aWvHfzO3MMY"
- },
- {
-  "id": "sheep-barn-at-farm-sanctuary",
-  "name": "Sheep barn at Farm Sanctuary",
-  "country": "US",
-  "category": "wildlife",
-  "type": "youtube",
-  "videoId": "SnHke968zAA",
-  "channel": "Explore Farm Life",
-  "watching": "35 watching",
-  "source": "https://www.youtube.com/watch?v=SnHke968zAA"
- },
- {
-  "id": "wkdz-studio-cam",
-  "name": "WKDZ studio cam",
-  "country": "US",
+  "id": "inside-dodong-barber-shop-davao-city",
+  "name": "Inside Dodong Barber Shop, Davao City",
+  "country": "PH",
   "category": "other",
   "type": "youtube",
-  "videoId": "qbAMePGp0ks",
-  "channel": "WKDZNEWS",
+  "videoId": "0Kaji9GHl68",
+  "channel": "JazBaz Philippines",
+  "watching": "7 watching",
+  "source": "https://www.youtube.com/watch?v=0Kaji9GHl68"
+ },
+ {
+  "id": "inside-lyn-s-sisig-bbq-restaurant-davao-",
+  "name": "Inside Lyn's Sisig BBQ restaurant, Davao City",
+  "country": "PH",
+  "category": "other",
+  "type": "youtube",
+  "videoId": "8V-N6xSL_X8",
+  "channel": "JazBaz Philippines",
   "watching": "2 watching",
-  "source": "https://www.youtube.com/watch?v=qbAMePGp0ks"
+  "source": "https://www.youtube.com/watch?v=8V-N6xSL_X8"
+ },
+ {
+  "id": "inside-agdao-public-market-davao-city",
+  "name": "Inside Agdao Public Market, Davao City",
+  "country": "PH",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "XKLjkY6t0_k",
+  "channel": "Maria Deseo - Philippines Live Webcam",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=XKLjkY6t0_k"
+ },
+ {
+  "id": "casa-sissy-an-italian-couple-at-home-24-",
+  "name": "Casa Sissy: an Italian couple at home, 24/7",
+  "country": "IT",
+  "category": "other",
+  "type": "youtube",
+  "videoId": "TCURT7Vs5UY",
+  "channel": "Casa Sissy",
+  "watching": "10 watching",
+  "source": "https://www.youtube.com/watch?v=TCURT7Vs5UY"
+ },
+ {
+  "id": "jm-kalix-store-davao-city",
+  "name": "JM-Kalix store, Davao City",
+  "country": "PH",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "uE3rTdBkfQQ",
+  "channel": "    MULDERS-CHANNEL 🇬🇧 24 ",
+  "watching": "61 watching",
+  "source": "https://www.youtube.com/watch?v=uE3rTdBkfQQ"
  }
 ]

@@ -1098,7 +1098,7 @@ const THEME_COPY = {
   'piers-and-boardwalks': ['Live Pier & Boardwalk Webcams', 'Piers, promenades and boardwalks'],
   'castles': ['Live Castle Webcams', 'Castles and the towns below them'],
   'churches': ['Live Church Webcams', 'Parish churches, cathedrals, chapels and shrines from around the world'],
-  'indoors': ['Live Indoor Webcams', 'Bars, barns, cat rooms and workshops, streamed in the open by the people who run the cameras'],
+  'indoors': ['Live Indoor Webcams', 'Houses, bars, barns, cat rooms and workshops, streamed in the open by the people who run the cameras'],
 };
 fs.mkdirSync(path.join(DIST, 'theme'), { recursive: true });
 for (const t of hubThemes) {
@@ -1346,13 +1346,16 @@ const ARTICLES = [
   {
     slug: 'nosy-live-cams', keepOrder: true, title: "Nosy? Live cams from inside bars, barns, cat rooms and one house full of raccoons",
     metaTitle: "Weird live cams: inside bars, barns, cat rooms and more | Watch This Cam",
-    desc: "Live cams from inside real places: a Key West bar, kitten rooms, a goat barn, a curling club and an abandoned house taken over by raccoons. All streamed in the open by the people who run them.",
+    desc: "Live cams from inside real places: an Italian couple's living room, a Key West bar, a barber shop, kitten rooms, a goat barn and an abandoned house taken over by raccoons. All streamed in the open by the people who run them.",
     lede: "Every camera here is streamed in the open by the people who run it. Nothing hacked and nothing hidden: they want you to look. So go on, have a nosy.",
     picks: [
       { vid: '-cyNWUJmTxE', why: "Raccoons have taken over an abandoned house in the USA, and somebody feeds them in its rooms. This is the woodshed." },
       { id: 'camera-inside-jazzle-house-united-kingdo', why: "Someone in England streams the inside of their own house, all day. That is the whole show." },
+      { vid: 'TCURT7Vs5UY', why: "Giancarla and Paolo, an Italian couple, have streamed their home life around the clock since November 2024. Uncut and unscripted, in their own words. This is the living room." },
       { vid: 'rbMK4p6zUwI', why: "Sloppy Joe's in Key West, on the corner of Duval and Greene since 1937. Best after dark, Florida time." },
       { vid: 'YWs0HMRVCBY', why: "The dance floor at the Elbo Room in Fort Lauderdale, where the bands play." },
+      { vid: '0Kaji9GHl68', why: "A working barber shop in Davao City in the Philippines. Haircuts and chat, all day." },
+      { vid: '8V-N6xSL_X8', why: "Inside a barbecue restaurant in Davao City. Don't watch it hungry." },
       { vid: 'FMGBBjFh6_w', why: "A Japanese hot-spring inn where the cats have their own room. This one belongs to Omochi." },
       { vid: 'R8MRTG0pYdc', why: "The living room of a cat rescue on the Dutch island of Texel. The cats own every chair." },
       { vid: 'JmrzmmUD_es', why: "A sanctuary for feral cats in Faribault, Minnesota. Count them if you can." },
