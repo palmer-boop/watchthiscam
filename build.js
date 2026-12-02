@@ -627,7 +627,8 @@ const seoName = c => SEO_NAMES[c.id] || baseSeoName(c);
 const every = sec => { sec = +sec || 10; return sec < 60 ? `every ${sec} seconds` : sec < 90 ? 'every minute' : sec < 3600 ? `every ${Math.round(sec / 60)} minutes` : sec < 5400 ? 'every hour' : `every ${Math.round(sec / 3600)} hours`; };
 const NOTES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'notes.json'))); } catch (e) { return {}; } })();
 const camTitle = c => {
-  const n = seoName(c), where = c.countryLabel && !n.toLowerCase().includes(c.countryLabel.toLowerCase()) ? ', ' + c.countryLabel : '';
+  const n = seoName(c), named = { GB: /united kingdom|\bUK\b|england|scotland|wales|northern ireland/i, US: /united states|\bUSA?\b/i }[c.country];
+  const where = c.countryLabel && !n.toLowerCase().includes(c.countryLabel.toLowerCase()) && !(named && named.test(n)) ? ', ' + c.countryLabel : '';
   const hasCam = /web ?cam|\bcams?\b|camera|kamera/i.test(n), hasLive = /\blive\b/i.test(n), local = LOCAL_WORD[c.country];
   let t = hasCam ? n + where : `${n} webcam${local ? ' (' + local + ')' : ''}${where}`;
   if (t.length > 70 && local && !hasCam) t = `${n} webcam${where}`;   // already long: the local word is the first thing to go

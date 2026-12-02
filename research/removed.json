@@ -1,8 +1,6 @@
 {
- "note": "Cam pages taken off the site for cause (not just a dead stream). build.js redirects their old addresses to /browse, because Cloudflare Pages can keep serving a removed page from its cache for up to a week.",
+ "note": "Cam pages taken off the site because they were not real live cams (a looped film, not a camera). build.js redirects their old addresses to /browse, because Cloudflare Pages can keep serving a removed page from its cache for up to a week. Owner-published indoor, home and church cams are welcome on the site: do not list them here.",
  "ids": [
-  "camera-inside-jazzle-house-united-kingdo",
-  "st-bridget-s-baillieston",
   "the-best-aquarium-explore-the-stunning-w"
  ]
 }
