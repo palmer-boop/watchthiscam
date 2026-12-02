@@ -202,7 +202,9 @@ const seen = v.map(c => {
 const bad = /live frequencies|electronic vibes|bgm|haze|psi|smog|universal studios|virtual webcam|woodlands cam|scores|internet eye|first person|underground first/i;
 // Not cameras at all: looped "4K aquarium" films, documentaries, news and TV channels, vlogs.
 const notCam = /documentary|4k tv|8k ultra|mesmerizing|relaxation|not[ií]cias|vatican media|\btv live\b|is live!|ultravisionconsult|full episode|compilation|\bnews\b.*24\/7|radio|\b(january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2},?\s+20\d\d\b|ニュース$/i;
-// Places we will not point a camera at: schools, pools, changing areas, indoor water parks, hospitals wards, private homes.
+// Places we will not point a camera at: schools, nurseries, playgrounds, pools, changing areas, indoor water parks, jails.
+// Indoor cams the owner streams themselves (their own house, a parish church, a bar, a studio) ARE welcome: Stephen, 2 Dec 2026.
+// Never, whatever the place: unsecured or hacked feeds (Insecam, Shodan, search dorks).
 const notOk = /(primary|elementary|middle|high|secondary|grammar|pre)[ -]?school|school (gate|yard)|cổng trường|kindergarten|nursery|daycare|playground|classroom|bazén|swimming pool|piscina|piscine|schwimmbad|waterpark|water park|\bpool cam|landfill|convenience center|transfer station|recycling|\bjail\b|prison/i;
 const noChannel = /^use-ip|cctv|security camera/i;
 const blockedChannel = /earthcam/i;  // EarthCam reports embeddable but blocks playback via referrer
