@@ -248,7 +248,9 @@ const SITE_JSONLD = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' },
   { '@context': 'https://schema.org', '@type': 'Organization', name: 'Watch This Cam', url: SITE_URL + '/', logo: SITE_URL + '/icon-512.png' },
 ];
-const head = (title, desc, image, pagePath, jsonld) => `<!doctype html><html lang="en"><head>
+// A title over 70 characters gets cut off in search results: when it ends with the site name, the site name goes.
+const head = (title, desc, image, pagePath, jsonld) => headRaw(title.length > 70 ? title.replace(/ \| Watch This Cam$/, '') : title, desc, image, pagePath, jsonld);
+const headRaw = (title, desc, image, pagePath, jsonld) => `<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index,follow">
@@ -533,7 +535,7 @@ const countryOpts = [...new Set(cams.map(c => c.countryLabel).filter(Boolean))].
   .map(co => `<option value="${esc(co)}">${esc(co)}</option>`).join('');
 fs.writeFileSync(path.join(DIST, 'browse.html'), head('Browse all cams — Watch This Cam', 'Browse every live camera on Watch This Cam by country, city, US state and type: beaches, cities, harbours, wildlife, mountains and more. All free to watch.', null, '/browse.html') + header + `
 <main class="wrap">
-<div class="section-head"><h2>All cameras</h2>
+<div class="section-head"><h1>All cameras</h1>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 <select class="search" id="country" style="max-width:180px;flex:0 1 auto"><option value="">All countries</option>${countryOpts}</select>
 <select class="search" id="type" style="max-width:150px;flex:0 1 auto"><option value="">Video + photo</option><option value="v">📹 Live video</option><option value="p">📷 Photo</option></select>
@@ -638,6 +640,7 @@ const camTitle = c => {
   const hasCam = /web ?cam|\bcams?\b|camera|kamera/i.test(n), hasLive = /\blive\b/i.test(n), local = LOCAL_WORD[c.country];
   let t = hasCam ? n + where : `${n} webcam${local ? ' (' + local + ')' : ''}${where}`;
   if (t.length > 70 && local && !hasCam) t = `${n} webcam${where}`;   // already long: the local word is the first thing to go
+  if (t.length > 70 && where) t = t.slice(0, -where.length);          // still long: the name fills the title, leave the country to the page
   const live = hasCam ? (hasLive ? '' : ': live webcam') : ': live';
   if ((t + live).length <= 58) t += live;                         // room for it? say it is live
   if ((t + ' | Watch This Cam').length <= 68) t += ' | Watch This Cam';   // the brand goes first when space is short
@@ -844,7 +847,7 @@ fs.writeFileSync(path.join(DIST, '404.html'), head('Page not found — Watch Thi
 // ---- Favourites (client-side, from localStorage) ----
 fs.writeFileSync(path.join(DIST, 'favourites.html'), head('Favourites — Watch This Cam', 'Your saved live cams in one place. Press Save on any camera on Watch This Cam and it shows up here, on this device, ready to watch again.', null, '/favourites.html') + header + `
 <main class="wrap">
-<div class="section-head"><h2>Your favourites</h2><a href="/browse.html">Browse all →</a></div>
+<div class="section-head"><h1>Your favourites</h1><a href="/browse.html">Browse all →</a></div>
 <div class="grid" id="grid"></div>
 <p class="empty" id="empty" hidden>No favourites yet. Open any cam and hit <b>♡ Save</b>, or <a href="/random.html">surf for a while →</a></p>
 </main>
@@ -861,7 +864,7 @@ document.getElementById('empty').hidden=list.length>0;
 // ---- Thrills ----
 fs.writeFileSync(path.join(DIST, 'thrills.html'), head('Thrills — Watch This Cam', 'The most dramatic live cams on Watch This Cam: erupting volcanoes, big surf, city nightlife, safari waterholes and more. Free to watch, right now.', null, '/thrills.html') + header + `
 <main class="wrap">
-<div class="section-head"><h2>⚡ Thrills</h2><a href="/browse.html">Browse all →</a></div>
+<div class="section-head"><h1>⚡ Thrills</h1><a href="/browse.html">Browse all →</a></div>
 <p style="color:var(--muted);margin:-6px 0 16px">Volcanoes, big surf, buzzing nightlife, safari waterholes — the cams with a bit of drama. ${thrills.length} of them.</p>
 <div class="grid">${thrills.map(card).join('\n')}</div>
 </main>` + footer);
@@ -870,7 +873,7 @@ fs.writeFileSync(path.join(DIST, 'thrills.html'), head('Thrills — Watch This C
 fs.writeFileSync(path.join(DIST, 'map.html'), head('Map — Watch This Cam', 'Every live cam on Watch This Cam on one world map. Zoom in on a country or a coastline, pick a pin and watch what is happening there right now.', null, '/map.html') + header + `
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <main class="wrap">
-<div class="section-head"><h2>Cams around the world</h2><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a></div>
+<div class="section-head"><h1>Cams around the world</h1><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a></div>
 <div id="map"></div>
 <p style="color:var(--muted);font-size:13px;margin-top:10px">🌙 The shaded area is where it's night right now. Bright pins sit on the camera itself. Faded pins are only placed in the right city or country.</p>
 </main>
@@ -902,7 +905,7 @@ drawNight();setInterval(drawNight,120000);
 // ---- The Wall ----
 fs.writeFileSync(path.join(DIST, 'wall.html'), head('The Wall — Watch This Cam', 'The Wall: a grid of live cams from around the world, all playing at once. Leave it running on a big screen, or pick any one to watch it properly.', null, '/wall.html') + header + `
 <main class="wrap">
-<div class="section-head"><h2>📺 The Wall <span class="muted-h">the planet, live, all at once</span></h2>
+<div class="section-head"><h1>📺 The Wall <span class="muted-h">the planet, live, all at once</span></h1>
 <div class="chips">
 <button class="chip" data-n="6">6</button><button class="chip on" data-n="9">9</button><button class="chip" data-n="12">12</button><button class="chip" data-n="16">16</button><button class="chip" data-n="24">24</button>
 <button class="btn" id="shuffle"><span class="dice">🎲</span> Shuffle wall</button>
@@ -1023,7 +1026,9 @@ ${hubFooter}
 fs.mkdirSync(path.join(DIST, 'city'), { recursive: true });
 for (const d of hubCities) {
   const list = cityCams[d.slug], name = d.name, p = `/city/${d.slug}.html`;
-  hubUrls.push(p);
+  // a city that is also the whole country: same cams as the country page, so that page is the one search engines should keep
+  const twin = (countryName[d.cc] || '') === name && countrySlug[d.cc] ? `/place/${countrySlug[d.cc]}.html` : '';
+  if (!twin) hubUrls.push(p);
   const byCat = {}; list.forEach(c => byCat[c.category] = (byCat[c.category] || 0) + 1);
   const topCats = Object.entries(byCat).filter(([k]) => k !== 'other').sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => CATS[k].toLowerCase());
   const live = livecount(list), country = countryName[d.cc] || '';
@@ -1037,7 +1042,7 @@ for (const d of hubCities) {
       { '@type': 'ListItem', position: 2, name: country || 'Browse', item: (country && countrySlug[d.cc]) ? SITE_URL + '/place/' + countrySlug[d.cc] : SITE_URL + '/browse' },
       { '@type': 'ListItem', position: 3, name }] },
   ];
-  fs.writeFileSync(path.join(DIST, 'city', d.slug + '.html'), head(title, desc, thumb(list[0]), p, ld) + header + `
+  fs.writeFileSync(path.join(DIST, 'city', d.slug + '.html'), head(title, desc, thumb(list[0]), twin || p, ld) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › ${(country && countrySlug[d.cc]) ? `<a href="/place/${countrySlug[d.cc]}.html">${esc(country)}</a>` : `<a href="/browse.html">Browse</a>`} › ${esc(name)}</nav>
 <div class="hubhead"><h1>Live webcams in ${esc(name)}</h1><p>${esc(intro)}</p>

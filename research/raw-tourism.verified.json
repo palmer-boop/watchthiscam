@@ -24,7 +24,7 @@
   "https": true,
   "refreshSeconds": null,
   "operator": "Howth Yacht Club",
-  "sourcePage": "http://hyc.ie/new-web-cam",
+  "sourcePage": "https://hyc.ie/new-web-cam",
   "terms": "Second of two cams on HYC's own webcam page - credit Howth Yacht Club. snapshot.php?alias= 302-redirects to live snapshot.jpg.",
   "verified": "HTTP 200, image/jpeg, Last-Modified 2026-10-25 20:36:00Z (fresh)",
   "_bytes": 162932
@@ -39,7 +39,7 @@
   "https": true,
   "refreshSeconds": null,
   "operator": "Howth Yacht Club",
-  "sourcePage": "http://hyc.ie/new-web-cam",
+  "sourcePage": "https://hyc.ie/new-web-cam",
   "terms": "Operator-embedded on HYC's own webcam page; view over marina toward Ireland's Eye - credit Howth Yacht Club. snapshot.php?alias= 302-redirects to live snapshot.jpg.",
   "verified": "HTTP 200, image/jpeg, Last-Modified 2026-10-25 20:35:31Z (raw sNN URL 404s; use this alias URL)",
   "_bytes": 186489

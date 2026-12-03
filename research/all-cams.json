@@ -15192,7 +15192,7 @@
   "isMjpeg": false,
   "refreshSeconds": 10,
   "channel": "Howth Yacht Club",
-  "source": "http://hyc.ie/new-web-cam",
+  "source": "https://hyc.ie/new-web-cam",
   "terms": "Second of two cams on HYC's own webcam page - credit Howth Yacht Club. snapshot.php?alias= 302-redirects to live snapshot.jpg."
  },
  {
@@ -15205,7 +15205,7 @@
   "isMjpeg": false,
   "refreshSeconds": 10,
   "channel": "Howth Yacht Club",
-  "source": "http://hyc.ie/new-web-cam",
+  "source": "https://hyc.ie/new-web-cam",
   "terms": "Operator-embedded on HYC's own webcam page; view over marina toward Ireland's Eye - credit Howth Yacht Club. snapshot.php?alias= 302-redirects to live snapshot.jpg."
  },
  {
