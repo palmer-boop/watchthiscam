@@ -84,5 +84,11 @@ let fresh = 0; for (const c of all) if (!added[c.id]) { added[c.id] = today; fre
 for (const k of Object.keys(added)) if (!ids.has(k)) delete added[k];
 fs.writeFileSync(ADDED_FILE, JSON.stringify(added));
 
+// Remember the pages that leave the site (dead streams): build.js redirects their old addresses to the country page.
+{ const GONE_FILE = path.join(R, 'gone.json'); let gone = {}; try { gone = JSON.parse(fs.readFileSync(GONE_FILE)); } catch (e) {}
+  for (const c of PREV) if (!ids.has(c.id)) gone[c.id] = c.country || 'XX';
+  for (const id of Object.keys(gone)) if (ids.has(id)) delete gone[id];
+  fs.writeFileSync(GONE_FILE, JSON.stringify(gone, null, 1) + '\n'); }
+
 console.log(`merged: ${yt.length} youtube + ${players.length} player + ${raw.length} raw image = ${all.length} total`);
 console.log(`new today: ${fresh} | gone since last merge: ${PREV.length ? PREV.filter(c => !ids.has(c.id)).length : 0}`);

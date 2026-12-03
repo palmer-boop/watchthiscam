@@ -1778,7 +1778,14 @@ const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-
   // cams taken off the site for cause (research/removed.json): Pages can serve a removed page from cache for up to a week, a redirect stops that at once
   let removed = []; try { removed = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'removed.json'))).ids || []; } catch (e) {}
   for (const id of removed) if (!cams.some(c => c.id === id)) lines.unshift(`/cam/${id} /browse 301`, `/cam/${id}.html /browse 301`, `/embed/${id} /browse 301`, `/embed/${id}.html /browse 301`);
-  fs.writeFileSync(path.join(DIST, '_redirects'), lines.join('\n') + '\n');
+  // cams whose stream died (research/gone.json, kept by merge.js): send the old address to that country's page
+  let gone = {}; try { gone = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'gone.json'))); } catch (e) {}
+  const liveIds = new Set(cams.map(c => c.id)), handled = new Set(removed);
+  for (const [id, cc] of Object.entries(gone)) { if (liveIds.has(id) || handled.has(id)) continue; const to = countrySlug[cc] ? `/place/${countrySlug[cc]}` : '/browse'; lines.push(`/cam/${id} ${to} 301`, `/cam/${id}.html ${to} 301`); }
+  // Cloudflare Pages only honours fixed addresses that come BEFORE the first wildcard line: after it, every line counts
+  // against the limit of 100 wildcard rules (found 3 Dec 2026: /90/90.php and up were being ignored). Fixed ones go first.
+  const fixed = lines.filter(l => !l.includes('*')), wild = lines.filter(l => l.includes('*'));
+  fs.writeFileSync(path.join(DIST, '_redirects'), [...fixed, ...wild].join('\n') + '\n');
 }
 
 // ---- robots.txt + sitemap.xml (for launch / SEO) ----
