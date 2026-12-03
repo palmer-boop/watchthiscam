@@ -531,7 +531,7 @@ const chips = ['all', ...Object.keys(CATS).filter(k => cams.some(c => c.category
   .map(k => `<button class="chip${k==='all'?' on':''}" data-cat="${k}">${k==='all'?'All':CATS[k]}</button>`).join('');
 const countryOpts = [...new Set(cams.map(c => c.countryLabel).filter(Boolean))].sort()
   .map(co => `<option value="${esc(co)}">${esc(co)}</option>`).join('');
-fs.writeFileSync(path.join(DIST, 'browse.html'), head('Browse all cams — Watch This Cam', 'Browse every live camera by place and type.', null, '/browse.html') + header + `
+fs.writeFileSync(path.join(DIST, 'browse.html'), head('Browse all cams — Watch This Cam', 'Browse every live camera on Watch This Cam by country, city, US state and type: beaches, cities, harbours, wildlife, mountains and more. All free to watch.', null, '/browse.html') + header + `
 <main class="wrap">
 <div class="section-head"><h2>All cameras</h2>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -648,7 +648,8 @@ const camDesc = c => {
   const k = feedKind(c), n = seoName(c), local = LOCAL_WORD[c.country];
   const what = k === 'video' ? 'live video from the camera' : k === 'windy' ? 'the latest picture from the camera and a timelapse of the day' : `a live photo from the camera, updated ${every(c.refreshSeconds)}`;
   const extras = c.loc === 'exact' || c.loc === 'city' ? ' Plus the weather there now, sunrise and sunset, and the local time.' : c.tz ? ' Plus the local time there.' : '';
-  return `See ${n}${c.place && !n.toLowerCase().includes(c.place.toLowerCase()) ? ', ' + c.place : ''} right now${local ? ' (' + local + ')' : ''}: ${what}.${extras} Free, no sign-up.`;
+  const base = `See ${n}${c.place && !n.toLowerCase().includes(c.place.toLowerCase()) ? ', ' + c.place : ''} right now${local ? ' (' + local + ')' : ''}: ${what}.${extras}`;
+  return base + (base.length < 110 ? ' One of thousands of live cameras from around the world on Watch This Cam.' : '') + ' Free, no sign-up.';
 };
 const fmtCoord = (la, lo) => `${Math.abs(la).toFixed(2)}°${la >= 0 ? 'N' : 'S'}, ${Math.abs(lo).toFixed(2)}°${lo >= 0 ? 'E' : 'W'}`;
 // Short answers built only from what we actually know about the cam. Shown on the page and mirrored in FAQPage markup.
@@ -823,7 +824,7 @@ ${c.mla != null ? `<link rel="stylesheet" href="https://cdnjs.cloudflare.com/aja
 });
 
 // ---- About ----
-fs.writeFileSync(path.join(DIST, 'about.html'), head('About — Watch This Cam', 'What Watch This Cam is.', null, '/about.html') + header + `
+fs.writeFileSync(path.join(DIST, 'about.html'), head('About — Watch This Cam', 'What Watch This Cam is: a free site for watching live public cameras from around the world, one click at a time. No account and nothing to install.', null, '/about.html') + header + `
 <main class="wrap"><div class="page">
 <h1>About Watch This Cam</h1>
 <p>Watch This Cam started back in 2011 as a bit of fun: hit a button and get dropped onto a random live webcam from somewhere in the world. You never knew what you'd get.</p>
@@ -841,7 +842,7 @@ fs.writeFileSync(path.join(DIST, '404.html'), head('Page not found — Watch Thi
 </div></main>` + footer);
 
 // ---- Favourites (client-side, from localStorage) ----
-fs.writeFileSync(path.join(DIST, 'favourites.html'), head('Favourites — Watch This Cam', 'The cams you saved.', null, '/favourites.html') + header + `
+fs.writeFileSync(path.join(DIST, 'favourites.html'), head('Favourites — Watch This Cam', 'Your saved live cams in one place. Press Save on any camera on Watch This Cam and it shows up here, on this device, ready to watch again.', null, '/favourites.html') + header + `
 <main class="wrap">
 <div class="section-head"><h2>Your favourites</h2><a href="/browse.html">Browse all →</a></div>
 <div class="grid" id="grid"></div>
@@ -858,7 +859,7 @@ document.getElementById('empty').hidden=list.length>0;
 </script>` + footer);
 
 // ---- Thrills ----
-fs.writeFileSync(path.join(DIST, 'thrills.html'), head('Thrills — Watch This Cam', 'The most dramatic live cams: volcanoes, big surf, nightlife, safari and more.', null, '/thrills.html') + header + `
+fs.writeFileSync(path.join(DIST, 'thrills.html'), head('Thrills — Watch This Cam', 'The most dramatic live cams on Watch This Cam: erupting volcanoes, big surf, city nightlife, safari waterholes and more. Free to watch, right now.', null, '/thrills.html') + header + `
 <main class="wrap">
 <div class="section-head"><h2>⚡ Thrills</h2><a href="/browse.html">Browse all →</a></div>
 <p style="color:var(--muted);margin:-6px 0 16px">Volcanoes, big surf, buzzing nightlife, safari waterholes — the cams with a bit of drama. ${thrills.length} of them.</p>
@@ -866,7 +867,7 @@ fs.writeFileSync(path.join(DIST, 'thrills.html'), head('Thrills — Watch This C
 </main>` + footer);
 
 // ---- World map (Leaflet) ----
-fs.writeFileSync(path.join(DIST, 'map.html'), head('Map — Watch This Cam', 'Every cam on a world map.', null, '/map.html') + header + `
+fs.writeFileSync(path.join(DIST, 'map.html'), head('Map — Watch This Cam', 'Every live cam on Watch This Cam on one world map. Zoom in on a country or a coastline, pick a pin and watch what is happening there right now.', null, '/map.html') + header + `
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <main class="wrap">
 <div class="section-head"><h2>Cams around the world</h2><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a></div>
@@ -899,7 +900,7 @@ drawNight();setInterval(drawNight,120000);
 </script>` + footer);
 
 // ---- The Wall ----
-fs.writeFileSync(path.join(DIST, 'wall.html'), head('The Wall — Watch This Cam', 'A grid of live cams, all playing at once.', null, '/wall.html') + header + `
+fs.writeFileSync(path.join(DIST, 'wall.html'), head('The Wall — Watch This Cam', 'The Wall: a grid of live cams from around the world, all playing at once. Leave it running on a big screen, or pick any one to watch it properly.', null, '/wall.html') + header + `
 <main class="wrap">
 <div class="section-head"><h2>📺 The Wall <span class="muted-h">the planet, live, all at once</span></h2>
 <div class="chips">
@@ -958,17 +959,19 @@ ${statesNav ? `<div class="section-head"><h2>Live cams by US state</h2></div><na
 </section>`;
 const hubUrls = [];
 const livecount = l => l.filter(c => !(c.type === 'image' && !c.isMjpeg)).length;
+// One description shape for every place page: long enough to say something, and true for 1 cam or 200.
+const hubDesc = (n, where, cats, local) => `Watch ${n} live ${n === 1 ? 'webcam' : 'webcams'} in ${where} right now${local ? ` (${local})` : ''}${cats.length ? `: ${cats.slice(0, 3).join(', ')}${cats.length >= 3 ? ' and more' : ''}` : ''}. Pick a camera and see what is happening there this very minute. Free to watch, no sign-up.`;
 
 // Country pages
 for (const co of hubCountries) {
   const list = cams.filter(c => c.country === co), name = countryName[co], p = `/place/${countrySlug[co]}.html`;
   hubUrls.push(p);
   const byCat = {}; list.forEach(c => byCat[c.category] = (byCat[c.category] || 0) + 1);
-  const topCats = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => CATS[k].toLowerCase());
+  const topCats = Object.entries(byCat).filter(([k]) => k !== 'other').sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => CATS[k].toLowerCase());
   const live = livecount(list);
-  const title = `${name} Live Webcams — watch ${list.length} cameras now`;
-  const desc = `Watch ${list.length} live webcams in ${name} right now${localPhrase(co) ? ` (${localPhrase(co)})` : ''}${topCats.length ? ` — ${topCats.slice(0, 3).join(', ')} and more` : ''}. Free, streaming 24/7 on Watch This Cam.`;
-  const intro = `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${name} right now${topCats.length ? ` — ${topCats.join(', ')}` : ''}.${live ? ` ${live} of them are live video.` : ''} Pick one to watch, or hit Surprise me to shuffle through them.`;
+  const title = `${name} Live Webcams — watch ${list.length} ${list.length === 1 ? 'camera' : 'cameras'} now`;
+  const desc = hubDesc(list.length, name, topCats, localPhrase(co));
+  const intro = `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${name} right now${topCats.length ? ` — ${topCats.join(', ')}` : ''}.${live ? (list.length === 1 ? ' It is live video.' : ` ${live} of them ${live === 1 ? 'is' : 'are'} live video.`) : ''} Pick one to watch, or hit Surprise me to shuffle through them.`;
   const shown = list.slice(0, 160);
   const ld = [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Live webcams in ${name}`, description: desc, url: SITE_URL + cleanPath(p), isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
@@ -995,7 +998,7 @@ for (const k of hubCats) {
   const countries = [...new Set(list.map(c => c.countryLabel).filter(Boolean))];
   const live = livecount(list), lc = label.toLowerCase();
   const title = `Live ${label} — watch ${list.length} now | Watch This Cam`;
-  const desc = `Watch ${list.length} live ${lc} from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'}, streaming free right now on Watch This Cam.`;
+  const desc = `Watch ${list.length} live ${lc} from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'} right now${live ? `, ${live} of them live video` : ''}. Pick one, or shuffle through them with Surprise me. Free to watch, no sign-up.`;
   const intro = `${list.length} live ${lc} from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'} around the world${live ? `, ${live} of them live video` : ''}. Watching is free — pick one, or hit Surprise me to shuffle.`;
   const shown = list.slice(0, 160);
   const ld = [
@@ -1022,11 +1025,11 @@ for (const d of hubCities) {
   const list = cityCams[d.slug], name = d.name, p = `/city/${d.slug}.html`;
   hubUrls.push(p);
   const byCat = {}; list.forEach(c => byCat[c.category] = (byCat[c.category] || 0) + 1);
-  const topCats = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => CATS[k].toLowerCase());
+  const topCats = Object.entries(byCat).filter(([k]) => k !== 'other').sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => CATS[k].toLowerCase());
   const live = livecount(list), country = countryName[d.cc] || '';
-  const title = `${name} Live Webcams — watch ${list.length} cameras now`;
-  const desc = `Watch ${list.length} live webcams in ${name}${country ? ', ' + country : ''} right now${topCats.length ? ` — ${topCats.join(', ')}` : ''}. Free, 24/7, on Watch This Cam.`;
-  const intro = `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${name}${country ? ', ' + country : ''} right now${topCats.length ? ` — ${topCats.join(', ')}` : ''}.${live ? ` ${live} of them are live video.` : ''} Pick one, or hit Surprise me to shuffle.`;
+  const title = `${name} Live Webcams — watch ${list.length} ${list.length === 1 ? 'camera' : 'cameras'} now`;
+  const desc = hubDesc(list.length, name + (country ? ', ' + country : ''), topCats);
+  const intro = `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${name}${country ? ', ' + country : ''} right now${topCats.length ? ` — ${topCats.join(', ')}` : ''}.${live ? (list.length === 1 ? ' It is live video.' : ` ${live} of them ${live === 1 ? 'is' : 'are'} live video.`) : ''} Pick one, or hit Surprise me to shuffle.`;
   const ld = [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Live webcams in ${name}`, description: desc, url: SITE_URL + cleanPath(p), isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -1068,13 +1071,13 @@ fs.mkdirSync(path.join(DIST, 'state'), { recursive: true });
 for (const st of hubStates) {
   const list = videoFirst(stateCams[st]), live = livecount(list);
   const byCat = {}; list.forEach(c => byCat[c.category] = (byCat[c.category] || 0) + 1);
-  const topCats = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => CATS[k].toLowerCase());
+  const topCats = Object.entries(byCat).filter(([k]) => k !== 'other').sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => CATS[k].toLowerCase());
   const trip = tripLinks(st, ['state:' + slugify(st)]);
   writeHub({ dir: 'state', slug: slugify(st), list,
-    title: `${st} Live Webcams — watch ${list.length} cameras now`,
-    desc: `Watch ${list.length} live webcams in ${st}, USA right now${topCats.length ? ` — ${topCats.join(', ')}` : ''}. Free, 24/7, on Watch This Cam.`,
+    title: `${st} Live Webcams — watch ${list.length} ${list.length === 1 ? 'camera' : 'cameras'} now`,
+    desc: hubDesc(list.length, st + ', USA', topCats),
     h1: `Live webcams in ${st}`,
-    intro: `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${st} right now${topCats.length ? ` — ${topCats.join(', ')}` : ''}.${live ? ` ${live} of them are live video.` : ''} Pick one, or hit Surprise me to shuffle.`,
+    intro: `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${st} right now${topCats.length ? ` — ${topCats.join(', ')}` : ''}.${live ? (list.length === 1 ? ' It is live video.' : ` ${live} of them ${live === 1 ? 'is' : 'are'} live video.`) : ''} Pick one, or hit Surprise me to shuffle.`,
     crumbsHtml: `<a href="/">Home</a> › ${countrySlug.US ? `<a href="/place/${countrySlug.US}.html">USA</a>` : 'USA'} › ${esc(st)}`,
     crumbLd: [['Home', '/'], ['USA', countrySlug.US ? '/place/' + countrySlug.US : '/browse'], [st]],
     after: trip ? `<div class="section-head"><h2>Plan a trip to ${esc(st)}</h2></div><div class="triprow">${trip}</div>` : '' });
@@ -1106,7 +1109,7 @@ for (const t of hubThemes) {
   const countries = [...new Set(list.map(c => c.countryLabel).filter(Boolean))];
   writeHub({ dir: 'theme', slug: t.slug, list,
     title: `${pageName} — watch ${list.length} now | Watch This Cam`,
-    desc: `${what}: ${list.length} live cameras from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'}, free to watch right now on Watch This Cam.`,
+    desc: `${what}: ${list.length} live cameras from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'}, free to watch right now on Watch This Cam. Pick one, or shuffle through them with Surprise me.`,
     h1: pageName,
     intro: `${what}. ${list.length} live cameras from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'}${live ? `, ${live} of them live video` : ''}. Pick one, or hit Surprise me to shuffle.`,
     crumbsHtml: `<a href="/">Home</a> › <a href="/browse.html">Browse</a> › ${esc(t.name)}`,
@@ -1202,7 +1205,7 @@ const newest = cams.filter(c => ADDED[c.id] && ADDED[c.id] > ADDED_START).sort((
 {
   const byDay = {}; newest.slice(0, 240).forEach(c => (byDay[ADDED[c.id]] = byDay[ADDED[c.id]] || []).push(c));
   const fmtDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-  const desc = newest.length ? `The newest live webcams on Watch This Cam: ${newest.length} cameras added since launch, latest first.` : 'The newest live webcams added to Watch This Cam.';
+  const desc = newest.length ? `The newest live webcams on Watch This Cam: ${newest.length} cameras added since launch, latest first. See what has just been switched on, from beaches and harbours to barns and bars.` : 'The newest live webcams added to Watch This Cam.';
   fs.writeFileSync(path.join(DIST, 'new.html'), head('Newest live cams — just added | Watch This Cam', desc, newest[0] ? bigThumb(newest.find(c => isYT(c)) || newest[0]) : null, '/new.html', liveLd('Newest live cams', desc, '/new.html')) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › Newest cams</nav>
@@ -1435,7 +1438,7 @@ const ARTICLES = [
   {
     slug: 'live-volcano-cams', title: 'Live volcano cams: watch an eruption right now',
     metaTitle: 'Live volcano cams — watch an eruption right now | Watch This Cam',
-    desc: 'Watch active and erupting volcanoes live, from Etna and Kilauea to Mayon, Semeru and Fuego. Free 24/7 volcano webcams.',
+    desc: 'Watch active and erupting volcanoes live, from Etna and Kilauea to Mayon, Semeru and Fuego. Free volcano webcams that stream day and night, picked by hand.',
     lede: 'Some of these are rumbling; a few are genuinely erupting as you read this. Live volcano cameras are the internet at its most humbling — nature doing its thing, no filter, no edit.',
     picks: [
       { m: /etna/i, cat: 'volcano', why: 'Mount Etna, Sicily — Europe’s most active volcano, almost always doing something. Steam, glow, and now and then a proper show.' },
@@ -1812,4 +1815,25 @@ if (process.env.WTC_STATS) {
   for (const t of THEMES) console.log(`theme ${t.slug} (${themeCams[t.slug].length}${hubThemeSet.has(t.slug) ? '' : ', no page'}):`, themeCams[t.slug].slice(0, 400).map(c => c.name).filter((n, i) => i % Math.max(1, Math.floor(themeCams[t.slug].length / 9)) === 0).slice(0, 9).join(' | '));
   const ang = cams.filter(c => anglesOf(c).length); console.log('cams with other angles:', ang.length, '| e.g.', ang.filter(c => c.type === 'youtube').slice(0, 4).map(c => c.name + ' => ' + anglesOf(c).map(a => a.name).join(' / ')).join(' || '));
   console.log('trip boxes:', cams.filter(c => TRIP_CATS.has(c.category) && c.country && c.country !== 'XX').length, '| booking pages known:', Object.keys(BOOKING_PAGES).length);
+}
+
+// ---- Sitemap with <lastmod>: the day each page's words or list of cams last changed (research/lastmod.json, see pagesig.js).
+// Search engines use it to tell what is new; research/indexnow.js uses it to send only the pages that changed.
+{
+  const pageSig = require('./research/pagesig.js'), LM_FILE = path.join(ROOT, 'research', 'lastmod.json'), today = new Date().toISOString().slice(0, 10);
+  let old = {}; try { old = JSON.parse(fs.readFileSync(LM_FILE, 'utf8')); } catch (e) {}
+  const now = {}; let changed = 0;
+  for (const u0 of sitemapUrls) {
+    const u = cleanPath(u0), rel = u === '/' ? 'index.html' : u.endsWith('/') ? u.slice(1) + 'index.html' : u.slice(1) + '.html';
+    let sig = ''; try { sig = pageSig(rel, fs.readFileSync(path.join(DIST, rel), 'utf8')); } catch (e) {}
+    const was = old[u];
+    if (was && was[0] === sig) now[u] = was; else { now[u] = [sig, today]; changed++; }
+  }
+  fs.writeFileSync(path.join(DIST, 'sitemap.xml'),
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    Object.entries(now).map(([u, [, day]]) => '<url><loc>' + SITE_URL + u + '</loc><lastmod>' + day + '</lastmod></url>').join('\n') + '\n</urlset>\n');
+  const out = JSON.stringify(now, null, 0).replace(/\],/g, '],\n') + '\n';
+  let prev = ''; try { prev = fs.readFileSync(LM_FILE, 'utf8'); } catch (e) {}
+  if (out !== prev) fs.writeFileSync(LM_FILE, out);
+  console.log('sitemap lastmod:', changed, 'of', Object.keys(now).length, 'pages changed since the last build');
 }
