@@ -191,9 +191,21 @@ const THEMES = [
   ['castles', 'Castles', '🏰', /\bcastle\b|\bschloss\b|\bburg\b|ch[aâ]teau|\bcastello\b|\bcastillo\b/i],
   ['churches', 'Churches & shrines', '⛪', /\bchurch\b(?! st(?:reet)?\b| road\b| lane\b)|cathedral(?! peak| rock| city| cove| range| valley)|\bchapel\b(?! hill)|\bparish\b|\babbey\b(?! road)|monastery|\bshrine\b|\bbasilica\b|\bconvent\b|medjugorje|St Bridget's Baillieston/i],
   ['indoors', 'Indoors', '🚪', /Jazzle House|Puppy Playroom|Full House Puppy/i],
+  ['eagle-cams', 'Eagle cams', '🦅', /\beagles?\b(?! beach| river| pass| lake| harbor| creek| point| mountain| ridge)/i],
+  ['osprey-cams', 'Osprey cams', '🪶', /\bospreys?\b/i],
+  ['stork-cams', 'Stork cams', '🪺', /\bstorks?\b|storchennest/i],
+  ['falcon-cams', 'Falcon cams', '🦅', /\bfalcons?\b|peregrine/i],
+  ['owl-cams', 'Owl cams', '🦉', /\bowls?\b/i],
+  ['penguin-cams', 'Penguin cams', '🐧', /penguin/i],
+  ['manatee-cams', 'Manatee cams', '🌊', /manatee/i],
+  ['safari-cams', 'Safari cams', '🦁', /waterhole|safari|africam|kruger|djuma|etosha|bushbab/i],
+  ['cat-cams', 'Cat & kitten cams', '🐱', /\bcats?\b|kitten/i],
+  ['dog-cams', 'Dog & puppy cams', '🐶', /\bdogs?\b|pupp(?:y|ies)|\bakita\b/i],
+  ['farm-cams', 'Farm animal cams', '🐐', /(?<!mountain )\bgoats?\b|\bsheep\b|\bhens?\b|chicken|(?<!blue )\bcows?\b|alpaca|\bfoal|\bhorses?\b(?! creek| shoe| mountain| bay| head| thief)|\bstables\b|farm sanctuary/i],
+  ['seal-and-otter-cams', 'Seal & otter cams', '🦦', /\botters?\b|sea lions?\b|\bseals\b|seal colony/i],
 ].map(([slug, name, icon, re]) => ({ slug, name, icon, re }));
 // A lake or castle named in a road camera's title does not make it a lake cam.
-const NOT_FOR_ROADS = new Set(['lakes-and-rivers', 'waterfalls', 'castles', 'squares-and-markets', 'national-parks', 'glaciers', 'lighthouses', 'churches']);
+const NOT_FOR_ROADS = new Set(['lakes-and-rivers', 'waterfalls', 'castles', 'squares-and-markets', 'national-parks', 'glaciers', 'lighthouses', 'churches', 'farm-cams', 'eagle-cams', 'owl-cams', 'cat-cams', 'dog-cams', 'falcon-cams']);
 for (const c of cams) c.themes = THEMES.filter(t => (t.re.test(c.name || '') && !(c.category === 'traffic' && NOT_FOR_ROADS.has(t.slug))) || (t.slug === 'national-parks' && /nps\.gov/.test(c.imageUrl || ''))).map(t => t.slug);
 // Hand-picked members of a themed page, by YouTube video id (research/theme-picks.json): the name alone does not say "this is indoors".
 { let TP = {}; try { TP = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'theme-picks.json'))); } catch (e) {}
@@ -1128,6 +1140,18 @@ const THEME_COPY = {
   'squares-and-markets': ['Live Town Square Webcams', 'Town squares, plazas and markets'],
   'piers-and-boardwalks': ['Live Pier & Boardwalk Webcams', 'Piers, promenades and boardwalks'],
   'castles': ['Live Castle Webcams', 'Castles and the towns below them'],
+  'eagle-cams': ['Live Eagle Cams', 'Bald eagle and other eagle nests, streamed live from the nest'],
+  'osprey-cams': ['Live Osprey Cams', 'Osprey nests streamed live'],
+  'stork-cams': ['Live Stork Nest Cams', 'White stork nests on rooftops and towers'],
+  'falcon-cams': ['Live Falcon Cams', 'Peregrines and other falcons at their nests'],
+  'owl-cams': ['Live Owl Cams', 'Owl nest boxes and roosts'],
+  'penguin-cams': ['Live Penguin Cams', 'Penguin colonies and aquarium penguins'],
+  'manatee-cams': ['Live Manatee Cams', 'Manatees at Florida springs and in aquariums, above and below the water'],
+  'safari-cams': ['Live Safari Cams', 'African waterholes and game reserves, where the animals come to the camera'],
+  'cat-cams': ['Live Cat & Kitten Cams', 'Kitten rooms, cat rescues and cats at home'],
+  'dog-cams': ['Live Dog & Puppy Cams', 'Puppy rooms, kennels and dog daycares'],
+  'farm-cams': ['Live Farm Animal Cams', 'Goats, sheep, hens and horses in their barns and fields'],
+  'seal-and-otter-cams': ['Live Seal & Otter Cams', 'Seal colonies, sea lions and sea otters'],
   'churches': ['Live Church Webcams', 'Parish churches, cathedrals, chapels and shrines from around the world'],
   'indoors': ['Live Indoor Webcams', 'Houses, bars, barns, cat rooms and workshops, streamed in the open by the people who run the cameras'],
 };
