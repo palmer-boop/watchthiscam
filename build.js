@@ -128,6 +128,9 @@ const CITIES = [
   ['Auckland','NZ',['auckland'],-36.85,174.76,'Pacific/Auckland'],['Queenstown','NZ',['queenstown'],-45.03,168.66,'Pacific/Auckland'],['Toronto','CA',['toronto'],43.65,-79.38,'America/Toronto'],['Vancouver','CA',['vancouver'],49.28,-123.12,'America/Vancouver'],
   ['Edinburgh','GB',['edinburgh'],55.95,-3.19,'Europe/London'],['Nazare','PT',['nazar'],39.6,-9.07,'Europe/Lisbon'],['Madeira','PT',['madeira','funchal','machico'],32.65,-16.91,'Atlantic/Madeira'],['Tenerife','ES',['tenerife'],28.29,-16.63,'Atlantic/Canary'],
   ['Corfu','GR',['corfu'],39.62,19.92,'Europe/Athens'],['Santorini','GR',['santorini'],36.39,25.46,'Europe/Athens'],['Jackson Hole','US',['jackson hole'],43.48,-110.76,'America/Denver','Wyoming'],['Niagara Falls','CA',['niagara'],43.09,-79.07,'America/Toronto'],
+  ['Zakopane','PL',['zakopane','kuznice','kasprowy'],49.3,19.95,'Europe/Warsaw'],['Palma de Mallorca','ES',['palma de mallorca'],39.57,2.65,'Europe/Madrid'],['Rhodes','GR',['rhodes'],36.43,28.22,'Europe/Athens'],
+  ['Split','HR',['split:','split ·'],43.51,16.44,'Europe/Zagreb'],['Constanta','RO',['constanta','constanța'],44.18,28.63,'Europe/Bucharest'],['Tromso','NO',['tromso','tromsø'],69.65,18.96,'Europe/Oslo'],
+  ['Riga','LV',['riga'],56.95,24.11,'Europe/Riga'],['Warsaw','PL',['warsaw','warszaw'],52.23,21.01,'Europe/Warsaw'],['Tallinn','EE',['tallinn'],59.44,24.75,'Europe/Tallinn'],
 ];
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityDefs = CITIES.map(([name, cc, terms, lat, lon, tz, st]) => ({ name, cc, lat, lon, tz, st, slug: slugify(name), re: new RegExp('\\b(' + terms.map(reEsc).join('|') + ')\\b', 'i') }));
@@ -196,6 +199,21 @@ for (const c of cams) c.themes = THEMES.filter(t => (t.re.test(c.name || '') && 
 { let TP = {}; try { TP = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'theme-picks.json'))); } catch (e) {}
   for (const t of THEMES) { const ids = new Set(Array.isArray(TP[t.slug]) ? TP[t.slug] : []); if (ids.size) for (const c of cams) if (c.videoId && ids.has(c.videoId) && !c.themes.includes(t.slug)) c.themes.push(t.slug); } }
 for (const c of cams) if (c.themes.includes('churches') && isYT(c)) c.blurb = `A live view of a place of worship${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''}. A service, a wedding or a funeral may be on camera, so please be respectful.`;
+// Road pages: four or more cameras on the same highway (drivers search for "US-395 webcams"). Built like a themed page,
+// so every camera on the road links to it under "Also in".
+const ROAD_COPY = {};
+{ const roadOf = c => { const n = c.name || ''; let m = c.country === 'US' && n.match(/^(US-\d+|SR-\d+|I-\d+)\b/); if (m) return m[1]; m = c.country === 'NZ' && n.match(/\bSH ?(\d+[A-Z]?)\b/); return m ? 'SH' + m[1] : ''; };
+  const groups = {}; for (const c of cams) { const r = roadOf(c); if (r) (groups[r + '|' + c.country] = groups[r + '|' + c.country] || []).push(c); }
+  for (const [key, list] of Object.entries(groups)) {
+    if (list.length < 4) continue;
+    const [road, cc] = key.split('|'), slug = 'road-' + road.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const states = [...new Set(list.map(c => c.state).filter(Boolean))];
+    const where = cc === 'NZ' ? 'New Zealand' : list.every(c => /caltrans/i.test(c.channel || '')) ? 'California' : states.length === 1 ? states[0] : 'USA';
+    const plain = /^(US|SR)-/.test(road) ? 'Highway ' + road.slice(3) : road.startsWith('I-') ? 'Interstate ' + road.slice(2) : 'State Highway ' + road.slice(2);
+    THEMES.push({ slug, name: road, icon: '🛣️', re: /$^/ });
+    ROAD_COPY[slug] = [`${plain} (${road}) Webcams, ${where}`, `Live road cameras along ${road} in ${where}, for a look at the traffic and the weather before you drive`];
+    for (const c of list) if (!c.themes.includes(slug)) c.themes.push(slug);
+  } }
 const fmtName = c => c.name;
 
 // The official address is the www one: it is the host Google has indexed since the original 2011 site.
@@ -965,6 +983,11 @@ const livecount = l => l.filter(c => !(c.type === 'image' && !c.isMjpeg)).length
 // One description shape for every place page: long enough to say something, and true for 1 cam or 200.
 const hubDesc = (n, where, cats, local) => `Watch ${n} live ${n === 1 ? 'webcam' : 'webcams'} in ${where} right now${local ? ` (${local})` : ''}${cats.length ? `: ${cats.slice(0, 3).join(', ')}${cats.length >= 3 ? ' and more' : ''}` : ''}. Pick a camera and see what is happening there this very minute. Free to watch, no sign-up.`;
 
+// "Live webcams in <country>" the way people there type it (Search Console: "cameras portugal ao vivo", "webkamera").
+const LOCAL_HUB = { PT: ['pt', 'Webcams ao vivo em Portugal'], BR: ['pt', 'Câmeras ao vivo no Brasil'], ES: ['es', 'Webcams en directo en España'], FR: ['fr', 'Webcams en direct en France'],
+  IT: ['it', 'Webcam in diretta in Italia'], DE: ['de', 'Live-Webcams in Deutschland'], AT: ['de', 'Live-Webcams in Österreich'], CH: ['de', 'Live-Webcams in der Schweiz'],
+  PL: ['pl', 'Kamery na żywo w Polsce'], NO: ['no', 'Webkameraer i Norge'], SE: ['sv', 'Webbkameror i Sverige'], FI: ['fi', 'Webkamerat Suomessa'], NL: ['nl', 'Live webcams in Nederland'],
+  GR: ['el', 'Κάμερες live στην Ελλάδα'], HR: ['hr', 'Web kamere uživo u Hrvatskoj'], CZ: ['cs', 'Webkamery online v Česku'], JP: ['ja', '日本のライブカメラ'], MX: ['es', 'Cámaras en vivo en México'] };
 // Country pages
 for (const co of hubCountries) {
   const list = cams.filter(c => c.country === co), name = countryName[co], p = `/place/${countrySlug[co]}.html`;
@@ -986,7 +1009,7 @@ for (const co of hubCountries) {
   fs.writeFileSync(path.join(DIST, 'place', countrySlug[co] + '.html'), head(title, desc, thumb(list[0]), p, ld) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/browse.html">Browse</a> › ${esc(name)}</nav>
-<div class="hubhead"><h1>Live webcams in ${esc(name)}</h1><p>${esc(intro)}</p>
+<div class="hubhead"><h1>Live webcams in ${esc(name)}</h1>${LOCAL_HUB[co] ? `<p class="localname" lang="${LOCAL_HUB[co][0]}">${esc(LOCAL_HUB[co][1])}</p>` : ''}<p>${esc(intro)}</p>
 <div class="actions"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a><a class="btn ghost" href="/map.html">See on the map</a></div></div>
 <div class="grid">${shown.map(card).join('')}</div>
 ${list.length > shown.length ? `<p class="muted-h" style="margin:16px 0"><a href="/browse.html">See all ${list.length} cams →</a></p>` : ''}
@@ -1110,7 +1133,7 @@ const THEME_COPY = {
 };
 fs.mkdirSync(path.join(DIST, 'theme'), { recursive: true });
 for (const t of hubThemes) {
-  const list = videoFirst(themeCams[t.slug]), live = livecount(list), [pageName, what] = THEME_COPY[t.slug] || [`Live ${t.name} Webcams`, t.name];
+  const list = videoFirst(themeCams[t.slug]), live = livecount(list), [pageName, what] = THEME_COPY[t.slug] || ROAD_COPY[t.slug] || [`Live ${t.name} Webcams`, t.name];
   const countries = [...new Set(list.map(c => c.countryLabel).filter(Boolean))];
   writeHub({ dir: 'theme', slug: t.slug, list,
     title: `${pageName} — watch ${list.length} now | Watch This Cam`,
