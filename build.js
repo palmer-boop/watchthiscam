@@ -1330,7 +1330,7 @@ const utcStamp = ms => { const d = new Date(ms); return `${String(d.getUTCHours(
 const pickCam = (m, cat, country) => { const ok = c => m.test(c.name || '') && (!cat || c.category === cat) && (!country || c.country === country); return cams.find(c => ok(c) && !isPhoto(c)) || cams.find(ok); };
 const ARTICLES = [
   {
-    slug: 'christmas-live-cams', keepOrder: true, title: 'Christmas, live: Santa’s village, markets and winter lights',
+    slug: 'christmas-live-cams', keepOrder: true, title: "Santa's village is live right now, and so are these Christmas markets",
     metaTitle: 'Christmas live cams: Santa Claus Village, Christmas markets and lights | Watch This Cam',
     desc: 'Live Christmas webcams: Santa Claus Village in Lapland, the Christmas market squares of Munich, Bremen and Prague, the ice rink at Bryant Park and the lights of Leavenworth.',
     lede: 'December looks good on camera. These are places that go all in: Santa’s own village on the Arctic Circle, the old market squares of Germany, a Bavarian-style town in the American mountains and an ice rink in the middle of Manhattan. They are at their best after dark, local time.',
@@ -1361,7 +1361,7 @@ const ARTICLES = [
   },
   {
     slug: 'new-years-eve-live-cams', moment: '2027-01-01T00:00', momentLabel: 'Midnight',
-    title: 'New Year’s Eve, live: follow midnight around the world',
+    title: "Watch the new year arrive, city by city: New Year's Eve live",
     metaTitle: 'New Year’s Eve live cams: watch midnight around the world | Watch This Cam',
     desc: 'Watch New Year’s Eve live as midnight moves round the world: Sydney Harbour, Tokyo, Taipei, Venice, Madeira, London, New York, Key West, Las Vegas and more, with the time each one strikes twelve.',
     lede: 'The new year does not arrive all at once. It starts in the Pacific and takes about a day to work its way round to Hawaii. The cameras below are in the order midnight reaches them, and each one shows when that is in your own time, so you can follow it from city to city. We cannot promise every camera points at the fireworks. These are the closest we have to each party.',
@@ -1729,6 +1729,15 @@ const ARTICLES = [
   },
 ];
 const articleUrls = [];
+// "Planning to go?" on the guides people read before a trip: the same affiliate links the cam pages carry.
+const GUIDE_TRIPS = {
+  'christmas-live-cams': [['Rovaniemi', ['country:FI']], ['Munich', ['country:DE']], ['Prague', ['city:prague', 'country:CZ']]],
+  'new-years-eve-live-cams': [['Sydney', ['country:AU']], ['New York', ['city:new-york', 'state:new-york']], ['Madeira', ['city:madeira', 'country:PT']], ['Reykjavik', ['country:IS']]],
+  'live-ski-resort-cams': [['Zermatt', ['city:zermatt', 'country:CH']], ['Lake Tahoe', ['state:california']], ['Niseko', ['country:JP']], ['Levi', ['country:FI']]],
+  'northern-lights-live-cams': [['Tromso', ['city:tromso', 'country:NO']], ['Rovaniemi', ['country:FI']], ['Reykjavik', ['country:IS']]],
+};
+const guideTrips = slug => { const t = GUIDE_TRIPS[slug]; if (!t || !AFF.on) return ''; const credit = '<p class="credit">If you book through these links we may earn a small commission. It costs you nothing extra.</p>';
+  return `<div class="section-head"><h2>Planning to go?</h2></div>\n${t.map(([n]) => `<a class="triplink" rel="sponsored nofollow noopener" target="_blank" href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(n)}&aid=${AFF.booking}&label=watchthiscam">Places to stay in ${esc(n)} <span>Booking.com →</span></a>\n<a class="triplink" rel="sponsored nofollow noopener" target="_blank" href="https://www.getyourguide.com/s/?q=${encodeURIComponent(n)}&partner_id=${AFF.gyg}&cmp=watchthiscam">Things to do in ${esc(n)} <span>GetYourGuide →</span></a>`).join('\n')}\n${credit}`; };
 for (const a of ARTICLES) {
   const resolved = [], seen = new Set();
   for (const pk of a.picks) { const c = pk.vid ? cams.find(x => x.videoId === pk.vid) : pk.id ? cams.find(x => x.id === pk.id) : pickCam(pk.m, pk.cat, pk.country); if (c && !seen.has(c.id)) { seen.add(c.id); resolved.push({ c, why: pk.why, tz: pk.tz }); } }
@@ -1757,6 +1766,7 @@ for (const a of ARTICLES) {
 <nav class="crumbs"><a href="/">Home</a> › <a href="/guide/">Guides</a> › ${esc(a.title)}</nav>
 <div class="hubhead"><h1>${esc(a.title)}</h1><p class="lede">${esc(a.lede)}</p></div>
 <div class="picklist">${picksHtml}</div>
+${guideTrips(a.slug)}
 <div style="margin:8px 0 40px"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a> <a class="btn ghost" href="/guide/">More guides</a></div>
 </main>${a.moment ? `
 <script>(function(){[].forEach.call(document.querySelectorAll('.pwhen'),function(e){var d=new Date(e.dataset.t);if(isNaN(d))return;e.textContent=${inlineJson(a.momentLabel || 'It happens')}+' there: '+d.toLocaleString([], {weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})+' your time';});})();</script>` : ''}` + footer);
