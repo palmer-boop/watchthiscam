@@ -895,6 +895,18 @@
   "source": "https://www.youtube.com/watch?v=Ts4cAVmJrWE"
  },
  {
+  "id": "grand-rapids-christkindl-markt-michigan",
+  "name": "Grand Rapids Christkindl Markt, Michigan",
+  "country": "US",
+  "state": "Michigan",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "GE8pXQJSHCo",
+  "channel": "WOOD TV8",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=GE8pXQJSHCo"
+ },
+ {
   "id": "utopia-village-sandy-channel-underwater-",
   "name": "Utopia Village Sandy Channel Underwater Reef",
   "country": "HN",
@@ -1181,18 +1193,6 @@
   "source": "https://www.youtube.com/watch?v=mNlMCr5eeXs"
  },
  {
-  "id": "jackson-hole-town-square-see-the-action",
-  "name": "Jackson Hole Town Square – See the Action",
-  "country": "US",
-  "state": "Wyoming",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "1EiC9bvVGnk",
-  "channel": "See Jackson Hole",
-  "watching": "58 watching",
-  "source": "https://www.youtube.com/watch?v=1EiC9bvVGnk"
- },
- {
   "id": "town-square-northeast",
   "name": "Town Square - Northeast",
   "country": "US",
@@ -1275,6 +1275,18 @@
   "channel": "See Jackson Hole",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=0lPQ2vjNN7E"
+ },
+ {
+  "id": "grand-targhee-resort-plaza",
+  "name": "Grand Targhee Resort Plaza",
+  "country": "US",
+  "state": "Wyoming",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "eHL_FJOoVTE",
+  "channel": "See Jackson Hole",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=eHL_FJOoVTE"
  },
  {
   "id": "downtown-from-nissan-stadium",
@@ -1914,6 +1926,30 @@
   "source": "https://www.youtube.com/watch?v=qz8YE61BoXM"
  },
  {
+  "id": "times-square-new-york-1560-broadway-view",
+  "name": "Times Square, New York: 1560 Broadway view",
+  "country": "US",
+  "state": "New York",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "VXo0VqVcbK4",
+  "channel": "AE Signage",
+  "watching": "36 watching",
+  "source": "https://www.youtube.com/watch?v=VXo0VqVcbK4"
+ },
+ {
+  "id": "times-square-new-york-duffy-square",
+  "name": "Times Square, New York: Duffy Square",
+  "country": "US",
+  "state": "New York",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "pv-2pVViNwc",
+  "channel": "AE Signage",
+  "watching": "4 watching",
+  "source": "https://www.youtube.com/watch?v=pv-2pVViNwc"
+ },
+ {
   "id": "nevskiy-avenue-st-petersburg-russia",
   "name": "Nevskiy avenue St. Petersburg Russia.",
   "country": "RU",
@@ -2189,10 +2225,10 @@
   "country": "FI",
   "category": "city",
   "type": "youtube",
-  "videoId": "Cp4RRAEgpeU",
+  "videoId": "LfY3ThzoXlw",
   "channel": "City of Rovaniemi",
   "watching": "318 watching",
-  "source": "https://www.youtube.com/watch?v=Cp4RRAEgpeU"
+  "source": "https://www.youtube.com/watch?v=LfY3ThzoXlw"
  },
  {
   "id": "san-diego-shelter-island",
@@ -2515,6 +2551,28 @@
   "source": "https://www.youtube.com/watch?v=0zyvh41bsxo"
  },
  {
+  "id": "inside-dodong-barber-shop-davao-city",
+  "name": "Inside Dodong Barber Shop, Davao City",
+  "country": "PH",
+  "category": "other",
+  "type": "youtube",
+  "videoId": "0Kaji9GHl68",
+  "channel": "JazBaz Philippines",
+  "watching": "7 watching",
+  "source": "https://www.youtube.com/watch?v=0Kaji9GHl68"
+ },
+ {
+  "id": "inside-lyn-s-sisig-bbq-restaurant-davao-",
+  "name": "Inside Lyn's Sisig BBQ restaurant, Davao City",
+  "country": "PH",
+  "category": "other",
+  "type": "youtube",
+  "videoId": "8V-N6xSL_X8",
+  "channel": "JazBaz Philippines",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=8V-N6xSL_X8"
+ },
+ {
   "id": "philippines-camera-inside-cynthia-store-",
   "name": "PHILIPPINES camera Inside Cynthia Store, Agdao, Davao City",
   "country": "PH",
@@ -2535,6 +2593,18 @@
   "channel": "JazBaz Philippines",
   "watching": "2 watching",
   "source": "https://www.youtube.com/watch?v=xa_7z1bHsPM"
+ },
+ {
+  "id": "christmas-trees-at-the-south-dakota-capi",
+  "name": "Christmas trees at the South Dakota Capitol",
+  "country": "US",
+  "state": "South Dakota",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "qGLPHWxEfIM",
+  "channel": "SDPB",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=qGLPHWxEfIM"
  },
  {
   "id": "wajima-ishikawa-japan",
@@ -3281,6 +3351,17 @@
   "source": "https://www.youtube.com/watch?v=lpmdYTRH7w4"
  },
  {
+  "id": "tokyo-tower-live-camera",
+  "name": "Tokyo Tower live camera",
+  "country": "JP",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "nu6NE55_X7A",
+  "channel": "東京タワー公式チャンネル",
+  "watching": "13 watching",
+  "source": "https://www.youtube.com/watch?v=nu6NE55_X7A"
+ },
+ {
   "id": "colorado-springs",
   "name": "Colorado Springs",
   "country": "US",
@@ -3346,6 +3427,17 @@
   "channel": "Gramado TV",
   "watching": "3 watching",
   "source": "https://www.youtube.com/watch?v=0tMTEejJwhc"
+ },
+ {
+  "id": "balne-rio-cambori-avenida-atl-ntica",
+  "name": "Balneário Camboriú: Avenida Atlântica",
+  "country": "BR",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "XQ9MBlM0kCU",
+  "channel": "CLIMA BC Brazil",
+  "watching": "44 watching",
+  "source": "https://www.youtube.com/watch?v=XQ9MBlM0kCU"
  },
  {
   "id": "oxford-martin-school-broad-street-oxford",
@@ -3552,6 +3644,17 @@
   "source": "https://www.youtube.com/watch?v=PujA-AJpbek"
  },
  {
+  "id": "reykjav-k-from-perlan",
+  "name": "Reykjavík from Perlan",
+  "country": "IS",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "WuBmLBuvKYA",
+  "channel": "mbl.is",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=WuBmLBuvKYA"
+ },
+ {
   "id": "niagara-falls-3",
   "name": "Niagara Falls",
   "country": "CA",
@@ -3651,6 +3754,17 @@
   "channel": "FalconCam Project",
   "watching": "139 watching",
   "source": "https://www.youtube.com/watch?v=gnF7_gRHHMQ"
+ },
+ {
+  "id": "inside-agdao-public-market-davao-city",
+  "name": "Inside Agdao Public Market, Davao City",
+  "country": "PH",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "XKLjkY6t0_k",
+  "channel": "Maria Deseo - Philippines Live Webcam",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=XKLjkY6t0_k"
  },
  {
   "id": "turystyczne-uj-cia-z-polskich-miast-webc",
@@ -3944,6 +4058,17 @@
   "source": "https://www.youtube.com/watch?v=5uZa3-RMFos"
  },
  {
+  "id": "stork-nest-bad-salzungen-thuringia",
+  "name": "Stork nest, Bad Salzungen, Thuringia",
+  "country": "DE",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "Dr5zebXpO-M",
+  "channel": "Stadtverwaltung Bad Salzungen",
+  "watching": "849 watching",
+  "source": "https://www.youtube.com/watch?v=Dr5zebXpO-M"
+ },
+ {
   "id": "snow-summit-slopeside",
   "name": "Snow Summit Slopeside",
   "country": "US",
@@ -3977,6 +4102,17 @@
   "channel": "Explore Farm Life",
   "watching": "35 watching",
   "source": "https://www.youtube.com/watch?v=SnHke968zAA"
+ },
+ {
+  "id": "tateyama-murodo-northern-alps-toyama",
+  "name": "Tateyama Murodo, Northern Alps, Toyama",
+  "country": "JP",
+  "category": "mountain",
+  "type": "youtube",
+  "videoId": "rWO9PXZwahM",
+  "channel": "チューリップテレビ",
+  "watching": "9 watching",
+  "source": "https://www.youtube.com/watch?v=rWO9PXZwahM"
  },
  {
   "id": "dexter-mo",
@@ -4197,6 +4333,17 @@
   "source": "https://www.youtube.com/watch?v=iQ7XJDXYSMo"
  },
  {
+  "id": "tokyo-station-marunouchi-side",
+  "name": "Tokyo Station, Marunouchi side",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "ZN4gh5IOowM",
+  "channel": "大丸有協議会",
+  "watching": "68 watching",
+  "source": "https://www.youtube.com/watch?v=ZN4gh5IOowM"
+ },
+ {
   "id": "scheveningen-noord-boulevard-en-beach-ca",
   "name": "Scheveningen Noord Boulevard en Beach Camera",
   "country": "NL",
@@ -4352,6 +4499,17 @@
   "channel": "高雄旅遊網",
   "watching": "3 watching",
   "source": "https://www.youtube.com/watch?v=BnPoNatG-HE"
+ },
+ {
+  "id": "banff-sunshine-village-standish-and-stra",
+  "name": "Banff Sunshine Village: Standish and Strawberry",
+  "country": "CA",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "XWycI9JgAwU",
+  "channel": "Banff Sunshine Village",
+  "watching": "5 watching",
+  "source": "https://www.youtube.com/watch?v=XWycI9JgAwU"
  },
  {
   "id": "newyashimaaquarium-american-manatee-came",
@@ -4613,6 +4771,17 @@
   "channel": "OnTheSnow",
   "watching": "4 watching",
   "source": "https://www.youtube.com/watch?v=nyuuLEd8tYo"
+ },
+ {
+  "id": "ostr-w-wielkopolski-market-square",
+  "name": "Ostrów Wielkopolski market square",
+  "country": "PL",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "ACS8lybLukI",
+  "channel": "Telewizja Proart",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=ACS8lybLukI"
  },
  {
   "id": "amsterdam-stationseiland-centraal-statio",
@@ -4952,10 +5121,10 @@
   "state": "Florida",
   "category": "city",
   "type": "youtube",
-  "videoId": "GkBMgHwSIV0",
+  "videoId": "NGkc-2iuhCw",
   "channel": "Ozolio Live",
   "watching": "5 watching",
-  "source": "https://www.youtube.com/watch?v=GkBMgHwSIV0"
+  "source": "https://www.youtube.com/watch?v=NGkc-2iuhCw"
  },
  {
   "id": "napili-kai-beach-resort",
@@ -5080,6 +5249,28 @@
   "channel": "Urząd Transportu Kolejowego",
   "watching": "2 watching",
   "source": "https://www.youtube.com/watch?v=ymjl0_nRXME"
+ },
+ {
+  "id": "copacabana-beach-rio-de-janeiro-posto-6",
+  "name": "Copacabana beach, Rio de Janeiro: Posto 6",
+  "country": "BR",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "A9Ztonz1Lgs",
+  "channel": "Homes in Rio",
+  "watching": "60 watching",
+  "source": "https://www.youtube.com/watch?v=A9Ztonz1Lgs"
+ },
+ {
+  "id": "copacabana-beach-panorama-rio-de-janeiro",
+  "name": "Copacabana beach panorama, Rio de Janeiro",
+  "country": "BR",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "Bz9Hkrk1NcY",
+  "channel": "Homes in Rio",
+  "watching": "21 watching",
+  "source": "https://www.youtube.com/watch?v=Bz9Hkrk1NcY"
  },
  {
   "id": "hogs-breath-mini-bar",
@@ -6005,6 +6196,18 @@
   "channel": "NetcamViewer Live Webcams",
   "watching": "8 watching",
   "source": "https://www.youtube.com/watch?v=GvPyyntKyCY"
+ },
+ {
+  "id": "steamboat-resort-champagne-powder-snow-c",
+  "name": "Steamboat Resort: Champagne Powder snow cam",
+  "country": "US",
+  "state": "Colorado",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "Vz_BJ5NJOM0",
+  "channel": "Steamboat Resort",
+  "watching": "13 watching",
+  "source": "https://www.youtube.com/watch?v=Vz_BJ5NJOM0"
  },
  {
   "id": "playa-del-albir",
@@ -7089,6 +7292,18 @@
   "source": "https://www.youtube.com/watch?v=i70LOfyh1M4"
  },
  {
+  "id": "arizona-snowbowl-the-arizona-gondola",
+  "name": "Arizona Snowbowl: the Arizona Gondola",
+  "country": "US",
+  "state": "Arizona",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "PF7oFF3_qTE",
+  "channel": "Arizona Snowbowl",
+  "watching": "29 watching",
+  "source": "https://www.youtube.com/watch?v=PF7oFF3_qTE"
+ },
+ {
   "id": "toronto-railcam-go-train-via-rail-amtrak",
   "name": "Toronto Railcam • GO Train, VIA Rail & Amtrak Tracker",
   "country": "CA",
@@ -7414,10 +7629,10 @@
   "state": "Tennessee",
   "category": "city",
   "type": "youtube",
-  "videoId": "ICva1RPK6Do",
+  "videoId": "viULePW19AE",
   "channel": "On Broadway (Nashville, Tennessee)",
   "watching": "4 watching",
-  "source": "https://www.youtube.com/watch?v=ICva1RPK6Do"
+  "source": "https://www.youtube.com/watch?v=viULePW19AE"
  },
  {
   "id": "nashville-sunset-horizon-view-from-downt",
@@ -7441,6 +7656,17 @@
   "channel": "Min y Don  Llandudno",
   "watching": "8 watching",
   "source": "https://www.youtube.com/watch?v=FYbq4BLr0yA"
+ },
+ {
+  "id": "henflix-live-hen-yard-hungary",
+  "name": "Henflix: live hen yard, Hungary",
+  "country": "HU",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "ou5RzurOc-w",
+  "channel": "HENFLIX - Élő tyúkudvar",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=ou5RzurOc-w"
  },
  {
   "id": "pacific-sands-beach-resort-cox-bay",
@@ -7556,6 +7782,18 @@
   "source": "https://www.youtube.com/watch?v=UKtfCDXhCq0"
  },
  {
+  "id": "deer-valley-resort-silver-lake-lodge",
+  "name": "Deer Valley Resort: Silver Lake Lodge",
+  "country": "US",
+  "state": "Utah",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "uE_ent5rC3Y",
+  "channel": "Deer Valley Resort",
+  "watching": "10 watching",
+  "source": "https://www.youtube.com/watch?v=uE_ent5rC3Y"
+ },
+ {
   "id": "terminal-nes-ameland",
   "name": "Terminal Nes - Ameland",
   "country": "NL",
@@ -7602,6 +7840,18 @@
   "source": "https://www.youtube.com/watch?v=A4wafwRprew"
  },
  {
+  "id": "brighton-resort-utah-molly-greens-view",
+  "name": "Brighton Resort, Utah: Molly Greens view",
+  "country": "US",
+  "state": "Utah",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "uZ24vqOWEkQ",
+  "channel": "Brighton Resort",
+  "watching": "36 watching",
+  "source": "https://www.youtube.com/watch?v=uZ24vqOWEkQ"
+ },
+ {
   "id": "vanaf-de-nederlandse-kust-egmond-aan-zee",
   "name": "Vanaf de Nederlandse kust – Egmond aan Zee",
   "country": "NL",
@@ -7622,6 +7872,17 @@
   "channel": "Town of Collingwood",
   "watching": "6 watching",
   "source": "https://www.youtube.com/watch?v=EPKWu223XEg"
+ },
+ {
+  "id": "levi-village-from-the-slope-lapland",
+  "name": "Levi village from the slope, Lapland",
+  "country": "FI",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "GaYNcjehYmY",
+  "channel": "Hotel_LeviPanorama",
+  "watching": "58 watching",
+  "source": "https://www.youtube.com/watch?v=GaYNcjehYmY"
  },
  {
   "id": "lawai-beach-resort",
@@ -7747,6 +8008,18 @@
   "channel": "Sunburst Winter Sports Park",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=zZ1Nn2CuCzY"
+ },
+ {
+  "id": "loon-mountain-resort-octagon-base-area",
+  "name": "Loon Mountain Resort: Octagon base area",
+  "country": "US",
+  "state": "New Hampshire",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "2CvA9SJAEYM",
+  "channel": "Loon Mountain Resort",
+  "watching": "6 watching",
+  "source": "https://www.youtube.com/watch?v=2CvA9SJAEYM"
  },
  {
   "id": "the-royal-haciendas-phase-1",
@@ -7927,6 +8200,17 @@
   "source": "https://www.youtube.com/watch?v=1MVB3fgg7kg"
  },
  {
+  "id": "casa-sissy-an-italian-couple-at-home-24-",
+  "name": "Casa Sissy: an Italian couple at home, 24/7",
+  "country": "IT",
+  "category": "other",
+  "type": "youtube",
+  "videoId": "TCURT7Vs5UY",
+  "channel": "Casa Sissy",
+  "watching": "10 watching",
+  "source": "https://www.youtube.com/watch?v=TCURT7Vs5UY"
+ },
+ {
   "id": "mke-river-milwaukee-wisconsin",
   "name": "MKE River - Milwaukee, Wisconsin",
   "country": "US",
@@ -7960,6 +8244,17 @@
   "channel": "Palisades Tahoe",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=f6utX07SR7s"
+ },
+ {
+  "id": "berlin-stra-e-des-17-juni-and-the-skylin",
+  "name": "Berlin: Straße des 17. Juni and the skyline",
+  "country": "DE",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "a6k2evUSFOU",
+  "channel": "Günther Kohlbecker",
+  "watching": "9 watching",
+  "source": "https://www.youtube.com/watch?v=a6k2evUSFOU"
  },
  {
   "id": "midway-atoll-nwr-wildlife-camera",
@@ -8231,6 +8526,18 @@
   "source": "https://www.youtube.com/watch?v=dAHJivjQHlU"
  },
  {
+  "id": "strawberry-general-store-highway-108-cal",
+  "name": "Strawberry General Store, Highway 108, California",
+  "country": "US",
+  "state": "California",
+  "category": "mountain",
+  "type": "youtube",
+  "videoId": "q6qjQWJETVY",
+  "channel": "Strawberry General Store",
+  "watching": "1,502 watching",
+  "source": "https://www.youtube.com/watch?v=q6qjQWJETVY"
+ },
+ {
   "id": "guinea-pigs-at-home-japan",
   "name": "Guinea pigs at home, Japan",
   "country": "JP",
@@ -8251,6 +8558,17 @@
   "channel": "Ausable Freshwater Center",
   "watching": "8 watching",
   "source": "https://www.youtube.com/watch?v=jB4Iwn2GJS4"
+ },
+ {
+  "id": "budapest-zoo-seal-pool",
+  "name": "Budapest Zoo: seal pool",
+  "country": "HU",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "ZXwT563tbf4",
+  "channel": "Budapesti Állatkert",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=ZXwT563tbf4"
  },
  {
   "id": "llatkert-budapest-sz-v-ben-elef-nt-kifut",
@@ -8319,6 +8637,28 @@
   "channel": "COWhiteRock",
   "watching": "27 watching",
   "source": "https://www.youtube.com/watch?v=4MK3E9EWDSY"
+ },
+ {
+  "id": "jm-kalix-store-davao-city",
+  "name": "JM-Kalix store, Davao City",
+  "country": "PH",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "uE3rTdBkfQQ",
+  "channel": "    MULDERS-CHANNEL 🇬🇧 24 ",
+  "watching": "61 watching",
+  "source": "https://www.youtube.com/watch?v=uE3rTdBkfQQ"
+ },
+ {
+  "id": "elves-village-levi-lapland",
+  "name": "Elves Village, Levi, Lapland",
+  "country": "FI",
+  "category": "other",
+  "type": "youtube",
+  "videoId": "EmoTKMm5sDI",
+  "channel": "Hullu Poro & Elves Village",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=EmoTKMm5sDI"
  },
  {
   "id": "ashdod-ashdod",
@@ -8519,10 +8859,10 @@
   "country": "CA",
   "category": "ski",
   "type": "youtube",
-  "videoId": "HPnmUO0Y6TA",
+  "videoId": "Yq-WhJgzrzs",
   "channel": "Cypress Mountain",
   "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=HPnmUO0Y6TA"
+  "source": "https://www.youtube.com/watch?v=Yq-WhJgzrzs"
  },
  {
   "id": "heron-point",
@@ -8546,6 +8886,17 @@
   "channel": "Marine Biological Laboratory",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=moLxu7LGuKk"
+ },
+ {
+  "id": "toronto-cn-tower-and-the-gardiner-expres",
+  "name": "Toronto: CN Tower and the Gardiner Expressway",
+  "country": "CA",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "0r5sNl5MTj8",
+  "channel": "TorontoCNTowerLive",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=0r5sNl5MTj8"
  },
  {
   "id": "range-lava-mountain-wy",
@@ -8721,6 +9072,28 @@
   "source": "https://www.youtube.com/watch?v=PdudbIiVIKQ"
  },
  {
+  "id": "hakuba-village-nodaira",
+  "name": "Hakuba village: Nodaira",
+  "country": "JP",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "YeaSn08yzdA",
+  "channel": "白馬村ライブチャンネル",
+  "watching": "21 watching",
+  "source": "https://www.youtube.com/watch?v=YeaSn08yzdA"
+ },
+ {
+  "id": "hakuba47-ski-area",
+  "name": "Hakuba47 ski area",
+  "country": "JP",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "nzJj0EZxMqg",
+  "channel": "白馬村ライブチャンネル",
+  "watching": "6 watching",
+  "source": "https://www.youtube.com/watch?v=nzJj0EZxMqg"
+ },
+ {
   "id": "kauai-beach",
   "name": "Kauai Beach",
   "country": "US",
@@ -8742,6 +9115,18 @@
   "channel": "Castlepoint Lighthouse",
   "watching": "6 watching",
   "source": "https://www.youtube.com/watch?v=t0nYqriNf-w"
+ },
+ {
+  "id": "stein-eriksen-lodge-ski-cam-deer-valley",
+  "name": "Stein Eriksen Lodge ski cam, Deer Valley",
+  "country": "US",
+  "state": "Utah",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "Y2VfyLoTO0c",
+  "channel": "Stein Eriksen Lodge",
+  "watching": "22 watching",
+  "source": "https://www.youtube.com/watch?v=Y2VfyLoTO0c"
  },
  {
   "id": "denver-city-camera",
@@ -8810,6 +9195,17 @@
   "channel": "Explore Wolf & Bison Cams: North American Wildlife",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=WjxG5mHc3kg"
+ },
+ {
+  "id": "niseko-tokyu-grand-hirafu-mountain-cente",
+  "name": "Niseko Tokyu Grand Hirafu: Mountain Center",
+  "country": "JP",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "taDZzy8yMTw",
+  "channel": "Niseko Tokyu Grand HIRAFU",
+  "watching": "5 watching",
+  "source": "https://www.youtube.com/watch?v=taDZzy8yMTw"
  },
  {
   "id": "concecam-concepci-n-centro-chile-c-mara-",
@@ -8914,6 +9310,17 @@
   "source": "https://www.youtube.com/watch?v=Z0vgzGyldcQ"
  },
  {
+  "id": "gudauri-ski-resort-georgia-vitamin-cafe",
+  "name": "Gudauri ski resort, Georgia: Vitamin Cafe",
+  "country": "GE",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "vBVWcSjPAZM",
+  "channel": "ვიტამინი კაფე",
+  "watching": "5 watching",
+  "source": "https://www.youtube.com/watch?v=vBVWcSjPAZM"
+ },
+ {
   "id": "mystery-peak",
   "name": "Mystery Peak",
   "country": "CA",
@@ -8979,6 +9386,17 @@
   "channel": "Barn Owl Live",
   "watching": "8 watching",
   "source": "https://www.youtube.com/watch?v=Y_Mkegk-K4E"
+ },
+ {
+  "id": "wickaninnish-inn-north-chesterman-beach-",
+  "name": "Wickaninnish Inn: North Chesterman Beach, Tofino",
+  "country": "CA",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "mipOAPioCQg",
+  "channel": "Wickaninnish Inn",
+  "watching": "10 watching",
+  "source": "https://www.youtube.com/watch?v=mipOAPioCQg"
  },
  {
   "id": "rhein-bei-rees-rheinaufw-rts-richtung-we",
@@ -9543,6 +9961,17 @@
   "source": "https://www.youtube.com/watch?v=VAS9A0LRGHA"
  },
  {
+  "id": "niseko-annupuri-international-ski-area",
+  "name": "Niseko Annupuri International Ski Area",
+  "country": "JP",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "z4xJYd7931A",
+  "channel": "ニセコアンヌプリ国際スキー場",
+  "watching": "22 watching",
+  "source": "https://www.youtube.com/watch?v=z4xJYd7931A"
+ },
+ {
   "id": "dominican-republic",
   "name": "Dominican Republic",
   "country": "CB",
@@ -9574,6 +10003,17 @@
   "channel": "Webcams de México TV / Canal 7",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=i1_y735Rowg"
+ },
+ {
+  "id": "pszczyna-market-square",
+  "name": "Pszczyna market square",
+  "country": "PL",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "GakUUW9Anpo",
+  "channel": "Rynek Pszczyna",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=GakUUW9Anpo"
  },
  {
   "id": "patitiri-port-alonissos-portcam",
@@ -10021,6 +10461,17 @@
   "source": "https://www.youtube.com/watch?v=wMsY4Sj9ljg"
  },
  {
+  "id": "stork-nest-frankenberg",
+  "name": "Stork nest, Frankenberg",
+  "country": "DE",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "cjfdjdvpvwY",
+  "channel": "Storchennest Frankenberg",
+  "watching": "140 watching",
+  "source": "https://www.youtube.com/watch?v=cjfdjdvpvwY"
+ },
+ {
   "id": "kangerlussuaq-airport-west",
   "name": "Kangerlussuaq Airport West",
   "country": "GL",
@@ -10133,6 +10584,17 @@
   "channel": "Uist Forest Retreat",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=v1pTvV-4n2M"
+ },
+ {
+  "id": "bu-teni-kalinderu-ski-slope",
+  "name": "Bușteni: Kalinderu ski slope",
+  "country": "RO",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "TRNbQ-hsNws",
+  "channel": "AlpinExpert",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=TRNbQ-hsNws"
  },
  {
   "id": "moonshine-mountain-coaster-gatlinburg-ca",
@@ -10345,6 +10807,17 @@
   "source": "https://www.youtube.com/watch?v=cWixg_YYDCI"
  },
  {
+  "id": "christmas-market-hradec-kr-lov",
+  "name": "Christmas market, Hradec Králové",
+  "country": "CZ",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "tkLvwpkKzRU",
+  "channel": "hkfree org",
+  "watching": "7 watching",
+  "source": "https://www.youtube.com/watch?v=tkLvwpkKzRU"
+ },
+ {
   "id": "kp-nanfang-ao-nantian-temple-and-the-fir",
   "name": "KP , Nanfang'ao, Nantian Temple, and the First Fishing Port.",
   "country": "TW",
@@ -10433,6 +10906,28 @@
   "channel": "Apartment Anita",
   "watching": "8 watching",
   "source": "https://www.youtube.com/watch?v=CXA0U-3WSsY"
+ },
+ {
+  "id": "g-ttingen-old-town-hall-and-the-g-nselie",
+  "name": "Göttingen: Old Town Hall and the Gänseliesel",
+  "country": "DE",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "cfCKCrOyHmw",
+  "channel": "GöCam",
+  "watching": "4 watching",
+  "source": "https://www.youtube.com/watch?v=cfCKCrOyHmw"
+ },
+ {
+  "id": "east-beach-isle-of-berneray-outer-hebrid",
+  "name": "East Beach, Isle of Berneray, Outer Hebrides",
+  "country": "GB",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "Ahnfv5hZW4s",
+  "channel": "East Beach Berneray",
+  "watching": "16 watching",
+  "source": "https://www.youtube.com/watch?v=Ahnfv5hZW4s"
  },
  {
   "id": "henne-strand",
@@ -10593,6 +11088,17 @@
   "channel": "Port Everglades Traffic Cam",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=Lpm-C_Gz6yM"
+ },
+ {
+  "id": "hansaplatz-dortmund",
+  "name": "Hansaplatz, Dortmund",
+  "country": "DE",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "U8jWjP5yUJg",
+  "channel": "Webcam Hansaplatz | Dortmund | Germany",
+  "watching": "31 watching",
+  "source": "https://www.youtube.com/watch?v=U8jWjP5yUJg"
  },
  {
   "id": "hertrich-weather-tred-avon-river",
@@ -11289,6 +11795,17 @@
   "source": "https://www.youtube.com/watch?v=etCrL04QgsM"
  },
  {
+  "id": "tornio-city-webcam-lapland",
+  "name": "Tornio city webcam, Lapland",
+  "country": "FI",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "yqJBRmpOpnM",
+  "channel": "Tornion kaupunki",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=yqJBRmpOpnM"
+ },
+ {
   "id": "barban",
   "name": "Barban",
   "country": "HR",
@@ -11298,6 +11815,29 @@
   "channel": "Tehnoline Telekom",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=1CYRZ1IBGkM"
+ },
+ {
+  "id": "dodge-ridge-mountain-resort-base-area",
+  "name": "Dodge Ridge Mountain Resort: base area",
+  "country": "US",
+  "state": "California",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "cuMEPeePwjY",
+  "channel": "Dodge Ridge Mountain Resort",
+  "watching": "6 watching",
+  "source": "https://www.youtube.com/watch?v=cuMEPeePwjY"
+ },
+ {
+  "id": "saariselk-ski-track-lapland",
+  "name": "Saariselkä ski track, Lapland",
+  "country": "FI",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "dmGI0CZqD_c",
+  "channel": "Lapland North Destinations",
+  "watching": "7 watching",
+  "source": "https://www.youtube.com/watch?v=dmGI0CZqD_c"
  },
  {
   "id": "south-dakota-school-of-mines-and-technol",
@@ -11482,6 +12022,17 @@
   "source": "https://www.youtube.com/watch?v=nT8aBQx8OS4"
  },
  {
+  "id": "kazimierz-dolny-market-square",
+  "name": "Kazimierz Dolny market square",
+  "country": "PL",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "4BQw6n_WVGY",
+  "channel": "Kazimierz Dolny",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=4BQw6n_WVGY"
+ },
+ {
   "id": "railcam-savona",
   "name": "RailCam Savona",
   "country": "GB",
@@ -11491,6 +12042,17 @@
   "channel": "LiguriaLiveRail",
   "watching": "22 watching",
   "source": "https://www.youtube.com/watch?v=f-wk15eTt3M"
+ },
+ {
+  "id": "hakuba-tokyu-hotel-the-northern-alps",
+  "name": "Hakuba Tokyu Hotel: the Northern Alps",
+  "country": "JP",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "LntyJbsekPk",
+  "channel": "【公式】白馬東急ホテル",
+  "watching": "108 watching",
+  "source": "https://www.youtube.com/watch?v=LntyJbsekPk"
  },
  {
   "id": "paradise-pond-spillway-view",
@@ -11616,17 +12178,6 @@
   "channel": "Park Rapids Downtown Business Association",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=-nNZbh3gClk"
- },
- {
-  "id": "gwanghwamun-boulevard-seoul-korea-i",
-  "name": "Gwanghwamun Boulevard, Seoul, Korea I",
-  "country": "KR",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "536M1XZGzIs",
-  "channel": "GiGAeyesliveTV City View",
-  "watching": "3 watching",
-  "source": "https://www.youtube.com/watch?v=536M1XZGzIs"
  },
  {
   "id": "inner-port-nuuk",
@@ -12023,6 +12574,17 @@
   "channel": "Greenland Airports Live: East",
   "watching": "3 watching",
   "source": "https://www.youtube.com/watch?v=-CiEDUcipJw"
+ },
+ {
+  "id": "ounasvaara-ski-resort-rovaniemi",
+  "name": "Ounasvaara Ski Resort, Rovaniemi",
+  "country": "FI",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "w3Yr8Z2GDHY",
+  "channel": "Ounasvaara Ski Resort",
+  "watching": "5 watching",
+  "source": "https://www.youtube.com/watch?v=w3Yr8Z2GDHY"
  },
  {
   "id": "rathaus-bad-langensalza",
@@ -12586,6 +13148,28 @@
   "source": "https://www.youtube.com/watch?v=0WFM7jM_Ysg"
  },
  {
+  "id": "hakuba-goryu-alps-daira",
+  "name": "Hakuba Goryu: Alps-daira",
+  "country": "JP",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "AiUwJwGAXn4",
+  "channel": "株式会社五竜_2",
+  "watching": "7 watching",
+  "source": "https://www.youtube.com/watch?v=AiUwJwGAXn4"
+ },
+ {
+  "id": "semmering-hirschenkogel-valley-station",
+  "name": "Semmering Hirschenkogel: valley station",
+  "country": "AT",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "3uanx6n7LhQ",
+  "channel": "Semmering Hirschenkogel",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=3uanx6n7LhQ"
+ },
+ {
   "id": "webkamera-mehamn-net",
   "name": "Webkamera, Mehamn net",
   "country": "NO",
@@ -12630,6 +13214,18 @@
   "channel": "FLRC Construction",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=4iKDK9XNLp8"
+ },
+ {
+  "id": "smugglers-notch-resort-base-lodge",
+  "name": "Smugglers' Notch Resort: base lodge",
+  "country": "US",
+  "state": "Vermont",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "kTgqKDE1Sx8",
+  "channel": "Smugglers' Notch",
+  "watching": "9 watching",
+  "source": "https://www.youtube.com/watch?v=kTgqKDE1Sx8"
  },
  {
   "id": "maincam-sharky-s-beachfront-restaurant",
@@ -12720,6 +13316,17 @@
   "source": "https://www.youtube.com/watch?v=qn6yyQgeVXM"
  },
  {
+  "id": "piwniczna-zdr-j-market-square",
+  "name": "Piwniczna-Zdrój market square",
+  "country": "PL",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "GeGeBwc1tm4",
+  "channel": "Miasto i Gmina Piwniczna-Zdrój",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=GeGeBwc1tm4"
+ },
+ {
   "id": "bmc-pickleball-camera",
   "name": "BMC Pickleball Camera",
   "country": "US",
@@ -12740,6 +13347,17 @@
   "channel": "Norway Live - Kanal 2",
   "watching": "2 watching",
   "source": "https://www.youtube.com/watch?v=v-sOAF0rcZQ"
+ },
+ {
+  "id": "jena-market-square",
+  "name": "Jena market square",
+  "country": "DE",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "tk74GuL9RyE",
+  "channel": "Sebastian Reuter",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=tk74GuL9RyE"
  },
  {
   "id": "afton-wy-airport-kafo-north-view-rwy-16",
@@ -12818,6 +13436,28 @@
   "channel": "LA1H - Harstad",
   "watching": "2 watching",
   "source": "https://www.youtube.com/watch?v=xlepdTYU6G4"
+ },
+ {
+  "id": "lake-toya-hokkaido",
+  "name": "Lake Toya, Hokkaido",
+  "country": "JP",
+  "category": "nature",
+  "type": "youtube",
+  "videoId": "f25Mib6JY98",
+  "channel": "GeoView Toya",
+  "watching": "36 watching",
+  "source": "https://www.youtube.com/watch?v=f25Mib6JY98"
+ },
+ {
+  "id": "reindeer-cam-salla-wilderness-park-lapla",
+  "name": "Reindeer cam, Salla Wilderness Park, Lapland",
+  "country": "FI",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "gUn4H5HWtq0",
+  "channel": "Nature by Studio Helsinki",
+  "watching": "8 watching",
+  "source": "https://www.youtube.com/watch?v=gUn4H5HWtq0"
  },
  {
   "id": "webkamera-bratislava-vajnory-mal-karpaty",
@@ -13471,60 +14111,5 @@
   "channel": "TCS Live",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=ljRIiZitl3s"
- },
- {
-  "id": "inside-dodong-barber-shop-davao-city",
-  "name": "Inside Dodong Barber Shop, Davao City",
-  "country": "PH",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "0Kaji9GHl68",
-  "channel": "JazBaz Philippines",
-  "watching": "7 watching",
-  "source": "https://www.youtube.com/watch?v=0Kaji9GHl68"
- },
- {
-  "id": "inside-lyn-s-sisig-bbq-restaurant-davao-",
-  "name": "Inside Lyn's Sisig BBQ restaurant, Davao City",
-  "country": "PH",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "8V-N6xSL_X8",
-  "channel": "JazBaz Philippines",
-  "watching": "2 watching",
-  "source": "https://www.youtube.com/watch?v=8V-N6xSL_X8"
- },
- {
-  "id": "inside-agdao-public-market-davao-city",
-  "name": "Inside Agdao Public Market, Davao City",
-  "country": "PH",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "XKLjkY6t0_k",
-  "channel": "Maria Deseo - Philippines Live Webcam",
-  "watching": "3 watching",
-  "source": "https://www.youtube.com/watch?v=XKLjkY6t0_k"
- },
- {
-  "id": "casa-sissy-an-italian-couple-at-home-24-",
-  "name": "Casa Sissy: an Italian couple at home, 24/7",
-  "country": "IT",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "TCURT7Vs5UY",
-  "channel": "Casa Sissy",
-  "watching": "10 watching",
-  "source": "https://www.youtube.com/watch?v=TCURT7Vs5UY"
- },
- {
-  "id": "jm-kalix-store-davao-city",
-  "name": "JM-Kalix store, Davao City",
-  "country": "PH",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "uE3rTdBkfQQ",
-  "channel": "    MULDERS-CHANNEL 🇬🇧 24 ",
-  "watching": "61 watching",
-  "source": "https://www.youtube.com/watch?v=uE3rTdBkfQQ"
  }
 ]

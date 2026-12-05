@@ -1347,6 +1347,16 @@ const ARTICLES = [
       { id: 'muikku-kuopion-tori', why: 'The market square in Kuopio, Finland.' },
       { id: 'stary-s-cz-rynek-na-ywo-restauracja-mary', why: 'The market square of Stary Sącz, a small town in southern Poland.' },
       { id: 'leavenworth-washington-from-bavarian-lod', why: 'Another angle on Leavenworth, from one of its Bavarian-style lodges.' },
+      { vid: 'U8jWjP5yUJg', why: "Hansaplatz in Dortmund, the square where the city's Christmas market and its big tree stand each year." },
+      { vid: 'tkLvwpkKzRU', why: "The Christmas market in Hradec Králové, Czechia." },
+      { vid: 'cfCKCrOyHmw', why: "The old town hall of Göttingen and the Gänseliesel fountain, on the square where the Christmas market is held." },
+      { vid: 'tk74GuL9RyE', why: "The market square in Jena, Thuringia." },
+      { vid: 'GE8pXQJSHCo', why: "The Christkindl Markt in Grand Rapids, Michigan." },
+      { vid: 'qGLPHWxEfIM', why: "The Christmas trees at the South Dakota State Capitol in Pierre." },
+      { vid: 'gUn4H5HWtq0', why: "Reindeer at a wilderness park in Salla, Finnish Lapland." },
+      { vid: 'EmoTKMm5sDI', why: "The Elves Village at Levi in Lapland." },
+      { vid: 'GakUUW9Anpo', why: "The market square in Pszczyna, in southern Poland." },
+      { vid: '4BQw6n_WVGY', why: "The market square in Kazimierz Dolny, a small town on the Vistula in Poland." },
     ],
   },
   {
@@ -1376,6 +1386,13 @@ const ARTICLES = [
       { id: 'fremont-street-camera-2-brand-new-view-o', why: 'Fremont Street in downtown Las Vegas, which throws a street party every New Year’s Eve.' },
       { id: 'san-francisco-oakland-bay-bridge-camera', why: 'The Bay Bridge in San Francisco. The city’s fireworks are fired from barges off the waterfront nearby.' },
       { m: /Waikiki/i, why: 'Waikiki in Honolulu, one of the last big cities to reach midnight.' },
+      { vid: 'nu6NE55_X7A', tz: 'Asia/Tokyo', why: "Tokyo Tower, from the tower's own camera." },
+      { vid: 'a6k2evUSFOU', tz: 'Europe/Berlin', why: "Berlin, looking along Straße des 17. Juni, the avenue that runs to the Brandenburg Gate." },
+      { vid: 'WuBmLBuvKYA', tz: 'Atlantic/Reykjavik', why: "Reykjavík from the Perlan hill. Icelanders set off their own fireworks all over the city." },
+      { vid: 'A9Ztonz1Lgs', tz: 'America/Sao_Paulo', why: "Copacabana beach, where Rio de Janeiro gathers to see in the new year." },
+      { vid: 'XQ9MBlM0kCU', tz: 'America/Sao_Paulo', why: "The beachfront avenue in Balneário Camboriú, in southern Brazil." },
+      { vid: 'VXo0VqVcbK4', tz: 'America/New_York', why: "Times Square in New York, where the ball drops at midnight." },
+      { vid: '0r5sNl5MTj8', tz: 'America/Toronto', why: "Toronto and the CN Tower." },
     ],
   },
   {
@@ -1526,16 +1543,32 @@ const ARTICLES = [
     ],
   },
   {
-    slug: 'live-ski-resort-cams', title: 'Live ski-resort cams: who’s got snow right now',
-    metaTitle: 'Live ski-resort webcams — check the snow | Watch This Cam',
-    desc: 'Live mountain and ski-resort webcams — check the snow, the cloud and the conditions before you book or drive up. Alps, Rockies and more.',
-    lede: 'The season’s turning. Before you book a trip or drive up the hill, these mountain cameras show you exactly what’s falling — fresh powder, low cloud or bluebird sky.',
+    slug: 'live-ski-resort-cams', keepOrder: true, title: "Who has snow right now? Live cams from ski resorts around the world",
+    metaTitle: "Live ski resort webcams: check the snow before you go | Watch This Cam",
+    desc: "Live ski resort webcams from the Rockies, the Alps, Japan and Lapland. Check the snow, the cloud and the lift queues before you book or drive up.",
+    lede: "A snow report tells you what the resort wants you to hear. A camera shows you what is actually there. Have a look before you book a trip or drive up the hill.",
     picks: [
-      { m: /breckenridge/i, why: 'Breckenridge, Colorado — high in the Rockies, usually one of the first to open and the last to close.' },
-      { m: /tahoe/i, why: 'Lake Tahoe on the California–Nevada line — big terrain and a famously deep snowpack when the storms line up.' },
-      { m: /dolomit/i, why: 'The Italian Dolomites — pink-tinged limestone peaks and some of the most beautiful pistes in the Alps.' },
-      { m: /österreich|osterreich|austria|tyrol|kitzb/i, cat: 'ski', why: 'The Austrian Alps — classic ski country, villages tucked under the peaks and reliable winter snow.' },
-      { m: /zermatt|matterhorn/i, why: 'Zermatt, under the Matterhorn — one of the most recognisable mountains on earth, and skiing most of the year.' },
+      { m: /breckenridge/i, why: "Breckenridge, Colorado, high in the Rockies." },
+      { vid: 'Vz_BJ5NJOM0', why: "Steamboat's snow cam in Colorado. The resort trademarked the name Champagne Powder for its snow." },
+      { vid: 'uZ24vqOWEkQ', why: "Brighton, in the Wasatch mountains above Salt Lake City." },
+      { vid: 'uE_ent5rC3Y', why: "Silver Lake Lodge at Deer Valley, Utah, one of the few resorts that is still for skiers only." },
+      { vid: 'PF7oFF3_qTE', why: "Yes, Arizona. Snowbowl is on the San Francisco Peaks above Flagstaff." },
+      { m: /tahoe/i, why: "Lake Tahoe, on the California and Nevada line." },
+      { vid: 'cuMEPeePwjY', why: "Dodge Ridge, in California's Sierra Nevada." },
+      { vid: 'q6qjQWJETVY', why: "Not a resort: the general store at Strawberry on Highway 108 in the Sierra Nevada. People watch it to see how much snow has landed." },
+      { vid: 'kTgqKDE1Sx8', why: "The base lodge at Smugglers' Notch in Vermont." },
+      { vid: '2CvA9SJAEYM', why: "The base area at Loon Mountain in New Hampshire." },
+      { vid: 'XWycI9JgAwU', why: "Sunshine Village, high above Banff in the Canadian Rockies." },
+      { m: /zermatt|matterhorn/i, why: "Zermatt, under the Matterhorn." },
+      { m: /dolomit/i, why: "The Italian Dolomites." },
+      { m: /österreich|osterreich|austria|tyrol|kitzb/i, cat: 'ski', why: "The Austrian Alps." },
+      { vid: '3uanx6n7LhQ', why: "Semmering in Lower Austria, about an hour from Vienna." },
+      { vid: 'vBVWcSjPAZM', why: "Gudauri, in the Greater Caucasus in Georgia, seen from a cafe on the slopes." },
+      { vid: 'TRNbQ-hsNws', why: "The Kalinderu slope at Bușteni, in Romania's Prahova valley." },
+      { vid: 'GaYNcjehYmY', why: "Levi in Finnish Lapland, from a hotel on the slope." },
+      { vid: 'w3Yr8Z2GDHY', why: "Ounasvaara, the ski hill of Rovaniemi on the Arctic Circle." },
+      { vid: 'z4xJYd7931A', why: "Niseko, on Hokkaido, known for the amount of powder snow it gets." },
+      { vid: 'nzJj0EZxMqg', why: "Hakuba, in the Japanese Alps, which held events at the 1998 Nagano Winter Olympics." },
     ],
   },
   {
@@ -1830,6 +1863,9 @@ const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-
   // cams taken off the site for cause (research/removed.json): Pages can serve a removed page from cache for up to a week, a redirect stops that at once
   let removed = []; try { removed = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'removed.json'))).ids || []; } catch (e) {}
   for (const id of removed) if (!cams.some(c => c.id === id)) lines.unshift(`/cam/${id} /browse 301`, `/cam/${id}.html /browse 301`, `/embed/${id} /browse 301`, `/embed/${id}.html /browse 301`);
+  // list pages that used to exist and no longer have enough cams: old address -> the next best page (only if it is really gone)
+  const GONE_HUBS = { '/city/jackson-hole': '/state/wyoming', '/place/south-korea': '/browse', '/city/seoul': '/browse' };
+  for (const [from, to] of Object.entries(GONE_HUBS)) if (!fs.existsSync(path.join(DIST, from.slice(1) + '.html'))) lines.push(`${from} ${to} 301`, `${from}.html ${to} 301`);
   // cams whose stream died (research/gone.json, kept by merge.js): send the old address to that country's page
   let gone = {}; try { gone = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'gone.json'))); } catch (e) {}
   const liveIds = new Set(cams.map(c => c.id)), handled = new Set(removed);

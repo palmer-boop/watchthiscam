@@ -61,10 +61,6 @@
   "note": "webcamsydney-1-of-harbour",
   "category": "harbour"
  },
- "ICva1RPK6Do": {
-  "note": "nashville-lower-broadway",
-  "category": "city"
- },
  "desWJcxK0xw": {
   "note": "tehachapi-train-cams-at-gardner-realty-i",
   "country": "US",
@@ -436,11 +432,6 @@
  "jtLh8BdmHUU": {
   "note": "hotel-east-west-basel",
   "country": "CH"
- },
- "HPnmUO0Y6TA": {
-  "note": "lions-chair",
-  "country": "CA",
-  "category": "ski"
  },
  "moLxu7LGuKk": {
   "note": "mbl-eel-pond",
@@ -1358,5 +1349,351 @@
   "name": "JM-Kalix store, Davao City",
   "country": "PH",
   "category": "city"
+ },
+ "uZ24vqOWEkQ": {
+  "note": "Brighton Resort, Utah: Molly Greens view",
+  "name": "Brighton Resort, Utah: Molly Greens view",
+  "country": "US",
+  "category": "ski",
+  "state": "Utah"
+ },
+ "PF7oFF3_qTE": {
+  "note": "Arizona Snowbowl: the Arizona Gondola",
+  "name": "Arizona Snowbowl: the Arizona Gondola",
+  "country": "US",
+  "category": "ski",
+  "state": "Arizona"
+ },
+ "Y2VfyLoTO0c": {
+  "note": "Stein Eriksen Lodge ski cam, Deer Valley",
+  "name": "Stein Eriksen Lodge ski cam, Deer Valley",
+  "country": "US",
+  "category": "ski",
+  "state": "Utah"
+ },
+ "uE_ent5rC3Y": {
+  "note": "Deer Valley Resort: Silver Lake Lodge",
+  "name": "Deer Valley Resort: Silver Lake Lodge",
+  "country": "US",
+  "category": "ski",
+  "state": "Utah"
+ },
+ "Vz_BJ5NJOM0": {
+  "note": "Steamboat Resort: Champagne Powder snow cam",
+  "name": "Steamboat Resort: Champagne Powder snow cam",
+  "country": "US",
+  "category": "ski",
+  "state": "Colorado"
+ },
+ "kTgqKDE1Sx8": {
+  "note": "Smugglers' Notch Resort: base lodge",
+  "name": "Smugglers' Notch Resort: base lodge",
+  "country": "US",
+  "category": "ski",
+  "state": "Vermont"
+ },
+ "2CvA9SJAEYM": {
+  "note": "Loon Mountain Resort: Octagon base area",
+  "name": "Loon Mountain Resort: Octagon base area",
+  "country": "US",
+  "category": "ski",
+  "state": "New Hampshire"
+ },
+ "cuMEPeePwjY": {
+  "note": "Dodge Ridge Mountain Resort: base area",
+  "name": "Dodge Ridge Mountain Resort: base area",
+  "country": "US",
+  "category": "ski",
+  "state": "California"
+ },
+ "XWycI9JgAwU": {
+  "note": "Banff Sunshine Village: Standish and Strawberry",
+  "name": "Banff Sunshine Village: Standish and Strawberry",
+  "country": "CA",
+  "category": "ski"
+ },
+ "q6qjQWJETVY": {
+  "note": "Strawberry General Store, Highway 108, California",
+  "name": "Strawberry General Store, Highway 108, California",
+  "country": "US",
+  "category": "mountain",
+  "state": "California"
+ },
+ "LntyJbsekPk": {
+  "note": "Hakuba Tokyu Hotel: the Northern Alps",
+  "name": "Hakuba Tokyu Hotel: the Northern Alps",
+  "country": "JP",
+  "category": "ski"
+ },
+ "YeaSn08yzdA": {
+  "note": "Hakuba village: Nodaira",
+  "name": "Hakuba village: Nodaira",
+  "country": "JP",
+  "category": "ski"
+ },
+ "nzJj0EZxMqg": {
+  "note": "Hakuba47 ski area",
+  "name": "Hakuba47 ski area",
+  "country": "JP",
+  "category": "ski"
+ },
+ "AiUwJwGAXn4": {
+  "note": "Hakuba Goryu: Alps-daira",
+  "name": "Hakuba Goryu: Alps-daira",
+  "country": "JP",
+  "category": "ski"
+ },
+ "z4xJYd7931A": {
+  "note": "Niseko Annupuri International Ski Area",
+  "name": "Niseko Annupuri International Ski Area",
+  "country": "JP",
+  "category": "ski"
+ },
+ "taDZzy8yMTw": {
+  "note": "Niseko Tokyu Grand Hirafu: Mountain Center",
+  "name": "Niseko Tokyu Grand Hirafu: Mountain Center",
+  "country": "JP",
+  "category": "ski"
+ },
+ "rWO9PXZwahM": {
+  "note": "Tateyama Murodo, Northern Alps, Toyama",
+  "name": "Tateyama Murodo, Northern Alps, Toyama",
+  "country": "JP",
+  "category": "mountain"
+ },
+ "f25Mib6JY98": {
+  "note": "Lake Toya, Hokkaido",
+  "name": "Lake Toya, Hokkaido",
+  "country": "JP",
+  "category": "nature"
+ },
+ "GaYNcjehYmY": {
+  "note": "Levi village from the slope, Lapland",
+  "name": "Levi village from the slope, Lapland",
+  "country": "FI",
+  "category": "ski"
+ },
+ "w3Yr8Z2GDHY": {
+  "note": "Ounasvaara Ski Resort, Rovaniemi",
+  "name": "Ounasvaara Ski Resort, Rovaniemi",
+  "country": "FI",
+  "category": "ski"
+ },
+ "dmGI0CZqD_c": {
+  "note": "Saariselkä ski track, Lapland",
+  "name": "Saariselkä ski track, Lapland",
+  "country": "FI",
+  "category": "ski"
+ },
+ "vBVWcSjPAZM": {
+  "note": "Gudauri ski resort, Georgia: Vitamin Cafe",
+  "name": "Gudauri ski resort, Georgia: Vitamin Cafe",
+  "country": "GE",
+  "category": "ski"
+ },
+ "3uanx6n7LhQ": {
+  "note": "Semmering Hirschenkogel: valley station",
+  "name": "Semmering Hirschenkogel: valley station",
+  "country": "AT",
+  "category": "ski"
+ },
+ "TRNbQ-hsNws": {
+  "note": "Bușteni: Kalinderu ski slope",
+  "name": "Bușteni: Kalinderu ski slope",
+  "country": "RO",
+  "category": "ski"
+ },
+ "mipOAPioCQg": {
+  "note": "Wickaninnish Inn: North Chesterman Beach, Tofino",
+  "name": "Wickaninnish Inn: North Chesterman Beach, Tofino",
+  "country": "CA",
+  "category": "beach"
+ },
+ "cjfdjdvpvwY": {
+  "note": "Stork nest, Frankenberg",
+  "name": "Stork nest, Frankenberg",
+  "country": "DE",
+  "category": "wildlife"
+ },
+ "U8jWjP5yUJg": {
+  "note": "Hansaplatz, Dortmund",
+  "name": "Hansaplatz, Dortmund",
+  "country": "DE",
+  "category": "city"
+ },
+ "tkLvwpkKzRU": {
+  "note": "Christmas market, Hradec Králové",
+  "name": "Christmas market, Hradec Králové",
+  "country": "CZ",
+  "category": "city"
+ },
+ "cfCKCrOyHmw": {
+  "note": "Göttingen: Old Town Hall and the Gänseliesel",
+  "name": "Göttingen: Old Town Hall and the Gänseliesel",
+  "country": "DE",
+  "category": "city"
+ },
+ "tk74GuL9RyE": {
+  "note": "Jena market square",
+  "name": "Jena market square",
+  "country": "DE",
+  "category": "city"
+ },
+ "qGLPHWxEfIM": {
+  "note": "Christmas trees at the South Dakota Capitol",
+  "name": "Christmas trees at the South Dakota Capitol",
+  "country": "US",
+  "category": "landmark",
+  "state": "South Dakota"
+ },
+ "GE8pXQJSHCo": {
+  "note": "Grand Rapids Christkindl Markt, Michigan",
+  "name": "Grand Rapids Christkindl Markt, Michigan",
+  "country": "US",
+  "category": "city",
+  "state": "Michigan"
+ },
+ "GakUUW9Anpo": {
+  "note": "Pszczyna market square",
+  "name": "Pszczyna market square",
+  "country": "PL",
+  "category": "city"
+ },
+ "4BQw6n_WVGY": {
+  "note": "Kazimierz Dolny market square",
+  "name": "Kazimierz Dolny market square",
+  "country": "PL",
+  "category": "city"
+ },
+ "ACS8lybLukI": {
+  "note": "Ostrów Wielkopolski market square",
+  "name": "Ostrów Wielkopolski market square",
+  "country": "PL",
+  "category": "city"
+ },
+ "GeGeBwc1tm4": {
+  "note": "Piwniczna-Zdrój market square",
+  "name": "Piwniczna-Zdrój market square",
+  "country": "PL",
+  "category": "city"
+ },
+ "Dr5zebXpO-M": {
+  "note": "Stork nest, Bad Salzungen, Thuringia",
+  "name": "Stork nest, Bad Salzungen, Thuringia",
+  "country": "DE",
+  "category": "wildlife"
+ },
+ "ou5RzurOc-w": {
+  "note": "Henflix: live hen yard, Hungary",
+  "name": "Henflix: live hen yard, Hungary",
+  "country": "HU",
+  "category": "wildlife"
+ },
+ "ZXwT563tbf4": {
+  "note": "Budapest Zoo: seal pool",
+  "name": "Budapest Zoo: seal pool",
+  "country": "HU",
+  "category": "wildlife"
+ },
+ "Ahnfv5hZW4s": {
+  "note": "East Beach, Isle of Berneray, Outer Hebrides",
+  "name": "East Beach, Isle of Berneray, Outer Hebrides",
+  "country": "GB",
+  "category": "beach"
+ },
+ "gUn4H5HWtq0": {
+  "note": "Reindeer cam, Salla Wilderness Park, Lapland",
+  "name": "Reindeer cam, Salla Wilderness Park, Lapland",
+  "country": "FI",
+  "category": "wildlife"
+ },
+ "EmoTKMm5sDI": {
+  "note": "Elves Village, Levi, Lapland",
+  "name": "Elves Village, Levi, Lapland",
+  "country": "FI",
+  "category": "other"
+ },
+ "yqJBRmpOpnM": {
+  "note": "Tornio city webcam, Lapland",
+  "name": "Tornio city webcam, Lapland",
+  "country": "FI",
+  "category": "city"
+ },
+ "VXo0VqVcbK4": {
+  "note": "Times Square, New York: 1560 Broadway view",
+  "name": "Times Square, New York: 1560 Broadway view",
+  "country": "US",
+  "category": "city",
+  "state": "New York"
+ },
+ "pv-2pVViNwc": {
+  "note": "Times Square, New York: Duffy Square",
+  "name": "Times Square, New York: Duffy Square",
+  "country": "US",
+  "category": "city",
+  "state": "New York"
+ },
+ "A9Ztonz1Lgs": {
+  "note": "Copacabana beach, Rio de Janeiro: Posto 6",
+  "name": "Copacabana beach, Rio de Janeiro: Posto 6",
+  "country": "BR",
+  "category": "beach"
+ },
+ "Bz9Hkrk1NcY": {
+  "note": "Copacabana beach panorama, Rio de Janeiro",
+  "name": "Copacabana beach panorama, Rio de Janeiro",
+  "country": "BR",
+  "category": "beach"
+ },
+ "XQ9MBlM0kCU": {
+  "note": "Balneário Camboriú: Avenida Atlântica",
+  "name": "Balneário Camboriú: Avenida Atlântica",
+  "country": "BR",
+  "category": "beach"
+ },
+ "nu6NE55_X7A": {
+  "note": "Tokyo Tower live camera",
+  "name": "Tokyo Tower live camera",
+  "country": "JP",
+  "category": "landmark"
+ },
+ "ZN4gh5IOowM": {
+  "note": "Tokyo Station, Marunouchi side",
+  "name": "Tokyo Station, Marunouchi side",
+  "country": "JP",
+  "category": "city"
+ },
+ "a6k2evUSFOU": {
+  "note": "Berlin: Straße des 17. Juni and the skyline",
+  "name": "Berlin: Straße des 17. Juni and the skyline",
+  "country": "DE",
+  "category": "city"
+ },
+ "WuBmLBuvKYA": {
+  "note": "Reykjavík from Perlan",
+  "name": "Reykjavík from Perlan",
+  "country": "IS",
+  "category": "city"
+ },
+ "0r5sNl5MTj8": {
+  "note": "Toronto: CN Tower and the Gardiner Expressway",
+  "name": "Toronto: CN Tower and the Gardiner Expressway",
+  "country": "CA",
+  "category": "city"
+ },
+ "viULePW19AE": {
+  "note": "nashville-lower-broadway",
+  "category": "city"
+ },
+ "Yq-WhJgzrzs": {
+  "note": "lions-chair",
+  "country": "CA",
+  "category": "ski"
+ },
+ "eHL_FJOoVTE": {
+  "note": "grand-targhee-resort-plaza",
+  "country": "US",
+  "state": "Wyoming",
+  "category": "ski"
  }
 }
