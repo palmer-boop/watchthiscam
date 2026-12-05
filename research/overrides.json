@@ -1338,12 +1338,6 @@
   "country": "PH",
   "category": "other"
  },
- "XKLjkY6t0_k": {
-  "note": "Inside Agdao Public Market, Davao City",
-  "name": "Inside Agdao Public Market, Davao City",
-  "country": "PH",
-  "category": "city"
- },
  "uE3rTdBkfQQ": {
   "note": "JM-Kalix store, Davao City",
   "name": "JM-Kalix store, Davao City",
@@ -1695,5 +1689,11 @@
   "country": "US",
   "state": "Wyoming",
   "category": "ski"
+ },
+ "D71w1O34K5g": {
+  "note": "Inside Agdao Public Market, Davao City",
+  "name": "Inside Agdao Public Market, Davao City",
+  "country": "PH",
+  "category": "city"
  }
 }

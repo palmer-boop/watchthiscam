@@ -267,18 +267,6 @@
   "source": "https://www.youtube.com/watch?v=DHUnz4dyb54"
  },
  {
-  "id": "brooks-falls-katmai-national-park-alaska",
-  "name": "Brooks Falls - Katmai National Park, Alaska 2026",
-  "country": "US",
-  "state": "Alaska",
-  "category": "nature",
-  "type": "youtube",
-  "videoId": "J7ZrIDvqlic",
-  "channel": "Explore Live Nature Cams",
-  "watching": "821 watching",
-  "source": "https://www.youtube.com/watch?v=J7ZrIDvqlic"
- },
- {
   "id": "texarkana-arkansas-usa",
   "name": "Texarkana, Arkansas, USA",
   "country": "US",
@@ -575,18 +563,6 @@
   "channel": "Flightradar24",
   "watching": "31 watching",
   "source": "https://www.youtube.com/watch?v=iZRbml7fnXI"
- },
- {
-  "id": "lga-airport-laguardia-new-york",
-  "name": "LGA Airport • LaGuardia, New York",
-  "country": "US",
-  "state": "New York",
-  "category": "transport",
-  "type": "youtube",
-  "videoId": "T_QsY01tIK0",
-  "channel": "Flightradar24",
-  "watching": "14 watching",
-  "source": "https://www.youtube.com/watch?v=T_QsY01tIK0"
  },
  {
   "id": "las-vegas-airport-with-views-of-26r-26l",
@@ -1077,18 +1053,6 @@
   "channel": "Kitten Academy",
   "watching": "202 watching",
   "source": "https://www.youtube.com/watch?v=lSGLULlTZHk"
- },
- {
-  "id": "riffles-katmai-national-park-alaska",
-  "name": "Riffles - Katmai National Park, Alaska",
-  "country": "US",
-  "state": "Alaska",
-  "category": "nature",
-  "type": "youtube",
-  "videoId": "z7_GhJeFxQI",
-  "channel": "Explore Bears",
-  "watching": "183 watching",
-  "source": "https://www.youtube.com/watch?v=z7_GhJeFxQI"
  },
  {
   "id": "wetter-panorama-webcams-sterreich",
@@ -1642,17 +1606,6 @@
   "source": "https://www.youtube.com/watch?v=Ly-1wKKtO9E"
  },
  {
-  "id": "the-shack-fisherman-s-village-bophut",
-  "name": "The Shack Fisherman's Village Bophut",
-  "country": "TH",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "bbBGNNPu0rg",
-  "channel": "The Real Samui Webcam",
-  "watching": "12 watching",
-  "source": "https://www.youtube.com/watch?v=bbBGNNPu0rg"
- },
- {
   "id": "morgan-hill-santa-clara-valley-northern-",
   "name": "Morgan Hill - Santa Clara Valley - Northern California - Vie",
   "country": "US",
@@ -2079,10 +2032,10 @@
   "country": "DE",
   "category": "other",
   "type": "youtube",
-  "videoId": "p8ypHDdrJ6c",
+  "videoId": "-zdMdrXSpKw",
   "channel": "𝕾𝖙𝖞𝖑𝖊 𝕯𝖆𝖈𝖍 - 𝕬𝖚𝖘 𝕷𝖎𝖊𝖇𝖊 𝖟𝖚𝖒 𝕳𝖆𝖓𝖉𝖜𝖊𝖗𝖐",
   "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=p8ypHDdrJ6c"
+  "source": "https://www.youtube.com/watch?v=-zdMdrXSpKw"
  },
  {
   "id": "fairbanks-aurora-camera",
@@ -3138,17 +3091,6 @@
   "source": "https://www.youtube.com/watch?v=WIUg8wzhq1g"
  },
  {
-  "id": "tokat-erbaa-canl-yay-n-seyrantepe-aile-a",
-  "name": "Tokat / Erbaa Canlı Yayın - Seyrantepe Aile Çay Bahçesi Kame",
-  "country": "TR",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "qUsHfBiVFdE",
-  "channel": "Kenan Kesmez",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=qUsHfBiVFdE"
- },
- {
   "id": "tokyo-shinjuku-jr-omoideyokocho-2024",
   "name": "Tokyo Shinjuku JR OmoideYokocho 2024",
   "country": "JP",
@@ -3510,18 +3452,6 @@
   "source": "https://www.youtube.com/watch?v=KzsNnyN8D_Q"
  },
  {
-  "id": "bryant-park",
-  "name": "Bryant Park",
-  "country": "US",
-  "state": "New York",
-  "category": "nature",
-  "type": "youtube",
-  "videoId": "hMWSUCXkj6w",
-  "channel": "Bryant Park NYC",
-  "watching": "82 watching",
-  "source": "https://www.youtube.com/watch?v=hMWSUCXkj6w"
- },
- {
   "id": "kitten-rescue-sanctuary-felv-room",
   "name": "Kitten Rescue Sanctuary: FeLV room",
   "country": "US",
@@ -3553,18 +3483,6 @@
   "channel": "St. John USVI",
   "watching": "61 watching",
   "source": "https://www.youtube.com/watch?v=2wqpy036z24"
- },
- {
-  "id": "rail-shenandoah-junction-west-virginia",
-  "name": "Rail – Shenandoah Junction, West Virginia",
-  "country": "US",
-  "state": "West Virginia",
-  "category": "transport",
-  "type": "youtube",
-  "videoId": "8M4Ar-FOJ38",
-  "channel": "Railstream",
-  "watching": "6 watching",
-  "source": "https://www.youtube.com/watch?v=8M4Ar-FOJ38"
  },
  {
   "id": "narita-international-airport",
@@ -3734,17 +3652,6 @@
   "source": "https://www.youtube.com/watch?v=y9t1g8Ike6g"
  },
  {
-  "id": "tower-falconcam-project",
-  "name": "Tower - FalconCam Project",
-  "country": "AU",
-  "category": "wildlife",
-  "type": "youtube",
-  "videoId": "rQxrTGgNu4M",
-  "channel": "FalconCam Project",
-  "watching": "5 watching",
-  "source": "https://www.youtube.com/watch?v=rQxrTGgNu4M"
- },
- {
   "id": "box-camera-falconcam-project",
   "name": "Box Camera - FalconCam Project",
   "country": "AU",
@@ -3761,10 +3668,10 @@
   "country": "PH",
   "category": "city",
   "type": "youtube",
-  "videoId": "XKLjkY6t0_k",
+  "videoId": "D71w1O34K5g",
   "channel": "Maria Deseo - Philippines Live Webcam",
   "watching": "3 watching",
-  "source": "https://www.youtube.com/watch?v=XKLjkY6t0_k"
+  "source": "https://www.youtube.com/watch?v=D71w1O34K5g"
  },
  {
   "id": "turystyczne-uj-cia-z-polskich-miast-webc",
@@ -3833,17 +3740,6 @@
   "source": "https://www.youtube.com/watch?v=CmtuOVxcKRo"
  },
  {
-  "id": "kulakkaya-yaylas-canl-yay-n-hareketli-ca",
-  "name": "Kulakkaya Yaylası Canlı Yayın Hareketli Camera",
-  "country": "TR",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "gD2CwVY0NmA",
-  "channel": "Hasan Yayında",
-  "watching": "17 watching",
-  "source": "https://www.youtube.com/watch?v=gD2CwVY0NmA"
- },
- {
   "id": "giresun-kalesi-canl-yay-n",
   "name": "Giresun Kalesi Canlı Yayın",
   "country": "TR",
@@ -3864,18 +3760,6 @@
   "channel": "Latvijas Dabas fonds",
   "watching": "46 watching",
   "source": "https://www.youtube.com/watch?v=3wSd4iXrCw0"
- },
- {
-  "id": "truckee-california-truckee-railroad-muse",
-  "name": "Truckee, California / Truckee Railroad Museum",
-  "country": "US",
-  "state": "California",
-  "category": "transport",
-  "type": "youtube",
-  "videoId": "rD1h0Pl7heM",
-  "channel": "RRphotographer",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=rD1h0Pl7heM"
  },
  {
   "id": "yunika-vision",
@@ -4817,17 +4701,6 @@
   "source": "https://www.youtube.com/watch?v=l6EvTvOa1wc"
  },
  {
-  "id": "iv-kamera-mlad-buky-ap-hn-zdo",
-  "name": "Živá kamera - Mladé Buky - čapí hnízdo",
-  "country": "CZ",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "9yUkeT8lCKo",
-  "channel": "Jiří Zeman",
-  "watching": "11 watching",
-  "source": "https://www.youtube.com/watch?v=9yUkeT8lCKo"
- },
- {
   "id": "quad-university-of-illinois-urbana-champ",
   "name": "Quad, University of Illinois Urbana-Champaign",
   "country": "US",
@@ -5385,17 +5258,6 @@
   "channel": "Auburn University",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=IsCs_GYfMPk"
- },
- {
-  "id": "ormond-by-the-sea-beach-180",
-  "name": "Ormond-By-The-Sea Beach 180",
-  "country": "US",
-  "category": "beach",
-  "type": "youtube",
-  "videoId": "-grSyQa817o",
-  "channel": "Volusia Beaches",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=-grSyQa817o"
  },
  {
   "id": "nepal-katmandu-camera",
@@ -5981,17 +5843,6 @@
   "source": "https://www.youtube.com/watch?v=1H0iTzv2jiQ"
  },
  {
-  "id": "marejadas-uv",
-  "name": "Marejadas UV",
-  "country": "CL",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "dw5ovaaQYeE",
-  "channel": "Marejadas UV",
-  "watching": "3 watching",
-  "source": "https://www.youtube.com/watch?v=dw5ovaaQYeE"
- },
- {
   "id": "irish-kevin-s-bar-duval-street-key-west",
   "name": "Irish Kevin's Bar, Duval Street, Key West",
   "country": "US",
@@ -6284,10 +6135,10 @@
   "country": "ES",
   "category": "beach",
   "type": "youtube",
-  "videoId": "kQILXX1yNlw",
+  "videoId": "UUS0o7n2T5U",
   "channel": "Beach Bar Lanzarote",
   "watching": "11 watching",
-  "source": "https://www.youtube.com/watch?v=kQILXX1yNlw"
+  "source": "https://www.youtube.com/watch?v=UUS0o7n2T5U"
  },
  {
   "id": "jimmy-s-crows-nest-sunset-view",
@@ -6311,17 +6162,6 @@
   "channel": "Caribbean Webcams",
   "watching": "5 watching",
   "source": "https://www.youtube.com/watch?v=SPj4hMttgJM"
- },
- {
-  "id": "city-of-auburn-toomer-s-corner",
-  "name": "City of Auburn Toomer's Corner",
-  "country": "US",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "5WN2PJ_Qxjs",
-  "channel": "CityofAuburnAL",
-  "watching": "16 watching",
-  "source": "https://www.youtube.com/watch?v=5WN2PJ_Qxjs"
  },
  {
   "id": "brunnsparken-varberg",
@@ -6837,17 +6677,6 @@
   "source": "https://www.youtube.com/watch?v=w1x2kIMp5OQ"
  },
  {
-  "id": "london",
-  "name": "London",
-  "country": "GB",
-  "category": "nature",
-  "type": "youtube",
-  "videoId": "MXmzsjABC-U",
-  "channel": "Beach Life Cams",
-  "watching": "3 watching",
-  "source": "https://www.youtube.com/watch?v=MXmzsjABC-U"
- },
- {
   "id": "weymouth-harbour-the-george-bar-grill",
   "name": "Weymouth Harbour @ The George Bar & Grill",
   "country": "GB",
@@ -7286,10 +7115,10 @@
   "state": "Kentucky",
   "category": "nature",
   "type": "youtube",
-  "videoId": "i70LOfyh1M4",
+  "videoId": "3FD5eHWHdz0",
   "channel": "Aaron Preslin",
   "watching": "41 watching",
-  "source": "https://www.youtube.com/watch?v=i70LOfyh1M4"
+  "source": "https://www.youtube.com/watch?v=3FD5eHWHdz0"
  },
  {
   "id": "arizona-snowbowl-the-arizona-gondola",
@@ -7543,18 +7372,6 @@
   "source": "https://www.youtube.com/watch?v=n4Bq93iw92c"
  },
  {
-  "id": "pikes-peak-summit",
-  "name": "Pikes Peak Summit",
-  "country": "US",
-  "state": "Colorado",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "CA1H_nyfq1E",
-  "channel": "Colorado Live Cams",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=CA1H_nyfq1E"
- },
- {
   "id": "venice-beach",
   "name": "Venice Beach",
   "country": "US",
@@ -7611,18 +7428,6 @@
   "source": "https://www.youtube.com/watch?v=JJuaHGhd8g8"
  },
  {
-  "id": "woz-ere",
-  "name": "WOZ ERE",
-  "country": "US",
-  "state": "Hawaii",
-  "category": "beach",
-  "type": "youtube",
-  "videoId": "f_yY-0miTzo",
-  "channel": "WOZ ERE",
-  "watching": "5 watching",
-  "source": "https://www.youtube.com/watch?v=f_yY-0miTzo"
- },
- {
   "id": "nashville-lower-broadway",
   "name": "Nashville • Lower Broadway",
   "country": "US",
@@ -7633,29 +7438,6 @@
   "channel": "On Broadway (Nashville, Tennessee)",
   "watching": "4 watching",
   "source": "https://www.youtube.com/watch?v=viULePW19AE"
- },
- {
-  "id": "nashville-sunset-horizon-view-from-downt",
-  "name": "Nashville Sunset • Horizon View from Downtown",
-  "country": "US",
-  "state": "Tennessee",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "hVzxl2gSQ18",
-  "channel": "On Broadway (Nashville, Tennessee)",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=hVzxl2gSQ18"
- },
- {
-  "id": "llandudno-north-parade-from-min-y-don-ll",
-  "name": "Llandudno North Parade from Min y Don Llandudno",
-  "country": "GB",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "FYbq4BLr0yA",
-  "channel": "Min y Don  Llandudno",
-  "watching": "8 watching",
-  "source": "https://www.youtube.com/watch?v=FYbq4BLr0yA"
  },
  {
   "id": "henflix-live-hen-yard-hungary",
@@ -7805,17 +7587,6 @@
   "source": "https://www.youtube.com/watch?v=PbmJE6jGgJ0"
  },
  {
-  "id": "n-kym-helsingist",
-  "name": "Näkymä Helsingistä",
-  "country": "FI",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "LMZQ7eFhm58",
-  "channel": "Elinkeinoelämän Keskusliitto EK",
-  "watching": "41 watching",
-  "source": "https://www.youtube.com/watch?v=LMZQ7eFhm58"
- },
- {
   "id": "wake-forest-university-view",
   "name": "Wake Forest University View",
   "country": "US",
@@ -7826,18 +7597,6 @@
   "channel": "Wake Forest University",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=a89gExUKAu4"
- },
- {
-  "id": "castro-street-1",
-  "name": "Castro Street 1",
-  "country": "US",
-  "state": "California",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "A4wafwRprew",
-  "channel": "Castro Street Cam 1",
-  "watching": "3 watching",
-  "source": "https://www.youtube.com/watch?v=A4wafwRprew"
  },
  {
   "id": "brighton-resort-utah-molly-greens-view",
@@ -8223,17 +7982,6 @@
   "source": "https://www.youtube.com/watch?v=JATo2lPJcaE"
  },
  {
-  "id": "ammanford",
-  "name": "Ammanford",
-  "country": "GB",
-  "category": "nature",
-  "type": "youtube",
-  "videoId": "m4TeKkcMwT4",
-  "channel": "Roger Willis",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=m4TeKkcMwT4"
- },
- {
   "id": "palisades-tahoe-ski-resort-palisades-bas",
   "name": "Palisades Tahoe Ski Resort - Palisades Base Area",
   "country": "US",
@@ -8469,17 +8217,6 @@
   "channel": "Dillon Colorado ",
   "watching": "38 watching",
   "source": "https://www.youtube.com/watch?v=NeKZVw6-EGg"
- },
- {
-  "id": "los-muertos-beach-pier-el-dorado-restaur",
-  "name": "Los Muertos Beach – Pier – El Dorado Restaurant, Puerto Vall",
-  "country": "MX",
-  "category": "beach",
-  "type": "youtube",
-  "videoId": "xwuuvc86-CI",
-  "channel": "El Dorado Restaurant",
-  "watching": "3 watching",
-  "source": "https://www.youtube.com/watch?v=xwuuvc86-CI"
  },
  {
   "id": "girona-centre",
@@ -8798,17 +8535,6 @@
   "source": "https://www.youtube.com/watch?v=mVaiVrtHnNA"
  },
  {
-  "id": "ciudad-de-cipolletti-en-vivo",
-  "name": "Ciudad de Cipolletti en VIVO",
-  "country": "AR",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "Rb3OLErsqLI",
-  "channel": "Innovación Cipolletti",
-  "watching": "6 watching",
-  "source": "https://www.youtube.com/watch?v=Rb3OLErsqLI"
- },
- {
   "id": "galveston-texas-camera-bnsf-railroad-fis",
   "name": "Galveston Texas Camera BNSF Railroad, Fishing, Sunsets, Trai",
   "country": "US",
@@ -9025,28 +8751,6 @@
   "channel": "Portland Head Light and Fort Williams Park",
   "watching": "5 watching",
   "source": "https://www.youtube.com/watch?v=rArvNLNmhOo"
- },
- {
-  "id": "2-yayla-hareketli-kabahor-g-lyayla-k-y-c",
-  "name": "2 Yayla Hareketli - Kabahor Gölyayla Köyü Canlı Yayın",
-  "country": "TR",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "Pje_kodX-bk",
-  "channel": "Gölyayla Canlı Yayın 1",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=Pje_kodX-bk"
- },
- {
-  "id": "10-k-y-a-a-kabahor-g-lyayla-k-y-canl-yay",
-  "name": "10 Köy Aşağı - Kabahor Gölyayla Köyü Canlı Yayın",
-  "country": "TR",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "OxzbZvIZjtI",
-  "channel": "Gölyayla Canlı Yayın 1",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=OxzbZvIZjtI"
  },
  {
   "id": "baden-baden",
@@ -9354,18 +9058,6 @@
   "source": "https://www.youtube.com/watch?v=bxNLXsaiAcM"
  },
  {
-  "id": "mount-st-helens",
-  "name": "Mount St. Helens",
-  "country": "US",
-  "state": "Washington",
-  "category": "nature",
-  "type": "youtube",
-  "videoId": "-DnLE9xIezk",
-  "channel": "Mount St. Helens Institute",
-  "watching": "3 watching",
-  "source": "https://www.youtube.com/watch?v=-DnLE9xIezk"
- },
- {
   "id": "st-clare-s-church-carlow-back-camera",
   "name": "St Clare's Church, Carlow Back Camera",
   "country": "IE",
@@ -9397,17 +9089,6 @@
   "channel": "Wickaninnish Inn",
   "watching": "10 watching",
   "source": "https://www.youtube.com/watch?v=mipOAPioCQg"
- },
- {
-  "id": "rhein-bei-rees-rheinaufw-rts-richtung-we",
-  "name": "Rhein bei Rees, rheinaufwärts Richtung Wesel",
-  "country": "DE",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "7yO8E_YFYAU",
-  "channel": "Stadt Rees",
-  "watching": "11 watching",
-  "source": "https://www.youtube.com/watch?v=7yO8E_YFYAU"
  },
  {
   "id": "coastal-resources-department",
@@ -9548,17 +9229,6 @@
   "source": "https://www.youtube.com/watch?v=baWRGSBBWhw"
  },
  {
-  "id": "obelisco-tostado-santa-fe-argentina-cttp",
-  "name": "OBELISCO Tostado SANTA FE - ARGENTINA CTTPlay",
-  "country": "AR",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "8mAhKkUwpU4",
-  "channel": "Canal oficial de CTTPLAY",
-  "watching": "3 watching",
-  "source": "https://www.youtube.com/watch?v=8mAhKkUwpU4"
- },
- {
   "id": "the-first-presbyterian-church-in-clevela",
   "name": "The First Presbyterian Church in Cleveland",
   "country": "US",
@@ -9613,18 +9283,6 @@
   "channel": "Old School Hotel Port Isaac",
   "watching": "4 watching",
   "source": "https://www.youtube.com/watch?v=D38HQbFbMzs"
- },
- {
-  "id": "usace-rock-island-district",
-  "name": "USACE Rock Island District",
-  "country": "US",
-  "state": "Illinois",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "klAVztOpbAM",
-  "channel": "USACE Rock Island District",
-  "watching": "17 watching",
-  "source": "https://www.youtube.com/watch?v=klAVztOpbAM"
  },
  {
   "id": "main-base-area-bolton-valley",
@@ -9972,17 +9630,6 @@
   "source": "https://www.youtube.com/watch?v=z4xJYd7931A"
  },
  {
-  "id": "dominican-republic",
-  "name": "Dominican Republic",
-  "country": "CB",
-  "category": "bar",
-  "type": "youtube",
-  "videoId": "NFPZkcP3x_I",
-  "channel": "Northern Creations ",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=NFPZkcP3x_I"
- },
- {
   "id": "parry-sound-town-dock",
   "name": "Parry Sound, Town Dock",
   "country": "CA",
@@ -10189,18 +9836,6 @@
   "source": "https://www.youtube.com/watch?v=T09aQp1CqBI"
  },
  {
-  "id": "tucson-az-uofa-computer-science-webcams",
-  "name": "Tucson, AZ - UofA Computer Science Webcams",
-  "country": "US",
-  "state": "Arizona",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "vHm05s5cSxc",
-  "channel": "UArizona Computer Science Webcams",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=vHm05s5cSxc"
- },
- {
   "id": "w-main-maple-hill-rd",
   "name": "W Main @ Maple Hill Rd",
   "country": "US",
@@ -10358,28 +9993,6 @@
   "channel": "RailcamLive- Heritage-5-KWVR",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=jPqFvmOJfBc"
- },
- {
-  "id": "k-wvr-haworth-cam3",
-  "name": "K&WVR - Haworth Cam3",
-  "country": "GB",
-  "category": "transport",
-  "type": "youtube",
-  "videoId": "v3_FkWHMIUU",
-  "channel": "RailcamLive- Heritage-5-KWVR",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=v3_FkWHMIUU"
- },
- {
-  "id": "k-wvr-damems-loop-south",
-  "name": "K&WVR - Damems Loop South",
-  "country": "GB",
-  "category": "transport",
-  "type": "youtube",
-  "videoId": "oVch5DRPEOk",
-  "channel": "RailcamLive- Heritage-5-KWVR",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=oVch5DRPEOk"
  },
  {
   "id": "goodyear-bullard-wash",
@@ -10691,10 +10304,10 @@
   "country": "IT",
   "category": "other",
   "type": "youtube",
-  "videoId": "qBtMuRnf7BY",
+  "videoId": "n3dsS2bCPcY",
   "channel": "webcamfirenze",
   "watching": "2 watching",
-  "source": "https://www.youtube.com/watch?v=qBtMuRnf7BY"
+  "source": "https://www.youtube.com/watch?v=n3dsS2bCPcY"
  },
  {
   "id": "hvide-sande-sportsfisker-center",
@@ -10706,28 +10319,6 @@
   "channel": "Feriepartner Hvide Sande",
   "watching": "15 watching",
   "source": "https://www.youtube.com/watch?v=0DT9KOvdsTc"
- },
- {
-  "id": "fredericton-nb-officers-square-place-des",
-  "name": "Fredericton, NB - Officers' Square // Place des Officiers",
-  "country": "CA",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "nfgjdKhacxU",
-  "channel": "Fredericton Caméra Web Cameras",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=nfgjdKhacxU"
- },
- {
-  "id": "cape-town",
-  "name": "Cape Town",
-  "country": "ZA",
-  "category": "harbour",
-  "type": "youtube",
-  "videoId": "fyMMVfpLCuU",
-  "channel": "FLOORING․CO․ZA",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=fyMMVfpLCuU"
  },
  {
   "id": "broad-haven-beach-pembrokeshire",
@@ -10750,28 +10341,6 @@
   "channel": "Fernie Alpine Resort",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=KAMmoKIweUM"
- },
- {
-  "id": "pab-harbour",
-  "name": "PAB – Harbour",
-  "country": "XX",
-  "category": "harbour",
-  "type": "youtube",
-  "videoId": "jBvaRYVk6F4",
-  "channel": "PAB Live",
-  "watching": "9 watching",
-  "source": "https://www.youtube.com/watch?v=jBvaRYVk6F4"
- },
- {
-  "id": "c-mara-meteorol-gica-del-portal-5900-vil",
-  "name": "Cámara Meteorológica del Portal 5900 Villa Maria",
-  "country": "AR",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "pdyoQD3dmkg",
-  "channel": "Portal 5900",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=pdyoQD3dmkg"
  },
  {
   "id": "hotel-kohlerhof",
@@ -10849,17 +10418,6 @@
   "channel": "Scottish Seabird Centre",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=iVwrauRe_r8"
- },
- {
-  "id": "river-view",
-  "name": "River View",
-  "country": "CA",
-  "category": "nature",
-  "type": "youtube",
-  "videoId": "k36fwVlkzBM",
-  "channel": "City of Brockville web cameras",
-  "watching": "3 watching",
-  "source": "https://www.youtube.com/watch?v=k36fwVlkzBM"
  },
  {
   "id": "squirt-the-turtle-chinn-park-library-vir",
@@ -11374,17 +10932,6 @@
   "source": "https://www.youtube.com/watch?v=sLixr8cThJo"
  },
  {
-  "id": "dunedin-nz-09-11-2026-15-00-to-03-00",
-  "name": "Dunedin, NZ - : 09-11-2026 15:00 to 03:00",
-  "country": "NZ",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "s7KEnMPAuGE",
-  "channel": "Dunedin, New Zealand - Live Webcam",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=s7KEnMPAuGE"
- },
- {
   "id": "wilmington-delaware-peregrine-falcon-roo",
   "name": "Wilmington Delaware - Peregrine Falcon Roof East",
   "country": "US",
@@ -11409,18 +10956,6 @@
   "source": "https://www.youtube.com/watch?v=nbF12irhVys"
  },
  {
-  "id": "cripple-creek-co",
-  "name": "Cripple Creek, CO",
-  "country": "US",
-  "state": "Colorado",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "Q7sQkuvVFQc",
-  "channel": "TripleCrownCasinos",
-  "watching": "2 watching",
-  "source": "https://www.youtube.com/watch?v=Q7sQkuvVFQc"
- },
- {
   "id": "african-safari-kenya-wildlife-mpala",
   "name": "African Safari - Kenya Wildlife - MPALA",
   "country": "KE",
@@ -11441,17 +10976,6 @@
   "channel": "Greenland Airports Live: North",
   "watching": "2 watching",
   "source": "https://www.youtube.com/watch?v=apGy0O7qCIY"
- },
- {
-  "id": "ilulissat-airport-north",
-  "name": "Ilulissat Airport North",
-  "country": "GL",
-  "category": "transport",
-  "type": "youtube",
-  "videoId": "XbGeRD37MFM",
-  "channel": "Greenland Airports Live: North",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=XbGeRD37MFM"
  },
  {
   "id": "bonobo-lola-ya-bonobo-sanctuary-dr-congo",
@@ -11621,17 +11145,6 @@
   "channel": "LUCS",
   "watching": "5 watching",
   "source": "https://www.youtube.com/watch?v=bNHCJhP6WCs"
- },
- {
-  "id": "ropeway-tsaghkadzor-1",
-  "name": "Ropeway Tsaghkadzor - -1",
-  "country": "AM",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "1m4YG719KoM",
-  "channel": "Ropeway  Armenia",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=1m4YG719KoM"
  },
  {
   "id": "st-bridget-s-baillieston",
@@ -12203,41 +11716,6 @@
   "source": "https://www.youtube.com/watch?v=BY_Lar5zLr8"
  },
  {
-  "id": "golden-nugget-casino-pano-from-farley-ma",
-  "name": "Golden Nugget Casino Pano from Farley Marina",
-  "country": "US",
-  "state": "New Jersey",
-  "category": "harbour",
-  "type": "youtube",
-  "videoId": "BNqiCD4Omz0",
-  "channel": "seethisview-italianmarket",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=BNqiCD4Omz0"
- },
- {
-  "id": "downtown-windsor-ontario-canada",
-  "name": "Downtown Windsor, Ontario, Canada",
-  "country": "CA",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "FFPXBsMBRHg",
-  "channel": "DowntownWindsor",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=FFPXBsMBRHg"
- },
- {
-  "id": "rittenhouse-square-philadelphia-pa-fount",
-  "name": "Rittenhouse Square Philadelphia PA Fountain",
-  "country": "US",
-  "state": "Pennsylvania",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "MHK6eExbhsc",
-  "channel": "seethisview-italianmarket",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=MHK6eExbhsc"
- },
- {
   "id": "san-george-corfu-greece",
   "name": "San George Corfu Greece",
   "country": "GR",
@@ -12654,18 +12132,6 @@
   "source": "https://www.youtube.com/watch?v=zWuon7LMi5o"
  },
  {
-  "id": "basking-ridge-presbyterian-church-the-to",
-  "name": "Basking Ridge Presbyterian Church: the town green",
-  "country": "US",
-  "state": "New Jersey",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "THxSQ54j6bk",
-  "channel": "BRPC Webcams - Town Green",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=THxSQ54j6bk"
- },
- {
   "id": "u-of-a-peregrine-falcon-camera",
   "name": "U of A Peregrine Falcon Camera",
   "country": "XX",
@@ -12719,17 +12185,6 @@
   "channel": "Webcam Hafenwestseite #3",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=I2Z2AJrR1xo"
- },
- {
-  "id": "cytown-construction-camera",
-  "name": "CyTown Construction Camera",
-  "country": "US",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "g29iYWrgjnE",
-  "channel": "fpmisu",
-  "watching": "3 watching",
-  "source": "https://www.youtube.com/watch?v=g29iYWrgjnE"
  },
  {
   "id": "holy-cross-church-myshall-co-carlow",
@@ -12878,17 +12333,6 @@
   "source": "https://www.youtube.com/watch?v=MIu3ZGw75pg"
  },
  {
-  "id": "martigny",
-  "name": "Martigny",
-  "country": "CH",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "TWMH4zoIHnE",
-  "channel": "Webcam Martigny",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=TWMH4zoIHnE"
- },
- {
   "id": "panam-en-vivo-panama-city",
   "name": "Panamá EN VIVO · Panama City",
   "country": "PA",
@@ -12933,17 +12377,6 @@
   "source": "https://www.youtube.com/watch?v=emd7vwtlSjo"
  },
  {
-  "id": "charca-de-anfibios-directo",
-  "name": "CHARCA DE ANFIBIOS DIRECTO",
-  "country": "ES",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "w4T7BhR33BU",
-  "channel": "Directo Natura 4 - Comederos | Bebederos",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=w4T7BhR33BU"
- },
- {
   "id": "bebedero-de-aves-directo-c-mara-22",
   "name": "Bebedero de aves DIRECTO (Cámara 22",
   "country": "ES",
@@ -12960,10 +12393,10 @@
   "country": "ES",
   "category": "other",
   "type": "youtube",
-  "videoId": "mGja6bVhUrs",
+  "videoId": "RfrRvDX6Sag",
   "channel": "Directo Natura 4 - Comederos | Bebederos",
   "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=mGja6bVhUrs"
+  "source": "https://www.youtube.com/watch?v=RfrRvDX6Sag"
  },
  {
   "id": "comedero-p-jaros-y-charca-directo-c-mara",
@@ -12977,17 +12410,6 @@
   "source": "https://www.youtube.com/watch?v=3zKyRgmRhLE"
  },
  {
-  "id": "comedero-de-aves-y-ardillas-directo-c-ma",
-  "name": "Comedero de AVES y Ardillas DIRECTO (Cámara 58",
-  "country": "ES",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "Pet-640QtAY",
-  "channel": "Directo Natura 4 - Comederos | Bebederos",
-  "watching": "2 watching",
-  "source": "https://www.youtube.com/watch?v=Pet-640QtAY"
- },
- {
   "id": "destin-florida-beach-camera",
   "name": "Destin, Florida - beach camera",
   "country": "US",
@@ -12998,18 +12420,6 @@
   "channel": "Silver Dunes Condominium",
   "watching": "2 watching",
   "source": "https://www.youtube.com/watch?v=f4HUbpVqnjY"
- },
- {
-  "id": "chicago",
-  "name": "Chicago",
-  "country": "US",
-  "state": "Illinois",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "S5T5PtfShe4",
-  "channel": "Chicago Southern Skyline",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=S5T5PtfShe4"
  },
  {
   "id": "beach-birch-robbins",
@@ -13611,30 +13021,6 @@
   "source": "https://www.youtube.com/watch?v=3FvCSlV4yZ0"
  },
  {
-  "id": "alxcam-king-street",
-  "name": "ALXcam - King Street",
-  "country": "US",
-  "state": "Virginia",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "OfbyR5LJpMw",
-  "channel": "ALXcam - King Street Livestream",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=OfbyR5LJpMw"
- },
- {
-  "id": "third-hill-mountain-in-west-virginia",
-  "name": "Third Hill Mountain in West Virginia",
-  "country": "US",
-  "state": "West Virginia",
-  "category": "nature",
-  "type": "youtube",
-  "videoId": "lOTQEPT1s2U",
-  "channel": "Chuck Hodell",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=lOTQEPT1s2U"
- },
- {
   "id": "bad-kleinkirchheim",
   "name": "Bad Kleinkirchheim",
   "country": "AT",
@@ -13945,17 +13331,6 @@
   "channel": "NamibiaCam",
   "watching": "301 watching",
   "source": "https://www.youtube.com/watch?v=ydYDqZQpim8"
- },
- {
-  "id": "angra-dos-reis-agora",
-  "name": "ANGRA DOS REIS AGORA",
-  "country": "BR",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "84R3TTTHVIc",
-  "channel": "UPTV",
-  "watching": "5 watching",
-  "source": "https://www.youtube.com/watch?v=84R3TTTHVIc"
  },
  {
   "id": "praia-da-lagoinha-do-norte-florianopolis",
@@ -15766,32 +15141,6 @@
   "channel": "Strandhill Surf School",
   "source": "https://strandhillsurfschool.com/live-cam/",
   "terms": "Operator-embedded ipcamlive cam; no stated reuse restriction - credit Strandhill Surf School. The snapshot.php?alias= URL 302-redirects to the live snapshot.jpg (follow redirects); append ?x=<ts> to force a fresh frame."
- },
- {
-  "id": "howth-harbour-camera-2-co-dublin",
-  "name": "Howth Harbour (camera 2), Co. Dublin",
-  "country": "IE",
-  "category": "harbour",
-  "type": "image",
-  "imageUrl": "https://www.ipcamlive.com/player/snapshot.php?alias=62504474dbda8",
-  "isMjpeg": false,
-  "refreshSeconds": 10,
-  "channel": "Howth Yacht Club",
-  "source": "https://hyc.ie/new-web-cam",
-  "terms": "Second of two cams on HYC's own webcam page - credit Howth Yacht Club. snapshot.php?alias= 302-redirects to live snapshot.jpg."
- },
- {
-  "id": "howth-harbour-camera-1-co-dublin",
-  "name": "Howth Harbour (camera 1), Co. Dublin",
-  "country": "IE",
-  "category": "harbour",
-  "type": "image",
-  "imageUrl": "https://www.ipcamlive.com/player/snapshot.php?alias=6064c5225a862",
-  "isMjpeg": false,
-  "refreshSeconds": 10,
-  "channel": "Howth Yacht Club",
-  "source": "https://hyc.ie/new-web-cam",
-  "terms": "Operator-embedded on HYC's own webcam page; view over marina toward Ireland's Eye - credit Howth Yacht Club. snapshot.php?alias= 302-redirects to live snapshot.jpg."
  },
  {
   "id": "dun-laoghaire-east-pier-dublin-bay",
