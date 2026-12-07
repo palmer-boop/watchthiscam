@@ -1410,6 +1410,7 @@ const ARTICLES = [
       { vid: 'XQ9MBlM0kCU', tz: 'America/Sao_Paulo', why: "The beachfront avenue in Balneário Camboriú, in southern Brazil." },
       { vid: 'VXo0VqVcbK4', tz: 'America/New_York', why: "Times Square in New York, where the ball drops at midnight." },
       { vid: '0r5sNl5MTj8', tz: 'America/Toronto', why: "Toronto and the CN Tower." },
+      { id: 'erasmus-bridge-and-kop-van-zuid-rotterda', tz: 'Europe/Amsterdam', why: 'The Erasmus Bridge in Rotterdam, the traditional setting for the Netherlands’ national New Year fireworks.' },
     ],
   },
   {
@@ -1554,6 +1555,7 @@ const ARTICLES = [
       { id: 'northern-lights', why: 'Northern Canada, from the nature camera network explore.org.' },
       { id: 'northern-lights-midnight-sun-in-iceland-', why: 'Hólar, in the north of Iceland. In summer the same camera shows the midnight sun.' },
       { id: 'northumberland-aurora', why: 'Northumberland, in the north-east of England. The aurora reaches this far south only on strong nights.' },
+      { id: 'verkalix-aurora-cam', why: 'A sky camera in Överkalix, in Swedish Lapland.' },
       { m: /porjus/i, why: 'Porjus, in Swedish Lapland.' },
       { m: /rovaniemi|arctic circle/i, why: 'Rovaniemi, on the Arctic Circle in Finnish Lapland.' },
     ],
@@ -1598,6 +1600,9 @@ const ARTICLES = [
       { vid: 'w3Yr8Z2GDHY', why: "Ounasvaara, the ski hill of Rovaniemi on the Arctic Circle." },
       { vid: 'z4xJYd7931A', why: "Niseko, on Hokkaido, known for the amount of powder snow it gets." },
       { vid: 'nzJj0EZxMqg', why: "Hakuba, in the Japanese Alps, which held events at the 1998 Nagano Winter Olympics." },
+      { id: 'aspen-mountain-snow-stake', why: 'The snow stake on Aspen Mountain in Colorado, where you can see how much new snow has fallen.' },
+      { id: 'skimore-uvdal-ski-resort', why: 'The slopes at Skimore Uvdal in Norway.' },
+      { id: 'lakeview-triple-chair-schweitzer', why: 'The Lakeview Triple chairlift at Schweitzer, in northern Idaho.' },
     ],
   },
   {

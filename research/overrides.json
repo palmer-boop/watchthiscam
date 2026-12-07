@@ -2037,5 +2037,153 @@
   "name": "Tromsø Harbour and City Centre",
   "country": "NO",
   "category": "harbour"
+ },
+ "iMqrD-HBDGo": {
+  "note": "Skarsvåg, North Cape",
+  "name": "Skarsvåg, North Cape",
+  "country": "NO",
+  "category": "harbour"
+ },
+ "x10vL6_47Dw": {
+  "note": "Cornell Lab FeederWatch Cam, Sapsucker Woods",
+  "name": "Cornell Lab FeederWatch Cam, Sapsucker Woods",
+  "country": "US",
+  "category": "wildlife",
+  "state": "New York"
+ },
+ "3YXP6HDx5_U": {
+  "note": "Skimore Uvdal Ski Resort",
+  "name": "Skimore Uvdal Ski Resort",
+  "country": "NO",
+  "category": "ski"
+ },
+ "UJmcvisHsfQ": {
+  "note": "Lofoten Alpine Ski Slope",
+  "name": "Lofoten Alpine Ski Slope",
+  "country": "NO",
+  "category": "ski"
+ },
+ "1tW5vy1at_c": {
+  "note": "Norefjell Ski Resort",
+  "name": "Norefjell Ski Resort",
+  "country": "NO",
+  "category": "ski"
+ },
+ "NKaFizWO6w0": {
+  "note": "Hjørundfjorden",
+  "name": "Hjørundfjorden",
+  "country": "NO",
+  "category": "nature"
+ },
+ "04jMCyigPQM": {
+  "note": "Bodø Harbour from Sjøgata",
+  "name": "Bodø Harbour from Sjøgata",
+  "country": "NO",
+  "category": "harbour"
+ },
+ "EnHrZYrbboA": {
+  "note": "Björkliden and Lapporten, Swedish Lapland",
+  "name": "Björkliden and Lapporten, Swedish Lapland",
+  "country": "SE",
+  "category": "mountain"
+ },
+ "E6U2YtS_dJY": {
+  "note": "Överkalix Aurora Cam",
+  "name": "Överkalix Aurora Cam",
+  "country": "SE",
+  "category": "nature"
+ },
+ "CvOB-Is_yYU": {
+  "note": "Helsinki South Harbour",
+  "name": "Helsinki South Harbour",
+  "country": "FI",
+  "category": "harbour"
+ },
+ "83sCcioKwWk": {
+  "note": "Tower Bridge from The Harpy Houseboat",
+  "name": "Tower Bridge from The Harpy Houseboat",
+  "country": "GB",
+  "category": "landmark"
+ },
+ "oKHp1joZDMU": {
+  "note": "Weymouth Beach from Cactus Tearooms",
+  "name": "Weymouth Beach from Cactus Tearooms",
+  "country": "GB",
+  "category": "beach"
+ },
+ "d1JuNg7knNo": {
+  "note": "Shibuya Center Gai Main Arch",
+  "name": "Shibuya Center Gai Main Arch",
+  "country": "JP",
+  "category": "city"
+ },
+ "NDW4PC7vfSY": {
+  "note": "Shibuya, Bunkamura-dori by Shibuya 109",
+  "name": "Shibuya, Bunkamura-dori by Shibuya 109",
+  "country": "JP",
+  "category": "city"
+ },
+ "emOanf0WjDU": {
+  "note": "Alcudiamar Marina, Mallorca",
+  "name": "Alcudiamar Marina, Mallorca",
+  "country": "ES",
+  "category": "harbour"
+ },
+ "-Fe7o0j58_s": {
+  "note": "Railway Avenue, Canmore",
+  "name": "Railway Avenue, Canmore",
+  "country": "CA",
+  "category": "city"
+ },
+ "VCKllT5jXDs": {
+  "note": "Rendezvous Ski Trails, West Yellowstone",
+  "name": "Rendezvous Ski Trails, West Yellowstone",
+  "country": "US",
+  "category": "ski",
+  "state": "Montana"
+ },
+ "h8h8tFnpLj4": {
+  "note": "Bison Watering Hole, Grasslands National Park",
+  "name": "Bison Watering Hole, Grasslands National Park",
+  "country": "CA",
+  "category": "wildlife"
+ },
+ "eOLSsLWp324": {
+  "note": "Andy's Backyard Bird Feeder, Michigan",
+  "name": "Andy's Backyard Bird Feeder, Michigan",
+  "country": "US",
+  "category": "wildlife",
+  "state": "Michigan"
+ },
+ "wwkVJ-jL3CI": {
+  "note": "Piazza Venezia, Rome",
+  "name": "Piazza Venezia, Rome",
+  "country": "IT",
+  "category": "landmark"
+ },
+ "nFozEhYTEMo": {
+  "note": "Erasmus Bridge and Kop van Zuid, Rotterdam",
+  "name": "Erasmus Bridge and Kop van Zuid, Rotterdam",
+  "country": "NL",
+  "category": "landmark"
+ },
+ "s2uLiZAGpYM": {
+  "note": "Tahko Ski Resort",
+  "name": "Tahko Ski Resort",
+  "country": "FI",
+  "category": "ski"
+ },
+ "UPaIBGFF9HE": {
+  "note": "Nudie's Honky Tonk, Nashville",
+  "name": "Nudie's Honky Tonk, Nashville",
+  "country": "US",
+  "category": "bar",
+  "state": "Tennessee"
+ },
+ "3EBHoI_feh0": {
+  "note": "Athens from Kaisariani",
+  "name": "Athens from Kaisariani",
+  "country": "GR",
+  "category": "city"
  }
 }
