@@ -2185,5 +2185,157 @@
   "name": "Athens from Kaisariani",
   "country": "GR",
   "category": "city"
+ },
+ "f0c4udZWCnE": {
+  "note": "Duval Street, Key West",
+  "name": "Duval Street, Key West",
+  "country": "US",
+  "category": "city",
+  "state": "Florida"
+ },
+ "TBWhP73uY6s": {
+  "note": "Gisborne from Teal Motor Lodge",
+  "name": "Gisborne from Teal Motor Lodge",
+  "country": "NZ",
+  "category": "city"
+ },
+ "rdeoEeJ00xA": {
+  "note": "Deerfield Beach",
+  "name": "Deerfield Beach",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "_Zqi24i0fl4": {
+  "note": "Destin Beach from Ocean Reef Resorts",
+  "name": "Destin Beach from Ocean Reef Resorts",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "GxxT-Cv3r3g": {
+  "note": "Mt Ruapehu from Ohakune",
+  "name": "Mt Ruapehu from Ohakune",
+  "country": "NZ",
+  "category": "volcano"
+ },
+ "MiyqB-x_rfc": {
+  "note": "Strand Beach, Cape Town",
+  "name": "Strand Beach, Cape Town",
+  "country": "ZA",
+  "category": "beach"
+ },
+ "JkK8vMtHo24": {
+  "note": "Muizenberg Beach from REEF Surf Shop",
+  "name": "Muizenberg Beach from REEF Surf Shop",
+  "country": "ZA",
+  "category": "beach"
+ },
+ "nUwbQBm7vN4": {
+  "note": "Samcheong-dong, Seoul",
+  "name": "Samcheong-dong, Seoul",
+  "country": "KR",
+  "category": "city"
+ },
+ "WvkZkf8-i_g": {
+  "note": "The Fisherman Statue, Boothbay Harbor",
+  "name": "The Fisherman Statue, Boothbay Harbor",
+  "country": "US",
+  "category": "landmark",
+  "state": "Maine"
+ },
+ "onXhMdHEx54": {
+  "note": "Mount Batur from Arkaluna Resort, Bali",
+  "name": "Mount Batur from Arkaluna Resort, Bali",
+  "country": "ID",
+  "category": "volcano"
+ },
+ "Sb6v9lXIDjc": {
+  "note": "Kohanaiki, Kona Coast",
+  "name": "Kohanaiki, Kona Coast",
+  "country": "US",
+  "category": "beach",
+  "state": "Hawaii"
+ },
+ "3JbsYB5OTrA": {
+  "note": "Tenjin Intersection, Fukuoka",
+  "name": "Tenjin Intersection, Fukuoka",
+  "country": "JP",
+  "category": "city"
+ },
+ "oEp8WYtmfw0": {
+  "note": "Shin-Osaka Bullet Trains from Osaka Corona Hotel",
+  "name": "Shin-Osaka Bullet Trains from Osaka Corona Hotel",
+  "country": "JP",
+  "category": "transport"
+ },
+ "GZ8MwCX_n14": {
+  "note": "Gwangalli Beach and Gwangan Bridge, Busan",
+  "name": "Gwangalli Beach and Gwangan Bridge, Busan",
+  "country": "KR",
+  "category": "landmark"
+ },
+ "n8EzBzyGV5Q": {
+  "note": "Tsukiji and Minato, Tokyo",
+  "name": "Tsukiji and Minato, Tokyo",
+  "country": "JP",
+  "category": "city"
+ },
+ "ITQrRCj8lOo": {
+  "note": "Ryogoku, Tokyo's Sumo District",
+  "name": "Ryogoku, Tokyo's Sumo District",
+  "country": "JP",
+  "category": "city"
+ },
+ "32r2UY8gH-4": {
+  "note": "Tokyo Bay from Shinonome",
+  "name": "Tokyo Bay from Shinonome",
+  "country": "JP",
+  "category": "city"
+ },
+ "cU5qRVlQVOs": {
+  "note": "Waikiki from a Lanai",
+  "name": "Waikiki from a Lanai",
+  "country": "US",
+  "category": "city",
+  "state": "Hawaii"
+ },
+ "AajdfhglWd8": {
+  "note": "Lyall Bay, Wellington",
+  "name": "Lyall Bay, Wellington",
+  "country": "NZ",
+  "category": "city"
+ },
+ "RVvYQghFCXk": {
+  "note": "Han River and Banpo Bridge, Seoul",
+  "name": "Han River and Banpo Bridge, Seoul",
+  "country": "KR",
+  "category": "city"
+ },
+ "DFO1bS546Z0": {
+  "note": "Hawaiian Monk Seal Habitat, Waikiki Aquarium",
+  "name": "Hawaiian Monk Seal Habitat, Waikiki Aquarium",
+  "country": "US",
+  "category": "wildlife",
+  "state": "Hawaii"
+ },
+ "vvdy20Ho7ac": {
+  "note": "Southernmost Point Buoy, Key West",
+  "name": "Southernmost Point Buoy, Key West",
+  "country": "US",
+  "category": "landmark",
+  "state": "Florida"
+ },
+ "6SZMHQr1CtM": {
+  "note": "Budapest Zoo: Orangutan Enclosure",
+  "name": "Budapest Zoo: Orangutan Enclosure",
+  "country": "HU",
+  "category": "wildlife"
+ },
+ "8xvFxAPpEtc": {
+  "note": "Signal Hill and Cape Town City Centre",
+  "name": "Signal Hill and Cape Town City Centre",
+  "country": "ZA",
+  "category": "city"
  }
 }
