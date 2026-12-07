@@ -1695,5 +1695,134 @@
   "name": "Reindeer cam, Salla Wilderness Park, Lapland",
   "country": "FI",
   "category": "wildlife"
+ },
+ "u3pwYYYeDKE": {
+  "note": "Cologne Cathedral (Domradio)",
+  "name": "Cologne Cathedral (Domradio)",
+  "country": "DE",
+  "category": "landmark"
+ },
+ "RR_bvFBoM2s": {
+  "note": "Biberach Market Square",
+  "name": "Biberach Market Square",
+  "country": "DE",
+  "category": "city"
+ },
+ "9YhK1NlW-P8": {
+  "note": "Piazza Duomo, Trento",
+  "name": "Piazza Duomo, Trento",
+  "country": "IT",
+  "category": "city"
+ },
+ "UkoqCxne5Y8": {
+  "note": "Zelný trh, Brno",
+  "name": "Zelný trh, Brno",
+  "country": "CZ",
+  "category": "city"
+ },
+ "bspq1OGRfLo": {
+  "note": "Mohelnice, Náměstí Svobody",
+  "name": "Mohelnice, Náměstí Svobody",
+  "country": "CZ",
+  "category": "city"
+ },
+ "3TZuMO1WiGU": {
+  "note": "Kroměříž",
+  "name": "Kroměříž",
+  "country": "CZ",
+  "category": "city"
+ },
+ "I4iv2upaRJ0": {
+  "note": "Koper Old Town from the Bell Tower",
+  "name": "Koper Old Town from the Bell Tower",
+  "country": "SI",
+  "category": "city"
+ },
+ "jA6QRu26Ezg": {
+  "note": "Tallinn, Looking East",
+  "name": "Tallinn, Looking East",
+  "country": "EE",
+  "category": "city"
+ },
+ "ra_KBU_Qnso": {
+  "note": "Mittenwald and its Mountains",
+  "name": "Mittenwald and its Mountains",
+  "country": "DE",
+  "category": "mountain"
+ },
+ "BSrovWF5pc4": {
+  "note": "Planica",
+  "name": "Planica",
+  "country": "SI",
+  "category": "mountain"
+ },
+ "nw8654jryro": {
+  "note": "Basilica of the Sacred Heart, Kraków",
+  "name": "Basilica of the Sacred Heart, Kraków",
+  "country": "PL",
+  "category": "landmark"
+ },
+ "3gO_9lgSEzo": {
+  "note": "Sacred Heart Church, Southend-on-Sea",
+  "name": "Sacred Heart Church, Southend-on-Sea",
+  "country": "GB",
+  "category": "landmark"
+ },
+ "yt4H2VkOKo0": {
+  "note": "Riga Zoo Lemurs",
+  "name": "Riga Zoo Lemurs",
+  "country": "LV",
+  "category": "wildlife"
+ },
+ "AIborQclSeo": {
+  "note": "Volčji Potok Arboretum Bird Feeder",
+  "name": "Volčji Potok Arboretum Bird Feeder",
+  "country": "SI",
+  "category": "wildlife"
+ },
+ "VNOV8KgGR0c": {
+  "note": "Saint-Malo from Les Thermes Marins",
+  "name": "Saint-Malo from Les Thermes Marins",
+  "country": "FR",
+  "category": "beach"
+ },
+ "Uvhj6SvU5WI": {
+  "note": "Ahlbeck Pier, Usedom",
+  "name": "Ahlbeck Pier, Usedom",
+  "country": "DE",
+  "category": "beach"
+ },
+ "i01hobM_hGA": {
+  "note": "Tre Cime di Lavaredo from Rifugio Locatelli",
+  "name": "Tre Cime di Lavaredo from Rifugio Locatelli",
+  "country": "IT",
+  "category": "mountain"
+ },
+ "CDEONENucM8": {
+  "note": "Sixth Avenue, West Village",
+  "name": "Sixth Avenue, West Village",
+  "country": "US",
+  "category": "city",
+  "state": "New York"
+ },
+ "G-tlKF32_p4": {
+  "note": "South Beach, South Haven",
+  "name": "South Beach, South Haven",
+  "country": "US",
+  "category": "beach",
+  "state": "Michigan"
+ },
+ "pr2p_uvmXh8": {
+  "note": "Port of Friday Harbor",
+  "name": "Port of Friday Harbor",
+  "country": "US",
+  "category": "harbour",
+  "state": "Washington"
+ },
+ "WpOjXw7FN3E": {
+  "note": "Pfaffenhofen an der Roth from the Church Tower",
+  "name": "Pfaffenhofen an der Roth from the Church Tower",
+  "country": "DE",
+  "category": "city"
  }
 }

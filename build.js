@@ -207,9 +207,12 @@ const THEMES = [
 // A lake or castle named in a road camera's title does not make it a lake cam.
 const NOT_FOR_ROADS = new Set(['lakes-and-rivers', 'waterfalls', 'castles', 'squares-and-markets', 'national-parks', 'glaciers', 'lighthouses', 'churches', 'farm-cams', 'eagle-cams', 'owl-cams', 'cat-cams', 'dog-cams', 'falcon-cams']);
 for (const c of cams) c.themes = THEMES.filter(t => (t.re.test(c.name || '') && !(c.category === 'traffic' && NOT_FOR_ROADS.has(t.slug))) || (t.slug === 'national-parks' && /nps\.gov/.test(c.imageUrl || ''))).map(t => t.slug);
+// A pick made by YouTube video id follows the cam when its stream restarts under a new id (research/heal.json: old id -> new id).
+const HEAL = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'heal.json'))); } catch (e) { return {}; } })();
+const healed = v => { for (let n = 0; HEAL[v] && n < 8; n++) v = HEAL[v]; return v; };
 // Hand-picked members of a themed page, by YouTube video id (research/theme-picks.json): the name alone does not say "this is indoors".
 { let TP = {}; try { TP = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'theme-picks.json'))); } catch (e) {}
-  for (const t of THEMES) { const ids = new Set(Array.isArray(TP[t.slug]) ? TP[t.slug] : []); if (ids.size) for (const c of cams) if (c.videoId && ids.has(c.videoId) && !c.themes.includes(t.slug)) c.themes.push(t.slug); } }
+  for (const t of THEMES) { const ids = new Set((Array.isArray(TP[t.slug]) ? TP[t.slug] : []).map(healed)); if (ids.size) for (const c of cams) if (c.videoId && ids.has(c.videoId) && !c.themes.includes(t.slug)) c.themes.push(t.slug); } }
 for (const c of cams) if (c.themes.includes('churches') && isYT(c)) c.blurb = `A live view of a place of worship${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''}. A service, a wedding or a funeral may be on camera, so please be respectful.`;
 // Road pages: four or more cameras on the same highway (drivers search for "US-395 webcams"). Built like a themed page,
 // so every camera on the road links to it under "Also in".
@@ -1351,6 +1354,7 @@ const ARTICLES = [
       { id: 'am-marienplatz', why: 'Marienplatz in Munich, where the city’s main Christmas market, the Christkindlmarkt, is held.' },
       { id: 'blick-auf-den-marktplatz-rathaus-roland-', why: 'The market square in Bremen, with the town hall and the Roland statue. The Christmas market fills the square in December.' },
       { m: /Wenceslas Square/i, why: 'Wenceslas Square in Prague, one of the city’s two big Christmas market squares.' },
+      { id: 'zeln-trh-brno', why: 'Zelný trh, the old vegetable market square in Brno, Czechia, with a Christmas market and a tree in December.' },
       { id: 'leavenworth-washington-from-downtown', why: 'Leavenworth, Washington, a mountain town built to look like a Bavarian village and known for its Christmas lights.' },
       { id: 'bank-of-america-winter-village-skatecam', why: 'The ice rink at Bryant Park’s Winter Village in New York.' },
       { id: 'jackson-hole-town-square-see-the-action', why: 'The town square in Jackson, Wyoming, with its arches made of elk antlers.' },
@@ -1752,7 +1756,7 @@ const guideTrips = slug => { const t = GUIDE_TRIPS[slug]; if (!t || !AFF.on) ret
   return `<div class="section-head"><h2>Planning to go?</h2></div>\n${t.map(([n]) => `<a class="triplink" rel="sponsored nofollow noopener" target="_blank" href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(n)}&aid=${AFF.booking}&label=watchthiscam">Places to stay in ${esc(n)} <span>Booking.com →</span></a>\n<a class="triplink" rel="sponsored nofollow noopener" target="_blank" href="https://www.getyourguide.com/s/?q=${encodeURIComponent(n)}&partner_id=${AFF.gyg}&cmp=watchthiscam">Things to do in ${esc(n)} <span>GetYourGuide →</span></a>`).join('\n')}\n${credit}`; };
 for (const a of ARTICLES) {
   const resolved = [], seen = new Set();
-  for (const pk of a.picks) { const c = pk.vid ? cams.find(x => x.videoId === pk.vid) : pk.id ? cams.find(x => x.id === pk.id) : pickCam(pk.m, pk.cat, pk.country); if (c && !seen.has(c.id)) { seen.add(c.id); resolved.push({ c, why: pk.why, tz: pk.tz }); } }
+  for (const pk of a.picks) { const c = pk.vid ? cams.find(x => x.videoId === healed(pk.vid)) : pk.id ? cams.find(x => x.id === pk.id) : pickCam(pk.m, pk.cat, pk.country); if (c && !seen.has(c.id)) { seen.add(c.id); resolved.push({ c, why: pk.why, tz: pk.tz }); } }
   if (resolved.length < 3) continue;
   if (a.moment) { for (const r of resolved) r.at = (r.c.tz || r.tz) ? zonedInstant(a.moment, r.c.tz || r.tz) : null; resolved.sort((x, y) => (x.at || 9e15) - (y.at || 9e15)); }
   else if (!a.keepOrder) resolved.sort((x, y) => (x.c.type === 'image' ? 1 : 0) - (y.c.type === 'image' ? 1 : 0)); // live video first (list order otherwise kept)
