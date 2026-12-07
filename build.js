@@ -446,13 +446,15 @@ function tripLinks(name, keys) {
 <a class="triplink" ${rel} href="https://www.getyourguide.com/s/?q=${encodeURIComponent(name)}&partner_id=${AFF.gyg}&cmp=watchthiscam">Things to do in ${esc(name)} <span>GetYourGuide →</span></a>
 <p class="credit">If you book through these links we may earn a small commission. It costs you nothing extra.</p>`;
 }
-// Country and city pages: the checked Booking page for that exact place if there is one, otherwise Booking's own search for the place name.
+// Country and city pages: a Booking link only where there is a checked Booking page for that exact place; GetYourGuide's search link always.
+// No trip box where pitching a holiday would be out of place.
+const NO_TRIP = new Set(['AQ', 'RU', 'UA', 'BY', 'CD']);
 function hubTrip(name, key, where) {
   if (!AFF.on || !name) return '';
   const bp = BOOKING_PAGES[key], rel = 'rel="sponsored nofollow noopener" target="_blank"', q = encodeURIComponent(where || name), nm = (NEEDS_THE.has(name) ? 'the ' : '') + esc(name);
-  const bUrl = bp ? `https://www.booking.com/${bp}.html?aid=${AFF.booking}&label=watchthiscam` : `https://www.booking.com/searchresults.html?ss=${q}&aid=${AFF.booking}&label=watchthiscam`;
-  return `<div class="section-head"><h2>Planning to go?</h2></div><div class="triprow"><a class="triplink" ${rel} href="${bUrl}">Places to stay in ${nm} <span>Booking.com →</span></a>
-<a class="triplink" ${rel} href="https://www.getyourguide.com/s/?q=${q}&partner_id=${AFF.gyg}&cmp=watchthiscam">Things to do in ${nm} <span>GetYourGuide →</span></a>
+  const bUrl = bp ? `https://www.booking.com/${bp}.html?aid=${AFF.booking}&label=watchthiscam` : '';
+  return `<div class="section-head"><h2>Planning to go?</h2></div><div class="triprow">${bUrl ? `<a class="triplink" ${rel} href="${bUrl}">Places to stay in ${nm} <span>Booking.com →</span></a>
+` : ''}<a class="triplink" ${rel} href="https://www.getyourguide.com/s/?q=${q}&partner_id=${AFF.gyg}&cmp=watchthiscam">Things to do in ${nm} <span>GetYourGuide →</span></a>
 <p class="credit">If you book through these links we may earn a small commission. It costs you nothing extra.</p></div>
 `;
 }
@@ -1035,7 +1037,7 @@ for (const co of hubCountries) {
 <div class="actions"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a><a class="btn ghost" href="/map.html">See on the map</a></div></div>
 <div class="grid">${shown.map(card).join('')}</div>
 ${list.length > shown.length ? `<p class="muted-h" style="margin:16px 0"><a href="/browse.html">See all ${list.length} cams →</a></p>` : ''}
-${co === 'AQ' ? '' : hubTrip(name, 'country:' + co)}${hubFooter}
+${NO_TRIP.has(co) ? '' : hubTrip(name, 'country:' + co)}${hubFooter}
 </main>` + footer);
 }
 
@@ -1093,7 +1095,7 @@ for (const d of hubCities) {
 <div class="hubhead"><h1>Live webcams in ${esc(name)}</h1><p>${esc(intro)}</p>
 <div class="actions"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a><a class="btn ghost" href="/map.html">See on the map</a></div></div>
 <div class="grid">${list.map(card).join('')}</div>
-${hubTrip(name, 'city:' + d.slug, country && country !== name ? name + ', ' + country : name)}${hubFooter}
+${NO_TRIP.has(d.cc) ? '' : hubTrip(name, 'city:' + d.slug, country && country !== name ? name + ', ' + country : name)}${hubFooter}
 </main>` + footer);
 }
 
