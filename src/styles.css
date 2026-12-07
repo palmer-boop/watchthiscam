@@ -336,3 +336,5 @@ body.ambient .wtile { aspect-ratio: auto; border: 0; border-radius: 0; }
 .vsyn { max-width: 52em; color: #3c4657; margin: -8px 0 18px; }
 .vsyn:empty { display: none; }
 .hubhead .localname { margin: -4px 0 8px; color: var(--muted); font-size: 15px; }
+.guidelink { display: block; color: var(--ink); padding: 6px 0; font-size: 14px; line-height: 1.35; font-weight: 600; }
+.guidelink:hover { text-decoration: underline; }

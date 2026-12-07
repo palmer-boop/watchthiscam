@@ -446,6 +446,16 @@ function tripLinks(name, keys) {
 <a class="triplink" ${rel} href="https://www.getyourguide.com/s/?q=${encodeURIComponent(name)}&partner_id=${AFF.gyg}&cmp=watchthiscam">Things to do in ${esc(name)} <span>GetYourGuide →</span></a>
 <p class="credit">If you book through these links we may earn a small commission. It costs you nothing extra.</p>`;
 }
+// Country and city pages: the checked Booking page for that exact place if there is one, otherwise Booking's own search for the place name.
+function hubTrip(name, key, where) {
+  if (!AFF.on || !name) return '';
+  const bp = BOOKING_PAGES[key], rel = 'rel="sponsored nofollow noopener" target="_blank"', q = encodeURIComponent(where || name), nm = (NEEDS_THE.has(name) ? 'the ' : '') + esc(name);
+  const bUrl = bp ? `https://www.booking.com/${bp}.html?aid=${AFF.booking}&label=watchthiscam` : `https://www.booking.com/searchresults.html?ss=${q}&aid=${AFF.booking}&label=watchthiscam`;
+  return `<div class="section-head"><h2>Planning to go?</h2></div><div class="triprow"><a class="triplink" ${rel} href="${bUrl}">Places to stay in ${nm} <span>Booking.com →</span></a>
+<a class="triplink" ${rel} href="https://www.getyourguide.com/s/?q=${q}&partner_id=${AFF.gyg}&cmp=watchthiscam">Things to do in ${nm} <span>GetYourGuide →</span></a>
+<p class="credit">If you book through these links we may earn a small commission. It costs you nothing extra.</p></div>
+`;
+}
 const tripKeys = c => [c.city && 'city:' + c.city.slug, c.state && 'state:' + slugify(c.state), c.country && 'country:' + c.country].filter(Boolean);
 const tripName = c => (c.city && c.city.name) || c.state || c.countryLabel || '';
 // Thrills: the dramatic ones.
@@ -1025,7 +1035,7 @@ for (const co of hubCountries) {
 <div class="actions"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a><a class="btn ghost" href="/map.html">See on the map</a></div></div>
 <div class="grid">${shown.map(card).join('')}</div>
 ${list.length > shown.length ? `<p class="muted-h" style="margin:16px 0"><a href="/browse.html">See all ${list.length} cams →</a></p>` : ''}
-${hubFooter}
+${co === 'AQ' ? '' : hubTrip(name, 'country:' + co)}${hubFooter}
 </main>` + footer);
 }
 
@@ -1083,7 +1093,7 @@ for (const d of hubCities) {
 <div class="hubhead"><h1>Live webcams in ${esc(name)}</h1><p>${esc(intro)}</p>
 <div class="actions"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a><a class="btn ghost" href="/map.html">See on the map</a></div></div>
 <div class="grid">${list.map(card).join('')}</div>
-${hubFooter}
+${hubTrip(name, 'city:' + d.slug, country && country !== name ? name + ', ' + country : name)}${hubFooter}
 </main>` + footer);
 }
 
@@ -1728,7 +1738,7 @@ const ARTICLES = [
     ],
   },
 ];
-const articleUrls = [];
+const articleUrls = [], FEATURED = {};
 // "Planning to go?" on the guides people read before a trip: the same affiliate links the cam pages carry.
 const GUIDE_TRIPS = {
   'christmas-live-cams': [['Rovaniemi', ['country:FI']], ['Munich', ['country:DE']], ['Prague', ['city:prague', 'country:CZ']]],
@@ -1746,6 +1756,7 @@ for (const a of ARTICLES) {
   else if (!a.keepOrder) resolved.sort((x, y) => (x.c.type === 'image' ? 1 : 0) - (y.c.type === 'image' ? 1 : 0)); // live video first (list order otherwise kept)
   const p = `/guide/${a.slug}.html`;
   articleUrls.push({ p, slug: a.slug, title: a.title, desc: a.desc, n: resolved.length });
+  for (const r of resolved) (FEATURED[r.c.id] = FEATURED[r.c.id] || []).push({ p, title: a.title });
   // Share/OG image: prefer a YouTube thumbnail (stable, daytime) over a live image-cam snapshot (can be dark/flaky).
   const ogPick = resolved.find(r => isYT(r.c)) || resolved[0];
   const img = absUrl(bigThumb(ogPick.c));
@@ -1770,6 +1781,13 @@ ${guideTrips(a.slug)}
 <div style="margin:8px 0 40px"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a> <a class="btn ghost" href="/guide/">More guides</a></div>
 </main>${a.moment ? `
 <script>(function(){[].forEach.call(document.querySelectorAll('.pwhen'),function(e){var d=new Date(e.dataset.t);if(isNaN(d))return;e.textContent=${inlineJson(a.momentLabel || 'It happens')}+' there: '+d.toLocaleString([], {weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})+' your time';});})();</script>` : ''}` + footer);
+}
+// "Featured in": a cam that a guide picks links back to that guide.
+for (const [id, gs] of Object.entries(FEATURED)) {
+  const f = path.join(DIST, 'cam', id + '.html'); if (!fs.existsSync(f)) continue;
+  const box = `<div class="box"><h3>Featured in</h3>${gs.slice(0, 4).map(g => `<a class="guidelink" href="${cleanPath(g.p)}">${esc(g.title)} →</a>`).join('')}</div>\n`;
+  const html = fs.readFileSync(f, 'utf8'), at = html.includes('<div class="box"><h3>More like this</h3>') ? '<div class="box"><h3>More like this</h3>' : '</aside>';
+  if (html.includes(at)) fs.writeFileSync(f, html.replace(at, () => box + at));
 }
 // Guides index
 const guideCards = articleUrls.map(a => `<a class="guidecard" href="${cleanPath(a.p)}"><b>${esc(a.title)}</b><span>${a.n} cams</span></a>`).join('');

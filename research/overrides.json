@@ -1595,12 +1595,6 @@
   "country": "GB",
   "category": "beach"
  },
- "gUn4H5HWtq0": {
-  "note": "Reindeer cam, Salla Wilderness Park, Lapland",
-  "name": "Reindeer cam, Salla Wilderness Park, Lapland",
-  "country": "FI",
-  "category": "wildlife"
- },
  "EmoTKMm5sDI": {
   "note": "Elves Village, Levi, Lapland",
   "name": "Elves Village, Levi, Lapland",
@@ -1695,5 +1689,11 @@
   "name": "Inside Agdao Public Market, Davao City",
   "country": "PH",
   "category": "city"
+ },
+ "R-ngJwq1cYg": {
+  "note": "Reindeer cam, Salla Wilderness Park, Lapland",
+  "name": "Reindeer cam, Salla Wilderness Park, Lapland",
+  "country": "FI",
+  "category": "wildlife"
  }
 }
