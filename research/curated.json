@@ -5604,6 +5604,17 @@
   "source": "https://www.youtube.com/watch?v=pofGnqJbCBY"
  },
  {
+  "id": "basilica-of-the-sacred-heart-krak-w",
+  "name": "Basilica of the Sacred Heart, Kraków",
+  "country": "PL",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "nw8654jryro",
+  "channel": "Jezuici Kraków",
+  "watching": "16 watching",
+  "source": "https://www.youtube.com/watch?v=nw8654jryro"
+ },
+ {
   "id": "peace-bridge-canada-bound",
   "name": "Peace Bridge - Canada Bound",
   "country": "CA",
@@ -5876,6 +5887,17 @@
   "channel": "Kaiju Kennels",
   "watching": "23 watching",
   "source": "https://www.youtube.com/watch?v=JcD52D6lSow"
+ },
+ {
+  "id": "planica",
+  "name": "Planica",
+  "country": "SI",
+  "category": "mountain",
+  "type": "youtube",
+  "videoId": "BSrovWF5pc4",
+  "channel": "Kranjska Gora",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=BSrovWF5pc4"
  },
  {
   "id": "costa-da-caparica-1-panor-mica",
@@ -6477,6 +6499,17 @@
   "channel": "Solitude Mountain Resort",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=ta-4QZbfMXc"
+ },
+ {
+  "id": "tre-cime-di-lavaredo-from-rifugio-locate",
+  "name": "Tre Cime di Lavaredo from Rifugio Locatelli",
+  "country": "IT",
+  "category": "mountain",
+  "type": "youtube",
+  "videoId": "i01hobM_hGA",
+  "channel": "Scenari Digitali",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=i01hobM_hGA"
  },
  {
   "id": "pretare",
@@ -7644,6 +7677,18 @@
   "source": "https://www.youtube.com/watch?v=GaYNcjehYmY"
  },
  {
+  "id": "port-of-friday-harbor",
+  "name": "Port of Friday Harbor",
+  "country": "US",
+  "state": "Washington",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "pr2p_uvmXh8",
+  "channel": "Port of Friday Harbor",
+  "watching": "24 watching",
+  "source": "https://www.youtube.com/watch?v=pr2p_uvmXh8"
+ },
+ {
   "id": "lawai-beach-resort",
   "name": "Lawai Beach Resort",
   "country": "US",
@@ -7947,6 +7992,17 @@
   "source": "https://www.youtube.com/watch?v=8MPTuJiwpGI"
  },
  {
+  "id": "mohelnice-n-m-st-svobody",
+  "name": "Mohelnice, Náměstí Svobody",
+  "country": "CZ",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "bspq1OGRfLo",
+  "channel": "TVMohelnice",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=bspq1OGRfLo"
+ },
+ {
   "id": "port-lorain",
   "name": "PORT LORAIN",
   "country": "US",
@@ -8003,6 +8059,18 @@
   "channel": "Günther Kohlbecker",
   "watching": "9 watching",
   "source": "https://www.youtube.com/watch?v=a6k2evUSFOU"
+ },
+ {
+  "id": "south-beach-south-haven",
+  "name": "South Beach, South Haven",
+  "country": "US",
+  "state": "Michigan",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "G-tlKF32_p4",
+  "channel": "City of South Haven",
+  "watching": "34 watching",
+  "source": "https://www.youtube.com/watch?v=G-tlKF32_p4"
  },
  {
   "id": "midway-atoll-nwr-wildlife-camera",
@@ -8275,6 +8343,17 @@
   "source": "https://www.youtube.com/watch?v=q6qjQWJETVY"
  },
  {
+  "id": "biberach-market-square",
+  "name": "Biberach Market Square",
+  "country": "DE",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "RR_bvFBoM2s",
+  "channel": "Stadt Biberach",
+  "watching": "7 watching",
+  "source": "https://www.youtube.com/watch?v=RR_bvFBoM2s"
+ },
+ {
   "id": "guinea-pigs-at-home-japan",
   "name": "Guinea pigs at home, Japan",
   "country": "JP",
@@ -8284,6 +8363,18 @@
   "channel": "もるちらんど",
   "watching": "35 watching",
   "source": "https://www.youtube.com/watch?v=V3MFRQFsJ2c"
+ },
+ {
+  "id": "sixth-avenue-west-village",
+  "name": "Sixth Avenue, West Village",
+  "country": "US",
+  "state": "New York",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "CDEONENucM8",
+  "channel": "Brandon Remler Photo",
+  "watching": "17 watching",
+  "source": "https://www.youtube.com/watch?v=CDEONENucM8"
  },
  {
   "id": "mirror-lake",
@@ -9697,6 +9788,17 @@
   "source": "https://www.youtube.com/watch?v=7gOLLJGudNo"
  },
  {
+  "id": "riga-zoo-lemurs",
+  "name": "Riga Zoo Lemurs",
+  "country": "LV",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "yt4H2VkOKo0",
+  "channel": "RigaZOO",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=yt4H2VkOKo0"
+ },
+ {
   "id": "caberfae-peaks-east-peak-triple",
   "name": "Caberfae Peaks- East Peak Triple",
   "country": "US",
@@ -10466,6 +10568,17 @@
   "source": "https://www.youtube.com/watch?v=CXA0U-3WSsY"
  },
  {
+  "id": "ahlbeck-pier-usedom",
+  "name": "Ahlbeck Pier, Usedom",
+  "country": "DE",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "Uvhj6SvU5WI",
+  "channel": "UsedomTravel",
+  "watching": "4 watching",
+  "source": "https://www.youtube.com/watch?v=Uvhj6SvU5WI"
+ },
+ {
   "id": "g-ttingen-old-town-hall-and-the-g-nselie",
   "name": "Göttingen: Old Town Hall and the Gänseliesel",
   "country": "DE",
@@ -10625,6 +10738,17 @@
   "source": "https://www.youtube.com/watch?v=tQBGH__Fq_0"
  },
  {
+  "id": "saint-malo-from-les-thermes-marins",
+  "name": "Saint-Malo from Les Thermes Marins",
+  "country": "FR",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "VNOV8KgGR0c",
+  "channel": "🔴 Webcam Saint-Malo - Les Thermes Marins",
+  "watching": "13 watching",
+  "source": "https://www.youtube.com/watch?v=VNOV8KgGR0c"
+ },
+ {
   "id": "villa-del-palmar-at-the-islands-of-loret",
   "name": "Villa del Palmar at the Islands of Loreto",
   "country": "MX",
@@ -10657,6 +10781,17 @@
   "channel": "Webcam Hansaplatz | Dortmund | Germany",
   "watching": "31 watching",
   "source": "https://www.youtube.com/watch?v=U8jWjP5yUJg"
+ },
+ {
+  "id": "piazza-duomo-trento",
+  "name": "Piazza Duomo, Trento",
+  "country": "IT",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "9YhK1NlW-P8",
+  "channel": "Live Trento H24 - Piazza Duomo",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=9YhK1NlW-P8"
  },
  {
   "id": "hertrich-weather-tred-avon-river",
@@ -11009,6 +11144,17 @@
   "channel": "DestC",
   "watching": "2 watching",
   "source": "https://www.youtube.com/watch?v=lLYosWv_AwQ"
+ },
+ {
+  "id": "tallinn-looking-east",
+  "name": "Tallinn, Looking East",
+  "country": "EE",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "jA6QRu26Ezg",
+  "channel": "TimecaPSule",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=jA6QRu26Ezg"
  },
  {
   "id": "livekamera-raahe",
@@ -11535,6 +11681,17 @@
   "source": "https://www.youtube.com/watch?v=nT8aBQx8OS4"
  },
  {
+  "id": "vol-ji-potok-arboretum-bird-feeder",
+  "name": "Volčji Potok Arboretum Bird Feeder",
+  "country": "SI",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "AIborQclSeo",
+  "channel": "Arboretum Volcji Potok",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=AIborQclSeo"
+ },
+ {
   "id": "kazimierz-dolny-market-square",
   "name": "Kazimierz Dolny market square",
   "country": "PL",
@@ -11622,6 +11779,17 @@
   "channel": "Raglan Sportfishing",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=eOnZBBVqwb0"
+ },
+ {
+  "id": "zeln-trh-brno",
+  "name": "Zelný trh, Brno",
+  "country": "CZ",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "UkoqCxne5Y8",
+  "channel": "Brno Stred",
+  "watching": "5 watching",
+  "source": "https://www.youtube.com/watch?v=UkoqCxne5Y8"
  },
  {
   "id": "teugega-country-club-boat-dock-view",
@@ -11949,6 +12117,17 @@
   "channel": "Madeira-Web Beaches",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=QcMxxAIo8CI"
+ },
+ {
+  "id": "sacred-heart-church-southend-on-sea",
+  "name": "Sacred Heart Church, Southend-on-Sea",
+  "country": "GB",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "3gO_9lgSEzo",
+  "channel": "Sacred Heart of Jesus Church, Southend-on-Sea",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=3gO_9lgSEzo"
  },
  {
   "id": "colorado-springs-2",
@@ -12870,6 +13049,17 @@
   "source": "https://www.youtube.com/watch?v=R-ngJwq1cYg"
  },
  {
+  "id": "mittenwald-and-its-mountains",
+  "name": "Mittenwald and its Mountains",
+  "country": "DE",
+  "category": "mountain",
+  "type": "youtube",
+  "videoId": "ra_KBU_Qnso",
+  "channel": "Fabian Roessler",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=ra_KBU_Qnso"
+ },
+ {
   "id": "webkamera-bratislava-vajnory-mal-karpaty",
   "name": "Webkamera Bratislava - Vajnory - Malé Karpaty",
   "country": "SK",
@@ -13032,6 +13222,17 @@
   "source": "https://www.youtube.com/watch?v=ySyPgIJ74GE"
  },
  {
+  "id": "pfaffenhofen-an-der-roth-from-the-church",
+  "name": "Pfaffenhofen an der Roth from the Church Tower",
+  "country": "DE",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "WpOjXw7FN3E",
+  "channel": "Vereinsring Pfaffenhofen a.d. Roth e.V.",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=WpOjXw7FN3E"
+ },
+ {
   "id": "sailaway-st-anthony",
   "name": "Sailaway St Anthony",
   "country": "GB",
@@ -13153,6 +13354,17 @@
   "channel": "Jacob Westerhof - McMaster University",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=Q2VLYsYEjfU"
+ },
+ {
+  "id": "koper-old-town-from-the-bell-tower",
+  "name": "Koper Old Town from the Bell Tower",
+  "country": "SI",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "I4iv2upaRJ0",
+  "channel": "Koper Live Cams",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=I4iv2upaRJ0"
  },
  {
   "id": "camping-morteratsch",
@@ -13488,215 +13700,357 @@
   "source": "https://www.youtube.com/watch?v=ljRIiZitl3s"
  },
  {
-  "id": "basilica-of-the-sacred-heart-krak-w",
-  "name": "Basilica of the Sacred Heart, Kraków",
-  "country": "PL",
-  "category": "landmark",
+  "id": "utsjoki-aurora-cam",
+  "name": "Utsjoki Aurora Cam",
+  "country": "FI",
+  "category": "nature",
   "type": "youtube",
-  "videoId": "nw8654jryro",
-  "channel": "Jezuici Kraków",
-  "watching": "16 watching",
-  "source": "https://www.youtube.com/watch?v=nw8654jryro"
+  "videoId": "Iw5VhekzbxE",
+  "channel": "Aurora Borealis (LIVE!)",
+  "watching": "30 watching",
+  "source": "https://www.youtube.com/watch?v=Iw5VhekzbxE"
  },
  {
-  "id": "planica",
-  "name": "Planica",
-  "country": "SI",
-  "category": "mountain",
-  "type": "youtube",
-  "videoId": "BSrovWF5pc4",
-  "channel": "Kranjska Gora",
-  "watching": "3 watching",
-  "source": "https://www.youtube.com/watch?v=BSrovWF5pc4"
- },
- {
-  "id": "tre-cime-di-lavaredo-from-rifugio-locate",
-  "name": "Tre Cime di Lavaredo from Rifugio Locatelli",
-  "country": "IT",
-  "category": "mountain",
-  "type": "youtube",
-  "videoId": "i01hobM_hGA",
-  "channel": "Scenari Digitali",
-  "watching": "2 watching",
-  "source": "https://www.youtube.com/watch?v=i01hobM_hGA"
- },
- {
-  "id": "port-of-friday-harbor",
-  "name": "Port of Friday Harbor",
-  "country": "US",
-  "state": "Washington",
-  "category": "harbour",
-  "type": "youtube",
-  "videoId": "pr2p_uvmXh8",
-  "channel": "Port of Friday Harbor",
-  "watching": "24 watching",
-  "source": "https://www.youtube.com/watch?v=pr2p_uvmXh8"
- },
- {
-  "id": "mohelnice-n-m-st-svobody",
-  "name": "Mohelnice, Náměstí Svobody",
+  "id": "prague-s-christmas-tram-maza-ka",
+  "name": "Prague's Christmas Tram, Mazačka",
   "country": "CZ",
-  "category": "city",
+  "category": "transport",
   "type": "youtube",
-  "videoId": "bspq1OGRfLo",
-  "channel": "TVMohelnice",
-  "watching": "3 watching",
-  "source": "https://www.youtube.com/watch?v=bspq1OGRfLo"
+  "videoId": "0_QZAD69_xI",
+  "channel": "SlowTV",
+  "watching": "294 watching",
+  "source": "https://www.youtube.com/watch?v=0_QZAD69_xI"
  },
  {
-  "id": "south-beach-south-haven",
-  "name": "South Beach, South Haven",
-  "country": "US",
-  "state": "Michigan",
+  "id": "praia-grande-s-o-paulo-coast",
+  "name": "Praia Grande, São Paulo Coast",
+  "country": "BR",
   "category": "beach",
   "type": "youtube",
-  "videoId": "G-tlKF32_p4",
-  "channel": "City of South Haven",
-  "watching": "34 watching",
-  "source": "https://www.youtube.com/watch?v=G-tlKF32_p4"
+  "videoId": "uDrBE845SIs",
+  "channel": "Marcelo Praia Grande e Região",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=uDrBE845SIs"
  },
  {
-  "id": "biberach-market-square",
-  "name": "Biberach Market Square",
-  "country": "DE",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "RR_bvFBoM2s",
-  "channel": "Stadt Biberach",
-  "watching": "7 watching",
-  "source": "https://www.youtube.com/watch?v=RR_bvFBoM2s"
- },
- {
-  "id": "sixth-avenue-west-village",
-  "name": "Sixth Avenue, West Village",
+  "id": "main-street-sag-harbor",
+  "name": "Main Street, Sag Harbor",
   "country": "US",
   "state": "New York",
   "category": "city",
   "type": "youtube",
-  "videoId": "CDEONENucM8",
-  "channel": "Brandon Remler Photo",
-  "watching": "17 watching",
-  "source": "https://www.youtube.com/watch?v=CDEONENucM8"
+  "videoId": "qneJUIWMlzQ",
+  "channel": "Hamptons. com",
+  "watching": "23 watching",
+  "source": "https://www.youtube.com/watch?v=qneJUIWMlzQ"
  },
  {
-  "id": "riga-zoo-lemurs",
-  "name": "Riga Zoo Lemurs",
-  "country": "LV",
-  "category": "wildlife",
-  "type": "youtube",
-  "videoId": "yt4H2VkOKo0",
-  "channel": "RigaZOO",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=yt4H2VkOKo0"
- },
- {
-  "id": "ahlbeck-pier-usedom",
-  "name": "Ahlbeck Pier, Usedom",
-  "country": "DE",
-  "category": "beach",
-  "type": "youtube",
-  "videoId": "Uvhj6SvU5WI",
-  "channel": "UsedomTravel",
-  "watching": "4 watching",
-  "source": "https://www.youtube.com/watch?v=Uvhj6SvU5WI"
- },
- {
-  "id": "saint-malo-from-les-thermes-marins",
-  "name": "Saint-Malo from Les Thermes Marins",
-  "country": "FR",
-  "category": "beach",
-  "type": "youtube",
-  "videoId": "VNOV8KgGR0c",
-  "channel": "🔴 Webcam Saint-Malo - Les Thermes Marins",
-  "watching": "13 watching",
-  "source": "https://www.youtube.com/watch?v=VNOV8KgGR0c"
- },
- {
-  "id": "piazza-duomo-trento",
-  "name": "Piazza Duomo, Trento",
-  "country": "IT",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "9YhK1NlW-P8",
-  "channel": "Live Trento H24 - Piazza Duomo",
-  "watching": "3 watching",
-  "source": "https://www.youtube.com/watch?v=9YhK1NlW-P8"
- },
- {
-  "id": "tallinn-looking-east",
-  "name": "Tallinn, Looking East",
-  "country": "EE",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "jA6QRu26Ezg",
-  "channel": "TimecaPSule",
-  "watching": "2 watching",
-  "source": "https://www.youtube.com/watch?v=jA6QRu26Ezg"
- },
- {
-  "id": "vol-ji-potok-arboretum-bird-feeder",
-  "name": "Volčji Potok Arboretum Bird Feeder",
-  "country": "SI",
-  "category": "wildlife",
-  "type": "youtube",
-  "videoId": "AIborQclSeo",
-  "channel": "Arboretum Volcji Potok",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=AIborQclSeo"
- },
- {
-  "id": "zeln-trh-brno",
-  "name": "Zelný trh, Brno",
-  "country": "CZ",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "UkoqCxne5Y8",
-  "channel": "Brno Stred",
-  "watching": "5 watching",
-  "source": "https://www.youtube.com/watch?v=UkoqCxne5Y8"
- },
- {
-  "id": "sacred-heart-church-southend-on-sea",
-  "name": "Sacred Heart Church, Southend-on-Sea",
-  "country": "GB",
+  "id": "balc-n-de-europa-nerja",
+  "name": "Balcón de Europa, Nerja",
+  "country": "ES",
   "category": "landmark",
   "type": "youtube",
-  "videoId": "3gO_9lgSEzo",
-  "channel": "Sacred Heart of Jesus Church, Southend-on-Sea",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=3gO_9lgSEzo"
+  "videoId": "liW4_fLCE5A",
+  "channel": "meteo365es",
+  "watching": "4 watching",
+  "source": "https://www.youtube.com/watch?v=liW4_fLCE5A"
  },
  {
-  "id": "mittenwald-and-its-mountains",
-  "name": "Mittenwald and its Mountains",
+  "id": "clayton-s-landing-gatlinburg-skypark",
+  "name": "Clayton's Landing, Gatlinburg SkyPark",
+  "country": "US",
+  "state": "Tennessee",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "Exaxsl-pg84",
+  "channel": "Gatlinburg SkyPark",
+  "watching": "28 watching",
+  "source": "https://www.youtube.com/watch?v=Exaxsl-pg84"
+ },
+ {
+  "id": "la-mata-beach-torrevieja",
+  "name": "La Mata Beach, Torrevieja",
+  "country": "ES",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "2axfHUSD97E",
+  "channel": "ProyectoMastral",
+  "watching": "6 watching",
+  "source": "https://www.youtube.com/watch?v=2axfHUSD97E"
+ },
+ {
+  "id": "buffalo-naval-park",
+  "name": "Buffalo Naval Park",
+  "country": "US",
+  "state": "New York",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "8HHdLeK4QR0",
+  "channel": "Buffalo and Erie County Naval & Military Park",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=8HHdLeK4QR0"
+ },
+ {
+  "id": "hyland-hills-ski-area-bloomington",
+  "name": "Hyland Hills Ski Area, Bloomington",
+  "country": "US",
+  "state": "Minnesota",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "h1oeDxnOebM",
+  "channel": "Three Rivers Parks",
+  "watching": "48 watching",
+  "source": "https://www.youtube.com/watch?v=h1oeDxnOebM"
+ },
+ {
+  "id": "port-of-qu-bec",
+  "name": "Port of Québec",
+  "country": "CA",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "h_NkY62h7uM",
+  "channel": "Port Quebec",
+  "watching": "10 watching",
+  "source": "https://www.youtube.com/watch?v=h_NkY62h7uM"
+ },
+ {
+  "id": "aspen-mountain-snow-stake",
+  "name": "Aspen Mountain Snow Stake",
+  "country": "US",
+  "state": "Colorado",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "vcc6yoSu3-U",
+  "channel": "Aspen Snowmass",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=vcc6yoSu3-U"
+ },
+ {
+  "id": "snoasis-winter-park-resort",
+  "name": "Snoasis, Winter Park Resort",
+  "country": "US",
+  "state": "Colorado",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "Dt_WhmxV0yE",
+  "channel": "Winter Park Resort",
+  "watching": "7 watching",
+  "source": "https://www.youtube.com/watch?v=Dt_WhmxV0yE"
+ },
+ {
+  "id": "cape-south-wapusk-national-park",
+  "name": "Cape South, Wapusk National Park",
+  "country": "CA",
+  "category": "nature",
+  "type": "youtube",
+  "videoId": "dF6frKSZZU8",
+  "channel": "Explore Panda and Polar Bear Cams",
+  "watching": "137 watching",
+  "source": "https://www.youtube.com/watch?v=dF6frKSZZU8"
+ },
+ {
+  "id": "lyngen-north-aurora-cam",
+  "name": "Lyngen North Aurora Cam",
+  "country": "NO",
+  "category": "nature",
+  "type": "youtube",
+  "videoId": "W6eCjgNWv4E",
+  "channel": "Lyngen North",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=W6eCjgNWv4E"
+ },
+ {
+  "id": "biberach-from-the-church-tower",
+  "name": "Biberach from the Church Tower",
   "country": "DE",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "sCTxVD51vzE",
+  "channel": "Stadt Biberach",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=sCTxVD51vzE"
+ },
+ {
+  "id": "snowworld-zoetermeer-indoor-ski-slope",
+  "name": "SnowWorld Zoetermeer Indoor Ski Slope",
+  "country": "NL",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "NQ9r6Mk9L1s",
+  "channel": "SnowWorld",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=NQ9r6Mk9L1s"
+ },
+ {
+  "id": "nallikari-seaside-aurora-cam-oulu",
+  "name": "Nallikari Seaside Aurora Cam, Oulu",
+  "country": "FI",
+  "category": "nature",
+  "type": "youtube",
+  "videoId": "JMQ7QM9mg5U",
+  "channel": "Samimaka",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=JMQ7QM9mg5U"
+ },
+ {
+  "id": "troms-harbour-and-city-centre",
+  "name": "Tromsø Harbour and City Centre",
+  "country": "NO",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "zEFbX2Yo0ks",
+  "channel": "Tromsø Havn KF - Livestream Sentrum",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=zEFbX2Yo0ks"
+ },
+ {
+  "id": "lakeview-triple-chair-schweitzer",
+  "name": "Lakeview Triple Chair, Schweitzer",
+  "country": "US",
+  "state": "Idaho",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "7vfVVc9AhcQ",
+  "channel": "Schweitzer",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=7vfVVc9AhcQ"
+ },
+ {
+  "id": "alexandria-bay-docks-thousand-islands",
+  "name": "Alexandria Bay Docks, Thousand Islands",
+  "country": "US",
+  "state": "New York",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "yWr9-HqS2Ys",
+  "channel": "Alexandria Bay Chamber of Commerce",
+  "watching": "5 watching",
+  "source": "https://www.youtube.com/watch?v=yWr9-HqS2Ys"
+ },
+ {
+  "id": "main-street-jonesborough",
+  "name": "Main Street, Jonesborough",
+  "country": "US",
+  "state": "Tennessee",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "UNREng1viJc",
+  "channel": "Jonesborough",
+  "watching": "4 watching",
+  "source": "https://www.youtube.com/watch?v=UNREng1viJc"
+ },
+ {
+  "id": "reykjav-k-aurora-cam",
+  "name": "Reykjavík Aurora Cam",
+  "country": "IS",
+  "category": "nature",
+  "type": "youtube",
+  "videoId": "exshoGpNXZk",
+  "channel": "Aurora Reykjavík The Northern Lights Center",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=exshoGpNXZk"
+ },
+ {
+  "id": "loredo-and-somo-beaches-santander-bay",
+  "name": "Loredo and Somo Beaches, Santander Bay",
+  "country": "ES",
+  "category": "surf",
+  "type": "youtube",
+  "videoId": "bV_ltoX7Jy8",
+  "channel": "Tend Networks",
+  "watching": "5 watching",
+  "source": "https://www.youtube.com/watch?v=bV_ltoX7Jy8"
+ },
+ {
+  "id": "nuuk-fjord-aurora-cam",
+  "name": "Nuuk Fjord Aurora Cam",
+  "country": "GL",
+  "category": "nature",
+  "type": "youtube",
+  "videoId": "wN5qtfbWd0Y",
+  "channel": "Malik Hansen",
+  "watching": "322 watching",
+  "source": "https://www.youtube.com/watch?v=wN5qtfbWd0Y"
+ },
+ {
+  "id": "aurora-camp-moose-mountain-fairbanks",
+  "name": "Aurora Camp, Moose Mountain, Fairbanks",
+  "country": "US",
+  "state": "Alaska",
+  "category": "nature",
+  "type": "youtube",
+  "videoId": "zSHHC6ozNDk",
+  "channel": "Aurora Camp",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=zSHHC6ozNDk"
+ },
+ {
+  "id": "troms-aurora-cam",
+  "name": "Tromsø Aurora Cam",
+  "country": "NO",
+  "category": "nature",
+  "type": "youtube",
+  "videoId": "jnOzc1or-oE",
+  "channel": "Arctic Campers",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=jnOzc1or-oE"
+ },
+ {
+  "id": "luosto-fell-aurora-cam-pyh-luosto",
+  "name": "Luosto Fell Aurora Cam, Pyhä-Luosto",
+  "country": "FI",
+  "category": "nature",
+  "type": "youtube",
+  "videoId": "dyRSvHGGvA8",
+  "channel": " Aurora Magic – live from Pyhä-Luosto, Lapland!",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=dyRSvHGGvA8"
+ },
+ {
+  "id": "cooke-city-montana",
+  "name": "Cooke City, Montana",
+  "country": "US",
+  "state": "Montana",
   "category": "mountain",
   "type": "youtube",
-  "videoId": "ra_KBU_Qnso",
-  "channel": "Fabian Roessler",
+  "videoId": "hzcsPl8MtXU",
+  "channel": "Cooke City Sinclair",
   "watching": "",
-  "source": "https://www.youtube.com/watch?v=ra_KBU_Qnso"
+  "source": "https://www.youtube.com/watch?v=hzcsPl8MtXU"
  },
  {
-  "id": "pfaffenhofen-an-der-roth-from-the-church",
-  "name": "Pfaffenhofen an der Roth from the Church Tower",
-  "country": "DE",
-  "category": "city",
+  "id": "squam-lake-new-hampshire",
+  "name": "Squam Lake, New Hampshire",
+  "country": "US",
+  "state": "New Hampshire",
+  "category": "nature",
   "type": "youtube",
-  "videoId": "WpOjXw7FN3E",
-  "channel": "Vereinsring Pfaffenhofen a.d. Roth e.V.",
+  "videoId": "sipT6Vatl64",
+  "channel": "Rockywold Deephaven",
   "watching": "",
-  "source": "https://www.youtube.com/watch?v=WpOjXw7FN3E"
+  "source": "https://www.youtube.com/watch?v=sipT6Vatl64"
  },
  {
-  "id": "koper-old-town-from-the-bell-tower",
-  "name": "Koper Old Town from the Bell Tower",
-  "country": "SI",
-  "category": "city",
+  "id": "goose-spit-comox",
+  "name": "Goose Spit, Comox",
+  "country": "CA",
+  "category": "beach",
   "type": "youtube",
-  "videoId": "I4iv2upaRJ0",
-  "channel": "Koper Live Cams",
+  "videoId": "EqZU1Y6bLWs",
+  "channel": "Goose Spit Live Webcam",
   "watching": "",
-  "source": "https://www.youtube.com/watch?v=I4iv2upaRJ0"
+  "source": "https://www.youtube.com/watch?v=EqZU1Y6bLWs"
+ },
+ {
+  "id": "allyn-s-lodge-sugarbush",
+  "name": "Allyn's Lodge, Sugarbush",
+  "country": "US",
+  "state": "Vermont",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "dR2pY9L3md8",
+  "channel": "Sugarbush Resort",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=dR2pY9L3md8"
  }
 ]
