@@ -449,13 +449,15 @@ function tripLinks(name, keys) {
 <a class="triplink" ${rel} href="https://www.getyourguide.com/s/?q=${encodeURIComponent(name)}&partner_id=${AFF.gyg}&cmp=watchthiscam">Things to do in ${esc(name)} <span>GetYourGuide →</span></a>
 <p class="credit">If you book through these links we may earn a small commission. It costs you nothing extra.</p>`;
 }
-// Country and city pages: a Booking link only where there is a checked Booking page for that exact place; GetYourGuide's search link always.
+// Country and city pages: Booking's own page for that exact place where one has been checked, otherwise a Booking search by name
+// (that link format was click-checked on 8 Dec 2026); GetYourGuide's search link always.
+const NO_BOOKING_SEARCH = new Set(['Caribbean']);
 // No trip box where pitching a holiday would be out of place.
 const NO_TRIP = new Set(['AQ', 'RU', 'UA', 'BY', 'CD']);
 function hubTrip(name, key, where) {
   if (!AFF.on || !name) return '';
   const bp = BOOKING_PAGES[key], rel = 'rel="sponsored nofollow noopener" target="_blank"', q = encodeURIComponent(where || name), nm = (NEEDS_THE.has(name) ? 'the ' : '') + esc(name);
-  const bUrl = bp ? `https://www.booking.com/${bp}.html?aid=${AFF.booking}&label=watchthiscam` : '';
+  const bUrl = bp ? `https://www.booking.com/${bp}.html?aid=${AFF.booking}&label=watchthiscam` : NO_BOOKING_SEARCH.has(name) ? '' : `https://www.booking.com/searchresults.html?ss=${q}&aid=${AFF.booking}&label=watchthiscam`;
   return `<div class="section-head"><h2>Planning to go?</h2></div><div class="triprow">${bUrl ? `<a class="triplink" ${rel} href="${bUrl}">Places to stay in ${nm} <span>Booking.com →</span></a>
 ` : ''}<a class="triplink" ${rel} href="https://www.getyourguide.com/s/?q=${q}&partner_id=${AFF.gyg}&cmp=watchthiscam">Things to do in ${nm} <span>GetYourGuide →</span></a>
 <p class="credit">If you book through these links we may earn a small commission. It costs you nothing extra.</p></div>
@@ -1768,6 +1770,7 @@ const ARTICLES = [
 ];
 const articleUrls = [], FEATURED = {};
 // "Planning to go?" on the guides people read before a trip: the same affiliate links the cam pages carry.
+const TRIP_SEARCH = { Levi: 'Levi, Finland' };   // what to search Booking for when the short name could mean somewhere else
 const GUIDE_TRIPS = {
   'christmas-live-cams': [['Rovaniemi', ['country:FI']], ['Munich', ['country:DE']], ['Prague', ['city:prague', 'country:CZ']]],
   'new-years-eve-live-cams': [['Sydney', ['country:AU']], ['New York', ['city:new-york', 'state:new-york']], ['Madeira', ['city:madeira', 'country:PT']], ['Reykjavik', ['country:IS']]],
@@ -1775,7 +1778,7 @@ const GUIDE_TRIPS = {
   'northern-lights-live-cams': [['Tromso', ['city:tromso', 'country:NO']], ['Rovaniemi', ['country:FI']], ['Reykjavik', ['country:IS']]],
 };
 const guideTrips = slug => { const t = GUIDE_TRIPS[slug]; if (!t || !AFF.on) return ''; const credit = '<p class="credit">If you book through these links we may earn a small commission. It costs you nothing extra.</p>';
-  return `<div class="section-head"><h2>Planning to go?</h2></div>\n${t.map(([n]) => `<a class="triplink" rel="sponsored nofollow noopener" target="_blank" href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(n)}&aid=${AFF.booking}&label=watchthiscam">Places to stay in ${esc(n)} <span>Booking.com →</span></a>\n<a class="triplink" rel="sponsored nofollow noopener" target="_blank" href="https://www.getyourguide.com/s/?q=${encodeURIComponent(n)}&partner_id=${AFF.gyg}&cmp=watchthiscam">Things to do in ${esc(n)} <span>GetYourGuide →</span></a>`).join('\n')}\n${credit}`; };
+  return `<div class="section-head"><h2>Planning to go?</h2></div>\n${t.map(([n]) => `<a class="triplink" rel="sponsored nofollow noopener" target="_blank" href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(TRIP_SEARCH[n] || n)}&aid=${AFF.booking}&label=watchthiscam">Places to stay in ${esc(n)} <span>Booking.com →</span></a>\n<a class="triplink" rel="sponsored nofollow noopener" target="_blank" href="https://www.getyourguide.com/s/?q=${encodeURIComponent(n)}&partner_id=${AFF.gyg}&cmp=watchthiscam">Things to do in ${esc(n)} <span>GetYourGuide →</span></a>`).join('\n')}\n${credit}`; };
 for (const a of ARTICLES) {
   const resolved = [], seen = new Set();
   for (const pk of a.picks) { const c = pk.vid ? cams.find(x => x.videoId === healed(pk.vid)) : pk.id ? cams.find(x => x.id === pk.id) : pickCam(pk.m, pk.cat, pk.country); if (c && !seen.has(c.id)) { seen.add(c.id); resolved.push({ c, why: pk.why, tz: pk.tz }); } }
