@@ -200,4 +200,22 @@ module.exports = {
       ] },
     ],
   },
+  'city:sydney': {
+    lede: 'Sydney live: the Harbour Bridge and the Opera House from across the water, and Bondi Beach. The two views most people picture when they think of Sydney.',
+    picks: [
+      { id: 'webcamsydney-1-of-harbour', why: 'the Harbour Bridge and the Opera House in one frame, with ferries crossing the harbour. This is the one to have open for the New Year fireworks.' },
+      { id: 'bondi-beach-sydney', why: 'Bondi Beach from above the promenade: the surf, the lifeguard flags and the crowds on a hot day.' },
+    ],
+    sections: [
+      { h: 'Watching Sydney from Ireland or the UK', p: [
+        'Sydney is 11 hours ahead of Ireland and the UK from November to March, 9 hours ahead from April to September, and 10 hours ahead for a few weeks in between while the clocks change. So when you are having your breakfast, it is evening in Sydney and the harbour is lit up.',
+        'New Year’s Eve is the big one. The midnight fireworks over the Harbour Bridge go off at 1pm on 31 December, Irish time, and there is an earlier family display at 9pm Sydney time (10am Irish time). Christmas Day at Bondi is a tradition of its own, with thousands of Irish and British backpackers on the beach.',
+      ] },
+    ],
+    faq: [
+      { q: 'Can I watch the Sydney New Year fireworks live?', a: 'Yes. The Sydney Harbour cam on this page looks straight at the Harbour Bridge and the Opera House. The midnight fireworks are at 1pm on 31 December in Ireland and the UK.' },
+      { q: 'Is there a live webcam of Bondi Beach?', a: 'Yes. The Bondi Beach cam streams live video from above the promenade, 24 hours a day.' },
+      { q: 'What time is it in Sydney now?', a: 'Sydney is 11 hours ahead of Ireland and the UK from November to March and 9 hours ahead from April to September (10 hours for a few weeks around the clock changes). Each cam page shows the local time next to the stream.' },
+    ],
+  },
 };
