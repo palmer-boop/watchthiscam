@@ -118,9 +118,9 @@ const CITIES = [
   ['Chicago','US',['chicago'],41.88,-87.63,'America/Chicago','Illinois'],['Nashville','US',['nashville'],36.16,-86.78,'America/Chicago','Tennessee'],['San Diego','US',['san diego'],32.72,-117.16,'America/Los_Angeles','California'],['Honolulu','US',['waikiki','honolulu','oahu'],21.31,-157.86,'Pacific/Honolulu','Hawaii'],['Fort Lauderdale','US',['fort lauderdale','dania beach'],26.12,-80.14,'America/New_York','Florida'],
   ['Paris','FR',['paris','eiffel','montmartre'],48.86,2.35,'Europe/Paris'],['Venice','IT',['venice','venezia','san marco','rialto'],45.44,12.32,'Europe/Rome'],['Rome','IT',['rome','roma','trevi','colosseum'],41.9,12.5,'Europe/Rome'],
   ['Florence','IT',['florence','firenze'],43.77,11.26,'Europe/Rome'],['Milan','IT',['milan','milano'],45.46,9.19,'Europe/Rome'],['Naples','IT',['naples','napoli'],40.85,14.27,'Europe/Rome'],['Cinque Terre','IT',['cinque terre','manarola','riomaggiore'],44.13,9.71,'Europe/Rome'],
-  ['Barcelona','ES',['barcelona'],41.39,2.17,'Europe/Madrid'],['Madrid','ES',['madrid'],40.42,-3.7,'Europe/Madrid'],['Amsterdam','NL',['amsterdam'],52.37,4.9,'Europe/Amsterdam'],['Rotterdam','NL',['rotterdam'],51.92,4.48,'Europe/Amsterdam'],
-  ['Dublin','IE',['dublin'],53.35,-6.26,'Europe/Dublin'],['Galway','IE',['galway'],53.27,-9.05,'Europe/Dublin'],['Sydney','AU',['sydney','bondi'],-33.87,151.21,'Australia/Sydney'],['Melbourne','AU',['melbourne'],-37.81,144.96,'Australia/Melbourne'],
-  ['Lisbon','PT',['lisbon','lisboa'],38.72,-9.14,'Europe/Lisbon'],['Porto','PT',['porto'],41.15,-8.61,'Europe/Lisbon'],['Prague','CZ',['prague','praha'],50.08,14.44,'Europe/Prague'],['Vienna','AT',['vienna','wien'],48.21,16.37,'Europe/Vienna'],
+  ['Barcelona','ES',['barcelona'],41.39,2.17,'Europe/Madrid'],['Madrid','ES',['madrid'],40.42,-3.7,'Europe/Madrid'],['Amsterdam','NL',['amsterdam','ij-haven'],52.37,4.9,'Europe/Amsterdam'],['Rotterdam','NL',['rotterdam'],51.92,4.48,'Europe/Amsterdam'],
+  ['Dublin','IE',['dublin','dun laoghaire','howth'],53.35,-6.26,'Europe/Dublin'],['Galway','IE',['galway'],53.27,-9.05,'Europe/Dublin'],['Sydney','AU',['sydney','bondi'],-33.87,151.21,'Australia/Sydney'],['Melbourne','AU',['melbourne'],-37.81,144.96,'Australia/Melbourne'],
+  ['Lisbon','PT',['lisbon','lisboa'],38.72,-9.14,'Europe/Lisbon'],['Porto','PT',['porto','matosinhos','gaia','ribeira do porto'],41.15,-8.61,'Europe/Lisbon'],['Prague','CZ',['prague','praha'],50.08,14.44,'Europe/Prague'],['Vienna','AT',['vienna','wien'],48.21,16.37,'Europe/Vienna'],
   ['Berlin','DE',['berlin'],52.52,13.4,'Europe/Berlin'],['Munich','DE',['munich','munchen','münchen'],48.14,11.58,'Europe/Berlin'],['Zurich','CH',['zurich'],47.38,8.54,'Europe/Zurich'],['Geneva','CH',['geneva'],46.2,6.14,'Europe/Zurich'],
   ['Zermatt','CH',['zermatt','matterhorn'],46.02,7.75,'Europe/Zurich'],['Athens','GR',['athens'],37.98,23.73,'Europe/Athens'],['Istanbul','TR',['istanbul'],41.01,28.98,'Europe/Istanbul'],['Dubai','AE',['dubai'],25.2,55.27,'Asia/Dubai'],
   ['Singapore','SG',['singapore'],1.35,103.82,'Asia/Singapore'],['Hong Kong','HK',['hong kong'],22.32,114.17,'Asia/Hong_Kong'],['Bangkok','TH',['bangkok'],13.76,100.5,'Asia/Bangkok'],['Seoul','KR',['seoul'],37.57,126.98,'Asia/Seoul'],
@@ -128,13 +128,15 @@ const CITIES = [
   ['Auckland','NZ',['auckland'],-36.85,174.76,'Pacific/Auckland'],['Queenstown','NZ',['queenstown'],-45.03,168.66,'Pacific/Auckland'],['Toronto','CA',['toronto'],43.65,-79.38,'America/Toronto'],['Vancouver','CA',['vancouver'],49.28,-123.12,'America/Vancouver'],
   ['Edinburgh','GB',['edinburgh'],55.95,-3.19,'Europe/London'],['Nazare','PT',['nazar'],39.6,-9.07,'Europe/Lisbon'],['Madeira','PT',['madeira','funchal','machico'],32.65,-16.91,'Atlantic/Madeira'],['Tenerife','ES',['tenerife'],28.29,-16.63,'Atlantic/Canary'],
   ['Corfu','GR',['corfu'],39.62,19.92,'Europe/Athens'],['Santorini','GR',['santorini'],36.39,25.46,'Europe/Athens'],['Jackson Hole','US',['jackson hole'],43.48,-110.76,'America/Denver','Wyoming'],['Niagara Falls','CA',['niagara'],43.09,-79.07,'America/Toronto'],
-  ['Zakopane','PL',['zakopane','kuznice','kasprowy'],49.3,19.95,'Europe/Warsaw'],['Palma de Mallorca','ES',['palma de mallorca'],39.57,2.65,'Europe/Madrid'],['Rhodes','GR',['rhodes'],36.43,28.22,'Europe/Athens'],
-  ['Split','HR',['split:','split ·'],43.51,16.44,'Europe/Zagreb'],['Constanta','RO',['constanta','constanța'],44.18,28.63,'Europe/Bucharest'],['Tromso','NO',['tromso','tromsø'],69.65,18.96,'Europe/Oslo'],
+  ['Zakopane','PL',['zakopane','kuznice','kasprowy'],49.3,19.95,'Europe/Warsaw'],['Palma de Mallorca','ES',['palma de mallorca'],39.57,2.65,'Europe/Madrid'],['Rhodes','GR',['rhodes','lindos'],36.43,28.22,'Europe/Athens'],
+  ['Split','HR',['split:','split ·'],43.51,16.44,'Europe/Zagreb'],['Constanta','RO',['constanta','constanța'],44.18,28.63,'Europe/Bucharest'],['Tromso','NO',['tromso','tromsø','troms'],69.65,18.96,'Europe/Oslo'],
   ['Riga','LV',['riga'],56.95,24.11,'Europe/Riga'],['Warsaw','PL',['warsaw','warszaw'],52.23,21.01,'Europe/Warsaw'],['Tallinn','EE',['tallinn'],59.44,24.75,'Europe/Tallinn'],
 ];
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityDefs = CITIES.map(([name, cc, terms, lat, lon, tz, st]) => ({ name, cc, lat, lon, tz, st, slug: slugify(name), re: new RegExp('\\b(' + terms.map(reEsc).join('|') + ')\\b', 'i') }));
-const cityOf = c => cityDefs.find(d => d.cc === c.country && d.re.test(c.name || '')) || null;
+// Names that contain a city word but are somewhere else (Porto Moniz is Madeira, Piazza Venezia is Rome).
+const CITY_NOT = { tokyo: /kiso observatory/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia/i };
+const cityOf = c => cityDefs.find(d => d.cc === c.country && d.re.test(c.name || '') && !(CITY_NOT[d.slug] && CITY_NOT[d.slug].test(c.name || ''))) || null;
 // Countries with a single time zone: lets a cam with no coordinates still show the right local time.
 const COUNTRY_TZ = { IE: 'Europe/Dublin', PT: 'Europe/Lisbon', GB: 'Europe/London', JP: 'Asia/Tokyo', IT: 'Europe/Rome', NL: 'Europe/Amsterdam', ES: 'Europe/Madrid', CH: 'Europe/Zurich', TH: 'Asia/Bangkok', NZ: 'Pacific/Auckland', FI: 'Europe/Helsinki', NO: 'Europe/Oslo', SE: 'Europe/Stockholm', IS: 'Atlantic/Reykjavik', AT: 'Europe/Vienna', DE: 'Europe/Berlin', FR: 'Europe/Paris', KR: 'Asia/Seoul', HK: 'Asia/Hong_Kong', TW: 'Asia/Taipei', SG: 'Asia/Singapore', IN: 'Asia/Kolkata', AE: 'Asia/Dubai', VN: 'Asia/Ho_Chi_Minh', PH: 'Asia/Manila', MY: 'Asia/Kuala_Lumpur', GR: 'Europe/Athens', TR: 'Europe/Istanbul', CZ: 'Europe/Prague', HU: 'Europe/Budapest', PL: 'Europe/Warsaw', DK: 'Europe/Copenhagen', BE: 'Europe/Brussels', IL: 'Asia/Jerusalem', ZA: 'Africa/Johannesburg', KE: 'Africa/Nairobi', EG: 'Africa/Cairo', MA: 'Africa/Casablanca', SI: 'Europe/Ljubljana', GT: 'America/Guatemala', NA: 'Africa/Windhoek', NI: 'America/Managua', CR: 'America/Costa_Rica', BG: 'Europe/Sofia', LI: 'Europe/Vaduz', AZ: 'Asia/Baku', LU: 'Europe/Luxembourg', BA: 'Europe/Sarajevo', CN: 'Asia/Shanghai', CO: 'America/Bogota', PE: 'America/Lima', CL: 'America/Santiago',
   FO: 'Atlantic/Faroe', CV: 'Atlantic/Cape_Verde', BM: 'Atlantic/Bermuda', DO: 'America/Santo_Domingo', BW: 'Africa/Gaborone', HR: 'Europe/Zagreb', LV: 'Europe/Riga', CY: 'Asia/Nicosia', ME: 'Europe/Podgorica', EE: 'Europe/Tallinn', GE: 'Asia/Tbilisi', RS: 'Europe/Belgrade', LT: 'Europe/Vilnius', SK: 'Europe/Bratislava', RO: 'Europe/Bucharest', MT: 'Europe/Malta', HN: 'America/Tegucigalpa', PA: 'America/Panama', JO: 'Asia/Amman', NP: 'Asia/Kathmandu', SA: 'Asia/Riyadh', ZW: 'Africa/Harare', BS: 'America/Nassau', PF: 'Pacific/Tahiti', UA: 'Europe/Kyiv', AR: 'America/Argentina/Buenos_Aires', UY: 'America/Montevideo', MK: 'Europe/Skopje', AL: 'Europe/Tirane', MV: 'Indian/Maldives', TN: 'Africa/Tunis', GI: 'Europe/Gibraltar', MC: 'Europe/Monaco', AD: 'Europe/Andorra', VI: 'America/St_Thomas', SX: 'America/Lower_Princes', TZ: 'Africa/Dar_es_Salaam', UG: 'Africa/Kampala', QA: 'Asia/Qatar', LK: 'Asia/Colombo', KH: 'Asia/Phnom_Penh', EC: 'America/Guayaquil', CU: 'America/Havana', FJ: 'Pacific/Fiji', MU: 'Indian/Mauritius' };
@@ -1017,6 +1019,20 @@ const LOCAL_HUB = { PT: ['pt', 'Webcams ao vivo em Portugal'], BR: ['pt', 'Câme
   IT: ['it', 'Webcam in diretta in Italia'], DE: ['de', 'Live-Webcams in Deutschland'], AT: ['de', 'Live-Webcams in Österreich'], CH: ['de', 'Live-Webcams in der Schweiz'],
   PL: ['pl', 'Kamery na żywo w Polsce'], NO: ['no', 'Webkameraer i Norge'], SE: ['sv', 'Webbkameror i Sverige'], FI: ['fi', 'Webkamerat Suomessa'], NL: ['nl', 'Live webcams in Nederland'],
   GR: ['el', 'Κάμερες live στην Ελλάδα'], HR: ['hr', 'Web kamere uživo u Hrvatskoj'], CZ: ['cs', 'Webkamery online v Česku'], JP: ['ja', '日本のライブカメラ'], MX: ['es', 'Cámaras en vivo en México'] };
+// Hand-written guide text for the city/country pages that search engines show most (src/city-guides.js).
+// Picks only show when that cam is on the page, so a removed cam never leaves a dead link.
+let CITY_GUIDES = {}; try { CITY_GUIDES = require('./src/city-guides.js'); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; }
+function guideBits(key, list) {
+  const g = CITY_GUIDES[key]; if (!g) return { lede: '', top: '', bottom: '', ld: [] };
+  const byId = Object.fromEntries(list.map(c => [c.id, c]));
+  const picks = (g.picks || []).filter(p => byId[p.id]);
+  const para = t => (Array.isArray(t) ? t : [t]).map(x => `<p>${esc(x)}</p>`).join('');
+  const top = picks.length ? `<section class="cityguide"><h2>${esc(g.picksTitle || 'Where to start')}</h2><ol class="picks">${picks.map(p => `<li><a href="/cam/${p.id}.html">${esc(byId[p.id].name)}</a> — ${esc(p.why)}</li>`).join('')}</ol></section>` : '';
+  const bottom = (g.sections || []).map(x => `<section class="cityguide"><h2>${esc(x.h)}</h2>${para(x.p)}</section>`).join('')
+    + ((g.faq || []).length ? `<section class="faq"><h2>Questions</h2>${g.faq.map(x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('\n')}</section>` : '');
+  const ld = (g.faq || []).length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }] : [];
+  return { lede: g.lede ? `<p class="citylede">${esc(g.lede)}</p>` : '', top, bottom, ld, title: g.title, desc: g.desc };
+}
 // Country pages
 for (const co of hubCountries) {
   const list = cams.filter(c => c.country === co), name = countryName[co], p = `/place/${countrySlug[co]}.html`;
@@ -1027,22 +1043,22 @@ for (const co of hubCountries) {
   const title = `${name} Live Webcams — watch ${list.length} ${list.length === 1 ? 'camera' : 'cameras'} now`;
   const desc = hubDesc(list.length, name, topCats, localPhrase(co));
   const intro = `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${name} right now${topCats.length ? ` — ${topCats.join(', ')}` : ''}.${live ? (list.length === 1 ? ' It is live video.' : ` ${live} of them ${live === 1 ? 'is' : 'are'} live video.`) : ''} Pick one to watch, or hit Surprise me to shuffle through them.`;
-  const shown = list.slice(0, 160);
+  const shown = list.slice(0, 160), gb = guideBits('place:' + countrySlug[co], list);
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Live webcams in ${name}`, description: desc, url: SITE_URL + cleanPath(p), isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Live webcams in ${name}`, description: gb.desc || desc, url: SITE_URL + cleanPath(p), isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' },
       { '@type': 'ListItem', position: 2, name: 'Browse', item: SITE_URL + '/browse' },
       { '@type': 'ListItem', position: 3, name }] },
-  ];
-  fs.writeFileSync(path.join(DIST, 'place', countrySlug[co] + '.html'), head(title, desc, thumb(list[0]), p, ld) + header + `
+  ].concat(gb.ld);
+  fs.writeFileSync(path.join(DIST, 'place', countrySlug[co] + '.html'), head(gb.title || title, gb.desc || desc, thumb(list[0]), p, ld) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/browse.html">Browse</a> › ${esc(name)}</nav>
-<div class="hubhead"><h1>Live webcams in ${esc(name)}</h1>${LOCAL_HUB[co] ? `<p class="localname" lang="${LOCAL_HUB[co][0]}">${esc(LOCAL_HUB[co][1])}</p>` : ''}<p>${esc(intro)}</p>
+<div class="hubhead"><h1>Live webcams in ${esc(name)}</h1>${LOCAL_HUB[co] ? `<p class="localname" lang="${LOCAL_HUB[co][0]}">${esc(LOCAL_HUB[co][1])}</p>` : ''}${gb.lede}<p>${esc(intro)}</p>
 <div class="actions"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a><a class="btn ghost" href="/map.html">See on the map</a></div></div>
-<div class="grid">${shown.map(card).join('')}</div>
+${gb.top}<div class="grid">${shown.map(card).join('')}</div>
 ${list.length > shown.length ? `<p class="muted-h" style="margin:16px 0"><a href="/browse.html">See all ${list.length} cams →</a></p>` : ''}
-${NO_TRIP.has(co) ? '' : hubTrip(name, 'country:' + co)}${hubFooter}
+${gb.bottom}${NO_TRIP.has(co) ? '' : hubTrip(name, 'country:' + co)}${hubFooter}
 </main>` + footer);
 }
 
@@ -1087,20 +1103,21 @@ for (const d of hubCities) {
   const title = `${name} Live Webcams — watch ${list.length} ${list.length === 1 ? 'camera' : 'cameras'} now`;
   const desc = hubDesc(list.length, name + (country ? ', ' + country : ''), topCats);
   const intro = `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${name}${country ? ', ' + country : ''} right now${topCats.length ? ` — ${topCats.join(', ')}` : ''}.${live ? (list.length === 1 ? ' It is live video.' : ` ${live} of them ${live === 1 ? 'is' : 'are'} live video.`) : ''} Pick one, or hit Surprise me to shuffle.`;
+  const gb = guideBits('city:' + d.slug, list);
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Live webcams in ${name}`, description: desc, url: SITE_URL + cleanPath(p), isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Live webcams in ${name}`, description: gb.desc || desc, url: SITE_URL + cleanPath(p), isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' },
       { '@type': 'ListItem', position: 2, name: country || 'Browse', item: (country && countrySlug[d.cc]) ? SITE_URL + '/place/' + countrySlug[d.cc] : SITE_URL + '/browse' },
       { '@type': 'ListItem', position: 3, name }] },
-  ];
-  fs.writeFileSync(path.join(DIST, 'city', d.slug + '.html'), head(title, desc, thumb(list[0]), twin || p, ld) + header + `
+  ].concat(gb.ld);
+  fs.writeFileSync(path.join(DIST, 'city', d.slug + '.html'), head(gb.title || title, gb.desc || desc, thumb(list[0]), twin || p, ld) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › ${(country && countrySlug[d.cc]) ? `<a href="/place/${countrySlug[d.cc]}.html">${esc(country)}</a>` : `<a href="/browse.html">Browse</a>`} › ${esc(name)}</nav>
-<div class="hubhead"><h1>Live webcams in ${esc(name)}</h1><p>${esc(intro)}</p>
+<div class="hubhead"><h1>Live webcams in ${esc(name)}</h1>${gb.lede}<p>${esc(intro)}</p>
 <div class="actions"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a><a class="btn ghost" href="/map.html">See on the map</a></div></div>
-<div class="grid">${list.map(card).join('')}</div>
-${NO_TRIP.has(d.cc) ? '' : hubTrip(name, 'city:' + d.slug, country && country !== name ? name + ', ' + country : name)}${hubFooter}
+${gb.top}<div class="grid">${list.map(card).join('')}</div>
+${gb.bottom}${NO_TRIP.has(d.cc) ? '' : hubTrip(name, 'city:' + d.slug, country && country !== name ? name + ', ' + country : name)}${hubFooter}
 </main>` + footer);
 }
 

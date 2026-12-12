@@ -4615,7 +4615,7 @@
  {
   "id": "ao-vivo-porto-alegre-poa-gua-ba-lago-gua",
   "name": "AO VIVO Porto Alegre POA / GUAÍBA - Lago Guaíba, Cidade e Mo",
-  "country": "PT",
+  "country": "BR",
   "category": "other",
   "type": "youtube",
   "videoId": "Q7VS4S-fNFI",
@@ -4660,7 +4660,7 @@
  {
   "id": "porto-ao-vivo-entrada-no-canal-do-porto-",
   "name": "Porto ao Vivo - Entrada no Canal do Porto de Santos",
-  "country": "PT",
+  "country": "BR",
   "category": "harbour",
   "type": "youtube",
   "videoId": "fGYrAZAdHBU",
@@ -14581,6 +14581,105 @@
   "channel": "TCS Live",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=ljRIiZitl3s"
+ },
+ {
+  "id": "shinjuku-east-exit-3d-cat-screen-tokyo",
+  "name": "Shinjuku East Exit (3D cat screen), Tokyo",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "Zhmmh7l6KEw",
+  "channel": "【公式】クロス新宿ビジョン",
+  "watching": "25 watching",
+  "source": "https://www.youtube.com/watch?v=Zhmmh7l6KEw"
+ },
+ {
+  "id": "amsterdam-oosterdoksdoorgang-rail-cam",
+  "name": "Amsterdam Oosterdoksdoorgang rail cam",
+  "country": "NL",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "nZautRDMNmc",
+  "channel": "ProRail",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=nZautRDMNmc"
+ },
+ {
+  "id": "shiodome-and-shimbashi-tokyo",
+  "name": "Shiodome and Shimbashi, Tokyo",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "VM18f-IIUTw",
+  "channel": "共同通信LiveCamera",
+  "watching": "22 watching",
+  "source": "https://www.youtube.com/watch?v=VM18f-IIUTw"
+ },
+ {
+  "id": "dublin-port-poolbeg-lighthouse-view",
+  "name": "Dublin Port: Poolbeg Lighthouse view",
+  "country": "IE",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "jy3fkOBIolk",
+  "channel": "Dublin Port",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=jy3fkOBIolk"
+ },
+ {
+  "id": "porto-ribeira-and-vila-nova-de-gaia",
+  "name": "Porto: Ribeira and Vila Nova de Gaia",
+  "country": "PT",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "uHO6kd7pl8U",
+  "channel": "Webcamtaxi",
+  "watching": "4 watching",
+  "source": "https://www.youtube.com/watch?v=uHO6kd7pl8U"
+ },
+ {
+  "id": "sunshine-60-street-ikebukuro-tokyo",
+  "name": "Sunshine 60 Street, Ikebukuro, Tokyo",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "0HCO9fncu_4",
+  "channel": "サンシャイン60通りライブカメラ",
+  "watching": "10 watching",
+  "source": "https://www.youtube.com/watch?v=0HCO9fncu_4"
+ },
+ {
+  "id": "grand-harbour-malta-ship-spotting",
+  "name": "Grand Harbour, Malta: ship spotting",
+  "country": "MT",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "wjCrVDVlk6o",
+  "channel": "Grand Harbour Live",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=wjCrVDVlk6o"
+ },
+ {
+  "id": "troms-alpinpark",
+  "name": "Tromsø Alpinpark",
+  "country": "NO",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "1ftSSTI9JFA",
+  "channel": "Norway Live - Kanal 3",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=1ftSSTI9JFA"
+ },
+ {
+  "id": "paris-skyline-with-the-eiffel-tower",
+  "name": "Paris skyline with the Eiffel Tower",
+  "country": "FR",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "QI-PPEW2Bgc",
+  "channel": "Paris75Webcam",
+  "watching": "5 watching",
+  "source": "https://www.youtube.com/watch?v=QI-PPEW2Bgc"
  },
  {
   "id": "paddington-london",

@@ -2337,5 +2337,67 @@
   "name": "Signal Hill and Cape Town City Centre",
   "country": "ZA",
   "category": "city"
+ },
+ "Q7VS4S-fNFI": {
+  "note": "porto-alegre-brazil (was coded PT)",
+  "country": "BR"
+ },
+ "fGYrAZAdHBU": {
+  "note": "porto-de-santos-brazil (was coded PT)",
+  "country": "BR"
+ },
+ "uHO6kd7pl8U": {
+  "note": "Porto: Ribeira and Vila Nova de Gaia",
+  "name": "Porto: Ribeira and Vila Nova de Gaia",
+  "country": "PT",
+  "category": "city"
+ },
+ "QI-PPEW2Bgc": {
+  "note": "Paris skyline with the Eiffel Tower",
+  "name": "Paris skyline with the Eiffel Tower",
+  "country": "FR",
+  "category": "city"
+ },
+ "wjCrVDVlk6o": {
+  "note": "Grand Harbour, Malta: ship spotting",
+  "name": "Grand Harbour, Malta: ship spotting",
+  "country": "MT",
+  "category": "harbour"
+ },
+ "1ftSSTI9JFA": {
+  "note": "Tromsø Alpinpark",
+  "name": "Tromsø Alpinpark",
+  "country": "NO",
+  "category": "ski"
+ },
+ "jy3fkOBIolk": {
+  "note": "Dublin Port: Poolbeg Lighthouse view",
+  "name": "Dublin Port: Poolbeg Lighthouse view",
+  "country": "IE",
+  "category": "harbour"
+ },
+ "nZautRDMNmc": {
+  "note": "Amsterdam Oosterdoksdoorgang rail cam",
+  "name": "Amsterdam Oosterdoksdoorgang rail cam",
+  "country": "NL",
+  "category": "transport"
+ },
+ "VM18f-IIUTw": {
+  "note": "Shiodome and Shimbashi, Tokyo",
+  "name": "Shiodome and Shimbashi, Tokyo",
+  "country": "JP",
+  "category": "city"
+ },
+ "Zhmmh7l6KEw": {
+  "note": "Shinjuku East Exit (3D cat screen), Tokyo",
+  "name": "Shinjuku East Exit (3D cat screen), Tokyo",
+  "country": "JP",
+  "category": "city"
+ },
+ "0HCO9fncu_4": {
+  "note": "Sunshine 60 Street, Ikebukuro, Tokyo",
+  "name": "Sunshine 60 Street, Ikebukuro, Tokyo",
+  "country": "JP",
+  "category": "city"
  }
 }

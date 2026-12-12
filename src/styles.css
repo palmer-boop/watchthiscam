@@ -338,3 +338,10 @@ body.ambient .wtile { aspect-ratio: auto; border: 0; border-radius: 0; }
 .hubhead .localname { margin: -4px 0 8px; color: var(--muted); font-size: 15px; }
 .guidelink { display: block; color: var(--ink); padding: 6px 0; font-size: 14px; line-height: 1.35; font-weight: 600; }
 .guidelink:hover { text-decoration: underline; }
+.citylede { font-size: 17px; color: var(--ink); max-width: 46em; }
+.cityguide { margin: 22px 0 10px; max-width: 46em; }
+.cityguide h2 { font-size: 19px; margin: 0 0 8px; }
+.cityguide p { margin: 0 0 10px; color: #3c4657; line-height: 1.55; }
+.cityguide .picks { margin: 0; padding-left: 1.3em; color: #3c4657; line-height: 1.5; }
+.cityguide .picks li { margin: 0 0 7px; }
+.cityguide .picks a { font-weight: 600; }
