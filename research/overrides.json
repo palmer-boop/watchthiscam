@@ -43,7 +43,8 @@
  },
  "NdW8Mh0lmOo": {
   "note": "leavenworth-washington-from-bavarian-lod",
-  "category": "city"
+  "category": "city",
+  "name": "Leavenworth, from Bavarian Lodge Suites"
  },
  "H_kswlYZN5o": {
   "note": "duval-street-key-west-florida",
@@ -225,7 +226,8 @@
  "D90I8AeLyp4": {
   "note": "ferrycam",
   "country": "US",
-  "state": "Michigan"
+  "state": "Michigan",
+  "name": "Charlevoix FerryCam"
  },
  "3PQNnVqrJEw": {
   "note": "sbh-avions-au-d-collage",
@@ -2439,7 +2441,8 @@
  },
  "VwTFodAY_aE": {
   "state": "Michigan",
-  "note": "Inn at Bay Harbor MI"
+  "note": "Inn at Bay Harbor MI",
+  "name": "Little Traverse Bay, from the Inn at Bay Harbor"
  },
  "wTLnC0o0UJ0": {
   "state": "Hawaii",
@@ -3198,5 +3201,38 @@
  },
  "RdRmXqnBZ-c": {
   "name": "Ha Ling Peak from the Drake Pub and Inn, Canmore"
+ },
+ "HeZbPbqO-6M": {
+  "name": "Charlevoix ChannelCam"
+ },
+ "oDDBvHSIBcA": {
+  "name": "Mackinac Bridge: freighters up close"
+ },
+ "n0H5FkWkjjs": {
+  "name": "Grand Marais harbor, Minnesota"
+ },
+ "D38HQbFbMzs": {
+  "name": "Port Isaac, from the Old School Hotel"
+ },
+ "Cj4bM-OoW9g": {
+  "name": "Skomer Island puffin colony"
+ },
+ "MK6MjpRLPWs": {
+  "name": "Lake Windermere, from Low Wood Bay Resort & Spa"
+ },
+ "TmtVbezZaqg": {
+  "name": "Leavenworth, from Kris Kringl"
+ },
+ "XjhxRZEm638": {
+  "name": "Leavenworth: downtown"
+ },
+ "s869fYS-TGY": {
+  "name": "Leavenworth, from the Leavenworth Adventure Park"
+ },
+ "QIBmMEbLtKw": {
+  "name": "Galveston: the Strand, historic downtown"
+ },
+ "kJ_EXhKsH30": {
+  "name": "South Padre Island: North Beach, from the Sand Rose Beach Resort"
  }
 }

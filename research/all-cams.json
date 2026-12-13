@@ -2550,7 +2550,7 @@
  },
  {
   "id": "leavenworth-washington-from-kris-kringl",
-  "name": "Leavenworth Washington from Kris Kringl!",
+  "name": "Leavenworth, from Kris Kringl",
   "country": "US",
   "state": "Washington",
   "category": "city",
@@ -2562,7 +2562,7 @@
  },
  {
   "id": "leavenworth-washington-from-downtown",
-  "name": "Leavenworth Washington from Downtown",
+  "name": "Leavenworth: downtown",
   "country": "US",
   "state": "Washington",
   "category": "city",
@@ -2574,7 +2574,7 @@
  },
  {
   "id": "leavenworth-washington-from-bavarian-lod",
-  "name": "Leavenworth Washington from Bavarian Lodge Suites & Mountain",
+  "name": "Leavenworth, from Bavarian Lodge Suites",
   "country": "US",
   "state": "Washington",
   "category": "city",
@@ -2586,7 +2586,7 @@
  },
  {
   "id": "leavenworth-washington-from-the-leavenwo",
-  "name": "Leavenworth Washington from the Leavenworth Adventure Park",
+  "name": "Leavenworth, from the Leavenworth Adventure Park",
   "country": "US",
   "state": "Washington",
   "category": "nature",
@@ -2634,7 +2634,7 @@
  },
  {
   "id": "little-traverse-bay",
-  "name": "Little Traverse Bay",
+  "name": "Little Traverse Bay, from the Inn at Bay Harbor",
   "country": "US",
   "state": "Michigan",
   "category": "beach",
@@ -5277,7 +5277,7 @@
  },
  {
   "id": "ferrycam",
-  "name": "FerryCam",
+  "name": "Charlevoix FerryCam",
   "country": "US",
   "state": "Michigan",
   "category": "harbour",
@@ -5289,7 +5289,7 @@
  },
  {
   "id": "charlevoixcam-channel",
-  "name": "CharlevoixCam® Channel",
+  "name": "Charlevoix ChannelCam",
   "country": "US",
   "state": "Michigan",
   "category": "other",
@@ -7057,7 +7057,7 @@
  },
  {
   "id": "the-historic-downtown-galveston",
-  "name": "The Historic Downtown Galveston",
+  "name": "Galveston: the Strand, historic downtown",
   "country": "US",
   "state": "Texas",
   "category": "beach",
@@ -7890,7 +7890,7 @@
  },
  {
   "id": "freighter-ships-under-the-mackinac-bridg",
-  "name": "Freighter : Ships Under the Mackinac Bridge, Up Close",
+  "name": "Mackinac Bridge: freighters up close",
   "country": "US",
   "state": "Michigan",
   "category": "harbour",
@@ -7902,7 +7902,7 @@
  },
  {
   "id": "south-padre-island-north-beach-at-sand-r",
-  "name": "South Padre Island - North Beach at Sand Rose Beach Resort S",
+  "name": "South Padre Island: North Beach, from the Sand Rose Beach Resort",
   "country": "US",
   "state": "Texas",
   "category": "beach",
@@ -8018,7 +8018,7 @@
  },
  {
   "id": "puffin-colony-skomer-island",
-  "name": "Puffin Colony - Skomer Island",
+  "name": "Skomer Island puffin colony",
   "country": "GB",
   "category": "wildlife",
   "type": "youtube",
@@ -9209,7 +9209,7 @@
  },
  {
   "id": "low-wood-bay-resort-spa-lake-windermere-",
-  "name": "Low Wood Bay Resort & Spa — Lake Windermere, UK",
+  "name": "Lake Windermere, from Low Wood Bay Resort & Spa",
   "country": "GB",
   "category": "beach",
   "type": "youtube",
@@ -10617,7 +10617,7 @@
  },
  {
   "id": "grand-marais-minnesota-harbor",
-  "name": "Grand Marais, Minnesota Harbor",
+  "name": "Grand Marais harbor, Minnesota",
   "country": "US",
   "state": "Minnesota",
   "category": "harbour",
@@ -10732,7 +10732,7 @@
  },
  {
   "id": "port-isaac",
-  "name": "Port Isaac",
+  "name": "Port Isaac, from the Old School Hotel",
   "country": "GB",
   "category": "harbour",
   "type": "youtube",

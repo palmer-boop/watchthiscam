@@ -151,7 +151,7 @@ const CITIES = [
   ['Sapporo','JP',['sapporo'],43.06,141.35,'Asia/Tokyo'],['Yokohama','JP',['yokohama'],35.44,139.64,'Asia/Tokyo'],
   ['Dorset','GB',['dorset','lulworth','chesil','poole','weymouth','lyme regis','bridport'],50.63,-2.30,'Europe/London'],['Pembrokeshire','GB',['pembrokeshire','tenby','skomer','saundersfoot','poppit'],51.75,-4.90,'Europe/London'],
   // 13 Dec 2026: towns whose cam operators are in the link outreach batch (each has 3 or more of their own cams)
-  ['Leavenworth','US',['leavenworth'],47.60,-120.66,'America/Los_Angeles','Washington'],['Canmore','CA',['canmore'],51.09,-115.36,'America/Edmonton'],['Newburyport','US',['newburyport'],42.81,-70.87,'America/New_York','Massachusetts'],
+  ['Leavenworth','US',['leavenworth'],47.60,-120.66,'America/Los_Angeles','Washington'],['Canmore','CA',['canmore'],51.09,-115.36,'America/Edmonton'],['Newburyport','US',['newburyport'],42.81,-70.87,'America/New_York','Massachusetts'],['Charlevoix','US',['charlevoix'],45.32,-85.26,'America/Detroit','Michigan'],
 ];
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityDefs = CITIES.map(([name, cc, terms, lat, lon, tz, st]) => ({ name, cc, lat, lon, tz, st, slug: slugify(name), re: new RegExp('\\b(' + terms.map(reEsc).join('|') + ')\\b', 'i') }));
