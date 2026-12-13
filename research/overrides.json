@@ -3943,5 +3943,408 @@
  },
  "i12eS_2YV-s": {
   "country": "KE"
+ },
+ "oW2Gb8YoGAg": {
+  "note": "Hiroshima: Hondori crossing",
+  "name": "Hiroshima: Hondori crossing",
+  "country": "JP",
+  "category": "city",
+  "hand": 1
+ },
+ "g3P6ooY6igk": {
+  "note": "Hiroshima: JR Hiroshima Station",
+  "name": "Hiroshima: JR Hiroshima Station",
+  "country": "JP",
+  "category": "transport",
+  "hand": 1
+ },
+ "iOxjoPcIPtw": {
+  "note": "Hiroshima: view over the city",
+  "name": "Hiroshima: view over the city",
+  "country": "JP",
+  "category": "city",
+  "hand": 1
+ },
+ "lj61Io3f2Ns": {
+  "note": "Hiroshima: Route 2 over the Kyobashi River",
+  "name": "Hiroshima: Route 2 over the Kyobashi River",
+  "country": "JP",
+  "category": "traffic",
+  "hand": 1
+ },
+ "ihLs7YihtSM": {
+  "note": "Miyajima: the floating torii gate",
+  "name": "Miyajima: the floating torii gate",
+  "country": "JP",
+  "category": "landmark",
+  "hand": 1
+ },
+ "Pk8Q-69MWSU": {
+  "note": "Miyajima: Itsukushima Shrine entrance",
+  "name": "Miyajima: Itsukushima Shrine entrance",
+  "country": "JP",
+  "category": "landmark",
+  "hand": 1
+ },
+ "xPgeZzojY5o": {
+  "note": "Enoshima: Katase beach, east side",
+  "name": "Enoshima: Katase beach, east side",
+  "country": "JP",
+  "category": "beach",
+  "hand": 1
+ },
+ "ywXRfMLuw78": {
+  "note": "Enoshima: the island from Katase beach",
+  "name": "Enoshima: the island from Katase beach",
+  "country": "JP",
+  "category": "beach",
+  "hand": 1
+ },
+ "Ado_7_DMTdc": {
+  "note": "Sendai: view from the castle site",
+  "name": "Sendai: view from the castle site",
+  "country": "JP",
+  "category": "city",
+  "hand": 1
+ },
+ "W5iKrSNyJhQ": {
+  "note": "Kobe: Akashi Kaikyo Bridge from Maiko Villa",
+  "name": "Kobe: Akashi Kaikyo Bridge from Maiko Villa",
+  "country": "JP",
+  "category": "landmark",
+  "hand": 1
+ },
+ "3e_uPkJCTNo": {
+  "note": "Naha: the airport and Senaga Island",
+  "name": "Naha: the airport and Senaga Island",
+  "country": "JP",
+  "category": "transport",
+  "hand": 1
+ },
+ "HvJdPF46kak": {
+  "note": "Nagano: Zenkoji Temple",
+  "name": "Nagano: Zenkoji Temple",
+  "country": "JP",
+  "category": "landmark",
+  "hand": 1
+ },
+ "Re7bQV5GJZA": {
+  "note": "Osaka: Itami airport sky cam",
+  "name": "Osaka: Itami airport sky cam",
+  "country": "JP",
+  "category": "transport",
+  "hand": 1
+ },
+ "96TRTCrb5GU": {
+  "note": "Shiga Kogen: the mountain station",
+  "name": "Shiga Kogen: the mountain station",
+  "country": "JP",
+  "category": "ski",
+  "hand": 1
+ },
+ "lAWdqnXJ0w0": {
+  "note": "Yudanaka Station, Yamanouchi",
+  "name": "Yudanaka Station, Yamanouchi",
+  "country": "JP",
+  "category": "transport",
+  "hand": 1
+ },
+ "tp0h_Ta7EEM": {
+  "note": "Hikone: view over the city",
+  "name": "Hikone: view over the city",
+  "country": "JP",
+  "category": "city",
+  "hand": 1
+ },
+ "yG6yBSaByI4": {
+  "note": "Doya rice terraces, Japan",
+  "name": "Doya rice terraces, Japan",
+  "country": "JP",
+  "category": "nature",
+  "hand": 1
+ },
+ "roNVuAMzr-A": {
+  "note": "Miyama: the thatched village, Kyoto",
+  "name": "Miyama: the thatched village, Kyoto",
+  "country": "JP",
+  "category": "landmark",
+  "hand": 1
+ },
+ "30hMtF2swvE": {
+  "note": "Fécamp: the harbour",
+  "name": "Fécamp: the harbour",
+  "country": "FR",
+  "category": "harbour",
+  "hand": 1
+ },
+ "wHWL7lDnChY": {
+  "note": "Le Havre: the port and MuMa museum",
+  "name": "Le Havre: the port and MuMa museum",
+  "country": "FR",
+  "category": "harbour",
+  "hand": 1
+ },
+ "p6nAlz4_bdI": {
+  "note": "Saint-Malo: the port",
+  "name": "Saint-Malo: the port",
+  "country": "FR",
+  "category": "harbour",
+  "hand": 1
+ },
+ "igv2OEZVtzo": {
+  "note": "Trouville-sur-Mer: the port",
+  "name": "Trouville-sur-Mer: the port",
+  "country": "FR",
+  "category": "harbour",
+  "hand": 1
+ },
+ "1okru4J3zLE": {
+  "note": "Le Havre: Bassin du Commerce",
+  "name": "Le Havre: Bassin du Commerce",
+  "country": "FR",
+  "category": "harbour",
+  "hand": 1
+ },
+ "vtJ3oGpr99I": {
+  "note": "Le Havre: the town hall and city centre",
+  "name": "Le Havre: the town hall and city centre",
+  "country": "FR",
+  "category": "city",
+  "hand": 1
+ },
+ "zqVnJDJIBgA": {
+  "note": "Lyme Regis: the beach from the Swim Cafe",
+  "name": "Lyme Regis: the beach from the Swim Cafe",
+  "country": "GB",
+  "category": "beach",
+  "hand": 1
+ },
+ "2eQlFsurl-s": {
+  "note": "Weymouth: Overcombe Beach",
+  "name": "Weymouth: Overcombe Beach",
+  "country": "GB",
+  "category": "beach",
+  "hand": 1
+ },
+ "GqfP8KWqPJI": {
+  "note": "Swanage: the bay",
+  "name": "Swanage: the bay",
+  "country": "GB",
+  "category": "beach",
+  "hand": 1
+ },
+ "Z9u__twkjm4": {
+  "note": "West Bay, Bridport: harbour from the amusements",
+  "name": "West Bay, Bridport: harbour from the amusements",
+  "country": "GB",
+  "category": "harbour",
+  "hand": 1
+ },
+ "rKDXSNTCMDU": {
+  "note": "Weymouth: the Pavilion and harbour",
+  "name": "Weymouth: the Pavilion and harbour",
+  "country": "GB",
+  "category": "harbour",
+  "hand": 1
+ },
+ "0GwHBI9VKw8": {
+  "note": "Burnham-on-Sea: the seafront",
+  "name": "Burnham-on-Sea: the seafront",
+  "country": "GB",
+  "category": "beach",
+  "hand": 1
+ },
+ "iSseyhD2eHE": {
+  "note": "Ryde, Isle of Wight: the seafront",
+  "name": "Ryde, Isle of Wight: the seafront",
+  "country": "GB",
+  "category": "city",
+  "hand": 1
+ },
+ "avivSw3B3F0": {
+  "note": "Cowes, Isle of Wight: the Solent",
+  "name": "Cowes, Isle of Wight: the Solent",
+  "country": "GB",
+  "category": "harbour",
+  "hand": 1
+ },
+ "LBRP0bSgAro": {
+  "note": "Ventnor, Isle of Wight: the esplanade",
+  "name": "Ventnor, Isle of Wight: the esplanade",
+  "country": "GB",
+  "category": "beach",
+  "hand": 1
+ },
+ "41eq4VzCYc4": {
+  "note": "Big Bear Lake: bald eagle nest, wide view",
+  "name": "Big Bear Lake: bald eagle nest, wide view",
+  "country": "US",
+  "category": "wildlife",
+  "hand": 1,
+  "state": "California"
+ },
+ "l7dshNvAvpw": {
+  "note": "Etna volcano in 4K, Sicily",
+  "name": "Etna volcano in 4K, Sicily",
+  "country": "IT",
+  "category": "volcano",
+  "hand": 1
+ },
+ "ja9a4cZWIC4": {
+  "note": "West Maui, Hawaii",
+  "name": "West Maui, Hawaii",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "Hawaii"
+ },
+ "yZhX-aCKIes": {
+  "note": "Keauhou Bay, Kona: Fair Wind Cruises pier",
+  "name": "Keauhou Bay, Kona: Fair Wind Cruises pier",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Hawaii"
+ },
+ "SrL74LPoXF8": {
+  "note": "Port Huron: ships on the St. Clair River",
+  "name": "Port Huron: ships on the St. Clair River",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Michigan"
+ },
+ "1KG2FbTdUAM": {
+  "note": "Detroit River from the Dossin Great Lakes Museum",
+  "name": "Detroit River from the Dossin Great Lakes Museum",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Michigan"
+ },
+ "Ol5pmTXQoAU": {
+  "note": "Chattanooga: Walnut Street Bridge",
+  "name": "Chattanooga: Walnut Street Bridge",
+  "country": "US",
+  "category": "city",
+  "hand": 1,
+  "state": "Tennessee"
+ },
+ "zUHk7F67Guc": {
+  "note": "CSX Nashville to Chattanooga line: four railcams",
+  "name": "CSX Nashville to Chattanooga line: four railcams",
+  "country": "US",
+  "category": "transport",
+  "hand": 1,
+  "state": "Tennessee"
+ },
+ "ACc7IkdOF-Y": {
+  "note": "Masai Mara: Fig Tree crossing on the Mara River",
+  "name": "Masai Mara: Fig Tree crossing on the Mara River",
+  "country": "KE",
+  "category": "wildlife",
+  "hand": 1
+ },
+ "-7GOA9KIWcs": {
+  "note": "Masai Mara: the main river crossing",
+  "name": "Masai Mara: the main river crossing",
+  "country": "KE",
+  "category": "wildlife",
+  "hand": 1
+ },
+ "BVKRAzTSnB0": {
+  "note": "ALMA observatory and the night sky, Chile",
+  "name": "ALMA observatory and the night sky, Chile",
+  "country": "CL",
+  "category": "space",
+  "hand": 1
+ },
+ "JfI_WNnE8fo": {
+  "note": "Northeast Florida bald eagle nest, cam 2",
+  "name": "Northeast Florida bald eagle nest, cam 2",
+  "country": "US",
+  "category": "wildlife",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "46UxBBAzSaY": {
+  "note": "San Francisco: Golden Gate Bridge and Palace of Fine Arts",
+  "name": "San Francisco: Golden Gate Bridge and Palace of Fine Arts",
+  "country": "US",
+  "category": "landmark",
+  "hand": 1,
+  "state": "California"
+ },
+ "ZkL-C27cq0c": {
+  "note": "San Diego: Mission Bay",
+  "name": "San Diego: Mission Bay",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "California"
+ },
+ "d2i3zYtdfMk": {
+  "note": "San Diego: Point Loma",
+  "name": "San Diego: Point Loma",
+  "country": "US",
+  "category": "nature",
+  "hand": 1,
+  "state": "California"
+ },
+ "3G10c_ege1E": {
+  "note": "Lewes, Delaware: the canal from Irish Eyes",
+  "name": "Lewes, Delaware: the canal from Irish Eyes",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Delaware"
+ },
+ "jNxrUw6_AyQ": {
+  "note": "Fort Bragg, California: Noyo Headlands",
+  "name": "Fort Bragg, California: Noyo Headlands",
+  "country": "US",
+  "category": "nature",
+  "hand": 1,
+  "state": "California"
+ },
+ "AgnUddm-CQQ": {
+  "note": "Southampton: Coopers Beach",
+  "name": "Southampton: Coopers Beach",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "New York"
+ },
+ "UrObwg-ZzCs": {
+  "note": "Water Mill: Flying Point Beach",
+  "name": "Water Mill: Flying Point Beach",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "New York"
+ },
+ "7irLaDdiPmo": {
+  "note": "Westhampton Beach: Main Street",
+  "name": "Westhampton Beach: Main Street",
+  "country": "US",
+  "category": "city",
+  "hand": 1,
+  "state": "New York"
+ },
+ "nbkq2zjuFaw": {
+  "note": "Water Mill: the square and windmill",
+  "name": "Water Mill: the square and windmill",
+  "country": "US",
+  "category": "city",
+  "hand": 1,
+  "state": "New York"
+ },
+ "oWKwLIixxjE": {
+  "note": "Westhampton: Rogers Beach",
+  "name": "Westhampton: Rogers Beach",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "New York"
  }
 }

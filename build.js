@@ -135,7 +135,7 @@ const CITIES = [
   ['Atlantic City','US',['atlantic city'],39.36,-74.42,'America/New_York','New Jersey'],['Ocean City, NJ','US',['ocean city, nj','ocean city fishing club'],39.28,-74.57,'America/New_York','New Jersey'],
   ['Rehoboth Beach','US',['rehoboth'],38.72,-75.08,'America/New_York','Delaware'],['Hampton Beach','US',['hampton beach'],42.91,-70.81,'America/New_York','New Hampshire'],
   ['Salisbury Beach','US',['salisbury beach'],42.84,-70.82,'America/New_York','Massachusetts'],["Martha's Vineyard",'US',["martha's vineyard",'vineyard haven','edgartown','aquinnah','oak bluffs','menemsha','gomv.com'],41.40,-70.60,'America/New_York','Massachusetts'],
-  ['The Hamptons','US',['hamptons','hampton bays','sag harbor','east hampton','westhampton','southampton','amagansett'],40.93,-72.30,'America/New_York','New York'],
+  ['The Hamptons','US',['hamptons','hampton bays','sag harbor','east hampton','westhampton','southampton','amagansett','water mill'],40.93,-72.30,'America/New_York','New York'],
   ['Outer Banks','US',['outer banks','kitty hawk','nags head','obx'],35.99,-75.65,'America/New_York','North Carolina'],['Wrightsville Beach','US',['wrightsville'],34.21,-77.80,'America/New_York','North Carolina'],
   ['Sunset Beach, NC','US',['sunset beach, nc'],33.88,-78.51,'America/New_York','North Carolina'],['Myrtle Beach','US',['myrtle beach'],33.69,-78.89,'America/New_York','South Carolina'],
   ['Surfside Beach, SC','US',['surfside beach, sc'],33.61,-78.97,'America/New_York','South Carolina'],
@@ -149,7 +149,7 @@ const CITIES = [
   ['Oceanside','US',['oceanside pier'],33.19,-117.38,'America/Los_Angeles','California'],
   ['Mexico City','MX',['mexico city','ciudad de méxico','ciudad de mexico','cdmx'],19.43,-99.13,'America/Mexico_City'],['Puerto Vallarta','MX',['puerto vallarta','nuevo vallarta'],20.65,-105.23,'America/Mexico_City'],
   ['Sapporo','JP',['sapporo'],43.06,141.35,'Asia/Tokyo'],['Yokohama','JP',['yokohama'],35.44,139.64,'Asia/Tokyo'],
-  ['Dorset','GB',['dorset','lulworth','chesil','poole','weymouth','lyme regis','bridport'],50.63,-2.30,'Europe/London'],['Pembrokeshire','GB',['pembrokeshire','tenby','skomer','saundersfoot','poppit'],51.75,-4.90,'Europe/London'],
+  ['Dorset','GB',['dorset','lulworth','chesil','poole','weymouth','lyme regis','bridport','swanage'],50.63,-2.30,'Europe/London'],['Pembrokeshire','GB',['pembrokeshire','tenby','skomer','saundersfoot','poppit'],51.75,-4.90,'Europe/London'],
   // 13 Dec 2026: towns whose cam operators are in the link outreach batch (each has 3 or more of their own cams)
   ['Leavenworth','US',['leavenworth'],47.60,-120.66,'America/Los_Angeles','Washington'],['Canmore','CA',['canmore'],51.09,-115.36,'America/Edmonton'],['Newburyport','US',['newburyport'],42.81,-70.87,'America/New_York','Massachusetts'],['Charlevoix','US',['charlevoix'],45.32,-85.26,'America/Detroit','Michigan'],
   // 14 Dec 2026 overnight: new town pages from the grow11 cam hunt (appended last so no existing page loses a cam)
@@ -178,6 +178,13 @@ const CITIES = [
   ['Redondo Beach','US',['redondo beach'],33.85,-118.40,'America/Los_Angeles','California'],['Catalina Island','US',['catalina island'],33.39,-118.42,'America/Los_Angeles','California'],
   ['Duluth','US',['duluth'],46.79,-92.10,'America/Chicago','Minnesota'],['Cannes','FR',['cannes'],43.55,7.02,'Europe/Paris'],
   ['Bali','ID',['bali'],-8.65,115.22,'Asia/Makassar'],['Amboseli','KE',['amboseli'],-2.65,37.26,'Africa/Nairobi'],
+  // 14 Dec 2026 overnight, batch 3
+  ['Hiroshima','JP',['hiroshima'],34.39,132.46,'Asia/Tokyo'],['Miyajima','JP',['miyajima','itsukushima'],34.30,132.32,'Asia/Tokyo'],['Enoshima','JP',['enoshima'],35.30,139.48,'Asia/Tokyo'],
+  ['Naha','JP',['naha'],26.21,127.68,'Asia/Tokyo'],['Le Havre','FR',['le havre'],49.49,0.11,'Europe/Paris'],['Saint-Malo','FR',['saint-malo'],48.65,-2.01,'Europe/Paris'],
+  ['Isle of Wight','GB',['isle of wight','ryde','cowes','ventnor'],50.69,-1.30,'Europe/London'],['Lanzarote','ES',['lanzarote'],29.04,-13.59,'Atlantic/Canary'],
+  ['Big Bear Lake','US',['big bear'],34.24,-116.91,'America/Los_Angeles','California'],['Mount Etna','IT',['etna'],37.75,15.00,'Europe/Rome'],
+  ['Maui','US',['maui'],20.80,-156.33,'Pacific/Honolulu','Hawaii'],['Kona','US',['kona'],19.64,-155.99,'Pacific/Honolulu','Hawaii'],
+  ['Port Huron','US',['port huron'],42.97,-82.42,'America/Detroit','Michigan'],['Lewes','US',['lewes'],38.77,-75.14,'America/New_York','Delaware'],['Masai Mara','KE',['masai mara'],-1.49,35.14,'Africa/Nairobi'],
 ];
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityDefs = CITIES.map(([name, cc, terms, lat, lon, tz, st]) => ({ name, cc, lat, lon, tz, st, slug: slugify(name), re: new RegExp('\\b(' + terms.map(reEsc).join('|') + ')\\b', 'i') }));
@@ -1602,13 +1609,13 @@ const ARTICLES = [
     lede: 'Thousands of cameras stream the world live, around the clock. These are the ones worth dropping everything for — a mix of the jaw-dropping, the beautiful and the quietly hypnotic. Every one is free and live right now.',
     picks: [
       { m: /shibuya/i, cat: 'city', why: 'The busiest pedestrian crossing on earth. Hundreds surge across at every light change, neon reflecting off the wet tarmac. It never stops being mesmerising.' },
-      { m: /etna/i, cat: 'volcano', why: 'Europe’s most active volcano, live from Sicily. On a quiet day you’ll catch it steaming; on a louder one, glowing.' },
+      { m: /mount etna volcano/i, cat: 'volcano', why: 'Europe’s most active volcano, live from Sicily. On a quiet day you’ll catch it steaming; on a louder one, glowing.' },
       { m: /mt\.?\s*fuji|mount fuji/i, cat: 'city', why: 'Japan’s snow-capped cone above the rooftops. Worth catching at dawn, when the peak turns pink before the city wakes.' },
-      { m: /maho beach/i, why: 'Jets on the Caribbean’s shortest approach come in just metres over the sunbathers’ heads. You’ll flinch every single time.' },
+      { m: /maho beach st martin/i, why: 'Jets on the Caribbean’s shortest approach come in just metres over the sunbathers’ heads. You’ll flinch every single time.' },
       { m: /rolling venice|venice/i, cat: 'city', country: 'IT', why: 'Gondolas and water-taxis drifting along the canal, no crowds to shoulder through. The next best thing to standing on the bridge.' },
       { m: /tromso|troms|lyngen/i, why: 'Deep in the Norwegian aurora zone. When the sky is clear and the lights are out, this is a front-row seat to the northern lights.' },
       { m: /kilauea/i, why: 'A live USGS feed into the caldera of an active Hawaiian volcano. Quiet for now tends not to stay that way.' },
-      { m: /bald eagle/i, cat: 'wildlife', why: 'A bald-eagle pair on the nest in California. Slow TV at its finest — and once the chicks arrive, you won’t look away.' },
+      { m: /big bear bald eagle nest/i, cat: 'wildlife', why: 'A bald-eagle pair on the nest in California. Slow TV at its finest — and once the chicks arrive, you won’t look away.' },
       { m: /duval street|key west/i, cat: 'city', why: 'The end-of-the-road party street in the Florida Keys, where it always seems to be happy hour. Pure people-watching.' },
       { m: /coral city/i, why: 'A living coral reef streaming its fish traffic all day. Oddly calming — and you never know what will swim past next.' },
     ],
@@ -1619,7 +1626,7 @@ const ARTICLES = [
     desc: 'Watch active and erupting volcanoes live, from Etna and Kilauea to Mayon, Semeru and Fuego. Free volcano webcams that stream day and night, picked by hand.',
     lede: 'Some of these are rumbling; a few are genuinely erupting as you read this. Live volcano cameras are the internet at its most humbling — nature doing its thing, no filter, no edit.',
     picks: [
-      { m: /etna/i, cat: 'volcano', why: 'Mount Etna, Sicily — Europe’s most active volcano, almost always doing something. Steam, glow, and now and then a proper show.' },
+      { m: /mount etna volcano/i, cat: 'volcano', why: 'Mount Etna, Sicily — Europe’s most active volcano, almost always doing something. Steam, glow, and now and then a proper show.' },
       { m: /kilauea/i, why: 'Kilauea in Hawai’i, straight from the US Geological Survey. One of the most closely watched volcanoes on the planet.' },
       { m: /mayon/i, why: 'Mayon in the Philippines, famous for its near-perfect cone — and, when it stirs, for glowing lava at night.' },
       { m: /semeru/i, why: 'Semeru on Java, Indonesia — one of the country’s most restless peaks, often puffing ash high into the sky.' },
@@ -1657,7 +1664,7 @@ const ARTICLES = [
     desc: 'Live beach webcams from the Caribbean, Florida, California, Thailand and more — check the waves, the weather and the crowd before you go.',
     lede: 'Grey day where you are? Borrow some sunshine. These live beach cameras are good for checking the surf, the weather and the vibe — or just for a few minutes of waves and nothing else.',
     picks: [
-      { m: /maho beach/i, why: 'Maho Beach, St Martin — the one where the planes land right over your head. Sunbathing with a jet-engine soundtrack.' },
+      { m: /maho beach st martin/i, why: 'Maho Beach, St Martin — the one where the planes land right over your head. Sunbathing with a jet-engine soundtrack.' },
       { m: /venice beach/i, why: 'Venice Beach, Los Angeles — skaters, street performers and the Pacific. California people-watching at its best.' },
       { m: /crystal bay|chaweng|lamai|samui/i, country: 'TH', why: 'A Thai island beach — palm trees, warm water and that unhurried pace. Instant armchair holiday.' },
       { m: /galveston seawall|galveston/i, why: 'The Galveston seawall in Texas — a proper slice of the Gulf Coast, waves rolling in all day.' },
@@ -1702,8 +1709,8 @@ const ARTICLES = [
     desc: 'Live airport and plane-spotting webcams: Maho Beach, Los Angeles, LaGuardia, Las Vegas, Madeira, Prague and more. Watch take-offs and landings as they happen.',
     lede: 'Plane spotting without the cold fingers. These cameras look at runways and final approaches around the world, so there is nearly always something landing somewhere.',
     picks: [
-      { m: /maho beach/i, why: 'Maho Beach on St Martin. The runway starts right behind the sand, so jets pass low over the beach on their way in.' },
-      { m: /LAX Airport|runways 25L/i, why: 'Los Angeles International, pointed at the two southern runways, 25L and 25R.' },
+      { m: /maho beach st martin/i, why: 'Maho Beach on St Martin. The runway starts right behind the sand, so jets pass low over the beach on their way in.' },
+      { m: /runways 25L/i, why: 'Los Angeles International, pointed at the two southern runways, 25L and 25R.' },
       { m: /LaGuardia/i, why: 'LaGuardia in New York City, from Flightradar24’s airport cameras.' },
       { m: /LAS Vegas Airport/i, why: 'Harry Reid International in Las Vegas, with a view of runways 26R and 26L.' },
       { m: /Madeira Island Airport/i, why: 'Madeira’s airport, where part of the runway is built out over the sea on pillars. Pilots need special training to land here.' },
