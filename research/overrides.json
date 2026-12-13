@@ -814,7 +814,8 @@
  "dd0VV9aMcp4": {
   "note": "hill-lighthouse",
   "country": "US",
-  "state": "Rhode Island"
+  "state": "Rhode Island",
+  "name": "Watch Hill Lighthouse, Rhode Island"
  },
  "ut9Y9RQ1SYI": {
   "note": "st-bridget-s-baillieston",
@@ -1400,12 +1401,6 @@
   "category": "ski",
   "state": "California"
  },
- "XWycI9JgAwU": {
-  "note": "Banff Sunshine Village: Standish and Strawberry",
-  "name": "Banff Sunshine Village: Standish and Strawberry",
-  "country": "CA",
-  "category": "ski"
- },
  "q6qjQWJETVY": {
   "note": "Strawberry General Store, Highway 108, California",
   "name": "Strawberry General Store, Highway 108, California",
@@ -1496,12 +1491,6 @@
   "name": "Bușteni: Kalinderu ski slope",
   "country": "RO",
   "category": "ski"
- },
- "mipOAPioCQg": {
-  "note": "Wickaninnish Inn: North Chesterman Beach, Tofino",
-  "name": "Wickaninnish Inn: North Chesterman Beach, Tofino",
-  "country": "CA",
-  "category": "beach"
  },
  "cjfdjdvpvwY": {
   "note": "Stork nest, Frankenberg",
@@ -3144,5 +3133,41 @@
   "name": "Praia do Meco, Sesimbra",
   "country": "PT",
   "category": "beach"
+ },
+ "cvP_F-c2Upw": {
+  "name": "Oceanside Pier surf, from The Rooftop Bar",
+  "country": "US",
+  "state": "California"
+ },
+ "OYqo4dqYjh0": {
+  "note": "Oceanside Pier, wide view from The Rooftop Bar",
+  "name": "Oceanside Pier, wide view from The Rooftop Bar",
+  "country": "US",
+  "category": "beach",
+  "state": "California"
+ },
+ "MoqbQfOSTF8": {
+  "note": "Banff Sunshine Village: Standish and Strawberry",
+  "name": "Banff Sunshine Village: Standish and Strawberry",
+  "country": "CA",
+  "category": "ski"
+ },
+ "LnUVETXfZqI": {
+  "note": "Wickaninnish Inn: North Chesterman Beach, Tofino",
+  "name": "Wickaninnish Inn: North Chesterman Beach, Tofino",
+  "country": "CA",
+  "category": "beach"
+ },
+ "9EnmgL3fXW8": {
+  "country": "US",
+  "state": "Minnesota"
+ },
+ "yVnVm0aiIm4": {
+  "country": "US",
+  "state": "New York"
+ },
+ "XLP41GH-amE": {
+  "country": "US",
+  "state": "New Hampshire"
  }
 }

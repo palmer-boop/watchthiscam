@@ -16598,7 +16598,7 @@
   "subscribers": "793 subscribers"
  },
  {
-  "videoId": "XWycI9JgAwU",
+  "videoId": "MoqbQfOSTF8",
   "title": "Standish and Strawberry",
   "channel": "Banff Sunshine Village",
   "channelId": "UC0muoxLiFjQJVPF36pxf-1A",
@@ -16878,7 +16878,7 @@
   "subscribers": "1.41 thousand subscribers"
  },
  {
-  "videoId": "mipOAPioCQg",
+  "videoId": "LnUVETXfZqI",
   "title": "Wickaninnish Inn - North Chesterman Beach Live Stream",
   "channel": "Wickaninnish Inn",
   "channelId": "UCW1DIPA5POQZ1Jh1x_vl_uQ",
@@ -21101,5 +21101,22 @@
   "familySafe": true,
   "description": "",
   "subscribers": "10.4 thousand subscribers"
+ },
+ {
+  "videoId": "OYqo4dqYjh0",
+  "title": "The Rooftop Bar (Fixed Wide West) | Oceanside, CA | San Diego Web Cam",
+  "channel": "San Diego Web Cam",
+  "channelId": "UC88QpAaX8sdqm1fWYSjzbSQ",
+  "watching": "28 watching",
+  "cat": "beach",
+  "queries": [
+   "oceanside pier live cam"
+  ],
+  "embeddable": true,
+  "liveNow": true,
+  "playableInEmbed": true,
+  "familySafe": true,
+  "description": "Perched atop The Rooftop Bar at Mission Pacific Resort in Oceanside, California, this webcam is fixed and faces west, capturing a wide shot of stunning sunsets, surfers riding waves, and the iconic Oceanside Pier against the Pacific Ocean. On clear days, glimpse Catalina and San Clemente Islands in the distance.\n\nAudio is Oceanside Lifeguard radio.\n\nYou can go directly to this cam using this URL: ",
+  "subscribers": "73.1 thousand subscribers"
  }
 ]
