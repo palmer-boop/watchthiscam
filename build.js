@@ -172,6 +172,12 @@ const CITIES = [
   ['Batumi','GE',['batumi'],41.64,41.64,'Asia/Tbilisi'],['Essaouira','MA',['essaouira'],31.51,-9.77,'Africa/Casablanca'],['Sal, Cape Verde','CV',['santa maria'],16.60,-22.90,'Atlantic/Cape_Verde'],
   ['Kamchatka','RU',['petropavlovsk-kamchatsky','kamchatka'],53.02,158.65,'Asia/Kamchatka'],['Phuket','TH',['phuket'],7.88,98.39,'Asia/Bangkok'],
   ['Mount Hotham','AU',['mt hotham','mount hotham'],-36.98,147.13,'Australia/Melbourne'],['Fremantle','AU',['fremantle'],-32.05,115.75,'Australia/Perth'],
+  // 14 Dec 2026 overnight, batch 2: towns that the new cams take to 2 or more
+  ['Florida Keys','US',['florida keys','key largo','islamorada'],24.93,-80.63,'America/New_York','Florida'],['Clearwater Beach','US',['clearwater beach'],27.98,-82.83,'America/New_York','Florida'],
+  ['Deerfield Beach','US',['deerfield beach'],26.32,-80.08,'America/New_York','Florida'],['Ocean Isle Beach','US',['ocean isle beach'],33.89,-78.44,'America/New_York','North Carolina'],
+  ['Redondo Beach','US',['redondo beach'],33.85,-118.40,'America/Los_Angeles','California'],['Catalina Island','US',['catalina island'],33.39,-118.42,'America/Los_Angeles','California'],
+  ['Duluth','US',['duluth'],46.79,-92.10,'America/Chicago','Minnesota'],['Cannes','FR',['cannes'],43.55,7.02,'Europe/Paris'],
+  ['Bali','ID',['bali'],-8.65,115.22,'Asia/Makassar'],['Amboseli','KE',['amboseli'],-2.65,37.26,'Africa/Nairobi'],
 ];
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityDefs = CITIES.map(([name, cc, terms, lat, lon, tz, st]) => ({ name, cc, lat, lon, tz, st, slug: slugify(name), re: new RegExp('\\b(' + terms.map(reEsc).join('|') + ')\\b', 'i') }));

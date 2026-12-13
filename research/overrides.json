@@ -386,7 +386,8 @@
  },
  "z6BNMoj9Pyo": {
   "note": "cannes-boulevard-du-midi",
-  "country": "FR"
+  "country": "FR",
+  "name": "Cannes: Boulevard du Midi"
  },
  "r_mablBOcz0": {
   "note": "the-royal-haciendas-phase-1",
@@ -3613,5 +3614,334 @@
  },
  "nWFcWooDAxI": {
   "name": "Tossa de Mar, Costa Brava"
+ },
+ "XyPU5-pNg5E": {
+  "note": "Amboseli: Tortilis Camp waterhole and Kilimanjaro",
+  "name": "Amboseli: Tortilis Camp waterhole and Kilimanjaro",
+  "country": "KE",
+  "category": "wildlife",
+  "hand": 1
+ },
+ "n4I0d44oBEs": {
+  "note": "LAX airport: runways 24L and 24R",
+  "name": "LAX airport: runways 24L and 24R",
+  "country": "US",
+  "category": "transport",
+  "hand": 1,
+  "state": "California"
+ },
+ "UANvTm4J18M": {
+  "note": "Northeast Florida bald eagle nest",
+  "name": "Northeast Florida bald eagle nest",
+  "country": "US",
+  "category": "wildlife",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "lFwpnui5UEU": {
+  "note": "Highlands, New Jersey: Bahrs Landing marina",
+  "name": "Highlands, New Jersey: Bahrs Landing marina",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "New Jersey"
+ },
+ "L1duJDAqbJY": {
+  "note": "Bali: panorama from Bukit Jimbaran",
+  "name": "Bali: panorama from Bukit Jimbaran",
+  "country": "ID",
+  "category": "nature",
+  "hand": 1
+ },
+ "l7pOjCPLuKg": {
+  "note": "Downtown Bradenton, Florida",
+  "name": "Downtown Bradenton, Florida",
+  "country": "US",
+  "category": "city",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "tnw2Jjz3KDw": {
+  "note": "Negril, Jamaica: Rick's Cafe cliffs",
+  "name": "Negril, Jamaica: Rick's Cafe cliffs",
+  "country": "CB",
+  "category": "beach",
+  "hand": 1
+ },
+ "_W0Gf1Le2qc": {
+  "note": "Anna Maria Island: Holmes Beach",
+  "name": "Anna Maria Island: Holmes Beach",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "jBdC__5cEjs": {
+  "note": "Panama City Beach: Sharky's beachfront deck",
+  "name": "Panama City Beach: Sharky's beachfront deck",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "Dj0Or22FUw4": {
+  "note": "Half Moon Bay: hummingbird feeders",
+  "name": "Half Moon Bay: hummingbird feeders",
+  "country": "US",
+  "category": "wildlife",
+  "hand": 1,
+  "state": "California"
+ },
+ "vKZK_tYUDy8": {
+  "note": "Nokomis, Florida: the Intracoastal from Pop's Sunset Grill",
+  "name": "Nokomis, Florida: the Intracoastal from Pop's Sunset Grill",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "SnjIrRvqxjA": {
+  "note": "Moosehead Lake: The Birches Resort, Rockwood, Maine",
+  "name": "Moosehead Lake: The Birches Resort, Rockwood, Maine",
+  "country": "US",
+  "category": "nature",
+  "hand": 1,
+  "state": "Maine"
+ },
+ "8cff6yAO9bw": {
+  "note": "Cannes: Palm Beach",
+  "name": "Cannes: Palm Beach",
+  "country": "FR",
+  "category": "beach",
+  "hand": 1
+ },
+ "asO_10T0k2k": {
+  "note": "Cannes: Quai Laubeuf",
+  "name": "Cannes: Quai Laubeuf",
+  "country": "FR",
+  "category": "harbour",
+  "hand": 1
+ },
+ "-mIBjngu2cI": {
+  "note": "Bokeelia, Pine Island: Four Winds Marina",
+  "name": "Bokeelia, Pine Island: Four Winds Marina",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "Uwwm8SHtpCc": {
+  "note": "Placida, Florida: Gasparilla Marina",
+  "name": "Placida, Florida: Gasparilla Marina",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "FLtloISfKBY": {
+  "note": "Dauphin Island, Alabama: West End beach",
+  "name": "Dauphin Island, Alabama: West End beach",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "Alabama"
+ },
+ "ngTSRF7Co2c": {
+  "note": "Grand Cayman: Seven Mile Beach",
+  "name": "Grand Cayman: Seven Mile Beach",
+  "country": "CB",
+  "category": "beach",
+  "hand": 1
+ },
+ "Ni7v-aIa3bw": {
+  "note": "Redondo Beach: the harbor",
+  "name": "Redondo Beach: the harbor",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "California"
+ },
+ "TuVOKRP7IBA": {
+  "note": "Redondo Beach: the pier",
+  "name": "Redondo Beach: the pier",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "California"
+ },
+ "2jgXAQTOAlw": {
+  "note": "Clearwater Beach: Pier 60 and the beach",
+  "name": "Clearwater Beach: Pier 60 and the beach",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "6YNbfQllAKk": {
+  "note": "Clearwater Beach: view from Jimmy's Crow's Nest",
+  "name": "Clearwater Beach: view from Jimmy's Crow's Nest",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "Te_PdDBTr-g": {
+  "note": "Seal Beach: harbor and marina",
+  "name": "Seal Beach: harbor and marina",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "California"
+ },
+ "kE_N1WY7UAY": {
+  "note": "New York: the Hudson River from 17th Street",
+  "name": "New York: the Hudson River from 17th Street",
+  "country": "US",
+  "category": "city",
+  "hand": 1,
+  "state": "New York"
+ },
+ "rt44Ybhzd9g": {
+  "note": "Ocean Isle Beach: Sharky's waterfront",
+  "name": "Ocean Isle Beach: Sharky's waterfront",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "North Carolina"
+ },
+ "m1R-LmvVt30": {
+  "note": "Miami: cruise ships at PortMiami",
+  "name": "Miami: cruise ships at PortMiami",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "H33wtprQqSM": {
+  "note": "Deerfield Beach: the fishing pier",
+  "name": "Deerfield Beach: the fishing pier",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "GybnCsEkx-E": {
+  "note": "Duluth: the lighthouse cam",
+  "name": "Duluth: the lighthouse cam",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Minnesota"
+ },
+ "Qoouv_9QG5Q": {
+  "note": "Perdido Key, Florida: the beach",
+  "name": "Perdido Key, Florida: the beach",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "TCGyi19a6J4": {
+  "note": "Catalina Island: West End overlook",
+  "name": "Catalina Island: West End overlook",
+  "country": "US",
+  "category": "nature",
+  "hand": 1,
+  "state": "California"
+ },
+ "QQdF-8CVSC0": {
+  "note": "Big Sur: California condor roost",
+  "name": "Big Sur: California condor roost",
+  "country": "US",
+  "category": "wildlife",
+  "hand": 1,
+  "state": "California"
+ },
+ "KlVMg-8SIlw": {
+  "note": "Long Beach: penguins underwater, Aquarium of the Pacific",
+  "name": "Long Beach: penguins underwater, Aquarium of the Pacific",
+  "country": "US",
+  "category": "wildlife",
+  "hand": 1,
+  "state": "California"
+ },
+ "hTOmWcmr2Tc": {
+  "note": "OrcaLab: orca lookout, Hanson Island",
+  "name": "OrcaLab: orca lookout, Hanson Island",
+  "country": "CA",
+  "category": "wildlife",
+  "hand": 1
+ },
+ "2IQmpCXbOmM": {
+  "note": "Sint Maarten: Princess Juliana Airport, Maho Beach",
+  "name": "Sint Maarten: Princess Juliana Airport, Maho Beach",
+  "country": "CB",
+  "category": "transport",
+  "hand": 1
+ },
+ "-oyPwbLz6vI": {
+  "note": "Marathon, Florida Keys: Seven Mile Bridge",
+  "name": "Marathon, Florida Keys: Seven Mile Bridge",
+  "country": "US",
+  "category": "landmark",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "iNHGaa6RF1M": {
+  "note": "Key Largo, Florida Keys: the marina",
+  "name": "Key Largo, Florida Keys: the marina",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "_RxQuhI8_TY": {
+  "note": "Big Pine Key, Florida Keys: Bahia Honda view",
+  "name": "Big Pine Key, Florida Keys: Bahia Honda view",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "8ShFKuTCmhQ": {
+  "note": "Islamorada, Florida Keys: charter boat docks",
+  "name": "Islamorada, Florida Keys: charter boat docks",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "Y5ypYTZs-7o": {
+  "note": "Key West: Bight Marina",
+  "name": "Key West: Bight Marina",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "QkBL9SJI8iM": {
+  "note": "Mobile, AL: Bankhead Tunnel",
+  "name": "Mobile, AL: Bankhead Tunnel",
+  "country": "US",
+  "category": "traffic",
+  "hand": 1,
+  "state": "Alabama"
+ },
+ "rjASdnpfONo": {
+  "note": "Downtown Mobile, AL from The Admiral Hotel",
+  "name": "Downtown Mobile, AL from The Admiral Hotel",
+  "country": "US",
+  "category": "city",
+  "hand": 1,
+  "state": "Alabama"
+ },
+ "W01huIwqSEo": {
+  "name": "Key Largo, Florida Keys: Jewfish Creek Bridge"
+ },
+ "GaRu2KaIsa4": {
+  "name": "Stock Island, Florida Keys: the waterfront"
+ },
+ "i12eS_2YV-s": {
+  "country": "KE"
  }
 }
