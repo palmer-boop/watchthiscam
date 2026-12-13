@@ -2347,12 +2347,6 @@
   "country": "FR",
   "category": "city"
  },
- "wjCrVDVlk6o": {
-  "note": "Grand Harbour, Malta: ship spotting",
-  "name": "Grand Harbour, Malta: ship spotting",
-  "country": "MT",
-  "category": "harbour"
- },
  "1ftSSTI9JFA": {
   "note": "Tromsø Alpinpark",
   "name": "Tromsø Alpinpark",
@@ -2693,7 +2687,7 @@
  },
  "vdr7QQ_HAgQ": {
   "note": "Pensacola Beach pier, from the Pensacola Beach Resort",
-  "name": "Pensacola Beach pier, from the Pensacola Beach Resort",
+  "name": "Pensacola Beach, from the Pensacola Beach Resort",
   "country": "US",
   "category": "beach",
   "state": "Florida"
@@ -2833,9 +2827,9 @@
  },
  "iQPgyQYfVjQ": {
   "note": "Mobile: the USS Alabama battleship",
-  "name": "Mobile: the USS Alabama battleship",
+  "name": "Mobile Bay, from the USS Alabama battleship",
   "country": "US",
-  "category": "landmark",
+  "category": "harbour",
   "state": "Alabama"
  },
  "Mnj84qrUbXc": {
@@ -3169,5 +3163,11 @@
  "XLP41GH-amE": {
   "country": "US",
   "state": "New Hampshire"
+ },
+ "JwSmIrCADJQ": {
+  "note": "Grand Harbour, Malta: ship spotting",
+  "name": "Grand Harbour, Malta: ship spotting",
+  "country": "MT",
+  "category": "harbour"
  }
 }

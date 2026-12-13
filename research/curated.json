@@ -1192,10 +1192,10 @@
  },
  {
   "id": "mobile-the-uss-alabama-battleship",
-  "name": "Mobile: the USS Alabama battleship",
+  "name": "Mobile Bay, from the USS Alabama battleship",
   "country": "US",
   "state": "Alabama",
-  "category": "landmark",
+  "category": "harbour",
   "type": "youtube",
   "videoId": "iQPgyQYfVjQ",
   "channel": "FOX10 News",
@@ -1827,7 +1827,7 @@
  },
  {
   "id": "pensacola-beach-pier-from-the-pensacola-",
-  "name": "Pensacola Beach pier, from the Pensacola Beach Resort",
+  "name": "Pensacola Beach, from the Pensacola Beach Resort",
   "country": "US",
   "state": "Florida",
   "category": "beach",
@@ -11013,10 +11013,10 @@
   "country": "MT",
   "category": "harbour",
   "type": "youtube",
-  "videoId": "wjCrVDVlk6o",
+  "videoId": "JwSmIrCADJQ",
   "channel": "Grand Harbour Live",
   "watching": "3 watching",
-  "source": "https://www.youtube.com/watch?v=wjCrVDVlk6o"
+  "source": "https://www.youtube.com/watch?v=JwSmIrCADJQ"
  },
  {
   "id": "runway-23",
