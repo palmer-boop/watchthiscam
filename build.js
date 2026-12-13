@@ -157,11 +157,26 @@ const CITIES = [
   ['Portsmouth, NH','US',['portsmouth, nh','portsmouth, new hampshire'],43.07,-70.76,'America/New_York','New Hampshire'],['York, Maine','US',['york beach','york, maine'],43.16,-70.62,'America/New_York','Maine'],
   ['Bar Harbor','US',['bar harbor'],44.39,-68.20,'America/New_York','Maine'],['Montauk','US',['montauk'],41.04,-71.95,'America/New_York','New York'],['Lorain','US',['lorain'],41.46,-82.18,'America/New_York','Ohio'],
   ['Boston','US',['boston'],42.36,-71.06,'America/New_York','Massachusetts'],['Portland, Maine','US',['portland, maine','portland head light'],43.66,-70.26,'America/New_York','Maine'],
+  // 14 Dec 2026 overnight: places that already had 2 or more cams but no town page
+  ['Kilauea','US',['kilauea','halemaumau'],19.41,-155.28,'Pacific/Honolulu','Hawaii'],['San Francisco','US',['san francisco'],37.77,-122.42,'America/Los_Angeles','California'],
+  ['Houston','US',['houston'],29.76,-95.37,'America/Chicago','Texas'],['Colorado Springs','US',['colorado springs'],38.83,-104.82,'America/Denver','Colorado'],
+  ['Calgary','CA',['calgary'],51.05,-114.07,'America/Edmonton'],['Saint John, NB','CA',['saint john, nb','saint john, new brunswick'],45.27,-66.06,'America/Moncton'],
+  ['Cabo San Lucas','MX',['cabo san lucas'],22.89,-109.92,'America/Mazatlan'],['High Tatras','SK',['district of poprad','high tatras'],49.17,20.13,'Europe/Bratislava'],
+  ['Split','HR',['split'],43.51,16.44,'Europe/Zagreb'],['Dubrovnik','HR',['dubrovnik'],42.65,18.09,'Europe/Zagreb'],['Marseille','FR',['marseille'],43.30,5.37,'Europe/Paris'],
+  ['Les Arcs','FR',['les arcs'],45.57,6.80,'Europe/Paris'],['Nazare','PT',['nazare','nazaré'],39.60,-9.07,'Europe/Lisbon'],['Tossa de Mar','ES',['tossa de mar'],41.72,2.93,'Europe/Madrid'],
+  ['Brighton','GB',['brighton'],50.82,-0.14,'Europe/London'],['Fort William','GB',['fort william'],56.82,-5.11,'Europe/London'],['Torshavn','FO',['tórshavn','torshavn'],62.01,-6.77,'Atlantic/Faroe'],
+  ['Svalbard','NO',['longyearbyen','svalbard'],78.22,15.65,'Arctic/Longyearbyen'],['Jotunheimen','NO',['jotunheimen','galdhøpiggen','spiterstulen'],61.63,8.31,'Europe/Oslo'],
+  ['Kiruna','SE',['kiruna','kebnekaise','nikkaluokta'],67.86,20.23,'Europe/Stockholm'],['Ruka','FI',['kuusamo','ruka','rukan'],66.17,29.15,'Europe/Helsinki'],
+  ['Vilnius','LT',['vilnius'],54.69,25.28,'Europe/Vilnius'],['Palanga','LT',['palanga'],55.92,21.07,'Europe/Vilnius'],['Gdansk','PL',['gdansk','gdańsk'],54.35,18.65,'Europe/Warsaw'],
+  ['Morskie Oko','PL',['morskie oko','brzegi'],49.20,20.07,'Europe/Warsaw'],['Ayia Napa','CY',['ayia napa'],34.98,34.00,'Asia/Nicosia'],['Tel Aviv','IL',['tel aviv'],32.08,34.78,'Asia/Jerusalem'],
+  ['Batumi','GE',['batumi'],41.64,41.64,'Asia/Tbilisi'],['Essaouira','MA',['essaouira'],31.51,-9.77,'Africa/Casablanca'],['Sal, Cape Verde','CV',['santa maria'],16.60,-22.90,'Atlantic/Cape_Verde'],
+  ['Kamchatka','RU',['petropavlovsk-kamchatsky','kamchatka'],53.02,158.65,'Asia/Kamchatka'],['Phuket','TH',['phuket'],7.88,98.39,'Asia/Bangkok'],
+  ['Mount Hotham','AU',['mt hotham','mount hotham'],-36.98,147.13,'Australia/Melbourne'],['Fremantle','AU',['fremantle'],-32.05,115.75,'Australia/Perth'],
 ];
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityDefs = CITIES.map(([name, cc, terms, lat, lon, tz, st]) => ({ name, cc, lat, lon, tz, st, slug: slugify(name), re: new RegExp('\\b(' + terms.map(reEsc).join('|') + ')\\b', 'i') }));
 // Names that contain a city word but are somewhere else (Porto Moniz is Madeira, Piazza Venezia is Rome).
-const CITY_NOT = { tokyo: /kiso observatory/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning/i };
+const CITY_NOT = { split: /unije/i, tokyo: /kiso observatory/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning/i };
 const cityOf = c => cityDefs.find(d => d.cc === c.country && d.re.test(c.name || '') && !(CITY_NOT[d.slug] && CITY_NOT[d.slug].test(c.name || ''))) || null;
 // Countries with a single time zone: lets a cam with no coordinates still show the right local time.
 const COUNTRY_TZ = { IE: 'Europe/Dublin', PT: 'Europe/Lisbon', GB: 'Europe/London', JP: 'Asia/Tokyo', IT: 'Europe/Rome', NL: 'Europe/Amsterdam', ES: 'Europe/Madrid', CH: 'Europe/Zurich', TH: 'Asia/Bangkok', NZ: 'Pacific/Auckland', FI: 'Europe/Helsinki', NO: 'Europe/Oslo', SE: 'Europe/Stockholm', IS: 'Atlantic/Reykjavik', AT: 'Europe/Vienna', DE: 'Europe/Berlin', FR: 'Europe/Paris', KR: 'Asia/Seoul', HK: 'Asia/Hong_Kong', TW: 'Asia/Taipei', SG: 'Asia/Singapore', IN: 'Asia/Kolkata', AE: 'Asia/Dubai', VN: 'Asia/Ho_Chi_Minh', PH: 'Asia/Manila', MY: 'Asia/Kuala_Lumpur', GR: 'Europe/Athens', TR: 'Europe/Istanbul', CZ: 'Europe/Prague', HU: 'Europe/Budapest', PL: 'Europe/Warsaw', DK: 'Europe/Copenhagen', BE: 'Europe/Brussels', IL: 'Asia/Jerusalem', ZA: 'Africa/Johannesburg', KE: 'Africa/Nairobi', EG: 'Africa/Cairo', MA: 'Africa/Casablanca', SI: 'Europe/Ljubljana', GT: 'America/Guatemala', NA: 'Africa/Windhoek', NI: 'America/Managua', CR: 'America/Costa_Rica', BG: 'Europe/Sofia', LI: 'Europe/Vaduz', AZ: 'Asia/Baku', LU: 'Europe/Luxembourg', BA: 'Europe/Sarajevo', CN: 'Asia/Shanghai', CO: 'America/Bogota', PE: 'America/Lima', CL: 'America/Santiago',

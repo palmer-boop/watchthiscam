@@ -46,7 +46,7 @@
  },
  {
   "id": "houston-texas",
-  "name": "Houston, Texas",
+  "name": "Houston: view from the ABC13 tower, Upper Kirby",
   "country": "US",
   "state": "Texas",
   "category": "city",
@@ -70,7 +70,7 @@
  },
  {
   "id": "houston-texas-2",
-  "name": "Houston, Texas",
+  "name": "Houston: downtown skyline",
   "country": "US",
   "state": "Texas",
   "category": "city",
@@ -3559,7 +3559,7 @@
  },
  {
   "id": "colorado-springs",
-  "name": "Colorado Springs",
+  "name": "Colorado Springs: Pikes Peak over Prospect Lake",
   "country": "US",
   "state": "Colorado",
   "category": "nature",
@@ -8798,7 +8798,7 @@
  },
  {
   "id": "tossa-de-mar",
-  "name": "Tossa de Mar",
+  "name": "Tossa de Mar, Costa Brava",
   "country": "ES",
   "category": "city",
   "type": "youtube",
@@ -13889,7 +13889,7 @@
  },
  {
   "id": "colorado-springs-2",
-  "name": "Colorado Springs",
+  "name": "Colorado Springs: Pikes Peak and the Front Range",
   "country": "US",
   "state": "Colorado",
   "category": "other",
