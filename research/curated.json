@@ -1954,7 +1954,7 @@
   "name": "Duluth Canal",
   "country": "US",
   "state": "Minnesota",
-  "category": "ski",
+  "category": "harbour",
   "type": "youtube",
   "videoId": "HPS48TMmNag",
   "channel": "Duluth Harbor Cam",
@@ -5882,7 +5882,7 @@
  },
  {
   "id": "gomv-com-woods-hole-ferry-dock-harbor",
-  "name": "GOMV.COM Woods Hole Ferry Dock & Harbor",
+  "name": "Woods Hole: Martha's Vineyard ferry dock",
   "country": "US",
   "state": "Massachusetts",
   "category": "harbour",
@@ -5894,7 +5894,7 @@
  },
  {
   "id": "gomv-com-vineyard-haven-downtown",
-  "name": "GOMV.COM Vineyard Haven Downtown",
+  "name": "Vineyard Haven: downtown",
   "country": "US",
   "state": "Massachusetts",
   "category": "city",
@@ -5906,7 +5906,7 @@
  },
  {
   "id": "gomv-com-martha-s-vineyard-edgartown-har",
-  "name": "GOMV.COM Martha's Vineyard Edgartown Harbor & Lighthouse",
+  "name": "Edgartown harbor and lighthouse",
   "country": "US",
   "state": "Massachusetts",
   "category": "harbour",
@@ -5918,7 +5918,7 @@
  },
  {
   "id": "gomv-com-oak-bluffs-circuit-ave-massachu",
-  "name": "GOMV.COM Oak Bluffs Circuit Ave Massachusetts",
+  "name": "Oak Bluffs: Circuit Avenue",
   "country": "US",
   "state": "Massachusetts",
   "category": "city",
@@ -5930,7 +5930,7 @@
  },
  {
   "id": "gomv-com-aquinnah-gay-head-beach-martha-",
-  "name": "GOMV.COM Aquinnah / Gay Head Beach Martha's Vineyard Surf",
+  "name": "Aquinnah: Gay Head beach and surf",
   "country": "US",
   "state": "Massachusetts",
   "category": "surf",
@@ -5942,7 +5942,7 @@
  },
  {
   "id": "gomv-com-aquinnah-gay-head-lighthouse",
-  "name": "GOMV.COM Aquinnah Gay Head Lighthouse",
+  "name": "Gay Head Light, Aquinnah",
   "country": "US",
   "state": "Massachusetts",
   "category": "other",
@@ -11905,9 +11905,9 @@
  },
  {
   "id": "deep-cove-vancouver-canada",
-  "name": "Deep Cove, Vancouver Canada",
+  "name": "Deep Cove, North Vancouver",
   "country": "CA",
-  "category": "city",
+  "category": "harbour",
   "type": "youtube",
   "videoId": "T0oUufecXeE",
   "channel": "Paddler's Paradise",
