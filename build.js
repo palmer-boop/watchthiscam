@@ -131,11 +131,29 @@ const CITIES = [
   ['Zakopane','PL',['zakopane','kuznice','kasprowy'],49.3,19.95,'Europe/Warsaw'],['Palma de Mallorca','ES',['palma de mallorca'],39.57,2.65,'Europe/Madrid'],['Rhodes','GR',['rhodes','lindos'],36.43,28.22,'Europe/Athens'],
   ['Split','HR',['split:','split ·'],43.51,16.44,'Europe/Zagreb'],['Constanta','RO',['constanta','constanța'],44.18,28.63,'Europe/Bucharest'],['Tromso','NO',['tromso','tromsø','troms'],69.65,18.96,'Europe/Oslo'],
   ['Riga','LV',['riga'],56.95,24.11,'Europe/Riga'],['Warsaw','PL',['warsaw','warszaw'],52.23,21.01,'Europe/Warsaw'],['Tallinn','EE',['tallinn'],59.44,24.75,'Europe/Tallinn'],
+  // 13 Dec 2026: US beach towns + cities that competitor sites have pages for (gap list)
+  ['Atlantic City','US',['atlantic city'],39.36,-74.42,'America/New_York','New Jersey'],['Ocean City, NJ','US',['ocean city, nj','ocean city fishing club'],39.28,-74.57,'America/New_York','New Jersey'],
+  ['Rehoboth Beach','US',['rehoboth'],38.72,-75.08,'America/New_York','Delaware'],['Hampton Beach','US',['hampton beach'],42.91,-70.81,'America/New_York','New Hampshire'],
+  ['Salisbury Beach','US',['salisbury beach'],42.84,-70.82,'America/New_York','Massachusetts'],["Martha's Vineyard",'US',["martha's vineyard",'vineyard haven','edgartown','aquinnah','oak bluffs','menemsha','gomv.com'],41.40,-70.60,'America/New_York','Massachusetts'],
+  ['The Hamptons','US',['hamptons','hampton bays','sag harbor','east hampton','westhampton','southampton'],40.93,-72.30,'America/New_York','New York'],
+  ['Outer Banks','US',['outer banks','kitty hawk','nags head','obx'],35.99,-75.65,'America/New_York','North Carolina'],['Wrightsville Beach','US',['wrightsville'],34.21,-77.80,'America/New_York','North Carolina'],
+  ['Sunset Beach, NC','US',['sunset beach, nc'],33.88,-78.51,'America/New_York','North Carolina'],['Myrtle Beach','US',['myrtle beach'],33.69,-78.89,'America/New_York','South Carolina'],
+  ['Surfside Beach, SC','US',['surfside beach, sc'],33.61,-78.97,'America/New_York','South Carolina'],
+  ['Navarre Beach','US',['navarre'],30.38,-86.86,'America/Chicago','Florida'],['Pensacola Beach','US',['pensacola'],30.33,-87.14,'America/Chicago','Florida'],
+  ['Destin-Fort Walton Beach','US',['destin','fort walton','okaloosa'],30.39,-86.50,'America/Chicago','Florida'],['Panama City Beach','US',['panama city'],30.18,-85.80,'America/Chicago','Florida'],
+  ['Daytona Beach','US',['daytona','ormond beach','ponce inlet'],29.21,-81.02,'America/New_York','Florida'],['St. Augustine','US',['st. augustine','st augustine','saint augustine'],29.90,-81.31,'America/New_York','Florida'],
+  ['Cape Canaveral','US',['cape canaveral','kennedy space center','space coast'],28.47,-80.58,'America/New_York','Florida'],['Fort Myers Beach','US',['fort myers'],26.45,-81.95,'America/New_York','Florida'],
+  ['Sanibel Island','US',['sanibel'],26.45,-82.10,'America/New_York','Florida'],['Anna Maria Island','US',['anna maria'],27.53,-82.73,'America/New_York','Florida'],
+  ['Orange Beach','US',['orange beach','gulf shores'],30.29,-87.57,'America/Chicago','Alabama'],['Mobile Bay','US',['mobile bay','mobile, al','uss alabama'],30.69,-88.04,'America/Chicago','Alabama'],
+  ['Galveston','US',['galveston'],29.30,-94.80,'America/Chicago','Texas'],['South Padre Island','US',['south padre'],26.11,-97.17,'America/Chicago','Texas'],
+  ['Mexico City','MX',['mexico city','ciudad de méxico','ciudad de mexico','cdmx'],19.43,-99.13,'America/Mexico_City'],['Puerto Vallarta','MX',['puerto vallarta','nuevo vallarta'],20.65,-105.23,'America/Mexico_City'],
+  ['Sapporo','JP',['sapporo'],43.06,141.35,'Asia/Tokyo'],['Yokohama','JP',['yokohama'],35.44,139.64,'Asia/Tokyo'],
+  ['Dorset','GB',['dorset','lulworth','chesil','poole','weymouth'],50.63,-2.30,'Europe/London'],['Pembrokeshire','GB',['pembrokeshire','tenby','skomer','saundersfoot','poppit'],51.75,-4.90,'Europe/London'],
 ];
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityDefs = CITIES.map(([name, cc, terms, lat, lon, tz, st]) => ({ name, cc, lat, lon, tz, st, slug: slugify(name), re: new RegExp('\\b(' + terms.map(reEsc).join('|') + ')\\b', 'i') }));
 // Names that contain a city word but are somewhere else (Porto Moniz is Madeira, Piazza Venezia is Rome).
-const CITY_NOT = { tokyo: /kiso observatory/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia/i };
+const CITY_NOT = { tokyo: /kiso observatory/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning/i };
 const cityOf = c => cityDefs.find(d => d.cc === c.country && d.re.test(c.name || '') && !(CITY_NOT[d.slug] && CITY_NOT[d.slug].test(c.name || ''))) || null;
 // Countries with a single time zone: lets a cam with no coordinates still show the right local time.
 const COUNTRY_TZ = { IE: 'Europe/Dublin', PT: 'Europe/Lisbon', GB: 'Europe/London', JP: 'Asia/Tokyo', IT: 'Europe/Rome', NL: 'Europe/Amsterdam', ES: 'Europe/Madrid', CH: 'Europe/Zurich', TH: 'Asia/Bangkok', NZ: 'Pacific/Auckland', FI: 'Europe/Helsinki', NO: 'Europe/Oslo', SE: 'Europe/Stockholm', IS: 'Atlantic/Reykjavik', AT: 'Europe/Vienna', DE: 'Europe/Berlin', FR: 'Europe/Paris', KR: 'Asia/Seoul', HK: 'Asia/Hong_Kong', TW: 'Asia/Taipei', SG: 'Asia/Singapore', IN: 'Asia/Kolkata', AE: 'Asia/Dubai', VN: 'Asia/Ho_Chi_Minh', PH: 'Asia/Manila', MY: 'Asia/Kuala_Lumpur', GR: 'Europe/Athens', TR: 'Europe/Istanbul', CZ: 'Europe/Prague', HU: 'Europe/Budapest', PL: 'Europe/Warsaw', DK: 'Europe/Copenhagen', BE: 'Europe/Brussels', IL: 'Asia/Jerusalem', ZA: 'Africa/Johannesburg', KE: 'Africa/Nairobi', EG: 'Africa/Cairo', MA: 'Africa/Casablanca', SI: 'Europe/Ljubljana', GT: 'America/Guatemala', NA: 'Africa/Windhoek', NI: 'America/Managua', CR: 'America/Costa_Rica', BG: 'Europe/Sofia', LI: 'Europe/Vaduz', AZ: 'Asia/Baku', LU: 'Europe/Luxembourg', BA: 'Europe/Sarajevo', CN: 'Asia/Shanghai', CO: 'America/Bogota', PE: 'America/Lima', CL: 'America/Santiago',
@@ -1823,6 +1841,41 @@ const ARTICLES = [
     ],
   },
   {
+    slug: 'us-beach-cams', keepOrder: true, title: 'US beach cams, coast to coast',
+    metaTitle: 'Live US beach webcams — Outer Banks, Myrtle Beach, Destin, Hawaii | Watch This Cam',
+    desc: 'Live beach webcams from all over the US: New England, the Jersey Shore, the Outer Banks, Myrtle Beach, Florida, the Gulf Coast, California and Hawaii. Check the sand, the surf and the crowds before you go.',
+    lede: 'A run down the coast, north to south, then west. Most of these are run by the hotel, pier, town or beach patrol you are looking at, so they tend to stay up. Leave a few open and you can watch the sun rise on the Atlantic and set on the Pacific.',
+    picks: [
+      { id: 'hampton-beach-new-hampshire', why: 'Hampton Beach. New Hampshire has the shortest ocean coastline of any US coastal state.' },
+      { id: 'plum-island-beach-newburyport', why: 'Plum Island, north of Boston. Most of the island is the Parker River National Wildlife Refuge.' },
+      { id: 'martha-s-vineyard-ferry-cam', why: 'The ferry landing on Martha’s Vineyard. The boats from Woods Hole take about 45 minutes.' },
+      { id: 'atlantic-city-from-the-margate-fishing-p', why: 'Looking up the beach from the fishing pier in Margate to the Atlantic City skyline.' },
+      { id: 'ocean-city-nj-the-boardwalk', why: 'The boardwalk in Ocean City, New Jersey, about two and a half miles of it.' },
+      { id: 'cape-may-cove-and-the-cape-may-lighthous', why: 'Cape May, at the southern tip of New Jersey, with its 1859 lighthouse.' },
+      { id: 'rehoboth-beach-boardwalk-from-the-boardw', why: 'Rehoboth Beach in Delaware, from a hotel right on the mile-long boardwalk.' },
+      { id: 'ocean-city-maryland-the-oceanfront', why: 'Ocean City, Maryland, a summer town with a boardwalk about three miles long.' },
+      { id: 'kitty-hawk-outer-banks', why: 'Kitty Hawk on the Outer Banks. The Wright brothers made the first powered flight a few miles south, at Kill Devil Hills, on 17 December 1903.' },
+      { id: 'wrightsville-beach-johnnie-mercer-s-pier', why: 'Wrightsville Beach, the beach for Wilmington, North Carolina, from Johnnie Mercer’s Pier.' },
+      { id: 'myrtle-beach-captain-s-quarters-resort', why: 'Myrtle Beach, the middle of the Grand Strand, about 60 miles of beach in the Carolinas.' },
+      { id: 'hilton-head-sea-pines-beach-club', why: 'Sea Pines, at the south end of Hilton Head Island in South Carolina.' },
+      { id: 'st-augustine-lighthouse', why: 'St. Augustine, founded by the Spanish in 1565: the oldest European-founded city in the US that has been lived in ever since.' },
+      { id: 'daytona-beach-shores-dunlawton', why: 'Daytona Beach Shores, on a stretch of Florida coast where you can still drive on parts of the sand.' },
+      { id: 'cape-canaveral-the-space-coast-launch-pa', why: 'Not a beach, but the best view on the Space Coast: the launch pads at Cape Canaveral and Kennedy Space Center.' },
+      { id: 'fort-myers-beach-lynn-hall-park', why: 'Fort Myers Beach. Hurricane Ian destroyed the pier in 2022, and this cam watches the new one being built.' },
+      { id: 'sanibel-lighthouse-beach', why: 'The beach by the Sanibel lighthouse, first lit in 1884.' },
+      { id: 'navarre-beach-pier', why: 'Navarre Beach pier in the Florida Panhandle, about 1,545 feet long, often called the longest pier on the Gulf.' },
+      { id: 'destin-harbour-harborwalk-village', why: 'Destin harbour, home port of the town that calls itself the World’s Luckiest Fishing Village.' },
+      { id: 'orange-beach-turquoise-place', why: 'Orange Beach, on Alabama’s short stretch of Gulf coast.' },
+      { id: 'the-galveston-seawall', why: 'The Galveston Seawall, built after the 1900 hurricane, still the deadliest natural disaster in US history.' },
+      { id: 'south-padre-island-la-copa-inn', why: 'South Padre Island, near the southern tip of Texas.' },
+      { id: 'huntington-beach-pier', why: 'Huntington Beach pier in California, the town that calls itself Surf City USA.' },
+      { id: 'santa-monica-beach-pier-california', why: 'Santa Monica beach and pier, home of the “End of the Trail” sign for Route 66.' },
+      { id: 'seaside-oregon-the-beach', why: 'Seaside, Oregon, where the Lewis and Clark expedition boiled sea water for salt in the winter of 1805–06.' },
+      { id: 'banzai-pipeline-surf-north-shore-oahu-ha', why: 'The Banzai Pipeline on Oahu’s North Shore. Winter is big-wave season here.' },
+      { id: 'napili-kai-beach-resort', why: 'Napili Bay on Maui’s west coast.' },
+    ],
+  },
+  {
     slug: 'cruise-ship-live-cams', keepOrder: true, title: 'Cruise ship cams: the view from the bridge',
     metaTitle: 'Live cruise ship webcams — bridge cams from Princess and Norwegian | Watch This Cam',
     desc: 'Live bridge cams from Princess and Norwegian cruise ships, plus the ports they sail from. See where a ship is and what the weather is doing right now.',
@@ -1853,6 +1906,7 @@ const GUIDE_TRIPS = {
   'northern-lights-live-cams': [['Tromso', ['city:tromso', 'country:NO']], ['Rovaniemi', ['country:FI']], ['Reykjavik', ['country:IS']]],
   'uk-live-cams': [['London', ['country:GB']], ['Edinburgh', ['country:GB']], ['Cornwall', ['country:GB']]],
   'canada-live-cams': [['Banff', ['country:CA']], ['Whistler', ['country:CA']], ['Niagara Falls', ['country:CA']]],
+  'us-beach-cams': [['the Outer Banks', ['country:US']], ['Myrtle Beach', ['country:US']], ['Destin', ['country:US']]],
 };
 const guideTrips = slug => { const t = GUIDE_TRIPS[slug]; if (!t || !AFF.on) return ''; const credit = '<p class="credit">If you book through these links we may earn a small commission. It costs you nothing extra.</p>';
   return `<div class="section-head"><h2>Planning to go?</h2></div>\n${t.map(([n]) => `<a class="triplink" rel="sponsored nofollow noopener" target="_blank" href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(TRIP_SEARCH[n] || n)}&aid=${AFF.booking}&label=watchthiscam">Places to stay in ${esc(n)} <span>Booking.com →</span></a>\n<a class="triplink" rel="sponsored nofollow noopener" target="_blank" href="https://www.getyourguide.com/s/?q=${encodeURIComponent(n)}&partner_id=${AFF.gyg}&cmp=watchthiscam">Things to do in ${esc(n)} <span>GetYourGuide →</span></a>`).join('\n')}\n${credit}`; };

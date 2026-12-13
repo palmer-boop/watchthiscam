@@ -2426,5 +2426,723 @@
   "country": "US",
   "state": "New York",
   "note": "Buffalo NY (was coded CA)"
+ },
+ "POijZWZ1qwc": {
+  "country": "MX",
+  "state": "",
+  "note": "Cabo San Lucas, Mexico (was coded US California)"
+ },
+ "tBEIYdw1HeM": {
+  "state": "California",
+  "note": "Manhattan Beach CA (was New York)"
+ },
+ "vVyBOU9Huvo": {
+  "name": "Atlantic City: Resorts Casino Hotel beach",
+  "state": "New Jersey",
+  "note": "Resorts Casino Hotel, Atlantic City"
+ },
+ "DwB8EQyWwig": {
+  "state": "Texas",
+  "note": "Nassau Bay TX"
+ },
+ "OIyy1ZmRryM": {
+  "state": "California",
+  "note": "Angel Island, SF Bay"
+ },
+ "2qd9j2CbIpg": {
+  "name": "Fort Myers Beach: Margaritaville Beach Resort",
+  "state": "Florida",
+  "note": "Margaritaville Fort Myers Beach"
+ },
+ "VwTFodAY_aE": {
+  "state": "Michigan",
+  "note": "Inn at Bay Harbor MI"
+ },
+ "wTLnC0o0UJ0": {
+  "state": "Hawaii",
+  "note": "Lawai Beach Resort, Kauai"
+ },
+ "o1eTLR7Degs": {
+  "state": "Florida",
+  "note": "City of Dania Beach"
+ },
+ "xIxvTSVeHGk": {
+  "state": "New Jersey",
+  "note": "Highlands NJ harbour"
+ },
+ "td55JeRkesE": {
+  "category": "other",
+  "note": "mountain coaster, not a beach"
+ },
+ "9S4VUEFfo_g": {
+  "state": "New Jersey",
+  "note": "Ocean City Fishing Club, Ocean City NJ (AtTheShore.com)"
+ },
+ "rA2dkqcDGM4": {
+  "note": "Atlantic City, from the Margate fishing pier",
+  "name": "Atlantic City, from the Margate fishing pier",
+  "country": "US",
+  "category": "beach",
+  "state": "New Jersey"
+ },
+ "FYOGiFH60uM": {
+  "note": "Sea Isle City Beach Patrol cam",
+  "name": "Sea Isle City Beach Patrol cam",
+  "country": "US",
+  "category": "beach",
+  "state": "New Jersey"
+ },
+ "DFI784Q_S7s": {
+  "note": "Ocean City, NJ: the boardwalk",
+  "name": "Ocean City, NJ: the boardwalk",
+  "country": "US",
+  "category": "beach",
+  "state": "New Jersey"
+ },
+ "9pQGS6t0G0c": {
+  "note": "Ocean City, NJ: fishing pier and Castaway Cove",
+  "name": "Ocean City, NJ: fishing pier and Castaway Cove",
+  "country": "US",
+  "category": "beach",
+  "state": "New Jersey"
+ },
+ "gV2Lj_a-IoQ": {
+  "note": "Cape May Cove and the Cape May lighthouse",
+  "name": "Cape May Cove and the Cape May lighthouse",
+  "country": "US",
+  "category": "beach",
+  "state": "New Jersey"
+ },
+ "Ntxh0ODhdXw": {
+  "note": "North Wildwood wave cam",
+  "name": "North Wildwood wave cam",
+  "country": "US",
+  "category": "surf",
+  "state": "New Jersey"
+ },
+ "lq15dNFXISw": {
+  "note": "Rehoboth Beach boardwalk, from the Boardwalk Plaza",
+  "name": "Rehoboth Beach boardwalk, from the Boardwalk Plaza",
+  "country": "US",
+  "category": "beach",
+  "state": "Delaware"
+ },
+ "RYDz_VEsfpg": {
+  "note": "Rehoboth Beach boardwalk, from the Edgewater House",
+  "name": "Rehoboth Beach boardwalk, from the Edgewater House",
+  "country": "US",
+  "category": "beach",
+  "state": "Delaware"
+ },
+ "tXVF9ssb55w": {
+  "note": "Lewes Yacht Club, Delaware",
+  "name": "Lewes Yacht Club, Delaware",
+  "country": "US",
+  "category": "harbour",
+  "state": "Delaware"
+ },
+ "zGima24vRHM": {
+  "note": "Ocean City, Maryland: the oceanfront",
+  "name": "Ocean City, Maryland: the oceanfront",
+  "country": "US",
+  "category": "beach",
+  "state": "Maryland"
+ },
+ "uOC4CPHiOFM": {
+  "note": "Havre de Grace: the Susquehanna Flats",
+  "name": "Havre de Grace: the Susquehanna Flats",
+  "country": "US",
+  "category": "nature",
+  "state": "Maryland"
+ },
+ "jZEvrGZ_8y0": {
+  "note": "Hampton Beach, New Hampshire",
+  "name": "Hampton Beach, New Hampshire",
+  "country": "US",
+  "category": "beach",
+  "state": "New Hampshire"
+ },
+ "h-e0HcDBnBU": {
+  "note": "Hampton Beach, from the Pelham Resort",
+  "name": "Hampton Beach, from the Pelham Resort",
+  "country": "US",
+  "category": "beach",
+  "state": "New Hampshire"
+ },
+ "by7PwZvV_CU": {
+  "note": "Salisbury Beach, Massachusetts (south)",
+  "name": "Salisbury Beach, Massachusetts (south)",
+  "country": "US",
+  "category": "beach",
+  "state": "Massachusetts"
+ },
+ "870YJO-cr_w": {
+  "note": "Salisbury Beach, Massachusetts (north)",
+  "name": "Salisbury Beach, Massachusetts (north)",
+  "country": "US",
+  "category": "beach",
+  "state": "Massachusetts"
+ },
+ "ZPbgf9jLD4E": {
+  "note": "Plum Island beach, Newburyport",
+  "name": "Plum Island beach, Newburyport",
+  "country": "US",
+  "category": "beach",
+  "state": "Massachusetts"
+ },
+ "bdjXsDufCQY": {
+  "note": "Martha's Vineyard ferry cam",
+  "name": "Martha's Vineyard ferry cam",
+  "country": "US",
+  "category": "harbour",
+  "state": "Massachusetts"
+ },
+ "WEhuDqlxHmM": {
+  "note": "Kitty Hawk, Outer Banks",
+  "name": "Kitty Hawk, Outer Banks",
+  "country": "US",
+  "category": "beach",
+  "state": "North Carolina"
+ },
+ "nqzBqUyaWiM": {
+  "note": "Nags Head, Outer Banks",
+  "name": "Nags Head, Outer Banks",
+  "country": "US",
+  "category": "beach",
+  "state": "North Carolina"
+ },
+ "itXoEFJZtD0": {
+  "note": "Wrightsville Beach: Johnnie Mercer's Pier (south)",
+  "name": "Wrightsville Beach: Johnnie Mercer's Pier (south)",
+  "country": "US",
+  "category": "beach",
+  "state": "North Carolina"
+ },
+ "yQG1M1GU_pI": {
+  "note": "Wrightsville Beach: Johnnie Mercer's Pier (north)",
+  "name": "Wrightsville Beach: Johnnie Mercer's Pier (north)",
+  "country": "US",
+  "category": "beach",
+  "state": "North Carolina"
+ },
+ "XrYV0wKDCMo": {
+  "note": "Sunset Beach, NC: the pier",
+  "name": "Sunset Beach, NC: the pier",
+  "country": "US",
+  "category": "beach",
+  "state": "North Carolina"
+ },
+ "8e3gfzRQNqA": {
+  "note": "Sunset Beach, NC: the waterway and bridge",
+  "name": "Sunset Beach, NC: the waterway and bridge",
+  "country": "US",
+  "category": "harbour",
+  "state": "North Carolina"
+ },
+ "EaYwBsJERv0": {
+  "note": "Surfside Beach, SC: the oceanfront",
+  "name": "Surfside Beach, SC: the oceanfront",
+  "country": "US",
+  "category": "beach",
+  "state": "South Carolina"
+ },
+ "hXqjUfQJf9U": {
+  "note": "Surfside Beach, SC: the pier",
+  "name": "Surfside Beach, SC: the pier",
+  "country": "US",
+  "category": "beach",
+  "state": "South Carolina"
+ },
+ "GKOyGoRE0Tg": {
+  "note": "Myrtle Beach: Captain's Quarters Resort",
+  "name": "Myrtle Beach: Captain's Quarters Resort",
+  "country": "US",
+  "category": "beach",
+  "state": "South Carolina"
+ },
+ "QIJku1LZGRE": {
+  "note": "Hilton Head: Sea Pines Beach Club",
+  "name": "Hilton Head: Sea Pines Beach Club",
+  "country": "US",
+  "category": "beach",
+  "state": "South Carolina"
+ },
+ "Nto6QNZZnQ0": {
+  "note": "Savannah River",
+  "name": "Savannah River",
+  "country": "US",
+  "category": "harbour",
+  "state": "Georgia"
+ },
+ "EftSqhizPWQ": {
+  "note": "Navarre Beach pier",
+  "name": "Navarre Beach pier",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "KeSCA73GFK0": {
+  "note": "Navarre Beach",
+  "name": "Navarre Beach",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "Gmsn2Js2V4Q": {
+  "note": "Pensacola Beach: Santa Rosa Island (south)",
+  "name": "Pensacola Beach: Santa Rosa Island (south)",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "HKIc6CYlMzI": {
+  "note": "Pensacola Beach: Santa Rosa Island (west)",
+  "name": "Pensacola Beach: Santa Rosa Island (west)",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "vdr7QQ_HAgQ": {
+  "note": "Pensacola Beach pier, from the Pensacola Beach Resort",
+  "name": "Pensacola Beach pier, from the Pensacola Beach Resort",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "3hwTkO_5KXo": {
+  "note": "Daytona Beach Shores: Dunlawton",
+  "name": "Daytona Beach Shores: Dunlawton",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "550p9smwjPM": {
+  "note": "New Smyrna Beach",
+  "name": "New Smyrna Beach",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "ZCozdEGwkDI": {
+  "note": "Ponce Inlet beach",
+  "name": "Ponce Inlet beach",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "p1s7EdZgGvU": {
+  "note": "Ormond Beach",
+  "name": "Ormond Beach",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "iv7n8iufcVM": {
+  "note": "Flagler Beach pier",
+  "name": "Flagler Beach pier",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "H2q_DJc33kg": {
+  "note": "St. Augustine Beach surf cam",
+  "name": "St. Augustine Beach surf cam",
+  "country": "US",
+  "category": "surf",
+  "state": "Florida"
+ },
+ "w_ol0TmMWKY": {
+  "note": "Destin harbour: HarborWalk Village",
+  "name": "Destin harbour: HarborWalk Village",
+  "country": "US",
+  "category": "harbour",
+  "state": "Florida"
+ },
+ "Z5tHF5asP4A": {
+  "note": "Okaloosa Island, Fort Walton Beach",
+  "name": "Okaloosa Island, Fort Walton Beach",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "0pLm61T8qCU": {
+  "note": "Panama City Beach: Pineapple Willy's pier",
+  "name": "Panama City Beach: Pineapple Willy's pier",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "pzWkmPxhW6I": {
+  "note": "Panama City Beach: Schooners",
+  "name": "Panama City Beach: Schooners",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "hf8GNM7pgB0": {
+  "note": "Panama City Beach: Runaway Island",
+  "name": "Panama City Beach: Runaway Island",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "O1YBgMq-PQ0": {
+  "note": "St. George Island: Blue Parrot",
+  "name": "St. George Island: Blue Parrot",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "nj9jdOXXhEo": {
+  "note": "Fort Myers Beach: Lynn Hall Park",
+  "name": "Fort Myers Beach: Lynn Hall Park",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "ZtrNffrXPdw": {
+  "note": "Sanibel lighthouse beach",
+  "name": "Sanibel lighthouse beach",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "ecD9ZDXLE6A": {
+  "note": "Anna Maria Island: White Sands Beach Resort",
+  "name": "Anna Maria Island: White Sands Beach Resort",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "Gj26n68a2mI": {
+  "note": "Anna Maria Island: White Sands (north-west)",
+  "name": "Anna Maria Island: White Sands (north-west)",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "pJqrjIuvGFE": {
+  "note": "Orange Beach: Turquoise Place",
+  "name": "Orange Beach: Turquoise Place",
+  "country": "US",
+  "category": "beach",
+  "state": "Alabama"
+ },
+ "nkA40olKP5s": {
+  "note": "Orange Beach: The Moorings",
+  "name": "Orange Beach: The Moorings",
+  "country": "US",
+  "category": "harbour",
+  "state": "Alabama"
+ },
+ "N5wWOVOTHmQ": {
+  "note": "Fairhope pier, Mobile Bay",
+  "name": "Fairhope pier, Mobile Bay",
+  "country": "US",
+  "category": "harbour",
+  "state": "Alabama"
+ },
+ "iQPgyQYfVjQ": {
+  "note": "Mobile: the USS Alabama battleship",
+  "name": "Mobile: the USS Alabama battleship",
+  "country": "US",
+  "category": "landmark",
+  "state": "Alabama"
+ },
+ "Mnj84qrUbXc": {
+  "note": "Galveston cruise terminals",
+  "name": "Galveston cruise terminals",
+  "country": "US",
+  "category": "harbour",
+  "state": "Texas"
+ },
+ "5s6X2045OTs": {
+  "note": "Corpus Christi: Packery Channel surf",
+  "name": "Corpus Christi: Packery Channel surf",
+  "country": "US",
+  "category": "surf",
+  "state": "Texas"
+ },
+ "0Y9Du5nVWWA": {
+  "note": "South Padre Island: La Copa Inn",
+  "name": "South Padre Island: La Copa Inn",
+  "country": "US",
+  "category": "beach",
+  "state": "Texas"
+ },
+ "jpTWh9bKULw": {
+  "note": "Morro Bay Yacht Club",
+  "name": "Morro Bay Yacht Club",
+  "country": "US",
+  "category": "harbour",
+  "state": "California"
+ },
+ "E0TZTmTK-Ws": {
+  "note": "Malibu beach",
+  "name": "Malibu beach",
+  "country": "US",
+  "category": "beach",
+  "state": "California"
+ },
+ "0gkDCyID4qg": {
+  "note": "Seaside, Oregon: the beach",
+  "name": "Seaside, Oregon: the beach",
+  "country": "US",
+  "category": "beach",
+  "state": "Oregon"
+ },
+ "Jm8wRjD3xVA": {
+  "note": "Cape Canaveral: the Space Coast launch pads",
+  "name": "Cape Canaveral: the Space Coast launch pads",
+  "country": "US",
+  "category": "space",
+  "state": "Florida"
+ },
+ "XTNRGKHiZNg": {
+  "note": "Cape Canaveral: Kennedy Space Center",
+  "name": "Cape Canaveral: Kennedy Space Center",
+  "country": "US",
+  "category": "space",
+  "state": "Florida"
+ },
+ "xytHO8TgCBE": {
+  "note": "Popocatépetl volcano, from Tlamacas",
+  "name": "Popocatépetl volcano, from Tlamacas",
+  "country": "MX",
+  "category": "volcano"
+ },
+ "d8MjS53ncyw": {
+  "note": "Puebla: Popocatépetl and Iztaccíhuatl",
+  "name": "Puebla: Popocatépetl and Iztaccíhuatl",
+  "country": "MX",
+  "category": "volcano"
+ },
+ "Bvbll8YMKAY": {
+  "note": "Mexico City: Palacio de Bellas Artes",
+  "name": "Mexico City: Palacio de Bellas Artes",
+  "country": "MX",
+  "category": "city"
+ },
+ "pEz6clyIjGk": {
+  "note": "Mexico City: Monumento a la Revolución",
+  "name": "Mexico City: Monumento a la Revolución",
+  "country": "MX",
+  "category": "city"
+ },
+ "dNy02FTUQIE": {
+  "note": "Mexico City: Basílica de Guadalupe",
+  "name": "Mexico City: Basílica de Guadalupe",
+  "country": "MX",
+  "category": "landmark"
+ },
+ "m8WZDa7uuMg": {
+  "note": "Mexico City: Plaza Garibaldi",
+  "name": "Mexico City: Plaza Garibaldi",
+  "country": "MX",
+  "category": "city"
+ },
+ "Ozvr21XUhfY": {
+  "note": "Acapulco: Playa Condesa",
+  "name": "Acapulco: Playa Condesa",
+  "country": "MX",
+  "category": "beach"
+ },
+ "9P2yrNh0oJ4": {
+  "note": "Puerto Vallarta: Los Muertos pier",
+  "name": "Puerto Vallarta: Los Muertos pier",
+  "country": "MX",
+  "category": "beach"
+ },
+ "vR7q44PEhrM": {
+  "note": "Kyoto: the Philosopher's Path",
+  "name": "Kyoto: the Philosopher's Path",
+  "country": "JP",
+  "category": "landmark"
+ },
+ "J3xHBUgWRqc": {
+  "note": "Kyoto: Hanamikoji Street, Gion",
+  "name": "Kyoto: Hanamikoji Street, Gion",
+  "country": "JP",
+  "category": "city"
+ },
+ "JLlY6Cg17cc": {
+  "note": "Kyoto: the Arashiyama bamboo path",
+  "name": "Kyoto: the Arashiyama bamboo path",
+  "country": "JP",
+  "category": "nature"
+ },
+ "2WB7nCKjijg": {
+  "note": "Kyoto: Togetsukyo bridge, Arashiyama",
+  "name": "Kyoto: Togetsukyo bridge, Arashiyama",
+  "country": "JP",
+  "category": "landmark"
+ },
+ "evMpyQnPwxQ": {
+  "note": "Kyoto: near Fushimi Inari Taisha",
+  "name": "Kyoto: near Fushimi Inari Taisha",
+  "country": "JP",
+  "category": "landmark"
+ },
+ "ABJKHT5ZrF4": {
+  "note": "Kyoto Station bus terminal",
+  "name": "Kyoto Station bus terminal",
+  "country": "JP",
+  "category": "transport"
+ },
+ "cUnYPpK7ENk": {
+  "note": "Kyoto: Kiyomizu-zaka",
+  "name": "Kyoto: Kiyomizu-zaka",
+  "country": "JP",
+  "category": "city"
+ },
+ "bK9vpKisRnQ": {
+  "note": "Kyoto: Eikando temple",
+  "name": "Kyoto: Eikando temple",
+  "country": "JP",
+  "category": "landmark"
+ },
+ "T8FR4SB9pzQ": {
+  "note": "Kyoto: Higashiyama weather cam",
+  "name": "Kyoto: Higashiyama weather cam",
+  "country": "JP",
+  "category": "city"
+ },
+ "0W-sxbJ-6AM": {
+  "note": "Sapporo: Mt Moiwa summit",
+  "name": "Sapporo: Mt Moiwa summit",
+  "country": "JP",
+  "category": "mountain"
+ },
+ "RBHsITnIoI0": {
+  "note": "Sapporo: Odori Park",
+  "name": "Sapporo: Odori Park",
+  "country": "JP",
+  "category": "city"
+ },
+ "wRYonRnKsKw": {
+  "note": "Sapporo: Susukino crossing",
+  "name": "Sapporo: Susukino crossing",
+  "country": "JP",
+  "category": "city"
+ },
+ "I1kJB1jdGo0": {
+  "note": "Sapporo Station",
+  "name": "Sapporo Station",
+  "country": "JP",
+  "category": "city"
+ },
+ "E1HhzY5UYAc": {
+  "note": "Sapporo Teine: the summit",
+  "name": "Sapporo Teine: the summit",
+  "country": "JP",
+  "category": "ski"
+ },
+ "mq51TmlKo7I": {
+  "note": "Yokohama, from the tvk rooftop",
+  "name": "Yokohama, from the tvk rooftop",
+  "country": "JP",
+  "category": "city"
+ },
+ "AqIv-OmxSnA": {
+  "note": "Yokohama Bayside Marina",
+  "name": "Yokohama Bayside Marina",
+  "country": "JP",
+  "category": "harbour"
+ },
+ "yiuvnpY7ncQ": {
+  "note": "Bangkok: the Chao Phraya River",
+  "name": "Bangkok: the Chao Phraya River",
+  "country": "TH",
+  "category": "city"
+ },
+ "a_bUVExv_Cg": {
+  "note": "Bangkok: Petchaburi Road",
+  "name": "Bangkok: Petchaburi Road",
+  "country": "TH",
+  "category": "city"
+ },
+ "Z8NTLkEFZjg": {
+  "note": "Hong Kong: Tsim Sha Tsui harbourfront",
+  "name": "Hong Kong: Tsim Sha Tsui harbourfront",
+  "country": "HK",
+  "category": "city"
+ },
+ "8614vtUD79E": {
+  "note": "Shanghai: the Huangpu River and the Oriental Pearl",
+  "name": "Shanghai: the Huangpu River and the Oriental Pearl",
+  "country": "CN",
+  "category": "city"
+ },
+ "LOSBOm1SaeM": {
+  "note": "Lulworth Cove, Dorset",
+  "name": "Lulworth Cove, Dorset",
+  "country": "GB",
+  "category": "beach"
+ },
+ "Ee4dRpBkMX4": {
+  "note": "Chesil Beach, Portland",
+  "name": "Chesil Beach, Portland",
+  "country": "GB",
+  "category": "beach"
+ },
+ "mNiI7CbnxyQ": {
+  "note": "Poole Quay",
+  "name": "Poole Quay",
+  "country": "GB",
+  "category": "harbour"
+ },
+ "7NkekAjAb5c": {
+  "note": "The black swans of Dawlish",
+  "name": "The black swans of Dawlish",
+  "country": "GB",
+  "category": "wildlife"
+ },
+ "VFxfMyomEgM": {
+  "note": "Poppit Sands, Pembrokeshire",
+  "name": "Poppit Sands, Pembrokeshire",
+  "country": "GB",
+  "category": "beach"
+ },
+ "k4Ykwt6RnjE": {
+  "note": "Cors Dyfi nature reserve, Wales",
+  "name": "Cors Dyfi nature reserve, Wales",
+  "country": "GB",
+  "category": "wildlife"
+ },
+ "f6tsHCx4-3g": {
+  "note": "Ibiza: Hotel Gran Sol",
+  "name": "Ibiza: Hotel Gran Sol",
+  "country": "ES",
+  "category": "city"
+ },
+ "HP2PhJbLevY": {
+  "note": "Ibiza: Café del Mar, Sant Antoni",
+  "name": "Ibiza: Café del Mar, Sant Antoni",
+  "country": "ES",
+  "category": "beach"
+ },
+ "9nOjBJE9AUU": {
+  "note": "Sabinillas beach, Costa del Sol",
+  "name": "Sabinillas beach, Costa del Sol",
+  "country": "ES",
+  "category": "beach"
+ },
+ "oT7SngrdgGE": {
+  "note": "Fuerteventura Airport",
+  "name": "Fuerteventura Airport",
+  "country": "ES",
+  "category": "transport"
+ },
+ "tKIgNtEgLN0": {
+  "note": "Lisbon live (I love Lx)",
+  "name": "Lisbon live (I love Lx)",
+  "country": "PT",
+  "category": "city"
+ },
+ "EqnyST2s53I": {
+  "note": "Praia do Meco, Sesimbra",
+  "name": "Praia do Meco, Sesimbra",
+  "country": "PT",
+  "category": "beach"
  }
 }
