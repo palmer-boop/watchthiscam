@@ -517,7 +517,7 @@ fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam — live ca
 </section>
 <!--HAPPENING-->
 <a class="cotd" id="cotd" hidden href="#"></a>
-<div class="section-head" id="goldenhead" hidden><h2>🌅 Golden hour <span class="muted-h">sunrise &amp; sunset, live right now</span></h2></div>
+<div class="section-head" id="goldenhead" hidden><h2>🌅 Golden hour <span class="muted-h">sunrise &amp; sunset, live right now</span></h2><a href="/live/sunset.html">Sunsets happening now →</a></div>
 <div class="grid" id="goldengrid"></div>
 <div class="section-head" id="nighthead" hidden><h2>🌃 Night owl <span class="muted-h">glowing in the dark right now</span></h2></div>
 <div class="grid" id="nightgrid"></div>
@@ -539,6 +539,7 @@ ${hubStates.length >= 4 ? `<div class="section-head"><h2>USA by state</h2></div>
 <div class="tiles">${hubStates.slice().sort((a, b) => stateCams[b].length - stateCams[a].length).slice(0, 18).map(st => `<a class="tile" href="/state/${slugify(st)}.html"><b>${esc(st)}</b><span>${stateCams[st].length}</span></a>`).join('')}</div>` : ''}
 <div class="section-head"><h2>Right now</h2><a href="/live/">See all →</a></div>
 <div class="guidegrid">
+<a class="guidecard" href="/live/sunset.html"><b>Watch a sunset right now</b><span>Live cams where the sun is going down</span></a>
 <a class="guidecard" href="/live/warmest.html"><b>The warmest cams in the world right now</b><span>Ranked by live temperature</span></a>
 <a class="guidecard" href="/live/coldest.html"><b>The coldest cams in the world right now</b><span>Ranked by live temperature</span></a>
 <a class="guidecard" href="/live/snowing.html"><b>Where is it snowing right now?</b><span>Live cams with snow falling</span></a>
@@ -1237,7 +1238,24 @@ const nowPts = (() => {
   }
 })();
 fs.writeFileSync(path.join(DIST, 'nowpts.js'), 'window.NOWPTS=' + JSON.stringify(nowPts) + ';');
+// Sun pages: every outdoor cam whose spot is known, one per quarter-degree square, a YouTube cam first so the page can play it.
+const SUN_KINDS = new Set(['beach', 'surf', 'harbour', 'city', 'mountain', 'ski', 'nature', 'landmark', 'volcano', 'weather', 'other']);
+const SUN_NOT = /(nest|feeder|kitten|pupp|\bdogs?\b|\bcats?\b|inside|indoor|\broom\b|studio|\bbar\b|\bpub\b|saloon|aquarium|\bzoo\b|barn|church|chapel|cathedral|shrine|\bmass\b|altar|office|museum|warehouse|stable|hive|tank)/i;
+const sunPts = (() => {
+  const rank = c => (c.type === 'youtube' ? 0 : isPhoto(c) ? 2 : 1);
+  const src = cams.filter(c => (c.loc === 'exact' || c.loc === 'city') && SUN_KINDS.has(c.category) && !SUN_NOT.test(c.name || '') && !c.themes.includes('indoors') && !c.themes.includes('churches')).sort((a, b) => rank(a) - rank(b));
+  const seen = new Set(), out = [];
+  for (const c of src) { const k = Math.round(c.mla * 4) + ':' + Math.round(c.mln * 4); if (seen.has(k)) continue; seen.add(k); out.push([c.id, c.name, c.place, thumb(c), +c.mla.toFixed(2), +c.mln.toFixed(2), c.type === 'youtube' ? c.videoId : '', c.type === 'image' ? 1 : 0]); }
+  return out;
+})();
+fs.writeFileSync(path.join(DIST, 'sunpts.js'), 'window.SUNPTS=' + JSON.stringify(sunPts) + ';');
 const LIVE_PAGES = [
+  { slug: 'sunset', mode: 'sunset', sun: 1, nav: 'Sunsets happening now', sub: 'Where the sun is going down', title: 'Watch a sunset right now: live cams where the sun is going down', metaTitle: 'Live sunset cams: watch the sun go down right now | Watch This Cam',
+    desc: 'Somewhere in the world the sun is setting right now. These are the live webcams where it is happening, soonest first, with the cloudy ones at the bottom.',
+    intro: 'The sun is always setting somewhere. We work out where it is going down at our camera locations this minute, check the clouds, and list them soonest first, with the cloudy ones at the bottom. Not every camera faces west, so try a few.' },
+  { slug: 'sunrise', mode: 'sunrise', sun: 1, nav: 'Sunrises happening now', sub: 'Where the day is starting', title: 'Watch a sunrise right now: live cams where the sun is coming up', metaTitle: 'Live sunrise cams: watch the sun come up right now | Watch This Cam',
+    desc: 'Somewhere in the world the sun is rising right now. These are the live webcams where it is happening, soonest first, with the cloudy ones at the bottom.',
+    intro: 'The sun is always coming up somewhere. We work out where it is rising at our camera locations this minute, check the clouds, and list them soonest first, with the cloudy ones at the bottom. Not every camera faces east, so try a few.' },
   { slug: 'warmest', mode: 'warm', nav: 'Warmest cams right now', sub: 'Who has the sunshine', title: 'The warmest live cams in the world right now', metaTitle: 'Warmest places right now — live webcams | Watch This Cam',
     desc: 'The warmest live webcam locations in the world right now, ranked by the current temperature. Click through and see the heat for yourself.',
     intro: 'Where is it hot right now? We check the temperature at our camera locations around the world and rank them, warmest first. Click any one to watch it live.' },
@@ -1261,12 +1279,12 @@ for (const l of LIVE_PAGES) {
 <main class="wrap article">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/live/">Right now</a> › ${esc(l.nav)}</nav>
 <div class="hubhead"><h1>${esc(l.title)}</h1><p class="lede">${esc(l.intro)}</p></div>
-<div class="bignum"><b id="big">…</b><span id="bigtxt">Checking the ${l.mode === 'snow' ? 'weather' : 'temperature'} at ${nowPts.length} camera locations…</span></div>
-<div class="rank" id="rank"></div>
-<p class="note"><span id="stamp"></span> We check one camera location in each part of the world we cover (${nowPts.length} in all), so this ${l.mode === 'snow' ? 'covers our cams, not every place on earth. The weather is from the nearest forecast point, so the picture on a cam can differ a little' : 'is the ' + (l.mode === 'warm' ? 'warmest' : 'coldest') + ' of our cams, not of every place on earth'}. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>.</p>
+<div class="bignum"><b id="big">…</b><span id="bigtxt">${l.sun ? `Working out where the sun is at ${sunPts.length} camera locations…` : `Checking the ${l.mode === 'snow' ? 'weather' : 'temperature'} at ${nowPts.length} camera locations…`}</span></div>
+${l.sun ? '<div id="sunplay"></div>\n' : ''}<div class="rank" id="rank"></div>
+${l.sun ? `<p class="note"><span id="stamp"></span> We work out the sun's position at ${sunPts.length} outdoor camera locations as the page loads. Cloud cover is from the nearest forecast point, so the picture on a cam can differ a little, and not every camera faces the sun. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>.</p>` : `<p class="note"><span id="stamp"></span> We check one camera location in each part of the world we cover (${nowPts.length} in all), so this ${l.mode === 'snow' ? 'covers our cams, not every place on earth. The weather is from the nearest forecast point, so the picture on a cam can differ a little' : 'is the ' + (l.mode === 'warm' ? 'warmest' : 'coldest') + ' of our cams, not of every place on earth'}. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>.</p>`}
 ${liveNav(l.slug)}
 </main>
-<script src="/nowpts.js"></script><script src="/live.js"></script>` + footer);
+<script src="/${l.sun ? 'sunpts' : 'nowpts'}.js"></script><script src="/live.js"></script>` + footer);
 }
 // Northern lights: NOAA's Kp index + the cams far enough north to see them.
 {
@@ -1327,7 +1345,7 @@ ${hubFooter}
 </main>` + footer);
 }
 // "Right now" index
-fs.writeFileSync(path.join(DIST, 'live', 'index.html'), head('Right now — live weather, aurora and earthquakes over the cams | Watch This Cam', 'What is happening right now where the cameras are: the warmest and coldest cams, tonight’s northern lights forecast and this week’s earthquakes.', null, '/live/', liveLd('Right now', 'Live data laid over the cams.', '/live/')) + header + `
+fs.writeFileSync(path.join(DIST, 'live', 'index.html'), head('Right now — live weather, aurora and earthquakes over the cams | Watch This Cam', 'What is happening right now where the cameras are: sunsets and sunrises, the warmest and coldest cams, tonight’s northern lights forecast and this week’s earthquakes.', null, '/live/', liveLd('Right now', 'Live data laid over the cams.', '/live/')) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › Right now</nav>
 <div class="hubhead"><h1>Right now</h1><p>What is happening this minute where the cameras are.</p></div>

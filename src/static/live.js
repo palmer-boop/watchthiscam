@@ -1,4 +1,4 @@
-// Watch This Cam: the "right now" pages (warmest / coldest cams, northern lights, earthquakes).
+// Watch This Cam: the "right now" pages (sunsets / sunrises, warmest / coldest cams, snow, northern lights, earthquakes).
 // The page says which one it is with <body data-live="warm|cold|aurora|quakes">.
 (function(){
 var mode=document.body.getAttribute('data-live');
@@ -66,6 +66,45 @@ if(mode==='snow'){(function(){
  Promise.all(jobs).then(function(){c={at:Date.now(),n:P.length,w:w,t:t};
   if(t.some(function(x){return x!=null;})){try{sessionStorage.setItem(key,JSON.stringify(c))}catch(e){}}
   paint();});
+})();}
+
+// ---- Sunsets / sunrises happening now (worked out in the browser from each cam's spot; clouds from Open-Meteo) ----
+if(mode==='sunset'||mode==='sunrise'){(function(){
+ var P=window.SUNPTS||[],set=mode==='sunset',now=Date.now(),M=60000,H0=-0.833,list=[];
+ for(var i=0;i<P.length;i++){var p=P[i],a=sunAlt(p[4],p[5],now);
+  if(a<-12||a>14)continue;
+  var prev=sunAlt(p[4],p[5],now-61*M),hit=null;
+  for(var m=-60;m<=75;m++){var b=sunAlt(p[4],p[5],now+m*M);if(set?(prev>H0&&b<=H0):(prev<H0&&b>=H0)){hit=m;break;}prev=b;}
+  if(hit===null||hit<(set?-35:-25)||hit>60)continue;
+  list.push({p:p,m:hit,c:null});}
+ list.sort(function(x,y){return Math.abs(x.m)-Math.abs(y.m);});
+ list=list.slice(0,40);
+ var word=set?'sunset':'sunrise',other=set?'sunrise':'sunset',clouds=false;
+ function when(m){return m===0?(set?'The sun is setting now':'The sun is rising now'):m>0?(set?'Sun sets in ':'Sun rises in ')+m+' min':(set?'Sun set ':'Sun rose ')+(-m)+' min ago';}
+ function sky(c){return c==null?'':c<25?'Clear sky':c<70?'Some cloud':'Cloudy';}
+ function draw(withPlayer){
+  $('stamp').textContent='Worked out at '+clock(new Date(now))+' your time. Reload for the latest.';
+  if(!list.length){$('big').textContent='0';$('bigtxt').innerHTML='of our outdoor cams is at '+word+' this minute. The sun moves fast, so try again in a few minutes, or watch a <a href="/live/'+other+'.html">'+other+'</a> instead.';$('rank').innerHTML='';return;}
+  $('big').textContent=list.length;
+  $('bigtxt').innerHTML=(list.length===1?'cam where the sun is ':'cams where the sun is ')+(set?'going down':'coming up')+' around now, soonest first'+(clouds?', cloudy skies at the bottom':'')+'.';
+  $('rank').innerHTML=list.map(function(x,i){var p=x.p,v=x.m===0?'now':Math.abs(x.m)+' min',s=(x.m>0?'to '+word:x.m<0?'since '+word:'')+(x.c!=null?(x.m===0?'':' · ')+sky(x.c):'');return row(i+1,'/cam/'+p[0]+'.html',p[3],p[1],p[2]&&p[1].indexOf(p[2])<0?p[2]:'',v,s);}).join('');
+  if(!withPlayer)return;
+  var ok=function(x){return x.c==null||x.c<70;},top=null,k;
+  for(k=0;k<list.length&&!top;k++)if(list[k].p[6]&&ok(list[k]))top=list[k];
+  for(k=0;k<list.length&&!top;k++)if(list[k].p[7]&&ok(list[k]))top=list[k];
+  if(!top){$('sunplay').innerHTML='';return;}
+  var lnk='<a href="/cam/'+top.p[0]+'.html">'+esc(top.p[1])+'</a>';
+  $('sunplay').innerHTML=top.p[6]?'<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/'+top.p[6]+'?autoplay=1&mute=1&playsinline=1&rel=0" title="'+esc(top.p[1])+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p class="note">Playing: '+lnk+'. '+when(top.m)+'.</p>'
+   :'<a class="player" href="/cam/'+top.p[0]+'.html"><img src="'+esc(top.p[3])+'" alt="'+esc(top.p[1])+'" onerror="this.style.visibility=\'hidden\'"></a><p class="note">Latest picture from '+lnk+'. '+when(top.m)+'.</p>';
+ }
+ draw(false);
+ if(!list.length)return;
+ fetch('https://api.open-meteo.com/v1/forecast?latitude='+list.map(function(x){return x.p[4];}).join(',')+'&longitude='+list.map(function(x){return x.p[5];}).join(',')+'&current=cloud_cover')
+  .then(function(r){return r.json();}).then(function(j){var a=Array.isArray(j)?j:[j];
+   for(var k=0;k<list.length&&k<a.length;k++){list[k].c=a[k]&&a[k].current&&a[k].current.cloud_cover!=null?a[k].current.cloud_cover:null;}
+   clouds=list.some(function(x){return x.c!=null;});
+   list.sort(function(x,y){var bx=x.c!=null&&x.c>=70?1:0,by=y.c!=null&&y.c>=70?1:0;return bx-by||Math.abs(x.m)-Math.abs(y.m);});
+   draw(true);}).catch(function(){draw(true);});
 })();}
 
 // ---- Northern lights tonight ----
