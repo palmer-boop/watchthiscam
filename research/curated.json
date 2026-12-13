@@ -45,6 +45,18 @@
   "source": "https://www.youtube.com/watch?v=Jm8wRjD3xVA"
  },
  {
+  "id": "starbase-texas-spacex-s-starship-site",
+  "name": "Starbase, Texas: SpaceX's Starship site",
+  "country": "US",
+  "state": "Texas",
+  "category": "space",
+  "type": "youtube",
+  "videoId": "mhJRzQsLZGg",
+  "channel": "NASASpaceflight",
+  "watching": "1,287 watching",
+  "source": "https://www.youtube.com/watch?v=mhJRzQsLZGg"
+ },
+ {
   "id": "houston-texas",
   "name": "Houston: view from the ABC13 tower, Upper Kirby",
   "country": "US",
@@ -91,6 +103,17 @@
   "channel": "ABC13 Houston",
   "watching": "3 watching",
   "source": "https://www.youtube.com/watch?v=UqrwUKSkMEE"
+ },
+ {
+  "id": "kobe-airport-planes-and-weather",
+  "name": "Kobe Airport: planes and weather",
+  "country": "JP",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "1V-rE4Z1ZZQ",
+  "channel": "読売テレビニュース",
+  "watching": "13 watching",
+  "source": "https://www.youtube.com/watch?v=1V-rE4Z1ZZQ"
  },
  {
   "id": "barn-owls-and-stoats-at-fotherdale-yorks",
@@ -299,6 +322,18 @@
   "source": "https://www.youtube.com/watch?v=0gkDCyID4qg"
  },
  {
+  "id": "mt-hood-territory-oregon",
+  "name": "Mt. Hood Territory, Oregon",
+  "country": "US",
+  "state": "Oregon",
+  "category": "mountain",
+  "type": "youtube",
+  "videoId": "-CXU5UhysBE",
+  "channel": "KOIN 6",
+  "watching": "56 watching",
+  "source": "https://www.youtube.com/watch?v=-CXU5UhysBE"
+ },
+ {
   "id": "swan-island-dahlias-in-canby-or",
   "name": "Swan Island Dahlias in Canby OR",
   "country": "US",
@@ -345,6 +380,54 @@
   "channel": "Explore Live Nature Cams",
   "watching": "127 watching",
   "source": "https://www.youtube.com/watch?v=DHUnz4dyb54"
+ },
+ {
+  "id": "horseshoe-curve-altoona-trains",
+  "name": "Horseshoe Curve, Altoona: trains",
+  "country": "US",
+  "state": "Pennsylvania",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "ssuM6NJQ2no",
+  "channel": "Virtual Railfan",
+  "watching": "175 watching",
+  "source": "https://www.youtube.com/watch?v=ssuM6NJQ2no"
+ },
+ {
+  "id": "chattanooga-steam-trains-at-the-railroad",
+  "name": "Chattanooga: steam trains at the railroad museum",
+  "country": "US",
+  "state": "Tennessee",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "HSZDWRE5m2o",
+  "channel": "Virtual Railfan",
+  "watching": "14 watching",
+  "source": "https://www.youtube.com/watch?v=HSZDWRE5m2o"
+ },
+ {
+  "id": "ashland-virginia-the-train-depot",
+  "name": "Ashland, Virginia: the train depot",
+  "country": "US",
+  "state": "Virginia",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "4XYbh4Pegzw",
+  "channel": "Virtual Railfan",
+  "watching": "353 watching",
+  "source": "https://www.youtube.com/watch?v=4XYbh4Pegzw"
+ },
+ {
+  "id": "anchorage-alaska-the-rail-yard",
+  "name": "Anchorage, Alaska: the rail yard",
+  "country": "US",
+  "state": "Alaska",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "WMSiw_Hyac8",
+  "channel": "Virtual Railfan",
+  "watching": "21 watching",
+  "source": "https://www.youtube.com/watch?v=WMSiw_Hyac8"
  },
  {
   "id": "texarkana-arkansas-usa",
@@ -511,6 +594,18 @@
   "channel": "NamibiaCam",
   "watching": "11 watching",
   "source": "https://www.youtube.com/watch?v=ME0dPuBtzug"
+ },
+ {
+  "id": "monterey-bay-aquarium-african-penguins",
+  "name": "Monterey Bay Aquarium: African penguins",
+  "country": "US",
+  "state": "California",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "QWGYS9IOqYc",
+  "channel": "Monterey Bay Aquarium",
+  "watching": "11 watching",
+  "source": "https://www.youtube.com/watch?v=QWGYS9IOqYc"
  },
  {
   "id": "open-sea",
@@ -768,6 +863,30 @@
   "source": "https://www.youtube.com/watch?v=HN8vhpcFKqg"
  },
  {
+  "id": "kilauea-halemaumau-crater-west-view-usgs",
+  "name": "Kilauea: Halemaumau crater, west view (USGS)",
+  "country": "US",
+  "state": "Hawaii",
+  "category": "volcano",
+  "type": "youtube",
+  "videoId": "HggWKlZv9yk",
+  "channel": "USGS",
+  "watching": "1,190 watching",
+  "source": "https://www.youtube.com/watch?v=HggWKlZv9yk"
+ },
+ {
+  "id": "kilauea-halemaumau-crater-east-view-usgs",
+  "name": "Kilauea: Halemaumau crater, east view (USGS)",
+  "country": "US",
+  "state": "Hawaii",
+  "category": "volcano",
+  "type": "youtube",
+  "videoId": "JH8npQ8FhjA",
+  "channel": "USGS",
+  "watching": "45 watching",
+  "source": "https://www.youtube.com/watch?v=JH8npQ8FhjA"
+ },
+ {
   "id": "k-lauea-volcano-hawaii",
   "name": "Kīlauea volcano, Hawaii",
   "country": "US",
@@ -778,6 +897,18 @@
   "channel": "USGS",
   "watching": "215 watching",
   "source": "https://www.youtube.com/watch?v=gXKuUyKt8mc"
+ },
+ {
+  "id": "san-francisco-bay-from-pier-23-cafe",
+  "name": "San Francisco Bay from Pier 23 Cafe",
+  "country": "US",
+  "state": "California",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "PDKGik7Np88",
+  "channel": "StreamTime Live",
+  "watching": "16 watching",
+  "source": "https://www.youtube.com/watch?v=PDKGik7Np88"
  },
  {
   "id": "midway-airport",
@@ -1961,6 +2092,17 @@
   "source": "https://www.youtube.com/watch?v=X7m2dN-wcbU"
  },
  {
+  "id": "koh-samui-bang-rak-bay-by-the-big-buddha",
+  "name": "Koh Samui: Bang Rak bay by the Big Buddha",
+  "country": "TH",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "ueGevhUuqZc",
+  "channel": "The Real Samui Webcam",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=ueGevhUuqZc"
+ },
+ {
   "id": "hush-bar",
   "name": "Hush Bar",
   "country": "TH",
@@ -2631,6 +2773,17 @@
   "source": "https://www.youtube.com/watch?v=Iv2VUE_UhRQ"
  },
  {
+  "id": "sendai-the-station-square",
+  "name": "Sendai: the station square",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "AinAZQgQp_s",
+  "channel": "khb東日本放送",
+  "watching": "17 watching",
+  "source": "https://www.youtube.com/watch?v=AinAZQgQp_s"
+ },
+ {
   "id": "giraffe",
   "name": "Giraffe",
   "country": "AU",
@@ -2675,6 +2828,17 @@
   "channel": "Deerfield Beach Live",
   "watching": "376 watching",
   "source": "https://www.youtube.com/watch?v=rdeoEeJ00xA"
+ },
+ {
+  "id": "hiroshima-station-trams-on-the-ekimae-oh",
+  "name": "Hiroshima Station: trams on the Ekimae Ohashi line",
+  "country": "JP",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "4IYYByR29A0",
+  "channel": "広テレ!NEWS",
+  "watching": "7 watching",
+  "source": "https://www.youtube.com/watch?v=4IYYByR29A0"
  },
  {
   "id": "n-kym-levin-huipulta-view-from-top-of-le",
@@ -2743,6 +2907,40 @@
   "channel": "San Diego Web Cam",
   "watching": "28 watching",
   "source": "https://www.youtube.com/watch?v=OYqo4dqYjh0"
+ },
+ {
+  "id": "san-diego-bay-the-seaport-village-side",
+  "name": "San Diego Bay: the Seaport Village side",
+  "country": "US",
+  "state": "California",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "OAk3giBu5_k",
+  "channel": "San Diego Web Cam",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=OAk3giBu5_k"
+ },
+ {
+  "id": "kusatsu-onsen-ski-area-tenguyama-summit",
+  "name": "Kusatsu Onsen ski area: Tenguyama summit",
+  "country": "JP",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "hN8mxz3-1pg",
+  "channel": "草津町公式YouTubeチャンネル",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=hN8mxz3-1pg"
+ },
+ {
+  "id": "kusatsu-onsen-ura-kusatsu-jizo-square",
+  "name": "Kusatsu Onsen: Ura-Kusatsu Jizo square",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "ybOa_LRzp_I",
+  "channel": "草津町公式YouTubeチャンネル",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=ybOa_LRzp_I"
  },
  {
   "id": "san-diego-shelter-island",
@@ -2824,6 +3022,17 @@
   "channel": "TVL Trzcianka",
   "watching": "44 watching",
   "source": "https://www.youtube.com/watch?v=e2gC37ILQmk"
+ },
+ {
+  "id": "kanazawa-station-the-hokuriku-shinkansen",
+  "name": "Kanazawa Station: the Hokuriku Shinkansen",
+  "country": "JP",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "JY0VPKVjmRs",
+  "channel": "北陸朝日放送公式チャンネル",
+  "watching": "4 watching",
+  "source": "https://www.youtube.com/watch?v=JY0VPKVjmRs"
  },
  {
   "id": "noto-suzu-camera",
@@ -3065,6 +3274,17 @@
   "source": "https://www.youtube.com/watch?v=igv2OEZVtzo"
  },
  {
+  "id": "toulouse-the-garonne",
+  "name": "Toulouse: the Garonne",
+  "country": "FR",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "Reuz0dRsBk0",
+  "channel": "🔴 Vision-Environnement - Webcams LIVE",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=Reuz0dRsBk0"
+ },
+ {
   "id": "saint-v-ran-centre-village",
   "name": "Saint-Véran - Centre Village",
   "country": "FR",
@@ -3154,6 +3374,17 @@
   "source": "https://www.youtube.com/watch?v=qGLPHWxEfIM"
  },
  {
+  "id": "kanazawa-kenrokuen-garden-the-snow-rope-",
+  "name": "Kanazawa: Kenrokuen Garden, the snow-rope pines",
+  "country": "JP",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "ZpzNv_hNxPE",
+  "channel": "テレビ金沢NEWS",
+  "watching": "11 watching",
+  "source": "https://www.youtube.com/watch?v=ZpzNv_hNxPE"
+ },
+ {
   "id": "wajima-ishikawa-japan",
   "name": "Wajima, Ishikawa Japan",
   "country": "JP",
@@ -3218,6 +3449,17 @@
   "channel": "SHOWME Caribbean",
   "watching": "17 watching",
   "source": "https://www.youtube.com/watch?v=N5Mb2bjYwZo"
+ },
+ {
+  "id": "curacao-playa-lagun",
+  "name": "Curaçao: Playa Lagun",
+  "country": "CB",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "XHPX3vqxkCE",
+  "channel": "SHOWME Caribbean",
+  "watching": "5 watching",
+  "source": "https://www.youtube.com/watch?v=XHPX3vqxkCE"
  },
  {
   "id": "sea-otter-2",
@@ -3341,6 +3583,18 @@
   "source": "https://www.youtube.com/watch?v=vxHKAImxUHk"
  },
  {
+  "id": "north-platte-bailey-yard-from-the-golden",
+  "name": "North Platte: Bailey Yard from the Golden Spike Tower",
+  "country": "US",
+  "state": "Nebraska",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "laKzBnfVIsQ",
+  "channel": "Steel Highway Railcams",
+  "watching": "93 watching",
+  "source": "https://www.youtube.com/watch?v=laKzBnfVIsQ"
+ },
+ {
   "id": "skimore-uvdal-ski-resort",
   "name": "Skimore Uvdal Ski Resort",
   "country": "NO",
@@ -3455,6 +3709,17 @@
   "channel": "Norway Live",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=6LiukKeHyBc"
+ },
+ {
+  "id": "sakurajima-mbc-weather-camera-kagoshima",
+  "name": "Sakurajima: MBC weather camera, Kagoshima",
+  "country": "JP",
+  "category": "volcano",
+  "type": "youtube",
+  "videoId": "Hmmk0eYn0cw",
+  "channel": "MBC南日本放送",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=Hmmk0eYn0cw"
  },
  {
   "id": "chicago-north-western-power-house-chicag-2",
@@ -3595,6 +3860,28 @@
   "source": "https://www.youtube.com/watch?v=g8sUK4RNIEg"
  },
  {
+  "id": "kanazawa-hyakumangoku-dori-street",
+  "name": "Kanazawa: Hyakumangoku-dori street",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "gf7atQQirv4",
+  "channel": "MRO北陸放送公式チャンネル",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=gf7atQQirv4"
+ },
+ {
+  "id": "suzu-noto-peninsula-the-town",
+  "name": "Suzu, Noto Peninsula: the town",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "CgmxirNHFgI",
+  "channel": "MRO北陸放送公式チャンネル",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=CgmxirNHFgI"
+ },
+ {
   "id": "shinjuku-east-exit-3d-cat-screen-tokyo",
   "name": "Shinjuku East Exit (3D cat screen), Tokyo",
   "country": "JP",
@@ -3618,6 +3905,17 @@
   "source": "https://www.youtube.com/watch?v=1j1lgppb0PY"
  },
  {
+  "id": "balneario-camboriu-barra-sul-and-the-uni",
+  "name": "Balneário Camboriú: Barra Sul and the Unipraias park",
+  "country": "BR",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "Cg6RqNYY3mM",
+  "channel": "BNU.tv",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=Cg6RqNYY3mM"
+ },
+ {
   "id": "las-olas-fort-lauderdale-patio",
   "name": "LAS OLAS Fort Lauderdale Patio",
   "country": "US",
@@ -3639,6 +3937,17 @@
   "channel": "遠野テレビ【公式】Kacomuチャンネル",
   "watching": "199 watching",
   "source": "https://www.youtube.com/watch?v=RQ5h8JqpApQ"
+ },
+ {
+  "id": "val-di-luce-ski-area-abetone",
+  "name": "Val di Luce ski area, Abetone",
+  "country": "IT",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "LO2Fvujwc8M",
+  "channel": "Paesaggi Digitali",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=LO2Fvujwc8M"
  },
  {
   "id": "abetone-piazza-europa",
@@ -3866,6 +4175,17 @@
   "source": "https://www.youtube.com/watch?v=gRdT0HnAd4I"
  },
  {
+  "id": "prague-main-station-trains",
+  "name": "Prague main station: trains",
+  "country": "CZ",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "tmlE1ct0cYk",
+  "channel": "SlowTV",
+  "watching": "10 watching",
+  "source": "https://www.youtube.com/watch?v=tmlE1ct0cYk"
+ },
+ {
   "id": "buffalo-toronto-public-media-roof",
   "name": "Buffalo Toronto Public Media Roof",
   "country": "US",
@@ -4080,6 +4400,39 @@
   "source": "https://www.youtube.com/watch?v=TTrzSdVej30"
  },
  {
+  "id": "balneario-camboriu-avenida-atlantica-at-",
+  "name": "Balneário Camboriú: Avenida Atlântica at night",
+  "country": "BR",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "R-OLN-xAVoA",
+  "channel": "CLIMA BC Brazil",
+  "watching": "6 watching",
+  "source": "https://www.youtube.com/watch?v=R-OLN-xAVoA"
+ },
+ {
+  "id": "balneario-camboriu-avenida-brasil",
+  "name": "Balneário Camboriú: Avenida Brasil",
+  "country": "BR",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "ZMcmtGYYg5E",
+  "channel": "CLIMA BC Brazil",
+  "watching": "4 watching",
+  "source": "https://www.youtube.com/watch?v=ZMcmtGYYg5E"
+ },
+ {
+  "id": "balneario-camboriu-the-city-centre",
+  "name": "Balneário Camboriú: the city centre",
+  "country": "BR",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "JHRTugb-sQU",
+  "channel": "CLIMA BC Brazil",
+  "watching": "23 watching",
+  "source": "https://www.youtube.com/watch?v=JHRTugb-sQU"
+ },
+ {
   "id": "gramado-ao-vivo",
   "name": "Gramado ao Vivo",
   "country": "BR",
@@ -4100,6 +4453,17 @@
   "channel": "CLIMA BC Brazil",
   "watching": "44 watching",
   "source": "https://www.youtube.com/watch?v=XQ9MBlM0kCU"
+ },
+ {
+  "id": "kyoto-karasuma-dori",
+  "name": "Kyoto: Karasuma-dori",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "-AuLtwK5eAo",
+  "channel": "京都新聞",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=-AuLtwK5eAo"
  },
  {
   "id": "hiroshima-jr-hiroshima-station",
@@ -4205,6 +4569,28 @@
   "source": "https://www.youtube.com/watch?v=HghxOQ12dy4"
  },
  {
+  "id": "hamburg-the-harbour-from-st-michael-s-ch",
+  "name": "Hamburg: the harbour from St. Michael's Church",
+  "country": "DE",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "OmyDLXvaus4",
+  "channel": "livespotting",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=OmyDLXvaus4"
+ },
+ {
+  "id": "enoshima-from-inamuragasaki-kamakura",
+  "name": "Enoshima from Inamuragasaki, Kamakura",
+  "country": "JP",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "rwS7fw307n4",
+  "channel": "湘南ライブカメラ",
+  "watching": "4 watching",
+  "source": "https://www.youtube.com/watch?v=rwS7fw307n4"
+ },
+ {
   "id": "sapporo-susukino-crossing",
   "name": "Sapporo: Susukino crossing",
   "country": "JP",
@@ -4214,6 +4600,28 @@
   "channel": "SODANEチャンネル",
   "watching": "433 watching",
   "source": "https://www.youtube.com/watch?v=wRYonRnKsKw"
+ },
+ {
+  "id": "st-john-usvi-bay-street-cruz-bay",
+  "name": "St. John, USVI: Bay Street, Cruz Bay",
+  "country": "CB",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "xqAZJTY2q-Y",
+  "channel": "St. John USVI",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=xqAZJTY2q-Y"
+ },
+ {
+  "id": "st-john-usvi-coral-bay",
+  "name": "St. John, USVI: Coral Bay",
+  "country": "CB",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "J5dURyBwaf0",
+  "channel": "St. John USVI",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=J5dURyBwaf0"
  },
  {
   "id": "beach-bar-st-john",
@@ -4258,6 +4666,28 @@
   "channel": "meadowbrookstables",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=-e7iuALivmM"
+ },
+ {
+  "id": "calheta-beach-madeira",
+  "name": "Calheta beach, Madeira",
+  "country": "PT",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "-fYPQ44qgXM",
+  "channel": "Madeira-Web",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=-fYPQ44qgXM"
+ },
+ {
+  "id": "madeira-airport-planes-over-the-sea",
+  "name": "Madeira airport: planes over the sea",
+  "country": "PT",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "9q9D8XrqOuE",
+  "channel": "Madeira-Web",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=9q9D8XrqOuE"
  },
  {
   "id": "asakusa",
@@ -4582,6 +5012,17 @@
   "source": "https://www.youtube.com/watch?v=s--MDmshT3I"
  },
  {
+  "id": "nara-tanzan-shrine-and-its-pagoda",
+  "name": "Nara: Tanzan Shrine and its pagoda",
+  "country": "JP",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "zppA64fWxfE",
+  "channel": "奈良テレビ放送",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=zppA64fWxfE"
+ },
+ {
   "id": "siesta-key-beach",
   "name": "SIESTA KEY BEACH",
   "country": "US",
@@ -4704,6 +5145,28 @@
   "channel": "Coral Morphologic",
   "watching": "83 watching",
   "source": "https://www.youtube.com/watch?v=7i8ARjIeM2k"
+ },
+ {
+  "id": "balneario-camboriu-the-beach-from-the-fg",
+  "name": "Balneário Camboriú: the beach from the FG Big Wheel",
+  "country": "BR",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "5DGanZ-02mE",
+  "channel": "ConexãoDCTV - Oficial",
+  "watching": "6 watching",
+  "source": "https://www.youtube.com/watch?v=5DGanZ-02mE"
+ },
+ {
+  "id": "itajai-praia-brava",
+  "name": "Itajaí: Praia Brava",
+  "country": "BR",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "yHbiTryu8WI",
+  "channel": "ConexãoDCTV - Oficial",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=yHbiTryu8WI"
  },
  {
   "id": "webcamsydney-1-of-harbour",
@@ -4946,6 +5409,18 @@
   "channel": "Hamptons. com",
   "watching": "2 watching",
   "source": "https://www.youtube.com/watch?v=oWKwLIixxjE"
+ },
+ {
+  "id": "cannon-mountain-ski-area-new-hampshire",
+  "name": "Cannon Mountain ski area, New Hampshire",
+  "country": "US",
+  "state": "New Hampshire",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "Al8DjPO4gbU",
+  "channel": "Mount Washington Observatory",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=Al8DjPO4gbU"
  },
  {
   "id": "hamptons-com-sag-harbor-bay-sag-harbor-n",
@@ -5262,6 +5737,28 @@
   "channel": "Záchranná stanice živočichů Makov",
   "watching": "212 watching",
   "source": "https://www.youtube.com/watch?v=F0fsV1GGZ3M"
+ },
+ {
+  "id": "etna-south-rifugio-sapienza",
+  "name": "Etna south: Rifugio Sapienza",
+  "country": "IT",
+  "category": "volcano",
+  "type": "youtube",
+  "videoId": "r8RPRnYjBn0",
+  "channel": "Weather Italy - WS Cam",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=r8RPRnYjBn0"
+ },
+ {
+  "id": "etna-north-piano-provenzana",
+  "name": "Etna north: Piano Provenzana",
+  "country": "IT",
+  "category": "volcano",
+  "type": "youtube",
+  "videoId": "yRtQgF9KrCk",
+  "channel": "Weather Italy - WS Cam",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=yRtQgF9KrCk"
  },
  {
   "id": "st-augustine-alligator-farm",
@@ -5685,6 +6182,28 @@
   "source": "https://www.youtube.com/watch?v=1KG2FbTdUAM"
  },
  {
+  "id": "sakurajima-the-crater-from-tarumizu",
+  "name": "Sakurajima: the crater from Tarumizu",
+  "country": "JP",
+  "category": "volcano",
+  "type": "youtube",
+  "videoId": "Mfq8V8uE0SU",
+  "channel": "財宝公式チャンネル",
+  "watching": "5 watching",
+  "source": "https://www.youtube.com/watch?v=Mfq8V8uE0SU"
+ },
+ {
+  "id": "sakurajima-from-kagoshima-city",
+  "name": "Sakurajima from Kagoshima city",
+  "country": "JP",
+  "category": "volcano",
+  "type": "youtube",
+  "videoId": "uCbr0YLxsac",
+  "channel": "財宝公式チャンネル",
+  "watching": "5 watching",
+  "source": "https://www.youtube.com/watch?v=uCbr0YLxsac"
+ },
+ {
   "id": "arroio-do-silva",
   "name": "Arroio do Silva",
   "country": "BR",
@@ -5763,6 +6282,42 @@
   "source": "https://www.youtube.com/watch?v=iMqrD-HBDGo"
  },
  {
+  "id": "maui-ka-anapali-beach-from-the-sheraton",
+  "name": "Maui: Ka'anapali Beach from the Sheraton",
+  "country": "US",
+  "state": "Hawaii",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "YXji6UQ0bwY",
+  "channel": "Ozolio Live",
+  "watching": "12 watching",
+  "source": "https://www.youtube.com/watch?v=YXji6UQ0bwY"
+ },
+ {
+  "id": "maui-wailea-beach-at-the-fairmont-kea-la",
+  "name": "Maui: Wailea beach at the Fairmont Kea Lani",
+  "country": "US",
+  "state": "Hawaii",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "G1zgkkguCyc",
+  "channel": "Ozolio Live",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=G1zgkkguCyc"
+ },
+ {
+  "id": "waikiki-beach-from-the-marriott",
+  "name": "Waikiki Beach from the Marriott",
+  "country": "US",
+  "state": "Hawaii",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "YN_hKunSIg0",
+  "channel": "Ozolio Live",
+  "watching": "13 watching",
+  "source": "https://www.youtube.com/watch?v=YN_hKunSIg0"
+ },
+ {
   "id": "dania-beach-pier",
   "name": "Dania Beach Pier",
   "country": "US",
@@ -5823,6 +6378,54 @@
   "source": "https://www.youtube.com/watch?v=Y5ypYTZs-7o"
  },
  {
+  "id": "mammoth-mountain-the-summit",
+  "name": "Mammoth Mountain: the summit",
+  "country": "US",
+  "state": "California",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "awxz_oIlJE0",
+  "channel": "Mammoth Mountain",
+  "watching": "7 watching",
+  "source": "https://www.youtube.com/watch?v=awxz_oIlJE0"
+ },
+ {
+  "id": "mammoth-mountain-mccoy-station",
+  "name": "Mammoth Mountain: McCoy Station",
+  "country": "US",
+  "state": "California",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "jFK8bVYad0M",
+  "channel": "Mammoth Mountain",
+  "watching": "18 watching",
+  "source": "https://www.youtube.com/watch?v=jFK8bVYad0M"
+ },
+ {
+  "id": "mammoth-mountain-canyon-lodge",
+  "name": "Mammoth Mountain: Canyon Lodge",
+  "country": "US",
+  "state": "California",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "9--ZgYEZBhk",
+  "channel": "Mammoth Mountain",
+  "watching": "5 watching",
+  "source": "https://www.youtube.com/watch?v=9--ZgYEZBhk"
+ },
+ {
+  "id": "mammoth-mountain-chair-14-outpost",
+  "name": "Mammoth Mountain: Chair 14 Outpost",
+  "country": "US",
+  "state": "California",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "xaf6OzA-i6M",
+  "channel": "Mammoth Mountain",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=xaf6OzA-i6M"
+ },
+ {
   "id": "jewfish-creek-bridge-key-largo-florida-k",
   "name": "Key Largo, Florida Keys: Jewfish Creek Bridge",
   "country": "US",
@@ -5879,6 +6482,17 @@
   "channel": "共同通信LiveCamera",
   "watching": "22 watching",
   "source": "https://www.youtube.com/watch?v=VM18f-IIUTw"
+ },
+ {
+  "id": "sakurajima-volcano-in-4k-from-tarumizu",
+  "name": "Sakurajima volcano in 4K, from Tarumizu",
+  "country": "JP",
+  "category": "volcano",
+  "type": "youtube",
+  "videoId": "NfR1Y-mYEtg",
+  "channel": "共同通信LiveCamera",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=NfR1Y-mYEtg"
  },
  {
   "id": "main-lodge-woolly",
@@ -6076,6 +6690,17 @@
   "channel": "Dorset Council UK",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=rKDXSNTCMDU"
+ },
+ {
+  "id": "sendai-view-from-the-mark-one-rooftop",
+  "name": "Sendai: view from the Mark One rooftop",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "rPAGOmumees",
+  "channel": "ミヤテレNEWS NNN",
+  "watching": "12 watching",
+  "source": "https://www.youtube.com/watch?v=rPAGOmumees"
  },
  {
   "id": "bridport-harbour-east-beach",
@@ -6310,6 +6935,28 @@
   "channel": "Visit Bremen",
   "watching": "3 watching",
   "source": "https://www.youtube.com/watch?v=SsyiWrkUjy4"
+ },
+ {
+  "id": "bremen-weser-stadium",
+  "name": "Bremen: Weser Stadium",
+  "country": "DE",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "rlj8zl6dr48",
+  "channel": "Visit Bremen",
+  "watching": "9 watching",
+  "source": "https://www.youtube.com/watch?v=rlj8zl6dr48"
+ },
+ {
+  "id": "bremen-the-weser-river",
+  "name": "Bremen: the Weser river",
+  "country": "DE",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "H1Uk1LMkbQA",
+  "channel": "Visit Bremen",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=H1Uk1LMkbQA"
  },
  {
   "id": "tuulingu-rannaniidul-haeskas-matsalu-lah",
@@ -6615,6 +7262,17 @@
   "source": "https://www.youtube.com/watch?v=Vm3GvGSZJlg"
  },
  {
+  "id": "sapporo-tanukikoji-shopping-street",
+  "name": "Sapporo: Tanukikoji shopping street",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "Hb5_1u3iWpU",
+  "channel": "たぬきやLIVE",
+  "watching": "8 watching",
+  "source": "https://www.youtube.com/watch?v=Hb5_1u3iWpU"
+ },
+ {
   "id": "palms-at-pelican-cove-beach-resort-st-cr",
   "name": "Palms at Pelican Cove Beach Resort, St. Croix, USV",
   "country": "CB",
@@ -6841,6 +7499,18 @@
   "source": "https://www.youtube.com/watch?v=nw8654jryro"
  },
  {
+  "id": "little-miami-conservancy-bald-eagle-nest",
+  "name": "Little Miami Conservancy bald eagle nest, Ohio",
+  "country": "US",
+  "state": "Ohio",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "kHOdKaPsFk8",
+  "channel": "Little Miami Conservancy",
+  "watching": "21 watching",
+  "source": "https://www.youtube.com/watch?v=kHOdKaPsFk8"
+ },
+ {
   "id": "la-mata-beach-torrevieja",
   "name": "La Mata Beach, Torrevieja",
   "country": "ES",
@@ -6872,6 +7542,17 @@
   "channel": "京都観光混雑状況Live",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=bK9vpKisRnQ"
+ },
+ {
+  "id": "kyoto-jonangu-shrine",
+  "name": "Kyoto: Jonangu Shrine",
+  "country": "JP",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "5hlP34DHcFk",
+  "channel": "京都観光混雑状況Live",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=5hlP34DHcFk"
  },
  {
   "id": "peace-bridge-canada-bound",
@@ -7184,6 +7865,42 @@
   "source": "https://www.youtube.com/watch?v=Z5tHF5asP4A"
  },
  {
+  "id": "islamorada-florida-keys-tarpon-feeding-a",
+  "name": "Islamorada, Florida Keys: tarpon feeding at Robbie's",
+  "country": "US",
+  "state": "Florida",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "awTeFw1hPp4",
+  "channel": "Seek Florida Keys",
+  "watching": "8 watching",
+  "source": "https://www.youtube.com/watch?v=awTeFw1hPp4"
+ },
+ {
+  "id": "marathon-florida-keys-sparky-s-landing",
+  "name": "Marathon, Florida Keys: Sparky's Landing",
+  "country": "US",
+  "state": "Florida",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "lF-BDaWpTmc",
+  "channel": "Seek Florida Keys",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=lF-BDaWpTmc"
+ },
+ {
+  "id": "key-west-bagatelle-on-duval-street",
+  "name": "Key West: Bagatelle on Duval Street",
+  "country": "US",
+  "state": "Florida",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "BP9AtblEpXE",
+  "channel": "Seek Florida Keys",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=BP9AtblEpXE"
+ },
+ {
   "id": "irish-kevin-s-bar-duval-street-key-west",
   "name": "Irish Kevin's Bar, Duval Street, Key West",
   "country": "US",
@@ -7250,6 +7967,39 @@
   "channel": "Playocean",
   "watching": "2 watching",
   "source": "https://www.youtube.com/watch?v=EqnyST2s53I"
+ },
+ {
+  "id": "nagasaki-gunkanjima-battleship-island",
+  "name": "Nagasaki: Gunkanjima, Battleship Island",
+  "country": "JP",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "pmdZ-D1XOJA",
+  "channel": "長崎ケーブルメディア[公式]",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=pmdZ-D1XOJA"
+ },
+ {
+  "id": "nagasaki-the-harbour-from-mount-nabekanm",
+  "name": "Nagasaki: the harbour from Mount Nabekanmuri",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "ECA5G89gogI",
+  "channel": "長崎ケーブルメディア[公式]",
+  "watching": "17 watching",
+  "source": "https://www.youtube.com/watch?v=ECA5G89gogI"
+ },
+ {
+  "id": "nagasaki-jr-nagasaki-station",
+  "name": "Nagasaki: JR Nagasaki Station",
+  "country": "JP",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "xAQN-uKmE_0",
+  "channel": "長崎ケーブルメディア[公式]",
+  "watching": "6 watching",
+  "source": "https://www.youtube.com/watch?v=xAQN-uKmE_0"
  },
  {
   "id": "costa-da-caparica-1-panor-mica",
@@ -7446,6 +8196,18 @@
   "source": "https://www.youtube.com/watch?v=h_NkY62h7uM"
  },
  {
+  "id": "winter-park-florida-bald-eagle-nest-wink",
+  "name": "Winter Park, Florida: bald eagle nest (Wink and Atlas)",
+  "country": "US",
+  "state": "Florida",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "pe4xqyzhrK8",
+  "channel": "Winter Park Eagle Cam",
+  "watching": "98 watching",
+  "source": "https://www.youtube.com/watch?v=pe4xqyzhrK8"
+ },
+ {
   "id": "playa-del-albir",
   "name": "Playa del Albir",
   "country": "ES",
@@ -7597,6 +8359,18 @@
   "source": "https://www.youtube.com/watch?v=vcc6yoSu3-U"
  },
  {
+  "id": "venice-beach-the-boardwalk",
+  "name": "Venice Beach: the boardwalk",
+  "country": "US",
+  "state": "California",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "0IgjqQzibqE",
+  "channel": "Venice Vive",
+  "watching": "31 watching",
+  "source": "https://www.youtube.com/watch?v=0IgjqQzibqE"
+ },
+ {
   "id": "elvis-beach-bar-from-sandy-ground-anguil",
   "name": "Elvis' Beach Bar from Sandy Ground, Anguilla, British West I",
   "country": "CB",
@@ -7664,6 +8438,17 @@
   "source": "https://www.youtube.com/watch?v=Mnj84qrUbXc"
  },
  {
+  "id": "ubatuba-praia-do-tenorio",
+  "name": "Ubatuba: Praia do Tenório",
+  "country": "BR",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "E3W_tfPwLPc",
+  "channel": "UBACAM",
+  "watching": "6 watching",
+  "source": "https://www.youtube.com/watch?v=E3W_tfPwLPc"
+ },
+ {
   "id": "madeira-island-rolling-multi-streaming-1",
   "name": "Madeira Island Rolling Multi- Streaming – 13 cams and local ",
   "country": "PT",
@@ -7708,6 +8493,17 @@
   "channel": "Nudie's Honky Tonk",
   "watching": "7 watching",
   "source": "https://www.youtube.com/watch?v=UPaIBGFF9HE"
+ },
+ {
+  "id": "cartagena-chile-playa-chica",
+  "name": "Cartagena, Chile: Playa Chica",
+  "country": "CL",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "obYSVVM7RB0",
+  "channel": "sanantonioimagen",
+  "watching": "19 watching",
+  "source": "https://www.youtube.com/watch?v=obYSVVM7RB0"
  },
  {
   "id": "bimini-bay-ami-florida",
@@ -7871,6 +8667,17 @@
   "source": "https://www.youtube.com/watch?v=EVs4CG-eSto"
  },
  {
+  "id": "ponta-do-sol-madeira",
+  "name": "Ponta do Sol, Madeira",
+  "country": "PT",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "BuL1tgahkXM",
+  "channel": "Portal Netmadeira",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=BuL1tgahkXM"
+ },
+ {
   "id": "beograd-com",
   "name": "Beograd Com",
   "country": "RS",
@@ -7913,6 +8720,39 @@
   "channel": "Tele1 - Zentralschweizer Fernsehen",
   "watching": "12 watching",
   "source": "https://www.youtube.com/watch?v=QIt1FaDMnQc"
+ },
+ {
+  "id": "kanazawa-kenrokuen-garden",
+  "name": "Kanazawa: Kenrokuen Garden",
+  "country": "JP",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "Cy03efFcGyk",
+  "channel": "石川県土木部公園緑地課",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=Cy03efFcGyk"
+ },
+ {
+  "id": "kanazawa-castle-park-sannomaru-square",
+  "name": "Kanazawa Castle Park: Sannomaru square",
+  "country": "JP",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "HJp34x62osw",
+  "channel": "石川県土木部公園緑地課",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=HJp34x62osw"
+ },
+ {
+  "id": "kanazawa-gyokusen-inmaru-garden",
+  "name": "Kanazawa: Gyokusen-inmaru Garden",
+  "country": "JP",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "WBk0do7-Av0",
+  "channel": "石川県土木部公園緑地課",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=WBk0do7-Av0"
  },
  {
   "id": "lyme-regis-the-beach-from-the-swim-cafe",
@@ -8313,6 +9153,17 @@
   "source": "https://www.youtube.com/watch?v=vyWAzJAWv4w"
  },
  {
+  "id": "noto-kashima-station-anamizu",
+  "name": "Noto-Kashima Station, Anamizu",
+  "country": "JP",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "THy9p2xJSek",
+  "channel": "穴水町公式チャンネル",
+  "watching": "23 watching",
+  "source": "https://www.youtube.com/watch?v=THy9p2xJSek"
+ },
+ {
   "id": "les-arcs-arc-2000",
   "name": "Les Arcs - Arc 2000",
   "country": "FR",
@@ -8560,6 +9411,17 @@
   "source": "https://www.youtube.com/watch?v=_W0Gf1Le2qc"
  },
  {
+  "id": "amaharashi-coast-takaoka",
+  "name": "Amaharashi coast, Takaoka",
+  "country": "JP",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "vOFQt1JWSgE",
+  "channel": "TCNライブ 高岡ケーブルネットワーク",
+  "watching": "7 watching",
+  "source": "https://www.youtube.com/watch?v=vOFQt1JWSgE"
+ },
+ {
   "id": "cape-cod-canal",
   "name": "Cape Cod Canal",
   "country": "US",
@@ -8620,6 +9482,17 @@
   "source": "https://www.youtube.com/watch?v=KujkE2C43BU"
  },
  {
+  "id": "takayama-nakabashi-bridge",
+  "name": "Takayama: Nakabashi bridge",
+  "country": "JP",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "rRJo8uVlAGo",
+  "channel": "飛騨・高山観光コンベンション協会",
+  "watching": "7 watching",
+  "source": "https://www.youtube.com/watch?v=rRJo8uVlAGo"
+ },
+ {
   "id": "alfagar-aparthotels-algarve-portugal",
   "name": "Alfagar Aparthotels - Algarve, Portugal",
   "country": "PT",
@@ -8640,6 +9513,51 @@
   "channel": "[公式]シーサイドホテル舞子ビラ神戸",
   "watching": "38 watching",
   "source": "https://www.youtube.com/watch?v=W5iKrSNyJhQ"
+ },
+ {
+  "id": "tofino-long-beach-from-long-beach-lodge",
+  "name": "Tofino: Long Beach from Long Beach Lodge",
+  "country": "CA",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "sCo9q5S52EM",
+  "channel": "Long Beach Lodge Resort",
+  "watching": "18 watching",
+  "source": "https://www.youtube.com/watch?v=sCo9q5S52EM"
+ },
+ {
+  "id": "central-florida-bald-eagle-nest-pepe-and",
+  "name": "Central Florida bald eagle nest: Pepe and Muhlady",
+  "country": "US",
+  "state": "Florida",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "Xp5P15WnHX4",
+  "channel": "SuperBeaks",
+  "watching": "251 watching",
+  "source": "https://www.youtube.com/watch?v=Xp5P15WnHX4"
+ },
+ {
+  "id": "kamakura-wakamiya-oji-avenue-dankazura",
+  "name": "Kamakura: Wakamiya-oji avenue, Dankazura",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "VOix1wTjheQ",
+  "channel": "置石fm. 鎌倉ライブカメラ",
+  "watching": "4 watching",
+  "source": "https://www.youtube.com/watch?v=VOix1wTjheQ"
+ },
+ {
+  "id": "kamakura-wakamiya-oji-avenue-second-view",
+  "name": "Kamakura: Wakamiya-oji avenue, second view",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "UrZWLQSjOuQ",
+  "channel": "置石fm. 鎌倉ライブカメラ",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=UrZWLQSjOuQ"
  },
  {
   "id": "new-orleans-great-sound-no-ads",
@@ -8779,6 +9697,17 @@
   "channel": "Tavern League Of Railfans",
   "watching": "7 watching",
   "source": "https://www.youtube.com/watch?v=pT7lsBZ-M7w"
+ },
+ {
+  "id": "tadanoumi-port-the-ferry-to-rabbit-islan",
+  "name": "Tadanoumi port: the ferry to Rabbit Island (Okunoshima)",
+  "country": "JP",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "Yquw9eRQfTo",
+  "channel": "The Gateway to Rabbit Island | Tadanômi Port",
+  "watching": "17 watching",
+  "source": "https://www.youtube.com/watch?v=Yquw9eRQfTo"
  },
  {
   "id": "itanet-ao-vivo",
@@ -9060,6 +9989,17 @@
   "source": "https://www.youtube.com/watch?v=h-aOylbMEsQ"
  },
  {
+  "id": "onomichi-view-from-the-senkoji-ropeway",
+  "name": "Onomichi: view from the Senkoji Ropeway",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "ju3n3bvYlRw",
+  "channel": "千光寺山ロープウェイ",
+  "watching": "27 watching",
+  "source": "https://www.youtube.com/watch?v=ju3n3bvYlRw"
+ },
+ {
   "id": "albufeira-beach-hotel-sol-e-mar-albufeir",
   "name": "Albufeira Beach Hotel Sol e Mar Albufeira Algarve Portugal",
   "country": "PT",
@@ -9082,6 +10022,18 @@
   "source": "https://www.youtube.com/watch?v=mxfelXmWtCA"
  },
  {
+  "id": "venice-beach-north-boardwalk",
+  "name": "Venice Beach: north boardwalk",
+  "country": "US",
+  "state": "California",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "98jOtUeM3m8",
+  "channel": "Ready When You're Ready",
+  "watching": "43 watching",
+  "source": "https://www.youtube.com/watch?v=98jOtUeM3m8"
+ },
+ {
   "id": "sugovica-s-t-ny-baja",
   "name": "Sugovica-sétány, Baja",
   "country": "HU",
@@ -9102,6 +10054,28 @@
   "channel": "Hotel Angelica Thassos",
   "watching": "6 watching",
   "source": "https://www.youtube.com/watch?v=Zksbxgm6VHA"
+ },
+ {
+  "id": "karuizawa-kyu-karuizawa-rotary",
+  "name": "Karuizawa: Kyu-Karuizawa rotary",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "iLfmRhMarWM",
+  "channel": "長野県軽井沢町",
+  "watching": "6 watching",
+  "source": "https://www.youtube.com/watch?v=iLfmRhMarWM"
+ },
+ {
+  "id": "karuizawa-mount-asama-right-now",
+  "name": "Karuizawa: Mount Asama right now",
+  "country": "JP",
+  "category": "volcano",
+  "type": "youtube",
+  "videoId": "UEp66_F6GWE",
+  "channel": "長野県軽井沢町",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=UEp66_F6GWE"
  },
  {
   "id": "monterra-1-blue-mountain-resort",
@@ -9242,6 +10216,28 @@
   "source": "https://www.youtube.com/watch?v=ou5RzurOc-w"
  },
  {
+  "id": "naha-kokusai-dori-asato-junction",
+  "name": "Naha: Kokusai-dori, Asato junction",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "ZBBezhwzCzY",
+  "channel": "バクノビジョン",
+  "watching": "4 watching",
+  "source": "https://www.youtube.com/watch?v=ZBBezhwzCzY"
+ },
+ {
+  "id": "naha-kokusai-dori-kencho-kitaguchi",
+  "name": "Naha: Kokusai-dori, Kencho-kitaguchi",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "Yq8WmXplhrU",
+  "channel": "バクノビジョン",
+  "watching": "20 watching",
+  "source": "https://www.youtube.com/watch?v=Yq8WmXplhrU"
+ },
+ {
   "id": "pacific-sands-beach-resort-cox-bay",
   "name": "Pacific Sands Beach Resort - Cox Bay",
   "country": "CA",
@@ -9263,6 +10259,17 @@
   "channel": "Town of Surfside Beach",
   "watching": "22 watching",
   "source": "https://www.youtube.com/watch?v=hXqjUfQJf9U"
+ },
+ {
+  "id": "yushima-the-cat-island-kumamoto",
+  "name": "Yushima, the cat island, Kumamoto",
+  "country": "JP",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "g-tfZ65pdn4",
+  "channel": "湯島猫島ありのまま",
+  "watching": "11 watching",
+  "source": "https://www.youtube.com/watch?v=g-tfZ65pdn4"
  },
  {
   "id": "enjoy-the-with-beautiful-sunsets-in-zand",
@@ -9457,6 +10464,18 @@
   "channel": "Port of Friday Harbor",
   "watching": "24 watching",
   "source": "https://www.youtube.com/watch?v=pr2p_uvmXh8"
+ },
+ {
+  "id": "friday-harbor-shipyard-cove-marina",
+  "name": "Friday Harbor: Shipyard Cove Marina",
+  "country": "US",
+  "state": "Washington",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "g2_KQNjZ0vg",
+  "channel": "Port of Friday Harbor",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=g2_KQNjZ0vg"
  },
  {
   "id": "lawai-beach-resort",
@@ -10341,6 +11360,18 @@
   "source": "https://www.youtube.com/watch?v=0UUAkSN_cIA"
  },
  {
+  "id": "san-diego-downtown-rail-cam",
+  "name": "San Diego: downtown rail cam",
+  "country": "US",
+  "state": "California",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "4Wje38hgz3Y",
+  "channel": "San Diego Railcam",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=4Wje38hgz3Y"
+ },
+ {
   "id": "sacred-heart-and-holy-souls-church-acock",
   "name": "Sacred Heart and Holy Souls Church, Acocks Green",
   "country": "GB",
@@ -10870,6 +11901,17 @@
   "source": "https://www.youtube.com/watch?v=69T6gRN5vAk"
  },
  {
+  "id": "st-ives-cornwall-the-harbour",
+  "name": "St Ives, Cornwall: the harbour",
+  "country": "GB",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "Iu5zg5iqVmw",
+  "channel": "Ozolio Plus",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=Iu5zg5iqVmw"
+ },
+ {
   "id": "mbl-eel-pond",
   "name": "MBL Eel Pond",
   "country": "US",
@@ -11088,6 +12130,17 @@
   "source": "https://www.youtube.com/watch?v=rArvNLNmhOo"
  },
  {
+  "id": "hakuba-happo-one-ski-resort",
+  "name": "Hakuba: Happo-one ski resort",
+  "country": "JP",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "21HCv58C99o",
+  "channel": "白馬村ライブチャンネル",
+  "watching": "4 watching",
+  "source": "https://www.youtube.com/watch?v=21HCv58C99o"
+ },
+ {
   "id": "baden-baden",
   "name": "Baden-Baden",
   "country": "DE",
@@ -11108,6 +12161,17 @@
   "channel": "Discover SENDAI",
   "watching": "3 watching",
   "source": "https://www.youtube.com/watch?v=Ado_7_DMTdc"
+ },
+ {
+  "id": "tinos-the-port",
+  "name": "Tinos: the port",
+  "country": "GR",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "PAK2GoHG7Hs",
+  "channel": "Tinos Web Tv",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=PAK2GoHG7Hs"
  },
  {
   "id": "nallikari-seaside-aurora-cam-oulu",
@@ -11164,6 +12228,17 @@
   "channel": "Explore Wolf & Bison Cams: North American Wildlife",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=h8h8tFnpLj4"
+ },
+ {
+  "id": "kusatsu-onsen-the-yubatake-hot-spring",
+  "name": "Kusatsu Onsen: the Yubatake hot spring",
+  "country": "JP",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "caahuMvVxsw",
+  "channel": "草津町公式YouTubeチャンネル2",
+  "watching": "94 watching",
+  "source": "https://www.youtube.com/watch?v=caahuMvVxsw"
  },
  {
   "id": "kauai-beach",
@@ -11290,6 +12365,18 @@
   "channel": "Niseko Tokyu Grand HIRAFU",
   "watching": "5 watching",
   "source": "https://www.youtube.com/watch?v=taDZzy8yMTw"
+ },
+ {
+  "id": "adelaide-airport-taxiway-tango",
+  "name": "Adelaide Airport: Taxiway Tango",
+  "country": "AU",
+  "state": "South Australia",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "2EsyjYsM7R8",
+  "channel": "Adelaide Airport Limited",
+  "watching": "10 watching",
+  "source": "https://www.youtube.com/watch?v=2EsyjYsM7R8"
  },
  {
   "id": "concecam-concepci-n-centro-chile-c-mara-",
@@ -11657,6 +12744,17 @@
   "source": "https://www.youtube.com/watch?v=TxSCDJPXD00"
  },
  {
+  "id": "cancun-punta-cancun",
+  "name": "Cancún: Punta Cancún",
+  "country": "MX",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "NeHO46kDJ20",
+  "channel": "Webcams de México TV",
+  "watching": "11 watching",
+  "source": "https://www.youtube.com/watch?v=NeHO46kDJ20"
+ },
+ {
   "id": "milwaukee-summerfest-harbor-axis-communi",
   "name": "Milwaukee - Summerfest & Harbor - Axis Communications Experi",
   "country": "US",
@@ -11678,6 +12776,17 @@
   "channel": "Confederation Bridge",
   "watching": "7 watching",
   "source": "https://www.youtube.com/watch?v=baWRGSBBWhw"
+ },
+ {
+  "id": "takayama-the-miyagawa-river-by-kajibashi",
+  "name": "Takayama: the Miyagawa river by Kajibashi bridge",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "6ylQ8jADp-s",
+  "channel": "Livetakayama",
+  "watching": "9 watching",
+  "source": "https://www.youtube.com/watch?v=6ylQ8jADp-s"
  },
  {
   "id": "the-first-presbyterian-church-in-clevela",
@@ -11902,6 +13011,17 @@
   "channel": "Webcams de México TV / Canal 8",
   "watching": "6 watching",
   "source": "https://www.youtube.com/watch?v=d8MjS53ncyw"
+ },
+ {
+  "id": "huatulco-santa-cruz-bay",
+  "name": "Huatulco: Santa Cruz bay",
+  "country": "MX",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "OW_kgsqvZkI",
+  "channel": "Webcams de México TV / Canal 8",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=OW_kgsqvZkI"
  },
  {
   "id": "turnov-n-m-st-esk-ho-r-je",
@@ -12206,6 +13326,17 @@
   "source": "https://www.youtube.com/watch?v=FYOGiFH60uM"
  },
  {
+  "id": "kagoshima-sakurajima-and-the-kotsuki-riv",
+  "name": "Kagoshima: Sakurajima and the Kotsuki river mouth",
+  "country": "JP",
+  "category": "volcano",
+  "type": "youtube",
+  "videoId": "WknwFmhKRdQ",
+  "channel": "株式会社南電工",
+  "watching": "12 watching",
+  "source": "https://www.youtube.com/watch?v=WknwFmhKRdQ"
+ },
+ {
   "id": "parry-sound-town-dock",
   "name": "Parry Sound, Town Dock",
   "country": "CA",
@@ -12373,6 +13504,18 @@
   "channel": "John Young",
   "watching": "9 watching",
   "source": "https://www.youtube.com/watch?v=AajdfhglWd8"
+ },
+ {
+  "id": "pats-peak-ski-area-new-hampshire",
+  "name": "Pats Peak ski area, New Hampshire",
+  "country": "US",
+  "state": "New Hampshire",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "NYfXOUPjSNI",
+  "channel": "Pats Peak Ski Area",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=NYfXOUPjSNI"
  },
  {
   "id": "city-of-ellsworth-maine-harbor-park",
@@ -12569,6 +13712,17 @@
   "channel": "Roma Five Suites",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=wwkVJ-jL3CI"
+ },
+ {
+  "id": "iceland-aurora-camera-on-the-golden-circ",
+  "name": "Iceland: aurora camera on the Golden Circle",
+  "country": "IS",
+  "category": "nature",
+  "type": "youtube",
+  "videoId": "4V29BHYRYtY",
+  "channel": "Aurora Reykjavík The Northern Lights Center",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=4V29BHYRYtY"
  },
  {
   "id": "reykjav-k-aurora-cam",
@@ -13167,6 +14321,18 @@
   "source": "https://www.youtube.com/watch?v=pRL5narPONw"
  },
  {
+  "id": "key-largo-florida-keys-snook-s-bayside",
+  "name": "Key Largo, Florida Keys: Snook's Bayside",
+  "country": "US",
+  "state": "Florida",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "A5xJCVIU3Go",
+  "channel": "Snook's Bayside Restaurant & Grand Tiki",
+  "watching": "6 watching",
+  "source": "https://www.youtube.com/watch?v=A5xJCVIU3Go"
+ },
+ {
   "id": "bass-rock-360",
   "name": "Bass Rock 360",
   "country": "GB",
@@ -13314,6 +14480,18 @@
   "source": "https://www.youtube.com/watch?v=ZzGg3JSnQoU"
  },
  {
+  "id": "bellingham-bay-from-marine-park",
+  "name": "Bellingham Bay from Marine Park",
+  "country": "US",
+  "state": "Washington",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "heT-YAhjxiY",
+  "channel": "Port of Bellingham",
+  "watching": "4 watching",
+  "source": "https://www.youtube.com/watch?v=heT-YAhjxiY"
+ },
+ {
   "id": "loredo-and-somo-beaches-santander-bay",
   "name": "Loredo and Somo Beaches, Santander Bay",
   "country": "ES",
@@ -13380,6 +14558,17 @@
   "channel": "Port of Bellingham",
   "watching": "2 watching",
   "source": "https://www.youtube.com/watch?v=6j0aasCRk_k"
+ },
+ {
+  "id": "wellington-airport",
+  "name": "Wellington Airport",
+  "country": "NZ",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "v7xySvhug0Y",
+  "channel": "Camview NZ",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=v7xySvhug0Y"
  },
  {
   "id": "eye-on-downtown-fort-morgan",
@@ -13893,6 +15082,30 @@
   "source": "https://www.youtube.com/watch?v=UqSUxvRzr1Q"
  },
  {
+  "id": "port-angeles-the-marina",
+  "name": "Port Angeles: the marina",
+  "country": "US",
+  "state": "Washington",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "o76PCTDyR0Q",
+  "channel": "Port of Port Angeles",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=o76PCTDyR0Q"
+ },
+ {
+  "id": "port-angeles-harbor",
+  "name": "Port Angeles Harbor",
+  "country": "US",
+  "state": "Washington",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "TXGu1Kv2bao",
+  "channel": "Port of Port Angeles",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=TXGu1Kv2bao"
+ },
+ {
   "id": "bayhealth-kent-campus",
   "name": "Bayhealth Kent Campus",
   "country": "US",
@@ -14169,6 +15382,18 @@
   "source": "https://www.youtube.com/watch?v=Q4rNjzBFZzg"
  },
  {
+  "id": "key-west-fishmonster-at-a-b-marina",
+  "name": "Key West: Fishmonster at A&B Marina",
+  "country": "US",
+  "state": "Florida",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "2nAHsv-k-xc",
+  "channel": "Party In Key West",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=2nAHsv-k-xc"
+ },
+ {
   "id": "bagenalstown-parish-church",
   "name": "Bagenalstown Parish Church, Co. Carlow",
   "country": "IE",
@@ -14400,6 +15625,17 @@
   "source": "https://www.youtube.com/watch?v=1X836IyOHL8"
  },
  {
+  "id": "akureyri-iceland",
+  "name": "Akureyri, Iceland",
+  "country": "IS",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "6U3WSsDAtEY",
+  "channel": "Akureyrarbær",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=6U3WSsDAtEY"
+ },
+ {
   "id": "west-barnstable-cape-cod-train-station-n",
   "name": "West Barnstable, Cape Cod: train station, north",
   "country": "US",
@@ -14422,6 +15658,17 @@
   "channel": "Cape Cod NRHS",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=XP-tZ-yWGs8"
+ },
+ {
+  "id": "cozumel-buccanos-beach-club",
+  "name": "Cozumel: Buccanos Beach Club",
+  "country": "MX",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "jHBeRJuNgSs",
+  "channel": "Michael Thomas Consulting Group LLC",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=jHBeRJuNgSs"
  },
  {
   "id": "wyndham-harbour-web-camera-view",
@@ -14470,6 +15717,17 @@
   "source": "https://www.youtube.com/watch?v=TxS4AlWPqNQ"
  },
  {
+  "id": "karuizawa-snow-park-the-slopes",
+  "name": "Karuizawa Snow Park: the slopes",
+  "country": "JP",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "rVmlw9XxEbg",
+  "channel": "軽井沢スノーパーク",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=rVmlw9XxEbg"
+ },
+ {
   "id": "la-jolla-caribe-north-west-view",
   "name": "La Jolla Caribe North West View",
   "country": "CB",
@@ -14502,6 +15760,17 @@
   "channel": "1. Drachenflieger- und Paragleiterclub Salzburg",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=uZV_CZCAf8g"
+ },
+ {
+  "id": "kamakura-yuigahama-beach-from-daisy-s-ca",
+  "name": "Kamakura: Yuigahama beach from Daisy's Cafe",
+  "country": "JP",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "SaQl4eUs--0",
+  "channel": "KOCHA KOCHA",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=SaQl4eUs--0"
  },
  {
   "id": "its-praha-centrum-iv",
@@ -14696,6 +15965,30 @@
   "channel": "DestinationYellowstone",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=VCKllT5jXDs"
+ },
+ {
+  "id": "sea-isle-city-skyline-from-the-spinnaker",
+  "name": "Sea Isle City: skyline from the Spinnaker",
+  "country": "US",
+  "state": "New Jersey",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "wOpwdbFCw_A",
+  "channel": "seethisview-italianmarket",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=wOpwdbFCw_A"
+ },
+ {
+  "id": "sea-isle-city-40th-and-central",
+  "name": "Sea Isle City: 40th and Central",
+  "country": "US",
+  "state": "New Jersey",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "HCh8RsR1V50",
+  "channel": "seethisview-italianmarket",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=HCh8RsR1V50"
  },
  {
   "id": "ocean-city-nj-fishing-pier-and-castaway-",
@@ -15096,6 +16389,17 @@
   "source": "https://www.youtube.com/watch?v=lAhAHOFOqys"
  },
  {
+  "id": "auckland-viaduct-harbour-and-the-harbour",
+  "name": "Auckland: Viaduct Harbour and the Harbour Bridge",
+  "country": "NZ",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "wVtzYZkjQS8",
+  "channel": "Auckland Viaduct View",
+  "watching": "9 watching",
+  "source": "https://www.youtube.com/watch?v=wVtzYZkjQS8"
+ },
+ {
   "id": "shevron-place-channel2",
   "name": "SHEVRON PLACE CHANNEL2",
   "country": "JP",
@@ -15391,6 +16695,17 @@
   "channel": "NK-Nett",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=oRrwwg3Je5E"
+ },
+ {
+  "id": "karuizawa-station-the-north-plaza",
+  "name": "Karuizawa Station: the north plaza",
+  "country": "JP",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "1adPpHlPg5M",
+  "channel": "長野県軽井沢町1",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=1adPpHlPg5M"
  },
  {
   "id": "st-mary-s-church-bennekerry",
@@ -15777,6 +17092,17 @@
   "channel": "Panama City Live Cam",
   "watching": "7 watching",
   "source": "https://www.youtube.com/watch?v=bzfCbXAjk4s"
+ },
+ {
+  "id": "moneglia-liguria",
+  "name": "Moneglia, Liguria",
+  "country": "IT",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "Mw2R0FV7FP8",
+  "channel": "Moneglia Live Levante",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=Mw2R0FV7FP8"
  },
  {
   "id": "goose-spit-comox",
@@ -16211,6 +17537,17 @@
   "source": "https://www.youtube.com/watch?v=vO6wAbF0t1E"
  },
  {
+  "id": "rincon-de-la-victoria-malaga-the-beach",
+  "name": "Rincón de la Victoria, Málaga: the beach",
+  "country": "ES",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "EuJ4pxIwluY",
+  "channel": "Malaga Live Cam",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=EuJ4pxIwluY"
+ },
+ {
   "id": "tahko-ski-resort",
   "name": "Tahko Ski Resort",
   "country": "FI",
@@ -16334,6 +17671,18 @@
   "source": "https://www.youtube.com/watch?v=qn6yyQgeVXM"
  },
  {
+  "id": "broome-western-australia",
+  "name": "Broome, Western Australia",
+  "country": "AU",
+  "state": "Western Australia",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "GWIF_ElLPb8",
+  "channel": "Broomecam",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=GWIF_ElLPb8"
+ },
+ {
   "id": "piwniczna-zdr-j-market-square",
   "name": "Piwniczna-Zdrój market square",
   "country": "PL",
@@ -16343,6 +17692,17 @@
   "channel": "Miasto i Gmina Piwniczna-Zdrój",
   "watching": "3 watching",
   "source": "https://www.youtube.com/watch?v=GeGeBwc1tm4"
+ },
+ {
+  "id": "mount-asama-from-tsumagoi",
+  "name": "Mount Asama from Tsumagoi",
+  "country": "JP",
+  "category": "volcano",
+  "type": "youtube",
+  "videoId": "WwTMgrwpp2I",
+  "channel": "Tsumagoi Work&Camp",
+  "watching": "7 watching",
+  "source": "https://www.youtube.com/watch?v=WwTMgrwpp2I"
  },
  {
   "id": "le-havre-bassin-du-commerce",
@@ -16365,6 +17725,29 @@
   "channel": "🔴 Webcams des Côtes Seinomarines - Normandie",
   "watching": "3 watching",
   "source": "https://www.youtube.com/watch?v=vtJ3oGpr99I"
+ },
+ {
+  "id": "etretat-the-cliffs-and-the-sea",
+  "name": "Étretat: the cliffs and the sea",
+  "country": "FR",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "7vI2bhEwCKA",
+  "channel": "🔴 Webcams des Côtes Seinomarines - Normandie",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=7vI2bhEwCKA"
+ },
+ {
+  "id": "perdido-key-florida-dunes-and-the-gulf",
+  "name": "Perdido Key, Florida: dunes and the Gulf",
+  "country": "US",
+  "state": "Florida",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "LpVZ5KRemAo",
+  "channel": "Perdido Key OG",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=LpVZ5KRemAo"
  },
  {
   "id": "bmc-pickleball-camera",
@@ -16594,6 +17977,18 @@
   "source": "https://www.youtube.com/watch?v=sI7oCUe1dmo"
  },
  {
+  "id": "mammoth-mountain-main-lodge",
+  "name": "Mammoth Mountain: Main Lodge",
+  "country": "US",
+  "state": "California",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "m4u2kGpkYD4",
+  "channel": "Mammoth Live Cams",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=m4u2kGpkYD4"
+ },
+ {
   "id": "auburn-airport-camera-kaun-auburn-ca-cta",
   "name": "Auburn Airport Camera - KAUN, Auburn, CA - CTAF",
   "country": "US",
@@ -16675,6 +18070,17 @@
   "source": "https://www.youtube.com/watch?v=rt44Ybhzd9g"
  },
  {
+  "id": "scilla-calabria",
+  "name": "Scilla, Calabria",
+  "country": "IT",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "FwBOqis5Yh8",
+  "channel": "scillarc",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=FwBOqis5Yh8"
+ },
+ {
   "id": "west-maui-hawaii",
   "name": "West Maui, Hawaii",
   "country": "US",
@@ -16697,6 +18103,28 @@
   "channel": "CODE 20 LIVE CAMS",
   "watching": "2 watching",
   "source": "https://www.youtube.com/watch?v=Te_PdDBTr-g"
+ },
+ {
+  "id": "st-mawes-cornwall-the-bay",
+  "name": "St Mawes, Cornwall: the bay",
+  "country": "GB",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "lRJW-I3tDOw",
+  "channel": "St Mawes Sailing Club",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=lRJW-I3tDOw"
+ },
+ {
+  "id": "st-mawes-cornwall-the-harbour",
+  "name": "St Mawes, Cornwall: the harbour",
+  "country": "GB",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "A7XNZjCyr9E",
+  "channel": "St Mawes Sailing Club",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=A7XNZjCyr9E"
  },
  {
   "id": "rehoboth-beach-boardwalk-from-the-edgewa",
@@ -16804,6 +18232,18 @@
   "source": "https://www.youtube.com/watch?v=ySyPgIJ74GE"
  },
  {
+  "id": "tarpon-springs-downtown",
+  "name": "Tarpon Springs: downtown",
+  "country": "US",
+  "state": "Florida",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "5hJAeI3dDTw",
+  "channel": "Tarpon Springs Downtown Camera",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=5hJAeI3dDTw"
+ },
+ {
   "id": "hiroshima-view-over-the-city",
   "name": "Hiroshima: view over the city",
   "country": "JP",
@@ -16847,6 +18287,18 @@
   "channel": "Sailaway St Anthony 1",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=dlNZl8z9npE"
+ },
+ {
+  "id": "san-francisco-aquatic-park-from-the-dolp",
+  "name": "San Francisco: Aquatic Park from the Dolphin Club",
+  "country": "US",
+  "state": "California",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "oBegU3R_Ifk",
+  "channel": "John Renko",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=oBegU3R_Ifk"
  },
  {
   "id": "main-lodge",
@@ -16939,6 +18391,18 @@
   "source": "https://www.youtube.com/watch?v=SF5xIUHGzkQ"
  },
  {
+  "id": "maui-ka-anapali-shores-roof-cam",
+  "name": "Maui: Ka'anapali Shores roof cam",
+  "country": "US",
+  "state": "Hawaii",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "UQi7qfK-r5c",
+  "channel": "Newberry Technologies",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=UQi7qfK-r5c"
+ },
+ {
   "id": "per-nord",
   "name": "Per Nord",
   "country": "NO",
@@ -16983,6 +18447,18 @@
   "channel": "Irish Eyes Weather Camera",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=3G10c_ege1E"
+ },
+ {
+  "id": "orcas-island-the-yacht-club-from-west-so",
+  "name": "Orcas Island: the yacht club from West Sound",
+  "country": "US",
+  "state": "Washington",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "fys6aYdwIvs",
+  "channel": "Orcas Island Yacht Club",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=fys6aYdwIvs"
  },
  {
   "id": "jacob-westerhof-mcmaster-university",
@@ -17110,6 +18586,17 @@
   "channel": "sanddollarhouseandsuites",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=D7s3iWgA6so"
+ },
+ {
+  "id": "falmouth-cornwall-castle-beach",
+  "name": "Falmouth, Cornwall: Castle Beach",
+  "country": "GB",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "4x0au_bgMik",
+  "channel": "The Cornwall Hotel Collection",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=4x0au_bgMik"
  },
  {
   "id": "dauphin-island-alabama-west-end-beach",
@@ -17398,5 +18885,17 @@
   "channel": "TCS Live",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=ljRIiZitl3s"
+ },
+ {
+  "id": "vollmer-peak-the-bay-area-from-the-berke",
+  "name": "Vollmer Peak: the Bay Area from the Berkeley Hills",
+  "country": "US",
+  "state": "California",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "FLoSUN_Vrz4",
+  "channel": "ABC7 News Bay Area",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=FLoSUN_Vrz4"
  }
 ]

@@ -185,11 +185,28 @@ const CITIES = [
   ['Big Bear Lake','US',['big bear'],34.24,-116.91,'America/Los_Angeles','California'],['Mount Etna','IT',['etna'],37.75,15.00,'Europe/Rome'],
   ['Maui','US',['maui'],20.80,-156.33,'Pacific/Honolulu','Hawaii'],['Kona','US',['kona'],19.64,-155.99,'Pacific/Honolulu','Hawaii'],
   ['Port Huron','US',['port huron'],42.97,-82.42,'America/Detroit','Michigan'],['Lewes','US',['lewes'],38.77,-75.14,'America/New_York','Delaware'],['Masai Mara','KE',['masai mara'],-1.49,35.14,'Africa/Nairobi'],
+  // 14 Dec 2026 overnight, batch 4
+  ['Sakurajima','JP',['sakurajima','kagoshima'],31.58,130.66,'Asia/Tokyo'],['Kanazawa','JP',['kanazawa','kenrokuen'],36.56,136.66,'Asia/Tokyo'],['Kusatsu Onsen','JP',['kusatsu'],36.62,138.60,'Asia/Tokyo'],
+  ['Karuizawa','JP',['karuizawa'],36.35,138.60,'Asia/Tokyo'],['Nagasaki','JP',['nagasaki','gunkanjima'],32.75,129.87,'Asia/Tokyo'],['Hakuba','JP',['hakuba','hakuba47'],36.70,137.83,'Asia/Tokyo'],
+  ['Kamakura','JP',['kamakura','yuigahama'],35.32,139.55,'Asia/Tokyo'],['Sendai','JP',['sendai'],38.27,140.87,'Asia/Tokyo'],['Kobe','JP',['kobe'],34.69,135.20,'Asia/Tokyo'],
+  ['Takayama','JP',['takayama'],36.15,137.25,'Asia/Tokyo'],['Noto Peninsula','JP',['noto','suzu','wajima'],37.30,136.90,'Asia/Tokyo'],['Koh Samui','TH',['samui'],9.51,100.01,'Asia/Bangkok'],
+  ['Wellington','NZ',['wellington'],-41.29,174.78,'Pacific/Auckland'],['Hamburg','DE',['hamburg'],53.55,9.99,'Europe/Berlin'],['Bremen','DE',['bremen'],53.08,8.80,'Europe/Berlin'],
+  ['Cornwall','GB',['cornwall','st ives','st mawes','falmouth','newquay','penzance','mawgan porth','porthleven','padstow','bude','fowey','looe','mevagissey','sennen'],50.27,-5.05,'Europe/London'],
+  ['Belgian Coast','BE',['knokke','heist','blankenberge','de panne','zeebrugge','oostende','ostend','middelkerke','koksijde','nieuwpoort','de haan','wenduine'],51.23,2.92,'Europe/Brussels'],
+  ['Gran Canaria','ES',['gran canaria','maspalomas','playa del inglés','playa del ingles'],27.92,-15.55,'Atlantic/Canary'],
+  ['Mammoth Mountain','US',['mammoth mountain','mammoth lakes'],37.63,-119.03,'America/Los_Angeles','California'],['Starbase','US',['starbase','boca chica'],25.99,-97.16,'America/Chicago','Texas'],
+  ['Monterey','US',['monterey'],36.60,-121.89,'America/Los_Angeles','California'],['Tofino','CA',['tofino'],49.15,-125.91,'America/Vancouver'],['Venice Beach','US',['venice beach'],33.99,-118.47,'America/Los_Angeles','California'],
+  ['Bellingham','US',['bellingham'],48.75,-122.48,'America/Los_Angeles','Washington'],['San Juan Islands','US',['friday harbor','orcas island','san juan island'],48.53,-123.02,'America/Los_Angeles','Washington'],
+  ['Port Angeles','US',['port angeles'],48.12,-123.43,'America/Los_Angeles','Washington'],['Chattanooga','US',['chattanooga'],35.05,-85.31,'America/New_York','Tennessee'],
+  ['Sea Isle City','US',['sea isle city'],39.15,-74.69,'America/New_York','New Jersey'],['Perdido Key','US',['perdido key'],30.29,-87.47,'America/Chicago','Florida'],
+  ['St Maarten','CB',['sint maarten','st maarten','st. maarten','saint martin','st martin','philipsburg','maho beach'],18.03,-63.05,'America/Lower_Princes'],
+  ['St. John, USVI','CB',['st. john','st john','cruz bay','coral bay'],18.33,-64.79,'America/St_Thomas'],['Curacao','CB',['curaçao','curacao'],12.17,-68.98,'America/Curacao'],
+  ['Cozumel','MX',['cozumel'],20.42,-86.92,'America/Cancun'],['Balneario Camboriu','BR',['balneário cambori','balneario cambori'],-26.99,-48.63,'America/Sao_Paulo'],
 ];
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityDefs = CITIES.map(([name, cc, terms, lat, lon, tz, st]) => ({ name, cc, lat, lon, tz, st, slug: slugify(name), re: new RegExp('\\b(' + terms.map(reEsc).join('|') + ')\\b', 'i') }));
 // Names that contain a city word but are somewhere else (Porto Moniz is Madeira, Piazza Venezia is Rome).
-const CITY_NOT = { split: /unije/i, tokyo: /kiso observatory/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning/i };
+const CITY_NOT = { split: /unije/i, chattanooga: /nashville to chattanooga/i, tokyo: /kiso observatory/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning/i };
 const cityOf = c => cityDefs.find(d => d.cc === c.country && d.re.test(c.name || '') && !(CITY_NOT[d.slug] && CITY_NOT[d.slug].test(c.name || ''))) || null;
 // Countries with a single time zone: lets a cam with no coordinates still show the right local time.
 const COUNTRY_TZ = { IE: 'Europe/Dublin', PT: 'Europe/Lisbon', GB: 'Europe/London', JP: 'Asia/Tokyo', IT: 'Europe/Rome', NL: 'Europe/Amsterdam', ES: 'Europe/Madrid', CH: 'Europe/Zurich', TH: 'Asia/Bangkok', NZ: 'Pacific/Auckland', FI: 'Europe/Helsinki', NO: 'Europe/Oslo', SE: 'Europe/Stockholm', IS: 'Atlantic/Reykjavik', AT: 'Europe/Vienna', DE: 'Europe/Berlin', FR: 'Europe/Paris', KR: 'Asia/Seoul', HK: 'Asia/Hong_Kong', TW: 'Asia/Taipei', SG: 'Asia/Singapore', IN: 'Asia/Kolkata', AE: 'Asia/Dubai', VN: 'Asia/Ho_Chi_Minh', PH: 'Asia/Manila', MY: 'Asia/Kuala_Lumpur', GR: 'Europe/Athens', TR: 'Europe/Istanbul', CZ: 'Europe/Prague', HU: 'Europe/Budapest', PL: 'Europe/Warsaw', DK: 'Europe/Copenhagen', BE: 'Europe/Brussels', IL: 'Asia/Jerusalem', ZA: 'Africa/Johannesburg', KE: 'Africa/Nairobi', EG: 'Africa/Cairo', MA: 'Africa/Casablanca', SI: 'Europe/Ljubljana', GT: 'America/Guatemala', NA: 'Africa/Windhoek', NI: 'America/Managua', CR: 'America/Costa_Rica', BG: 'Europe/Sofia', LI: 'Europe/Vaduz', AZ: 'Asia/Baku', LU: 'Europe/Luxembourg', BA: 'Europe/Sarajevo', CN: 'Asia/Shanghai', CO: 'America/Bogota', PE: 'America/Lima', CL: 'America/Santiago',
@@ -1596,7 +1613,7 @@ const ARTICLES = [
       { m: /toba.*otter|sea otter/i, cat: 'wildlife', why: 'Sea otters, paws and all. Exactly as good as that sounds.' },
       { m: /riffles|katmai|brooks falls/i, why: 'Brown-bear country in Alaska. In salmon season they line up at the falls to catch fish mid-leap.' },
       { m: /lyngen|tromso|aurora|northern light/i, why: 'Aimed at the Arctic sky in northern Norway. When the aurora is out, there is no better seat in the house.' },
-      { m: /penguin/i, why: 'A whole colony of penguins — waddling, swimming and squabbling — live.' },
+      { m: /moody gardens penguin/i, why: 'A whole colony of penguins — waddling, swimming and squabbling — live.' },
       { m: /\bshark\b/i, cat: 'wildlife', why: 'A tank full of sharks gliding past on a slow loop. Somehow more relaxing than it has any right to be.' },
       { m: /fruit feeder/i, why: 'A fruit feeder deep in a Panama cloud forest — toucans, tanagers and hummingbirds dropping in all day.' },
       { m: /cura.?ao/i, cat: 'wildlife', why: 'A Caribbean sea aquarium off Curaçao, reef fish drifting past the glass.' },
@@ -1614,9 +1631,9 @@ const ARTICLES = [
       { m: /maho beach st martin/i, why: 'Jets on the Caribbean’s shortest approach come in just metres over the sunbathers’ heads. You’ll flinch every single time.' },
       { m: /rolling venice|venice/i, cat: 'city', country: 'IT', why: 'Gondolas and water-taxis drifting along the canal, no crowds to shoulder through. The next best thing to standing on the bridge.' },
       { m: /tromso|troms|lyngen/i, why: 'Deep in the Norwegian aurora zone. When the sky is clear and the lights are out, this is a front-row seat to the northern lights.' },
-      { m: /kilauea/i, why: 'A live USGS feed into the caldera of an active Hawaiian volcano. Quiet for now tends not to stay that way.' },
+      { m: /kilauea summit - b1cam/i, why: 'A live USGS feed into the caldera of an active Hawaiian volcano. Quiet for now tends not to stay that way.' },
       { m: /big bear bald eagle nest/i, cat: 'wildlife', why: 'A bald-eagle pair on the nest in California. Slow TV at its finest — and once the chicks arrive, you won’t look away.' },
-      { m: /duval street|key west/i, cat: 'city', why: 'The end-of-the-road party street in the Florida Keys, where it always seems to be happy hour. Pure people-watching.' },
+      { m: /la trattoria duval street/i, cat: 'city', why: 'The end-of-the-road party street in the Florida Keys, where it always seems to be happy hour. Pure people-watching.' },
       { m: /coral city/i, why: 'A living coral reef streaming its fish traffic all day. Oddly calming — and you never know what will swim past next.' },
     ],
   },
@@ -1627,7 +1644,7 @@ const ARTICLES = [
     lede: 'Some of these are rumbling; a few are genuinely erupting as you read this. Live volcano cameras are the internet at its most humbling — nature doing its thing, no filter, no edit.',
     picks: [
       { m: /mount etna volcano/i, cat: 'volcano', why: 'Mount Etna, Sicily — Europe’s most active volcano, almost always doing something. Steam, glow, and now and then a proper show.' },
-      { m: /kilauea/i, why: 'Kilauea in Hawai’i, straight from the US Geological Survey. One of the most closely watched volcanoes on the planet.' },
+      { m: /kilauea summit - b1cam/i, why: 'Kilauea in Hawai’i, straight from the US Geological Survey. One of the most closely watched volcanoes on the planet.' },
       { m: /mayon/i, why: 'Mayon in the Philippines, famous for its near-perfect cone — and, when it stirs, for glowing lava at night.' },
       { m: /semeru/i, why: 'Semeru on Java, Indonesia — one of the country’s most restless peaks, often puffing ash high into the sky.' },
       { m: /fuego/i, why: 'Volcán de Fuego in Guatemala. “Fuego” means fire, and it earns the name with regular bursts.' },
@@ -1666,7 +1683,7 @@ const ARTICLES = [
     picks: [
       { m: /maho beach st martin/i, why: 'Maho Beach, St Martin — the one where the planes land right over your head. Sunbathing with a jet-engine soundtrack.' },
       { m: /venice beach/i, why: 'Venice Beach, Los Angeles — skaters, street performers and the Pacific. California people-watching at its best.' },
-      { m: /crystal bay|chaweng|lamai|samui/i, country: 'TH', why: 'A Thai island beach — palm trees, warm water and that unhurried pace. Instant armchair holiday.' },
+      { m: /crystal bay beach resort/i, country: 'TH', why: 'A Thai island beach — palm trees, warm water and that unhurried pace. Instant armchair holiday.' },
       { m: /galveston seawall|galveston/i, why: 'The Galveston seawall in Texas — a proper slice of the Gulf Coast, waves rolling in all day.' },
       { m: /deerfield|manhattan beach|jacksonville beach/i, cat: 'surf', why: 'A Florida surf break — handy for a wave check, and easy watching when the sets roll through.' },
     ],
@@ -1758,7 +1775,7 @@ const ARTICLES = [
       { m: /Mount Washburn/i, why: 'The view from Mount Washburn in Yellowstone.' },
       { m: /Denali National Park/i, why: 'Denali National Park in Alaska.' },
       { m: /Bryce Canyon/i, why: 'Bryce Canyon in Utah.' },
-      { m: /Halemaumau|Uekahuna/i, why: 'Halemaʻumaʻu crater at Kīlauea, in Hawaiʻi Volcanoes National Park.' },
+      { m: /kilauea summit - b1cam/i, why: 'Halemaʻumaʻu crater at Kīlauea, in Hawaiʻi Volcanoes National Park.' },
       { m: /Okaukuejo waterhole/i, why: 'The Okaukuejo waterhole in Etosha National Park, Namibia. It is floodlit after dark, when the animals come in to drink.' },
       { m: /Cradle Mountain/i, why: 'Cradle Mountain–Lake St Clair National Park in Tasmania.' },
       { m: /Two Medicine Lake/i, why: 'Two Medicine Lake and Sinopah Mountain in Glacier National Park.' },
@@ -1818,7 +1835,7 @@ const ARTICLES = [
       { m: /Napili Kai/i, why: 'Napili Bay on Maui, from a beach resort.' },
       { m: /Kauai Beach/i, why: 'A beach on Kauai, the Garden Isle.' },
       { m: /Kalapaki Beach/i, why: 'Kalapaki Beach on Kauai, with the lighthouse at Kukiʻi Point.' },
-      { m: /Halemaumau|Uekahuna|Kīlauea volcano/i, why: 'Kīlauea on the Big Island, one of the most active volcanoes on earth, watched by the US Geological Survey.' },
+      { m: /kīlauea volcano, hawaii/i, why: 'Kīlauea on the Big Island, one of the most active volcanoes on earth, watched by the US Geological Survey.' },
       { m: /Mauna Kea|MaunaKea/i, why: 'Mauna Kea, the mountain on the Big Island where the big telescopes are.' },
       { m: /Ala Moana/i, why: 'Ala Moana Beach Park in Honolulu.' },
       { m: /South Shore Surf/i, why: 'The south shore of Oahu, from the Waikiki Aquarium.' },

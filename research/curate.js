@@ -237,7 +237,8 @@ for (const c of pool) {
   take(c);
 }
 
-const slug = c => (c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'cam').slice(0, 40);
+// Accents are dropped before slugging so Fécamp makes fecamp, not f-camp (14 Dec 2026; existing ids are kept as they are).
+const slug = c => (c.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'cam').slice(0, 40);
 // A new id must not collide with any page the site already has (YouTube or not).
 let ALLPREV = []; try { ALLPREV = JSON.parse(fs.readFileSync('all-cams.json')); } catch (e) {}
 const taken = new Set([...Object.values(prevId), ...ALLPREV.map(c => c.id)]);
