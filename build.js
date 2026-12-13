@@ -135,7 +135,7 @@ const CITIES = [
   ['Atlantic City','US',['atlantic city'],39.36,-74.42,'America/New_York','New Jersey'],['Ocean City, NJ','US',['ocean city, nj','ocean city fishing club'],39.28,-74.57,'America/New_York','New Jersey'],
   ['Rehoboth Beach','US',['rehoboth'],38.72,-75.08,'America/New_York','Delaware'],['Hampton Beach','US',['hampton beach'],42.91,-70.81,'America/New_York','New Hampshire'],
   ['Salisbury Beach','US',['salisbury beach'],42.84,-70.82,'America/New_York','Massachusetts'],["Martha's Vineyard",'US',["martha's vineyard",'vineyard haven','edgartown','aquinnah','oak bluffs','menemsha','gomv.com'],41.40,-70.60,'America/New_York','Massachusetts'],
-  ['The Hamptons','US',['hamptons','hampton bays','sag harbor','east hampton','westhampton','southampton'],40.93,-72.30,'America/New_York','New York'],
+  ['The Hamptons','US',['hamptons','hampton bays','sag harbor','east hampton','westhampton','southampton','amagansett'],40.93,-72.30,'America/New_York','New York'],
   ['Outer Banks','US',['outer banks','kitty hawk','nags head','obx'],35.99,-75.65,'America/New_York','North Carolina'],['Wrightsville Beach','US',['wrightsville'],34.21,-77.80,'America/New_York','North Carolina'],
   ['Sunset Beach, NC','US',['sunset beach, nc'],33.88,-78.51,'America/New_York','North Carolina'],['Myrtle Beach','US',['myrtle beach'],33.69,-78.89,'America/New_York','South Carolina'],
   ['Surfside Beach, SC','US',['surfside beach, sc'],33.61,-78.97,'America/New_York','South Carolina'],
@@ -152,6 +152,11 @@ const CITIES = [
   ['Dorset','GB',['dorset','lulworth','chesil','poole','weymouth','lyme regis','bridport'],50.63,-2.30,'Europe/London'],['Pembrokeshire','GB',['pembrokeshire','tenby','skomer','saundersfoot','poppit'],51.75,-4.90,'Europe/London'],
   // 13 Dec 2026: towns whose cam operators are in the link outreach batch (each has 3 or more of their own cams)
   ['Leavenworth','US',['leavenworth'],47.60,-120.66,'America/Los_Angeles','Washington'],['Canmore','CA',['canmore'],51.09,-115.36,'America/Edmonton'],['Newburyport','US',['newburyport'],42.81,-70.87,'America/New_York','Massachusetts'],['Charlevoix','US',['charlevoix'],45.32,-85.26,'America/Detroit','Michigan'],
+  // 14 Dec 2026 overnight: new town pages from the grow11 cam hunt (appended last so no existing page loses a cam)
+  ['Cape Cod','US',['cape cod'],41.70,-70.30,'America/New_York','Massachusetts'],['Kennebunkport','US',['kennebunkport','kennebunk','cape porpoise'],43.36,-70.48,'America/New_York','Maine'],
+  ['Portsmouth, NH','US',['portsmouth, nh','portsmouth, new hampshire'],43.07,-70.76,'America/New_York','New Hampshire'],['York, Maine','US',['york beach','york, maine'],43.16,-70.62,'America/New_York','Maine'],
+  ['Bar Harbor','US',['bar harbor'],44.39,-68.20,'America/New_York','Maine'],['Montauk','US',['montauk'],41.04,-71.95,'America/New_York','New York'],['Lorain','US',['lorain'],41.46,-82.18,'America/New_York','Ohio'],
+  ['Boston','US',['boston'],42.36,-71.06,'America/New_York','Massachusetts'],['Portland, Maine','US',['portland, maine','portland head light'],43.66,-70.26,'America/New_York','Maine'],
 ];
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityDefs = CITIES.map(([name, cc, terms, lat, lon, tz, st]) => ({ name, cc, lat, lon, tz, st, slug: slugify(name), re: new RegExp('\\b(' + terms.map(reEsc).join('|') + ')\\b', 'i') }));

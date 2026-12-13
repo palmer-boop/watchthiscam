@@ -225,8 +225,11 @@ const prevId = {}; PREV.forEach(c => prevId[c.videoId] = c.id);
 const perChannel = {}, perBucket = {}, picked = [];
 const take = c => { const ch = c.channel || '?', bk = c.country + ':' + c.category; perChannel[ch] = (perChannel[ch]||0)+1; perBucket[bk] = (perBucket[bk]||0)+1; picked.push(c); };
 for (const c of pool) if (prevId[c.videoId]) take(c);
+// Hand-checked picks (overrides marked hand: 1, each one looked at in the player) come next, whatever the channel cap says.
+const hand = c => !!(OVERRIDES[c.videoId] && OVERRIDES[c.videoId].hand);
+for (const c of pool) if (!prevId[c.videoId] && hand(c)) take(c);
 for (const c of pool) {
-  if (prevId[c.videoId]) continue;
+  if (prevId[c.videoId] || hand(c)) continue;
   const ch = c.channel || '?', bk = c.country + ':' + c.category;
   if ((perChannel[ch]||0) >= (CHANNEL_CAP[ch] || CAP_CH)) continue;   // variety: not too many from one channel...
   if ((perBucket[bk]||0) >= CAP_BK) continue;                         // ...or of one kind in one country

@@ -3263,5 +3263,340 @@
  "T0oUufecXeE": {
   "name": "Deep Cove, North Vancouver",
   "category": "harbour"
+ },
+ "OjVFvL3uH9A": {
+  "note": "Cape Porpoise, Kennebunkport: inner harbor",
+  "name": "Cape Porpoise, Kennebunkport: inner harbor",
+  "country": "US",
+  "category": "harbour",
+  "state": "Maine",
+  "hand": 1
+ },
+ "xROnFN6dIZQ": {
+  "note": "Cape Porpoise, Kennebunkport: outer harbor pier",
+  "name": "Cape Porpoise, Kennebunkport: outer harbor pier",
+  "country": "US",
+  "category": "harbour",
+  "state": "Maine",
+  "hand": 1
+ },
+ "4HPzofohTuo": {
+  "note": "Cape Porpoise, Kennebunkport: view across the bay",
+  "name": "Cape Porpoise, Kennebunkport: view across the bay",
+  "country": "US",
+  "category": "harbour",
+  "state": "Maine",
+  "hand": 1
+ },
+ "u_Rui4z-f2A": {
+  "note": "Portsmouth, NH: Market Square",
+  "name": "Portsmouth, NH: Market Square",
+  "country": "US",
+  "category": "city",
+  "state": "New Hampshire",
+  "hand": 1
+ },
+ "BEG9zonwEQ4": {
+  "note": "Portsmouth, NH: tugboats on the Piscataqua River",
+  "name": "Portsmouth, NH: tugboats on the Piscataqua River",
+  "country": "US",
+  "category": "harbour",
+  "state": "New Hampshire",
+  "hand": 1
+ },
+ "JhzmoVE_Xag": {
+  "note": "York Beach, Maine: Anchorage Inn, north view",
+  "name": "York Beach, Maine: Anchorage Inn, north view",
+  "country": "US",
+  "category": "beach",
+  "state": "Maine",
+  "hand": 1
+ },
+ "V5ZGle1_tAI": {
+  "note": "York Beach, Maine: Anchorage Inn, south view",
+  "name": "York Beach, Maine: Anchorage Inn, south view",
+  "country": "US",
+  "category": "beach",
+  "state": "Maine",
+  "hand": 1
+ },
+ "D7s3iWgA6so": {
+  "note": "York, Maine: Long Sands Beach and Nubble Light",
+  "name": "York, Maine: Long Sands Beach and Nubble Light",
+  "country": "US",
+  "category": "beach",
+  "state": "Maine",
+  "hand": 1
+ },
+ "qgQZF8leh0U": {
+  "note": "Bar Harbor, Maine: Shore Path, east view",
+  "name": "Bar Harbor, Maine: Shore Path, east view",
+  "country": "US",
+  "category": "harbour",
+  "state": "Maine",
+  "hand": 1
+ },
+ "G2muZjynPq8": {
+  "note": "Montauk: Gin Beach and the inlet",
+  "name": "Montauk: Gin Beach and the inlet",
+  "country": "US",
+  "category": "beach",
+  "state": "New York",
+  "hand": 1
+ },
+ "syUwhlkKI5Y": {
+  "note": "Montauk: West Lake beach and the inlet",
+  "name": "Montauk: West Lake beach and the inlet",
+  "country": "US",
+  "category": "beach",
+  "state": "New York",
+  "hand": 1
+ },
+ "RQvL67g8ry4": {
+  "note": "Montauk: Downtown Circle",
+  "name": "Montauk: Downtown Circle",
+  "country": "US",
+  "category": "city",
+  "state": "New York",
+  "hand": 1
+ },
+ "jE1_s-QzUfc": {
+  "note": "Amagansett: Atlantic Avenue Beach",
+  "name": "Amagansett: Atlantic Avenue Beach",
+  "country": "US",
+  "category": "beach",
+  "state": "New York",
+  "hand": 1
+ },
+ "Reih0grPrWM": {
+  "note": "East Hampton: Main Street",
+  "name": "East Hampton: Main Street",
+  "country": "US",
+  "category": "city",
+  "state": "New York",
+  "hand": 1
+ },
+ "0sM2dP_O55o": {
+  "note": "East Hampton: Newtown Lane",
+  "name": "East Hampton: Newtown Lane",
+  "country": "US",
+  "category": "city",
+  "state": "New York",
+  "hand": 1
+ },
+ "OgLPkaf2FRA": {
+  "note": "East Hampton: Main Beach",
+  "name": "East Hampton: Main Beach",
+  "country": "US",
+  "category": "beach",
+  "state": "New York",
+  "hand": 1
+ },
+ "E8fp7TDgQUk": {
+  "note": "East Hampton: Main Beach surf and weather",
+  "name": "East Hampton: Main Beach surf and weather",
+  "country": "US",
+  "category": "surf",
+  "state": "New York",
+  "hand": 1
+ },
+ "KVFxVAMpfJM": {
+  "note": "West Barnstable, Cape Cod: train station, north",
+  "name": "West Barnstable, Cape Cod: train station, north",
+  "country": "US",
+  "category": "transport",
+  "state": "Massachusetts",
+  "hand": 1
+ },
+ "XP-tZ-yWGs8": {
+  "note": "West Barnstable, Cape Cod: train station, south",
+  "name": "West Barnstable, Cape Cod: train station, south",
+  "country": "US",
+  "category": "transport",
+  "state": "Massachusetts",
+  "hand": 1
+ },
+ "Yy-Eo5NMkVE": {
+  "note": "Provincetown, Cape Cod: whale watch pier",
+  "name": "Provincetown, Cape Cod: whale watch pier",
+  "country": "US",
+  "category": "harbour",
+  "state": "Massachusetts",
+  "hand": 1
+ },
+ "KfELrHrocmQ": {
+  "note": "Chatham, Cape Cod: fish pier",
+  "name": "Chatham, Cape Cod: fish pier",
+  "country": "US",
+  "category": "harbour",
+  "state": "Massachusetts",
+  "hand": 1
+ },
+ "REpNAzupM9Y": {
+  "note": "Harwich Port, Cape Cod: Winstead Inn beach",
+  "name": "Harwich Port, Cape Cod: Winstead Inn beach",
+  "country": "US",
+  "category": "beach",
+  "state": "Massachusetts",
+  "hand": 1
+ },
+ "XTlwxO5bCUA": {
+  "note": "Falmouth Heights Beach, Cape Cod",
+  "name": "Falmouth Heights Beach, Cape Cod",
+  "country": "US",
+  "category": "beach",
+  "state": "Massachusetts",
+  "hand": 1
+ },
+ "vDjvX3GlRXM": {
+  "note": "Lorain, Ohio: lighthouse and Lake Erie",
+  "name": "Lorain, Ohio: lighthouse and Lake Erie",
+  "country": "US",
+  "category": "harbour",
+  "state": "Ohio",
+  "hand": 1
+ },
+ "HERP-WFHLCM": {
+  "note": "Effingham, New Hampshire: view from the town hall",
+  "name": "Effingham, New Hampshire: view from the town hall",
+  "country": "US",
+  "category": "nature",
+  "state": "New Hampshire",
+  "hand": 1
+ },
+ "9Ah3utsQXkQ": {
+  "note": "King Pine ski area, New Hampshire: base cam",
+  "name": "King Pine ski area, New Hampshire: base cam",
+  "country": "US",
+  "category": "ski",
+  "state": "New Hampshire",
+  "hand": 1
+ },
+ "djeIw7J94kY": {
+  "note": "Big Wood Lake, Jackman, Maine",
+  "name": "Big Wood Lake, Jackman, Maine",
+  "country": "US",
+  "category": "nature",
+  "state": "Maine",
+  "hand": 1
+ },
+ "f5D4lPET76s": {
+  "note": "Turners Falls airport, Massachusetts",
+  "name": "Turners Falls airport, Massachusetts",
+  "country": "US",
+  "category": "transport",
+  "state": "Massachusetts",
+  "hand": 1
+ },
+ "JHEmvHrNfJg": {
+  "note": "Westfield, Massachusetts: Park Square",
+  "name": "Westfield, Massachusetts: Park Square",
+  "country": "US",
+  "category": "city",
+  "state": "Massachusetts",
+  "hand": 1
+ },
+ "wJTwuekiCr0": {
+  "note": "Brockville: Blockhouse Island on the St. Lawrence",
+  "name": "Brockville: Blockhouse Island on the St. Lawrence",
+  "country": "CA",
+  "category": "harbour",
+  "hand": 1
+ },
+ "3NjeXF2dvBM": {
+  "note": "Falmouth, Maine: Town Landing",
+  "name": "Falmouth, Maine: Town Landing",
+  "country": "US",
+  "category": "harbour",
+  "state": "Maine",
+  "hand": 1
+ },
+ "CNjJze-S_R4": {
+  "note": "Higgins Beach, Scarborough, Maine",
+  "name": "Higgins Beach, Scarborough, Maine",
+  "country": "US",
+  "category": "beach",
+  "state": "Maine",
+  "hand": 1
+ },
+ "5Vf5cSVHtQA": {
+  "note": "Jubilee Yacht Club, Beverly: dockside south",
+  "name": "Jubilee Yacht Club, Beverly: dockside south",
+  "country": "US",
+  "category": "harbour",
+  "state": "Massachusetts",
+  "hand": 1
+ },
+ "AspLvGaVG-4": {
+  "note": "Essex, Montana: trains at the Izaak Walton Inn",
+  "name": "Essex, Montana: trains at the Izaak Walton Inn",
+  "country": "US",
+  "category": "transport",
+  "state": "Montana",
+  "hand": 1
+ },
+ "0UUAkSN_cIA": {
+  "note": "Salem, Massachusetts: Essex Street",
+  "name": "Salem, Massachusetts: Essex Street",
+  "country": "US",
+  "category": "city",
+  "state": "Massachusetts",
+  "hand": 1
+ },
+ "CyA5V1gFVTY": {
+  "note": "Appledore Island, Isles of Shoals",
+  "name": "Appledore Island, Isles of Shoals",
+  "country": "US",
+  "category": "nature",
+  "state": "Maine",
+  "hand": 1
+ },
+ "N5Mb2bjYwZo": {
+  "note": "Philipsburg, Sint Maarten: Great Bay boardwalk",
+  "name": "Philipsburg, Sint Maarten: Great Bay boardwalk",
+  "country": "CB",
+  "category": "beach",
+  "hand": 1
+ },
+ "gRdT0HnAd4I": {
+  "note": "Ústí nad Orlicí: trains at the station",
+  "name": "Ústí nad Orlicí: trains at the station",
+  "country": "CZ",
+  "category": "transport",
+  "hand": 1
+ },
+ "v9NWddwu8rw": {
+  "note": "Rockport, Maine: the harbor",
+  "name": "Rockport, Maine: the harbor",
+  "country": "US",
+  "category": "harbour",
+  "state": "Maine",
+  "hand": 1
+ },
+ "fWCn2TOopUM": {
+  "note": "Chester, Massachusetts: railway station",
+  "name": "Chester, Massachusetts: railway station",
+  "country": "US",
+  "category": "transport",
+  "state": "Massachusetts",
+  "hand": 1
+ },
+ "3LOrwRt-KnA": {
+  "name": "Boston: Zakim Bridge from the Museum of Science"
+ },
+ "BBlaNNmUJy8": {
+  "name": "Boston skyline from the Museum of Science"
+ },
+ "3I_cIS24AfY": {
+  "name": "Boston Harbor, from the Hyatt Regency"
+ },
+ "wPCrbAjyl6U": {
+  "name": "Boston Common"
+ },
+ "Qoe4x5Z7P08": {
+  "name": "Bar Harbor, Maine: Shore Path, west view"
+ },
+ "1MVB3fgg7kg": {
+  "name": "Lorain, Ohio: the port and Lake Erie"
  }
 }
