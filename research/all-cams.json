@@ -2597,18 +2597,6 @@
   "source": "https://www.youtube.com/watch?v=s869fYS-TGY"
  },
  {
-  "id": "leavenworth-washington-from-the-rhein-ha",
-  "name": "Leavenworth Washington from The Rhein Haus",
-  "country": "US",
-  "state": "Washington",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "yHH8EWIR01Y",
-  "channel": "Visit Leavenworth",
-  "watching": "14 watching",
-  "source": "https://www.youtube.com/watch?v=yHH8EWIR01Y"
- },
- {
   "id": "puppy-playroom-at-warrior-canine-connect",
   "name": "Puppy Playroom at Warrior Canine Connection",
   "country": "US",
@@ -4164,7 +4152,7 @@
  },
  {
   "id": "ha-ling-peak-from-the-drake-pub-and-inn",
-  "name": "Ha Ling Peak from the Drake Pub and Inn",
+  "name": "Ha Ling Peak from the Drake Pub and Inn, Canmore",
   "country": "CA",
   "category": "bar",
   "type": "youtube",
@@ -4175,7 +4163,7 @@
  },
  {
   "id": "main-street-canmore-alberta",
-  "name": "Main Street , Canmore, Alberta",
+  "name": "Main Street, Canmore, Alberta",
   "country": "CA",
   "category": "city",
   "type": "youtube",
@@ -4766,7 +4754,7 @@
  },
  {
   "id": "vilano-pier",
-  "name": "Vilano Pier",
+  "name": "Vilano Beach Pier, St. Augustine",
   "country": "US",
   "state": "Florida",
   "category": "beach",
@@ -4778,8 +4766,9 @@
  },
  {
   "id": "castillo-de-san-marcos-fort",
-  "name": "Castillo de San Marcos Fort",
-  "country": "IT",
+  "name": "St. Augustine: Castillo de San Marcos fort",
+  "country": "US",
+  "state": "Florida",
   "category": "other",
   "type": "youtube",
   "videoId": "FyGb2TZB344",
@@ -8157,7 +8146,7 @@
  },
  {
   "id": "market-square-west",
-  "name": "Market Square West",
+  "name": "Newburyport: Market Square West",
   "country": "US",
   "state": "Massachusetts",
   "category": "city",
@@ -8169,7 +8158,7 @@
  },
  {
   "id": "inn-street-south",
-  "name": "Inn Street South",
+  "name": "Newburyport: Inn Street South",
   "country": "US",
   "state": "Massachusetts",
   "category": "city",
@@ -8181,8 +8170,9 @@
  },
  {
   "id": "state-street-south-newburyport",
-  "name": "State Street South - Newburyport",
+  "name": "Newburyport: State Street South",
   "country": "US",
+  "state": "Massachusetts",
   "category": "city",
   "type": "youtube",
   "videoId": "WkjZg22TBfQ",
@@ -9900,6 +9890,7 @@
   "id": "heron-point",
   "name": "Heron Point",
   "country": "US",
+  "state": "South Carolina",
   "category": "wildlife",
   "type": "youtube",
   "videoId": "69T6gRN5vAk",
