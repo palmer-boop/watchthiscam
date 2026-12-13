@@ -520,6 +520,7 @@ ${hubStates.length >= 4 ? `<div class="section-head"><h2>USA by state</h2></div>
 <div class="guidegrid">
 <a class="guidecard" href="/live/warmest.html"><b>The warmest cams in the world right now</b><span>Ranked by live temperature</span></a>
 <a class="guidecard" href="/live/coldest.html"><b>The coldest cams in the world right now</b><span>Ranked by live temperature</span></a>
+<a class="guidecard" href="/live/snowing.html"><b>Where is it snowing right now?</b><span>Live cams with snow falling</span></a>
 <a class="guidecard" href="/live/northern-lights.html"><b>Northern lights tonight</b><span>Live aurora forecast + cams in the dark</span></a>
 <a class="guidecard" href="/live/earthquakes.html"><b>Earthquakes this week</b><span>Live map + the nearest cams</span></a>
 <a class="guidecard" href="/new.html"><b>Newest cams</b><span>Just added</span></a>
@@ -1222,6 +1223,9 @@ const LIVE_PAGES = [
   { slug: 'coldest', mode: 'cold', nav: 'Coldest cams right now', sub: 'Who is freezing', title: 'The coldest live cams in the world right now', metaTitle: 'Coldest places right now — live webcams | Watch This Cam',
     desc: 'The coldest live webcam locations in the world right now, ranked by the current temperature. Click through and watch the snow and ice live.',
     intro: 'Where is it properly cold right now? We check the temperature at our camera locations around the world and rank them, coldest first. Click any one to watch it live.' },
+  { slug: 'snowing', mode: 'snow', nav: 'Where it is snowing now', sub: 'Live snow, heaviest first', title: 'Is it snowing right now? Live cams where snow is falling', metaTitle: 'Where is it snowing right now? Live snow webcams | Watch This Cam',
+    desc: 'Live webcams where snow is falling right now, heaviest first. We check the current weather at our camera locations around the world every time you load the page.',
+    intro: 'Want to watch it snow? We check the current weather at our camera locations around the world and list every one where snow is falling right now, heaviest first. Click any one to watch it live.' },
 ];
 const liveNav = cur => `<nav class="linkrow" style="margin:0 0 18px">${[...LIVE_PAGES.map(l => [l.slug, l.nav]), ['northern-lights', 'Northern lights tonight'], ['earthquakes', 'Earthquakes this week']].filter(x => x[0] !== cur).map(x => `<a href="/live/${x[0]}.html">${x[1]}</a>`).join('')}<a href="/new.html">Newest cams</a></nav>`;
 const liveLd = (title, desc, p) => [
@@ -1236,9 +1240,9 @@ for (const l of LIVE_PAGES) {
 <main class="wrap article">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/live/">Right now</a> › ${esc(l.nav)}</nav>
 <div class="hubhead"><h1>${esc(l.title)}</h1><p class="lede">${esc(l.intro)}</p></div>
-<div class="bignum"><b id="big">…</b><span id="bigtxt">Checking the temperature at ${nowPts.length} camera locations…</span></div>
+<div class="bignum"><b id="big">…</b><span id="bigtxt">Checking the ${l.mode === 'snow' ? 'weather' : 'temperature'} at ${nowPts.length} camera locations…</span></div>
 <div class="rank" id="rank"></div>
-<p class="note"><span id="stamp"></span> We check one camera location in each part of the world we cover (${nowPts.length} in all), so this is the ${l.mode === 'warm' ? 'warmest' : 'coldest'} of our cams, not of every place on earth. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>.</p>
+<p class="note"><span id="stamp"></span> We check one camera location in each part of the world we cover (${nowPts.length} in all), so this ${l.mode === 'snow' ? 'covers our cams, not every place on earth. The weather is from the nearest forecast point, so the picture on a cam can differ a little' : 'is the ' + (l.mode === 'warm' ? 'warmest' : 'coldest') + ' of our cams, not of every place on earth'}. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>.</p>
 ${liveNav(l.slug)}
 </main>
 <script src="/nowpts.js"></script><script src="/live.js"></script>` + footer);
@@ -1765,6 +1769,60 @@ const ARTICLES = [
     ],
   },
   {
+    slug: 'uk-live-cams', title: 'The UK, live: London, the coast and the Highlands',
+    metaTitle: 'Live UK webcams — London, Loch Ness, Cornwall and the Highlands | Watch This Cam',
+    desc: 'Live webcams from around the UK: Tower Bridge and Westminster, Edinburgh, Loch Ness, harbours in Cornwall, Dorset and Wales, seal and seabird colonies, and a steam railway.',
+    lede: 'From Tower Bridge to a harbour in the Outer Hebrides, these are the UK cams worth leaving open. Many are run by the council, hotel, railway or wildlife charity you are looking at.',
+    picks: [
+      { id: 'tower-bridge-from-the-harpy-houseboat', why: 'Tower Bridge on the Thames, from a houseboat moored nearby. Watch for the bridge lifting to let a tall boat through.' },
+      { id: 'london-south-parliament-square-westminst', why: 'Parliament Square in Westminster, with Westminster Hall behind it.' },
+      { id: 'london-trafalgar-square', why: 'Trafalgar Square in the middle of London.' },
+      { id: 'scotland-edinburgh-uk-arthur-s-seat-sali', why: 'Arthur’s Seat and Salisbury Crags, the old volcano that sits in the middle of Edinburgh.' },
+      { id: 'loch-ness-scotland', why: 'Loch Ness in the Highlands. Keep an eye on the water.' },
+      { id: 'fort-william-scotland-loch-linnhe-west-e', why: 'Fort William on Loch Linnhe, the town at the foot of Ben Nevis.' },
+      { id: 'stornoway-harbour-hebridean', why: 'Stornoway harbour on the Isle of Lewis, in the Outer Hebrides.' },
+      { id: 'port-isaac', why: 'Port Isaac in north Cornwall, the fishing village that plays Portwenn in Doc Martin, from the Old School Hotel.' },
+      { id: 'lyme-regis-harbour', why: 'Lyme Regis harbour on the Jurassic Coast, from Dorset Council’s camera.' },
+      { id: 'whitby', why: 'Whitby on the North Yorkshire coast.' },
+      { id: 'tenby-harbour-wales', why: 'Tenby harbour in Pembrokeshire.' },
+      { id: 'grey-seal-colony-blakeney-point-norfolk', why: 'The National Trust’s camera on the grey seal colony at Blakeney Point in Norfolk. The pups are born here in winter, roughly November to January.' },
+      { id: 'bass-rock-360', why: 'Bass Rock in the Firth of Forth, one of the biggest gannet colonies in the world, from the Scottish Seabird Centre. Busiest in spring and summer.' },
+      { id: 'puffin-colony-skomer-island', why: 'Skomer Island off Pembrokeshire, from the local Wildlife Trust. The puffins are ashore from about April to July; the rest of the year it is a wild island view.' },
+      { id: 'bridgnorth-station-on-the-severn-valley-', why: 'Bridgnorth station on the Severn Valley Railway, a heritage steam line in Shropshire.' },
+      { id: 'low-wood-bay-resort-spa-lake-windermere-', why: 'Lake Windermere in the Lake District, from a hotel on the shore.' },
+      { id: 'badgers-at-badger-wood-peak-district', why: 'Badgers in the Peak District. They come out after dark.' },
+      { id: 'belfast-lough', why: 'Belfast Lough in Northern Ireland.' },
+      { id: 'northumberland-aurora', why: 'A camera in Northumberland pointed north for the northern lights. Northumberland has some of the darkest skies in England.' },
+    ],
+  },
+  {
+    slug: 'canada-live-cams', title: 'Canada, live: the Rockies, Niagara and the Pacific coast',
+    metaTitle: 'Live Canada webcams — Banff, Niagara Falls, Whistler and Tofino | Watch This Cam',
+    desc: 'Live webcams from across Canada: Niagara Falls, the CN Tower, Banff and Canmore in the Rockies, Whistler, Tofino’s storm beaches, Quebec City and the polar bear coast at Churchill.',
+    lede: 'Canada is big, so these cams cover a lot of ground: the Rockies, the Pacific surf, the Great Lakes and the edge of the Arctic. Most are run by the town, park, hotel or ski hill you are looking at.',
+    picks: [
+      { id: 'niagara-falls-3', why: 'Niagara Falls, on the border between Ontario and New York.' },
+      { id: 'toronto-cn-tower-and-the-gardiner-expres', why: 'The CN Tower in Toronto, with the Gardiner Expressway below it.' },
+      { id: 'banff-centre-spray-valley', why: 'Banff in the Rockies, looking over the Spray Valley from the Banff Centre.' },
+      { id: 'ha-ling-peak-from-the-drake-pub-and-inn', why: 'Ha Ling Peak above Canmore, from the Drake Pub and Inn.' },
+      { id: 'main-street-canmore-alberta', why: 'Main Street in Canmore, the mountain town just outside Banff National Park.' },
+      { id: 'banff-sunshine-village-standish-and-stra', why: 'Banff Sunshine Village ski area, from the resort’s own camera.' },
+      { id: 'whistler-olympic-plaza', why: 'Whistler Olympic Plaza, built for the 2010 Winter Olympics.' },
+      { id: 'lions-chair', why: 'Cypress Mountain on Vancouver’s North Shore, from the Lions chair.' },
+      { id: 'wickaninnish-inn-north-chesterman-beach-', why: 'North Chesterman Beach in Tofino, from the Wickaninnish Inn. Winter is storm-watching season on this coast.' },
+      { id: 'deep-cove-vancouver-canada', why: 'Deep Cove, a small inlet village in North Vancouver.' },
+      { id: 'ross-bay-victoria-bc', why: 'Ross Bay in Victoria, on Vancouver Island.' },
+      { id: 'port-of-qu-bec', why: 'The Port of Québec on the St Lawrence, from the port’s own camera.' },
+      { id: 'confederation-bridge', why: 'Confederation Bridge, the 12.9 km bridge between New Brunswick and Prince Edward Island.' },
+      { id: 'algonquin-park', why: 'Algonquin Park in Ontario, from the Friends of Algonquin Park.' },
+      { id: 'cape-east-camera-churchill-wapusk-nation', why: 'The Hudson Bay coast near Churchill, Manitoba: polar bear country. The bears gather here in October and November while they wait for the sea ice.' },
+      { id: 'bison-watering-hole-grasslands-national-', why: 'Plains bison at a watering hole in Grasslands National Park, Saskatchewan.' },
+      { id: 'sea-otter', why: 'Sea otters at the Vancouver Aquarium.' },
+      { id: 'tinykittens-hq-kitten-room', why: 'TinyKittens, a cat rescue in British Columbia, and its kitten room.' },
+      { id: 'moosehide-north-west-yukon-river-campgro', why: 'The Yukon River near Dawson City, in the Yukon.' },
+    ],
+  },
+  {
     slug: 'cruise-ship-live-cams', keepOrder: true, title: 'Cruise ship cams: the view from the bridge',
     metaTitle: 'Live cruise ship webcams — bridge cams from Princess and Norwegian | Watch This Cam',
     desc: 'Live bridge cams from Princess and Norwegian cruise ships, plus the ports they sail from. See where a ship is and what the weather is doing right now.',
@@ -1793,6 +1851,8 @@ const GUIDE_TRIPS = {
   'new-years-eve-live-cams': [['Sydney', ['country:AU']], ['New York', ['city:new-york', 'state:new-york']], ['Madeira', ['city:madeira', 'country:PT']], ['Reykjavik', ['country:IS']]],
   'live-ski-resort-cams': [['Zermatt', ['city:zermatt', 'country:CH']], ['Lake Tahoe', ['state:california']], ['Niseko', ['country:JP']], ['Levi', ['country:FI']]],
   'northern-lights-live-cams': [['Tromso', ['city:tromso', 'country:NO']], ['Rovaniemi', ['country:FI']], ['Reykjavik', ['country:IS']]],
+  'uk-live-cams': [['London', ['country:GB']], ['Edinburgh', ['country:GB']], ['Cornwall', ['country:GB']]],
+  'canada-live-cams': [['Banff', ['country:CA']], ['Whistler', ['country:CA']], ['Niagara Falls', ['country:CA']]],
 };
 const guideTrips = slug => { const t = GUIDE_TRIPS[slug]; if (!t || !AFF.on) return ''; const credit = '<p class="credit">If you book through these links we may earn a small commission. It costs you nothing extra.</p>';
   return `<div class="section-head"><h2>Planning to go?</h2></div>\n${t.map(([n]) => `<a class="triplink" rel="sponsored nofollow noopener" target="_blank" href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(TRIP_SEARCH[n] || n)}&aid=${AFF.booking}&label=watchthiscam">Places to stay in ${esc(n)} <span>Booking.com →</span></a>\n<a class="triplink" rel="sponsored nofollow noopener" target="_blank" href="https://www.getyourguide.com/s/?q=${encodeURIComponent(n)}&partner_id=${AFF.gyg}&cmp=watchthiscam">Things to do in ${esc(n)} <span>GetYourGuide →</span></a>`).join('\n')}\n${credit}`; };

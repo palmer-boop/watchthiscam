@@ -38,6 +38,36 @@ if(mode==='warm'||mode==='cold'){(function(){
   paint();});
 })();}
 
+// ---- Where it is snowing right now (WMO weather codes 71-77 snow, 85-86 snow showers) ----
+if(mode==='snow'){(function(){
+ var P=window.NOWPTS||[],key='wtc_snow1',c=null;
+ var W={71:[1,'Light snow'],73:[2,'Snowing'],75:[3,'Heavy snow'],77:[1,'Snow grains'],85:[1,'Snow showers'],86:[3,'Heavy snow showers']};
+ function paint(){
+  var a=[],cold=[];for(var i=0;i<P.length;i++){if(c.w[i]!=null&&W[c.w[i]])a.push({p:P[i],w:W[c.w[i]],t:c.t[i]});else if(c.t[i]!=null)cold.push({p:P[i],t:c.t[i]});}
+  if(!a.length&&!cold.length){$('rank').innerHTML='<p class="note">The weather service did not answer just now. Try again in a minute.</p>';return;}
+  a.sort(function(x,y){return y.w[0]-x.w[0]||x.t-y.t;});
+  if(a.length){
+   $('rank').innerHTML=a.slice(0,40).map(function(o,i){return row(i+1,'/cam/'+o.p[0]+'.html',o.p[3],o.p[1],o.p[2],o.w[1],o.t!=null?Math.round(o.t)+'°C / '+Math.round(o.t*9/5+32)+'°F':'');}).join('');
+   $('big').textContent=a.length;
+   $('bigtxt').innerHTML='of the '+P.length+' cam locations we checked '+(a.length===1?'has':'have')+' snow falling right now. Heaviest first: <a href="/cam/'+a[0].p[0]+'.html">'+esc(a[0].p[1])+'</a>.';
+  }else{
+   cold.sort(function(x,y){return x.t-y.t;});
+   $('rank').innerHTML='<p class="note">No snow is falling at any of our camera locations right now. These are the coldest instead:</p>'+cold.slice(0,15).map(function(o,i){return row(i+1,'/cam/'+o.p[0]+'.html',o.p[3],o.p[1],o.p[2],Math.round(o.t)+'°C',Math.round(o.t*9/5+32)+'°F');}).join('');
+   $('big').textContent='0';$('bigtxt').textContent='of our camera locations have snow falling right now.';
+  }
+  $('stamp').textContent='Checked at '+clock(new Date(c.at))+' your time. Reload for the latest.';
+ }
+ try{c=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
+ if(c&&c.n===P.length&&Date.now()-c.at<900000){paint();return;}
+ var w=new Array(P.length),t=new Array(P.length),jobs=[],sz=80;
+ for(var s=0;s<P.length;s+=sz)(function(s){var part=P.slice(s,s+sz);
+  jobs.push(fetch('https://api.open-meteo.com/v1/forecast?latitude='+part.map(function(p){return p[4];}).join(',')+'&longitude='+part.map(function(p){return p[5];}).join(',')+'&current=temperature_2m,weather_code')
+   .then(function(r){return r.json();}).then(function(j){var arr=Array.isArray(j)?j:[j];arr.forEach(function(o,i){if(o&&o.current){w[s+i]=o.current.weather_code;t[s+i]=o.current.temperature_2m;}});}).catch(function(){}));})(s);
+ Promise.all(jobs).then(function(){c={at:Date.now(),n:P.length,w:w,t:t};
+  if(t.some(function(x){return x!=null;})){try{sessionStorage.setItem(key,JSON.stringify(c))}catch(e){}}
+  paint();});
+})();}
+
 // ---- Northern lights tonight ----
 if(mode==='aurora'){(function(){
  var KP=[[0,'Quiet','The aurora is faint and stays in the far north.'],[3,'Unsettled','A decent night in the far north if the sky is clear.'],[4,'Active','Good odds across the aurora zone tonight.'],

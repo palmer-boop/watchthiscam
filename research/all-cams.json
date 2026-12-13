@@ -3274,7 +3274,8 @@
  {
   "id": "buffalo-toronto-public-media-roof",
   "name": "Buffalo Toronto Public Media Roof",
-  "country": "CA",
+  "country": "US",
+  "state": "New York",
   "category": "bar",
   "type": "youtube",
   "videoId": "Mb5uJu-64UA",
@@ -8178,7 +8179,8 @@
  {
   "id": "parking-lot-brighton-ski-resort",
   "name": "Parking Lot - Brighton Ski Resort",
-  "country": "GB",
+  "country": "US",
+  "state": "Utah",
   "category": "ski",
   "type": "youtube",
   "videoId": "4a-3iEM7bHk",
@@ -8718,7 +8720,7 @@
  {
   "id": "girona-centre",
   "name": "Girona Centre",
-  "country": "GB",
+  "country": "ES",
   "category": "transport",
   "type": "youtube",
   "videoId": "JlIfIsRpjys",
@@ -9352,7 +9354,8 @@
  {
   "id": "portland-head-light-view-of-casco-bay",
   "name": "Portland Head Light - View of Casco Bay",
-  "country": "GB",
+  "country": "US",
+  "state": "Maine",
   "category": "beach",
   "type": "youtube",
   "videoId": "rArvNLNmhOo",
@@ -12425,7 +12428,7 @@
  {
   "id": "railcam-savona",
   "name": "RailCam Savona",
-  "country": "GB",
+  "country": "IT",
   "category": "transport",
   "type": "youtube",
   "videoId": "f-wk15eTt3M",
