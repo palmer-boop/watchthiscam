@@ -2388,7 +2388,8 @@
  },
  "Jv_2vPCbZUo": {
   "note": "koh-samui-thailand (was coded AU)",
-  "country": "TH"
+  "country": "TH",
+  "name": "Koh Samui: Bondi Aussie Bar, Chaweng"
  },
  "JlIfIsRpjys": {
   "country": "ES",
@@ -5321,5 +5322,30 @@
  "zeIuLrefeSA": {
   "note": "Luzna u Rakovnika, Czech Republic: keep CZ (SlowTV has more than 4 cams, so the channel-country fallback no longer applies)",
   "country": "CZ"
+ },
+ "DwKCna1mumk": {
+  "name": "Koh Samui: Hush Bar, Chaweng"
+ },
+ "UemFRPrl1hk": {
+  "name": "Bangkok: Sukhumvit Soi 11 from El Gaucho"
+ },
+ "Fw9hgttWzIg": {
+  "name": "Koh Samui: Crystal Bay Beach Resort, Lamai"
+ },
+ "3N3ZwIB_X4Y": {
+  "name": "Koh Samui: Crystal Bay Yacht Club, Lamai"
+ },
+ "Tpj0cmMVOd0": {
+  "name": "Koh Samui: Baobab, Lamai beach"
+ },
+ "Ly-1wKKtO9E": {
+  "name": "Koh Samui: Villa Tao, Lamai"
+ },
+ "SsyiWrkUjy4": {
+  "name": "Bremen: the market square, town hall and Roland"
+ },
+ "tS2PHJmvJzo": {
+  "note": "LabPadre rover cam at Starbase, Texas (the channel also runs Florida cams, so the description named Florida first)",
+  "state": "Texas"
  }
 }
