@@ -204,6 +204,9 @@ const CITIES = [
   ['Cozumel','MX',['cozumel'],20.42,-86.92,'America/Cancun'],['Balneario Camboriu','BR',['balneário cambori','balneario cambori'],-26.99,-48.63,'America/Sao_Paulo'],
   // 14 Dec 2026 overnight, batch 5
   ['Amakusa','JP',['amakusa'],32.46,130.19,'Asia/Tokyo'],['Port Lincoln','AU',['port lincoln'],-34.72,135.86,'Australia/Adelaide'],['June Mountain','US',['june mountain'],37.77,-119.08,'America/Los_Angeles','California'],
+  // 14 Dec 2026 overnight, batch 5b
+  ['Fukuoka','JP',['fukuoka','hakata','nakasu'],33.59,130.40,'Asia/Tokyo'],['Nagoya','JP',['nagoya','centrair'],35.17,136.91,'Asia/Tokyo'],['Zushi','JP',['zushi'],35.29,139.58,'Asia/Tokyo'],['Nikko','JP',['nikko'],36.75,139.60,'Asia/Tokyo'],['Mount Fuji','JP',['fuji','kawaguchiko','yamanakako'],35.36,138.73,'Asia/Tokyo'],
+  ['Mount Buller','AU',['mt buller','mount buller'],-37.15,146.44,'Australia/Melbourne'],['Busselton','AU',['busselton'],-33.65,115.35,'Australia/Perth'],['Broome','AU',['broome'],-17.96,122.24,'Australia/Perth'],
 ];
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityDefs = CITIES.map(([name, cc, terms, lat, lon, tz, st]) => ({ name, cc, lat, lon, tz, st, slug: slugify(name), re: new RegExp('\\b(' + terms.map(reEsc).join('|') + ')\\b', 'i') }));
@@ -1629,7 +1632,7 @@ const ARTICLES = [
     picks: [
       { m: /shibuya/i, cat: 'city', why: 'The busiest pedestrian crossing on earth. Hundreds surge across at every light change, neon reflecting off the wet tarmac. It never stops being mesmerising.' },
       { m: /mount etna volcano/i, cat: 'volcano', why: 'Europe’s most active volcano, live from Sicily. On a quiet day you’ll catch it steaming; on a louder one, glowing.' },
-      { m: /mt\.?\s*fuji|mount fuji/i, cat: 'city', why: 'Japan’s snow-capped cone above the rooftops. Worth catching at dawn, when the peak turns pink before the city wakes.' },
+      { id: 'camera-mt-fuji', why: 'Japan’s snow-capped cone above the rooftops. Worth catching at dawn, when the peak turns pink before the city wakes.' },
       { m: /maho beach st martin/i, why: 'Jets on the Caribbean’s shortest approach come in just metres over the sunbathers’ heads. You’ll flinch every single time.' },
       { m: /rolling venice|venice/i, cat: 'city', country: 'IT', why: 'Gondolas and water-taxis drifting along the canal, no crowds to shoulder through. The next best thing to standing on the bridge.' },
       { m: /tromso|troms|lyngen/i, why: 'Deep in the Norwegian aurora zone. When the sky is clear and the lights are out, this is a front-row seat to the northern lights.' },
