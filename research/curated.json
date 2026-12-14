@@ -5802,6 +5802,18 @@
   "source": "https://www.youtube.com/watch?v=rXBP07YI-wk"
  },
  {
+  "id": "orange-beach-the-enclave",
+  "name": "Orange Beach: The Enclave",
+  "country": "US",
+  "state": "Alabama",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "g4fuUj6X7GY",
+  "channel": "ENCO Electronic Systems",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=g4fuUj6X7GY"
+ },
+ {
   "id": "alaska-zoo-polar-bear-habitat",
   "name": "Alaska Zoo Polar Bear Habitat",
   "country": "US",
@@ -6028,6 +6040,18 @@
   "channel": "Vacation Myrtle Beach",
   "watching": "8 watching",
   "source": "https://www.youtube.com/watch?v=GKOyGoRE0Tg"
+ },
+ {
+  "id": "myrtle-beach-ocean-creek-resort",
+  "name": "Myrtle Beach: Ocean Creek Resort",
+  "country": "US",
+  "state": "South Carolina",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "lsD46RnvUiw",
+  "channel": "Vacation Myrtle Beach",
+  "watching": "7 watching",
+  "source": "https://www.youtube.com/watch?v=lsD46RnvUiw"
  },
  {
   "id": "osaka-itami-airport-sky-cam",
@@ -7388,6 +7412,54 @@
   "source": "https://www.youtube.com/watch?v=bdjXsDufCQY"
  },
  {
+  "id": "edgartown-the-harbor-and-katama-bay",
+  "name": "Edgartown: the harbor and Katama Bay",
+  "country": "US",
+  "state": "Massachusetts",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "XstZqnv9S_s",
+  "channel": "Go Martha's Vineyard",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=XstZqnv9S_s"
+ },
+ {
+  "id": "martha-s-vineyard-the-ocean-view-cam",
+  "name": "Martha's Vineyard: the ocean view cam",
+  "country": "US",
+  "state": "Massachusetts",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "Y0BRntF3178",
+  "channel": "Go Martha's Vineyard",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=Y0BRntF3178"
+ },
+ {
+  "id": "menemsha-the-harbor-and-fishing-dock",
+  "name": "Menemsha: the harbor and fishing dock",
+  "country": "US",
+  "state": "Massachusetts",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "MAuXQgZsq3Y",
+  "channel": "Go Martha's Vineyard",
+  "watching": "4 watching",
+  "source": "https://www.youtube.com/watch?v=MAuXQgZsq3Y"
+ },
+ {
+  "id": "woods-hole-the-harbor-and-the-martha-s-v",
+  "name": "Woods Hole: the harbor and the Martha's Vineyard ferry",
+  "country": "US",
+  "state": "Massachusetts",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "5-ClAzUV2UA",
+  "channel": "Go Martha's Vineyard",
+  "watching": "4 watching",
+  "source": "https://www.youtube.com/watch?v=5-ClAzUV2UA"
+ },
+ {
   "id": "gomv-com-woods-hole-ferry-dock-harbor",
   "name": "Woods Hole: Martha's Vineyard ferry dock",
   "country": "US",
@@ -7943,6 +8015,30 @@
   "channel": "beasho1",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=Dj0Or22FUw4"
+ },
+ {
+  "id": "st-augustine-beach-surf-station-north-pi",
+  "name": "St. Augustine Beach: Surf Station north pier cam",
+  "country": "US",
+  "state": "Florida",
+  "category": "surf",
+  "type": "youtube",
+  "videoId": "Q6eZVkUKFxo",
+  "channel": "SurfStationCam",
+  "watching": "29 watching",
+  "source": "https://www.youtube.com/watch?v=Q6eZVkUKFxo"
+ },
+ {
+  "id": "north-vilano-beach-st-augustine-surf-sta",
+  "name": "North Vilano Beach, St. Augustine: Surf Station cam",
+  "country": "US",
+  "state": "Florida",
+  "category": "surf",
+  "type": "youtube",
+  "videoId": "o4BJ-eDgYrM",
+  "channel": "SurfStationCam",
+  "watching": "10 watching",
+  "source": "https://www.youtube.com/watch?v=o4BJ-eDgYrM"
  },
  {
   "id": "fremont-street-camera-2-brand-new-view-o",
@@ -8667,6 +8763,30 @@
   "channel": "UBACAM",
   "watching": "6 watching",
   "source": "https://www.youtube.com/watch?v=E3W_tfPwLPc"
+ },
+ {
+  "id": "galveston-the-yacht-basin-and-cruise-ter",
+  "name": "Galveston: the Yacht Basin and Cruise Terminal 10",
+  "country": "US",
+  "state": "Texas",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "YIkt_L2YFPY",
+  "channel": "Galveston TV",
+  "watching": "24 watching",
+  "source": "https://www.youtube.com/watch?v=YIkt_L2YFPY"
+ },
+ {
+  "id": "galveston-the-seawall-at-murdoch-s",
+  "name": "Galveston: the Seawall at Murdoch's",
+  "country": "US",
+  "state": "Texas",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "aZ0tx7eeLYU",
+  "channel": "Galveston TV",
+  "watching": "28 watching",
+  "source": "https://www.youtube.com/watch?v=aZ0tx7eeLYU"
  },
  {
   "id": "madeira-island-rolling-multi-streaming-1",
@@ -9871,6 +9991,18 @@
   "source": "https://www.youtube.com/watch?v=0Y9Du5nVWWA"
  },
  {
+  "id": "south-padre-island-courtyard-by-marriott",
+  "name": "South Padre Island: Courtyard by Marriott beach",
+  "country": "US",
+  "state": "Texas",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "dzylsC0KcOE",
+  "channel": "South Padre Island",
+  "watching": "12 watching",
+  "source": "https://www.youtube.com/watch?v=dzylsC0KcOE"
+ },
+ {
   "id": "freighter-ships-under-the-mackinac-bridg",
   "name": "Mackinac Bridge: freighters up close",
   "country": "US",
@@ -10032,6 +10164,66 @@
   "channel": "Newburyport.com",
   "watching": "12 watching",
   "source": "https://www.youtube.com/watch?v=ZPbgf9jLD4E"
+ },
+ {
+  "id": "newburyport-boat-traffic-by-the-lighthou",
+  "name": "Newburyport: boat traffic by the lighthouse",
+  "country": "US",
+  "state": "Massachusetts",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "ZQWFvFkjoJs",
+  "channel": "Newburyport.com",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=ZQWFvFkjoJs"
+ },
+ {
+  "id": "newburyport-the-mouth-of-the-merrimack",
+  "name": "Newburyport: the mouth of the Merrimack",
+  "country": "US",
+  "state": "Massachusetts",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "L1eldowVJ1Y",
+  "channel": "Newburyport.com",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=L1eldowVJ1Y"
+ },
+ {
+  "id": "newburyport-plum-island-point",
+  "name": "Newburyport: Plum Island Point",
+  "country": "US",
+  "state": "Massachusetts",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "pB_QZmfKZd0",
+  "channel": "Newburyport.com",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=pB_QZmfKZd0"
+ },
+ {
+  "id": "newburyport-boating-on-the-riverfront",
+  "name": "Newburyport: boating on the riverfront",
+  "country": "US",
+  "state": "Massachusetts",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "IMUXzqo75Sk",
+  "channel": "Newburyport.com",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=IMUXzqo75Sk"
+ },
+ {
+  "id": "newburyport-state-street-north",
+  "name": "Newburyport: State Street North",
+  "country": "US",
+  "state": "Massachusetts",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "CGrmP5woZz8",
+  "channel": "Newburyport.com",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=CGrmP5woZz8"
  },
  {
   "id": "puffin-colony-skomer-island",
@@ -16224,6 +16416,18 @@
   "channel": "Jubilee Yacht Club",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=5Vf5cSVHtQA"
+ },
+ {
+  "id": "myrtle-beach-dayton-house-resort",
+  "name": "Myrtle Beach: Dayton House Resort",
+  "country": "US",
+  "state": "South Carolina",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "Sf8GYK93u5o",
+  "channel": "Dayton House Resort",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=Sf8GYK93u5o"
  },
  {
   "id": "jubilee-yacht-club-southwest",

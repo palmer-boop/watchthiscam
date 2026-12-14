@@ -5821,5 +5821,145 @@
   "category": "wildlife",
   "hand": 1,
   "state": "California"
+ },
+ "XstZqnv9S_s": {
+  "note": "Edgartown: the harbor and Katama Bay",
+  "name": "Edgartown: the harbor and Katama Bay",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Massachusetts"
+ },
+ "Y0BRntF3178": {
+  "note": "Martha's Vineyard: the ocean view cam",
+  "name": "Martha's Vineyard: the ocean view cam",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "Massachusetts"
+ },
+ "MAuXQgZsq3Y": {
+  "note": "Menemsha: the harbor and fishing dock",
+  "name": "Menemsha: the harbor and fishing dock",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Massachusetts"
+ },
+ "5-ClAzUV2UA": {
+  "note": "Woods Hole: the harbor and the Martha's Vineyard ferry",
+  "name": "Woods Hole: the harbor and the Martha's Vineyard ferry",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Massachusetts"
+ },
+ "ZQWFvFkjoJs": {
+  "note": "Newburyport: boat traffic by the lighthouse",
+  "name": "Newburyport: boat traffic by the lighthouse",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Massachusetts"
+ },
+ "L1eldowVJ1Y": {
+  "note": "Newburyport: the mouth of the Merrimack",
+  "name": "Newburyport: the mouth of the Merrimack",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Massachusetts"
+ },
+ "pB_QZmfKZd0": {
+  "note": "Newburyport: Plum Island Point",
+  "name": "Newburyport: Plum Island Point",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "Massachusetts"
+ },
+ "IMUXzqo75Sk": {
+  "note": "Newburyport: boating on the riverfront",
+  "name": "Newburyport: boating on the riverfront",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Massachusetts"
+ },
+ "CGrmP5woZz8": {
+  "note": "Newburyport: State Street North",
+  "name": "Newburyport: State Street North",
+  "country": "US",
+  "category": "city",
+  "hand": 1,
+  "state": "Massachusetts"
+ },
+ "Sf8GYK93u5o": {
+  "note": "Myrtle Beach: Dayton House Resort",
+  "name": "Myrtle Beach: Dayton House Resort",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "South Carolina"
+ },
+ "lsD46RnvUiw": {
+  "note": "Myrtle Beach: Ocean Creek Resort",
+  "name": "Myrtle Beach: Ocean Creek Resort",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "South Carolina"
+ },
+ "g4fuUj6X7GY": {
+  "note": "Orange Beach: The Enclave",
+  "name": "Orange Beach: The Enclave",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "Alabama"
+ },
+ "YIkt_L2YFPY": {
+  "note": "Galveston: the Yacht Basin and Cruise Terminal 10",
+  "name": "Galveston: the Yacht Basin and Cruise Terminal 10",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Texas"
+ },
+ "aZ0tx7eeLYU": {
+  "note": "Galveston: the Seawall at Murdoch's",
+  "name": "Galveston: the Seawall at Murdoch's",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "Texas"
+ },
+ "dzylsC0KcOE": {
+  "note": "South Padre Island: Courtyard by Marriott beach",
+  "name": "South Padre Island: Courtyard by Marriott beach",
+  "country": "US",
+  "category": "beach",
+  "hand": 1,
+  "state": "Texas"
+ },
+ "Q6eZVkUKFxo": {
+  "note": "St. Augustine Beach: Surf Station north pier cam",
+  "name": "St. Augustine Beach: Surf Station north pier cam",
+  "country": "US",
+  "category": "surf",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "o4BJ-eDgYrM": {
+  "note": "North Vilano Beach, St. Augustine: Surf Station cam",
+  "name": "North Vilano Beach, St. Augustine: Surf Station cam",
+  "country": "US",
+  "category": "surf",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "r4mXdVQuP6E": {
+  "country": "US",
+  "note": "Seascape Events Plaza, Miramar Beach FL: ENCO channel passed 4 cams on 14 Dec, so the channel-country fallback no longer covers it"
  }
 }
