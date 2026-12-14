@@ -1,5 +1,5 @@
 {
- "note": "Permanently excluded cams (dead/ended streams found by sweep.js + re-confirmed, or manually removed). videoIds for YouTube, imageUrls for raw. NZTA/roundshot/ipcamlive-redirect/observatory feeds flagged by sweep on 29 Oct were re-checked and found ALIVE (transient 0-byte or redirect) - do NOT blocklist those. | 13 Dec 2026: yHH8EWIR01Y Leavenworth Rhein Haus stream made private by Visit Leavenworth (gone from their channel).",
+ "note": "Permanently excluded cams (dead/ended streams found by sweep.js + re-confirmed, or manually removed). videoIds for YouTube, imageUrls for raw. NZTA/roundshot/ipcamlive-redirect/observatory feeds flagged by sweep on 29 Oct were re-checked and found ALIVE (transient 0-byte or redirect) - do NOT blocklist those. | 13 Dec 2026: yHH8EWIR01Y Leavenworth Rhein Haus stream made private by Visit Leavenworth (gone from their channel). | 14 Dec 2026: 3 dead streams removed: G8RIAgPxaMc ABC7 San Francisco Camera (made private 13 Dec, no replacement), AiUwJwGAXn4 Hakuba Goryu Alps-daira (ended 7 Dec), a6v5zNvcIzQ Middelkerke Zeedijk Hotel Excelsior (ended 6 Dec).",
  "videoIds": [
   "MD6hfzL8zQI",
   "c1g-xaAOWnA",
@@ -177,7 +177,10 @@
   "8614vtUD79E",
   "Ozvr21XUhfY",
   "tKIgNtEgLN0",
-  "yHH8EWIR01Y"
+  "yHH8EWIR01Y",
+  "G8RIAgPxaMc",
+  "AiUwJwGAXn4",
+  "a6v5zNvcIzQ"
  ],
  "imageUrls": [
   "https://ipcamlive.com/player/snapshot.php?alias=67619ece93982",

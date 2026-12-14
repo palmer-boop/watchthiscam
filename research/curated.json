@@ -198,18 +198,6 @@
   "source": "https://www.youtube.com/watch?v=CXYr04BWvmc"
  },
  {
-  "id": "san-francisco-camera",
-  "name": "San Francisco Camera",
-  "country": "US",
-  "state": "California",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "G8RIAgPxaMc",
-  "channel": "ABC7 News Bay Area",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=G8RIAgPxaMc"
- },
- {
   "id": "alveus-sanctuary-animal-ambassadors",
   "name": "Alveus Sanctuary animal ambassadors",
   "country": "US",
@@ -9474,17 +9462,6 @@
   "source": "https://www.youtube.com/watch?v=YExjEi4p118"
  },
  {
-  "id": "middelkerke-zeedijk-hotel-excelsior",
-  "name": "Middelkerke Zeedijk - Hotel Excelsior",
-  "country": "BE",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "a6v5zNvcIzQ",
-  "channel": "Weercamera",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=a6v5zNvcIzQ"
- },
- {
   "id": "hotel-andromeda-c-hotels-oostende-belgiu",
   "name": "Hotel Andromeda C-Hotels - Oostende Belgium",
   "country": "BE",
@@ -17851,17 +17828,6 @@
   "channel": "St. Fintan’s Church ,Ballinabranna",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=0WFM7jM_Ysg"
- },
- {
-  "id": "hakuba-goryu-alps-daira",
-  "name": "Hakuba Goryu: Alps-daira",
-  "country": "JP",
-  "category": "ski",
-  "type": "youtube",
-  "videoId": "AiUwJwGAXn4",
-  "channel": "株式会社五竜_2",
-  "watching": "7 watching",
-  "source": "https://www.youtube.com/watch?v=AiUwJwGAXn4"
  },
  {
   "id": "semmering-hirschenkogel-valley-station",
