@@ -1648,6 +1648,9 @@ const ARTICLES = [
       { m: /mayon/i, why: 'Mayon in the Philippines, famous for its near-perfect cone — and, when it stirs, for glowing lava at night.' },
       { m: /semeru/i, why: 'Semeru on Java, Indonesia — one of the country’s most restless peaks, often puffing ash high into the sky.' },
       { m: /fuego/i, why: 'Volcán de Fuego in Guatemala. “Fuego” means fire, and it earns the name with regular bursts.' },
+      { id: 'sakurajima-the-crater-from-tarumizu', why: "Sakurajima in southern Japan, one of the country's most active volcanoes, filmed from Tarumizu. Its 1914 eruption poured out enough lava to join the island to the mainland." },
+      { id: 'popocat-petl-volcano-from-tlamacas', why: "Popocatépetl, the active volcano south-east of Mexico City that locals call Don Goyo. This view comes from Tlamacas, high on its slopes." },
+      { id: 'iceland-volcano-fagradalsfjall', why: "Iceland's Reykjanes Peninsula from Mount Þorbjörn, looking over Grindavík, Svartsengi and Fagradalsfjall, where eruptions have broken out again and again since 2021." },
     ],
   },
   {
@@ -1700,6 +1703,7 @@ const ARTICLES = [
       { vid: 'uE_ent5rC3Y', why: "Silver Lake Lodge at Deer Valley, Utah, one of the few resorts that is still for skiers only." },
       { vid: 'PF7oFF3_qTE', why: "Yes, Arizona. Snowbowl is on the San Francisco Peaks above Flagstaff." },
       { m: /tahoe/i, why: "Lake Tahoe, on the California and Nevada line." },
+      { id: 'mammoth-mountain-the-summit', why: "The summit of Mammoth Mountain in California's Eastern Sierra, more than 11,000 feet up." },
       { vid: 'cuMEPeePwjY', why: "Dodge Ridge, in California's Sierra Nevada." },
       { vid: 'q6qjQWJETVY', why: "Not a resort: the general store at Strawberry on Highway 108 in the Sierra Nevada. People watch it to see how much snow has landed." },
       { vid: 'kTgqKDE1Sx8', why: "The base lodge at Smugglers' Notch in Vermont." },
@@ -1800,6 +1804,10 @@ const ARTICLES = [
       { m: /Storchennest Kirchzarten/i, why: 'A white stork nest at Kirchzarten, on the edge of the Black Forest in Germany.' },
       { m: /White stork nest, Pfreimd/i, why: 'A white stork nest on a rooftop in Pfreimd, Bavaria.' },
       { m: /American Barn Owl/i, why: 'A barn owl nest box in Florida.' },
+      { id: 'winter-park-florida-bald-eagle-nest-wink', why: "Wink and Atlas, a bald eagle pair in Winter Park, Florida. Wink, the female, is blind in her right eye, and it has never stopped her hunting." },
+      { id: 'central-florida-bald-eagle-nest-pepe-and', why: "Pepe and Muhlady's bald eagle nest in Central Florida, filmed in 4K." },
+      { id: 'northeast-florida-bald-eagle-nest', why: "The North East Florida Eagle Cam from the American Eagle Foundation. The pair here are Gabrielle and Beau." },
+      { id: 'little-miami-conservancy-bald-eagle-nest', why: "A bald eagle nest beside the Little Miami River near South Lebanon, Ohio, looked after by the Little Miami Conservancy." },
     ],
   },
   {
