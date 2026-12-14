@@ -202,6 +202,8 @@ const CITIES = [
   ['St Maarten','CB',['sint maarten','st maarten','st. maarten','saint martin','st martin','philipsburg','maho beach'],18.03,-63.05,'America/Lower_Princes'],
   ['St. John, USVI','CB',['st. john','st john','cruz bay','coral bay'],18.33,-64.79,'America/St_Thomas'],['Curacao','CB',['curaçao','curacao'],12.17,-68.98,'America/Curacao'],
   ['Cozumel','MX',['cozumel'],20.42,-86.92,'America/Cancun'],['Balneario Camboriu','BR',['balneário cambori','balneario cambori'],-26.99,-48.63,'America/Sao_Paulo'],
+  // 14 Dec 2026 overnight, batch 5
+  ['Amakusa','JP',['amakusa'],32.46,130.19,'Asia/Tokyo'],['Port Lincoln','AU',['port lincoln'],-34.72,135.86,'Australia/Adelaide'],['June Mountain','US',['june mountain'],37.77,-119.08,'America/Los_Angeles','California'],
 ];
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityDefs = CITIES.map(([name, cc, terms, lat, lon, tz, st]) => ({ name, cc, lat, lon, tz, st, slug: slugify(name), re: new RegExp('\\b(' + terms.map(reEsc).join('|') + ')\\b', 'i') }));

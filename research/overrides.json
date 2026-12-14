@@ -5347,5 +5347,171 @@
  "tS2PHJmvJzo": {
   "note": "LabPadre rover cam at Starbase, Texas (the channel also runs Florida cams, so the description named Florida first)",
   "state": "Texas"
+ },
+ "J7sBLE_8LEg": {
+  "note": "Hiroshima: the Honkawa River from Ueno Gakuen Hall",
+  "name": "Hiroshima: the Honkawa River from Ueno Gakuen Hall",
+  "country": "JP",
+  "category": "city",
+  "hand": 1
+ },
+ "oQVfclB6nvY": {
+  "note": "Motoyawata, Chiba: trains at JR Motoyawata Station",
+  "name": "Motoyawata, Chiba: trains at JR Motoyawata Station",
+  "country": "JP",
+  "category": "transport",
+  "hand": 1
+ },
+ "HmnLIvhyUZw": {
+  "note": "Kanazawa: view over the city centre",
+  "name": "Kanazawa: view over the city centre",
+  "country": "JP",
+  "category": "city",
+  "hand": 1
+ },
+ "reo2ABoeXvE": {
+  "note": "Kanazawa: view from the Ishikawa Prefectural Office",
+  "name": "Kanazawa: view from the Ishikawa Prefectural Office",
+  "country": "JP",
+  "category": "city",
+  "hand": 1
+ },
+ "zj7tJYwFHig": {
+  "note": "Wajima, Noto Peninsula: the waterfront",
+  "name": "Wajima, Noto Peninsula: the waterfront",
+  "country": "JP",
+  "category": "harbour",
+  "hand": 1
+ },
+ "46WANaCUyug": {
+  "note": "Kanazawa Castle: rebuilding the Ninomaru Palace",
+  "name": "Kanazawa Castle: rebuilding the Ninomaru Palace",
+  "country": "JP",
+  "category": "landmark",
+  "hand": 1
+ },
+ "qOWVxTCmnlE": {
+  "note": "Nagano: view over the city",
+  "name": "Nagano: view over the city",
+  "country": "JP",
+  "category": "city",
+  "hand": 1
+ },
+ "GUl1uMVIBxI": {
+  "note": "Sendai: the new city hall going up",
+  "name": "Sendai: the new city hall going up",
+  "country": "JP",
+  "category": "city",
+  "hand": 1
+ },
+ "z1MErdsqsw8": {
+  "note": "Yunokami Onsen Station: the thatched-roof station, Fukushima",
+  "name": "Yunokami Onsen Station: the thatched-roof station, Fukushima",
+  "country": "JP",
+  "category": "transport",
+  "hand": 1
+ },
+ "UoXnQwbcQQs": {
+  "note": "Kusatsu Onsen: the Yubatake, second camera",
+  "name": "Kusatsu Onsen: the Yubatake, second camera",
+  "country": "JP",
+  "category": "landmark",
+  "hand": 1
+ },
+ "ZoETGE0w5w8": {
+  "note": "Nagasaki: the harbour from the city hall roof",
+  "name": "Nagasaki: the harbour from the city hall roof",
+  "country": "JP",
+  "category": "city",
+  "hand": 1
+ },
+ "xGfw98KW8g0": {
+  "note": "Suo-Oshima, Yamaguchi: the Oshima Ohashi bridge",
+  "name": "Suo-Oshima, Yamaguchi: the Oshima Ohashi bridge",
+  "country": "JP",
+  "category": "landmark",
+  "hand": 1
+ },
+ "28f2EyLPa5k": {
+  "note": "Amakusa: Ushibuka harbour",
+  "name": "Amakusa: Ushibuka harbour",
+  "country": "JP",
+  "category": "harbour",
+  "hand": 1
+ },
+ "HfSrh4sZf1U": {
+  "note": "Amakusa: Ushibuka and the Haiya Bridge",
+  "name": "Amakusa: Ushibuka and the Haiya Bridge",
+  "country": "JP",
+  "category": "harbour",
+  "hand": 1
+ },
+ "rXBP07YI-wk": {
+  "note": "Kagoshima: Sakurajima and the city from Ueno Castle",
+  "name": "Kagoshima: Sakurajima and the city from Ueno Castle",
+  "country": "JP",
+  "category": "volcano",
+  "hand": 1
+ },
+ "xW1YcHVp7Ko": {
+  "note": "Port Lincoln: osprey nest, close-up camera",
+  "name": "Port Lincoln: osprey nest, close-up camera",
+  "country": "AU",
+  "category": "wildlife",
+  "hand": 1
+ },
+ "OdY-pbgl1Mk": {
+  "note": "Koh Samui: Chaweng Beach Road by Soi Green Mango",
+  "name": "Koh Samui: Chaweng Beach Road by Soi Green Mango",
+  "country": "TH",
+  "category": "city",
+  "hand": 1
+ },
+ "XfBNYVcaMvM": {
+  "note": "North Iceland: aurora cam between Húsavík and Akureyri",
+  "name": "North Iceland: aurora cam between Húsavík and Akureyri",
+  "country": "IS",
+  "category": "nature",
+  "hand": 1
+ },
+ "okWck8Bym_s": {
+  "note": "Bellingham: Marine Life Center rocky shore tank",
+  "name": "Bellingham: Marine Life Center rocky shore tank",
+  "country": "US",
+  "category": "wildlife",
+  "hand": 1,
+  "state": "Washington"
+ },
+ "gelXqzE1Xi0": {
+  "note": "Mammoth Mountain: Unbound terrain park",
+  "name": "Mammoth Mountain: Unbound terrain park",
+  "country": "US",
+  "category": "ski",
+  "hand": 1,
+  "state": "California"
+ },
+ "s_lziIKyUT4": {
+  "note": "Mammoth Lakes: Tamarack Lodge",
+  "name": "Mammoth Lakes: Tamarack Lodge",
+  "country": "US",
+  "category": "ski",
+  "hand": 1,
+  "state": "California"
+ },
+ "itJI-3uiYkI": {
+  "note": "June Mountain: by the chalet",
+  "name": "June Mountain: by the chalet",
+  "country": "US",
+  "category": "ski",
+  "hand": 1,
+  "state": "California"
+ },
+ "-U--7tKsSQU": {
+  "note": "June Mountain: the upper slopes",
+  "name": "June Mountain: the upper slopes",
+  "country": "US",
+  "category": "ski",
+  "hand": 1,
+  "state": "California"
  }
 }

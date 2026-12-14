@@ -2432,6 +2432,17 @@
   "source": "https://www.youtube.com/watch?v=FMGBBjFh6_w"
  },
  {
+  "id": "nagano-view-over-the-city",
+  "name": "Nagano: view over the city",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "qOWVxTCmnlE",
+  "channel": "長野県のニュース　NBS長野放送",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=qOWVxTCmnlE"
+ },
+ {
   "id": "duluth-the-lighthouse-cam",
   "name": "Duluth: the lighthouse cam",
   "country": "US",
@@ -3033,6 +3044,39 @@
   "channel": "北陸朝日放送公式チャンネル",
   "watching": "4 watching",
   "source": "https://www.youtube.com/watch?v=JY0VPKVjmRs"
+ },
+ {
+  "id": "kanazawa-view-from-the-ishikawa-prefectu",
+  "name": "Kanazawa: view from the Ishikawa Prefectural Office",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "reo2ABoeXvE",
+  "channel": "北陸朝日放送公式チャンネル",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=reo2ABoeXvE"
+ },
+ {
+  "id": "wajima-noto-peninsula-the-waterfront",
+  "name": "Wajima, Noto Peninsula: the waterfront",
+  "country": "JP",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "zj7tJYwFHig",
+  "channel": "北陸朝日放送公式チャンネル",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=zj7tJYwFHig"
+ },
+ {
+  "id": "amakusa-ushibuka-harbour",
+  "name": "Amakusa: Ushibuka harbour",
+  "country": "JP",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "28f2EyLPa5k",
+  "channel": "熊本ニュース KAB ONLINE",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=28f2EyLPa5k"
  },
  {
   "id": "noto-suzu-camera",
@@ -3882,6 +3926,17 @@
   "source": "https://www.youtube.com/watch?v=CgmxirNHFgI"
  },
  {
+  "id": "kanazawa-view-over-the-city-centre",
+  "name": "Kanazawa: view over the city centre",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "HmnLIvhyUZw",
+  "channel": "MRO北陸放送公式チャンネル",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=HmnLIvhyUZw"
+ },
+ {
   "id": "shinjuku-east-exit-3d-cat-screen-tokyo",
   "name": "Shinjuku East Exit (3D cat screen), Tokyo",
   "country": "JP",
@@ -4498,6 +4553,17 @@
   "channel": "Syman Says Farms LIVE",
   "watching": "78 watching",
   "source": "https://www.youtube.com/watch?v=xNw-aQ3RwQI"
+ },
+ {
+  "id": "amakusa-ushibuka-and-the-haiya-bridge",
+  "name": "Amakusa: Ushibuka and the Haiya Bridge",
+  "country": "JP",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "HfSrh4sZf1U",
+  "channel": "RKK NEWS DIG",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=HfSrh4sZf1U"
  },
  {
   "id": "nyc-new-york-city-cams",
@@ -5672,6 +5738,17 @@
   "source": "https://www.youtube.com/watch?v=Qoouv_9QG5Q"
  },
  {
+  "id": "kagoshima-sakurajima-and-the-city-from-u",
+  "name": "Kagoshima: Sakurajima and the city from Ueno Castle",
+  "country": "JP",
+  "category": "volcano",
+  "type": "youtube",
+  "videoId": "rXBP07YI-wk",
+  "channel": "株式会社 上野城公式",
+  "watching": "6 watching",
+  "source": "https://www.youtube.com/watch?v=rXBP07YI-wk"
+ },
+ {
   "id": "alaska-zoo-polar-bear-habitat",
   "name": "Alaska Zoo Polar Bear Habitat",
   "country": "US",
@@ -6424,6 +6501,30 @@
   "channel": "Mammoth Mountain",
   "watching": "2 watching",
   "source": "https://www.youtube.com/watch?v=xaf6OzA-i6M"
+ },
+ {
+  "id": "mammoth-lakes-tamarack-lodge",
+  "name": "Mammoth Lakes: Tamarack Lodge",
+  "country": "US",
+  "state": "California",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "s_lziIKyUT4",
+  "channel": "Mammoth Mountain",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=s_lziIKyUT4"
+ },
+ {
+  "id": "june-mountain-the-upper-slopes",
+  "name": "June Mountain: the upper slopes",
+  "country": "US",
+  "state": "California",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "-U--7tKsSQU",
+  "channel": "Mammoth Mountain",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=-U--7tKsSQU"
  },
  {
   "id": "jewfish-creek-bridge-key-largo-florida-k",
@@ -7793,6 +7894,17 @@
   "source": "https://www.youtube.com/watch?v=3RWnb5E2xw4"
  },
  {
+  "id": "yunokami-onsen-station-the-thatched-roof",
+  "name": "Yunokami Onsen Station: the thatched-roof station, Fukushima",
+  "country": "JP",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "z1MErdsqsw8",
+  "channel": "福島県 下郷町",
+  "watching": "46 watching",
+  "source": "https://www.youtube.com/watch?v=z1MErdsqsw8"
+ },
+ {
   "id": "homosassa-underwater-manatee-camera",
   "name": "Homosassa Underwater Manatee Camera",
   "country": "US",
@@ -8000,6 +8112,17 @@
   "channel": "長崎ケーブルメディア[公式]",
   "watching": "6 watching",
   "source": "https://www.youtube.com/watch?v=xAQN-uKmE_0"
+ },
+ {
+  "id": "nagasaki-the-harbour-from-the-city-hall-",
+  "name": "Nagasaki: the harbour from the city hall roof",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "ZoETGE0w5w8",
+  "channel": "長崎ケーブルメディア[公式]",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=ZoETGE0w5w8"
  },
  {
   "id": "costa-da-caparica-1-panor-mica",
@@ -8753,6 +8876,17 @@
   "channel": "石川県土木部公園緑地課",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=WBk0do7-Av0"
+ },
+ {
+  "id": "kanazawa-castle-rebuilding-the-ninomaru-",
+  "name": "Kanazawa Castle: rebuilding the Ninomaru Palace",
+  "country": "JP",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "46WANaCUyug",
+  "channel": "石川県土木部公園緑地課",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=46WANaCUyug"
  },
  {
   "id": "lyme-regis-the-beach-from-the-swim-cafe",
@@ -9884,6 +10018,17 @@
   "source": "https://www.youtube.com/watch?v=_gIf6CYeDG8"
  },
  {
+  "id": "port-lincoln-osprey-nest-close-up-camera",
+  "name": "Port Lincoln: osprey nest, close-up camera",
+  "country": "AU",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "xW1YcHVp7Ko",
+  "channel": "Port Lincoln Osprey",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=xW1YcHVp7Ko"
+ },
+ {
   "id": "stevenson-al-depot-museum-railcam",
   "name": "Stevenson, AL Depot Museum RailCam",
   "country": "US",
@@ -10203,6 +10348,17 @@
   "channel": "WHITESANDSFLORIDA",
   "watching": "4 watching",
   "source": "https://www.youtube.com/watch?v=Gj26n68a2mI"
+ },
+ {
+  "id": "motoyawata-chiba-trains-at-jr-motoyawata",
+  "name": "Motoyawata, Chiba: trains at JR Motoyawata Station",
+  "country": "JP",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "oQVfclB6nvY",
+  "channel": "千葉県タクシー協会京葉支部 CHIBA TAXI Association Keiyo Branch",
+  "watching": "7 watching",
+  "source": "https://www.youtube.com/watch?v=oQVfclB6nvY"
  },
  {
   "id": "henflix-live-hen-yard-hungary",
@@ -11596,6 +11752,17 @@
   "source": "https://www.youtube.com/watch?v=4MK3E9EWDSY"
  },
  {
+  "id": "suo-oshima-yamaguchi-the-oshima-ohashi-b",
+  "name": "Suo-Oshima, Yamaguchi: the Oshima Ohashi bridge",
+  "country": "JP",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "xGfw98KW8g0",
+  "channel": "アイ・キャン制作G",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=xGfw98KW8g0"
+ },
+ {
   "id": "jm-kalix-store-davao-city",
   "name": "JM-Kalix store, Davao City",
   "country": "PH",
@@ -12239,6 +12406,17 @@
   "channel": "草津町公式YouTubeチャンネル2",
   "watching": "94 watching",
   "source": "https://www.youtube.com/watch?v=caahuMvVxsw"
+ },
+ {
+  "id": "kusatsu-onsen-the-yubatake-second-camera",
+  "name": "Kusatsu Onsen: the Yubatake, second camera",
+  "country": "JP",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "UoXnQwbcQQs",
+  "channel": "草津町公式YouTubeチャンネル2",
+  "watching": "26 watching",
+  "source": "https://www.youtube.com/watch?v=UoXnQwbcQQs"
  },
  {
   "id": "kauai-beach",
@@ -13449,6 +13627,17 @@
   "source": "https://www.youtube.com/watch?v=Ia0lFcuYprM"
  },
  {
+  "id": "hiroshima-the-honkawa-river-from-ueno-ga",
+  "name": "Hiroshima: the Honkawa River from Ueno Gakuen Hall",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "J7sBLE_8LEg",
+  "channel": "上野学園ホール（広島県立文化芸術ホール）公式",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=J7sBLE_8LEg"
+ },
+ {
   "id": "ypi-headquarters-dublin-nh",
   "name": "YPI Headquarters - Dublin, NH",
   "country": "US",
@@ -13655,6 +13844,17 @@
   "channel": "SEOBirdLife DIRECTO2",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=8DJyGfafYqw"
+ },
+ {
+  "id": "koh-samui-chaweng-beach-road-by-soi-gree",
+  "name": "Koh Samui: Chaweng Beach Road by Soi Green Mango",
+  "country": "TH",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "OdY-pbgl1Mk",
+  "channel": "Jimmywoo's Samui",
+  "watching": "7 watching",
+  "source": "https://www.youtube.com/watch?v=OdY-pbgl1Mk"
  },
  {
   "id": "dhmos-rodoy",
@@ -14490,6 +14690,18 @@
   "channel": "Port of Bellingham",
   "watching": "4 watching",
   "source": "https://www.youtube.com/watch?v=heT-YAhjxiY"
+ },
+ {
+  "id": "bellingham-marine-life-center-rocky-shor",
+  "name": "Bellingham: Marine Life Center rocky shore tank",
+  "country": "US",
+  "state": "Washington",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "okWck8Bym_s",
+  "channel": "Port of Bellingham",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=okWck8Bym_s"
  },
  {
   "id": "loredo-and-somo-beaches-santander-bay",
@@ -16774,6 +16986,17 @@
   "source": "https://www.youtube.com/watch?v=nkMzeg5QbgY"
  },
  {
+  "id": "sendai-the-new-city-hall-going-up",
+  "name": "Sendai: the new city hall going up",
+  "country": "JP",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "GUl1uMVIBxI",
+  "channel": "仙台市役所本庁舎工事LIVE",
+  "watching": "4 watching",
+  "source": "https://www.youtube.com/watch?v=GUl1uMVIBxI"
+ },
+ {
   "id": "troms-alpinpark",
   "name": "Tromsø Alpinpark",
   "country": "NO",
@@ -17148,6 +17371,17 @@
   "channel": "Αλέξανδρος Τσουράπας",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=3EBHoI_feh0"
+ },
+ {
+  "id": "north-iceland-aurora-cam-between-husavik",
+  "name": "North Iceland: aurora cam between Húsavík and Akureyri",
+  "country": "IS",
+  "category": "nature",
+  "type": "youtube",
+  "videoId": "XfBNYVcaMvM",
+  "channel": "Geimfarinn",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=XfBNYVcaMvM"
  },
  {
   "id": "ayala-cove",
@@ -17987,6 +18221,30 @@
   "channel": "Mammoth Live Cams",
   "watching": "2 watching",
   "source": "https://www.youtube.com/watch?v=m4u2kGpkYD4"
+ },
+ {
+  "id": "mammoth-mountain-unbound-terrain-park",
+  "name": "Mammoth Mountain: Unbound terrain park",
+  "country": "US",
+  "state": "California",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "gelXqzE1Xi0",
+  "channel": "Mammoth Live Cams",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=gelXqzE1Xi0"
+ },
+ {
+  "id": "june-mountain-by-the-chalet",
+  "name": "June Mountain: by the chalet",
+  "country": "US",
+  "state": "California",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "itJI-3uiYkI",
+  "channel": "Mammoth Live Cams",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=itJI-3uiYkI"
  },
  {
   "id": "auburn-airport-camera-kaun-auburn-ca-cta",
