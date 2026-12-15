@@ -359,10 +359,17 @@ const SITE_JSONLD = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' },
   { '@context': 'https://schema.org', '@type': 'Organization', name: 'Watch This Cam', url: SITE_URL + '/', logo: SITE_URL + '/icon-512.png' },
 ];
+// Google Analytics 4 (property 570021946, added 15 Dec 2026): async, so it never holds up the page. On every normal page,
+// not on /embed/ pages: those run inside other people's sites and wall screens, which would swamp the real visitor numbers.
+// Cloudflare Web Analytics stays on as well (Cloudflare adds its own beacon).
+const GA_ID = 'G-WJRSTQP0ER';
+const GA_TAG = `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');</script>`;
 // A title over 70 characters gets cut off in search results: when it ends with the site name, the site name goes.
 const head = (title, desc, image, pagePath, jsonld) => headRaw(title.length > 70 ? title.replace(/ \| Watch This Cam$/, '') : title, desc, image, pagePath, jsonld);
 const headRaw = (title, desc, image, pagePath, jsonld) => `<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+${GA_TAG}
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="${SITE_URL}${cleanPath(pagePath)}">
