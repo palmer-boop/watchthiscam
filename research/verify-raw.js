@@ -9,7 +9,7 @@ async function check(c) {
   try {
     const ctrl = new AbortController();
     const to = setTimeout(() => ctrl.abort(), 15000);
-    const r = await fetch(c.imageUrl, { signal: ctrl.signal, redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0' } });
+    const r = await fetch(c.imageUrl, { signal: ctrl.signal, redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36' } });
     const ct = (r.headers.get('content-type') || '').toLowerCase();
     if (!r.ok) { clearTimeout(to); return { ok: false, why: 'HTTP ' + r.status }; }
     if (/multipart/.test(ct)) { clearTimeout(to); ctrl.abort(); return { ok: true, why: 'mjpeg', bytes: 0 }; } // live stream

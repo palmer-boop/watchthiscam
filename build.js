@@ -59,6 +59,16 @@ const thumb = c => c.type === 'image' ? c.imageUrl : isPlayer(c) ? (c.thumbUrl |
 const bigThumb = c => isYT(c) ? `https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg` : thumb(c);
 // Windy webcams expose an embeddable player (timelapse + near-live) keyed by the webcam id in the source URL.
 const windyId = c => { const m = (c.source || '').match(/windy\.com\/webcams\/(\d+)/); return m ? m[1] : null; };
+// Licence credit lines that open-data camera publishers ask for (shown on the cam page under the source credit).
+const LICENCE_LINES = [
+  [/webcams\.transport\.nsw\.gov\.au/, 'Image: Live Traffic NSW, © Transport for NSW, used under the Creative Commons Attribution licence.', 'https://opendata.transport.nsw.gov.au/dataset/live-traffic-cameras'],
+  [/weathercam\.digitraffic\.fi/, 'Source: Fintraffic / digitraffic.fi, licence CC BY 4.0.', 'https://creativecommons.org/licenses/by/4.0/'],
+  [/drivebc\.ca\/images/, 'DriveBC (Government of British Columbia). Contains information licensed under the Open Government Licence – British Columbia.', 'https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61'],
+  [/vegagerdin\.is\/vgdata/, 'Image: Icelandic Road and Coastal Administration (Vegagerðin), road camera, licence CC BY 4.0. Not endorsed by the IRCA.', 'https://creativecommons.org/licenses/by/4.0/'],
+  [/tripcheck\.com\/.*USCG|Coast Guard/i, 'Camera courtesy of the United States Coast Guard, shown via ODOT TripCheck.', 'https://www.tripcheck.com/'],
+  [/tripcheck\.com/, 'Camera courtesy of ODOT (Oregon Department of Transportation), via TripCheck.', 'https://www.tripcheck.com/Pages/Frequently-Asked-Questions'],
+];
+const licenceLine = c => { if (c.type !== 'image') return ''; const key = (c.imageUrl || '') + ' ' + (c.channel || ''); const m = LICENCE_LINES.find(([re]) => re.test(key)); return m ? `<p class="licence">${esc(m[1])} <a href="${esc(m[2])}" target="_blank" rel="noopener">Licence and terms</a></p>` : ''; };
 // Tide-times cross-link to tides.watch: match a coastal cam to the nearest tide spot (contextual, not sitewide).
 const TIDES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'tides-spots.json'))); } catch (e) { return []; } })();
 const kmBetween = (a, b, c, d) => { const R = 6371, t = x => x * Math.PI / 180, dla = t(c - a), dlo = t(d - b); const h = Math.sin(dla / 2) ** 2 + Math.cos(t(a)) * Math.cos(t(c)) * Math.sin(dlo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
@@ -943,6 +953,7 @@ ${(() => { const t = tideFor(c); return t ? `<dt>Tides</dt><dd><a href="https://
   : isPlayer(c)
   ? `Streamed live by its operator through ${esc(c.network || c.channel || 'a camera network')}. Watch This Cam embeds that player and links back to it.`
   : `Streamed live by ${esc(c.channel || 'its operator')} on YouTube. Watch This Cam just points you at it.`}</p>
+${licenceLine(c)}
 </div>
 ${c.mla != null ? `<div class="box"><h3>Where in the world</h3><div id="minimap"></div>${c.loc === 'exact' ? '' : `<p class="credit" style="margin:8px 0 0">Roughly: the pin is placed in its ${c.loc === 'city' ? 'city' : 'country'}, not on the camera.</p>`}</div>` : ''}
 ${near.length ? `<div class="box"><h3>${c.loc === 'exact' ? 'Nearby cams' : 'More in ' + esc(c.city.name)}</h3>${near.map(x => `<a class="mini" href="/cam/${x.c.id}.html"><img loading="lazy" ${HIDEMINI} src="${thumb(x.c)}" alt=""><span>${esc(x.c.name)}${x.km != null ? `<em>${kmLabel(x.km)} away</em>` : ''}</span></a>`).join('')}</div>` : ''}

@@ -345,3 +345,5 @@ body.ambient .wtile { aspect-ratio: auto; border: 0; border-radius: 0; }
 .cityguide .picks { margin: 0; padding-left: 1.3em; color: #3c4657; line-height: 1.5; }
 .cityguide .picks li { margin: 0 0 7px; }
 .cityguide .picks a { font-weight: 600; }
+
+.licence { font-size: 16px; color: var(--muted); margin: 8px 0 0; line-height: 1.45; }
