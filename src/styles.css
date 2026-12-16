@@ -347,3 +347,32 @@ body.ambient .wtile { aspect-ratio: auto; border: 0; border-radius: 0; }
 .cityguide .picks a { font-weight: 600; }
 
 .licence { font-size: 16px; color: var(--muted); margin: 8px 0 0; line-height: 1.45; }
+
+/* Homepage globe (globe-preview branch) */
+.globe-sec { margin: 26px 0 8px; }
+.globe-box { position: relative; height: 520px; border-radius: 18px; overflow: hidden; background: radial-gradient(circle at 50% 45%, #16315c 0%, #0b1730 55%, #070d1c 100%); }
+#globe { position: absolute; inset: 0; }
+.globe-box.globe-loading::after { content: 'Loading the globe…'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #dbe8ff; font-size: 18px; }
+.globe-tap { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); font-size: 17px; z-index: 3; }
+.globe-card { position: absolute; right: 14px; top: 14px; width: 280px; max-width: calc(100% - 28px); background: #fff; color: var(--ink, #18212f); border-radius: 14px; padding: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.35); z-index: 4; font-size: 16px; display: flex; flex-direction: column; gap: 6px; }
+.globe-card[hidden] { display: none; }
+.globe-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; background: #e9eef6; }
+.globe-card b { font-size: 18px; line-height: 1.25; }
+.globe-card span { color: var(--muted); font-size: 16px; }
+.globe-card .btn { justify-content: center; font-size: 17px; }
+.globe-x { position: absolute; top: 4px; right: 6px; border: 0; background: rgba(255,255,255,.9); border-radius: 50%; width: 34px; height: 34px; font-size: 24px; line-height: 1; cursor: pointer; z-index: 5; }
+.globe-help { color: var(--muted); font-size: 16px; margin: 10px 0 0; line-height: 1.5; }
+.gdot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; }
+.gdot.red { background: #ff3355; } .gdot.amber { background: #ffc21a; }
+.globe-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center; color: #e6eeff; font-size: 18px; }
+.globe-fallback p { margin: 0; font-size: 18px; }
+@media (max-width: 600px) {
+  .globe-box { height: 380px; border-radius: 14px; }
+  .globe-card { left: 10px; right: 10px; top: auto; bottom: 10px; width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .globe-card img { width: 96px; flex: 0 0 96px; }
+  .globe-card b { flex: 1 1 140px; font-size: 17px; }
+  .globe-card span { flex: 1 1 100%; }
+  .globe-card .btn { flex: 1 1 100%; }
+}
+.globe-tap[hidden] { display: none; }
+.globe-off + .globe-help { display: none; }

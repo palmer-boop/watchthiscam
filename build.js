@@ -589,6 +589,16 @@ fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam — live ca
 </section>
 <!--HAPPENING-->
 <a class="cotd" id="cotd" hidden href="#"></a>
+<section class="globe-sec" id="globesec">
+<div class="section-head"><h2>🌍 Spin the globe <span class="muted-h">every dot is a live cam</span></h2><a href="/map.html">Flat map →</a></div>
+<div class="globe-box" id="globebox">
+<div id="globe" role="img" aria-label="A spinning globe with a dot for every live cam on Watch This Cam"></div>
+<button class="btn globe-tap" id="globetap" hidden>👆 Spin it yourself</button>
+<div class="globe-card" id="globecard" hidden></div>
+<noscript><div class="globe-fallback"><a class="btn big" href="/map.html">🗺️ Open the world map</a></div></noscript>
+</div>
+<p class="globe-help"><span class="gdot red"></span> live video &nbsp; <span class="gdot amber"></span> photo cam that refreshes. Drag to spin, zoom in, tap a dot to see that cam.</p>
+</section>
 <div class="section-head" id="goldenhead" hidden><h2>🌅 Golden hour <span class="muted-h">sunrise &amp; sunset, live right now</span></h2><a href="/live/sunset.html">Sunsets happening now →</a></div>
 <div class="grid" id="goldengrid"></div>
 <div class="section-head" id="nighthead" hidden><h2>🌃 Night owl <span class="muted-h">glowing in the dark right now</span></h2></div>
@@ -670,7 +680,8 @@ function show(r){img.src=r.t;cap.textContent=r.cap;link.href='/cam/'+r.id+'.html
 var i=Math.floor(Math.random()*reel.length);show(reel[i]);   // start on a random cam each page load
 setInterval(function(){i=(i+1)%reel.length;img.style.opacity=.25;setTimeout(function(){show(reel[i]);img.style.opacity=1;},180);},4000);
 })();
-</script>` + footer);
+</script>
+<script src="/globe.js" defer></script>` + footer);
 
 // ---- Browse (search + filter, client side) ----
 const chips = ['all', ...Object.keys(CATS).filter(k => cams.some(c => c.category === k))]
