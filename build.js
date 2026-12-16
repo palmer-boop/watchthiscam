@@ -682,7 +682,7 @@ var i=Math.floor(Math.random()*reel.length);show(reel[i]);   // start on a rando
 setInterval(function(){i=(i+1)%reel.length;img.style.opacity=.25;setTimeout(function(){show(reel[i]);img.style.opacity=1;},180);},4000);
 })();
 </script>
-<script src="/globe.js" defer></script>` + footer);
+<script src="/globe.js?v=2" defer></script>` + footer);
 
 // ---- Browse (search + filter, client side) ----
 const chips = ['all', ...Object.keys(CATS).filter(k => cams.some(c => c.category === k))]
