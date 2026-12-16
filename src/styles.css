@@ -362,6 +362,8 @@ body.ambient .wtile { aspect-ratio: auto; border: 0; border-radius: 0; }
 .globe-card .btn { justify-content: center; font-size: 17px; }
 .globe-x { position: absolute; top: 4px; right: 6px; border: 0; background: rgba(255,255,255,.9); border-radius: 50%; width: 34px; height: 34px; font-size: 24px; line-height: 1; cursor: pointer; z-index: 5; }
 .globe-help { color: var(--muted); font-size: 16px; margin: 10px 0 0; line-height: 1.5; }
+.globe-credit { color: var(--muted); font-size: 16px; margin: 4px 0 0; line-height: 1.5; }
+.globe-off ~ .globe-credit { display: none; }
 .gdot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; }
 .gdot.red { background: #ff3355; } .gdot.amber { background: #ffc21a; }
 .globe-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center; color: #e6eeff; font-size: 18px; }

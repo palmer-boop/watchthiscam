@@ -597,7 +597,8 @@ fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam — live ca
 <div class="globe-card" id="globecard" hidden></div>
 <noscript><div class="globe-fallback"><a class="btn big" href="/map.html">🗺️ Open the world map</a></div></noscript>
 </div>
-<p class="globe-help"><span class="gdot red"></span> live video &nbsp; <span class="gdot amber"></span> photo cam that refreshes. Drag to spin, zoom in, tap a dot to see that cam.</p>
+<p class="globe-help"><span class="gdot red"></span> live video &nbsp; <span class="gdot amber"></span> photo cam that refreshes. Drag to spin, zoom in, tap a dot to see that cam. The dark side is where it's night right now.</p>
+<p class="globe-credit">Earth imagery: NASA Blue Marble, Black Marble and MODIS, via NASA GIBS (ESDIS). Public domain.</p>
 </section>
 <div class="section-head" id="goldenhead" hidden><h2>🌅 Golden hour <span class="muted-h">sunrise &amp; sunset, live right now</span></h2><a href="/live/sunset.html">Sunsets happening now →</a></div>
 <div class="grid" id="goldengrid"></div>
