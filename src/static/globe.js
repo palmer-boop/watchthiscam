@@ -54,6 +54,7 @@
     ctl.autoRotate = !reduced; ctl.autoRotateSpeed = 0.55; ctl.enablePan = false;
     ctl.minDistance = 130; ctl.maxDistance = 600;
     box.classList.remove('globe-loading'); box.classList.add('globe-ready');
+    window.WTC_GLOBE = G; // handle for testing in the browser console
 
     // Phones: the page keeps scrolling over the globe until you tap "Spin it yourself".
     var tapBtn = document.getElementById('globetap');
@@ -75,9 +76,9 @@
       if (!best || Math.sqrt(bd) > lim) { card.hidden = true; return; }
       ctl.autoRotate = false;
       card.innerHTML = '<button class="globe-x" aria-label="Close">×</button>' +
-        '<a href="/cam/' + esc(best[3]) + '.html"><img src="' + esc(thumbUrl(best[7])) + '" alt="" onerror="this.style.display=\'none\'"></a>' +
+        '<a href="/cam/' + esc(best[3]) + '"><img src="' + esc(thumbUrl(best[7])) + '" alt="" onerror="this.style.display=\'none\'"></a>' +
         '<b>' + esc(best[4]) + '</b><span>' + esc(best[5] || '') + (best[6] ? ' · ' + esc(best[6]) : '') + '</span>' +
-        '<a class="btn" href="/cam/' + esc(best[3]) + '.html">' + (best[2] ? '▶ Watch live' : '📷 See it now') + '</a>';
+        '<a class="btn" href="/cam/' + esc(best[3]) + '">' + (best[2] ? '▶ Watch live' : '📷 See it now') + '</a>';
       card.hidden = false;
       card.querySelector('.globe-x').onclick = function () { card.hidden = true; };
     });
@@ -90,5 +91,5 @@
   }
 
   if (/[?&]globe=now/.test(location.search) || !('IntersectionObserver' in window)) start();
-  else new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); start(); } }, { rootMargin: '300px' }).observe(sec);
+  else new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); start(); } }, { rootMargin: '0px' }).observe(sec);
 })();
