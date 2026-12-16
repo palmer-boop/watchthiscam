@@ -13,7 +13,8 @@
   var LIB = 'https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js';
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
-  var small = Math.min(screen.width, screen.height) < 700;
+  // Some embedded browsers report a 0x0 screen; fall back to the window size then.
+  var small = Math.min(screen.width || innerWidth, screen.height || innerHeight) < 700;
   var saveData = !!(navigator.connection && navigator.connection.saveData);
   var started = false, G = null, onScreen = true;
   var gtime = (location.search.match(/[?&]gtime=([^&]+)/) || [])[1]; // test: light the globe as at this UTC time
