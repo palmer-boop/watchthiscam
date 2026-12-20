@@ -5961,5 +5961,36 @@
  "r4mXdVQuP6E": {
   "country": "US",
   "note": "Seascape Events Plaza, Miramar Beach FL: ENCO channel passed 4 cams on 14 Dec, so the channel-country fallback no longer covers it"
+ },
+ "6FLSjlQhiKo": {
+  "note": "Sydney Harbour Bridge and Opera House from McMahons Point",
+  "name": "Sydney Harbour Bridge and Opera House from McMahons Point",
+  "country": "AU",
+  "category": "city"
+ },
+ "P-NlDyi02LM": {
+  "note": "London Bridge and the Thames from the Golden Hinde",
+  "name": "London Bridge and the Thames from the Golden Hinde",
+  "country": "GB",
+  "category": "city",
+  "hand": 1
+ },
+ "q-_5Nu01tl8": {
+  "note": "Valparaíso bay from Cerro Barón",
+  "name": "Valparaíso bay from Cerro Barón",
+  "country": "CL",
+  "category": "city"
+ },
+ "-WygctSGJDQ": {
+  "note": "Viña del Mar: the city and the bay",
+  "name": "Viña del Mar: the city and the bay",
+  "country": "CL",
+  "category": "city"
+ },
+ "DhkGXCgqWjg": {
+  "note": "Vancouver Harbour and Canada Place",
+  "name": "Vancouver Harbour and Canada Place",
+  "country": "CA",
+  "category": "harbour"
  }
 }

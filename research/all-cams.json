@@ -9051,6 +9051,17 @@
   "source": "https://www.youtube.com/watch?v=lyN2JG7zowo"
  },
  {
+  "id": "london-bridge-and-the-thames-from-the-go",
+  "name": "London Bridge and the Thames from the Golden Hinde",
+  "country": "GB",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "P-NlDyi02LM",
+  "channel": "Beach Life Cams",
+  "watching": "12 watching",
+  "source": "https://www.youtube.com/watch?v=P-NlDyi02LM"
+ },
+ {
   "id": "mountain-view-bird-feeder-canada-60fps",
   "name": "Mountain View Bird Feeder - CANADA /60fps",
   "country": "CA",
@@ -9282,6 +9293,17 @@
   "source": "https://www.youtube.com/watch?v=0HCO9fncu_4"
  },
  {
+  "id": "vancouver-harbour-and-canada-place",
+  "name": "Vancouver Harbour and Canada Place",
+  "country": "CA",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "DhkGXCgqWjg",
+  "channel": "Vancouver City Views",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=DhkGXCgqWjg"
+ },
+ {
   "id": "pretare",
   "name": "Pretare",
   "country": "IT",
@@ -9309,10 +9331,10 @@
   "country": "FR",
   "category": "city",
   "type": "youtube",
-  "videoId": "-xzg3wujOVM",
+  "videoId": "bnp-e484Ksc",
   "channel": "PARIS TV",
   "watching": "4 watching",
-  "source": "https://www.youtube.com/watch?v=-xzg3wujOVM"
+  "source": "https://www.youtube.com/watch?v=bnp-e484Ksc"
  },
  {
   "id": "seaton-beach-spot-on-kiosk",
@@ -13127,6 +13149,17 @@
   "source": "https://www.youtube.com/watch?v=XzidH6z84nk"
  },
  {
+  "id": "valparaiso-bay-from-cerro-baron",
+  "name": "Valparaíso bay from Cerro Barón",
+  "country": "CL",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "q-_5Nu01tl8",
+  "channel": "PortalMedios Comunicaciones",
+  "watching": "2 watching",
+  "source": "https://www.youtube.com/watch?v=q-_5Nu01tl8"
+ },
+ {
   "id": "alexandria-bay-docks-thousand-islands",
   "name": "Alexandria Bay Docks, Thousand Islands",
   "country": "US",
@@ -14762,6 +14795,17 @@
   "channel": "Ashland Fiber Network",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=OLrV_Hgl5Wo"
+ },
+ {
+  "id": "vina-del-mar-the-city-and-the-bay",
+  "name": "Viña del Mar: the city and the bay",
+  "country": "CL",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "-WygctSGJDQ",
+  "channel": "Epicentro Chile",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=-WygctSGJDQ"
  },
  {
   "id": "firenze-in-diretta",
@@ -16751,6 +16795,17 @@
   "channel": "Public Webcam",
   "watching": "3 watching",
   "source": "https://www.youtube.com/watch?v=1j-V9OAVQN0"
+ },
+ {
+  "id": "sydney-harbour-bridge-and-opera-house-fr",
+  "name": "Sydney Harbour Bridge and Opera House from McMahons Point",
+  "country": "AU",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "6FLSjlQhiKo",
+  "channel": "Sydney Harbour LIVE",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=6FLSjlQhiKo"
  },
  {
   "id": "sacred-heart-church-borris-co-carlow",
