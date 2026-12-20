@@ -5992,5 +5992,53 @@
   "name": "Vancouver Harbour and Canada Place",
   "country": "CA",
   "category": "harbour"
+ },
+ "9ljoXhTxjag": {
+  "note": "Verbier: live view of the ski area",
+  "name": "Verbier: live view of the ski area",
+  "country": "CH",
+  "category": "ski"
+ },
+ "59onPq0dJXw": {
+  "note": "La Plagne: the Colorado slope",
+  "name": "La Plagne: the Colorado slope",
+  "country": "FR",
+  "category": "ski"
+ },
+ "ZAq6F1Sjwoc": {
+  "note": "Les Gets: Plateau des Chavannes",
+  "name": "Les Gets: Plateau des Chavannes",
+  "country": "FR",
+  "category": "ski"
+ },
+ "7pscn21DgL4": {
+  "note": "Livigno: the Carosello 3000 gondola",
+  "name": "Livigno: the Carosello 3000 gondola",
+  "country": "IT",
+  "category": "ski"
+ },
+ "oQ3k5rBTSm0": {
+  "note": "Zürs am Arlberg from Sporthotel Lorünser",
+  "name": "Zürs am Arlberg from Sporthotel Lorünser",
+  "country": "AT",
+  "category": "ski"
+ },
+ "CjG8iZY4JK4": {
+  "note": "Saalbach Hinterglemm: slopes and village",
+  "name": "Saalbach Hinterglemm: slopes and village",
+  "country": "AT",
+  "category": "ski"
+ },
+ "9b5evZuY47c": {
+  "note": "St. Moritz: the town and the lake",
+  "name": "St. Moritz: the town and the lake",
+  "country": "CH",
+  "category": "mountain"
+ },
+ "PeLTbbI2i6U": {
+  "note": "Ylläs ski resort: the gondola's lower station",
+  "name": "Ylläs ski resort: the gondola's lower station",
+  "country": "FI",
+  "category": "ski"
  }
 }

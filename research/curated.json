@@ -19787,5 +19787,94 @@
   "channel": "Monterey Bay Aquarium",
   "watching": "156 watching",
   "source": "https://www.youtube.com/watch?v=1VBPxAkaNDU"
+ },
+ {
+  "id": "la-plagne-the-colorado-slope",
+  "name": "La Plagne: the Colorado slope",
+  "country": "FR",
+  "state": "Colorado",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "59onPq0dJXw",
+  "channel": ".. SnapMyRide ..",
+  "watching": "18 watching",
+  "source": "https://www.youtube.com/watch?v=59onPq0dJXw"
+ },
+ {
+  "id": "les-gets-plateau-des-chavannes",
+  "name": "Les Gets: Plateau des Chavannes",
+  "country": "FR",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "ZAq6F1Sjwoc",
+  "channel": "lesgetsTV",
+  "watching": "4 watching",
+  "source": "https://www.youtube.com/watch?v=ZAq6F1Sjwoc"
+ },
+ {
+  "id": "verbier-live-view-of-the-ski-area",
+  "name": "Verbier: live view of the ski area",
+  "country": "CH",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "9ljoXhTxjag",
+  "channel": "Verbier",
+  "watching": "3 watching",
+  "source": "https://www.youtube.com/watch?v=9ljoXhTxjag"
+ },
+ {
+  "id": "livigno-the-carosello-3000-gondola",
+  "name": "Livigno: the Carosello 3000 gondola",
+  "country": "IT",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "7pscn21DgL4",
+  "channel": "Carosello 3000 - Livigno",
+  "watching": "5 watching",
+  "source": "https://www.youtube.com/watch?v=7pscn21DgL4"
+ },
+ {
+  "id": "saalbach-hinterglemm-slopes-and-village",
+  "name": "Saalbach Hinterglemm: slopes and village",
+  "country": "AT",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "CjG8iZY4JK4",
+  "channel": "TravelTrax",
+  "watching": "5 watching",
+  "source": "https://www.youtube.com/watch?v=CjG8iZY4JK4"
+ },
+ {
+  "id": "yllas-ski-resort-the-gondola-s-lower-sta",
+  "name": "Ylläs ski resort: the gondola's lower station",
+  "country": "FI",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "PeLTbbI2i6U",
+  "channel": "Ylläs Ski Resort, Ylläsjärvi",
+  "watching": "7 watching",
+  "source": "https://www.youtube.com/watch?v=PeLTbbI2i6U"
+ },
+ {
+  "id": "st-moritz-the-town-and-the-lake",
+  "name": "St. Moritz: the town and the lake",
+  "country": "CH",
+  "category": "mountain",
+  "type": "youtube",
+  "videoId": "9b5evZuY47c",
+  "channel": "St.Moritz",
+  "watching": "15 watching",
+  "source": "https://www.youtube.com/watch?v=9b5evZuY47c"
+ },
+ {
+  "id": "zurs-am-arlberg-from-sporthotel-lorunser",
+  "name": "Zürs am Arlberg from Sporthotel Lorünser",
+  "country": "AT",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "oQ3k5rBTSm0",
+  "channel": "Sporthotel Lorünser",
+  "watching": "1 watching",
+  "source": "https://www.youtube.com/watch?v=oQ3k5rBTSm0"
  }
 ]
