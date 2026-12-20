@@ -1060,40 +1060,41 @@ drawNight();setInterval(drawNight,120000);
 </script>` + footer);
 
 // ---- The Wall ----
-fs.writeFileSync(path.join(DIST, 'wall.html'), head('The Wall — Watch This Cam', 'The Wall: a grid of live cams from around the world, all playing at once. Leave it running on a big screen, or pick any one to watch it properly.', null, '/wall.html') + header + `
+// The grids, full-screen mode, build-your-own walls with a shareable link, the swap timer and sunrise/sunset mode all live in
+// src/static/wallscreen.js and wallscreen.css. No adverts on this page: it is left running on screens with nobody watching.
+fs.writeFileSync(path.join(DIST, 'wall.html'), head('Live webcam wall for your TV, tablet or spare screen | Watch This Cam', 'Put live cams from around the world on a TV, tablet or spare screen. Show 1, 4 or 9 at once, build your own wall and share the link, or follow the sunrise and sunset around the planet.', null, '/wall.html') + header + `
+<link rel="stylesheet" href="/wallscreen.css?v=1">
 <main class="wrap">
-<div class="section-head"><h1>📺 The Wall <span class="muted-h">the planet, live, all at once</span></h1>
-<div class="chips">
-<button class="chip" data-n="6">6</button><button class="chip on" data-n="9">9</button><button class="chip" data-n="12">12</button><button class="chip" data-n="16">16</button><button class="chip" data-n="24">24</button>
-<button class="btn" id="shuffle"><span class="dice">🎲</span> Shuffle wall</button>
-<button class="btn ghost" id="ambient">📺 Ambient</button></div></div>
-<div class="wall" id="wall"></div>
-<p style="color:var(--muted);font-size:13px;margin-top:12px">Every tile is live. Click any one to open it full. Photo cams refresh every few seconds.</p>
+<div class="section-head cw-hide"><h1>📺 Cam wall <span class="muted-h">live cams for a TV, tablet or spare screen</span></h1></div>
+<div class="cw-ctl cw-hide">
+<div class="cw-row"><b>What to show</b>
+<button type="button" class="chip on" data-m="mix">A mix from everywhere</button><button type="button" class="chip" data-m="sun">Sunrise and sunset</button><button type="button" class="chip" data-m="mine">My own wall</button></div>
+<div class="cw-row"><b>How many at once</b>
+<button type="button" class="chip" data-n="1">1</button><button type="button" class="chip" data-n="4">4</button><button type="button" class="chip" data-n="6">6</button><button type="button" class="chip on" data-n="9">9</button><button type="button" class="chip" data-n="12">12</button><button type="button" class="chip" data-n="16">16</button><button type="button" class="chip" data-n="24">24</button></div>
+<div class="cw-row"><b>Swap in a new cam</b>
+<button type="button" class="chip on" data-r="0">Never</button><button type="button" class="chip" data-r="30">Every 30 seconds</button><button type="button" class="chip" data-r="60">Every minute</button><button type="button" class="chip" data-r="300">Every 5 minutes</button><button type="button" class="chip" data-r="900">Every 15 minutes</button></div>
+<div id="cwbuild" hidden>
+<div class="cw-row"><b><label for="cwq">Add a cam</label></b><input id="cwq" type="search" autocomplete="off" placeholder="Search by place or name, like Bondi or Tokyo"></div>
+<div class="cw-row" id="cwres"></div>
+<div class="cw-row"><b>On your wall</b><span id="cwmine"></span><button type="button" class="chip" id="cwkeep">Keep the cams on the wall now</button></div>
+</div>
+<div class="cw-row"><button type="button" class="btn big" id="cwgo">Full screen</button><button type="button" class="btn ghost" id="cwshuffle"><span class="dice">🎲</span> Shuffle</button><button type="button" class="btn ghost" id="cwlink">Copy link for a TV or tablet</button></div>
+<div id="cwlinkbox" hidden><input id="cwlinkurl" type="text" readonly aria-label="Link to this wall"><span id="cwlinkmsg"></span></div>
+</div>
+<div class="cw" id="cw"></div>
+<div id="cwbrand"><span>Live cams via <b>Watch This Cam</b><span class="cw-x"> · watchthiscam.com</span></span><span class="cw-acts"><button type="button" id="cwfs">Full screen</button><button type="button" id="cwshuf2" class="cw-x">Shuffle</button><button type="button" id="cwedit">Change wall</button></span></div>
+<section class="cw-about cw-hide">
+<h2>Put it on a TV or tablet</h2>
+<p>Press Full screen and leave it running. The cams play without sound.</p>
+<p>To set up another screen, press Copy link and open that link on the TV or tablet. It opens straight into your wall, and one more tap makes it full screen.</p>
+<h2>Make your own wall</h2>
+<p>Choose My own wall, search for the cams you like and add them. You can pick up to 24. If you pick more than fit on the screen, the wall swaps through them.</p>
+<h2>Follow the sun</h2>
+<p>Sunrise and sunset shows cams in places where the sun is coming up or going down right now. It moves round the world as the day goes on. Not every camera faces the sun, so some will just show the light changing.</p>
+<p>Tap the name under any cam to open it on its own page.</p>
+</section>
 </main>
-<script src="/wall.js"></script>
-<script>
-var N=9,wall=document.getElementById('wall');
-function pick(n){var a=WALL.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t;}return a.slice(0,n);}
-function esc(s){return (s+'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
-function tile(c){var lbl=esc(c.n)+' · '+esc(c.co);
- if(c.type==='image')return '<a class="wtile" href="/cam/'+c.id+'.html"><img data-img="1" src="'+esc(c.src)+'" onerror="this.onerror=null;this.src=\\'/ph.svg\\'"><span class="wlabel">'+lbl+'</span></a>';
- return '<div class="wtile"><iframe src="'+esc(c.src)+'" allow="autoplay; encrypted-media" frameborder="0"></iframe><a class="wcover" href="/cam/'+c.id+'.html" title="'+lbl+'" aria-label="Open '+lbl+'"></a><span class="wlabel">'+lbl+'</span></div>';}
-function render(){wall.innerHTML=pick(N).map(tile).join('');}
-[].forEach.call(document.querySelectorAll('.chip[data-n]'),function(b){b.onclick=function(){N=+b.dataset.n;[].forEach.call(document.querySelectorAll('.chip[data-n]'),function(x){x.classList.toggle('on',x===b);});render();};});
-document.getElementById('shuffle').onclick=render;
-render();
-setInterval(function(){[].forEach.call(wall.querySelectorAll('img[data-img]'),function(im){var s=im.src.split('?')[0];im.src=s+'?_t='+Date.now();});},12000);
-// Ambient mode: fullscreen living wall that reshuffles itself
-var ambTimer;
-document.getElementById('ambient').onclick=function(){
- if(document.fullscreenElement){document.exitFullscreen();}
- else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(function(){});}
-};
-document.addEventListener('fullscreenchange',function(){
- if(document.fullscreenElement){document.body.classList.add('ambient');render();ambTimer=setInterval(render,45000);}
- else{document.body.classList.remove('ambient');clearInterval(ambTimer);}
-});
-</script>` + footer);
+<script src="/wall.js"></script><script src="/wallscreen.js?v=1"></script>` + footer);
 
 // ---- Location & category landing pages (SEO hubs) ----
 fs.mkdirSync(path.join(DIST, 'place'), { recursive: true });
