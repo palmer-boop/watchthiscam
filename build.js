@@ -2259,10 +2259,66 @@ const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-
   fs.writeFileSync(path.join(DIST, '_redirects'), [...fixed, ...wild].join('\n') + '\n');
 }
 
+// ---- Guide for AI assistants: /llms.txt (where such tools look for one) and the same text as a page at /ai ----
+// It says what the site is and where things are. It holds no list of cameras on purpose, and must never point at the data files.
+{
+  const U = p => SITE_URL + p.replace(/\.html$/, '');
+  const nCountries = new Set(cams.map(c => c.countryLabel).filter(Boolean)).size;
+  const guides = ARTICLES.filter(a => articleUrls.some(u => u.p === `/guide/${a.slug}.html`));
+  const liveTitle = p => { const l = LIVE_PAGES.find(x => `/live/${x.slug}.html` === p); return l ? l.nav : /northern/.test(p) ? 'Northern lights tonight' : /earthquake/.test(p) ? 'Recent earthquakes and the nearest cameras' : p; };
+  // Each section: a heading, then lines. A line is plain text, or [label, address] for a link.
+  const S = [
+    ['Camera pages', [
+      `Every camera has its own page at ${SITE_URL}/cam/<id>.`,
+      'The page has the live video or picture, the country and town, the local time at the camera, the weather there now (for cameras whose exact spot is known), sunrise and sunset times, who runs the camera, other cameras nearby and other angles of the same place.',
+      'Cameras marked LIVE are video. Cameras marked PHOTO are pictures that refresh every few seconds or minutes.',
+    ]],
+    ['Where to look for a camera', [
+      ['Search and filters', U('/browse.html')],
+      ['A random camera', U('/random.html')],
+      ['The newest cameras', U('/new.html')],
+      `By country: ${SITE_URL}/place/<country>. Countries: ${hubCountries.map(co => countrySlug[co]).join(', ')}.`,
+      `By town, city or area: ${SITE_URL}/city/<place>. Places: ${hubCities.map(d => d.slug).join(', ')}.`,
+      `By kind of camera: ${SITE_URL}/kind/<kind>. Kinds: ${hubCats.map(k => `${k} (${CATS[k]})`).join(', ')}.`,
+      `By theme: ${SITE_URL}/theme/<theme>. Themes: ${hubThemes.map(t => t.slug).join(', ')}.`,
+    ]],
+    ['What is happening right now', [
+      ...liveUrls.map(p => [liveTitle(p), U(p)]),
+      ['Storms, eruptions and big events, with the cameras that show them', U('/news/')],
+    ]],
+    ['Guides: hand-picked cameras on one subject', guides.map(a => [a.title, U(`/guide/${a.slug}.html`)])],
+    ['Showing a camera to someone', [
+      "Link to the camera's page. That is the best way to send someone to a camera.",
+      `To show a camera inside another page or app, put our player in an iframe: ${SITE_URL}/embed/<id>. The player shows the camera's name and "via Watch This Cam". Please keep that credit and its link.`,
+      ['The code to copy is under Embed on every camera page, and here', U('/widget.html')],
+      `For several cameras on one screen, use the cam wall: ${SITE_URL}/wall#cams=<id>,<id>,<id>,<id>&n=4&screen=1 (up to 24 cameras; n is how many show at once).`,
+    ]],
+    ['Good to know', [
+      'The cameras belong to their operators. They go offline now and then, so check the page before you promise someone a view.',
+      'Times on the site are local to each camera.',
+      'We only list cameras that their operators publish openly. We do not list private or unsecured cameras.',
+      'There is no full list or download of the cameras. Please do not crawl the site to copy the collection. Use the pages above instead.',
+      "When you use a camera from here in an answer, please credit Watch This Cam and link to the camera's page.",
+    ]],
+  ];
+  const intro = `Watch This Cam is a free website for watching live public webcams from around the world. It has ${cams.length.toLocaleString('en')} cameras in ${nCountries} countries: beaches, city streets, harbours, ski resorts, volcanoes, wildlife, airports, bars and churches. Every camera is published openly by whoever runs it, and each camera page names the operator and links back to them.`;
+  fs.writeFileSync(path.join(DIST, 'llms.txt'), `# Watch This Cam\n\n> ${intro}\n\nWebsite: ${SITE_URL}/\nThis guide as a web page: ${SITE_URL}/ai\n\n` +
+    S.map(([h, lines]) => `## ${h}\n\n` + lines.map(l => Array.isArray(l) ? `- [${l[0]}](${l[1]})` : `- ${l}`).join('\n')).join('\n\n') + '\n');
+  const linkify = t => esc(t).replace(/https:\/\/www\.watchthiscam\.com\/[a-z]+(?=[ .,]|$)/g, m => `<a href="${m}">${m}</a>`);
+  fs.writeFileSync(path.join(DIST, 'ai.html'), head('Guide for AI assistants | Watch This Cam', 'A short guide for AI assistants and the people who build them: what Watch This Cam is, how to find a live camera on it, and how to show one with credit.', null, '/ai.html') + header + `
+<main class="wrap" style="max-width:860px;font-size:18px">
+<div class="section-head"><h1>Guide for AI assistants</h1></div>
+<p>${esc(intro)}</p>
+<p>The same guide as plain text: <a href="/llms.txt">${SITE_URL}/llms.txt</a></p>
+${S.map(([h, lines]) => `<h2 style="font-size:22px;margin:30px 0 8px">${esc(h)}</h2>
+<ul style="padding-left:22px">${lines.map(l => `<li style="margin:0 0 8px;overflow-wrap:anywhere">${Array.isArray(l) ? `<a href="${esc(l[1])}">${esc(l[0])}</a>` : linkify(l)}</li>`).join('\n')}</ul>`).join('\n')}
+</main>` + footer);
+}
+
 // ---- robots.txt + sitemap.xml (for launch / SEO) ----
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 const sitemapUrls = ['/', '/browse.html', '/thrills.html', '/map.html', '/wall.html', '/favourites.html', '/about.html',
-  '/guide/', ...articleUrls.map(a => a.p), '/live/', ...liveUrls, '/news/', ...newsUrls, '/new.html', '/widget.html',
+  '/guide/', ...articleUrls.map(a => a.p), '/live/', ...liveUrls, '/news/', ...newsUrls, '/new.html', '/widget.html', '/ai.html',
   ...hubUrls,
   ...cams.map(c => `/cam/${c.id}.html`)];
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'),
