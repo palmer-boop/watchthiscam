@@ -12,6 +12,20 @@
   var MAXN = 9, MAXMINE = 24, MINW = 220, MINH = 200, CAP = 30;
   var S = { mode: 'mix', n: 4, rot: 0, cams: [] };
   var order = [], ptr = 0, shown = [], pool = null, rotTimer = null, ri = 0, dead = 0, live = false, hideTimer = null, gen = 0, lastFit = 0;
+  // Can players start by themselves here? Not when the page that embeds the wall left the "allow autoplay" part off its iframe.
+  var AUTO = true;
+  try { var fp = document.featurePolicy || document.permissionsPolicy; if (fp && fp.allowsFeature && !fp.allowsFeature('autoplay')) AUTO = false; } catch (e) {}
+  function yt(id, auto) {
+    return 'https://www.youtube-nocookie.com/embed/' + id + (auto ? '?autoplay=1&mute=1&controls=0' : '?autoplay=0&controls=1') +
+      '&playsinline=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+  }
+  // A player that has told us it is there but has not started playing gets YouTube's own picture and play button,
+  // so the visitor sees something to tap instead of a black box.
+  function tapIfStuck(f, c, tries) {
+    if (!f.parentNode || f._played || !f._heard) return;
+    if (f._st === 3 && tries < 2) { setTimeout(function () { tapIfStuck(f, c, tries + 1); }, 6000); return; }
+    f._played = true; f.onload = null; f.src = yt(c.s, false);
+  }
   function esc(s) { return (s + '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.random() * (i + 1) | 0, t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
@@ -97,7 +111,8 @@
     f.title = c.n;
     if (c.t === 'y') {
       f.onload = function () { listen(f); setTimeout(function () { listen(f); }, 2500); };
-      f.src = 'https://www.youtube-nocookie.com/embed/' + c.s + '?autoplay=1&mute=1&playsinline=1&controls=0&rel=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+      f.src = yt(c.s, AUTO);
+      if (AUTO) setTimeout(function () { tapIfStuck(f, c, 0); }, 10000);
     } else f.src = c.s;
     p.appendChild(f);
   }
@@ -124,9 +139,13 @@
   window.addEventListener('message', function (e) {
     if (!/youtube/.test(e.origin) || typeof e.data !== 'string') return;
     var d; try { d = JSON.parse(e.data); } catch (x) { return; }
-    if (!d || d.event !== 'onError') return;
-    var fs = wall.getElementsByTagName('iframe');
-    for (var i = 0; i < fs.length; i++) if (fs[i].contentWindow === e.source) { swapEl(fs[i].parentNode.parentNode); break; }
+    if (!d) return;
+    var fs = wall.getElementsByTagName('iframe'), f = null;
+    for (var i = 0; i < fs.length; i++) if (fs[i].contentWindow === e.source) { f = fs[i]; break; }
+    if (!f) return;
+    f._heard = true;
+    if (d.event === 'onError') swapEl(f.parentNode.parentNode);
+    else if (d.info && typeof d.info.playerState === 'number') { f._st = d.info.playerState; if (f._st === 1) f._played = true; }
   });
   // Photo cams: a fresh picture every 15 seconds, shown once it has loaded.
   setInterval(function () {

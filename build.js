@@ -1370,7 +1370,7 @@ fs.writeFileSync(path.join(DIST, 'embed', 'wall.html'), `<!doctype html><html la
 #ewb a{color:#fff;font-weight:600;text-decoration:none}#ewb a:hover{text-decoration:underline}</style></head><body>
 <div id="ew"></div>
 <div id="ewb">Live cams via <a href="${SITE_URL}/wall" target="_blank" rel="noopener">Watch This Cam</a></div>
-<script src="/wallembed.js?v=1"></script>
+<script src="/wallembed.js?v=2"></script>
 </body></html>`);
 const LIVE_PAGES = [
   { slug: 'sunset', mode: 'sunset', sun: 1, nav: 'Sunsets happening now', sub: 'Where the sun is going down', title: 'Watch a sunset right now: live cams where the sun is going down', metaTitle: 'Live sunset cams: watch the sun go down right now | Watch This Cam',
