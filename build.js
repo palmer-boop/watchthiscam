@@ -1777,7 +1777,6 @@ const ARTICLES = [
       { vid: 'ZAq6F1Sjwoc', why: "The Plateau des Chavannes above Les Gets, in the Portes du Soleil, with a chairlift running past." },
       { vid: '7pscn21DgL4', why: "The Carosello 3000 gondola at Livigno, high in the Italian Alps near the Swiss border." },
       { vid: 'oQ3k5rBTSm0', why: "Zürs am Arlberg in Austria, from a hotel in the village." },
-      { vid: 'CjG8iZY4JK4', why: "The slopes and village at Saalbach Hinterglemm, in Austria's Salzburg region." },
       { vid: '9b5evZuY47c', why: "St. Moritz in the Swiss Engadin, looking over the town and its lake, which freezes in winter." },
       { vid: 'PeLTbbI2i6U', why: "The lower gondola station at Ylläs in Finnish Lapland. In midwinter the sun barely rises here, so the slopes are floodlit." },
     ],
