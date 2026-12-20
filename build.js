@@ -1069,7 +1069,7 @@ drawNight();setInterval(drawNight,120000);
 // The grids, full-screen mode, build-your-own walls with a shareable link, the swap timer and sunrise/sunset mode all live in
 // src/static/wallscreen.js and wallscreen.css. No adverts on this page: it is left running on screens with nobody watching.
 fs.writeFileSync(path.join(DIST, 'wall.html'), head('Live webcam wall for your TV, tablet or spare screen | Watch This Cam', 'Put live cams from around the world on a TV, tablet or spare screen. Show 1, 4 or 9 at once, build your own wall and share the link, or follow the sunrise and sunset around the planet.', null, '/wall.html') + header + `
-<link rel="stylesheet" href="/wallscreen.css?v=1">
+<link rel="stylesheet" href="/wallscreen.css?v=2">
 <main class="wrap">
 <div class="section-head cw-hide"><h1>📺 Cam wall <span class="muted-h">live cams for a TV, tablet or spare screen</span></h1></div>
 <div class="cw-ctl cw-hide">
@@ -1084,8 +1084,9 @@ fs.writeFileSync(path.join(DIST, 'wall.html'), head('Live webcam wall for your T
 <div class="cw-row" id="cwres"></div>
 <div class="cw-row"><b>On your wall</b><span id="cwmine"></span><button type="button" class="chip" id="cwkeep">Keep the cams on the wall now</button></div>
 </div>
-<div class="cw-row"><button type="button" class="btn big" id="cwgo">Full screen</button><button type="button" class="btn ghost" id="cwshuffle"><span class="dice">🎲</span> Shuffle</button><button type="button" class="btn ghost" id="cwlink">Copy link for a TV or tablet</button></div>
+<div class="cw-row"><button type="button" class="btn big" id="cwgo">Full screen</button><button type="button" class="btn ghost" id="cwshuffle"><span class="dice">🎲</span> Shuffle</button><button type="button" class="btn ghost" id="cwlink">Copy link for a TV or tablet</button><button type="button" class="btn ghost" id="cwembed">Copy embed code</button></div>
 <div id="cwlinkbox" hidden><input id="cwlinkurl" type="text" readonly aria-label="Link to this wall"><span id="cwlinkmsg"></span></div>
+<div id="cwembedbox" hidden><textarea id="cwembedcode" readonly rows="4" spellcheck="false" aria-label="Embed code for this wall"></textarea><span id="cwembedmsg"></span></div>
 </div>
 <div class="cw" id="cw"></div>
 <div id="cwbrand"><span>Live cams via <b>Watch This Cam</b><span class="cw-x"> · watchthiscam.com</span></span><span class="cw-acts"><button type="button" id="cwfs">Full screen</button><button type="button" id="cwshuf2" class="cw-x">Shuffle</button><button type="button" id="cwedit">Change wall</button></span></div>
@@ -1095,12 +1096,14 @@ fs.writeFileSync(path.join(DIST, 'wall.html'), head('Live webcam wall for your T
 <p>To set up another screen, press Copy link and open that link on the TV or tablet. It opens straight into your wall, and one more tap makes it full screen.</p>
 <h2>Make your own wall</h2>
 <p>Choose My own wall, search for the cams you like and add them. You can pick up to 24. If you pick more than fit on the screen, the wall swaps through them.</p>
+<h2>Put it on your own website</h2>
+<p>Set the wall up the way you like it, then press Copy embed code and paste the code into your page. The wall plays without sound, shows up to 9 cams at once and fewer on a phone, and keeps a small link back to Watch This Cam.</p>
 <h2>Follow the sun</h2>
 <p>Sunrise and sunset shows cams in places where the sun is coming up or going down right now. It moves round the world as the day goes on. Not every camera faces the sun, so some will just show the light changing.</p>
 <p>Tap the name under any cam to open it on its own page.</p>
 </section>
 </main>
-<script src="/wall.js"></script><script src="/wallscreen.js?v=1"></script>` + footer);
+<script src="/wall.js"></script><script src="/wallscreen.js?v=2"></script>` + footer);
 
 // ---- Location & category landing pages (SEO hubs) ----
 fs.mkdirSync(path.join(DIST, 'place'), { recursive: true });
@@ -1341,6 +1344,34 @@ const sunPts = (() => {
   return out;
 })();
 fs.writeFileSync(path.join(DIST, 'sunpts.js'), 'window.SUNPTS=' + JSON.stringify(sunPts) + ';');
+
+// ---- The Wall as an embed (/embed/wall): the same wall, in an iframe on someone else's page ----
+// It gets its cams from small files, never the full list: one small file per cam for chosen cams (/wc/<id>.json), and one
+// small pool of outdoor live cams (the video ones from the sun list) for the mix and sunrise/sunset walls.
+if (cams.some(c => c.id === 'wall')) throw new Error('a cam has the id "wall", which the /embed/wall page needs');
+fs.writeFileSync(path.join(DIST, 'wallpool.json'), JSON.stringify(sunPts.filter(p => p[6]).map(p => [p[0], p[1], p[2], p[4], p[5], p[6]])));
+fs.mkdirSync(path.join(DIST, 'wc'), { recursive: true });
+for (const c of cams) fs.writeFileSync(path.join(DIST, 'wc', c.id + '.json'), JSON.stringify({ n: c.name, p: c.place || c.countryLabel || '',
+  t: c.type === 'image' ? 'i' : isPlayer(c) ? 'p' : 'y', s: c.type === 'image' ? c.imageUrl : isPlayer(c) ? c.embedUrl : c.videoId }));
+fs.writeFileSync(path.join(DIST, 'embed', 'wall.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live webcam wall | Watch This Cam</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${SITE_URL}/wall">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#fff;font:16px/1.25 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+#ew{position:absolute;inset:0 0 36px 0;display:grid;gap:2px;background:#000}
+.ew-t{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:#0b0f17}
+.ew-p{position:relative;flex:1;min-height:0;background:#000}
+.ew-p iframe,.ew-p img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;background:#000}
+.ew-c{flex:none;display:flex;gap:8px;height:30px;line-height:30px;padding:0 8px;font-size:16px;color:#e8edf6;text-decoration:none;white-space:nowrap;overflow:hidden}
+.ew-c b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.ew-c span{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#9fb0cc}
+.ew-c:hover b{text-decoration:underline}
+.ew-b{align-items:center;justify-content:center;gap:4px;text-align:center;text-decoration:none;color:#fff;font-size:20px;padding:8px}
+.ew-b span{color:#9fb0cc;font-size:16px}
+#ewb{position:absolute;left:0;right:0;bottom:0;height:36px;display:flex;align-items:center;justify-content:center;gap:5px;background:#0b0f17;color:#9fb0cc;font-size:16px;white-space:nowrap}
+#ewb a{color:#fff;font-weight:600;text-decoration:none}#ewb a:hover{text-decoration:underline}</style></head><body>
+<div id="ew"></div>
+<div id="ewb">Live cams via <a href="${SITE_URL}/wall" target="_blank" rel="noopener">Watch This Cam</a></div>
+<script src="/wallembed.js?v=1"></script>
+</body></html>`);
 const LIVE_PAGES = [
   { slug: 'sunset', mode: 'sunset', sun: 1, nav: 'Sunsets happening now', sub: 'Where the sun is going down', title: 'Watch a sunset right now: live cams where the sun is going down', metaTitle: 'Live sunset cams: watch the sun go down right now | Watch This Cam',
     desc: 'Somewhere in the world the sun is setting right now. These are the live webcams where it is happening, soonest first, with the cloudy ones at the bottom.',

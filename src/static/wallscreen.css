@@ -43,3 +43,6 @@ body.cw-on #cwbrand { display: flex; position: fixed; left: 0; right: 0; bottom:
 #cwbrand button:hover, #cwbrand button:focus-visible { background: #1666c9; border-color: #1666c9; color: #fff; outline: 0; }
 @media (max-width: 760px) { #cwbrand .cw-x { display: none; } .cw-row > b { min-width: 100%; } }
 @media (max-width: 520px) { body.cw-on { --cwb: 80px; } body.cw-on #cwbrand { flex-direction: column; justify-content: center; gap: 4px; } }
+#cwembedbox { margin: 10px 0 4px; }
+#cwembedcode { display: block; box-sizing: border-box; width: min(100%, 720px); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: 16px/1.4 ui-monospace, Consolas, monospace; resize: vertical; }
+#cwembedmsg { display: block; margin-top: 6px; font-size: 16px; color: var(--muted); }

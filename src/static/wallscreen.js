@@ -286,6 +286,7 @@
     [].forEach.call(document.querySelectorAll('[data-r]'), function (b) { b.classList.toggle('on', +b.getAttribute('data-r') === S.rot); });
     var bld = $('cwbuild'); if (bld) bld.hidden = S.mode !== 'mine';
     var lb = $('cwlinkbox'); if (lb) lb.hidden = true;
+    var eb = $('cwembedbox'); if (eb) eb.hidden = true;
     var m = $('cwmine');
     if (m) {
       var list = mine();
@@ -316,6 +317,7 @@
     else if (b.id === 'cwfs') { if (fsEl()) exitFs(); else goFull(); }
     else if (b.id === 'cwedit') leave();
     else if (b.id === 'cwlink') copyLink();
+    else if (b.id === 'cwembed') copyEmbed();
   });
   function copyLink() {
     var u = SITE + '/wall#' + enc(true), box = $('cwlinkbox'), inp = $('cwlinkurl'), msg = $('cwlinkmsg');
@@ -323,6 +325,20 @@
     var extra = S.mode === 'mix' ? ' It shows a fresh mix of cams each time.' : '';
     function done(ok) { msg.textContent = (ok ? 'Link copied. Open it on your TV or tablet and it goes straight to this wall.' : 'Copy this link and open it on your TV or tablet.') + extra; }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { done(true); }, function () { done(false); });
+    else { var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} done(ok); }
+  }
+  // The same wall as a piece of code to paste into another website. The embed shows 9 cams at most.
+  function copyEmbed() {
+    var a = [], box = $('cwembedbox'), ta = $('cwembedcode'), msg = $('cwembedmsg');
+    if (!box || !ta) return;
+    if (S.mode === 'mine' && S.cams.length) a.push('cams=' + S.cams.join(',')); else a.push('mode=' + (S.mode === 'sun' ? 'sun' : 'mix'));
+    a.push('n=' + Math.min(S.n, 9));
+    if (S.rot) a.push('rotate=' + S.rot);
+    var code = '<iframe src="https://www.watchthiscam.com/embed/wall#' + a.join('&') + '" width="100%" height="640" style="width:100%;height:80vh;min-height:420px;max-height:760px;border:0" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="Live webcam wall"></iframe>\n<p style="font-size:13px">Live cams via <a href="https://www.watchthiscam.com/wall">Watch This Cam</a></p>';
+    box.hidden = false; ta.value = code; ta.focus(); ta.select();
+    var note = ' Paste it into your own page. It shows up to 9 cams at once, and fewer on a small screen.';
+    function done(ok) { if (msg) msg.textContent = (ok ? 'Embed code copied.' : 'Copy this code.') + note; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(function () { done(true); }, function () { done(false); });
     else { var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} done(ok); }
   }
   var q = $('cwq'), res = $('cwres');
