@@ -483,6 +483,12 @@ fs.writeFileSync(path.join(DIST, 'wall.js'), 'window.WALL=' + JSON.stringify(cam
   src: c.type === 'image' ? c.imageUrl : isPlayer(c) ? c.embedUrl : `https://www.youtube-nocookie.com/embed/${c.videoId}?autoplay=1&mute=1&playsinline=1&controls=0&rel=0`,
 }))) + ';');
 
+// Find-a-cam tool (functions/mcp.js and functions/api/find.js): its search index. Written outside dist so it is never served as a file,
+// and kept out of git. Rows: [id, name, place, kind, live video 1 / photo 0, time zone, extra words].
+fs.mkdirSync(path.join(ROOT, 'fn-data'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON.stringify(cams.map(c => [c.id, c.name, c.place || c.countryLabel || '', c.catLabel,
+  c.type !== 'image' || c.isMjpeg ? 1 : 0, c.tz || '', [c.category].concat(c.themes || []).join(' ')])) + ';\n');
+
 const livePill = c => c.type === 'image' && !c.isMjpeg
   ? `<span class="pill snap"><span class="dot"></span>PHOTO</span>`
   : `<span class="pill"><span class="dot"></span>LIVE</span>`;
@@ -2281,6 +2287,11 @@ const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-
       `By town, city or area: ${SITE_URL}/city/<place>. Places: ${hubCities.map(d => d.slug).join(', ')}.`,
       `By kind of camera: ${SITE_URL}/kind/<kind>. Kinds: ${hubCats.map(k => `${k} (${CATS[k]})`).join(', ')}.`,
       `By theme: ${SITE_URL}/theme/<theme>. Themes: ${hubThemes.map(t => t.slug).join(', ')}.`,
+    ]],
+    ['Find-a-cam tool', [
+      `For AI assistants that can use tools (MCP): connect to ${SITE_URL}/mcp. It has one tool, find_cams. Give it a place, a kind of camera or both, and it returns up to 5 cameras, each with its page, a player address and the local time there. No sign-in is needed.`,
+      `The same search as a plain web address: ${SITE_URL}/api/find?q=bondi+beach (add &limit=3 for fewer). It answers in JSON.`,
+      'Both give at most 5 cameras per question and limit how often one visitor can ask.',
     ]],
     ['What is happening right now', [
       ...liveUrls.map(p => [liveTitle(p), U(p)]),
