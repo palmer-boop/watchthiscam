@@ -1,5 +1,187 @@
 [
  {
+  "slug": "california-sierra-snow-storm-december-2026",
+  "status": "live",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "until": "2026-12-22",
+  "short": "California winter storm: Sierra snow",
+  "title": "California winter storm, live: Sierra snow, cam by cam",
+  "metaTitle": "California snow storm live cams, December 2026 | Watch This Cam",
+  "desc": "Watch the California winter storm live: webcams on Interstate 80 near Donner Summit, Highway 50, Lake Tahoe, Mammoth Mountain and Highway 395, with the official warnings updated live.",
+  "lede": "A winter storm is forecast to hit the mountains of California on Sunday 20 December and into Monday, just as Christmas week begins. The US National Weather Service has Winter Storm Warnings out from the Oregon border down through Lake Tahoe, Yosemite’s high country and Mammoth. These are the live cameras in its path, with the warnings in force right now and the temperature, snow and wind at each camera.",
+  "asOf": "Saturday 19 December 2026, Pacific time",
+  "facts": [
+   {
+    "t": "Northern Sierra, including Interstate 80: 10 to 20 inches (25 to 50 cm) of snow above 5,000 ft, with over 2 feet (60 cm) on the higher peaks. Heaviest on Sunday evening, at 1 to 3 inches an hour at times. Winter Storm Warning from 10 am Sunday to 4 pm Monday.",
+    "src": "NWS Sacramento"
+   },
+   {
+    "t": "Lake Tahoe area: 3 to 8 inches (8 to 20 cm) of snow, and 8 to 18 inches (20 to 45 cm) above 7,000 ft. Gusts up to 65 mph (105 km/h), and over 100 mph (160 km/h) on the ridge tops. Winter Storm Warning from 4 pm Sunday to 10 am Monday.",
+    "src": "NWS Reno"
+   },
+   {
+    "t": "On Lake Tahoe itself, waves of 3 to 6 ft (1 to 2 m) are forecast, highest along the northeastern shores. High Wind Warning from 4 am to 7 pm Sunday.",
+    "src": "NWS Reno"
+   },
+   {
+    "t": "Mono County and Highway 395: 2 to 8 inches (5 to 20 cm) of snow near and west of the highway, and 8 to 14 inches (20 to 35 cm) near the Sierra crest above 8,000 ft. Before the snow, gusts of 70 to 80 mph (113 to 129 km/h) are possible in wind-prone canyons along Highway 395.",
+    "src": "NWS Reno"
+   },
+   {
+    "t": "Southern Sierra, including Yosemite outside the valley, Kings Canyon and Sequoia: 4 to 8 inches (10 to 20 cm) above 6,000 ft and around a foot (30 cm) higher up. Winter Storm Warning from 10 am Sunday to 4 pm Monday.",
+    "src": "NWS Hanford"
+   },
+   {
+    "t": "Far north: up to 11 inches (28 cm) in northeastern interior Humboldt above 2,000 ft, including Berry Summit on Highway 299, with gusts up to 70 mph (113 km/h). Winter Storm Warning from 10 am Sunday to 3 am Tuesday.",
+    "src": "NWS Eureka"
+   }
+  ],
+  "alerts": {
+   "areas": [
+    "CA",
+    "NV"
+   ],
+   "match": "Winter Storm|Blizzard|High Wind Warning|Avalanche|Winter Weather Advisory"
+  },
+  "sections": [
+   {
+    "h": "Interstate 80 and Donner Summit",
+    "p": "The main road over the Sierra. The road pictures come from Caltrans. Kingvale and Soda Springs are on the climb to Donner Summit, and Floriston is on the way down to Reno.",
+    "ids": [
+     "hwy-80-at-soda-springs-eb",
+     "hwy-80-at-kingvale-wb",
+     "hwy-80-at-old-ag-sta",
+     "hwy-80-at-hwy-89",
+     "hwy-80-at-floriston",
+     "reno-arch-camera"
+    ]
+   },
+   {
+    "h": "Lake Tahoe and Highway 50",
+    "p": "Ski resorts and the roads around the lake. Echo Summit is the top of Highway 50. Bear Valley is further south, on the west side of the Sierra.",
+    "ids": [
+     "palisades-tahoe-ski-resort-palisades-bas",
+     "sierra-at-tahoe-grandview",
+     "bear-valley-mountain-resort-summit",
+     "hwy-50-at-echo-summit",
+     "hwy-50-at-twin-bridges",
+     "hwy-50-at-meyers",
+     "hwy-50-at-hwy-89",
+     "hwy-50-at-ski-run",
+     "hwy-89-at-hwy-28",
+     "hwy-28-at-hwy-267-kings-beach"
+    ]
+   },
+   {
+    "h": "Mammoth, June Mountain and Highway 395",
+    "p": "The east side of the range, where the wind comes first and the snow follows on Sunday evening. Conway Summit is the highest point on Highway 395.",
+    "ids": [
+     "mammoth-mountain-the-summit",
+     "mammoth-mountain-main-lodge",
+     "mammoth-mountain-mccoy-station",
+     "mammoth-mountain-canyon-lodge",
+     "mammoth-mountain-chair-14-outpost",
+     "mammoth-lakes-tamarack-lodge",
+     "june-mountain-the-upper-slopes",
+     "june-mountain-by-the-chalet",
+     "sr-203-mammoth-mountain",
+     "us-395-conway-summit",
+     "us-395-crestview",
+     "us-395-mcgee-creek-road",
+     "us-395-tom-s-place",
+     "us-395-bridgeport",
+     "us-395-sr-108-sonora-junction"
+    ]
+   },
+   {
+    "h": "The far north",
+    "p": "Berry Summit on Highway 299, and the mountain roads around Mount Shasta and Burney.",
+    "ids": [
+     "sr-299-berry-summit-looking-south-c035",
+     "sr-299-berry-summit-vista-point-east",
+     "abrams-lake-nb",
+     "grass-lake",
+     "anderson-grade",
+     "hatchet-mtn"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "Caltrans QuickMap: road closures and chain controls",
+    "https://quickmap.dot.ca.gov/"
+   ],
+   [
+    "National Weather Service Reno (Lake Tahoe, Mono County)",
+    "https://www.weather.gov/rev/"
+   ],
+   [
+    "National Weather Service Sacramento (Interstate 80)",
+    "https://www.weather.gov/sto/"
+   ],
+   [
+    "National Weather Service Hanford (Yosemite, Sequoia, Kings Canyon)",
+    "https://www.weather.gov/hnx/"
+   ],
+   [
+    "National Weather Service Eureka (Highway 299)",
+    "https://www.weather.gov/eka/"
+   ]
+  ],
+  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check Caltrans before you drive: forecasters warn of whiteout conditions that could make travel treacherous and potentially life-threatening. Cameras can drop offline in a storm.",
+  "coords": {
+   "reno-arch-camera": [
+    39.528,
+    -119.814
+   ],
+   "palisades-tahoe-ski-resort-palisades-bas": [
+    39.197,
+    -120.236
+   ],
+   "sierra-at-tahoe-grandview": [
+    38.8,
+    -120.081
+   ],
+   "bear-valley-mountain-resort-summit": [
+    38.492,
+    -120.044
+   ],
+   "mammoth-mountain-the-summit": [
+    37.631,
+    -119.033
+   ],
+   "mammoth-mountain-main-lodge": [
+    37.651,
+    -119.037
+   ],
+   "mammoth-mountain-mccoy-station": [
+    37.642,
+    -119.033
+   ],
+   "mammoth-mountain-canyon-lodge": [
+    37.647,
+    -119.003
+   ],
+   "mammoth-mountain-chair-14-outpost": [
+    37.645,
+    -119.06
+   ],
+   "mammoth-lakes-tamarack-lodge": [
+    37.614,
+    -119.006
+   ],
+   "june-mountain-the-upper-slopes": [
+    37.747,
+    -119.09
+   ],
+   "june-mountain-by-the-chalet": [
+    37.757,
+    -119.09
+   ]
+  }
+ },
+ {
   "slug": "california-king-tides-surf-november-2026",
   "status": "ended",
   "published": "2026-11-25",
