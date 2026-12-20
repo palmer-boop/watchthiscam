@@ -1,5 +1,197 @@
 [
  {
+  "slug": "california-big-surf-high-tides-december-2026",
+  "status": "live",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "until": "2026-12-24",
+  "short": "California coast: big surf and high tides",
+  "title": "California big surf and high tides, live: the coast cam by cam",
+  "metaTitle": "California big surf and high tides live cams, December 2026 | Watch This Cam",
+  "desc": "Watch the California coast live as big surf meets very high tides before Christmas: webcams at San Francisco, Monterey, Morro Bay, Malibu, Huntington Beach, Oceanside and San Diego, with the official warnings updated live.",
+  "lede": "Big surf and very high tides are arriving together on the California coast in the days before Christmas. The US National Weather Service has a High Surf Warning and a Coastal Flood Warning out for Monday on the Central Coast, with lower-level surf and flood advisories around San Francisco, Los Angeles and San Diego. The tides keep climbing into Christmas week. These are the live cameras along that coast, with the warnings in force right now and the weather at each camera.",
+  "asOf": "Saturday 19 December 2026, Pacific time",
+  "facts": [
+   {
+    "t": "San Luis Obispo County and Santa Barbara County Central Coast beaches: breaking waves of 15 to 22 ft (5 to 7 m). High Surf Warning from 8 am to 10 pm Monday. Significant coastal flooding is expected around the morning high tide, with a Coastal Flood Warning from 3 am to 10 am Monday.",
+    "src": "NWS Los Angeles/Oxnard"
+   },
+   {
+    "t": "San Francisco, Point Reyes, the San Francisco Peninsula coast, Monterey Bay and Big Sur: breaking waves of 20 to 25 ft (6 to 8 m). High Surf Advisory from 9 pm Sunday to 9 pm Monday.",
+    "src": "NWS San Francisco Bay Area"
+   },
+   {
+    "t": "San Francisco and the Bay shoreline: up to 2.1 ft (0.6 m) of water above ground level is possible in low-lying areas. A Coastal Flood Watch for up to 2.8 ft (0.9 m) runs from Wednesday afternoon to Saturday afternoon.",
+    "src": "NWS San Francisco Bay Area"
+   },
+   {
+    "t": "The San Francisco tide gauge is forecast to reach 7.6 ft (MLLW) on Monday morning, rising to 8.5 ft at 11:30 am on Friday, Christmas Day. That is 2.7 ft above normal. Forecasters say this is a long-range forecast and it will change.",
+    "src": "NWS San Francisco Bay Area"
+   },
+   {
+    "t": "Ventura County beaches: breaking waves of 7 to 12 ft (2 to 4 m), with sets to 14 ft on Monday. Malibu and Los Angeles County beaches: 5 to 7 ft, with sets to 9 ft. High Surf Advisories until Tuesday, and minor to locally moderate coastal flooding is expected early on Monday.",
+    "src": "NWS Los Angeles/Oxnard"
+   },
+   {
+    "t": "San Diego County: breaking waves of 4 to 8 ft (1 to 2 m), with sets to around 10 ft, until 2 pm Tuesday. On the San Diego and Orange County coasts, tides over 8 ft (MLLW) are expected from Wednesday to Friday, peaking on Thursday, Christmas Eve. Coastal Flood Watch from early Tuesday to Thursday afternoon.",
+    "src": "NWS San Diego"
+   }
+  ],
+  "alerts": {
+   "areas": [
+    "CA"
+   ],
+   "match": "High Surf Warning|High Surf Advisory|Coastal Flood Warning|Coastal Flood Advisory|Coastal Flood Watch"
+  },
+  "sections": [
+   {
+    "h": "San Francisco Bay",
+    "p": "These cameras look over the Bay, not the open ocean. The high tide is the thing to watch here: the water is highest in the morning, and the level climbs through Christmas week.",
+    "ids": [
+     "san-francisco-aquatic-park-from-the-dolp",
+     "san-francisco-bay-from-pier-23-cafe",
+     "mersea-restaurant-bay-view-san-francisco"
+    ]
+   },
+   {
+    "h": "Monterey Bay and Morro Bay",
+    "p": "Morro Bay is in San Luis Obispo County, where the High Surf Warning is. This camera looks over the sheltered harbor, not the open beach. Monterey Bay is inside the High Surf Advisory.",
+    "ids": [
+     "monterey-bay",
+     "morro-bay-yacht-club"
+    ]
+   },
+   {
+    "h": "Los Angeles and Orange County",
+    "p": "The waves are smaller here, but the tides are high. Watch the water climb the beach around the morning high tide.",
+    "ids": [
+     "malibu-beach",
+     "santa-monica-beach-pier-california",
+     "venice-beach-surf",
+     "venice-beach-north-boardwalk",
+     "manhattan-beach-and-surf-report",
+     "redondo-beach-the-harbor",
+     "seal-beach-harbor-and-marina",
+     "huntington-beach-pier"
+    ]
+   },
+   {
+    "h": "Oceanside and San Diego",
+    "p": "Two views of the surf at Oceanside Pier, then the water around San Diego, where the highest tides are forecast for Christmas Eve.",
+    "ids": [
+     "oceanside-pier-wide-view-from-the-roofto",
+     "the-rooftop-bar",
+     "san-diego-mission-bay",
+     "san-diego-point-loma",
+     "san-diego-shelter-island",
+     "san-diego-harbor-island",
+     "san-diego-bay-the-seaport-village-side"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "National Weather Service San Francisco Bay Area",
+    "https://www.weather.gov/mtr/"
+   ],
+   [
+    "National Weather Service Los Angeles/Oxnard",
+    "https://www.weather.gov/lox/"
+   ],
+   [
+    "National Weather Service San Diego",
+    "https://www.weather.gov/sgx/"
+   ],
+   [
+    "NOAA tides: San Francisco gauge",
+    "https://tidesandcurrents.noaa.gov/stationhome.html?id=9414290"
+   ]
+  ],
+  "safety": "This page is not a forecast. If you are on the coast, follow the National Weather Service and stay well back from the water: forecasters warn that large waves can sweep across the shore without warning and pull people into the sea from beaches, jetties and rocks. Cameras can drop offline in a storm.",
+  "coords": {
+   "san-francisco-aquatic-park-from-the-dolp": [
+    37.808,
+    -122.422
+   ],
+   "san-francisco-bay-from-pier-23-cafe": [
+    37.803,
+    -122.401
+   ],
+   "mersea-restaurant-bay-view-san-francisco": [
+    37.824,
+    -122.371
+   ],
+   "monterey-bay": [
+    36.618,
+    -121.902
+   ],
+   "morro-bay-yacht-club": [
+    35.369,
+    -120.854
+   ],
+   "malibu-beach": [
+    34.035,
+    -118.68
+   ],
+   "santa-monica-beach-pier-california": [
+    34.009,
+    -118.499
+   ],
+   "venice-beach-surf": [
+    33.985,
+    -118.473
+   ],
+   "venice-beach-north-boardwalk": [
+    33.99,
+    -118.476
+   ],
+   "manhattan-beach-and-surf-report": [
+    33.884,
+    -118.412
+   ],
+   "redondo-beach-the-harbor": [
+    33.845,
+    -118.396
+   ],
+   "seal-beach-harbor-and-marina": [
+    33.741,
+    -118.108
+   ],
+   "huntington-beach-pier": [
+    33.655,
+    -118.003
+   ],
+   "oceanside-pier-wide-view-from-the-roofto": [
+    33.194,
+    -117.384
+   ],
+   "the-rooftop-bar": [
+    33.194,
+    -117.384
+   ],
+   "san-diego-mission-bay": [
+    32.775,
+    -117.23
+   ],
+   "san-diego-point-loma": [
+    32.69,
+    -117.24
+   ],
+   "san-diego-shelter-island": [
+    32.714,
+    -117.226
+   ],
+   "san-diego-harbor-island": [
+    32.725,
+    -117.195
+   ],
+   "san-diego-bay-the-seaport-village-side": [
+    32.708,
+    -117.17
+   ]
+  }
+ },
+ {
   "slug": "california-sierra-snow-storm-december-2026",
   "status": "live",
   "published": "2026-12-20",
