@@ -395,3 +395,4 @@ body.ambient .wtile { aspect-ratio: auto; border: 0; border-radius: 0; }
 .mates li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; break-inside: avoid; }
 .mates span { color: var(--muted); white-space: nowrap; }
 @media (max-width: 620px) { .mates { columns: 1; } }
+.resting { margin: 14px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-size: 17px; }

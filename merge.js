@@ -7,7 +7,9 @@ const read = f => { try { return JSON.parse(fs.readFileSync(path.join(R, f))); }
 
 let BLOCK = { imageUrls: [] }; try { BLOCK = JSON.parse(fs.readFileSync(path.join(R, 'blocklist.json'))); } catch (e) {}
 const blockedUrl = new Set([...(BLOCK.imageUrls || []), ...(BLOCK.embedUrls || [])]);
-const yt = read('curated.json').map(c => ({ ...c, type: 'youtube' }));
+// direct.json: cams added or changed by hand in their final form (21 Dec 2026). "replaces" = the old feed address they took over from.
+const direct = read('direct.json').map(({ replaces, ...c }) => { (replaces || []).forEach(u => blockedUrl.add(u)); return c; }), directId = new Set(direct.map(c => c.id));
+const yt = [...read('curated.json').map(c => ({ ...c, type: 'youtube' })).filter(c => !directId.has(c.id)), ...direct.filter(c => c.type === 'youtube')];
 
 // A cam keeps its id (and so its URL) for good: look up what it was called last time by its feed address.
 const PREV = read('all-cams.json'), prevId = {};
@@ -19,6 +21,7 @@ const rawFiles = [pick('raw-gov'), pick('raw-tourism'), pick('more-raw'), pick('
 const slug = s => (String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'cam').slice(0, 40);
 const used = {};
 yt.forEach(c => used[c.id] = 1);
+direct.forEach(c => used[c.id] = 1);
 Object.values(prevId).forEach(id => used[id] = used[id] || 2);   // 2 = reserved for its previous owner
 function uid(name, key) {
   const old = prevId[key];
@@ -71,7 +74,7 @@ for (const f of rawFiles) {
   }
 }
 
-const all = [...yt, ...players, ...raw];
+const all = [...yt, ...players, ...direct.filter(c => c.type === 'player'), ...raw, ...direct.filter(c => c.type === 'image')];
 const ids = new Set(); for (const c of all) { if (ids.has(c.id)) throw new Error('duplicate id: ' + c.id); ids.add(c.id); }
 const moved = PREV.filter(c => (c.imageUrl || c.embedUrl) && ids.has(c.id) === false).length;
 fs.writeFileSync(path.join(R, 'all-cams.json'), JSON.stringify(all, null, 1));

@@ -3,6 +3,10 @@ const fs = require('fs'), path = require('path');
 const ROOT = __dirname, DIST = path.join(ROOT, 'dist');
 const dataFile = fs.existsSync(path.join(ROOT, 'research', 'all-cams.json')) ? 'all-cams.json' : 'curated.json';
 const cams = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', dataFile)));
+// Cams that have stopped (research/make-resting.js): they keep their page, go last in lists, and are left out of anything that picks a cam.
+const RESTING = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'resting.json'))); } catch (e) { return {}; } })();
+const awake = c => !RESTING[c.id];
+cams.sort((a, b) => (awake(a) ? 0 : 1) - (awake(b) ? 0 : 1));
 
 const CATS = {
   city: 'City streets', beach: 'Beaches', surf: 'Surf', harbour: 'Harbours & ports',
@@ -79,7 +83,7 @@ const SURF = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'surf-spots.
 const coastSlug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const surfLine = (id, s) => `data-surf="${id}" data-coast="${coastSlug(s[4])}" data-la="${s[1]}" data-ln="${s[2]}"`;
 // The other surf cams on the same coast, for the cam page.
-const coastMates = c => { const s = SURF[c.id], ids = Object.keys(SURF).filter(id => id !== c.id && SURF[id][4] === s[4] && cams.some(x => x.id === id)); return ids.length ? `<h3>More surf cams: ${esc(s[4])}</h3><ul class="mates">${ids.map(id => `<li><a href="/cam/${id}.html">${esc(SURF[id][0])}</a> <span data-other="${id}"></span></li>`).join('')}</ul><p><a href="/kind/surf.html#${coastSlug(s[4])}">See them all together →</a></p>` : ''; };
+const coastMates = c => { const s = SURF[c.id], ids = Object.keys(SURF).filter(id => id !== c.id && SURF[id][4] === s[4] && cams.some(x => x.id === id && awake(x))); return ids.length ? `<h3>More surf cams: ${esc(s[4])}</h3><ul class="mates">${ids.map(id => `<li><a href="/cam/${id}.html">${esc(SURF[id][0])}</a> <span data-other="${id}"></span></li>`).join('')}</ul><p><a href="/kind/surf.html#${coastSlug(s[4])}">See them all together →</a></p>` : ''; };
 const tideBox = c => {
   const s = SURF[c.id], t = tideFor(s ? { ...c, lat: s[1], lon: s[2] } : c);
   if (!s && (!t || !['beach', 'surf', 'harbour'].includes(c.category) || /\b(lake|lago|lac|loch|river|reservoir|pond|pool)\b/i.test(c.name))) return '';
@@ -476,14 +480,14 @@ fs.writeFileSync(path.join(DIST, 'cams.js'), 'window.CAMS=' + JSON.stringify(cam
   id: c.id, n: c.name, cat: c.category, catL: c.catLabel, co: c.countryLabel, fl: flag(c.country),
   t: thumb(c), snap: c.type === 'image' && !c.isMjpeg ? 1 : 0,
 }))) + ';');
-fs.writeFileSync(path.join(DIST, 'ids.js'), 'window.IDS=' + JSON.stringify(cams.map(c => c.id)) + ';'
-  + 'window.VIDS=' + JSON.stringify(cams.filter(c => !(c.type === 'image' && !c.isMjpeg)).map(c => c.id)) + ';');
+fs.writeFileSync(path.join(DIST, 'ids.js'), 'window.IDS=' + JSON.stringify(cams.filter(awake).map(c => c.id)) + ';'
+  + 'window.VIDS=' + JSON.stringify(cams.filter(c => awake(c) && !(c.type === 'image' && !c.isMjpeg)).map(c => c.id)) + ';');
 // Geo + time metadata for Smart surf (day/night) and the world map. Deterministic jitter spreads same-country pins.
 // Position: the camera's own coordinates, else its city, else the country centroid nudged apart (c.loc says which).
 // Time: an IANA zone where known (TZS table + index, resolved to a DST-correct offset in the browser), else a rough offset.
 const TZS = [...new Set(cams.map(c => c.tz).filter(Boolean))], tzIdx = {}; TZS.forEach((z, i) => tzIdx[z] = i);
 fs.writeFileSync(path.join(DIST, 'meta.js'), 'window.CAMMETA=' + JSON.stringify(
-  cams.filter(c => c.mla != null).map(c => {
+  cams.filter(c => awake(c) && c.mla != null).map(c => {
     const g = GEO[c.country];
     const o = { i: c.id, n: c.name, co: c.countryLabel, cat: c.category, catL: c.catLabel, t: thumb(c), snap: isPhoto(c) ? 1 : 0,
       off: g ? g.off : Math.round((c.mln || 0) / 15), la: c.mla, ln: c.mln };
@@ -495,12 +499,12 @@ fs.writeFileSync(path.join(DIST, 'meta.js'), 'window.CAMMETA=' + JSON.stringify(
 function off(z){if(z in k)return k[z];var r=null;try{var p=new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(now),o={};p.forEach(function(x){o[x.type]=+x.value;});r=Math.round((Date.UTC(o.year,o.month-1,o.day,o.hour%24,o.minute)-now.getTime())/60000)/60;}catch(e){}return k[z]=r;}
 CAMMETA.forEach(function(m){if(m.z!=null){m.tz=TZS[m.z];var o=off(m.tz);if(o!=null)m.off=o;}});})();`);
 // The Wall: enough per-cam info to embed many at once.
-fs.writeFileSync(path.join(DIST, 'wall.js'), 'window.WALL=' + JSON.stringify(cams.map(c => ({
+fs.writeFileSync(path.join(DIST, 'wall.js'), 'window.WALL=' + JSON.stringify(cams.filter(awake).map(c => ({
   id: c.id, n: c.name, co: c.countryLabel, type: c.type, ...(c.mla != null ? { g: [Math.round(c.mla), Math.round(c.mln)] } : {}),
   src: c.type === 'image' ? c.imageUrl : isPlayer(c) ? c.embedUrl : `https://www.youtube-nocookie.com/embed/${c.videoId}?autoplay=1&mute=1&playsinline=1&controls=0&rel=0`,
 }))) + ';');
 
-const livePill = c => c.type === 'image' && !c.isMjpeg
+const livePill = c => RESTING[c.id] ? `<span class="pill snap">RESTING</span>` : c.type === 'image' && !c.isMjpeg
   ? `<span class="pill snap"><span class="dot"></span>PHOTO</span>`
   : `<span class="pill"><span class="dot"></span>LIVE</span>`;
 const card = c => `<a class="card" href="/cam/${c.id}.html">
@@ -596,7 +600,7 @@ fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam — live ca
 <a class="btn big ghost" href="/browse.html">Browse ${cams.length} cams</a>
 <button class="btn big ghost" id="installbtn" hidden>⬇ Install app</button>
 </div>
-<div class="stats"><div><b>${cams.length}</b> live cams</div><div><b>${new Set(cams.map(c=>c.countryLabel).filter(Boolean)).size}</b> countries</div><div><b>${Object.keys(CATS).filter(k=>cams.some(c=>c.category===k)).length}</b> kinds</div></div>
+<div class="stats"><div><b>${cams.filter(awake).length}</b> live cams</div><div><b>${new Set(cams.map(c=>c.countryLabel).filter(Boolean)).size}</b> countries</div><div><b>${Object.keys(CATS).filter(k=>cams.some(c=>c.category===k)).length}</b> kinds</div></div>
 </div>
 <a class="player hero-player" href="/cam/${featured.id}.html" id="heroLink" title="${esc(featured.name)}">
 <span class="pill"><span class="dot"></span>LIVE</span>
@@ -738,7 +742,7 @@ fs.writeFileSync(path.join(DIST, 'random.html'), head('Random cam — Watch This
 <script src="/meta.js"></script>
 <script>
 var ids=${JSON.stringify(cams.map(c => c.id))};
-var vids=${JSON.stringify(cams.filter(c => !(c.type === 'image' && !c.isMjpeg)).map(c => c.id))};
+var vids=${JSON.stringify(cams.filter(c => awake(c) && !(c.type === 'image' && !c.isMjpeg)).map(c => c.id))};
 function smart(){try{return localStorage.getItem('wtc_smart')!=='0'}catch(e){return true}}
 function vidOnly(){try{return localStorage.getItem('wtc_vid')==='1'}catch(e){return false}}
 var META={};(window.CAMMETA||[]).forEach(function(m){META[m.i]=m;});
@@ -933,7 +937,7 @@ cams.forEach((c, i) => {
 <span class="kbd-hint">Tip: <kbd>Space</kbd> shuffle · <kbd>←</kbd> <kbd>→</kbd> flick · <kbd>Esc</kbd> stop</span>
 </div>
 <div class="player" id="player">
-${playerInner(c)}
+${RESTING[c.id] ? playerInner(c).replace('<span class="pill"><span class="dot"></span>LIVE</span>', '<span class="pill snap">RESTING</span>') : playerInner(c)}
 </div>
 <div class="cam-actions">
 <button class="iconbtn" id="fav" data-id="${c.id}">♡ Save</button>
@@ -960,6 +964,7 @@ ${hasNow ? `<div class="nowstrip" id="now">
 <div><span>Sunset</span><b id="nowset">&nbsp;</b></div>
 </div>
 <p class="nowcredit">Weather from <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>. Sun times are worked out for ${c.loc === 'exact' ? 'the camera’s position' : esc(c.city.name)}.</p>` : ''}
+${RESTING[c.id] ? `<p class="resting"><b>This cam is having a rest.</b> ${RESTING[c.id].last ? `Its last new picture was on ${new Date(RESTING[c.id].last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'It was not sending anything when we last checked.'} We keep its page in case it comes back. <a href="/random.html">Try another cam</a></p>` : ''}
 ${tideBox(c)}
 <section class="faq"><h2>Questions about this cam</h2>
 ${faq.map(x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('\n')}
@@ -1148,7 +1153,7 @@ ${themesNav ? `<div class="section-head"><h2>Live cams by theme</h2></div><nav c
 ${statesNav ? `<div class="section-head"><h2>Live cams by US state</h2></div><nav class="linkrow">${statesNav}</nav>` : ''}
 </section>`;
 const hubUrls = [];
-const livecount = l => l.filter(c => !(c.type === 'image' && !c.isMjpeg)).length;
+const livecount = l => l.filter(c => awake(c) && !(c.type === 'image' && !c.isMjpeg)).length;
 // One description shape for every place page: long enough to say something, and true for 1 cam or 200.
 const hubDesc = (n, where, cats, local) => `Watch ${n} live ${n === 1 ? 'webcam' : 'webcams'} in ${where} right now${local ? ` (${local})` : ''}${cats.length ? `: ${cats.slice(0, 3).join(', ')}${cats.length >= 3 ? ' and more' : ''}` : ''}. Pick a camera and see what is happening there this very minute. Free to watch, no sign-up.`;
 
@@ -1202,8 +1207,8 @@ ${gb.bottom}${NO_TRIP.has(co) ? '' : hubTrip(name, 'country:' + co)}${hubFooter}
 
 // The surf page: the cams of one coast together, in order along the shore, with one button to watch them side by side.
 const coastSections = list => {
-  const by = {}, coasts = [...new Set(Object.values(SURF).map(s => s[4]))], rest = list.filter(c => !SURF[c.id]);
-  for (const id of Object.keys(SURF)) { const c = list.find(x => x.id === id); if (c) (by[SURF[id][4]] = by[SURF[id][4]] || []).push(c); }
+  const by = {}, coasts = [...new Set(Object.values(SURF).map(s => s[4]))], rest = list.filter(c => !SURF[c.id] || !awake(c));
+  for (const id of Object.keys(SURF)) { const c = list.find(x => x.id === id); if (c && awake(c)) (by[SURF[id][4]] = by[SURF[id][4]] || []).push(c); }
   const got = coasts.filter(g => by[g]);
   const wall = l => { const v = l.slice().sort((a, b) => (isPhoto(a) ? 1 : 0) - (isPhoto(b) ? 1 : 0)); return `/wall#cams=${v.map(c => c.id).join(',')}&n=${Math.min(9, v.length)}&screen=1`; };
   return `<nav class="coasts" aria-label="Coasts">${got.map(g => `<a class="chip" href="#${coastSlug(g)}">${esc(g)} <span class="n">${by[g].length}</span></a>`).join('')}</nav>
@@ -1215,7 +1220,7 @@ const coastSections = list => {
 
 // Category pages
 for (const k of hubCats) {
-  const surf = k === 'surf', list = cams.filter(c => c.category === k || (surf && SURF[c.id])), label = CAT_PAGE[k] || CATS[k], p = `/kind/${k}.html`;
+  const surf = k === 'surf', list = cams.filter(c => c.category === k || (surf && SURF[c.id] && awake(c))), label = CAT_PAGE[k] || CATS[k], p = `/kind/${k}.html`;
   hubUrls.push(p);
   const countries = [...new Set(list.map(c => c.countryLabel).filter(Boolean))];
   const live = livecount(list), lc = label.toLowerCase();
@@ -2393,9 +2398,9 @@ const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-
 
 // Ready-made walls for /wall: a kind of cam each, live video only (the Christmas one also takes photo cams from its guide).
 {
-  const vids = f => cams.filter(c => (c.type !== 'image' || c.isMjpeg) && !c.themes.includes('indoors') && f(c)).slice(0, 150).map(c => c.id);
+  const vids = f => cams.filter(c => awake(c) && (c.type !== 'image' || c.isMjpeg) && !c.themes.includes('indoors') && f(c)).slice(0, 150).map(c => c.id);
   const sets = { beach: vids(c => c.category === 'beach'), surf: vids(c => c.category === 'surf' || SURF[c.id]), ski: vids(c => c.category === 'ski'), animals: vids(c => c.category === 'wildlife'), city: vids(c => c.category === 'city') };
-  if (XMAS_ON) sets.christmas = XMAS_SET;
+  if (XMAS_ON) sets.christmas = XMAS_SET.filter(id => !RESTING[id]);
   fs.writeFileSync(path.join(DIST, 'wallsets.js'), 'window.WALLSETS=' + JSON.stringify(sets) + ';');
 }
 
@@ -2405,7 +2410,7 @@ const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-
 // extra words, category, latitude, longitude, position known to the camera 1 / to the town 2 / no 0, who runs it, a line about it].
 fs.mkdirSync(path.join(ROOT, 'fn-data'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'fn-data', 'surf.js'), 'export default ' + JSON.stringify(Object.fromEntries(Object.entries(SURF).filter(([id]) => camById[id]))) + ';\n');
-fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON.stringify(cams.map(c => {
+fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON.stringify(cams.filter(awake).map(c => {
   const known = c.loc === 'exact' ? 1 : c.loc === 'city' ? 2 : 0;
   return [c.id, c.name, c.place || c.countryLabel || '', c.catLabel, c.type !== 'image' || c.isMjpeg ? 1 : 0, c.tz || '', (c.themes || []).concat(XMAS_ON && /market|stall|huts/i.test(XMAS_WHY[c.id] || '') ? ['christmas', 'market', 'markets', 'stalls'] : []).join(' '), c.category,
     known ? +c.mla.toFixed(3) : 0, known ? +c.mln.toFixed(3) : 0, known, c.channel || '', NOTES[c.id] || GUIDE_WHY[c.id] || ''];
