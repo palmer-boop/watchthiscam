@@ -15,16 +15,23 @@
   // Can players start by themselves here? Not when the page that embeds the wall left the "allow autoplay" part off its iframe.
   var AUTO = true;
   try { var fp = document.featurePolicy || document.permissionsPolicy; if (fp && fp.allowsFeature && !fp.allowsFeature('autoplay')) AUTO = false; } catch (e) {}
-  function yt(id, auto) {
-    return 'https://www.youtube-nocookie.com/embed/' + id + (auto ? '?autoplay=1&mute=1&controls=0' : '?autoplay=0&controls=1') +
-      '&playsinline=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+  function yt(id) {
+    return 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
   }
-  // A player that has told us it is there but has not started playing gets YouTube's own picture and play button,
-  // so the visitor sees something to tap instead of a black box.
-  function tapIfStuck(f, c, tries) {
-    if (!f.parentNode || f._played || !f._heard) return;
-    if (f._st === 3 && tries < 2) { setTimeout(function () { tapIfStuck(f, c, tries + 1); }, 6000); return; }
-    f._played = true; f.onload = null; f.src = yt(c.s, false);
+  // The camera's picture with a play sign on it, linked to the camera's own page. Used where players cannot start by themselves,
+  // so the visitor sees the view and something to tap instead of a black box.
+  function still(c, p) {
+    poster(c, p);
+    var a = document.createElement('a'); a.className = 'ew-go'; a.href = SITE + '/cam/' + c.id; a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('aria-label', 'Watch ' + c.n + ' live'); a.innerHTML = '<i></i><span>Watch live</span>';
+    p.appendChild(a);
+  }
+  // A player that has answered but is not playing after a good while (buffering gets longer) makes way for the still picture.
+  function stillIfStuck(f, c, tries) {
+    var p = f.parentNode;
+    if (!p || f._played || !f._heard || document.hidden) return;
+    if ((f._st === 3 || tries < 1) && tries < 3) { setTimeout(function () { stillIfStuck(f, c, tries + 1); }, 6000); return; }
+    still(c, p);
   }
   function esc(s) { return (s + '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.random() * (i + 1) | 0, t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -98,6 +105,7 @@
     var im = new Image(); im.alt = ''; im.src = c.t === 'i' ? c.s : 'https://i.ytimg.com/vi/' + c.s + '/hqdefault_live.jpg'; p.appendChild(im);
   }
   function media(c, p) {
+    if (c.t === 'y' && !AUTO) return still(c, p);
     p.innerHTML = '';
     if (c.t === 'i') {
       var im = new Image(); im.alt = c.n; im.setAttribute('data-u', c.s);
@@ -111,8 +119,8 @@
     f.title = c.n;
     if (c.t === 'y') {
       f.onload = function () { listen(f); setTimeout(function () { listen(f); }, 2500); };
-      f.src = yt(c.s, AUTO);
-      if (AUTO) setTimeout(function () { tapIfStuck(f, c, 0); }, 10000);
+      f.src = yt(c.s);
+      setTimeout(function () { stillIfStuck(f, c, 0); }, 14000);
     } else f.src = c.s;
     p.appendChild(f);
   }
@@ -208,7 +216,7 @@
     shown.forEach(function (c, i) {
       setTimeout(function () {
         var el = wall.children[i];
-        if (live && shown[i] === c && el && !el.querySelector('iframe,img[data-u]')) media(c, el.firstChild);
+        if (live && shown[i] === c && el && !el.querySelector('iframe,img[data-u],.ew-go')) media(c, el.firstChild);
       }, i * 350);
     });
   }

@@ -32,10 +32,18 @@
 body.cw-on { overflow: hidden; background: #000; --cwb: clamp(40px, 4vh, 64px); }
 body.cw-on .top, body.cw-on footer, body.cw-on .cw-hide { display: none !important; }
 body.cw-on main { max-width: none; margin: 0; padding: 0; }
-body.cw-on .cw { position: fixed; top: 0; left: 0; right: 0; bottom: var(--cwb); gap: 2px; background: #000; z-index: 60; }
-body.cw-on .cw-t { border: 0; border-radius: 0; }
+body.cw-on .cw { position: fixed; top: 0; left: 0; right: 0; bottom: var(--cwb); gap: 8px; align-content: center; justify-content: center; background: #05080e; z-index: 60; }
+body.cw-on .cw-t { position: relative; border: 0; border-radius: 8px; box-shadow: 0 0 0 0 #ffc83d; transition: box-shadow .4s; }
+body.cw-on .cw-next, body.cw-keys .cw-t:focus-within, body.cw-on .cw-t[data-id]:hover { box-shadow: 0 0 0 4px #ffc83d; z-index: 1; }
+body.cw-on .cw-t.cw-big { position: absolute; inset: 0; z-index: 5; border-radius: 0; box-shadow: none !important; opacity: .999; grid-area: auto !important; }
+body.cw-on .cw-big .cw-c { font-size: clamp(18px, 1.5vw, 36px); }
+body.cw-on .cw-big .cw-p img { object-fit: contain; }
+body.cw-keys #cwbrand button:focus { background: #ffc83d; color: #0b0f17; border-color: #ffc83d; }
+#cwbar { position: absolute; left: 0; top: 0; height: 3px; background: #ffc83d; transition: width 1s linear; }
+#cwbar[hidden] { display: none; }
+#cwtimer { overflow: hidden; text-overflow: ellipsis; color: #ffe2a0; flex: 1 1 auto; text-align: center; font-variant-numeric: tabular-nums; }
 body.cw-on .cw-p { aspect-ratio: auto; flex: 1 1 0; min-height: 0; }
-body.cw-on .cw-c { font-size: clamp(16px, 1.05vw, 26px); padding: .3em .7em; pointer-events: none; }
+body.cw-on .cw-c { font-size: clamp(16px, 1.05vw, 26px); padding: .3em .7em; cursor: pointer; outline: 0; }
 body.cw-on #cwbrand { display: flex; position: fixed; left: 0; right: 0; bottom: 0; height: var(--cwb); z-index: 61; align-items: center; justify-content: space-between; gap: 14px; padding: 0 max(10px, 1vw); background: #0b0f17; color: #9fb0cc; font-size: clamp(16px, 1.05vw, 26px); white-space: nowrap; overflow: hidden; }
 #cwbrand b { color: #fff; }
 #cwbrand .cw-acts { display: flex; gap: 8px; flex: none; }
@@ -46,3 +54,12 @@ body.cw-on #cwbrand { display: flex; position: fixed; left: 0; right: 0; bottom:
 #cwembedbox { margin: 10px 0 4px; }
 #cwembedcode { display: block; box-sizing: border-box; width: min(100%, 720px); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: 16px/1.4 ui-monospace, Consolas, monospace; resize: vertical; }
 #cwembedmsg { display: block; margin-top: 6px; font-size: 16px; color: var(--muted); }
+/* A TV reports a small window (often 960 by 540) and draws it at two to four times the size, so text there needs fewer of its pixels. */
+@media (min-width: 900px) and (min-height: 480px) and (max-height: 620px) and (min-resolution: 1.9dppx) {
+  body.cw-on { --cwb: 28px; }
+  body.cw-on .cw-c { font-size: 12px; padding: .2em .7em; }
+  body.cw-on #cwbrand { font-size: 13px; }
+  body.cw-on .cw-b { font-size: 18px; }
+  body.cw-on .cw-big .cw-c { font-size: 16px; }
+}
+@media (max-width: 1100px) { body.cw-on .cw-x { display: none; } }

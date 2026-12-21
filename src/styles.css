@@ -378,3 +378,12 @@ body.ambient .wtile { aspect-ratio: auto; border: 0; border-radius: 0; }
 }
 .globe-tap[hidden] { display: none; }
 .globe-off + .globe-help { display: none; }
+
+/* Tides on beach cam pages, and the surf report */
+.tidebox { margin: 22px 0 8px; max-width: 46em; }
+.tidebox h2 { font-size: 20px; margin: 0 0 4px; }
+.nowstrip.tides { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 10px 0 6px; }
+.surfcell { display: flex; flex-direction: column; }
+.surfline { padding: 10px 4px 14px; font-size: 16px; line-height: 1.45; }
+.surfline p { margin: 4px 0 0; }
+@media (max-width: 620px) { .nowstrip.tides { grid-template-columns: 1fr 1fr; } }

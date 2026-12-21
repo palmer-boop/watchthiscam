@@ -2,15 +2,18 @@
 // Grids of 1 to 24 cams, a full-screen mode for TVs and tablets, build-your-own walls with a shareable link,
 // a mode that swaps cams in and out, and a sunrise/sunset mode. The wall's state lives in the address after the #,
 // for example /wall#cams=a,b,c&n=4&rotate=60&screen=1
+// zoom=30 is the slideshow: the wall opens one cam full size for 30 seconds, goes back to all of them, then opens the next.
+// On a TV the arrow keys move between cams, OK opens one, and Back or OK goes back to the wall.
 (function () {
   var W = window.WALL || [], wall = document.getElementById('cw');
   if (!wall || !W.length) return;
   var SITE = /^(localhost|127\.)/.test(location.hostname) ? location.origin : 'https://www.watchthiscam.com';
-  var NS = [1, 4, 6, 9, 12, 16, 24], ROTS = [0, 30, 60, 300, 900], MAXMINE = 24;
+  var NS = [1, 4, 6, 9, 12, 16, 24], MAXMINE = 24, SETS = window.WALLSETS || {};
   var byId = {}, i;
   for (i = 0; i < W.length; i++) byId[W[i].id] = W[i];
-  var VID = W.filter(function (c) { return c.type !== 'image'; });
-  var S = { mode: 'mix', n: 9, rot: 0, cams: [], screen: false };
+  // The mix uses YouTube cams: on many TVs the other networks' players wait for a tap before they start.
+  var VID = W.filter(function (c) { return c.type === 'youtube'; });
+  var S = { mode: 'mix', n: 6, rot: 0, zoom: 0, cams: [], screen: false };
   var order = [], ptr = 0, shown = [], rotTimer = null, ri = 0, sunReady = false, dead = 0, linkScreen = false, wl = null;
   function $(id) { return document.getElementById(id); }
   function esc(s) { return (s + '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
@@ -21,9 +24,10 @@
     var r = {};
     if (!o) return null;
     if (o.cams && o.cams.length) r.cams = o.cams.filter(function (x) { return /^[a-z0-9-]{1,80}$/.test(x); }).slice(0, MAXMINE);
-    if (/^(mix|sun|mine)$/.test(o.mode)) r.mode = o.mode;
+    if (/^(mix|sun|mine)$/.test(o.mode) || (typeof o.mode === 'string' && SETS.hasOwnProperty(o.mode))) r.mode = o.mode;
     if (NS.indexOf(+o.n) >= 0) r.n = +o.n;
     if (o.rot != null && +o.rot >= 0) { r.rot = Math.min(3600, +o.rot | 0); if (r.rot && r.rot < 10) r.rot = 10; }
+    if (o.zoom != null && +o.zoom >= 0) { r.zoom = Math.min(600, +o.zoom | 0); if (r.zoom && r.zoom < 10) r.zoom = 10; }
     if (o.screen) r.screen = true;
     return r;
   }
@@ -35,6 +39,7 @@
       if (k === 'cams') { o.cams = v.split(','); any = true; }
       else if (k === 'n') { o.n = v; any = true; }
       else if (k === 'rotate') { o.rot = v; any = true; }
+      else if (k === 'zoom') { o.zoom = v; any = true; }
       else if (k === 'mode') { o.mode = v; any = true; }
       else if (k === 'screen') { o.screen = v === '1'; any = true; }
     });
@@ -44,8 +49,9 @@
     var a = [];
     if (S.mode === 'mine' && S.cams.length) a.push('cams=' + S.cams.join(','));
     else if (S.mode !== 'mix') a.push('mode=' + S.mode);
-    if (S.n !== 9 || a.length || S.rot || scr) a.push('n=' + S.n);
+    if (S.n !== 6 || a.length || S.rot || S.zoom || scr) a.push('n=' + S.n);
     if (S.rot) a.push('rotate=' + S.rot);
+    if (S.zoom) a.push('zoom=' + S.zoom);
     if (scr) a.push('screen=1');
     return a.join('&');
   }
@@ -55,9 +61,10 @@
     else if (o.mode) S.mode = o.mode;
     if (o.n) S.n = o.n;
     if (o.rot != null) S.rot = o.rot;
+    if (o.zoom != null) S.zoom = o.zoom;
   }
   function save() {
-    try { localStorage.setItem('wtc_wall', JSON.stringify({ mode: S.mode, n: S.n, rot: S.rot, cams: S.cams })); } catch (e) {}
+    try { localStorage.setItem('wtc_wall', JSON.stringify({ mode: S.mode, n: S.n, rot: S.rot, zoom: S.zoom, cams: S.cams })); } catch (e) {}
     var h = enc(linkScreen && S.screen);
     try { history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : '')); } catch (e) {}
   }
@@ -92,11 +99,21 @@
     s.onerror = function () { S.mode = 'mix'; cb(); };
     document.head.appendChild(s);
   }
+  // Cams in daylight first, then the rest, so a mixed wall is not half black. Each cam's rough position comes with the list;
+  // it is only good to a few degrees, so cams near dusk count as dark.
+  function dayFirst(a) {
+    var now = Date.now(), day = [], dark = [];
+    a.forEach(function (c) { (c.g && sunAlt(c.g[0], c.g[1], now) > 8 ? day : dark).push(c); });
+    return day.concat(dark);
+  }
+  // Christmas squares are at their best lit up, so that wall is not sorted by daylight.
+  function dayFirstIf(k, a) { return k === 'christmas' ? a : dayFirst(a); }
   function buildOrder() {
     var m = mine();
     if (S.mode === 'mine' && m.length) order = m;
+    else if (SETS[S.mode]) order = dayFirstIf(S.mode, shuffle(SETS[S.mode].map(function (id) { return byId[id]; }).filter(Boolean)));
     else if (S.mode === 'sun' && sunReady) order = sunOrder();
-    else order = shuffle((VID.length >= 24 ? VID : W).slice());
+    else order = dayFirst(shuffle((VID.length >= 24 ? VID : W).slice()));
     if (!order.length) order = shuffle(W.slice());
     ptr = 0;
   }
@@ -118,7 +135,7 @@
       var f = document.createElement('iframe');
       f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
       f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      f.title = c.n;
+      f.title = c.n; f.tabIndex = -1;
       if (c.type === 'youtube') {
         f.onload = function () { listen(f); setTimeout(function () { listen(f); }, 2500); };
         f.src = c.src + '&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
@@ -131,22 +148,31 @@
     return d;
   }
   function swapAt(i, c) {
-    var old = wall.children[i];
-    if (!c || !old || i >= shown.length) return;
-    wall.replaceChild(tile(c), old); shown[i] = c;
+    var old = wall.children[i], t;
+    if (!c || !old || i >= shown.length || i === big) return;
+    var had = old.contains(document.activeElement);
+    t = tile(c); t.style.gridRow = old.style.gridRow; t.style.gridColumn = old.style.gridColumn;
+    wall.replaceChild(t, old); shown[i] = c;
+    if (had) t.querySelector('.cw-c').focus({ preventScroll: true });
   }
   // A cam that will not play gives its place to the next one.
   function swapEl(el) {
     var i = [].indexOf.call(wall.children, el);
     if (i < 0 || i >= shown.length || ++dead > 40) return;
+    if (i === big) shrink();
     var c = next(); if (c) swapAt(i, c);
   }
   window.addEventListener('message', function (e) {
     if (!/youtube/.test(e.origin) || typeof e.data !== 'string') return;
     var d; try { d = JSON.parse(e.data); } catch (x) { return; }
-    if (!d || d.event !== 'onError') return;
+    if (!d) return;
     var fs = wall.getElementsByTagName('iframe');
-    for (var i = 0; i < fs.length; i++) if (fs[i].contentWindow === e.source) { swapEl(fs[i].parentNode.parentNode); break; }
+    for (var i = 0; i < fs.length; i++) if (fs[i].contentWindow === e.source) {
+      if (d.event === 'onError') swapEl(fs[i].parentNode.parentNode);
+      else if (d.info && d.info.playbackQuality) fs[i].parentNode.setAttribute('data-q', d.info.playbackQuality);
+      if (d.info && typeof d.info.playerState === 'number') fs[i]._st = d.info.playerState;
+      break;
+    }
   });
   // Photo cams: fetch a fresh picture every 15 seconds, and only show it once it has loaded.
   setInterval(function () {
@@ -160,12 +186,24 @@
 
   // ---- layout ----
   function dims() {
-    var bar = $('cwbrand'), cap = wall.querySelector('.cw-c');
-    return { W: window.innerWidth, H: window.innerHeight - (bar ? bar.offsetHeight : 0), cap: cap ? cap.offsetHeight : 36 };
+    var bar = $('cwbrand'), cap = wall.querySelector('.cw-c'), t = null, h;
+    // Before the first cam is on the wall, measure a stand-in caption, so the count and the layout work from the same height.
+    if (!cap) { t = document.createElement('div'); t.className = 'cw-c'; t.innerHTML = '<b>x</b>'; t.style.visibility = 'hidden'; wall.appendChild(t); cap = t; }
+    h = cap.offsetHeight; if (t) wall.removeChild(t);
+    return { W: window.innerWidth, H: window.innerHeight - (bar ? bar.offsetHeight : 0), cap: h || 30 };
   }
   // The grid whose tiles come closest to the shape of a video (16:9) on this screen.
+  var GAP = 8;
   function best(k, D) {
     var b = null;
+    if (S.screen) {
+      // Biggest 16:9 picture that fits, with the same gap between all the cams and round the edge.
+      for (var q = 1; q <= k; q++) {
+        var rr = Math.ceil(k / q), h = Math.min((D.H - GAP * (rr + 1)) / rr - D.cap, (D.W - GAP * (q + 1)) / q * 9 / 16);
+        if (h > 0 && (!b || h - (q * rr - k) * 2 > b.s)) b = { c: q, r: rr, tw: Math.floor(h * 16 / 9), th: Math.floor(h), s: h - (q * rr - k) * 2 };
+      }
+      return b;
+    }
     for (var c = 1; c <= k; c++) {
       var r = Math.ceil(k / c), tw = D.W / c, th = D.H / r - D.cap;
       if (th <= 0) continue;
@@ -177,7 +215,7 @@
   // On a small screen, show fewer cams at a time so every tile stays big enough to watch.
   function fitCount(k) {
     var D = dims();
-    for (; k > 1; k--) { var b = best(k, D); if (b && b.tw >= 220 && b.th >= 140) return k; }
+    for (; k > 1; k--) { var b = best(k, D); if (b && b.tw >= 220 && b.th >= 124) return k; }
     return 1;
   }
   function layout() {
@@ -185,9 +223,12 @@
     if (old) wall.removeChild(old);
     if (!k) return;
     if (S.screen) {
-      var b = best(k, dims()) || { c: 1, r: k };
-      wall.style.gridTemplateColumns = 'repeat(' + b.c + ',1fr)';
-      wall.style.gridTemplateRows = 'repeat(' + b.r + ',1fr)';
+      var D = dims(), b = best(k, D) || { c: 1, r: k, tw: D.W, th: D.H / k - D.cap };
+      wall.style.gridTemplateColumns = 'repeat(' + b.c + ',' + b.tw + 'px)';
+      wall.style.gridTemplateRows = 'repeat(' + b.r + ',' + (b.th + D.cap) + 'px)';
+      cols = b.c;
+      // A fixed place for every cam, so opening one does not make the others move up.
+      for (var i = 0; i < k; i++) { wall.children[i].style.gridColumn = i % b.c + 1; wall.children[i].style.gridRow = Math.floor(i / b.c) + 1; }
       wall.style.maxWidth = '';
       var spare = b.c * b.r - k;
       if (spare > 0) {
@@ -201,25 +242,27 @@
       wall.style.gridTemplateColumns = 'repeat(' + Math.max(1, Math.min(c, k)) + ',1fr)';
       wall.style.gridTemplateRows = '';
       wall.style.maxWidth = k === 1 ? '960px' : '';
+      for (var j = 0; j < k; j++) wall.children[j].style.gridColumn = wall.children[j].style.gridRow = '';
     }
   }
   function sched() {
     clearInterval(rotTimer);
     var r = S.rot || (S.screen && order.length > shown.length && S.mode === 'mine' ? 30 : 0);
     if (r && order.length > shown.length) rotTimer = setInterval(function () {
-      if (document.hidden || !shown.length) return;
+      if (document.hidden || !shown.length || big >= 0) return;
       var c = next(); if (!c) return;
       swapAt(ri % shown.length, c); ri++;
     }, r * 1000);
   }
   function render() {
+    big = -1; document.body.classList.remove('cw-zoomed');
     buildOrder();
     var k = Math.min(S.n, order.length);
     if (S.screen) k = fitCount(k);
     shown = order.slice(0, k); ptr = k; ri = 0;
     wall.innerHTML = '';
     shown.forEach(function (c) { wall.appendChild(tile(c)); });
-    layout(); sched();
+    layout(); sched(); show();
   }
   // Sunrise and sunset move round the world, so check every five minutes and replace cams the sun has left.
   setInterval(function () {
@@ -231,11 +274,161 @@
   function onSize() {
     clearTimeout(rz);
     rz = setTimeout(function () {
-      if (S.screen && fitCount(Math.min(S.n, order.length)) !== shown.length) render(); else layout();
+      if (big >= 0) return; if (S.screen && fitCount(Math.min(S.n, order.length)) !== shown.length) render(); else layout();
     }, 200);
   }
   window.addEventListener('resize', onSize);
   window.addEventListener('orientationchange', onSize);
+
+  // ---- one cam full size, by hand or as a slideshow ----
+  var big = -1, cols = 1, phase = '', left = 0, turn = 0, done = -1, warm = -1, sound = false, tick = null, keyTimer = null;
+  function place(d) { return d.getBoundingClientRect(); }
+  // Grow or shrink from where the cam is, so the eye can follow it.
+  function glide(d, from) {
+    var to = place(d); if (!d.animate || !to.width || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    d.animate([{ transformOrigin: '0 0', transform: 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px) scale(' + from.width / to.width + ',' + from.height / to.height + ')' }, { transformOrigin: '0 0', transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.3,.7,.2,1)' });
+  }
+  function grow(i, auto) {
+    if (!S.screen || i < 0 || i >= shown.length || big === i) return;
+    var had = big >= 0, old = big; if (had) wall.children[big].classList.remove('cw-big');
+    var d = wall.children[i], from = place(d);
+    if (had) hush(old);
+    big = i; hear(); d.classList.remove('cw-next'); d.classList.add('cw-big'); document.body.classList.add('cw-zoomed'); if (had) sharp(old, false); sharp(i, true);
+    if (!had) glide(d, from);
+    if (!auto) { phase = 'hand'; d.querySelector('.cw-c').focus({ preventScroll: true }); }
+    // The remote's Back button then means "back to the wall".
+    if (!auto && !(history.state && history.state.cwbig)) try { history.pushState({ cwbig: 1 }, '', location.href); } catch (e) {}
+    note();
+  }
+  function shrink() {
+    if (big < 0) return;
+    var d = wall.children[big], from = place(d);
+    hush(big); d.classList.remove('cw-big'); document.body.classList.remove('cw-zoomed'); sharp(big, false); big = -1;
+    glide(d, from); d.style.zIndex = 2; setTimeout(function () { d.style.zIndex = ''; }, 700);
+    if (S.zoom) startWall(); else { phase = ''; note(); }
+  }
+  // Sound: only ever from the cam that is open full size, and only after someone has asked for it with the Sound button.
+  function yt(i) { return shown[i] && shown[i].type === 'youtube' && wall.children[i] ? wall.children[i].querySelector('iframe') : null; }
+  function hush(i) { var f = yt(i); if (f && f._loud) { f._loud = false; say(f, 'mute'); } }
+  function hear() {
+    var f = yt(big); if (!sound || !f) return;
+    f._loud = true; say(f, 'unMute');
+    // Some browsers stop a player that starts to make sound by itself. Then carry on without the sound.
+    setTimeout(function () { if (f._loud && f._st === 2) { hush([].indexOf.call(wall.children, f.parentNode.parentNode)); say(f, 'playVideo'); } }, 1800);
+  }
+  function back() { if (history.state && history.state.cwbig) history.back(); else shrink(); }
+  window.addEventListener('popstate', function () { if (big >= 0 && !(history.state && history.state.cwbig)) shrink(); });
+  // YouTube sends a picture that suits the size of its player, so a cam that was small looks blocky when it opens. This lays the player
+  // out at 1920 wide and scales it to fit, which makes YouTube send the sharp picture. The slideshow does it before a cam's turn comes.
+  function sharp(i, on) {
+    var fr = yt(i), p = fr && fr.parentNode; if (!fr) return;
+    var w = p.offsetWidth, h = p.offsetHeight, k = 1920 / w, s = fr.style;
+    if (!on || k <= 1.05) { s.width = s.height = s.transform = s.transformOrigin = s.right = s.bottom = ''; return; }
+    s.right = s.bottom = 'auto'; s.width = '1920px'; s.height = Math.round(h * k) + 'px'; s.transformOrigin = '0 0'; s.transform = 'scale(' + 1 / k + ')';
+  }
+  // Can this cam be shown full size: a photo that has loaded, or a player that is not known to be stopped.
+  function good(i) {
+    var d = wall.children[i], im = d && d.querySelector('img[data-u]'), f = d && d.querySelector('iframe');
+    return im ? im.naturalWidth > 0 : !!f && f._st === 1;
+  }
+  function startWall() { warm = -1; phase = 'wall'; left = Math.max(12, Math.min(60, S.zoom)); note(); }
+  function pickTurn() {
+    for (var t = 0; t < shown.length; t++) { var i = (turn + t) % shown.length; if (good(i)) return i; }
+    return -1;
+  }
+  var ZOOMS = [30, 60, 120, 300];
+  function clock(s) { return s < 60 ? s + ' s' : Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function note() {
+    var el = $('cwtimer'), bar = $('cwbar'), t = '', full = phase === 'one' ? S.zoom : Math.max(12, Math.min(60, S.zoom));
+    if (S.screen && S.zoom && phase === 'wall') { var i = pickTurn(); if (i >= 0) t = 'Next in ' + clock(left) + ': ' + shown[i].n; }
+    else if (S.screen && S.zoom && phase === 'one') t = 'All cams in ' + clock(left);
+    else if (phase === 'hand' && big >= 0) t = 'Press OK or Back for all cams';
+    if (el) el.textContent = t;
+    if (bar) { bar.hidden = !(S.screen && S.zoom && (phase === 'wall' || phase === 'one')); bar.style.width = Math.max(0, Math.min(100, 100 * left / (full || 1))) + '%'; }
+    var nb = $('cwsnd'); if (nb) { nb.textContent = sound ? '🔊 Sound on' : '🔇 Sound off'; nb.setAttribute('aria-pressed', sound); }
+    if (sound && big < 0 && !S.zoom) t = 'Open a cam to hear it'; if (el && t) el.textContent = t;
+    var lb = $('cwlong'); if (lb) { lb.hidden = !S.zoom; lb.textContent = '⏱ ' + (S.zoom < 60 ? S.zoom + ' sec' : S.zoom % 60 ? clock(S.zoom) : S.zoom / 60 + ' min'); }
+    var sb = $('cwshow'); if (sb) sb.textContent = S.zoom ? 'Stop' : 'Slideshow';
+  }
+  function show() {
+    clearInterval(tick);
+    if (!S.screen || !S.zoom) { if (phase !== 'hand') phase = ''; note(); return; }
+    turn = 0; startWall();
+    tick = setInterval(function () {
+      if (document.hidden || phase === 'hand' || !shown.length) return;
+      left--;
+      if (phase === 'wall') {
+        var i = pickTurn();
+        if (left <= 12 && i >= 0 && i !== warm) { if (warm >= 0) sharp(warm, false); sharp(warm = i, true); }
+        [].forEach.call(wall.children, function (d, j) { d.classList.toggle('cw-next', left <= 5 && j === i); });
+        if (left <= 0) {
+          if (i < 0) left = 3;
+          else {
+            turn = i + 1; phase = 'one'; left = S.zoom; grow(i, true);
+            // The cam that had the turn before makes room for a new one. It comes in now, behind the big one, so that YouTube's
+            // title and symbol have gone again when the wall comes back.
+            if (order.length > shown.length && done >= 0 && done !== i) { var c = next(); if (c) swapAt(done, c); }
+            done = warm = -1;
+          }
+        }
+      } else if (left <= 0) {
+        done = big; shrink();
+      }
+      note();
+    }, 1000);
+  }
+  function toggleSound() { sound = !sound; if (sound) hear(); else hush(big); note(); }
+  // ---- remote control and keyboard ----
+  function stops() { return [].slice.call(wall.querySelectorAll('.cw-c')).concat([].slice.call(document.querySelectorAll('#cwbrand button')).filter(function (b) { return !b.hidden && b.offsetWidth; })); }
+  function move(k) {
+    var L = stops(), n = shown.length, at = L.indexOf(document.activeElement), to;
+    if (at < 0) to = 0;
+    else if (at < n) {
+      if (k === 'ArrowLeft') to = at - 1; else if (k === 'ArrowRight') to = at + 1;
+      else if (k === 'ArrowUp') to = at - cols; else to = at + cols < n ? at + cols : Math.floor(at / cols) < Math.floor((n - 1) / cols) ? n - 1 : n;
+    } else to = k === 'ArrowUp' ? n - 1 : k === 'ArrowLeft' ? at - 1 : k === 'ArrowRight' ? at + 1 : at;
+    if (L[to]) L[to].focus({ preventScroll: true });
+  }
+  // The frame round the chosen cam shows while the remote is in use and fades a few seconds later.
+  function keysOn() {
+    document.body.classList.add('cw-keys'); clearTimeout(keyTimer);
+    keyTimer = setTimeout(function () { document.body.classList.remove('cw-keys'); }, 8000);
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!S.screen || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (/^Arrow/.test(e.key)) {
+      e.preventDefault(); keysOn();
+      if (big >= 0 && document.activeElement && document.activeElement.id === 'cwsnd' && e.key !== 'ArrowUp') return;
+      if (big >= 0 && e.key === 'ArrowDown') { if ($('cwsnd')) $('cwsnd').focus({ preventScroll: true }); }
+      else if (big >= 0 && e.key === 'ArrowUp') wall.children[big].querySelector('.cw-c').focus({ preventScroll: true });
+      else if (big >= 0) { var n = shown.length, i = (big + (/Left/.test(e.key) ? n - 1 : 1)) % n; if (n > 1) grow(i, false); }
+      else move(e.key);
+    } else if (e.key === 'Escape' || e.key === 'Backspace' || e.key === 'GoBack' || e.key === 'BrowserBack') {
+      if (big >= 0) { e.preventDefault(); e.stopImmediatePropagation(); back(); }
+    } else if (e.key === 'm' || e.key === 'M') toggleSound();
+    else if (e.key === 'Enter') keysOn();
+  }, true);
+  // In screen mode the name under a cam opens it full size; on the normal page it still leads to the cam's own page.
+  wall.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('.cw-c') : null; if (!a || !S.screen) return;
+    e.preventDefault();
+    var i = [].indexOf.call(wall.children, a.parentNode);
+    if (big >= 0) back(); else grow(i, false);
+  });
+  // Many TV browsers move a pointer with the remote, and OK is a click. A click on the picture lands inside the player, where this page
+  // cannot see it, but the player takes the focus, and that is the sign. The click also pauses the player, so ask it to carry on.
+  function say(f, cmd) { try { f.contentWindow.postMessage('{"event":"command","func":"' + cmd + '","args":""}', '*'); } catch (e) {} }
+  var lastPick = 0;
+  function picked() {
+    var f = document.activeElement;
+    if (!S.screen || !f || f.tagName !== 'IFRAME' || !wall.contains(f)) return;
+    var i = [].indexOf.call(wall.children, f.parentNode.parentNode), n = Date.now();
+    f.blur(); try { window.focus(); } catch (e) {}
+    if (n - lastPick > 700) { lastPick = n; if (big >= 0) back(); else grow(i, false); }
+    if (shown[i] && shown[i].type === 'youtube') [250, 900, 2000].forEach(function (t) { setTimeout(function () { say(f, 'playVideo'); }, t); });
+  }
+  window.addEventListener('blur', function () { setTimeout(picked, 30); });
+  wall.addEventListener('click', function (e) { if (S.screen && e.target.tagName === 'IMG') { var i = [].indexOf.call(wall.children, e.target.closest('.cw-t')); if (big >= 0) back(); else grow(i, false); } });
 
   // ---- full-screen mode ----
   function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
@@ -258,11 +451,11 @@
   // The screen layout never depends on the browser agreeing to go full screen: it fills the window either way.
   function enter(real) {
     S.screen = true; document.body.classList.add('cw-on'); window.scrollTo(0, 0);
-    render(); fsBtn(); wake();
+    render(); fsBtn(); wake(); try { window.focus(); } catch (e) {}
     if (real) goFull();
   }
   function leave() {
-    S.screen = false; linkScreen = false; document.body.classList.remove('cw-on');
+    S.screen = false; sound = false; clearInterval(tick); phase = ''; linkScreen = false; document.body.classList.remove('cw-on');
     exitFs(); if (wl) { try { wl.release(); } catch (e) {} wl = null; }
     render(); save();
   }
@@ -283,6 +476,7 @@
   function setUI() {
     [].forEach.call(document.querySelectorAll('[data-m]'), function (b) { b.classList.toggle('on', b.getAttribute('data-m') === S.mode); });
     [].forEach.call(document.querySelectorAll('[data-n]'), function (b) { b.classList.toggle('on', +b.getAttribute('data-n') === S.n); });
+    [].forEach.call(document.querySelectorAll('[data-z]'), function (b) { b.classList.toggle('on', +b.getAttribute('data-z') === S.zoom); });
     [].forEach.call(document.querySelectorAll('[data-r]'), function (b) { b.classList.toggle('on', +b.getAttribute('data-r') === S.rot); });
     var bld = $('cwbuild'); if (bld) bld.hidden = S.mode !== 'mine';
     var lb = $('cwlinkbox'); if (lb) lb.hidden = true;
@@ -306,6 +500,10 @@
       change();
     } else if ((a = b.getAttribute('data-n'))) { S.n = +a; change(); }
     else if ((a = b.getAttribute('data-r')) != null) { S.rot = +a; change(); }
+    else if ((a = b.getAttribute('data-z')) != null) { S.zoom = +a; setUI(); save(); show(); }
+    else if (b.id === 'cwsnd') toggleSound();
+    else if (b.id === 'cwlong') { S.zoom = ZOOMS[(ZOOMS.indexOf(S.zoom) + 1) % ZOOMS.length]; if (phase === 'one') left = S.zoom; else if (phase === 'wall') startWall(); setUI(); save(); note(); }
+    else if (b.id === 'cwshow') { S.zoom = S.zoom ? 0 : 60; if (big >= 0) back(); setUI(); save(); show(); }
     else if ((a = b.getAttribute('data-add'))) {
       if (S.cams.indexOf(a) < 0 && S.cams.length < MAXMINE) S.cams.push(a);
       S.mode = 'mine'; change(); search();
@@ -331,7 +529,7 @@
   function copyEmbed() {
     var a = [], box = $('cwembedbox'), ta = $('cwembedcode'), msg = $('cwembedmsg');
     if (!box || !ta) return;
-    if (S.mode === 'mine' && S.cams.length) a.push('cams=' + S.cams.join(',')); else a.push('mode=' + (S.mode === 'sun' ? 'sun' : 'mix'));
+    if (S.mode === 'mine' && S.cams.length) a.push('cams=' + S.cams.join(',')); else if (SETS[S.mode]) a.push('cams=' + shuffle(SETS[S.mode].slice()).slice(0, MAXMINE).join(',')); else a.push('mode=' + (S.mode === 'sun' ? 'sun' : 'mix'));
     a.push('n=' + Math.min(S.n, 9));
     if (S.rot) a.push('rotate=' + S.rot);
     var code = '<iframe src="https://www.watchthiscam.com/embed/wall#' + a.join('&') + '" width="100%" height="640" style="width:100%;height:80vh;min-height:420px;max-height:760px;border:0" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="Live webcam wall"></iframe>\n<p style="font-size:13px">Live cams via <a href="https://www.watchthiscam.com/wall">Watch This Cam</a></p>';
@@ -368,7 +566,7 @@
   if (S.mode === 'sun') loadSun(go); else go();
   window.addEventListener('hashchange', function () {
     var o = parse(location.hash); if (!o) return;
-    S.cams = []; S.mode = 'mix'; apply(o);
+    S.rot = 0; S.zoom = 0; S.cams = []; S.mode = 'mix'; apply(o);
     var scr = !!o.screen;
     function re() { setUI(); if (scr && !S.screen) { linkScreen = true; enter(false); } else render(); }
     if (S.mode === 'sun' && !sunReady) loadSun(re); else re();

@@ -1,6 +1,6 @@
 // Watch This Cam find-a-cam tool for AI assistants: an MCP server at https://www.watchthiscam.com/mcp
 // One tool, find_cams. Plain JSON answers to POSTed JSON-RPC, no sessions, no sign-in. The search and its limits live in fn-lib/find.js.
-import { find, asText, allow, SITE, MAX, CREDIT } from '../fn-lib/find.js';
+import { find, asText, allow, SITE, MAX, CREDIT, USE } from '../fn-lib/find.js';
 
 const VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const CORS = {
@@ -12,20 +12,34 @@ const TOOL = {
   name: 'find_cams',
   title: 'Find live cams',
   description: 'Find live public webcams on Watch This Cam for a place or a kind of camera, for example "Bondi Beach", "Tokyo street", "volcano in Iceland" or "ski resort Austria". ' +
-    'Returns up to ' + MAX + ' cameras, each with its page, a player address that can go in an iframe, the kind of camera and the local time there. ' +
-    'When you use a result, link the camera page and credit "via Watch This Cam".',
+    'It also understands "sunset now", "sunrise now", "in daylight" and "at night", worked out from the height of the sun. ' +
+    'To find other cameras close to one from an earlier answer, pass its id or page address as near. ' +
+    'Returns up to ' + MAX + ' cameras, each with its page, a player address that can go in an iframe, the kind of camera, the local time, whether it is day or night there where that is known, and who runs it. ' +
+    'It does not check whether a camera is working at this moment, or the weather there.',
   inputSchema: {
     type: 'object',
     properties: {
-      query: { type: 'string', description: 'A place (town, city, region or country) and/or a kind of camera (beach, harbour, city street, volcano, airport, ski, wildlife, bar).' },
+      query: { type: 'string', description: 'A place (town, city, region or country) and/or a kind of camera (beach, harbour, city street, volcano, airport, ski, wildlife, bar). Needed unless near is given.' },
+      near: { type: 'string', description: 'Optional. The id or page address of a camera from an earlier answer, for example "bondi-beach-sydney". Returns other cameras close to it, or of the same kind in the same country.' },
       limit: { type: 'integer', minimum: 1, maximum: MAX, description: 'How many cameras to return, 1 to ' + MAX + '. Default ' + MAX + '.' },
     },
-    required: ['query'],
+  },
+  outputSchema: {
+    type: 'object',
+    properties: {
+      query: { type: 'string' }, near: { type: 'string' }, note: { type: 'string' }, use: { type: 'string' }, credit: { type: 'string' }, site: { type: 'string' },
+      results: { type: 'array', items: { type: 'object', properties: {
+        name: { type: 'string' }, place: { type: 'string' }, kind: { type: 'string' }, type: { type: 'string', description: 'live video, or photo that refreshes' },
+        local_time: { type: 'string' }, daylight: { type: 'string', description: 'daytime, night, around sunrise or around sunset; empty when not known' },
+        about: { type: 'string' }, run_by: { type: 'string' }, distance_km: { type: 'number' }, url: { type: 'string' }, embed_url: { type: 'string' },
+      }, required: ['name', 'url', 'embed_url'] } },
+    },
+    required: ['query', 'results'],
   },
   annotations: { title: 'Find live cams', readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
 };
 const INSTRUCTIONS = 'Watch This Cam is a website of live public webcams from around the world. Use find_cams to look up cameras for a place or a kind of camera. ' +
-  'It answers with at most ' + MAX + ' cameras per question and there is no list of every camera. Always link the camera page and credit "' + CREDIT + '". Guide: ' + SITE + '/llms.txt';
+  'It answers with at most ' + MAX + ' cameras per question and there is no list of every camera. Guide: ' + SITE + '/llms.txt';
 
 const json = (body, status, extra) => new Response(JSON.stringify(body), { status: status || 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...CORS, ...(extra || {}) } });
 const ok = (id, result) => ({ jsonrpc: '2.0', id, result });
@@ -38,7 +52,7 @@ async function handle(m, request) {
   switch (m.method) {
     case 'initialize':
       return ok(m.id, { protocolVersion: VERSIONS.includes(p.protocolVersion) ? p.protocolVersion : VERSIONS[0], capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: 'watch-this-cam', title: 'Watch This Cam', version: '1.0.0' }, instructions: INSTRUCTIONS });
+        serverInfo: { name: 'watch-this-cam', title: 'Watch This Cam', version: '1.1.0' }, instructions: INSTRUCTIONS });
     case 'ping': return ok(m.id, {});
     case 'tools/list': return ok(m.id, { tools: [TOOL] });
     case 'resources/list': return ok(m.id, { resources: [] });
@@ -47,11 +61,11 @@ async function handle(m, request) {
     case 'tools/call': {
       if (p.name !== TOOL.name) return fail(m.id, -32602, 'Unknown tool: ' + p.name);
       const a = p.arguments || {};
-      if (typeof a.query !== 'string') return fail(m.id, -32602, 'find_cams needs a "query" string');
+      if (typeof a.query !== 'string' && typeof a.near !== 'string') return fail(m.id, -32602, 'find_cams needs a "query" string, or "near" with a camera id');
       if (!(await allow(request))) return ok(m.id, { content: [{ type: 'text', text: 'Too many questions from this address just now. Please wait a minute and try again.' }], isError: true });
-      const res = find(a.query, a.limit);
+      const res = find(a.query, { limit: a.limit, near: a.near });
       if (res.error) return ok(m.id, { content: [{ type: 'text', text: res.error }], isError: true });
-      return ok(m.id, { content: [{ type: 'text', text: asText(res) }], structuredContent: { query: res.query, results: res.results, credit: CREDIT, site: SITE }, isError: false });
+      return ok(m.id, { content: [{ type: 'text', text: asText(res) }], structuredContent: { ...res, use: USE, credit: CREDIT, site: SITE }, isError: false });
     }
     default: return fail(m.id, -32601, 'Method not found: ' + m.method);
   }

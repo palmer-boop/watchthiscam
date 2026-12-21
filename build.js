@@ -53,6 +53,8 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 // Three kinds of cam: 'youtube' (YouTube live embed), 'player' (another network's own live player in an iframe),
 // 'image' (a still we refresh, an MJPEG stream, or windy.com's player).
 const isYT = c => c.type === 'youtube';
+// The Christmas wall is offered from mid November to 8 January.
+const XMAS_ON = (d => (d.getMonth() === 10 && d.getDate() >= 15) || d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 8))(new Date());
 const isPlayer = c => c.type === 'player';
 const isPhoto = c => c.type === 'image' && !c.isMjpeg;
 const thumb = c => c.type === 'image' ? c.imageUrl : isPlayer(c) ? (c.thumbUrl || '/live.svg') : `https://i.ytimg.com/vi/${c.videoId}/mqdefault.jpg`;
@@ -72,7 +74,18 @@ const licenceLine = c => { if (c.type !== 'image') return ''; const key = (c.ima
 // Tide-times cross-link to tides.watch: match a coastal cam to the nearest tide spot (contextual, not sitewide).
 const TIDES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'tides-spots.json'))); } catch (e) { return []; } })();
 const kmBetween = (a, b, c, d) => { const R = 6371, t = x => x * Math.PI / 180, dla = t(c - a), dlo = t(d - b); const h = Math.sin(dla / 2) ** 2 + Math.cos(t(a)) * Math.cos(t(c)) * Math.sin(dlo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
-const tideFor = c => { if (c.lat == null || c.lon == null || !['beach', 'surf', 'harbour', 'nature'].includes(c.category)) return null; let best = null, bd = 1e9; for (const s of TIDES) { const d = kmBetween(c.lat, c.lon, s.lat, s.lon); if (d < bd) { bd = d; best = s; } } return bd <= 25 ? best : null; };
+const SURF = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'surf-spots.json')));
+// The tide box on a cam page: the surf spot, else the camera's own position, else the nearest tides.watch beach (25 km at most).
+const tideBox = c => {
+  const s = SURF[c.id], t = tideFor(s ? { ...c, lat: s[1], lon: s[2] } : c);
+  if (!s && (!t || !['beach', 'surf', 'harbour'].includes(c.category) || /\b(lake|lago|lac|loch|river|reservoir|pond|pool)\b/i.test(c.name))) return '';
+  const [la, ln] = s ? [s[1], s[2]] : c.loc === 'exact' ? [c.mla, c.mln] : [t.lat, t.lon];
+  return `<section class="tidebox" data-la="${la}" data-ln="${ln}"${s ? ` data-surf="${c.id}"` : ''}><h2>${s ? 'Surf and tides' : 'Tides'}</h2>${s ? '<p class="wavein" hidden></p>' : ''}<div class="tidein"></div><p><a href="https://tides.watch/${t ? 'spots/' + t.slug + '/' : ''}">${t ? 'All tide times for ' + esc(t.name) : 'Tide times'} on tides.watch →</a></p></section><script src="/tides.js" defer></script>`;
+};
+const plainName = s => ' ' + s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+TIDES.forEach(s => { s.k = plainName(s.name); });
+// The tides.watch beach for a cam: one named in the cam's own name (40 km at most), else the nearest (25 km at most).
+const tideFor = c => { if (c.lat == null || c.lon == null || !['beach', 'surf', 'harbour', 'nature'].includes(c.category)) return null; const k = plainName(c.name); let best = null, bd = 1e9, named = null, nd = 40; for (const s of TIDES) { const d = kmBetween(c.lat, c.lon, s.lat, s.lon); if (d < bd) { bd = d; best = s; } if (d < nd && s.k.length > 6 && k.includes(s.k)) { nd = d; named = s; } } return named || (bd <= 25 ? best : null); };
 const embed = c => `https://www.youtube-nocookie.com/embed/${c.videoId}?autoplay=1&mute=1&playsinline=1&rel=0`;
 // Player markup differs by source: YouTube iframe, MJPEG <img> stream, or a still image we refresh ourselves.
 function playerInner(c) {
@@ -123,7 +136,7 @@ for (const c of cams) { const g = c.imageUrl && GEOX[c.imageUrl]; if (g) { if (c
 // Curated city hubs — the biggest webcam-search queries. [display, country, match terms, lat, lon, time zone, US state]
 const CITIES = [
   ['Tokyo','JP',['tokyo','shibuya','shinjuku','odaiba'],35.68,139.69,'Asia/Tokyo'],['Kyoto','JP',['kyoto'],35.01,135.77,'Asia/Tokyo'],['Osaka','JP',['osaka'],34.69,135.5,'Asia/Tokyo'],
-  ['London','GB',['london'],51.51,-0.13,'Europe/London'],['New York','US',['new york','nyc','times square','brooklyn','manhattan','bryant park','sandy hook'],40.71,-74.01,'America/New_York','New York'],
+  ['London','GB',['london','tower bridge'],51.51,-0.13,'Europe/London'],['New York','US',['new york','nyc','times square','brooklyn','manhattan','bryant park','sandy hook'],40.71,-74.01,'America/New_York','New York'],
   ['Las Vegas','US',['las vegas','vegas'],36.17,-115.14,'America/Los_Angeles','Nevada'],['Miami','US',['miami'],25.76,-80.19,'America/New_York','Florida'],['Key West','US',['key west'],24.56,-81.78,'America/New_York','Florida'],['New Orleans','US',['new orleans','bourbon'],29.95,-90.07,'America/Chicago','Louisiana'],
   ['Chicago','US',['chicago'],41.88,-87.63,'America/Chicago','Illinois'],['Nashville','US',['nashville'],36.16,-86.78,'America/Chicago','Tennessee'],['San Diego','US',['san diego'],32.72,-117.16,'America/Los_Angeles','California'],['Honolulu','US',['waikiki','honolulu','oahu'],21.31,-157.86,'Pacific/Honolulu','Hawaii'],['Fort Lauderdale','US',['fort lauderdale','dania beach'],26.12,-80.14,'America/New_York','Florida'],
   ['Paris','FR',['paris','eiffel','montmartre'],48.86,2.35,'Europe/Paris'],['Venice','IT',['venice','venezia','san marco','rialto'],45.44,12.32,'Europe/Rome'],['Rome','IT',['rome','roma','trevi','colosseum'],41.9,12.5,'Europe/Rome'],
@@ -221,7 +234,7 @@ const CITIES = [
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityDefs = CITIES.map(([name, cc, terms, lat, lon, tz, st]) => ({ name, cc, lat, lon, tz, st, slug: slugify(name), re: new RegExp('\\b(' + terms.map(reEsc).join('|') + ')\\b', 'i') }));
 // Names that contain a city word but are somewhere else (Porto Moniz is Madeira, Piazza Venezia is Rome).
-const CITY_NOT = { split: /unije/i, chattanooga: /nashville to chattanooga/i, tokyo: /kiso observatory/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning/i };
+const CITY_NOT = { miami: /little miami/i, split: /unije/i, chattanooga: /nashville to chattanooga/i, tokyo: /kiso observatory/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning/i };
 const cityOf = c => cityDefs.find(d => d.cc === c.country && d.re.test(c.name || '') && !(CITY_NOT[d.slug] && CITY_NOT[d.slug].test(c.name || ''))) || null;
 // Countries with a single time zone: lets a cam with no coordinates still show the right local time.
 const COUNTRY_TZ = { IE: 'Europe/Dublin', PT: 'Europe/Lisbon', GB: 'Europe/London', JP: 'Asia/Tokyo', IT: 'Europe/Rome', NL: 'Europe/Amsterdam', ES: 'Europe/Madrid', CH: 'Europe/Zurich', TH: 'Asia/Bangkok', NZ: 'Pacific/Auckland', FI: 'Europe/Helsinki', NO: 'Europe/Oslo', SE: 'Europe/Stockholm', IS: 'Atlantic/Reykjavik', AT: 'Europe/Vienna', DE: 'Europe/Berlin', FR: 'Europe/Paris', KR: 'Asia/Seoul', HK: 'Asia/Hong_Kong', TW: 'Asia/Taipei', SG: 'Asia/Singapore', IN: 'Asia/Kolkata', AE: 'Asia/Dubai', VN: 'Asia/Ho_Chi_Minh', PH: 'Asia/Manila', MY: 'Asia/Kuala_Lumpur', GR: 'Europe/Athens', TR: 'Europe/Istanbul', CZ: 'Europe/Prague', HU: 'Europe/Budapest', PL: 'Europe/Warsaw', DK: 'Europe/Copenhagen', BE: 'Europe/Brussels', IL: 'Asia/Jerusalem', ZA: 'Africa/Johannesburg', KE: 'Africa/Nairobi', EG: 'Africa/Cairo', MA: 'Africa/Casablanca', SI: 'Europe/Ljubljana', GT: 'America/Guatemala', NA: 'Africa/Windhoek', NI: 'America/Managua', CR: 'America/Costa_Rica', BG: 'Europe/Sofia', LI: 'Europe/Vaduz', AZ: 'Asia/Baku', LU: 'Europe/Luxembourg', BA: 'Europe/Sarajevo', CN: 'Asia/Shanghai', CO: 'America/Bogota', PE: 'America/Lima', CL: 'America/Santiago',
@@ -479,15 +492,9 @@ function off(z){if(z in k)return k[z];var r=null;try{var p=new Intl.DateTimeForm
 CAMMETA.forEach(function(m){if(m.z!=null){m.tz=TZS[m.z];var o=off(m.tz);if(o!=null)m.off=o;}});})();`);
 // The Wall: enough per-cam info to embed many at once.
 fs.writeFileSync(path.join(DIST, 'wall.js'), 'window.WALL=' + JSON.stringify(cams.map(c => ({
-  id: c.id, n: c.name, co: c.countryLabel, type: c.type,
+  id: c.id, n: c.name, co: c.countryLabel, type: c.type, ...(c.mla != null ? { g: [Math.round(c.mla), Math.round(c.mln)] } : {}),
   src: c.type === 'image' ? c.imageUrl : isPlayer(c) ? c.embedUrl : `https://www.youtube-nocookie.com/embed/${c.videoId}?autoplay=1&mute=1&playsinline=1&controls=0&rel=0`,
 }))) + ';');
-
-// Find-a-cam tool (functions/mcp.js and functions/api/find.js): its search index. Written outside dist so it is never served as a file,
-// and kept out of git. Rows: [id, name, place, kind, live video 1 / photo 0, time zone, extra words].
-fs.mkdirSync(path.join(ROOT, 'fn-data'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON.stringify(cams.map(c => [c.id, c.name, c.place || c.countryLabel || '', c.catLabel,
-  c.type !== 'image' || c.isMjpeg ? 1 : 0, c.tz || '', [c.category].concat(c.themes || []).join(' ')])) + ';\n');
 
 const livePill = c => c.type === 'image' && !c.isMjpeg
   ? `<span class="pill snap"><span class="dot"></span>PHOTO</span>`
@@ -593,7 +600,8 @@ fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam — live ca
 <span class="hero-cap" id="heroCap">${flag(featured.country) ? flag(featured.country) + ' ' : ''}${esc(featured.name)}</span>
 </a>
 </section>
-<!--HAPPENING-->
+<!--HAPPENING-->${XMAS_ON ? `<a class="nowstripe" id="xmas" href="/guide/christmas-live-cams.html"><b>🎄 Christmas markets</b><span>Market squares, Santa’s village and the lights, live</span><em>Watch →</em></a>
+<script>(function(){var d=new Date();if(d.getMonth()===0&&d.getDate()>6)document.getElementById('xmas').style.display='none';})();</script>` : ''}
 <a class="cotd" id="cotd" hidden href="#"></a>
 <section class="globe-sec" id="globesec">
 <div class="section-head"><h2>🌍 Spin the globe <span class="muted-h">every dot is a live cam</span></h2><a href="/map.html">Flat map →</a></div>
@@ -948,6 +956,7 @@ ${hasNow ? `<div class="nowstrip" id="now">
 <div><span>Sunset</span><b id="nowset">&nbsp;</b></div>
 </div>
 <p class="nowcredit">Weather from <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>. Sun times are worked out for ${c.loc === 'exact' ? 'the camera’s position' : esc(c.city.name)}.</p>` : ''}
+${tideBox(c)}
 <section class="faq"><h2>Questions about this cam</h2>
 ${faq.map(x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('\n')}
 </section>
@@ -1069,14 +1078,16 @@ drawNight();setInterval(drawNight,120000);
 // The grids, full-screen mode, build-your-own walls with a shareable link, the swap timer and sunrise/sunset mode all live in
 // src/static/wallscreen.js and wallscreen.css. No adverts on this page: it is left running on screens with nobody watching.
 fs.writeFileSync(path.join(DIST, 'wall.html'), head('Live webcam wall for your TV, tablet or spare screen | Watch This Cam', 'Put live cams from around the world on a TV, tablet or spare screen. Show 1, 4 or 9 at once, build your own wall and share the link, or follow the sunrise and sunset around the planet.', null, '/wall.html') + header + `
-<link rel="stylesheet" href="/wallscreen.css?v=2">
+<link rel="stylesheet" href="/wallscreen.css?v=4">
 <main class="wrap">
 <div class="section-head cw-hide"><h1>📺 Cam wall <span class="muted-h">live cams for a TV, tablet or spare screen</span></h1></div>
 <div class="cw-ctl cw-hide">
 <div class="cw-row"><b>What to show</b>
-<button type="button" class="chip on" data-m="mix">A mix from everywhere</button><button type="button" class="chip" data-m="sun">Sunrise and sunset</button><button type="button" class="chip" data-m="mine">My own wall</button></div>
+<button type="button" class="chip on" data-m="mix">A mix from everywhere</button>${XMAS_ON ? '<button type="button" class="chip" data-m="christmas">🎄 Christmas markets and squares</button>' : ''}<button type="button" class="chip" data-m="sun">Sunrise and sunset</button><button type="button" class="chip" data-m="beach">Beaches</button><button type="button" class="chip" data-m="surf">Surf</button><button type="button" class="chip" data-m="ski">Ski and snow</button><button type="button" class="chip" data-m="animals">Animals</button><button type="button" class="chip" data-m="city">City streets</button><button type="button" class="chip" data-m="mine">My own wall</button></div>
 <div class="cw-row"><b>How many at once</b>
-<button type="button" class="chip" data-n="1">1</button><button type="button" class="chip" data-n="4">4</button><button type="button" class="chip" data-n="6">6</button><button type="button" class="chip on" data-n="9">9</button><button type="button" class="chip" data-n="12">12</button><button type="button" class="chip" data-n="16">16</button><button type="button" class="chip" data-n="24">24</button></div>
+<button type="button" class="chip" data-n="1">1</button><button type="button" class="chip" data-n="4">4</button><button type="button" class="chip on" data-n="6">6</button><button type="button" class="chip" data-n="9">9</button><button type="button" class="chip" data-n="12">12</button><button type="button" class="chip" data-n="16">16</button><button type="button" class="chip" data-n="24">24</button></div>
+<div class="cw-row"><b>Slideshow in full screen</b>
+<button type="button" class="chip on" data-z="0">Off</button><button type="button" class="chip" data-z="30">Open each cam for 30 seconds</button><button type="button" class="chip" data-z="60">1 minute</button><button type="button" class="chip" data-z="120">2 minutes</button><button type="button" class="chip" data-z="300">5 minutes</button></div>
 <div class="cw-row"><b>Swap in a new cam</b>
 <button type="button" class="chip on" data-r="0">Never</button><button type="button" class="chip" data-r="30">Every 30 seconds</button><button type="button" class="chip" data-r="60">Every minute</button><button type="button" class="chip" data-r="300">Every 5 minutes</button><button type="button" class="chip" data-r="900">Every 15 minutes</button></div>
 <div id="cwbuild" hidden>
@@ -1089,21 +1100,26 @@ fs.writeFileSync(path.join(DIST, 'wall.html'), head('Live webcam wall for your T
 <div id="cwembedbox" hidden><textarea id="cwembedcode" readonly rows="4" spellcheck="false" aria-label="Embed code for this wall"></textarea><span id="cwembedmsg"></span></div>
 </div>
 <div class="cw" id="cw"></div>
-<div id="cwbrand"><span>Live cams via <b>Watch This Cam</b><span class="cw-x"> · watchthiscam.com</span></span><span class="cw-acts"><button type="button" id="cwfs">Full screen</button><button type="button" id="cwshuf2" class="cw-x">Shuffle</button><button type="button" id="cwedit">Change wall</button></span></div>
+<div id="cwbrand"><span>Live cams via <b>Watch This Cam</b><span class="cw-x"> · watchthiscam.com</span></span><span id="cwtimer"></span><i id="cwbar" hidden></i><span class="cw-acts"><button type="button" id="cwsnd">🔇 Sound off</button><button type="button" id="cwshow">Slideshow</button><button type="button" id="cwlong" title="How long each cam stays open" hidden>1 min</button><button type="button" id="cwfs">Full screen</button><button type="button" id="cwshuf2" class="cw-x">Shuffle</button><button type="button" id="cwedit">Change wall</button></span></div>
 <section class="cw-about cw-hide">
 <h2>Put it on a TV or tablet</h2>
 <p>Press Full screen and leave it running. The cams play without sound.</p>
 <p>To set up another screen, press Copy link and open that link on the TV or tablet. It opens straight into your wall, and one more tap makes it full screen.</p>
+<h2>Slideshow and remote control</h2>
+<p>With the slideshow on, the wall shows all the cams, then opens one full size, then goes back. A timer along the bottom tells you what is coming next, and the cam it is about to open gets a yellow frame. The ⏱ button sets how long each cam stays open, from 30 seconds to 5 minutes.</p>
+<p>You can open a cam yourself too. Use the arrows on the remote or keyboard to pick one, press OK or Enter to open it, and press Back or OK to see them all again. With a mouse or a finger, tap the name under the cam.</p>
+<p>On a TV box, 6 cams or fewer run best. With more, the box can struggle and the YouTube symbols keep popping up while the cams reload.</p>
+<p>For birds, trains or the sea, press the Sound button. You then hear the cam that is open full size, and the wall itself stays quiet. Plenty of cams have no sound at all.</p>
 <h2>Make your own wall</h2>
 <p>Choose My own wall, search for the cams you like and add them. You can pick up to 24. If you pick more than fit on the screen, the wall swaps through them.</p>
 <h2>Put it on your own website</h2>
 <p>Set the wall up the way you like it, then press Copy embed code and paste the code into your page. The wall plays without sound, shows up to 9 cams at once and fewer on a phone, and keeps a small link back to Watch This Cam.</p>
 <h2>Follow the sun</h2>
 <p>Sunrise and sunset shows cams in places where the sun is coming up or going down right now. It moves round the world as the day goes on. Not every camera faces the sun, so some will just show the light changing.</p>
-<p>Tap the name under any cam to open it on its own page.</p>
+<p>On this page, tap the name under any cam to open it on its own page.</p>
 </section>
 </main>
-<script src="/wall.js"></script><script src="/wallscreen.js?v=2"></script>` + footer);
+<script src="/wall.js"></script><script src="/wallsets.js"></script><script src="/wallscreen.js?v=4"></script>` + footer);
 
 // ---- Location & category landing pages (SEO hubs) ----
 fs.mkdirSync(path.join(DIST, 'place'), { recursive: true });
@@ -1186,8 +1202,8 @@ for (const k of hubCats) {
   hubUrls.push(p);
   const countries = [...new Set(list.map(c => c.countryLabel).filter(Boolean))];
   const live = livecount(list), lc = label.toLowerCase();
-  const title = `Live ${label} — watch ${list.length} now | Watch This Cam`;
-  const desc = `Watch ${list.length} live ${lc} from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'} right now${live ? `, ${live} of them live video` : ''}. Pick one, or shuffle through them with Surprise me. Free to watch, no sign-up.`;
+  const surf = k === 'surf', title = surf ? `Live surf cams with tides and a surf report | Watch This Cam` : `Live ${label} — watch ${list.length} now | Watch This Cam`;
+  const desc = surf ? `Watch ${list.length} live surf cams, each with the wave height, the next tide and whether it is light there. Pipeline, Venice Beach, Lahinch, Strandhill and more. Free, no sign-up.` : `Watch ${list.length} live ${lc} from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'} right now${live ? `, ${live} of them live video` : ''}. Pick one, or shuffle through them with Surprise me. Free to watch, no sign-up.`;
   const intro = `${list.length} live ${lc} from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'} around the world${live ? `, ${live} of them live video` : ''}. Watching is free — pick one, or hit Surprise me to shuffle.`;
   const shown = list.slice(0, 160);
   const ld = [
@@ -1200,9 +1216,10 @@ for (const k of hubCats) {
   fs.writeFileSync(path.join(DIST, 'kind', k + '.html'), head(title, desc, thumb(list[0]), p, ld) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/browse.html">Browse</a> › ${esc(label)}</nav>
-<div class="hubhead"><h1>Live ${esc(lc)}</h1><p>${esc(intro)}</p>
-<div class="actions"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a><a class="btn ghost" href="/browse.html#${k}">Filter in Browse</a></div></div>
-<div class="grid">${shown.map(card).join('')}</div>
+<div class="hubhead"><h1>${surf ? 'Live surf cams, tides and surf report' : 'Live ' + esc(lc)}</h1><p>${esc(intro)}</p>${surf ? '<p>Under each cam: how big the waves are now, what they do tomorrow, and the next tide.</p><p id="surftop"></p>' : ''}
+<div class="actions"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a><a class="btn ghost" href="/browse.html#${k}">Filter in Browse</a>${['beach', 'surf', 'ski', 'wildlife', 'city'].includes(k) ? `<a class="btn ghost" href="/wall#mode=${k === 'wildlife' ? 'animals' : k}&n=6">📺 Watch them on a wall</a>` : ''}</div></div>
+<div class="grid">${surf ? shown.filter(c => SURF[c.id]).concat(shown.filter(c => !SURF[c.id])).map(c => SURF[c.id] ? `<div class="surfcell">${card(c)}<div class="surfline" data-surf="${c.id}" data-spot="${esc(SURF[c.id][0])}" data-la="${SURF[c.id][1]}" data-ln="${SURF[c.id][2]}"><b>${esc(SURF[c.id][0])}</b><p></p><p><a href="https://tides.watch/">Tide times</a></p></div></div>` : card(c)).join('') : shown.map(card).join('')}</div>
+${surf ? `<p class="note" id="tidecredit">Tides come from <a href="https://tides.watch/">tides.watch</a>, our own tide site. Waves come from the US National Weather Service and, for Ireland and Belgium, <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0). They are forecasts for the sea near each beach, so the waves on the cam can look bigger or smaller. Not for navigation, and not a safety check: ask locally before you paddle out.</p><script src="/tides.js" defer></script>` : ''}
 ${list.length > shown.length ? `<p class="muted-h" style="margin:16px 0"><a href="/browse.html#${k}">See all ${list.length} →</a></p>` : ''}
 ${hubFooter}
 </main>` + footer);
@@ -1366,11 +1383,14 @@ fs.writeFileSync(path.join(DIST, 'embed', 'wall.html'), `<!doctype html><html la
 .ew-c:hover b{text-decoration:underline}
 .ew-b{align-items:center;justify-content:center;gap:4px;text-align:center;text-decoration:none;color:#fff;font-size:20px;padding:8px}
 .ew-b span{color:#9fb0cc;font-size:16px}
+.ew-go{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;text-decoration:none;font-weight:600;background:rgba(0,0,0,.28)}
+.ew-go i{width:56px;height:56px;border-radius:50%;background:rgba(11,15,23,.8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/34px no-repeat}
+.ew-go span{background:rgba(11,15,23,.8);border-radius:6px;padding:2px 10px}.ew-go:hover i{background-color:#1666c9}
 #ewb{position:absolute;left:0;right:0;bottom:0;height:36px;display:flex;align-items:center;justify-content:center;gap:5px;background:#0b0f17;color:#9fb0cc;font-size:16px;white-space:nowrap}
 #ewb a{color:#fff;font-weight:600;text-decoration:none}#ewb a:hover{text-decoration:underline}</style></head><body>
 <div id="ew"></div>
 <div id="ewb">Live cams via <a href="${SITE_URL}/wall" target="_blank" rel="noopener">Watch This Cam</a></div>
-<script src="/wallembed.js?v=2"></script>
+<script src="/wallembed.js?v=3"></script>
 </body></html>`);
 const LIVE_PAGES = [
   { slug: 'sunset', mode: 'sunset', sun: 1, nav: 'Sunsets happening now', sub: 'Where the sun is going down', title: 'Watch a sunset right now: live cams where the sun is going down', metaTitle: 'Live sunset cams: watch the sun go down right now | Watch This Cam',
@@ -1532,10 +1552,21 @@ const ARTICLES = [
   {
     slug: 'christmas-live-cams', keepOrder: true, title: "Santa's village is live right now, and so are these Christmas markets",
     metaTitle: 'Christmas live cams: Santa Claus Village, Christmas markets and lights | Watch This Cam',
-    desc: 'Live Christmas webcams: Santa Claus Village in Lapland, the Christmas market squares of Munich, Bremen and Prague, the ice rink at Bryant Park and the lights of Leavenworth.',
-    lede: 'December looks good on camera. These are places that go all in: Santa’s own village on the Arctic Circle, the old market squares of Germany, a Bavarian-style town in the American mountains and an ice rink in the middle of Manhattan. They are at their best after dark, local time.',
+    desc: 'Live Christmas webcams: Santa Claus Village in Lapland, the Christmas markets of Vienna, Augsburg, Rothenburg, Krakow and Berlin, the ice rink at Bryant Park and the lights of Leavenworth.',
+    lede: 'December looks good on camera. These are places that go all in: Santa’s own village on the Arctic Circle, the old market squares of Germany, a Bavarian-style town in the American mountains and an ice rink in the middle of Manhattan. They are at their best after dark, local time. We last went through the market pictures on 21 December. Some markets pack up before Christmas Day, so a square can look empty if you come late. The small ones marked as photos refresh every few minutes, the rest are live video.',
     picks: [
       { id: 'santa-claus-village', why: 'Santa Claus Village in Rovaniemi, Finland, right on the Arctic Circle. In December it gets only a couple of hours of daylight.' },
+      { id: 'vienna-rathausplatz', why: "The Christmas market on Rathausplatz in Vienna, from above, with part of the ice rink." },
+      { id: 'vienna-rathausplatz-and-the-burgtheater', why: "The same Vienna market with the Burgtheater behind it and a carousel in the middle." },
+      { id: 'augsburg-rathausplatz', why: "Augsburg, Germany: long rows of red-roofed stalls fill the square in front of the town hall." },
+      { id: 'rothenburg-ob-der-tauber-market-square', why: "Rothenburg ob der Tauber, Germany: red-roofed stalls, a tree and visitors on the market square." },
+      { id: 'regensburg-neupfarrplatz', why: "Regensburg, Germany: rows of red-roofed stalls beside the church." },
+      { id: 'sibiu-large-square', why: "Sibiu, Romania: a long row of striped-roof huts, a tall tree and visitors." },
+      { id: 'bocholt-old-town-hall-square', why: "Bocholt, Germany: brightly lit stalls, a carousel and a tree." },
+      { id: 'bolzano-piazza-walther', why: "Bolzano, Italy: red-roofed stalls and a tree on the square, with low cloud on the hills." },
+      { id: 'krakow-main-square-and-the-cloth-hall', why: "Krakow, Poland: rows of stalls beside the Cloth Hall and the Town Hall Tower." },
+      { id: 'berlin-west-marx-engels-forum-berlin-inn', why: "The Christmas market round the Neptune Fountain in Berlin, with a big wheel and an ice rink." },
+      { id: 'pilsen-north-west-n-m-st-republiky', why: "The main square in Plzeň, Czechia: red-roofed stalls and a big wheel by the cathedral." },
       { id: 'am-marienplatz', why: 'Marienplatz in Munich, where the city’s main Christmas market, the Christkindlmarkt, is held.' },
       { id: 'blick-auf-den-marktplatz-rathaus-roland-', why: 'The market square in Bremen, with the town hall and the Roland statue. The Christmas market fills the square in December.' },
       { m: /Wenceslas Square/i, why: 'Wenceslas Square in Prague, one of the city’s two big Christmas market squares.' },
@@ -1554,7 +1585,34 @@ const ARTICLES = [
       { vid: 'cfCKCrOyHmw', why: "The old town hall of Göttingen and the Gänseliesel fountain, on the square where the Christmas market is held." },
       { vid: 'tk74GuL9RyE', why: "The market square in Jena, Thuringia." },
       { vid: 'GE8pXQJSHCo', why: "The Christkindl Markt in Grand Rapids, Michigan." },
-      { vid: 'qGLPHWxEfIM', why: "The Christmas trees at the South Dakota State Capitol in Pierre." },
+      { id: 'minden-the-markt', why: "Minden, Germany: wooden stalls, a carousel roof and a large tree up close." },
+      { id: 'weimar-the-markt', why: "Weimar, Germany: stalls around a tall tree and a Christmas pyramid." },
+      { id: 'zagreb-ban-jelacic-square', why: "Zagreb, Croatia: a row of green wooden stalls and people on the square." },
+      { id: 'wetzlar-domplatz', why: "Wetzlar, Germany: stalls with lights and red awnings on the cathedral square." },
+      { id: 'kempten-rathausplatz', why: "Kempten, Germany: white-roofed stalls and strings of lights in front of the town hall." },
+      { id: 'rinteln-marktplatz', why: "Rinteln, Germany: lit stalls in front of half-timbered houses." },
+      { id: 'schorndorf-marktplatz', why: "Schorndorf, Germany: wooden huts and small trees among half-timbered houses." },
+      { id: 'deggendorf-old-town-square', why: "Deggendorf, Germany: wooden huts, a Christmas pyramid, a tree and a carousel in the main street." },
+      { id: 'oldenburg-rathausmarkt', why: "Oldenburg, Germany: lit stalls, a tree and visitors on the square." },
+      { id: 'dornbirn-marktplatz', why: "Dornbirn, Austria: stalls, a large tree and standing tables on the square." },
+      { id: 'oudenaarde-market-square', why: "The Winter Village in Oudenaarde, Belgium: huts either side of an ice rink." },
+      { id: 'zlin-namesti-miru', why: "Zlín, Czechia: rows of wooden huts, a marquee and people." },
+      { id: 'hradec-kralove-velke-namesti-and-the-cat', why: "Hradec Králové, Czechia: wooden stalls and a marquee in front of the cathedral and old town hall." },
+      { id: 'kromeriz-velke-namesti', why: "Kroměříž, Czechia: orange huts, a stage and a tall tree on the square." },
+      { id: 'brest-place-de-la-liberte', why: "Brest, France: colourful stall and ride roofs in the middle of the square." },
+      { id: 'cluj-napoca-unirii-square-and-st-michael', why: "Cluj-Napoca, Romania: stall roofs along the near edge of the square by St Michael's Church." },
+      { id: 'mioveni-town-centre', why: "Small huts, tents and a carousel in the middle of Mioveni, Romania." },
+      { id: 'kingston-ontario-springer-market-square', why: "The ice rink at Springer Market Square in Kingston, Ontario, beside City Hall, with a lit tree." },
+      { id: 'sokolov-town-square', why: "An ice rink and a Christmas tree on the square in Sokolov, Czechia." },
+      { id: 'elburg-vischmarkt', why: "Two Christmas trees by the bandstand on the old Vischmarkt in Elburg, in the Netherlands." },
+      { id: 'trencin-mierove-namestie-and-the-castle', why: "A tall tree by the twin-towered church in Trenčín, Slovakia, with the castle behind." },
+      { id: 'kuldiga-town-hall-square', why: "The Christmas tree on the old square in Kuldīga, Latvia." },
+      { id: 'hildesheim-marktplatz', why: "Market stalls on the Marktplatz in Hildesheim, Germany." },
+      { id: 'dob-t-ri-webkamera', why: "The square in Eger, Hungary, with a tree and stalls." },
+      { id: 'zaragoza', why: "Zaragoza, Spain: stalls and a nativity village beside the basilica." },
+      { id: 'market-square-west', why: "The big lit tree on Market Square in Newburyport, Massachusetts." },
+      { id: 'whistler-olympic-plaza', why: "Lit trees round the Olympic rings in Whistler, Canada." },
+      { id: 'naumburg-marktplatz', why: "The tree and a busy ice rink on the square in Naumburg, Germany." },
       { vid: 'gUn4H5HWtq0', why: "Reindeer at a wilderness park in Salla, Finnish Lapland." },
       { vid: 'EmoTKMm5sDI', why: "The Elves Village at Levi in Lapland." },
       { vid: 'GakUUW9Anpo', why: "The market square in Pszczyna, in southern Poland." },
@@ -2155,14 +2213,19 @@ const GUIDE_TRIPS = {
 };
 const guideTrips = slug => { const t = GUIDE_TRIPS[slug]; if (!t || !AFF.on) return ''; const credit = '<p class="credit">If you book through these links we may earn a small commission. It costs you nothing extra.</p>';
   return `<div class="section-head"><h2>Planning to go?</h2></div>\n${t.map(([n]) => `<a class="triplink" rel="sponsored nofollow noopener" target="_blank" href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(TRIP_SEARCH[n] || n)}&aid=${AFF.booking}&label=watchthiscam">Places to stay in ${esc(n)} <span>Booking.com →</span></a>\n<a class="triplink" rel="sponsored nofollow noopener" target="_blank" href="https://www.getyourguide.com/s/?q=${encodeURIComponent(n)}&partner_id=${AFF.gyg}&cmp=watchthiscam">Things to do in ${esc(n)} <span>GetYourGuide →</span></a>`).join('\n')}\n${credit}`; };
+const XMAS_SET = [], XMAS_WHY = {};
+const GUIDE_WHY = {};   // the line a guide wrote about a cam, for the find-a-cam tool (seasonal guides left out: their lines go stale)
 for (const a of ARTICLES) {
   const resolved = [], seen = new Set();
   for (const pk of a.picks) { const c = pk.vid ? cams.find(x => x.videoId === healed(pk.vid)) : pk.id ? cams.find(x => x.id === pk.id) : pickCam(pk.m, pk.cat, pk.country); if (c && !seen.has(c.id)) { seen.add(c.id); resolved.push({ c, why: pk.why, tz: pk.tz }); } }
   if (resolved.length < 3) continue;
   if (a.moment) { for (const r of resolved) r.at = (r.c.tz || r.tz) ? zonedInstant(a.moment, r.c.tz || r.tz) : null; resolved.sort((x, y) => (x.at || 9e15) - (y.at || 9e15)); }
   else if (!a.keepOrder) resolved.sort((x, y) => (x.c.type === 'image' ? 1 : 0) - (y.c.type === 'image' ? 1 : 0)); // live video first (list order otherwise kept)
+  if (a.slug === 'christmas-live-cams') resolved.forEach(r => { XMAS_WHY[r.c.id] = r.why; });
+  if (a.slug === 'christmas-live-cams') XMAS_SET.push(...resolved.filter(r => !isPhoto(r.c) && !/tram|reindeer|capitol|Stary S|Tallinn|Kazimierz|Mioveni/i.test(r.c.name + r.why)).map(r => r.c.id));
   const p = `/guide/${a.slug}.html`;
   articleUrls.push({ p, slug: a.slug, title: a.title, desc: a.desc, n: resolved.length });
+  if (!/christmas|new-year|halloween|december|winter|santa/.test(a.slug) || (XMAS_ON && a.slug === 'christmas-live-cams')) for (const r of resolved) if (r.why && !GUIDE_WHY[r.c.id]) GUIDE_WHY[r.c.id] = r.why;
   for (const r of resolved) (FEATURED[r.c.id] = FEATURED[r.c.id] || []).push({ p, title: a.title });
   // Share/OG image: prefer a YouTube thumbnail (stable, daytime) over a live image-cam snapshot (can be dark/flaky).
   const ogPick = resolved.find(r => isYT(r.c)) || resolved[0];
@@ -2182,7 +2245,7 @@ for (const a of ARTICLES) {
   fs.writeFileSync(path.join(DIST, 'guide', a.slug + '.html'), head(a.metaTitle || a.title, a.desc, img, p, ld) + header + `
 <main class="wrap article">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/guide/">Guides</a> › ${esc(a.title)}</nav>
-<div class="hubhead"><h1>${esc(a.title)}</h1><p class="lede">${esc(a.lede)}</p></div>
+<div class="hubhead"><h1>${esc(a.title)}</h1><p class="lede">${esc(a.lede)}</p>${a.slug === 'christmas-live-cams' && XMAS_ON ? '<div class="actions"><a class="btn" href="/wall#mode=christmas&amp;n=6&amp;zoom=60">🎄 Watch the squares on your TV</a></div>' : ''}</div>
 <div class="picklist">${picksHtml}</div>
 ${guideTrips(a.slug)}
 <div style="margin:8px 0 40px"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a> <a class="btn ghost" href="/guide/">More guides</a></div>
@@ -2273,7 +2336,7 @@ ${hubFooter}
 // Homepage strip for live events (the homepage is written earlier; it carries a marker). It hides itself after "until".
 { const f = path.join(DIST, 'index.html'), ev = liveEvents[0];
   const strip = ev ? `<a class="nowstripe" href="${ev.p}" data-until="${ev.until || ''}"><span class="livedot"></span><b>Happening now</b><span>${esc(ev.short || ev.title)}: ${ev.n} cams and the official warnings</span><em>Watch →</em></a>
-<script>(function(){var e=document.querySelector('.nowstripe');if(e&&e.dataset.until&&new Date().toISOString().slice(0,10)>e.dataset.until)e.style.display='none';})();</script>` : '';
+<script>(function(){var e=document.querySelector('.nowstripe[data-until]');if(e&&e.dataset.until&&new Date().toISOString().slice(0,10)>e.dataset.until)e.style.display='none';})();</script>` : '';
   fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('<!--HAPPENING-->', strip)); }
 
 // Homepage guide cards (see the marker in the homepage template).
@@ -2311,6 +2374,26 @@ const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-
   fs.writeFileSync(path.join(DIST, '_redirects'), [...fixed, ...wild].join('\n') + '\n');
 }
 
+// Ready-made walls for /wall: a kind of cam each, live video only (the Christmas one also takes photo cams from its guide).
+{
+  const vids = f => cams.filter(c => (c.type !== 'image' || c.isMjpeg) && !c.themes.includes('indoors') && f(c)).slice(0, 150).map(c => c.id);
+  const sets = { beach: vids(c => c.category === 'beach'), surf: vids(c => c.category === 'surf'), ski: vids(c => c.category === 'ski'), animals: vids(c => c.category === 'wildlife'), city: vids(c => c.category === 'city') };
+  if (XMAS_ON) sets.christmas = XMAS_SET;
+  fs.writeFileSync(path.join(DIST, 'wallsets.js'), 'window.WALLSETS=' + JSON.stringify(sets) + ';');
+}
+
+// ---- Find-a-cam tool (functions/mcp.js and functions/api/find.js): its search index ----
+// Written outside dist so it is never served as a file, and kept out of git. The position is only used to work out day or night and
+// which cams are near each other; it never goes out in an answer. Rows: [id, name, place, kind, live video 1 / photo 0, time zone,
+// extra words, category, latitude, longitude, position known to the camera 1 / to the town 2 / no 0, who runs it, a line about it].
+fs.mkdirSync(path.join(ROOT, 'fn-data'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'fn-data', 'surf.js'), 'export default ' + JSON.stringify(Object.fromEntries(Object.entries(SURF).filter(([id]) => camById[id]))) + ';\n');
+fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON.stringify(cams.map(c => {
+  const known = c.loc === 'exact' ? 1 : c.loc === 'city' ? 2 : 0;
+  return [c.id, c.name, c.place || c.countryLabel || '', c.catLabel, c.type !== 'image' || c.isMjpeg ? 1 : 0, c.tz || '', (c.themes || []).concat(XMAS_ON && /market|stall|huts/i.test(XMAS_WHY[c.id] || '') ? ['christmas', 'market', 'markets', 'stalls'] : []).join(' '), c.category,
+    known ? +c.mla.toFixed(3) : 0, known ? +c.mln.toFixed(3) : 0, known, c.channel || '', NOTES[c.id] || GUIDE_WHY[c.id] || ''];
+})) + ';\n');
+
 // ---- Guide for AI assistants: /llms.txt (where such tools look for one) and the same text as a page at /ai ----
 // It says what the site is and where things are. It holds no list of cameras on purpose, and must never point at the data files.
 {
@@ -2335,8 +2418,9 @@ const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-
       `By theme: ${SITE_URL}/theme/<theme>. Themes: ${hubThemes.map(t => t.slug).join(', ')}.`,
     ]],
     ['Find-a-cam tool', [
-      `For AI assistants that can use tools (MCP): connect to ${SITE_URL}/mcp. It has one tool, find_cams. Give it a place, a kind of camera or both, and it returns up to 5 cameras, each with its page, a player address and the local time there. No sign-in is needed.`,
-      `The same search as a plain web address: ${SITE_URL}/api/find?q=bondi+beach (add &limit=3 for fewer). It answers in JSON.`,
+      `For AI assistants that can use tools (MCP): connect to ${SITE_URL}/mcp. It has one tool, find_cams. Give it a place, a kind of camera or both, and it returns up to 5 cameras, each with its page, a player address, the local time and, where we know the spot, whether it is day or night there. No sign-in is needed.`,
+      'It also understands "sunset now", "sunrise now", "in daylight" and "at night", worked out from the height of the sun. To find other cameras close to one you already have, pass its id or page address as near.',
+      `The same search as a plain web address: ${SITE_URL}/api/find?q=bondi+beach (add &limit=3 for fewer, or use &near=bondi-beach-sydney). It answers in JSON.`,
       'Both give at most 5 cameras per question and limit how often one visitor can ask.',
     ]],
     ['What is happening right now', [
