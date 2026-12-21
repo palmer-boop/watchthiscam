@@ -505,5 +505,33 @@
   "channel": "Primaria Cluj-Napoca",
   "source": "https://www.youtube.com/watch?v=LwVRtycuJaU",
   "tz": "Europe/Bucharest"
+ },
+ {
+  "id": "whitecap-beach-corpus-christi",
+  "name": "Whitecap Beach, North Padre Island, Corpus Christi",
+  "country": "US",
+  "state": "Texas",
+  "category": "beach",
+  "type": "player",
+  "channel": "City of Corpus Christi",
+  "source": "https://www.corpuschristitx.gov/department-directory/parks-and-recreation/beaches/gulf-beach-webcams/",
+  "terms": "The city's own public beach cam in its Ozolio player, open for embedding (no domain lock when checked 21 Dec 2026).",
+  "embedUrl": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=CID_XCLW000002D1&app_mode=view",
+  "network": "Ozolio",
+  "tz": "America/Chicago"
+ },
+ {
+  "id": "ellis-beach-corpus-christi",
+  "name": "Ellis Beach, North Padre Island, Corpus Christi",
+  "country": "US",
+  "state": "Texas",
+  "category": "beach",
+  "type": "player",
+  "channel": "City of Corpus Christi",
+  "source": "https://www.corpuschristitx.gov/department-directory/parks-and-recreation/beaches/gulf-beach-webcams/",
+  "terms": "The city's own public beach cam in its Ozolio player, open for embedding (no domain lock when checked 21 Dec 2026).",
+  "embedUrl": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=CID_BHYP000002DB&app_mode=view",
+  "network": "Ozolio",
+  "tz": "America/Chicago"
  }
 ]

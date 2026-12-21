@@ -2153,7 +2153,7 @@ const ARTICLES = [
       { id: 'cape-canaveral-the-space-coast-launch-pa', why: 'Not a beach, but the best view on the Space Coast: the launch pads at Cape Canaveral and Kennedy Space Center.' },
       { id: 'fort-myers-beach-lynn-hall-park', why: 'Fort Myers Beach. Hurricane Ian destroyed the pier in 2022, and this cam watches the new one being built.' },
       { id: 'sanibel-lighthouse-beach', why: 'The beach by the Sanibel lighthouse, first lit in 1884.' },
-      { id: 'navarre-beach-pier', why: 'Navarre Beach pier in the Florida Panhandle, about 1,545 feet long, often called the longest pier on the Gulf.' },
+      { id: 'navarre-beach', why: 'Navarre Beach pier in the Florida Panhandle, about 1,545 feet long, often called the longest pier on the Gulf.' },
       { id: 'destin-harbour-harborwalk-village', why: 'Destin harbour, home port of the town that calls itself the World’s Luckiest Fishing Village.' },
       { id: 'orange-beach-turquoise-place', why: 'Orange Beach, on Alabama’s short stretch of Gulf coast.' },
       { id: 'the-galveston-seawall', why: 'The Galveston Seawall, built after the 1900 hurricane, still the deadliest natural disaster in US history.' },
