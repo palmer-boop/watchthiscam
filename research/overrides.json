@@ -1,10 +1,4 @@
 {
- "iQ7XJDXYSMo": {
-  "note": "mori-point-pacifica-ca",
-  "country": "US",
-  "state": "California",
-  "category": "nature"
- },
  "adxDs4z-y34": {
   "note": "sierra-at-tahoe-grandview",
   "state": "California"
@@ -15,11 +9,6 @@
  },
  "IjopOQByGiY": {
   "note": "bear-valley-mountain-resort-summit",
-  "state": "California",
-  "category": "ski"
- },
- "-8keQPZV3rw": {
-  "note": "june-j3",
   "state": "California",
   "category": "ski"
  },
@@ -215,11 +204,6 @@
  },
  "TA6vV8bkhc8": {
   "note": "duke-farms-eagle",
-  "country": "US",
-  "state": "New Jersey"
- },
- "OqCtXAg6-cQ": {
-  "note": "ac-boardwalk",
   "country": "US",
   "state": "New Jersey"
  },
@@ -521,11 +505,6 @@
   "note": "fredericton-nb-officers-square-place-des",
   "country": "CA"
  },
- "KAMmoKIweUM": {
-  "note": "fernie-lizard-bowl-1-680m",
-  "country": "CA",
-  "category": "ski"
- },
  "pdyoQD3dmkg": {
   "note": "c-mara-meteorol-gica-del-portal-5900-vil",
   "country": "AR"
@@ -756,11 +735,6 @@
   "country": "US",
   "state": "Florida"
  },
- "4iKDK9XNLp8": {
-  "note": "west-baden-springs-hotel",
-  "country": "US",
-  "state": "Indiana"
- },
  "VyzULEX4WHU": {
   "note": "afton-wy-airport-kafo-north-view-rwy-16",
   "country": "US",
@@ -915,23 +889,10 @@
   "country": "AU",
   "category": "landmark"
  },
- "lpmdYTRH7w4": {
-  "note": "Our Lady of Guadalupe Church, Doral, Florida",
-  "name": "Our Lady of Guadalupe Church, Doral, Florida",
-  "country": "US",
-  "category": "landmark",
-  "state": "Florida"
- },
  "g8sUK4RNIEg": {
   "note": "Cathedral of the Good Shepherd, Singapore: adoration",
   "name": "Cathedral of the Good Shepherd, Singapore: adoration",
   "country": "SG",
-  "category": "landmark"
- },
- "W4WApqZDbks": {
-  "note": "San Ignacio Chapel, Manresa, Spain: adoration",
-  "name": "San Ignacio Chapel, Manresa, Spain: adoration",
-  "country": "ES",
   "category": "landmark"
  },
  "Upqned9fiMg": {
@@ -970,18 +931,6 @@
   "country": "BA",
   "category": "landmark"
  },
- "RLMwrFOCMkk": {
-  "note": "Niepokalanów: adoration chapel",
-  "name": "Niepokalanów: adoration chapel",
-  "country": "PL",
-  "category": "landmark"
- },
- "9spEO2iFGKI": {
-  "note": "Tyburn Convent, London: adoration",
-  "name": "Tyburn Convent, London: adoration",
-  "country": "GB",
-  "category": "landmark"
- },
  "RQ5h8JqpApQ": {
   "note": "Aragami Shrine, Tono, Iwate",
   "name": "Aragami Shrine, Tono, Iwate",
@@ -991,12 +940,6 @@
  "C4ZuoKJfcqg": {
   "note": "Takhat Sachkhand Sri Hazur Sahib, Nanded",
   "name": "Takhat Sachkhand Sri Hazur Sahib, Nanded",
-  "country": "IN",
-  "category": "landmark"
- },
- "FoIDmorWJmM": {
-  "note": "Shantikunj, Haridwar",
-  "name": "Shantikunj, Haridwar",
   "country": "IN",
   "category": "landmark"
  },
@@ -1027,24 +970,11 @@
   "country": "JP",
   "category": "wildlife"
  },
- "awOKJb3jlXk": {
-  "note": "Rescue cat room, Fujimidai Animal Hospital, Japan",
-  "name": "Rescue cat room, Fujimidai Animal Hospital, Japan",
-  "country": "JP",
-  "category": "wildlife"
- },
  "R8MRTG0pYdc": {
   "note": "Cat rescue living room, Texel",
   "name": "Cat rescue living room, Texel",
   "country": "NL",
   "category": "wildlife"
- },
- "JmrzmmUD_es": {
-  "note": "Furball Farm Cat Sanctuary, Faribault, Minnesota",
-  "name": "Furball Farm Cat Sanctuary, Faribault, Minnesota",
-  "country": "US",
-  "category": "wildlife",
-  "state": "Minnesota"
  },
  "tbuRTSnDUS8": {
   "note": "TinyKittens HQ kitten room",
@@ -1071,13 +1001,6 @@
   "name": "Kitten Rescue Sanctuary: FeLV room",
   "country": "US",
   "category": "wildlife"
- },
- "JcD52D6lSow": {
-  "note": "Japanese Akita puppy cam, Spokane",
-  "name": "Japanese Akita puppy cam, Spokane",
-  "country": "US",
-  "category": "wildlife",
-  "state": "Washington"
  },
  "1suAgaip2GY": {
   "note": "Dog Mode dog daycare: inside",
@@ -1342,12 +1265,6 @@
   "country": "PH",
   "category": "other"
  },
- "uE3rTdBkfQQ": {
-  "note": "JM-Kalix store, Davao City",
-  "name": "JM-Kalix store, Davao City",
-  "country": "PH",
-  "category": "city"
- },
  "uZ24vqOWEkQ": {
   "note": "Brighton Resort, Utah: Molly Greens view",
   "name": "Brighton Resort, Utah: Molly Greens view",
@@ -1402,13 +1319,6 @@
   "name": "Dodge Ridge Mountain Resort: base area",
   "country": "US",
   "category": "ski",
-  "state": "California"
- },
- "q6qjQWJETVY": {
-  "note": "Strawberry General Store, Highway 108, California",
-  "name": "Strawberry General Store, Highway 108, California",
-  "country": "US",
-  "category": "mountain",
   "state": "California"
  },
  "LntyJbsekPk": {
@@ -1670,24 +1580,6 @@
   "country": "CA",
   "category": "ski"
  },
- "eHL_FJOoVTE": {
-  "note": "grand-targhee-resort-plaza",
-  "country": "US",
-  "state": "Wyoming",
-  "category": "ski"
- },
- "D71w1O34K5g": {
-  "note": "Inside Agdao Public Market, Davao City",
-  "name": "Inside Agdao Public Market, Davao City",
-  "country": "PH",
-  "category": "city"
- },
- "R-ngJwq1cYg": {
-  "note": "Reindeer cam, Salla Wilderness Park, Lapland",
-  "name": "Reindeer cam, Salla Wilderness Park, Lapland",
-  "country": "FI",
-  "category": "wildlife"
- },
  "u3pwYYYeDKE": {
   "note": "Cologne Cathedral (Domradio)",
   "name": "Cologne Cathedral (Domradio)",
@@ -1830,12 +1722,6 @@
   "country": "CZ",
   "category": "transport"
  },
- "uDrBE845SIs": {
-  "note": "Praia Grande, São Paulo Coast",
-  "name": "Praia Grande, São Paulo Coast",
-  "country": "BR",
-  "category": "beach"
- },
  "Exaxsl-pg84": {
   "note": "Clayton's Landing, Gatlinburg SkyPark",
   "name": "Clayton's Landing, Gatlinburg SkyPark",
@@ -1948,13 +1834,6 @@
   "category": "nature",
   "state": "New Hampshire"
  },
- "yWr9-HqS2Ys": {
-  "note": "Alexandria Bay Docks, Thousand Islands",
-  "name": "Alexandria Bay Docks, Thousand Islands",
-  "country": "US",
-  "category": "harbour",
-  "state": "New York"
- },
  "EqZU1Y6bLWs": {
   "note": "Goose Spit, Comox",
   "name": "Goose Spit, Comox",
@@ -2003,12 +1882,6 @@
   "note": "Tromsø Aurora Cam",
   "name": "Tromsø Aurora Cam",
   "country": "NO",
-  "category": "nature"
- },
- "Iw5VhekzbxE": {
-  "note": "Utsjoki Aurora Cam",
-  "name": "Utsjoki Aurora Cam",
-  "country": "FI",
   "category": "nature"
  },
  "wN5qtfbWd0Y": {
@@ -2079,12 +1952,6 @@
   "country": "SE",
   "category": "mountain"
  },
- "E6U2YtS_dJY": {
-  "note": "Överkalix Aurora Cam",
-  "name": "Överkalix Aurora Cam",
-  "country": "SE",
-  "category": "nature"
- },
  "CvOB-Is_yYU": {
   "note": "Helsinki South Harbour",
   "name": "Helsinki South Harbour",
@@ -2127,13 +1994,6 @@
   "country": "CA",
   "category": "city"
  },
- "VCKllT5jXDs": {
-  "note": "Rendezvous Ski Trails, West Yellowstone",
-  "name": "Rendezvous Ski Trails, West Yellowstone",
-  "country": "US",
-  "category": "ski",
-  "state": "Montana"
- },
  "h8h8tFnpLj4": {
   "note": "Bison Watering Hole, Grasslands National Park",
   "name": "Bison Watering Hole, Grasslands National Park",
@@ -2147,12 +2007,6 @@
   "category": "wildlife",
   "state": "Michigan"
  },
- "wwkVJ-jL3CI": {
-  "note": "Piazza Venezia, Rome",
-  "name": "Piazza Venezia, Rome",
-  "country": "IT",
-  "category": "landmark"
- },
  "nFozEhYTEMo": {
   "note": "Erasmus Bridge and Kop van Zuid, Rotterdam",
   "name": "Erasmus Bridge and Kop van Zuid, Rotterdam",
@@ -2164,13 +2018,6 @@
   "name": "Tahko Ski Resort",
   "country": "FI",
   "category": "ski"
- },
- "UPaIBGFF9HE": {
-  "note": "Nudie's Honky Tonk, Nashville",
-  "name": "Nudie's Honky Tonk, Nashville",
-  "country": "US",
-  "category": "bar",
-  "state": "Tennessee"
  },
  "3EBHoI_feh0": {
   "note": "Athens from Kaisariani",
@@ -2223,12 +2070,6 @@
   "country": "ZA",
   "category": "beach"
  },
- "nUwbQBm7vN4": {
-  "note": "Samcheong-dong, Seoul",
-  "name": "Samcheong-dong, Seoul",
-  "country": "KR",
-  "category": "city"
- },
  "WvkZkf8-i_g": {
   "note": "The Fisherman Statue, Boothbay Harbor",
   "name": "The Fisherman Statue, Boothbay Harbor",
@@ -2260,18 +2101,6 @@
   "name": "Shin-Osaka Bullet Trains from Osaka Corona Hotel",
   "country": "JP",
   "category": "transport"
- },
- "GZ8MwCX_n14": {
-  "note": "Gwangalli Beach and Gwangan Bridge, Busan",
-  "name": "Gwangalli Beach and Gwangan Bridge, Busan",
-  "country": "KR",
-  "category": "landmark"
- },
- "n8EzBzyGV5Q": {
-  "note": "Tsukiji and Minato, Tokyo",
-  "name": "Tsukiji and Minato, Tokyo",
-  "country": "JP",
-  "category": "city"
  },
  "ITQrRCj8lOo": {
   "note": "Ryogoku, Tokyo's Sumo District",
@@ -2414,11 +2243,6 @@
   "state": "New York",
   "note": "Buffalo NY (was coded CA)"
  },
- "POijZWZ1qwc": {
-  "country": "MX",
-  "state": "",
-  "note": "Cabo San Lucas, Mexico (was coded US California)"
- },
  "tBEIYdw1HeM": {
   "state": "California",
   "note": "Manhattan Beach CA (was New York)"
@@ -2511,13 +2335,6 @@
  "lq15dNFXISw": {
   "note": "Rehoboth Beach boardwalk, from the Boardwalk Plaza",
   "name": "Rehoboth Beach boardwalk, from the Boardwalk Plaza",
-  "country": "US",
-  "category": "beach",
-  "state": "Delaware"
- },
- "RYDz_VEsfpg": {
-  "note": "Rehoboth Beach boardwalk, from the Edgewater House",
-  "name": "Rehoboth Beach boardwalk, from the Edgewater House",
   "country": "US",
   "category": "beach",
   "state": "Delaware"
@@ -2665,13 +2482,6 @@
  "EftSqhizPWQ": {
   "note": "Navarre Beach pier",
   "name": "Navarre Beach pier",
-  "country": "US",
-  "category": "beach",
-  "state": "Florida"
- },
- "KeSCA73GFK0": {
-  "note": "Navarre Beach",
-  "name": "Navarre Beach",
   "country": "US",
   "category": "beach",
   "state": "Florida"
@@ -2905,12 +2715,6 @@
   "country": "MX",
   "category": "volcano"
  },
- "Bvbll8YMKAY": {
-  "note": "Mexico City: Palacio de Bellas Artes",
-  "name": "Mexico City: Palacio de Bellas Artes",
-  "country": "MX",
-  "category": "city"
- },
  "pEz6clyIjGk": {
   "note": "Mexico City: Monumento a la Revolución",
   "name": "Mexico City: Monumento a la Revolución",
@@ -2923,21 +2727,9 @@
   "country": "MX",
   "category": "landmark"
  },
- "m8WZDa7uuMg": {
-  "note": "Mexico City: Plaza Garibaldi",
-  "name": "Mexico City: Plaza Garibaldi",
-  "country": "MX",
-  "category": "city"
- },
  "Ozvr21XUhfY": {
   "note": "Acapulco: Playa Condesa",
   "name": "Acapulco: Playa Condesa",
-  "country": "MX",
-  "category": "beach"
- },
- "9P2yrNh0oJ4": {
-  "note": "Puerto Vallarta: Los Muertos pier",
-  "name": "Puerto Vallarta: Los Muertos pier",
   "country": "MX",
   "category": "beach"
  },
@@ -3004,12 +2796,6 @@
  "RBHsITnIoI0": {
   "note": "Sapporo: Odori Park",
   "name": "Sapporo: Odori Park",
-  "country": "JP",
-  "category": "city"
- },
- "wRYonRnKsKw": {
-  "note": "Sapporo: Susukino crossing",
-  "name": "Sapporo: Susukino crossing",
   "country": "JP",
   "category": "city"
  },
@@ -3474,14 +3260,6 @@
   "state": "New Hampshire",
   "hand": 1
  },
- "djeIw7J94kY": {
-  "note": "Big Wood Lake, Jackman, Maine",
-  "name": "Big Wood Lake, Jackman, Maine",
-  "country": "US",
-  "category": "nature",
-  "state": "Maine",
-  "hand": 1
- },
  "f5D4lPET76s": {
   "note": "Turners Falls airport, Massachusetts",
   "name": "Turners Falls airport, Massachusetts",
@@ -3535,14 +3313,6 @@
   "country": "US",
   "category": "transport",
   "state": "Montana",
-  "hand": 1
- },
- "0UUAkSN_cIA": {
-  "note": "Salem, Massachusetts: Essex Street",
-  "name": "Salem, Massachusetts: Essex Street",
-  "country": "US",
-  "category": "city",
-  "state": "Massachusetts",
   "hand": 1
  },
  "CyA5V1gFVTY": {
@@ -3654,14 +3424,6 @@
   "category": "nature",
   "hand": 1
  },
- "l7pOjCPLuKg": {
-  "note": "Downtown Bradenton, Florida",
-  "name": "Downtown Bradenton, Florida",
-  "country": "US",
-  "category": "city",
-  "hand": 1,
-  "state": "Florida"
- },
  "tnw2Jjz3KDw": {
   "note": "Negril, Jamaica: Rick's Cafe cliffs",
   "name": "Negril, Jamaica: Rick's Cafe cliffs",
@@ -3700,14 +3462,6 @@
   "category": "harbour",
   "hand": 1,
   "state": "Florida"
- },
- "SnjIrRvqxjA": {
-  "note": "Moosehead Lake: The Birches Resort, Rockwood, Maine",
-  "name": "Moosehead Lake: The Birches Resort, Rockwood, Maine",
-  "country": "US",
-  "category": "nature",
-  "hand": 1,
-  "state": "Maine"
  },
  "8cff6yAO9bw": {
   "note": "Cannes: Palm Beach",
@@ -4572,13 +4326,6 @@
   "category": "wildlife",
   "hand": 1
  },
- "Yquw9eRQfTo": {
-  "note": "Tadanoumi port: the ferry to Rabbit Island (Okunoshima)",
-  "name": "Tadanoumi port: the ferry to Rabbit Island (Okunoshima)",
-  "country": "JP",
-  "category": "harbour",
-  "hand": 1
- },
  "ju3n3bvYlRw": {
   "note": "Onomichi: view from the Senkoji Ropeway",
   "name": "Onomichi: view from the Senkoji Ropeway",
@@ -4626,13 +4373,6 @@
   "name": "Kyoto: Jonangu Shrine",
   "country": "JP",
   "category": "landmark",
-  "hand": 1
- },
- "Hb5_1u3iWpU": {
-  "note": "Sapporo: Tanukikoji shopping street",
-  "name": "Sapporo: Tanukikoji shopping street",
-  "country": "JP",
-  "category": "city",
   "hand": 1
  },
  "CgmxirNHFgI": {
@@ -5149,14 +4889,6 @@
   "hand": 1,
   "state": "Florida"
  },
- "2nAHsv-k-xc": {
-  "note": "Key West: Fishmonster at A&B Marina",
-  "name": "Key West: Fishmonster at A&B Marina",
-  "country": "US",
-  "category": "harbour",
-  "hand": 1,
-  "state": "Florida"
- },
  "5hJAeI3dDTw": {
   "note": "Tarpon Springs: downtown",
   "name": "Tarpon Springs: downtown",
@@ -5188,14 +4920,6 @@
   "category": "city",
   "hand": 1,
   "state": "New Jersey"
- },
- "Al8DjPO4gbU": {
-  "note": "Cannon Mountain ski area, New Hampshire",
-  "name": "Cannon Mountain ski area, New Hampshire",
-  "country": "US",
-  "category": "ski",
-  "hand": 1,
-  "state": "New Hampshire"
  },
  "NYfXOUPjSNI": {
   "note": "Pats Peak ski area, New Hampshire",
@@ -5467,13 +5191,6 @@
   "category": "city",
   "hand": 1
  },
- "XfBNYVcaMvM": {
-  "note": "North Iceland: aurora cam between Húsavík and Akureyri",
-  "name": "North Iceland: aurora cam between Húsavík and Akureyri",
-  "country": "IS",
-  "category": "nature",
-  "hand": 1
- },
  "okWck8Bym_s": {
   "note": "Bellingham: Marine Life Center rocky shore tank",
   "name": "Bellingham: Marine Life Center rocky shore tank",
@@ -5568,13 +5285,6 @@
   "category": "city",
   "hand": 1
  },
- "gfz2-fSadKQ": {
-  "note": "Nagoya Station: the platforms",
-  "name": "Nagoya Station: the platforms",
-  "country": "JP",
-  "category": "transport",
-  "hand": 1
- },
  "X304dz1zrfU": {
   "note": "Nagoya Station: the towers and the city",
   "name": "Nagoya Station: the towers and the city",
@@ -5608,13 +5318,6 @@
   "name": "Yokohama: Minato Mirai from the Kishamichi",
   "country": "JP",
   "category": "city",
-  "hand": 1
- },
- "1uO1wqWm0OE": {
-  "note": "Yokohama: Sotetsu trains between Tennocho and Hoshikawa",
-  "name": "Yokohama: Sotetsu trains between Tennocho and Hoshikawa",
-  "country": "JP",
-  "category": "transport",
   "hand": 1
  },
  "fl0YqYWGvd8": {
@@ -5687,20 +5390,6 @@
   "category": "landmark",
   "hand": 1
  },
- "rB1EJfXL0uY": {
-  "note": "Nikko: Lake Chuzenji from Kojoen",
-  "name": "Nikko: Lake Chuzenji from Kojoen",
-  "country": "JP",
-  "category": "nature",
-  "hand": 1
- },
- "ge8rucinjyc": {
-  "note": "Nikko: Chuzenji Onsen street",
-  "name": "Nikko: Chuzenji Onsen street",
-  "country": "JP",
-  "category": "city",
-  "hand": 1
- },
  "LjGdR366xpE": {
   "note": "Melbourne, Florida: the yacht club marina",
   "name": "Melbourne, Florida: the yacht club marina",
@@ -5747,13 +5436,6 @@
  "9S72cYFnbF0": {
   "note": "Darwin: finches at a garden bird feeder",
   "name": "Darwin: finches at a garden bird feeder",
-  "country": "AU",
-  "category": "wildlife",
-  "hand": 1
- },
- "MpiS2n3QKdg": {
-  "note": "Broome Bird Observatory: Banjo's bower",
-  "name": "Broome Bird Observatory: Banjo's bower",
   "country": "AU",
   "category": "wildlife",
   "hand": 1
@@ -6040,5 +5722,323 @@
   "name": "Ylläs ski resort: the gondola's lower station",
   "country": "FI",
   "category": "ski"
+ },
+ "0NYS-pFW2Y0": {
+  "note": "mori-point-pacifica-ca",
+  "country": "US",
+  "state": "California",
+  "category": "nature"
+ },
+ "ksNtvz-7dzo": {
+  "note": "june-j3",
+  "state": "California",
+  "category": "ski"
+ },
+ "xtd0FFERLUo": {
+  "note": "ac-boardwalk",
+  "country": "US",
+  "state": "New Jersey"
+ },
+ "JFTcqJhhNJM": {
+  "note": "fernie-lizard-bowl-1-680m",
+  "country": "CA",
+  "category": "ski"
+ },
+ "Bq3Z7ZwkR7s": {
+  "note": "west-baden-springs-hotel",
+  "country": "US",
+  "state": "Indiana"
+ },
+ "TbuwOkwO80Y": {
+  "note": "Our Lady of Guadalupe Church, Doral, Florida",
+  "name": "Our Lady of Guadalupe Church, Doral, Florida",
+  "country": "US",
+  "category": "landmark",
+  "state": "Florida"
+ },
+ "lvehFjfkVgc": {
+  "note": "San Ignacio Chapel, Manresa, Spain: adoration",
+  "name": "San Ignacio Chapel, Manresa, Spain: adoration",
+  "country": "ES",
+  "category": "landmark"
+ },
+ "EXmmE9T2nRk": {
+  "note": "Niepokalanów: adoration chapel",
+  "name": "Niepokalanów: adoration chapel",
+  "country": "PL",
+  "category": "landmark"
+ },
+ "TTFAYcC4HqY": {
+  "note": "Tyburn Convent, London: adoration",
+  "name": "Tyburn Convent, London: adoration",
+  "country": "GB",
+  "category": "landmark"
+ },
+ "12W6Q7OrWS8": {
+  "note": "Shantikunj, Haridwar",
+  "name": "Shantikunj, Haridwar",
+  "country": "IN",
+  "category": "landmark"
+ },
+ "Yh8HQAQFNHA": {
+  "note": "Rescue cat room, Fujimidai Animal Hospital, Japan",
+  "name": "Rescue cat room, Fujimidai Animal Hospital, Japan",
+  "country": "JP",
+  "category": "wildlife"
+ },
+ "zOnbqMaxVZ0": {
+  "note": "Furball Farm Cat Sanctuary, Faribault, Minnesota",
+  "name": "Furball Farm Cat Sanctuary, Faribault, Minnesota",
+  "country": "US",
+  "category": "wildlife",
+  "state": "Minnesota"
+ },
+ "JLAnAU93K-8": {
+  "note": "Japanese Akita puppy cam, Spokane",
+  "name": "Japanese Akita puppy cam, Spokane",
+  "country": "US",
+  "category": "wildlife",
+  "state": "Washington"
+ },
+ "jMyGTwfeRnc": {
+  "note": "JM-Kalix store, Davao City",
+  "name": "JM-Kalix store, Davao City",
+  "country": "PH",
+  "category": "city"
+ },
+ "p-Z2z1DJ3Fw": {
+  "note": "Strawberry General Store, Highway 108, California",
+  "name": "Strawberry General Store, Highway 108, California",
+  "country": "US",
+  "category": "mountain",
+  "state": "California"
+ },
+ "zdkrCWgIS7A": {
+  "note": "grand-targhee-resort-plaza",
+  "country": "US",
+  "state": "Wyoming",
+  "category": "ski"
+ },
+ "CizfuRQTJFM": {
+  "note": "Inside Agdao Public Market, Davao City",
+  "name": "Inside Agdao Public Market, Davao City",
+  "country": "PH",
+  "category": "city"
+ },
+ "fU2kD55yWPw": {
+  "note": "Reindeer cam, Salla Wilderness Park, Lapland",
+  "name": "Reindeer cam, Salla Wilderness Park, Lapland",
+  "country": "FI",
+  "category": "wildlife"
+ },
+ "nRaCx6YahgY": {
+  "note": "Praia Grande, São Paulo Coast",
+  "name": "Praia Grande, São Paulo Coast",
+  "country": "BR",
+  "category": "beach"
+ },
+ "axLKjpzRcsI": {
+  "note": "Alexandria Bay Docks, Thousand Islands",
+  "name": "Alexandria Bay Docks, Thousand Islands",
+  "country": "US",
+  "category": "harbour",
+  "state": "New York"
+ },
+ "JRhdL_ndkgo": {
+  "note": "Utsjoki Aurora Cam",
+  "name": "Utsjoki Aurora Cam",
+  "country": "FI",
+  "category": "nature"
+ },
+ "iUMTiq6wjq8": {
+  "note": "Överkalix Aurora Cam",
+  "name": "Överkalix Aurora Cam",
+  "country": "SE",
+  "category": "nature"
+ },
+ "VJP6ibgA5hA": {
+  "note": "Rendezvous Ski Trails, West Yellowstone",
+  "name": "Rendezvous Ski Trails, West Yellowstone",
+  "country": "US",
+  "category": "ski",
+  "state": "Montana"
+ },
+ "-R7pw-KKg1Y": {
+  "note": "Piazza Venezia, Rome",
+  "name": "Piazza Venezia, Rome",
+  "country": "IT",
+  "category": "landmark"
+ },
+ "LYJGX3EQs3A": {
+  "note": "Nudie's Honky Tonk, Nashville",
+  "name": "Nudie's Honky Tonk, Nashville",
+  "country": "US",
+  "category": "bar",
+  "state": "Tennessee"
+ },
+ "9SqzdpNyI7M": {
+  "note": "Samcheong-dong, Seoul",
+  "name": "Samcheong-dong, Seoul",
+  "country": "KR",
+  "category": "city"
+ },
+ "eysgepDoqKI": {
+  "note": "Gwangalli Beach and Gwangan Bridge, Busan",
+  "name": "Gwangalli Beach and Gwangan Bridge, Busan",
+  "country": "KR",
+  "category": "landmark"
+ },
+ "mTwwPn2aNDQ": {
+  "note": "Tsukiji and Minato, Tokyo",
+  "name": "Tsukiji and Minato, Tokyo",
+  "country": "JP",
+  "category": "city"
+ },
+ "Ma6iPLQZVBo": {
+  "country": "MX",
+  "state": "",
+  "note": "Cabo San Lucas, Mexico (was coded US California)"
+ },
+ "TW7uCQtviGE": {
+  "note": "Rehoboth Beach boardwalk, from the Edgewater House",
+  "name": "Rehoboth Beach boardwalk, from the Edgewater House",
+  "country": "US",
+  "category": "beach",
+  "state": "Delaware"
+ },
+ "kYmjVj2yZ3k": {
+  "note": "Navarre Beach",
+  "name": "Navarre Beach",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "m0cDJ8kSjxY": {
+  "note": "Mexico City: Palacio de Bellas Artes",
+  "name": "Mexico City: Palacio de Bellas Artes",
+  "country": "MX",
+  "category": "city"
+ },
+ "QfAEULl9Z4I": {
+  "note": "Mexico City: Plaza Garibaldi",
+  "name": "Mexico City: Plaza Garibaldi",
+  "country": "MX",
+  "category": "city"
+ },
+ "S46oJjiEFUY": {
+  "note": "Puerto Vallarta: Los Muertos pier",
+  "name": "Puerto Vallarta: Los Muertos pier",
+  "country": "MX",
+  "category": "beach"
+ },
+ "T8K4Lp_AY9s": {
+  "note": "Sapporo: Susukino crossing",
+  "name": "Sapporo: Susukino crossing",
+  "country": "JP",
+  "category": "city"
+ },
+ "J75f0_W1x2Y": {
+  "note": "Big Wood Lake, Jackman, Maine",
+  "name": "Big Wood Lake, Jackman, Maine",
+  "country": "US",
+  "category": "nature",
+  "state": "Maine",
+  "hand": 1
+ },
+ "KKKIEtYowNk": {
+  "note": "Salem, Massachusetts: Essex Street",
+  "name": "Salem, Massachusetts: Essex Street",
+  "country": "US",
+  "category": "city",
+  "state": "Massachusetts",
+  "hand": 1
+ },
+ "EV9-qjvoSgM": {
+  "note": "Downtown Bradenton, Florida",
+  "name": "Downtown Bradenton, Florida",
+  "country": "US",
+  "category": "city",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "2ybKygCBs38": {
+  "note": "Moosehead Lake: The Birches Resort, Rockwood, Maine",
+  "name": "Moosehead Lake: The Birches Resort, Rockwood, Maine",
+  "country": "US",
+  "category": "nature",
+  "hand": 1,
+  "state": "Maine"
+ },
+ "SK1pHbE0w7g": {
+  "note": "Tadanoumi port: the ferry to Rabbit Island (Okunoshima)",
+  "name": "Tadanoumi port: the ferry to Rabbit Island (Okunoshima)",
+  "country": "JP",
+  "category": "harbour",
+  "hand": 1
+ },
+ "-OQGljFAumI": {
+  "note": "Sapporo: Tanukikoji shopping street",
+  "name": "Sapporo: Tanukikoji shopping street",
+  "country": "JP",
+  "category": "city",
+  "hand": 1
+ },
+ "7QCRTsjke_8": {
+  "note": "Key West: Fishmonster at A&B Marina",
+  "name": "Key West: Fishmonster at A&B Marina",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Florida"
+ },
+ "TDbfUwQ0b_w": {
+  "note": "Cannon Mountain ski area, New Hampshire",
+  "name": "Cannon Mountain ski area, New Hampshire",
+  "country": "US",
+  "category": "ski",
+  "hand": 1,
+  "state": "New Hampshire"
+ },
+ "vZUqX7b9k7o": {
+  "note": "North Iceland: aurora cam between Húsavík and Akureyri",
+  "name": "North Iceland: aurora cam between Húsavík and Akureyri",
+  "country": "IS",
+  "category": "nature",
+  "hand": 1
+ },
+ "pk0XeLGu1yM": {
+  "note": "Nagoya Station: the platforms",
+  "name": "Nagoya Station: the platforms",
+  "country": "JP",
+  "category": "transport",
+  "hand": 1
+ },
+ "o_eAcrRBkdQ": {
+  "note": "Yokohama: Sotetsu trains between Tennocho and Hoshikawa",
+  "name": "Yokohama: Sotetsu trains between Tennocho and Hoshikawa",
+  "country": "JP",
+  "category": "transport",
+  "hand": 1
+ },
+ "UVixM2JXwQs": {
+  "note": "Nikko: Lake Chuzenji from Kojoen",
+  "name": "Nikko: Lake Chuzenji from Kojoen",
+  "country": "JP",
+  "category": "nature",
+  "hand": 1
+ },
+ "rDkbIh0RHHs": {
+  "note": "Nikko: Chuzenji Onsen street",
+  "name": "Nikko: Chuzenji Onsen street",
+  "country": "JP",
+  "category": "city",
+  "hand": 1
+ },
+ "hVj035drzrQ": {
+  "note": "Broome Bird Observatory: Banjo's bower",
+  "name": "Broome Bird Observatory: Banjo's bower",
+  "country": "AU",
+  "category": "wildlife",
+  "hand": 1
  }
 }

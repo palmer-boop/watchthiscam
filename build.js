@@ -6,6 +6,14 @@ const cams = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', dataFile)));
 // Cams that have stopped (research/make-resting.js): they keep their page, go last in lists, and are left out of anything that picks a cam.
 const RESTING = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'resting.json'))); } catch (e) { return {}; } })();
 const awake = c => !RESTING[c.id];
+// California road cams come with the agency's own codes in the name ("TVD32 -- I-80 : ...") and a kind guessed from it (a "Beach Blvd"
+// slip road is not a beach). Plain names, and roads are roads unless they are up a mountain pass. The page address never changes.
+const INTERSTATE = new Set(['5', '8', '15', '805']);
+const roadName = n => n.replace(/^TV[A-Z]?\d+ -- /, '').replace(/^\(C ?\d+\) /, '').replace(/ \(C\d+\)$/, '').replace(/ : \(\d+\) /, ' : ').replace(/: \(\d+\) /, ': ')
+  .replace(/^(NB|SB|EB|WB) (\d+)\b/, (m, d, r) => (INTERSTATE.has(r) ? 'I-' : 'SR-') + r + ' ' + { NB: 'northbound', SB: 'southbound', EB: 'eastbound', WB: 'westbound' }[d])
+  .replace(/\bJSO\b/, 'Just South of').replace(/^LAK-175-[\d.]+:/, 'SR-175:').replace('Harbor_Blvd_Onr_YOL50_WB_1', 'Harbor Blvd').replace('Bass_Lake_ED50_WB', 'Hwy 50 at Bass Lake Rd').replace('BEFORE PAJARRO RIVER BR', 'before Pajaro River Bridge')
+  .replace(' SAS Tower East', ' tower').replace(/ CMS$/, '').replace(/\bSmt$/, 'Summit').replace(/\bMtn\b/, 'Mountain').replace(/_/g, ' ').replace(/ : /, ': ').replace(/\b(West|East|South|North) Of\b/g, '$1 of').replace(/ (WB|EB)$/, '').trim();
+for (const c of cams) if (/dot\.ca\.gov/.test(c.imageUrl || '')) { c.name = roadName(c.name); c.category = /summit|mammoth mountain|cedar pass|hatchet|kingvale|soda springs|twin bridges/i.test(c.name.replace(/summit road/i, '')) ? 'mountain' : 'traffic'; }
 // Photo cams whose operator also publishes live video (research/video.json, id -> [Caltrans stream, latitude, longitude]): shown in our own small player, /play.
 const VIDEO = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'video.json'))); } catch (e) { return {}; } })();
 for (const c of cams) if (VIDEO[c.id] && c.type === 'image') {
@@ -329,7 +337,8 @@ const healed = v => { for (let n = 0; HEAL[v] && n < 8; n++) v = HEAL[v]; return
 // Hand-picked members of a themed page, by YouTube video id (research/theme-picks.json): the name alone does not say "this is indoors".
 { let TP = {}; try { TP = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'theme-picks.json'))); } catch (e) {}
   for (const t of THEMES) { const ids = new Set((Array.isArray(TP[t.slug]) ? TP[t.slug] : []).map(healed)); if (ids.size) for (const c of cams) if (c.videoId && ids.has(c.videoId) && !c.themes.includes(t.slug)) c.themes.push(t.slug); } }
-for (const c of cams) if (c.themes.includes('churches') && isYT(c)) c.blurb = `A live view of a place of worship${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''}. A service, a wedding or a funeral may be on camera, so please be respectful.`;
+for (const c of cams) if (!awake(c)) c.blurb = `This camera${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''} ${RESTING[c.id].yt ? 'can only be watched on YouTube at the moment' : 'is having a rest: it had stopped when we last checked'}. We keep its page in case it comes back.`;
+for (const c of cams) if (awake(c) && c.themes.includes('churches') && isYT(c)) c.blurb = `A live view of a place of worship${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''}. A service, a wedding or a funeral may be on camera, so please be respectful.`;
 // Road pages: four or more cameras on the same highway (drivers search for "US-395 webcams"). Built like a themed page,
 // so every camera on the road links to it under "Also in".
 const ROAD_COPY = {};
@@ -376,7 +385,7 @@ function camJsonLd(c) {
         uploadDate: BUILD_DATE,
         embedUrl: `https://www.youtube-nocookie.com/embed/${c.videoId}`,
         contentUrl: `https://www.youtube.com/watch?v=${c.videoId}`, url,
-        publication: { '@type': 'BroadcastEvent', isLiveBroadcast: true, startDate: BUILD_DATE },
+        ...(awake(c) ? { publication: { '@type': 'BroadcastEvent', isLiveBroadcast: true, startDate: BUILD_DATE } } : {}),
       }
     : {
         '@context': 'https://schema.org', '@type': 'ImageObject',
@@ -845,12 +854,14 @@ const camTitle = c => {
   if (t.length > 70 && local && !hasCam) t = `${n} webcam${where}`;   // already long: the local word is the first thing to go
   if (t.length > 70 && where) t = t.slice(0, -where.length);          // still long: the name fills the title, leave the country to the page
   const live = hasCam ? (hasLive ? '' : ': live webcam') : ': live';
-  if ((t + live).length <= 58) t += live;                         // room for it? say it is live
+  if (awake(c) && (t + live).length <= 58) t += live;                         // room for it? say it is live
   if ((t + ' | Watch This Cam').length <= 68) t += ' | Watch This Cam';   // the brand goes first when space is short
   return t;
 };
 const feedKind = c => isYT(c) || isPlayer(c) || c.isMjpeg ? 'video' : windyId(c) ? 'windy' : 'photo';
+const ONYT = c => isYT(c) && RESTING[c.id] && RESTING[c.id].yt;   // still live on YouTube, but its owner has turned off showing it on other sites
 const camDesc = c => {
+  if (!awake(c)) return `${seoName(c)}${c.place && !seoName(c).toLowerCase().includes(c.place.toLowerCase()) ? ', ' + c.place : ''}: this camera is having a rest at the moment. See where it is, who runs it and other live cameras like it on Watch This Cam. Free, no sign-up.`;
   const k = feedKind(c), n = seoName(c), local = LOCAL_WORD[c.country];
   const what = k === 'video' ? 'live video from the camera' : k === 'windy' ? 'the latest picture from the camera and a timelapse of the day' : `a live photo from the camera, updated ${every(c.refreshSeconds)}`;
   const extras = c.loc === 'exact' || c.loc === 'city' ? ' Plus the weather there now, sunrise and sunset, and the local time.' : c.tz ? ' Plus the local time there.' : '';
@@ -862,7 +873,9 @@ const fmtCoord = (la, lo) => `${Math.abs(la).toFixed(2)}°${la >= 0 ? 'N' : 'S'}
 function camFaq(c) {
   const qa = [], op = c.channel || 'its operator', k = feedKind(c);
   qa.push({ q: `Is ${c.name} live right now?`, a:
-    isYT(c) ? `Yes. It is a live video stream that ${op} broadcasts on YouTube, and it plays here as it happens. If the player shows an error, the operator has taken the stream offline for now.`
+    ONYT(c) ? `Yes, but only on YouTube. ${op} has turned off showing it on other websites, so it cannot play here.`
+    : !awake(c) ? 'Not when we last checked. The camera had stopped, so it is having a rest. We keep its page in case it comes back.'
+    : isYT(c) ? `Yes. It is a live video stream that ${op} broadcasts on YouTube, and it plays here as it happens. If the player shows an error, the operator has taken the stream offline for now.`
     : c.direct ? `Yes. It is live video straight from the camera, published by ${op}. If the video stops, you see the camera's latest picture instead.`
     : isPlayer(c) ? `Yes. It is a live video stream. The camera's operator publishes it through ${c.network || op}, and it plays here in that network's own player. If the player stays blank, the stream is offline for now.`
     : k === 'windy' ? `It is a near-live view. The picture comes from the windy.com webcam player, which shows the camera's latest image and a timelapse of the day.`
@@ -888,26 +901,26 @@ for (const c of cams) c.nkey = String(c.name).toLowerCase().replace(/[^a-z0-9 ]+
 function anglesOf(c) {
   const sib = byChannel[c.channel] || [];
   if (sib.length < 2) return [];
-  return sib.filter(o => o !== c && (c.loc === 'exact' && o.loc === 'exact'
+  return sib.filter(o => o !== c && awake(o) && (c.loc === 'exact' && o.loc === 'exact'
     ? kmBetween(c.lat, c.lon, o.lat, o.lon) <= 2
     : (c.nkey.includes(' ') && c.nkey === o.nkey && c.country === o.country))).slice(0, 6);
 }
 // Nearest other cameras by real distance (only between cams whose own position we know), else others in the same city.
-const exactCams = cams.filter(c => c.loc === 'exact');
+const exactCams = cams.filter(c => c.loc === 'exact' && awake(c));
 function nearbyOf(c, exclude) {
   if (c.loc === 'exact') {
     const out = [];
     for (const o of exactCams) { if (o === c || exclude.has(o)) continue; const d = kmBetween(c.lat, c.lon, o.lat, o.lon); if (d <= 150) out.push({ c: o, km: d }); }
     return out.sort((a, b) => a.km - b.km).slice(0, 5);
   }
-  if (c.city && cityCams[c.city.slug]) return cityCams[c.city.slug].filter(o => o !== c && !exclude.has(o)).sort((a, b) => (isPhoto(a) ? 1 : 0) - (isPhoto(b) ? 1 : 0)).slice(0, 5).map(o => ({ c: o }));
+  if (c.city && cityCams[c.city.slug]) return cityCams[c.city.slug].filter(o => o !== c && awake(o) && !exclude.has(o)).sort((a, b) => (isPhoto(a) ? 1 : 0) - (isPhoto(b) ? 1 : 0)).slice(0, 5).map(o => ({ c: o }));
   return [];
 }
 // "More like this": same kind, same country first, rotated per cam so every cam gets linked to (not just the first four).
 const byCat = {}; cams.forEach(c => (byCat[c.category] = byCat[c.category] || []).push(c));
 const rot = (a, k) => a.length ? a.slice(k % a.length).concat(a.slice(0, k % a.length)) : a;
 function relatedOf(c, exclude) {
-  const pool = byCat[c.category].filter(r => r !== c && !exclude.has(r)), h = hash(c.id);
+  const pool = byCat[c.category].filter(r => r !== c && awake(r) && !exclude.has(r)), h = hash(c.id);
   return rot(pool.filter(r => r.country === c.country), h).slice(0, 2).concat(rot(pool.filter(r => r.country !== c.country), h)).slice(0, 4);
 }
 const kmLabel = km => km < 1 ? 'under 1 km' : km < 10 ? km.toFixed(1) + ' km' : Math.round(km) + ' km';
@@ -992,7 +1005,7 @@ ${hasNow ? `<div class="nowstrip" id="now">
 <div><span>Sunset</span><b id="nowset">&nbsp;</b></div>
 </div>
 <p class="nowcredit">Weather from <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>. Sun times are worked out for ${c.loc === 'exact' ? 'the camera’s position' : esc(c.city.name)}.</p>` : ''}
-${RESTING[c.id] ? `<p class="resting"><b>This cam is having a rest.</b> ${RESTING[c.id].last ? `Its last new picture was on ${new Date(RESTING[c.id].last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'It was not sending anything when we last checked.'} We keep its page in case it comes back. <a href="/random.html">Try another cam</a></p>` : ''}
+${RESTING[c.id] ? `<p class="resting"><b>${ONYT(c) ? `This one only plays on YouTube now.` : `This cam is having a rest.`}</b> ${ONYT(c) ? `Its owner has turned off showing it on other websites. <a href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener">Watch it on YouTube</a>.` : RESTING[c.id].last ? `Its last new picture was on ${new Date(RESTING[c.id].last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'It was not sending anything when we last checked.'} We keep its page in case it comes back. <a href="/random.html">Try another cam</a></p>` : ''}
 ${tideBox(c)}
 <section class="faq"><h2>Questions about this cam</h2>
 ${faq.map(x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('\n')}
@@ -1198,7 +1211,7 @@ let CITY_GUIDES = {}; try { CITY_GUIDES = require('./src/city-guides.js'); } cat
 function guideBits(key, list) {
   const g = CITY_GUIDES[key]; if (!g) return { lede: '', top: '', bottom: '', ld: [] };
   const byId = Object.fromEntries(list.map(c => [c.id, c]));
-  const picks = (g.picks || []).filter(p => byId[p.id]);
+  const picks = (g.picks || []).filter(p => byId[p.id] && awake(byId[p.id]));
   const para = t => (Array.isArray(t) ? t : [t]).map(x => `<p>${esc(x)}</p>`).join('');
   const top = picks.length ? `<section class="cityguide"><h2>${esc(g.picksTitle || 'Where to start')}</h2><ol class="picks">${picks.map(p => `<li><a href="/cam/${p.id}.html">${esc(byId[p.id].name)}</a> — ${esc(p.why)}</li>`).join('')}</ol></section>` : '';
   const bottom = (g.sections || []).map(x => `<section class="cityguide"><h2>${esc(x.h)}</h2>${para(x.p)}</section>`).join('')
@@ -2270,6 +2283,7 @@ const GUIDE_WHY = {};   // the line a guide wrote about a cam, for the find-a-ca
 for (const a of ARTICLES) {
   const resolved = [], seen = new Set();
   for (const pk of a.picks) { const c = pk.vid ? cams.find(x => x.videoId === healed(pk.vid)) : pk.id ? cams.find(x => x.id === pk.id) : pickCam(pk.m, pk.cat, pk.country); if (c && !seen.has(c.id)) { seen.add(c.id); resolved.push({ c, why: pk.why, tz: pk.tz }); } }
+  { const up = resolved.filter(r => awake(r.c)); if (up.length >= 3) resolved.splice(0, resolved.length, ...up); }   // a stopped cam comes back to the guide when it wakes
   if (resolved.length < 3) continue;
   if (a.moment) { for (const r of resolved) r.at = (r.c.tz || r.tz) ? zonedInstant(a.moment, r.c.tz || r.tz) : null; resolved.sort((x, y) => (x.at || 9e15) - (y.at || 9e15)); }
   else if (!a.keepOrder) resolved.sort((x, y) => (x.c.type === 'image' ? 1 : 0) - (y.c.type === 'image' ? 1 : 0)); // live video first (list order otherwise kept)
