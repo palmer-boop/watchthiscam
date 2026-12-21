@@ -2482,6 +2482,7 @@ const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-
     fs.writeFileSync(path.join(DIST, 'midnight.html'), '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Follow midnight on New Year’s Eve | Watch This Cam</title><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="0;url=/wall#mode=newyear&amp;n=6&amp;zoom=60&amp;screen=1"></head><body><p style="font:20px system-ui;margin:2em"><a href="/wall#mode=newyear&amp;n=6&amp;zoom=60&amp;screen=1">Follow midnight round the world</a></p></body></html>');
   }
   // The ready-made walls the make_wall tool may offer (functions/mcp.js). It gets the names only, never the lists.
+  fs.mkdirSync(path.join(ROOT, 'fn-data'), { recursive: true });   // not in git, so a fresh copy of the project does not have it yet
   fs.writeFileSync(path.join(ROOT, 'fn-data', 'walls.js'), 'export default ' + JSON.stringify(['mix', 'sun', ...Object.keys(sets), ...(ny ? ['newyear'] : [])]) + ';\n');
   fs.writeFileSync(path.join(DIST, 'wallsets.js'), 'window.WALLSETS=' + JSON.stringify(sets) + ';' + ny);
 }
