@@ -65,6 +65,9 @@ const out = (x, ms, extra) => { const r = x.r, o = { name: r[1], place: r[2], ki
   if (r[11]) o.run_by = r[11];
   return Object.assign(o, extra || {}, { url: SITE + '/cam/' + r[0], embed_url: SITE + '/embed/' + r[0] }); };
 
+// One camera by its id or page address, for the make_wall tool.
+export function byId(ref) { const x = BYID.get(ref.trim().replace(/[?#].*$/, '').replace(/\/+$/, '').replace(/\.html$/, '').split('/').pop().toLowerCase()); return x ? out(x, Date.now()) : null; }
+
 const km = (a, b) => { const p = Math.PI / 180, x = Math.sin((b[8] - a[8]) * p / 2), y = Math.sin((b[9] - a[9]) * p / 2);
   return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a[8] * p) * Math.cos(b[8] * p) * y * y)); };
 

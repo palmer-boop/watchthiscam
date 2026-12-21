@@ -8,7 +8,7 @@
   var W = window.WALL || [], wall = document.getElementById('cw');
   if (!wall || !W.length) return;
   var SITE = /^(localhost|127\.)/.test(location.hostname) ? location.origin : 'https://www.watchthiscam.com';
-  var NS = [1, 4, 6, 9, 12, 16, 24], MAXMINE = 24, SETS = window.WALLSETS || {};
+  var NS = [1, 4, 6, 9, 12, 16, 24], MAXMINE = 24, SETS = window.WALLSETS || {}, NY = window.WALLNY || [];
   var byId = {}, i;
   for (i = 0; i < W.length; i++) byId[W[i].id] = W[i];
   // The mix uses YouTube cams: on many TVs the other networks' players wait for a tap before they start.
@@ -24,7 +24,7 @@
     var r = {};
     if (!o) return null;
     if (o.cams && o.cams.length) r.cams = o.cams.filter(function (x) { return /^[a-z0-9-]{1,80}$/.test(x); }).slice(0, MAXMINE);
-    if (/^(mix|sun|mine)$/.test(o.mode) || (typeof o.mode === 'string' && SETS.hasOwnProperty(o.mode))) r.mode = o.mode;
+    if (/^(mix|sun|mine)$/.test(o.mode) || (o.mode === 'newyear' && NY.length) || (typeof o.mode === 'string' && SETS.hasOwnProperty(o.mode))) r.mode = o.mode;
     if (NS.indexOf(+o.n) >= 0) r.n = +o.n;
     if (o.rot != null && +o.rot >= 0) { r.rot = Math.min(3600, +o.rot | 0); if (r.rot && r.rot < 10) r.rot = 10; }
     if (o.zoom != null && +o.zoom >= 0) { r.zoom = Math.min(600, +o.zoom | 0); if (r.zoom && r.zoom < 10) r.zoom = 10; }
@@ -108,9 +108,68 @@
   }
   // Christmas squares are at their best lit up, so that wall is not sorted by daylight.
   function dayFirstIf(k, a) { return k === 'christmas' ? a : dayFirst(a); }
+  // ---- follow midnight on New Year's Eve ----
+  // Each entry of NY is one midnight: [when, places, cam ids]. A midnight keeps the wall until 15 minutes after it, then the next one gets it.
+  // On this computer only, ?at=2026-12-31T12:58:00Z pretends it is another time, for testing.
+  var skew = 0, nyShown = -1, nyOpened = -1, party = false, AFTER = 900000, OPEN_FROM = 60000, OPEN_TO = 300000;
+  if (SITE === location.origin && /^http:/.test(SITE)) { var tm = Date.parse((/[?&]at=([^&]+)/.exec(location.search) || [])[1]); if (tm) skew = tm - Date.now(); }
+  function nyNow() { return Date.now() + skew; }
+  function nyAt() { for (var i = 0, t = nyNow(); i < NY.length; i++) if (t < NY[i][0] + AFTER) return i; return -1; }
+  function cams(g) { return g[2].map(function (id) { return byId[id]; }).filter(Boolean); }
+  // This midnight's cams, then the ones still to come, then the ones that have been, the latest first.
+  function nyOrder(i) {
+    var a = [], j;
+    for (j = i; j < NY.length; j++) a = a.concat(cams(NY[j]));
+    for (j = i - 1; j >= 0; j--) a = a.concat(cams(NY[j]));
+    return a;
+  }
+  function nyClock(ms) {
+    var s = Math.ceil(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60, p = function (x) { return ('0' + x).slice(-2); };
+    return d ? d + (d === 1 ? ' day ' : ' days ') + h + ' h' : h ? h + ':' + p(m) + ':' + p(s % 60) : m + ':' + p(s % 60);
+  }
+  function nyText() {
+    var i = nyAt(); if (S.mode !== 'newyear' || i < 0) return '';
+    var g = NY[i], d = g[0] - nyNow();
+    return d > 0 ? 'Midnight in ' + g[1] + ' in ' + nyClock(d) : '🎉 Happy New Year, ' + g[1] + '!';
+  }
+  // The time where each cam is, worked out from when midnight gets there.
+  function nyTimes() {
+    var when = {}, t = nyNow();
+    NY.forEach(function (g) { g[2].forEach(function (id) { when[id] = g[0]; }); });
+    shown.forEach(function (c, i) {
+      var d = wall.children[i], s = d && d.querySelector('.cw-c span'); if (!s || !when[c.id]) return;
+      var x = new Date(t - when[c.id] + 864e5 * 400), v = ('0' + x.getUTCHours()).slice(-2) + ':' + ('0' + x.getUTCMinutes()).slice(-2) + ' there';
+      if (s.textContent !== v) s.textContent = v;
+    });
+  }
+  setInterval(function () {
+    var el = $('cwny'), i;
+    if (S.mode !== 'newyear') { if (el) el.hidden = true; return; }
+    i = nyAt();
+    if (el) {
+      el.hidden = i < 0;
+      if (i >= 0) el.textContent = nyText() + (NY[i][0] > nyNow() ? ' (' + new Date(NY[i][0]).toLocaleString([], { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }) + ' your time)' : '');
+    }
+    if (document.hidden) return;
+    // Do not pull a cam away from someone who opened it by hand; the wall moves on when they go back.
+    if (i !== nyShown && phase !== 'hand') { if (i < 0) { S.mode = 'mix'; setUI(); } render(); save(); if (i < 0) return; }
+    nyTimes();
+    if (!S.screen || i < 0) return;
+    var to = nyNow() - NY[i][0];
+    if (party && to > OPEN_TO) { party = false; if (big >= 0 && phase !== 'hand') { done = -1; shrink(); } }
+    if (to >= -OPEN_FROM - 15000 && to < OPEN_TO && nyOpened !== i && phase !== 'hand') {
+      var n = Math.min(shown.length, cams(NY[i]).length), k = -1;
+      for (var j = 0; j < n && k < 0; j++) if (good(j)) k = j;
+      if (k >= 0 && to < -OPEN_FROM) { if (big !== k) sharp(k, true); }
+      else if (k >= 0) { nyOpened = i; party = true; phase = 'one'; warm = -1; [].forEach.call(wall.children, function (d) { d.classList.remove('cw-next'); }); grow(k, true); }
+    }
+    note();
+  }, 1000);
   function buildOrder() {
     var m = mine();
-    if (S.mode === 'mine' && m.length) order = m;
+    nyShown = -1;
+    if (S.mode === 'newyear' && nyAt() >= 0) { nyShown = nyAt(); order = nyOrder(nyShown); }
+    else if (S.mode === 'mine' && m.length) order = m;
     else if (SETS[S.mode]) order = dayFirstIf(S.mode, shuffle(SETS[S.mode].map(function (id) { return byId[id]; }).filter(Boolean)));
     else if (S.mode === 'sun' && sunReady) order = sunOrder();
     else order = dayFirst(shuffle((VID.length >= 24 ? VID : W).slice()));
@@ -248,15 +307,16 @@
   function sched() {
     clearInterval(rotTimer);
     var r = S.rot || (S.screen && order.length > shown.length && S.mode === 'mine' ? 30 : 0);
-    if (r && order.length > shown.length) rotTimer = setInterval(function () {
+    if (r && order.length > shown.length && S.mode !== 'newyear') rotTimer = setInterval(function () {
       if (document.hidden || !shown.length || big >= 0) return;
       var c = next(); if (!c) return;
       swapAt(ri % shown.length, c); ri++;
     }, r * 1000);
   }
   function render() {
-    big = -1; document.body.classList.remove('cw-zoomed');
+    big = -1; party = false; document.body.classList.remove('cw-zoomed');
     buildOrder();
+    document.body.classList.toggle('cw-ny', S.mode === 'newyear' && nyShown >= 0);   // the countdown gets its own line in the strip
     var k = Math.min(S.n, order.length);
     if (S.screen) k = fitCount(k);
     shown = order.slice(0, k); ptr = k; ri = 0;
@@ -295,7 +355,7 @@
     if (had) hush(old);
     big = i; hear(); d.classList.remove('cw-next'); d.classList.add('cw-big'); document.body.classList.add('cw-zoomed'); if (had) sharp(old, false); sharp(i, true);
     if (!had) glide(d, from);
-    if (!auto) { phase = 'hand'; d.querySelector('.cw-c').focus({ preventScroll: true }); }
+    if (!auto) { party = false; phase = 'hand'; d.querySelector('.cw-c').focus({ preventScroll: true }); }
     // The remote's Back button then means "back to the wall".
     if (!auto && !(history.state && history.state.cwbig)) try { history.pushState({ cwbig: 1 }, '', location.href); } catch (e) {}
     note();
@@ -303,7 +363,7 @@
   function shrink() {
     if (big < 0) return;
     var d = wall.children[big], from = place(d);
-    hush(big); d.classList.remove('cw-big'); document.body.classList.remove('cw-zoomed'); sharp(big, false); big = -1;
+    party = false; hush(big); d.classList.remove('cw-big'); document.body.classList.remove('cw-zoomed'); sharp(big, false); big = -1;
     glide(d, from); d.style.zIndex = 2; setTimeout(function () { d.style.zIndex = ''; }, 700);
     if (S.zoom) startWall(); else { phase = ''; note(); }
   }
@@ -343,10 +403,11 @@
     if (S.screen && S.zoom && phase === 'wall') { var i = pickTurn(); if (i >= 0) t = 'Next in ' + clock(left) + ': ' + shown[i].n; }
     else if (S.screen && S.zoom && phase === 'one') t = 'All cams in ' + clock(left);
     else if (phase === 'hand' && big >= 0) t = 'Press OK or Back for all cams';
+    if (phase !== 'hand') t = nyText() || t;
     if (el) el.textContent = t;
-    if (bar) { bar.hidden = !(S.screen && S.zoom && (phase === 'wall' || phase === 'one')); bar.style.width = Math.max(0, Math.min(100, 100 * left / (full || 1))) + '%'; }
+    if (bar) { bar.hidden = !(!party && S.screen && S.zoom && (phase === 'wall' || phase === 'one')); bar.style.width = Math.max(0, Math.min(100, 100 * left / (full || 1))) + '%'; }
     var nb = $('cwsnd'); if (nb) { nb.textContent = sound ? '🔊 Sound on' : '🔇 Sound off'; nb.setAttribute('aria-pressed', sound); }
-    if (sound && big < 0 && !S.zoom) t = 'Open a cam to hear it'; if (el && t) el.textContent = t;
+    if (sound && big < 0 && !S.zoom && S.mode !== 'newyear') t = 'Open a cam to hear it'; if (el && t) el.textContent = t;
     var lb = $('cwlong'); if (lb) { lb.hidden = !S.zoom; lb.textContent = '⏱ ' + (S.zoom < 60 ? S.zoom + ' sec' : S.zoom % 60 ? clock(S.zoom) : S.zoom / 60 + ' min'); }
     var sb = $('cwshow'); if (sb) sb.textContent = S.zoom ? 'Stop' : 'Slideshow';
   }
@@ -355,7 +416,7 @@
     if (!S.screen || !S.zoom) { if (phase !== 'hand') phase = ''; note(); return; }
     turn = 0; startWall();
     tick = setInterval(function () {
-      if (document.hidden || phase === 'hand' || !shown.length) return;
+      if (document.hidden || phase === 'hand' || party || !shown.length) return;
       left--;
       if (phase === 'wall') {
         var i = pickTurn();
@@ -367,7 +428,7 @@
             turn = i + 1; phase = 'one'; left = S.zoom; grow(i, true);
             // The cam that had the turn before makes room for a new one. It comes in now, behind the big one, so that YouTube's
             // title and symbol have gone again when the wall comes back.
-            if (order.length > shown.length && done >= 0 && done !== i) { var c = next(); if (c) swapAt(done, c); }
+            if (order.length > shown.length && done >= 0 && done !== i && S.mode !== 'newyear') { var c = next(); if (c) swapAt(done, c); }
             done = warm = -1;
           }
         }
@@ -529,7 +590,7 @@
   function copyEmbed() {
     var a = [], box = $('cwembedbox'), ta = $('cwembedcode'), msg = $('cwembedmsg');
     if (!box || !ta) return;
-    if (S.mode === 'mine' && S.cams.length) a.push('cams=' + S.cams.join(',')); else if (SETS[S.mode]) a.push('cams=' + shuffle(SETS[S.mode].slice()).slice(0, MAXMINE).join(',')); else a.push('mode=' + (S.mode === 'sun' ? 'sun' : 'mix'));
+    if (S.mode === 'mine' && S.cams.length) a.push('cams=' + S.cams.join(',')); else if (S.mode === 'newyear') a.push('cams=' + nyOrder(0).map(function (c) { return c.id; }).slice(0, MAXMINE).join(',')); else if (SETS[S.mode]) a.push('cams=' + shuffle(SETS[S.mode].slice()).slice(0, MAXMINE).join(',')); else a.push('mode=' + (S.mode === 'sun' ? 'sun' : 'mix'));
     a.push('n=' + Math.min(S.n, 9));
     if (S.rot) a.push('rotate=' + S.rot);
     var code = '<iframe src="https://www.watchthiscam.com/embed/wall#' + a.join('&') + '" width="100%" height="640" style="width:100%;height:80vh;min-height:420px;max-height:760px;border:0" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="Live webcam wall"></iframe>\n<p style="font-size:13px">Live cams via <a href="https://www.watchthiscam.com/wall">Watch This Cam</a></p>';

@@ -1,6 +1,7 @@
 // Watch This Cam find-a-cam tool for AI assistants: an MCP server at https://www.watchthiscam.com/mcp
-// One tool, find_cams. Plain JSON answers to POSTed JSON-RPC, no sessions, no sign-in. The search and its limits live in fn-lib/find.js.
+// Two tools: find_cams, and make_wall (a link that opens several cams on one screen). Plain JSON answers to POSTed JSON-RPC, no sessions, no sign-in. The search and its limits live in fn-lib/find.js.
 import { find, asText, allow, SITE, MAX, CREDIT, USE } from '../fn-lib/find.js';
+import { makeWall, wallText, MODES, MAXWALL } from '../fn-lib/wall.js';
 
 const VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const CORS = {
@@ -38,8 +39,31 @@ const TOOL = {
   },
   annotations: { title: 'Find live cams', readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
 };
-const INSTRUCTIONS = 'Watch This Cam is a website of live public webcams from around the world. Use find_cams to look up cameras for a place or a kind of camera. ' +
-  'It answers with at most ' + MAX + ' cameras per question and there is no list of every camera. Guide: ' + SITE + '/llms.txt';
+const WALL_TOOL = {
+  name: 'make_wall',
+  title: 'Make a wall of live cams',
+  description: 'Make a link that opens several live public webcams together on one screen, for a TV, tablet or spare monitor. ' +
+    'Use it when someone wants a wall of cams, several cams at once or live cams on their TV. ' +
+    'Pass cams with 1 to ' + MAXWALL + ' places or kinds of camera, one camera is picked for each, or pass theme for a ready-made wall. ' +
+    'It only makes a link. Nothing is saved, and it does not check whether a camera is working at this moment.',
+  inputSchema: {
+    type: 'object',
+    properties: {
+      cams: { type: 'array', items: { type: 'string' }, minItems: 1, maxItems: MAXWALL, description: 'What to show, one entry per camera: a place or a kind of camera ("Venice", "Tokyo street", "volcano in Iceland"), or the id or page address of a camera from find_cams.' },
+      theme: { type: 'string', enum: Object.keys(MODES), description: 'A ready-made wall, used when cams is not given. ' + Object.entries(MODES).map(([k, v]) => k + ': ' + v).join('; ') + '.' },
+      slideshow: { type: 'boolean', description: 'Optional. Also open each camera full size in turn, for a minute each.' },
+    },
+  },
+  outputSchema: {
+    type: 'object',
+    properties: { url: { type: 'string' }, note: { type: 'string' }, credit: { type: 'string' },
+      cams: { type: 'array', items: { type: 'object', properties: { name: { type: 'string' }, place: { type: 'string' }, url: { type: 'string' } }, required: ['name', 'url'] } } },
+    required: ['url'],
+  },
+  annotations: { title: 'Make a wall of live cams', readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+};
+const INSTRUCTIONS = 'Watch This Cam is a website of live public webcams from around the world. Use find_cams to look up cameras for a place or a kind of camera, and make_wall to put several on one screen, for example a TV. ' +
+  'find_cams answers with at most ' + MAX + ' cameras per question and there is no list of every camera. Guide: ' + SITE + '/llms.txt';
 
 const json = (body, status, extra) => new Response(JSON.stringify(body), { status: status || 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...CORS, ...(extra || {}) } });
 const ok = (id, result) => ({ jsonrpc: '2.0', id, result });
@@ -52,15 +76,21 @@ async function handle(m, request) {
   switch (m.method) {
     case 'initialize':
       return ok(m.id, { protocolVersion: VERSIONS.includes(p.protocolVersion) ? p.protocolVersion : VERSIONS[0], capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: 'watch-this-cam', title: 'Watch This Cam', version: '1.1.0' }, instructions: INSTRUCTIONS });
+        serverInfo: { name: 'watch-this-cam', title: 'Watch This Cam', version: '1.2.0' }, instructions: INSTRUCTIONS });
     case 'ping': return ok(m.id, {});
-    case 'tools/list': return ok(m.id, { tools: [TOOL] });
+    case 'tools/list': return ok(m.id, { tools: [TOOL, WALL_TOOL] });
     case 'resources/list': return ok(m.id, { resources: [] });
     case 'resources/templates/list': return ok(m.id, { resourceTemplates: [] });
     case 'prompts/list': return ok(m.id, { prompts: [] });
     case 'tools/call': {
-      if (p.name !== TOOL.name) return fail(m.id, -32602, 'Unknown tool: ' + p.name);
       const a = p.arguments || {};
+      if (p.name === WALL_TOOL.name) {
+        if (!(await allow(request))) return ok(m.id, { content: [{ type: 'text', text: 'Too many questions from this address just now. Please wait a minute and try again.' }], isError: true });
+        const w = makeWall(a);
+        if (w.error) return ok(m.id, { content: [{ type: 'text', text: w.error }], isError: true });
+        return ok(m.id, { content: [{ type: 'text', text: wallText(w) }], structuredContent: { ...w, credit: CREDIT }, isError: false });
+      }
+      if (p.name !== TOOL.name) return fail(m.id, -32602, 'Unknown tool: ' + p.name);
       if (typeof a.query !== 'string' && typeof a.near !== 'string') return fail(m.id, -32602, 'find_cams needs a "query" string, or "near" with a camera id');
       if (!(await allow(request))) return ok(m.id, { content: [{ type: 'text', text: 'Too many questions from this address just now. Please wait a minute and try again.' }], isError: true });
       const res = find(a.query, { limit: a.limit, near: a.near });

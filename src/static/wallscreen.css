@@ -63,3 +63,14 @@ body.cw-on #cwbrand { display: flex; position: fixed; left: 0; right: 0; bottom:
   body.cw-on .cw-big .cw-c { font-size: 16px; }
 }
 @media (max-width: 1100px) { body.cw-on .cw-x { display: none; } }
+#cwny { font-size: 22px; font-weight: 700; margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+#cwny[hidden] { display: none; }
+/* Follow midnight: the countdown has a line of its own above the buttons, big enough to read from the sofa. */
+body.cw-on.cw-ny { --cwb: clamp(84px, 10vh, 130px); }
+body.cw-on.cw-ny #cwbrand { flex-wrap: wrap; align-content: center; row-gap: 4px; }
+body.cw-on.cw-ny #cwtimer { order: -1; flex: 0 0 100%; font-weight: 700; font-size: clamp(22px, 2.4vw, 52px); line-height: 1.2; }
+@media (min-width: 900px) and (min-height: 480px) and (max-height: 620px) and (min-resolution: 1.9dppx) {
+  body.cw-on.cw-ny { --cwb: 60px; }
+  body.cw-on.cw-ny #cwtimer { font-size: 22px; }
+}
+@media (max-width: 520px) { body.cw-on.cw-ny { --cwb: 132px; } body.cw-on.cw-ny #cwbrand { flex-wrap: nowrap; } body.cw-on.cw-ny #cwtimer { flex: none; font-size: 18px; white-space: normal; } }
