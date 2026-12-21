@@ -865,6 +865,7 @@ const camTitle = c => {
 };
 const feedKind = c => isYT(c) || isPlayer(c) || c.isMjpeg ? 'video' : windyId(c) ? 'windy' : 'photo';
 const ONYT = c => isYT(c) && RESTING[c.id] && RESTING[c.id].yt;   // still live on YouTube, but its owner has turned off showing it on other sites
+const noEmbed = c => !!(OWN_PAGE[c.id] || ONYT(c));   // no embed offered: it would not play on another site
 const camDesc = c => {
   if (!awake(c)) return `${seoName(c)}${c.place && !seoName(c).toLowerCase().includes(c.place.toLowerCase()) ? ', ' + c.place : ''}: this camera is having a rest at the moment. See where it is, who runs it and other live cameras like it on Watch This Cam. Free, no sign-up.`;
   const k = feedKind(c), n = seoName(c), local = LOCAL_WORD[c.country];
@@ -896,7 +897,7 @@ function camFaq(c) {
     ? `It is listed in the public webcam directory on windy.com, which credits the original operator. Watch This Cam shows windy.com's own player and links back to it.`
     : `${op} runs it and publishes it for anyone to watch. Watch This Cam does not host the feed. It shows the public stream and links back to the source.` });
   qa.push({ q: 'Is it free to watch?', a: 'Yes. Every camera on Watch This Cam is free to watch and you do not need an account.' });
-  qa.push({ q: 'Can I put this cam on my own website?', a: OWN_PAGE[c.id] ? `Not at the moment. ${op} has turned off showing its YouTube stream on other websites.` : 'Yes. Press Embed under the player and copy the code. It is free to use.' });
+  qa.push({ q: 'Can I put this cam on my own website?', a: noEmbed(c) ? `Not at the moment. ${op} has turned off showing its YouTube stream on other websites.` : 'Yes. Press Embed under the player and copy the code. It is free to use.' });
   return qa;
 }
 // Same operator, same spot: the "other angles" of a place.
@@ -990,11 +991,11 @@ ${RESTING[c.id] ? playerInner(c).replace('<span class="pill"><span class="dot"><
 ${isYT(c) ? `<button class="iconbtn" id="sound" data-mute="${embed(c)}" data-unmute="${embed(c).replace('mute=1', 'mute=0')}">🔇 Sound</button>` : ''}
 <button class="iconbtn" id="fs">⛶ Fullscreen</button>
 <button class="iconbtn" id="share">🔗 Share</button>
-${OWN_PAGE[c.id] ? '' : `<button class="iconbtn" id="embedbtn" aria-expanded="false" aria-controls="embedbox">&lt;/&gt; Embed</button>`}
+${noEmbed(c) ? '' : `<button class="iconbtn" id="embedbtn" aria-expanded="false" aria-controls="embedbox">&lt;/&gt; Embed</button>`}
 <button class="iconbtn" id="report" title="Tell us this camera is offline or broken">⚑ Not working?</button>
 </div>
 ${angles.length ? `<p class="angles"><span>${c.loc === 'exact' ? 'Other cameras right here' : 'More from this spot'}</span>${angles.map(a => `<a href="/cam/${a.id}.html">${esc(a.name)}</a>`).join('')}</p>` : ''}
-${OWN_PAGE[c.id] ? '' : `<div class="embedbox" id="embedbox" hidden>
+${noEmbed(c) ? '' : `<div class="embedbox" id="embedbox" hidden>
 <h2>Put this cam on your site</h2>
 <p>Copy this code into any web page. It is free to use and it stays live.</p>
 <textarea id="embedcode" readonly rows="4" spellcheck="false">${esc(embedCode(c))}</textarea>
