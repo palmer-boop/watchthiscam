@@ -2,7 +2,7 @@
 // Boxes are .tidebox (cam page) and .surfline (surf page), each with data-la and data-ln. If there is no answer the plain link stays.
 (function () {
   var boxes = [].slice.call(document.querySelectorAll('.tidebox,.surfline')); if (!boxes.length || !window.fetch) return;
-  var US = /^en-US/i.test(navigator.language || ''), W = null;
+  var US = /^en-US/i.test(navigator.language || ''), W = {};
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ht(m) { var ft = m * 3.28084; return US ? ft.toFixed(1) + ' ft' : m.toFixed(1) + ' m'; }
   function wave(m) { var f = Math.round(m * 3.28084); return US ? f + ' ft (' + m.toFixed(1) + ' m)' : m.toFixed(1) + ' m (' + f + ' ft)'; }
@@ -13,7 +13,7 @@
     return fetch('https://api.tides.watch/widget/v1?units=m&lat=' + b.dataset.la + '&lon=' + b.dataset.ln).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j && j.next && j.next.length && j.now ? j : null; }).catch(function () { return null; });
   }
   function first(j, k) { return j.next.filter(function (x) { return x.type === k; })[0]; }
-  function waves() { return W || (W = fetch('/api/surf').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j && j.waves || null; }).catch(function () { return null; })); }
+  function waves(coast) { return W[coast] || (W[coast] = fetch('/api/surf?coast=' + coast).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j && j.waves || null; }).catch(function () { return null; })); }
   function waveText(w) {
     var a = 'Waves ' + wave(w.h) + (w.per ? ', ' + w.per + ' seconds apart' : '') + (w.dir != null ? ', from the ' + from(w.dir) : ''), n = w.next;
     if (n != null) a += n - w.h >= 0.3 ? '. Building to ' + wave(n) + ' this time tomorrow' : w.h - n >= 0.3 ? '. Dropping to ' + wave(n) + ' this time tomorrow' : '. Much the same tomorrow';
@@ -31,7 +31,9 @@
       b.querySelector('.tidein').innerHTML = h;
       var a = b.querySelector('a'); if (where(j).indexOf('/spots/') > 0) { a.href = where(j); a.textContent = 'All tide times for ' + j.name + ' on tides.watch →'; }
     });
-    if (b.dataset.surf) waves().then(function (all) { var w = all && all[b.dataset.surf]; if (w) { var p = b.querySelector('.wavein'); p.textContent = waveText(w) + (w.sea != null ? ' Sea ' + w.sea + '°C.' : '') + ' Forecast: ' + (w.by === 'met' ? 'MET Norway.' : 'US National Weather Service.'); p.hidden = false; } });
+    if (b.dataset.surf) waves(b.dataset.coast).then(function (all) { var w = all && all[b.dataset.surf]; if (w) { var p = b.querySelector('.wavein'); p.textContent = waveText(w) + (w.sea != null ? ' Sea ' + w.sea + '°C.' : '') + ' Forecast: ' + (w.by === 'met' ? 'MET Norway.' : 'US National Weather Service.'); p.hidden = false; }
+      if (all) [].forEach.call(b.querySelectorAll('[data-other]'), function (o) { var x = all[o.dataset.other]; if (x) o.textContent = wave(x.h); });
+    });
   }
   function line(b) {
     var p = b.querySelectorAll('p');
@@ -45,12 +47,18 @@
   boxes.filter(function (b) { return b.className === 'tidebox'; }).forEach(camBox);
   var lines = boxes.filter(function (b) { return b.className === 'surfline'; });
   if (lines.length) {
-    waves().then(function (all) {
+    var top = null, coasts = [];
+    lines.forEach(function (b) { if (coasts.indexOf(b.dataset.coast) < 0) coasts.push(b.dataset.coast); });
+    var paint = function (coast, all) {
       if (!all) return;
-      var top = null;
-      lines.forEach(function (b) { var w = all[b.dataset.surf], p = b.querySelector('p'); p.textContent = w ? waveText(w) : 'No wave forecast for this one.'; if (w && (!top || w.h > top.h)) top = { h: w.h, b: b }; });
+      var here = null, got = lines.filter(function (b) { return b.dataset.coast === coast; });
+      got.forEach(function (b) { var w = all[b.dataset.surf], p = b.querySelector('p'); p.textContent = w ? waveText(w) : ''; if (w && (!here || w.h > here.h)) here = { h: w.h, b: b }; });
+      if (here && (!top || here.h > top.h)) top = here;
+      var ct = document.getElementById('top-' + coast); if (ct && here && got.length > 1) ct.textContent = 'Biggest waves here now: ' + here.b.dataset.spot + ', ' + wave(here.h) + '.';
       var el = document.getElementById('surftop'); if (el && top) el.innerHTML = 'Biggest waves at our surf cams right now: <a href="/cam/' + top.b.dataset.surf + '">' + esc(top.b.dataset.spot) + '</a>, ' + wave(top.h) + '.';
-    });
+    };
+    // One coast after the other, so the page never asks for everything at once.
+    (function step() { var c = coasts.shift(); if (!c) return; waves(c).then(function (all) { paint(c, all); step(); }); })();
     if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); line(e.target); } }); }, { rootMargin: '300px' }); lines.forEach(function (b) { io.observe(b); }); }
     else lines.forEach(line);
   }

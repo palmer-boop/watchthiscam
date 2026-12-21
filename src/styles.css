@@ -387,3 +387,11 @@ body.ambient .wtile { aspect-ratio: auto; border: 0; border-radius: 0; }
 .surfline { padding: 10px 4px 14px; font-size: 16px; line-height: 1.45; }
 .surfline p { margin: 4px 0 0; }
 @media (max-width: 620px) { .nowstrip.tides { grid-template-columns: 1fr 1fr; } }
+.coasts { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
+.coast { scroll-margin-top: 76px; }
+.coast .section-head { flex-wrap: wrap; gap: 8px 14px; }
+.tidebox h3 { font-size: 17px; margin: 18px 0 6px; }
+.mates { list-style: none; margin: 0 0 8px; padding: 0; columns: 2; column-gap: 28px; }
+.mates li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; break-inside: avoid; }
+.mates span { color: var(--muted); white-space: nowrap; }
+@media (max-width: 620px) { .mates { columns: 1; } }

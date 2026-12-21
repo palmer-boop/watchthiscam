@@ -76,11 +76,15 @@ const TIDES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, '
 const kmBetween = (a, b, c, d) => { const R = 6371, t = x => x * Math.PI / 180, dla = t(c - a), dlo = t(d - b); const h = Math.sin(dla / 2) ** 2 + Math.cos(t(a)) * Math.cos(t(c)) * Math.sin(dlo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
 const SURF = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'surf-spots.json')));
 // The tide box on a cam page: the surf spot, else the camera's own position, else the nearest tides.watch beach (25 km at most).
+const coastSlug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const surfLine = (id, s) => `data-surf="${id}" data-coast="${coastSlug(s[4])}" data-la="${s[1]}" data-ln="${s[2]}"`;
+// The other surf cams on the same coast, for the cam page.
+const coastMates = c => { const s = SURF[c.id], ids = Object.keys(SURF).filter(id => id !== c.id && SURF[id][4] === s[4] && cams.some(x => x.id === id)); return ids.length ? `<h3>More surf cams: ${esc(s[4])}</h3><ul class="mates">${ids.map(id => `<li><a href="/cam/${id}.html">${esc(SURF[id][0])}</a> <span data-other="${id}"></span></li>`).join('')}</ul><p><a href="/kind/surf.html#${coastSlug(s[4])}">See them all together →</a></p>` : ''; };
 const tideBox = c => {
   const s = SURF[c.id], t = tideFor(s ? { ...c, lat: s[1], lon: s[2] } : c);
   if (!s && (!t || !['beach', 'surf', 'harbour'].includes(c.category) || /\b(lake|lago|lac|loch|river|reservoir|pond|pool)\b/i.test(c.name))) return '';
   const [la, ln] = s ? [s[1], s[2]] : c.loc === 'exact' ? [c.mla, c.mln] : [t.lat, t.lon];
-  return `<section class="tidebox" data-la="${la}" data-ln="${ln}"${s ? ` data-surf="${c.id}"` : ''}><h2>${s ? 'Surf and tides' : 'Tides'}</h2>${s ? '<p class="wavein" hidden></p>' : ''}<div class="tidein"></div><p><a href="https://tides.watch/${t ? 'spots/' + t.slug + '/' : ''}">${t ? 'All tide times for ' + esc(t.name) : 'Tide times'} on tides.watch →</a></p></section><script src="/tides.js" defer></script>`;
+  return `<section class="tidebox" ${s ? surfLine(c.id, s) : `data-la="${la}" data-ln="${ln}"`}><h2>${s ? 'Surf and tides' : 'Tides'}</h2>${s ? '<p class="wavein" hidden></p>' : ''}<div class="tidein"></div><p><a href="https://tides.watch/${t ? 'spots/' + t.slug + '/' : ''}">${t ? 'All tide times for ' + esc(t.name) : 'Tide times'} on tides.watch →</a></p>${s ? coastMates(c) : ''}</section><script src="/tides.js" defer></script>`;
 };
 const plainName = s => ' ' + s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
 TIDES.forEach(s => { s.k = plainName(s.name); });
@@ -1196,14 +1200,27 @@ ${gb.bottom}${NO_TRIP.has(co) ? '' : hubTrip(name, 'country:' + co)}${hubFooter}
 </main>` + footer);
 }
 
+// The surf page: the cams of one coast together, in order along the shore, with one button to watch them side by side.
+const coastSections = list => {
+  const by = {}, coasts = [...new Set(Object.values(SURF).map(s => s[4]))], rest = list.filter(c => !SURF[c.id]);
+  for (const id of Object.keys(SURF)) { const c = list.find(x => x.id === id); if (c) (by[SURF[id][4]] = by[SURF[id][4]] || []).push(c); }
+  const got = coasts.filter(g => by[g]);
+  const wall = l => { const v = l.slice().sort((a, b) => (isPhoto(a) ? 1 : 0) - (isPhoto(b) ? 1 : 0)); return `/wall#cams=${v.map(c => c.id).join(',')}&n=${Math.min(9, v.length)}&screen=1`; };
+  return `<nav class="coasts" aria-label="Coasts">${got.map(g => `<a class="chip" href="#${coastSlug(g)}">${esc(g)} <span class="n">${by[g].length}</span></a>`).join('')}</nav>
+` + got.map(g => `<section class="coast" id="${coastSlug(g)}"><div class="section-head"><h2>${esc(g)}</h2><a class="btn ghost" href="${esc(wall(by[g]))}">📺 Watch them together</a></div>
+<p class="secnote" id="top-${coastSlug(g)}"></p>
+<div class="grid">${by[g].map(c => { const s = SURF[c.id]; return `<div class="surfcell">${card(c)}<div class="surfline" ${surfLine(c.id, s)} data-spot="${esc(s[0])}"><b>${esc(s[0])}</b><p></p><p><a href="https://tides.watch/">Tide times</a></p></div></div>`; }).join('')}</div></section>`).join('\n')
+    + (rest.length ? `<section class="coast"><div class="section-head"><h2>More surf cams</h2></div><div class="grid">${rest.map(card).join('')}</div></section>` : '');
+};
+
 // Category pages
 for (const k of hubCats) {
-  const list = cams.filter(c => c.category === k), label = CAT_PAGE[k] || CATS[k], p = `/kind/${k}.html`;
+  const surf = k === 'surf', list = cams.filter(c => c.category === k || (surf && SURF[c.id])), label = CAT_PAGE[k] || CATS[k], p = `/kind/${k}.html`;
   hubUrls.push(p);
   const countries = [...new Set(list.map(c => c.countryLabel).filter(Boolean))];
   const live = livecount(list), lc = label.toLowerCase();
-  const surf = k === 'surf', title = surf ? `Live surf cams with tides and a surf report | Watch This Cam` : `Live ${label} — watch ${list.length} now | Watch This Cam`;
-  const desc = surf ? `Watch ${list.length} live surf cams, each with the wave height, the next tide and whether it is light there. Pipeline, Venice Beach, Lahinch, Strandhill and more. Free, no sign-up.` : `Watch ${list.length} live ${lc} from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'} right now${live ? `, ${live} of them live video` : ''}. Pick one, or shuffle through them with Surprise me. Free to watch, no sign-up.`;
+  const title = surf ? `Live surf cams with tides and a surf report | Watch This Cam` : `Live ${label} — watch ${list.length} now | Watch This Cam`;
+  const desc = surf ? `Watch ${list.length} live surf cams, grouped by coast, with tides and a wave forecast. California, Hawaii, Florida, Ireland, Cornwall, Portugal, South Africa and more. Free, no sign-up.` : `Watch ${list.length} live ${lc} from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'} right now${live ? `, ${live} of them live video` : ''}. Pick one, or shuffle through them with Surprise me. Free to watch, no sign-up.`;
   const intro = `${list.length} live ${lc} from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'} around the world${live ? `, ${live} of them live video` : ''}. Watching is free — pick one, or hit Surprise me to shuffle.`;
   const shown = list.slice(0, 160);
   const ld = [
@@ -1216,10 +1233,10 @@ for (const k of hubCats) {
   fs.writeFileSync(path.join(DIST, 'kind', k + '.html'), head(title, desc, thumb(list[0]), p, ld) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/browse.html">Browse</a> › ${esc(label)}</nav>
-<div class="hubhead"><h1>${surf ? 'Live surf cams, tides and surf report' : 'Live ' + esc(lc)}</h1><p>${esc(intro)}</p>${surf ? '<p>Under each cam: how big the waves are now, what they do tomorrow, and the next tide.</p><p id="surftop"></p>' : ''}
+<div class="hubhead"><h1>${surf ? 'Live surf cams, tides and surf report' : 'Live ' + esc(lc)}</h1><p>${esc(intro)}</p>${surf ? '<p>Pick your coast to see its cams side by side. Under each one: the next tide, and for the US, Ireland, the UK, Belgium and the Netherlands how big the waves are now and tomorrow.</p><p id="surftop"></p>' : ''}
 <div class="actions"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a><a class="btn ghost" href="/browse.html#${k}">Filter in Browse</a>${['beach', 'surf', 'ski', 'wildlife', 'city'].includes(k) ? `<a class="btn ghost" href="/wall#mode=${k === 'wildlife' ? 'animals' : k}&n=6">📺 Watch them on a wall</a>` : ''}</div></div>
-<div class="grid">${surf ? shown.filter(c => SURF[c.id]).concat(shown.filter(c => !SURF[c.id])).map(c => SURF[c.id] ? `<div class="surfcell">${card(c)}<div class="surfline" data-surf="${c.id}" data-spot="${esc(SURF[c.id][0])}" data-la="${SURF[c.id][1]}" data-ln="${SURF[c.id][2]}"><b>${esc(SURF[c.id][0])}</b><p></p><p><a href="https://tides.watch/">Tide times</a></p></div></div>` : card(c)).join('') : shown.map(card).join('')}</div>
-${surf ? `<p class="note" id="tidecredit">Tides come from <a href="https://tides.watch/">tides.watch</a>, our own tide site. Waves come from the US National Weather Service and, for Ireland and Belgium, <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0). They are forecasts for the sea near each beach, so the waves on the cam can look bigger or smaller. Not for navigation, and not a safety check: ask locally before you paddle out.</p><script src="/tides.js" defer></script>` : ''}
+${surf ? coastSections(list) : `<div class="grid">${shown.map(card).join('')}</div>`}
+${surf ? `<p class="note" id="tidecredit">Tides come from <a href="https://tides.watch/">tides.watch</a>, our own tide site. Waves come from the US National Weather Service and, for Ireland, the UK, Belgium and the Netherlands, <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0). They are forecasts for the sea near each beach, so the waves on the cam can look bigger or smaller. Not for navigation, and not a safety check: ask locally before you paddle out.</p><script src="/tides.js" defer></script>` : ''}
 ${list.length > shown.length ? `<p class="muted-h" style="margin:16px 0"><a href="/browse.html#${k}">See all ${list.length} →</a></p>` : ''}
 ${hubFooter}
 </main>` + footer);
@@ -2377,7 +2394,7 @@ const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-
 // Ready-made walls for /wall: a kind of cam each, live video only (the Christmas one also takes photo cams from its guide).
 {
   const vids = f => cams.filter(c => (c.type !== 'image' || c.isMjpeg) && !c.themes.includes('indoors') && f(c)).slice(0, 150).map(c => c.id);
-  const sets = { beach: vids(c => c.category === 'beach'), surf: vids(c => c.category === 'surf'), ski: vids(c => c.category === 'ski'), animals: vids(c => c.category === 'wildlife'), city: vids(c => c.category === 'city') };
+  const sets = { beach: vids(c => c.category === 'beach'), surf: vids(c => c.category === 'surf' || SURF[c.id]), ski: vids(c => c.category === 'ski'), animals: vids(c => c.category === 'wildlife'), city: vids(c => c.category === 'city') };
   if (XMAS_ON) sets.christmas = XMAS_SET;
   fs.writeFileSync(path.join(DIST, 'wallsets.js'), 'window.WALLSETS=' + JSON.stringify(sets) + ';');
 }
