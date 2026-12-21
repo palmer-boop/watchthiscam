@@ -6,6 +6,13 @@ const cams = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', dataFile)));
 // Cams that have stopped (research/make-resting.js): they keep their page, go last in lists, and are left out of anything that picks a cam.
 const RESTING = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'resting.json'))); } catch (e) { return {}; } })();
 const awake = c => !RESTING[c.id];
+// Photo cams whose operator also publishes live video (research/video.json, id -> [Caltrans stream, latitude, longitude]): shown in our own small player, /play.
+const VIDEO = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'video.json'))); } catch (e) { return {}; } })();
+for (const c of cams) if (VIDEO[c.id] && c.type === 'image') {
+  const still = c.imageUrl, [stream, la, lo] = VIDEO[c.id]; if (la) { c.lat = la; c.lon = lo; }
+  delete c.imageUrl; delete c.refreshSeconds;
+  Object.assign(c, { type: 'player', direct: true, network: c.channel, thumbUrl: still, embedUrl: '/play?v=' + encodeURIComponent(stream) + '&s=' + encodeURIComponent(still) });
+}
 cams.sort((a, b) => (awake(a) ? 0 : 1) - (awake(b) ? 0 : 1));
 
 const CATS = {
@@ -358,7 +365,7 @@ function camJsonLd(c) {
     ? (c.thumbUrl ? {
         '@context': 'https://schema.org', '@type': 'VideoObject',
         name: `${c.name} — live cam`, description: c.blurb,
-        thumbnailUrl: [absUrl(c.thumbUrl)], uploadDate: BUILD_DATE, embedUrl: c.embedUrl, url,
+        thumbnailUrl: [absUrl(c.thumbUrl)], uploadDate: BUILD_DATE, embedUrl: c.direct ? SITE_URL + c.embedUrl : c.embedUrl, url,
         publication: { '@type': 'BroadcastEvent', isLiveBroadcast: true, startDate: BUILD_DATE },
       } : null)
     : c.type !== 'image'
@@ -498,6 +505,24 @@ fs.writeFileSync(path.join(DIST, 'meta.js'), 'window.CAMMETA=' + JSON.stringify(
 (function(){var k={},now=new Date();
 function off(z){if(z in k)return k[z];var r=null;try{var p=new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(now),o={};p.forEach(function(x){o[x.type]=+x.value;});r=Math.round((Date.UTC(o.year,o.month-1,o.day,o.hour%24,o.minute)-now.getTime())/60000)/60;}catch(e){}return k[z]=r;}
 CAMMETA.forEach(function(m){if(m.z!=null){m.tz=TZS[m.z];var o=off(m.tz);if(o!=null)m.off=o;}});})();`);
+// Our own small player for live video that operators publish openly as a plain stream. It only plays the hosts named here.
+fs.writeFileSync(path.join(DIST, 'play.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Live video | Watch This Cam</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video,img{width:100%;height:100%;object-fit:contain;display:block}#n{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:8px;background:rgba(0,0,0,.65);color:#fff;font:16px system-ui,sans-serif}</style></head><body>
+<video id="v" muted autoplay playsinline></video><span id="n" hidden>Video paused by the operator: latest picture</span>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.light.min.js" integrity="sha384-/BeMujhYypqhHfF/9NoUd/mu4azOqthJxhAorPzxz/v+J/NBslwnsuXAKDjKNGMv" crossorigin="anonymous"></script>
+<script>(function(){
+var q=new URLSearchParams(location.search),v=q.get('v')||'',s=q.get('s')||'',el=document.getElementById('v'),h,last=-1,quiet=0,photo=false,tries=0;
+if(!/^D[0-9]{1,2}[/][A-Za-z0-9_.-]+[.]stream$/.test(v))v='';if(s.indexOf('https://cwwp2.dot.ca.gov/data/')!==0)s='';
+var u='https://wzmedia.dot.ca.gov/'+v+'/playlist.m3u8';
+function still(){if(photo)return;photo=true;if(h){h.destroy();h=null;}if(s){var i=new Image();i.alt='';i.src=s;el.style.display='none';document.body.insertBefore(i,el);document.getElementById('n').hidden=false;setInterval(function(){i.src=s+(s.indexOf('?')<0?'?':'&')+'_t='+Date.now();},60000);}}
+function go(){quiet=0;if(h){h.destroy();h=null;}
+ if(window.Hls&&Hls.isSupported()){h=new Hls({liveSyncDurationCount:2,maxBufferLength:20,backBufferLength:10});h.on(Hls.Events.ERROR,function(e,d){if(d.fatal)again();});h.loadSource(u);h.attachMedia(el);h.on(Hls.Events.MANIFEST_PARSED,function(){el.play().catch(function(){});});}
+ else if(el.canPlayType('application/vnd.apple.mpegurl')){el.src=u;el.play().catch(function(){});}else still();}
+function again(){if(photo)return;if(++tries>2)still();else go();}
+if(!v)return still();go();setTimeout(function(){if(!el.videoWidth)still();},14000);
+setInterval(function(){if(photo||document.hidden)return;if(el.currentTime!==last){last=el.currentTime;quiet=0;if(last>30)tries=0;return;}if(el.paused&&el.readyState>2){el.play().catch(function(){});}if(++quiet>4)again();},4000);
+el.addEventListener('click',function(){el.play().catch(function(){});});
+})();</script></body></html>`);
 // The Wall: enough per-cam info to embed many at once.
 fs.writeFileSync(path.join(DIST, 'wall.js'), 'window.WALL=' + JSON.stringify(cams.filter(awake).map(c => ({
   id: c.id, n: c.name, co: c.countryLabel, type: c.type, ...(c.mla != null ? { g: [Math.round(c.mla), Math.round(c.mln)] } : {}),
@@ -838,13 +863,16 @@ function camFaq(c) {
   const qa = [], op = c.channel || 'its operator', k = feedKind(c);
   qa.push({ q: `Is ${c.name} live right now?`, a:
     isYT(c) ? `Yes. It is a live video stream that ${op} broadcasts on YouTube, and it plays here as it happens. If the player shows an error, the operator has taken the stream offline for now.`
+    : c.direct ? `Yes. It is live video straight from the camera, published by ${op}. If the video stops, you see the camera's latest picture instead.`
     : isPlayer(c) ? `Yes. It is a live video stream. The camera's operator publishes it through ${c.network || op}, and it plays here in that network's own player. If the player stays blank, the stream is offline for now.`
     : k === 'windy' ? `It is a near-live view. The picture comes from the windy.com webcam player, which shows the camera's latest image and a timelapse of the day.`
     : c.isMjpeg ? `Yes. It is a live motion stream straight from the camera, published by ${op}.`
     : `It is a live photo cam, not moving video. ${op} publishes a fresh still from the camera, updated ${every(c.refreshSeconds)}, and this page reloads it for you.` });
   if (c.place) qa.push({ q: 'Where is this camera?', a: `It is in ${NEEDS_THE.has(c.place) ? 'the ' : ''}${c.place.replace(/, (USA|UK|Netherlands|Philippines|UAE|Maldives|Bahamas|Faroe Islands|Dominican Republic)$/, ', the $1')}.${c.loc === 'exact' ? ` The camera sits at about ${fmtCoord(c.lat, c.lon)}, and the map on this page shows the spot.` : ''}` });
   if (c.tz) qa.push({ q: 'What time is it there?', a: `The camera is in the ${c.tz.replace(/_/g, ' ')} time zone. The local time is shown under the player${c.loc === 'exact' || c.loc === 'city' ? ', along with the weather, sunrise and sunset' : ''}.` });
-  qa.push({ q: 'Who runs this camera?', a: isPlayer(c)
+  qa.push({ q: 'Who runs this camera?', a: c.direct
+    ? `${op} runs it and publishes the live video. Watch This Cam plays it and links back to the source.`
+    : isPlayer(c)
     ? `The camera's own operator streams it through ${c.network || op}, a camera hosting service. Watch This Cam shows that network's player and links back to it.`
     : k === 'windy'
     ? `It is listed in the public webcam directory on windy.com, which credits the original operator. Watch This Cam shows windy.com's own player and links back to it.`
@@ -986,6 +1014,8 @@ ${(() => { const t = tideFor(c); return t ? `<dt>Tides</dt><dd><a href="https://
   ? `A near-live view via windy.com's own webcam player (press play for the day's timelapse). Watch This Cam embeds it and links back to the source.`
   : c.type === 'image'
   ? `Published by ${esc(c.channel || 'its operator')}. Watch This Cam shows it refreshing and links back to the source.`
+  : c.direct
+  ? `Live video published by ${esc(c.channel || 'its operator')}. Watch This Cam plays it straight from them and links back to the source.`
   : isPlayer(c)
   ? `Streamed live by its operator through ${esc(c.network || c.channel || 'a camera network')}. Watch This Cam embeds that player and links back to it.`
   : `Streamed live by ${esc(c.channel || 'its operator')} on YouTube. Watch This Cam just points you at it.`}</p>
