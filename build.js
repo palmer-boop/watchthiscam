@@ -103,7 +103,7 @@ const tideBox = c => {
   const s = SURF[c.id], t = tideFor(s ? { ...c, lat: s[1], lon: s[2] } : c);
   if (!s && (!t || !['beach', 'surf', 'harbour'].includes(c.category) || /\b(lake|lago|lac|loch|river|reservoir|pond|pool)\b/i.test(c.name))) return '';
   const [la, ln] = s ? [s[1], s[2]] : c.loc === 'exact' ? [c.mla, c.mln] : [t.lat, t.lon];
-  return `<section class="tidebox" ${s ? surfLine(c.id, s) : `data-la="${la}" data-ln="${ln}"`}><h2>${s ? 'Surf and tides' : 'Tides'}</h2>${s ? '<p class="wavein" hidden></p>' : ''}<div class="tidein"></div><p><a href="https://tides.watch/${t ? 'spots/' + t.slug + '/' : ''}">${t ? 'All tide times for ' + esc(t.name) : 'Tide times'} on tides.watch →</a></p>${s ? coastMates(c) : ''}</section><script src="/tides.js" defer></script>`;
+  return `<section class="tidebox" ${s ? surfLine(c.id, s) : `data-la="${la}" data-ln="${ln}"`}><h2>${s ? 'Surf and tides' : 'Tides'}</h2>${s ? '<p class="wavein" hidden></p>' : ''}<div class="tidein"></div><p><a href="https://tides.watch/${t ? 'spots/' + t.slug + '/' : ''}">${t ? 'All tide times for ' + esc(t.name) : 'Tide times'} on tides.watch →</a></p>${BEACH_AT[c.id] && t ? `<p>${esc(t.name)} is the nearest beach we have tide times for, about ${Math.round(kmBetween(c.lat, c.lon, t.lat, t.lon))} km away.</p>` : ''}${s ? coastMates(c) : ''}</section><script src="/tides.js" defer></script>`;
 };
 const plainName = s => ' ' + s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
 TIDES.forEach(s => { s.k = plainName(s.name); });
@@ -281,9 +281,14 @@ function stateFromName(n) {
   if (a && a[1] !== 'LA' && US_STATES[a[1]]) return US_STATES[a[1]];
   return null;
 }
+// Cams whose beach we know, though not the camera's exact spot: beats a rough pin in the wider area.
+const BEACH_AT = { 'broad-haven-beach-pembrokeshire': [51.782, -5.106] };
+// Cams whose owner has turned off showing the YouTube stream elsewhere, with the owner's own webcam page: no embed offered.
+const OWN_PAGE = { 'broad-haven-beach-pembrokeshire': 'https://www.havensports.co.uk/broad-haven-webcam/' };
 for (const c of cams) {
   const d = c.city = cityOf(c);
   if (c.lat != null && c.lon != null) c.exact = true;                       // real camera coordinates
+  else if (BEACH_AT[c.id]) [c.lat, c.lon] = BEACH_AT[c.id];
   else if (d) { const h = hash(c.id); c.lat = +(d.lat + ((h % 100) / 100 - 0.5) * 0.05).toFixed(4); c.lon = +(d.lon + ((Math.floor(h / 100) % 100) / 100 - 0.5) * 0.05).toFixed(4); }   // city-level only
   if (c.country === 'US' && !c.state) c.state = (d && d.st) || stateFromName(c.name || '') || (/caltrans/i.test(c.channel || '') ? 'California' : '');
   if (!c.tz) c.tz = (d && d.tz) || (c.country === 'US' ? STATE_TZ[c.state] : COUNTRY_TZ[c.country]) || '';
@@ -337,7 +342,7 @@ const healed = v => { for (let n = 0; HEAL[v] && n < 8; n++) v = HEAL[v]; return
 // Hand-picked members of a themed page, by YouTube video id (research/theme-picks.json): the name alone does not say "this is indoors".
 { let TP = {}; try { TP = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'theme-picks.json'))); } catch (e) {}
   for (const t of THEMES) { const ids = new Set((Array.isArray(TP[t.slug]) ? TP[t.slug] : []).map(healed)); if (ids.size) for (const c of cams) if (c.videoId && ids.has(c.videoId) && !c.themes.includes(t.slug)) c.themes.push(t.slug); } }
-for (const c of cams) if (!awake(c)) c.blurb = `This camera${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''} ${RESTING[c.id].yt ? 'can only be watched on YouTube at the moment' : 'is having a rest: it had stopped when we last checked'}. We keep its page in case it comes back.`;
+for (const c of cams) if (!awake(c)) c.blurb = `This camera${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''} ${OWN_PAGE[c.id] ? 'cannot be played here at the moment, but you can watch it on YouTube' : RESTING[c.id].yt ? 'can only be watched on YouTube at the moment' : 'is having a rest: it had stopped when we last checked'}. We keep its page in case it comes back.`;
 for (const c of cams) if (awake(c) && c.themes.includes('churches') && isYT(c)) c.blurb = `A live view of a place of worship${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''}. A service, a wedding or a funeral may be on camera, so please be respectful.`;
 // Road pages: four or more cameras on the same highway (drivers search for "US-395 webcams"). Built like a themed page,
 // so every camera on the road links to it under "Also in".
@@ -873,7 +878,7 @@ const fmtCoord = (la, lo) => `${Math.abs(la).toFixed(2)}°${la >= 0 ? 'N' : 'S'}
 function camFaq(c) {
   const qa = [], op = c.channel || 'its operator', k = feedKind(c);
   qa.push({ q: `Is ${c.name} live right now?`, a:
-    ONYT(c) ? `Yes, but only on YouTube. ${op} has turned off showing it on other websites, so it cannot play here.`
+    ONYT(c) ? OWN_PAGE[c.id] ? `Yes, but you need to watch it on YouTube. ${op} has turned off showing that stream on other websites, so it cannot play here. ${op} also has a webcam page of its own.` : `Yes, but only on YouTube. ${op} has turned off showing it on other websites, so it cannot play here.`
     : !awake(c) ? 'Not when we last checked. The camera had stopped, so it is having a rest. We keep its page in case it comes back.'
     : isYT(c) ? `Yes. It is a live video stream that ${op} broadcasts on YouTube, and it plays here as it happens. If the player shows an error, the operator has taken the stream offline for now.`
     : c.direct ? `Yes. It is live video straight from the camera, published by ${op}. If the video stops, you see the camera's latest picture instead.`
@@ -891,7 +896,7 @@ function camFaq(c) {
     ? `It is listed in the public webcam directory on windy.com, which credits the original operator. Watch This Cam shows windy.com's own player and links back to it.`
     : `${op} runs it and publishes it for anyone to watch. Watch This Cam does not host the feed. It shows the public stream and links back to the source.` });
   qa.push({ q: 'Is it free to watch?', a: 'Yes. Every camera on Watch This Cam is free to watch and you do not need an account.' });
-  qa.push({ q: 'Can I put this cam on my own website?', a: 'Yes. Press Embed under the player and copy the code. It is free to use.' });
+  qa.push({ q: 'Can I put this cam on my own website?', a: OWN_PAGE[c.id] ? `Not at the moment. ${op} has turned off showing its YouTube stream on other websites.` : 'Yes. Press Embed under the player and copy the code. It is free to use.' });
   return qa;
 }
 // Same operator, same spot: the "other angles" of a place.
@@ -985,16 +990,16 @@ ${RESTING[c.id] ? playerInner(c).replace('<span class="pill"><span class="dot"><
 ${isYT(c) ? `<button class="iconbtn" id="sound" data-mute="${embed(c)}" data-unmute="${embed(c).replace('mute=1', 'mute=0')}">🔇 Sound</button>` : ''}
 <button class="iconbtn" id="fs">⛶ Fullscreen</button>
 <button class="iconbtn" id="share">🔗 Share</button>
-<button class="iconbtn" id="embedbtn" aria-expanded="false" aria-controls="embedbox">&lt;/&gt; Embed</button>
+${OWN_PAGE[c.id] ? '' : `<button class="iconbtn" id="embedbtn" aria-expanded="false" aria-controls="embedbox">&lt;/&gt; Embed</button>`}
 <button class="iconbtn" id="report" title="Tell us this camera is offline or broken">⚑ Not working?</button>
 </div>
 ${angles.length ? `<p class="angles"><span>${c.loc === 'exact' ? 'Other cameras right here' : 'More from this spot'}</span>${angles.map(a => `<a href="/cam/${a.id}.html">${esc(a.name)}</a>`).join('')}</p>` : ''}
-<div class="embedbox" id="embedbox" hidden>
+${OWN_PAGE[c.id] ? '' : `<div class="embedbox" id="embedbox" hidden>
 <h2>Put this cam on your site</h2>
 <p>Copy this code into any web page. It is free to use and it stays live.</p>
 <textarea id="embedcode" readonly rows="4" spellcheck="false">${esc(embedCode(c))}</textarea>
 <button class="iconbtn" id="copyembed">Copy code</button>
-</div>
+</div>`}
 <h1>${esc(seoName(c))}</h1>
 <p class="where">${[cityLink, stateLink, countryLink, c.catLabel ? `<a href="/kind/${c.category}.html">${esc(c.catLabel)}</a>` : ''].filter(Boolean).join(' · ')}${hasNow ? '' : '<span id="localtime" class="localtime"></span>'}</p>
 <p class="about">${esc(c.blurb)}</p>${NOTES[c.id] ? `\n<p class="about placenote">${esc(NOTES[c.id])}</p>` : ''}
@@ -1005,7 +1010,7 @@ ${hasNow ? `<div class="nowstrip" id="now">
 <div><span>Sunset</span><b id="nowset">&nbsp;</b></div>
 </div>
 <p class="nowcredit">Weather from <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>. Sun times are worked out for ${c.loc === 'exact' ? 'the camera’s position' : esc(c.city.name)}.</p>` : ''}
-${RESTING[c.id] ? `<p class="resting"><b>${ONYT(c) ? `This one only plays on YouTube now.` : `This cam is having a rest.`}</b> ${ONYT(c) ? `Its owner has turned off showing it on other websites. <a href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener">Watch it on YouTube</a>.` : RESTING[c.id].last ? `Its last new picture was on ${new Date(RESTING[c.id].last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'It was not sending anything when we last checked.'} We keep its page in case it comes back. <a href="/random.html">Try another cam</a></p>` : ''}
+${RESTING[c.id] ? `<p class="resting"><b>${OWN_PAGE[c.id] ? `This one plays on YouTube, not here.` : ONYT(c) ? `This one only plays on YouTube now.` : `This cam is having a rest.`}</b> ${ONYT(c) ? `Its owner has turned off showing it on other websites. <a href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener">Watch it on YouTube</a>${OWN_PAGE[c.id] ? ` or see <a href="${OWN_PAGE[c.id]}" target="_blank" rel="noopener">${esc(c.channel)}’s own webcam page</a>` : ''}.` : RESTING[c.id].last ? `Its last new picture was on ${new Date(RESTING[c.id].last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'It was not sending anything when we last checked.'} We keep its page in case it comes back. <a href="/random.html">Try another cam</a></p>` : ''}
 ${tideBox(c)}
 <section class="faq"><h2>Questions about this cam</h2>
 ${faq.map(x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('\n')}
