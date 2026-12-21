@@ -984,11 +984,11 @@ cams.forEach((c, i) => {
 <span class="kbd-hint">Tip: <kbd>Space</kbd> shuffle · <kbd>←</kbd> <kbd>→</kbd> flick · <kbd>Esc</kbd> stop</span>
 </div>
 <div class="player" id="player">
-${RESTING[c.id] ? playerInner(c).replace('<span class="pill"><span class="dot"></span>LIVE</span>', '<span class="pill snap">RESTING</span>') : playerInner(c)}
+${ONYT(c) ? `<a class="ytonly" href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg" alt="${esc(c.name)}" onerror="this.style.visibility='hidden'"><span class="ytgo">▶ Watch it live on YouTube</span><span class="ytwhy">${esc(c.channel || 'Its owner')} only lets this stream play on YouTube</span></a>` : RESTING[c.id] ? playerInner(c).replace('<span class="pill"><span class="dot"></span>LIVE</span>', '<span class="pill snap">RESTING</span>') : playerInner(c)}
 </div>
 <div class="cam-actions">
 <button class="iconbtn" id="fav" data-id="${c.id}">♡ Save</button>
-${isYT(c) ? `<button class="iconbtn" id="sound" data-mute="${embed(c)}" data-unmute="${embed(c).replace('mute=1', 'mute=0')}">🔇 Sound</button>` : ''}
+${isYT(c) && !ONYT(c) ? `<button class="iconbtn" id="sound" data-mute="${embed(c)}" data-unmute="${embed(c).replace('mute=1', 'mute=0')}">🔇 Sound</button>` : ''}
 <button class="iconbtn" id="fs">⛶ Fullscreen</button>
 <button class="iconbtn" id="share">🔗 Share</button>
 ${noEmbed(c) ? '' : `<button class="iconbtn" id="embedbtn" aria-expanded="false" aria-controls="embedbox">&lt;/&gt; Embed</button>`}
