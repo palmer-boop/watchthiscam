@@ -176,16 +176,18 @@ const REGION_NAMES = new Intl.DisplayNames(['en'], { type: 'region' });
 const regionName = cc => { try { const n = cc && cc !== 'XX' && cc !== 'CB' ? REGION_NAMES.of(cc) : ''; return n && n !== cc ? n.replace('Türkiye', 'Turkey').replace(' SAR China', '') : ''; } catch (e) { return ''; } };
 const NEEDS_THE = new Set(['Grand Canyon', 'Aleutian Islands', 'Great Smoky Mountains', 'U.S. Virgin Islands', 'Cayman Islands', 'Turks & Caicos Islands', 'USA', 'UK', 'Netherlands', 'Caribbean', 'Philippines', 'UAE', 'Maldives', 'Bahamas', 'Czech Republic', 'Faroe Islands', 'Cook Islands', 'Falkland Islands', 'British Virgin Islands', 'Dominican Republic', 'United States', 'United Kingdom',
   'Isle of Man', 'Allgäu', 'Chiemgau', 'Kitzbühel Alps', 'Arlberg', 'Zillertal', 'Dolomites', 'Westfjords', 'Outer Banks', 'Florida Keys', 'San Juan Islands', 'High Tatras', 'Isle of Wight', 'Belgian Coast', 'Masai Mara', 'Noto Peninsula', 'Cinque Terre', 'Engadine', 'Italian Riviera', 'Slovenian Coast', 'Spanish Pyrenees', 'White Mountains', 'Kootenays', 'Oregon Coast']);
-const every = sec => { sec = +sec || 10; return sec < 60 ? `every ${sec} seconds` : sec < 90 ? 'every minute' : sec < 3600 ? `every ${Math.round(sec / 60)} minutes` : sec < 5400 ? 'every hour' : `every ${Math.round(sec / 3600)} hours`; };
+// How often a photo cam changes, never more exactly than we know it. The road agencies in GUESS do not say it (London's cams took seven minutes when we watched them), and five minutes is only our own guess where an older list has no number.
+const GUESS = /dot\.ca\.gov|trafficnz\.info|s3-eu-west-1|ncl\.com|princess\.com/;
+const every = c => { const sec = +c.refreshSeconds || 300; return GUESS.test(c.imageUrl) || (!c.net && sec >= 90 && sec <= 300) ? 'every few minutes' : sec < 90 ? 'every minute or so' : sec < 3600 ? `about every ${Math.round(sec / 60)} minutes` : sec < 5400 ? 'about every hour' : sec > 80000 ? 'about once a day' : `about every ${Math.round(sec / 3600)} hours`; };
 // A cam without a sentence of its own gets a plain line with its place in it. It is written a second time further down, when the places are known.
 function blurb(c) {
   if (c.tour) return 'This stream moves from one camera to the next, so the view keeps changing. Stay a few minutes and you see more of them.';   // research/fixes.json: a tour of several cams
   const ship = /^(.+?) (?:bridge cam$|cruise ship, view from on board)/i.exec(c.name || '');
-  if (ship && isPhoto(c)) return `The view ahead from ${ship[1]}${/princess|norwegian/i.test(c.channel || '') ? ', a ' + c.channel + ' ship' : ', a cruise ship at sea'}, in a new picture ${every(c.refreshSeconds)}. By day you see the ocean or the next port, at night mostly the dark.`;
+  if (ship && isPhoto(c)) return `The view ahead from ${ship[1]}${/princess|norwegian/i.test(c.channel || '') ? ', a ' + c.channel + ' ship' : ', a cruise ship at sea'}, with a new picture ${every(c)}. By day you see the ocean or the next port, at night mostly the dark.`;
   if (/earth from space/i.test(c.name)) return 'Our planet from above, live from space. The picture goes dark when the camera is over the night side of the Earth.';
   const town = c.place || c.countryLabel || '', first = town.split(', ')[0];
   const at = !town ? '' : /^near /.test(town) ? ' ' + town : ` ${inWord(first)} ${inThe(first)}${town.slice(first.length)}`;
-  const how = isPhoto(c) ? `, in a new picture ${every(c.refreshSeconds)}` : ', live', trains = /\b(rail|railway|trains?|station|tram|tracks|depot|metro)\b/i.test(c.name), planes = /airport|runway|airfield|airstrip|aerodrome|planes?\b/i.test(c.name);
+  const how = isPhoto(c) ? `, with a new picture ${every(c)}` : ', live', trains = /\b(rail|railway|trains?|station|tram|tracks|depot|metro)\b/i.test(c.name), planes = /airport|runway|airfield|airstrip|aerodrome|planes?\b/i.test(c.name);
   return {
     city: `Street life${at}${how}. See who is out and about.`,
     beach: `The beach${at}${how}. Check the waves, the weather and how busy it is.`,
@@ -1210,7 +1212,7 @@ const noEmbed = c => !!(OWN_PAGE[c.id] || ONYT(c) || OWNSITE(c));   // no embed 
 const camDesc = c => {
   if (!awake(c)) return `${withPlace(c)}: this camera is having a rest at the moment. See where it is, who runs it and other live cameras like it on Watch This Cam. Free, no sign-up.`;
   const k = feedKind(c), n = seoName(c), local = LOCAL_WORD[c.country];
-  const what = k === 'video' ? 'live video from the camera' : k === 'fw' ? 'a sharp new picture about every 10 minutes, and you can look back through the day' : c.strip ? 'the latest picture from a ring of six cameras out at sea' : pano(c) ? `a wide ${pano(c).full ? 'all-round ' : ''}photo you can drag, updated ${every(c.refreshSeconds)}` : k === 'windy' ? 'the latest picture from the camera and a timelapse of the day' : `a live photo from the camera, updated ${every(c.refreshSeconds)}`;
+  const what = k === 'video' ? 'live video from the camera' : k === 'fw' ? 'a sharp new picture about every 10 minutes, and you can look back through the day' : c.strip ? 'the latest picture from a ring of six cameras out at sea' : pano(c) ? `a wide ${pano(c).full ? 'all-round ' : ''}photo you can drag, updated ${every(c)}` : k === 'windy' ? 'the latest picture from the camera and a timelapse of the day' : `a live photo from the camera, updated ${every(c)}`;
   const extras = c.loc === 'exact' || c.loc === 'city' ? ' Plus the weather there now, sunrise and sunset, and the local time.' : c.tz ? ' Plus the local time there.' : '';
   const spot = withPlace(c);
   if (c.tour) return `${n}: a live stream that moves from one camera to the next, so the view keeps changing. Watch it on Watch This Cam. Free, no sign-up.`;
@@ -1230,11 +1232,11 @@ function camFaq(c) {
     : c.direct ? `Yes. It is live video straight from the camera, published by ${op}. If the video stops, you see the camera's latest picture instead.`
     : isPlayer(c) ? `Yes. It is a live video stream. The camera's operator publishes it through ${c.network || op}, and it plays here in that network's own player. If the player stays blank, the stream is offline for now.`
     : k === 'fw' ? `It is a live photo cam, not moving video. foto-webcam.eu takes a new, very sharp picture about every 10 minutes and it plays here in their own player. Drag the bar under the picture to look back through the day.`
-    : pano(c) ? `It is a live photo cam, not moving video. ${op} takes a new wide picture ${every(c.refreshSeconds)}${pano(c).full ? ', all the way round' : ''}. Drag it, or use the arrow keys, to look around.`
+    : pano(c) ? `It is a live photo cam, not moving video. ${op} takes a new wide picture ${every(c)}${pano(c).full ? ', all the way round' : ''}. Drag it, or use the arrow keys, to look around.`
     : c.strip ? `It is a live photo cam, not moving video. Six cameras on the buoy take pictures in daylight, and the newest set is shown here as one wide view. At night it is just dark out there.`
     : k === 'windy' ? `It is a near-live view. The picture comes from the windy.com webcam player, which shows the camera's latest image and a timelapse of the day.`
     : c.isMjpeg ? `Yes. It is a live motion stream straight from the camera, published by ${op}.`
-    : `It is a live photo cam, not moving video. ${op} publishes a fresh still from the camera, updated ${every(c.refreshSeconds)}, and this page reloads it for you.${c.replayUrl ? ' You can also play a short film of about the last 24 hours.' : ''}` });
+    : `It is a live photo cam, not moving video. ${op} publishes a fresh still from the camera, updated ${every(c)}, and this page reloads it for you.${c.replayUrl ? ' You can also play a short film of about the last 24 hours.' : ''}` });
   if (c.tour) qa.push({ q: 'Where is this camera?', a: 'There is more than one. The stream moves from one camera to the next, so the view keeps changing.' });
   else if (c.place) qa.push({ q: 'Where is this camera?', a: `It is ${/^near /.test(c.place) ? '' : 'in '}${NEEDS_THE.has(c.place.split(', ')[0]) ? 'the ' : ''}${c.place.replace(/, (USA|UK|Netherlands|Philippines|UAE|Maldives|Bahamas|Faroe Islands|Dominican Republic)$/, ', the $1')}.${c.loc === 'exact' ? ` The camera sits at about ${fmtCoord(c.lat, c.lon)}, and the map on this page shows the spot.` : ''}` });
   if (c.tz) qa.push({ q: 'What time is it there?', a: `The camera is in the ${c.tz.replace(/_/g, ' ')} time zone. The local time is shown under the player${c.loc === 'exact' || c.loc === 'city' ? ', along with the weather, sunrise and sunset' : ''}.` });
