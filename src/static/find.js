@@ -25,7 +25,15 @@
 
   // Words that say nothing about which cam is meant. They are only left out when there is something else to go on.
   const EMPTY = new Set(('a an the of in on at to for from near by with and or me my some any show find watch see live cam cams camera cameras ' +
-    'webcam webcams stream streams streaming video videos feed feeds view views please best good right now today tonight').split(' '));
+    'webcam webcams stream streams streaming video videos feed feeds view views please best good right now today tonight watching looking').split(' '));
+  // Words for what happens there: "planes landing", "volcano erupting". Hardly any name has them, so when they are the reason that almost nothing is found, we look without them.
+  const DOING = new Set(('landing erupting falling spotting flying walking swimming sleeping feeding eating nesting hatching playing running moving passing arriving leaving departing sailing docking ' +
+    'boarding crashing breaking blowing melting glowing').split(' '));
+  // Real words that look like another word with a typing mistake: a storm is not a stork, a koala is not Kuala Lumpur, and whoever types poodle does not mean Poole.
+  // They are never put right. (Found by asking for 1,500 everyday words, one by one. Nothing else in the search uses this list.)
+  const REAL = new Set(('storm storms panda pandas koala koalas pizza rocket rockets meteor meteors flood floods sleet frost cloudy midday planet planets tides burning beast dingo pheasant quail doves robins starling swallows ' +
+    'gulls marmot mouse ferret poodle salmon manta worms terrapin caiman cobra leaves season hangar boeing metro driver motel hostel bakery graves ballet dancer party choir rugby skate poker pasta bread cakes cookie candy ' +
+    'bagel bacon carrot beans beers vodka girls crowd crowds riots bonfire scary witch weird lovely towel bench stairs short mayan colors sleep growing cooking baking robin swallow person money').split(' '));
 
   // Different words for the same thing. "a|b" works both ways. "a>b" means: whoever types a also wants b, but not the other way round.
   const SAME = new Map();
@@ -41,12 +49,15 @@
    'danmark>denmark;polska>poland;hrvatska>croatia;eire>ireland;new england>maine|vermont|new hampshire|massachusetts|rhode island|connecticut;' +
    'harbour|harbor|harbours|harbors;centre|center;theatre|theater;mount|mt;mountain|mountains|mtn;saint|st;' +
    'northern lights|aurora|auroras|aurora borealis|polar lights>polarlicht|nordlys|revontulet;' +
-   'christmas|xmas;christmas market|christmas markets>weihnachtsmarkt|christkindlmarkt;' +
-   'airport|airports>aeropuerto|aeroporto|flughafen|runway;train|trains|railway|railways|railroad|railcam|railcams>bahnhof;' +
+   'christmas|xmas;christmas market|christmas markets>weihnachtsmarkt|christkindlmarkt|christkindl markt;christmas tree|christmas trees|xmas tree|xmas trees;' +
+   'christmas lights|xmas lights>christmas tree|christmas trees|christmas market|christmas markets;santa claus|father christmas;' +
+   'new year|new years|new years eve|new year eve|new years day|happy new year|nye;ball drop|ball dropping;' +
+   'airport|airports>aeropuerto|aeroporto|flughafen|runway;plane|planes|airplane|airplanes|aeroplane|aeroplanes|aircraft>airport|airports|runway|aeropuerto|aeroporto|flughafen;' +
+   'geyser|geysers>geysir|hot spring|hot springs;rocket|rockets|rocket launch|rocket launches>launch pads|launch tower|starship|starbase;train|trains|railway|railways|railroad|railcam|railcams>bahnhof;' +
    'bird|birds>eagle|eagles|osprey|ospreys|owl|owls|falcon|falcons|stork|storks|puffin|puffins|heron|herons|penguin|penguins|hummingbird|hummingbirds|kestrel|albatross|condor|swans|bird feeder|nest;' +
    'cat|cats|kitten|kittens;dog|dogs|puppy|puppies;fish>aquarium|reef|underwater;safari|safaris>waterhole|kruger|masai mara|amboseli;' +
-   'cruise|cruises|cruise ship|cruise ships>bridge cam;castle|castles>schloss|burg|chateau|castello|castillo|castelo;' +
-   'church|churches>cathedral|chapel|abbey|parish|basilica|kirche;lighthouse|lighthouses>faro|phare|leuchtturm|farol;' +
+   'planes trains|planes and trains>plane|planes|train|trains|airport|railway;cruise|cruises|cruise ship|cruise ships>bridge cam;castle|castles>schloss|burg|chateau|castello|castillo|castelo;' +
+   'church|churches>cathedral|chapel|abbey|parish|basilica|kirche;cathedral|cathedrals>duomo|kathedrale|catedral|cattedrale|domkirche;western wall|wailing wall;lighthouse|lighthouses>faro|phare|leuchtturm|farol;' +
    'waterfall|waterfalls>falls|wasserfall|cascata;bridge|bridges>brucke|ponte|puente;square|squares>plaza|piazza|platz|marktplatz|praca|rynek;' +
    'market|markets>markt|marktplatz|mercado|mercato;lake|lakes>lago|loch|lac;island|islands|isle>isla|insel|ilha;volcano|volcanoes|volcanos>volcan|vulkan')
     .split(';').forEach(line => {
@@ -81,7 +92,7 @@
       things.push(thing(words.slice(i, i + n).join(' ')));
       i += n;
     }
-    const telling = things.filter(t => !EMPTY.has(t.word));
+    const telling = things.filter(t => !EMPTY.has(t.word) && !/^20[23]\d$/.test(t.word));   // "new year 2027"
     return (telling.length ? telling : things).slice(0, 6);
   }
   function thing(word) {
@@ -91,6 +102,7 @@
     const all = new Set([word, ...(SAME.get(word) || []), ...(name ? [] : oneOrMany(word))]);
     if (word.indexOf(' ') > 0) all.add(long).add(spelt(long, SHORT));
     if (towns) (towns.equal.get(long) || []).forEach(w => all.add(w));
+    if (towns && towns.sights.has(long)) all.add(word + 's');   // Disneyland's
     return { word, name, start: ' ' + word, whole: Array.from(all, w => ' ' + w + ' '), inside: word.length > 4 && word.indexOf(' ') < 0 ? word : '', area: towns ? towns.areas.get(long) : undefined };
   }
 
@@ -128,6 +140,7 @@
   let P = null;   // the pages about a place, a kind of cam or a subject
   let T = null;   // where well-known towns and regions are
 
+  const FLIES = / (?:air|airports?|airfield|airstrip|runways?|(?:sea)?planes?|aircraft|jets?|zeppelins?) |aero|aviat|flug(?:hafen|platz)|helicop|helid|helip/;
   function readyCams() {
     const A = window.WTC_ALL;
     if (!A || !A.cams || !A.cams.length) return null;
@@ -135,10 +148,13 @@
     const pad = s => ' ' + plain(s) + ' ', kindWords = {};
     // "Other words people use" for each kind of cam (boats for harbours, slopes for snow): a weaker reason to show a cam than its own name.
     (window.WTC_PLACES || []).forEach(p => { const m = /^\/kind\/([a-z-]+)$/.exec(p[1]); if (m) kindWords[m[1]] = ' ' + plain(p[4]) + ' '; });
+    const names = C && C.from === A ? C.names : A.cams.map(r => pad(r[1]));   // one plain lower-case string for each cam
+    // "Planes & trains" is one kind on the site, but whoever asks for a train does not mean an airport. So here they are two: the trains keep the place of the kind, the planes come at the end.
+    const both = A.cats.findIndex(k => k[0] === 'transport'), land = k => k[0] === 'transport';
     C = {
-      from: A, withPages: !!window.WTC_PLACES, rows: A.cams,
-      names: C && C.from === A ? C.names : A.cams.map(r => pad(r[1])),   // one plain lower-case string for each cam
-      places: A.pls.map(pad), countries: A.cos.map(pad), kinds: A.cats.map(k => pad(k[1])), kindWords: A.cats.map(k => kindWords[k[0]] || ' '),
+      from: A, withPages: !!window.WTC_PLACES, rows: A.cams, names,
+      places: A.pls.map(pad), countries: A.cos.map(pad), kinds: A.cats.map(k => (land(k) ? ' trains ' : pad(k[1]))).concat(' planes '), kindWords: A.cats.map(k => (land(k) ? ' train railway ' : kindWords[k[0]] || ' ')).concat(' airport plane '),
+      kindOf: A.cams.map((r, i) => (r[3] === both && FLIES.test(names[i]) ? A.cats.length : r[3])),
       looked: new Map(), vocabulary: null,
     };
     return C;
@@ -149,22 +165,25 @@
     if (P && P.from === L) return P;
     const seen = new Set();
     // The UK has "Northern Ireland" among its other words. Whoever asks for Ireland does not mean the UK, so it is found by its region instead (see pageHits).
-    P = { from: L, names: new Set(L.filter(p => /^(Country|State|Place)$/.test(p[3])).map(p => plain(p[0]))), states: new Set(L.filter(p => p[3] === 'State').map(p => plain(p[0]))), rows: L.filter(p => !seen.has(p[1]) && seen.add(p[1])).map(p => ({ p, title: ' ' + plain(p[0]) + ' ', other: (' ' + plain(p[4]) + ' ').replace(' northern ireland ', ' '), words: plain(p[0]).split(' ').filter(w => !EMPTY.has(w)).length || 1 })) };
+    P = { from: L, names: new Set(L.filter(p => /^(Country|State|Place)$/.test(p[3])).map(p => plain(p[0]))), states: new Set(L.filter(p => p[3] === 'State').map(p => plain(p[0]))), rows: L.filter(p => !seen.has(p[1]) && seen.add(p[1])).map(p => ({ p, title: ' ' + plain(p[0]) + ' ', other: (' ' + plain(p[4]) + ' ').replace(' northern ireland ', ' '), about: p[4] && p[4].indexOf('|') > 0 ? p[4].split('|').map(plain) : null, words: plain(p[0]).split(' ').filter(w => !EMPTY.has(w)).length || 1 })) };
     return P;
   }
+  const canon = s => spelt(plain(s), LONG).replace(/^the /, '');
   function readyTowns() {
     const L = window.WTC_TOWNS;
     if (!L) return null;
     if (T && T.from === L) return T;
-    T = { from: L, rows: [], names: new Set(), own: new Set(), equal: new Map(), areas: new Map() };   // own = only the real names, not the words that point to a town
-    const canon = s => spelt(plain(s), LONG).replace(/^the /, '');
-    L.towns.forEach(t => {
+    T = { from: L, rows: [], names: new Set(), own: new Set(), sights: new Set(), equal: new Map(), areas: new Map() };   // own = only the real names, not the words that point to a town
+    const add = (t, more) => {
       // A name with ">" in front points to the town, but is not another name for it (see src/towns.js).
       const others = t[4] ? t[4].split('|') : [], same = [canon(t[0])].concat(others.filter(n => n[0] !== '>').map(canon));
-      T.rows.push({ name: t[0], country: t[1], lat: t[2], lon: t[3], reach: t[5] || 0, called: same.concat(others.filter(n => n[0] === '>').map(canon)) });
-      same.forEach(n => T.own.add(n));
+      T.rows.push(Object.assign({ name: t[0], country: t[1], lat: t[2], lon: t[3], reach: t[5] || 0, own: same.length, called: same.concat(others.filter(n => n[0] === '>').map(canon)) }, more));
+      same.forEach(n => { T.own.add(n); if (more) T.sights.add(n); });
       if (same.length > 1) same.forEach(n => T.equal.set(n, (T.equal.get(n) || []).concat(same)));
-    });
+    };
+    L.towns.forEach(t => add(t));
+    // Famous sights: home = the town page that goes with it, cams = the ones that show it although their name does not say so.
+    (L.sights || []).forEach(s => add([s[0], s[1], s[2], s[3], s[4], s[6]], { sight: true, home: s[5], cams: s[7] || [] }));
     L.areas.forEach(a => [a[0]].concat(a[1] ? a[1].split('|') : []).forEach((n, i, all) => {
       const area = i ? T.areas.get(canon(all[0])) : { name: a[0], lands: new Set(a[2]), shape: a[3], without: a[4] ? a[4].split('|') : [], cams: null };
       T.areas.set(canon(n), area);
@@ -200,18 +219,23 @@
     const n = C.names.length, out = { fits: new Uint8Array(n), points: new Uint8Array(n) }, area = t.area ? inArea(t.area) : null;
     // Places, countries and kinds are shared by many cams, so each is looked at once.
     const place = C.places.map(s => fit(s, t)), country = C.countries.map(s => fit(s, t)), kind = C.kinds.map((s, i) => { const v = fit(s, t); return v > 1 ? v : fit(C.kindWords[i], t) > 1 ? 1 : 0; });
+    // For a whole country or state a cam is no better when it also has that in its name. (New York is a town as well.)
+    const wide = !!t.area || C.countries.indexOf(t.start + ' ') >= 0 || !!(P && P.states.has(t.word) && !(T && T.rows.some(x => x.called[0] === t.word))), most = wide ? PTS.place[3] : 99;
     for (let i = 0; i < n; i++) {
-      const r = C.rows[i], a = fit(C.names[i], t), p = Math.max(area && area[i] ? 3 : r[11] >= 0 ? place[r[11]] : 0, r[2] >= 0 ? country[r[2]] : 0), d = r[3] >= 0 ? kind[r[3]] : 0;
-      out.fits[i] = Math.max(a, p, d); out.points[i] = Math.max(PTS.name[a], PTS.place[p], PTS.kind[d]);
+      const r = C.rows[i], a = fit(C.names[i], t), p = Math.max(area && area[i] ? 3 : r[11] >= 0 ? place[r[11]] : 0, r[2] >= 0 ? country[r[2]] : 0), d = r[3] >= 0 ? kind[C.kindOf[i]] : 0;
+      out.fits[i] = Math.max(a, p, d); out.points[i] = Math.min(most, Math.max(PTS.name[a], PTS.place[p], PTS.kind[d]));
     }
     if (C.looked.size > 40) C.looked.clear();
     C.looked.set(t.word, out);
     return out;
   }
-  // Runs one question over every cam. Gives { n, low, points, .. }: for each cam the weakest of its fits (0 = does not fit) and how good it is overall.
+  // Runs one question over every cam. Gives { n, low, points, first, .. }: for each cam the weakest of its fits (0 = does not fit) and how good it is overall.
+  // first = the few cams that come before all others, also when it is dark there.
   function runOver(things) {
     const n = C.names.length, low = new Uint8Array(n), points = new Uint8Array(n), by = things.map(look), all = ' ' + things.map(t => t.word).join(' ') + ' ';
     const has2 = new Uint8Array(n), alike = new Uint8Array(n);   // one of the fits is only the start of a word / only looks like the name of a place
+    const claus = things.some(t => t.word === 'santa');   // "santa" is the man himself, before all the towns that are called Santa something
+    const first = [], win = i => { points[i] += 5; first.push(i); };
     let count = 0;
     for (let i = 0; i < n; i++) {
       let weakest = 3, sum = 0;
@@ -223,9 +247,10 @@
       }
       if (!weakest) continue;
       low[i] = weakest; count++;
-      points[i] = Math.min(250, sum + (things.length > 1 && C.names[i].indexOf(all) >= 0 ? 3 : 0));
+      points[i] = Math.min(240, sum + (things.length > 1 && C.names[i].indexOf(all) >= 0 ? 3 : 0) + (C.names[i] === all ? 1 : 0));
+      if (claus && C.names[i].indexOf(' santa claus ') >= 0) win(i);
     }
-    return { n: count, low, points, has2, alike };
+    return { n: count, low, points, first, win, has2, alike };
   }
 
   // Every word that is in the name of a cam, a place or a page, and how likely it is that somebody means it: what a mistyped word is compared with.
@@ -234,21 +259,26 @@
     const words = new Map(), add = (s, by) => s.split(' ').forEach(w => { if (w.length > 3) words.set(w, (words.get(w) || 0) + by); });
     // A word that is the whole name of a country, a town or a page is likelier than one that is only a part of many names (Ireland before island).
     const title = s => { const w = s.trim(); if (w.length > 3 && w.indexOf(' ') < 0) add(w, 2000); else add(w, 5); };
-    C.names.forEach(s => add(s, 1)); C.places.forEach(s => add(s, 5)); C.countries.forEach(title); C.kinds.forEach(title);
+    C.names.forEach(s => { add(s, 1); s.split(' ').forEach(w => { if (w.length > 5 && /[^s]s$/.test(w)) add(w.slice(0, -1), 1); }); });   // "giraffes" is also one giraffe
+    C.places.forEach(s => add(s, 5)); C.countries.forEach(title); C.kinds.forEach(title);
     if (readyPages()) P.rows.forEach(x => { if (x.p[3] !== 'Guide' && x.p[3] !== 'Right now') title(x.title); });
-    if (readyTowns()) T.names.forEach(title);
+    if (readyTowns()) {
+      // Short names of sights (bromo, shard) are only worth something when nothing else comes close: a shark is not the Shard.
+      const small = new Set(); T.rows.forEach(t => { if (t.sight) t.called.forEach(c => { if (c.length < 8) small.add(c); }); });
+      T.names.forEach(s => { if (small.has(s)) add(s, 5); else title(s); });
+    }
     return C.vocabulary = words;
   }
   // The words it could have been, the likeliest first: { w, sure }. Only for words of five letters or more.
   // sure = two letters swapped places (pengiuns), or it is the name of a place or a page (irland, reykjavic). Any other word may well be
-  // what somebody wanted to say, ducks is not a mistake for docks, so then we only ask.
+  // what somebody wanted to say, ducks is not a mistake for docks, so then we only ask. Hardly anybody has the first letter wrong: a rocket is not a pocket.
   function meant(word, typing) {
-    if (word.length < 5 || word.indexOf(' ') > 0) return [];
+    if (word.length < 5 || word.indexOf(' ') > 0 || EMPTY.has(word) || DOING.has(word) || REAL.has(word) || (typing && [...REAL].some(w => w.indexOf(word) === 0))) return [];
     const out = [], letters = s => s.split('').sort().join(), mine = letters(word);
     vocabulary().forEach((n, w) => {
-      const same = w[0] === word[0] ? 3000 : 0;
-      if (Math.abs(w.length - word.length) < 2 && oneOff(word, w)) out.push({ w, by: Math.min(n, 2900) + same + 500, sure: !!same && (n >= 2000 || letters(w) === mine) });
-      else if (typing && same && word.length > 5 && w.length > word.length + 1 && (oneOff(word, w.slice(0, word.length)) || oneOff(word, w.slice(0, word.length + 1)))) out.push({ w, by: Math.min(n, 2900) + same });   // not finished typing yet
+      const same = w[0] === word[0];
+      if (Math.abs(w.length - word.length) < 2 && oneOff(word, w)) { const mixed = letters(w) === mine; if (same || mixed) out.push({ w, by: Math.min(n, 2900) + (same ? 3500 : 500), sure: same && (n >= 2000 || mixed) }); }
+      else if (typing && same && word.length > 5 && w.length > word.length + 1 && (oneOff(word, w.slice(0, word.length)) || oneOff(word, w.slice(0, word.length + 1)))) out.push({ w, by: Math.min(n, 2900) + 3000, sure: n >= 2000 });   // not finished typing yet
     });
     return out.sort((a, b) => b.by - a.by).slice(0, 5);
   }
@@ -270,21 +300,28 @@
     return { words, sure: unsure.every(w => names.indexOf(w) >= 0) };
   }
 
-  // The town a question names, if we know where it is, and what else was asked: "beach near lisbon" gives Lisbon and [beach].
-  function townIn(things, typing) {
+  // The town or the sight a question names, if we know where it is, and what else was asked: "beach near lisbon" gives Lisbon and [beach].
+  // typed = what is in the field while somebody types: then the start of a name is enough ("statue of lib").
+  function townIn(things, typed) {
     if (!readyTowns()) return null;
-    const text = ' ' + things.map(t => spelt(t.word, LONG)).join(' ') + ' ';
-    let best = null, size = 0;
-    // The longest name wins; between two of the same length the town whose own name it is.
-    for (const t of T.rows) t.called.forEach((c, k) => { if ((c.length > size || (c.length === size && !k)) && text.indexOf(' ' + c + ' ') >= 0) { best = { town: t, name: c }; size = c.length; } });
-    if (!best && typing) {   // the start of a town's name, while it is being typed
-      const s = text.trim();
-      if (s.length > 3) for (const t of T.rows) if (t.called[0].indexOf(s) === 0) { best = { town: t, name: s }; break; }
+    const text = ' ' + things.map(t => spelt(t.word, LONG)).join(' ') + ' ', could = [], begun = typed ? [text.trim(), canon(typed)].filter(s => s.length > 3) : [];
+    // The longest name wins; between two of the same length the town whose own name it is. The other one can still give its page: Lake Bled is in Triglav National Park.
+    T.rows.forEach(t => {
+      t.called.forEach((c, k) => { if (text.indexOf(' ' + c + ' ') >= 0) could.push({ town: t, name: c, by: c.length + (k ? k < t.own ? 0.5 : 0 : 0.6) }); });
+      const s = begun.find(s => (t.sight ? t.called.slice(0, t.own) : t.called.slice(0, 1)).some(c => c.indexOf(s) === 0));
+      if (s) could.push({ town: t, name: s, by: s.length - 0.1, begun: true });
+    });
+    could.sort((a, b) => b.by - a.by);
+    for (const c of could) {
+      // "Darwin Australia" is just Darwin, and "big ben london" just Big Ben: the name of its own country or town says nothing more.
+      const rest = c.begun ? '' : text.replace(' ' + c.name + ' ', ' ').trim(), home = ' ' + plain(c.town.country + ' ' + (c.town.home || '')) + ' ';
+      c.rest = rest ? askedFor(rest).filter(t => fit(home, t) < 3) : [];
+      // A sight can have a namesake: "blue lagoon malta" is not the one in Iceland. It is only that one when something with the other name is anywhere near it.
+      if ((c.town.sight || !(c.begun || T.own.has(c.name))) && C && c.rest.some(t => t.name) && !near(c.town.lat, c.town.lon, 300, c.rest).length) continue;
+      c.pages = [c.town.name, c.town.home].concat(could.filter(x => x.name === c.name).map(x => x.town.name));
+      return c;
     }
-    if (!best) return null;
-    // "Darwin Australia" is just Darwin: the name of its own country says nothing more.
-    const rest = text.replace(' ' + best.name + ' ', ' ').trim(), land = ' ' + plain(best.town.country) + ' ';
-    return { town: best.town, name: best.name, rest: rest ? askedFor(rest).filter(t => fit(land, t) < 3) : [] };
+    return null;
   }
 
   const RAD = Math.PI / 180;
@@ -312,11 +349,24 @@
     if (place.rest.length || !T.own.has(place.name) || (P && P.states.has(place.name))) return;
     let home = false;
     C.rows.forEach((r, i) => {
+      if (t.sight && run.low[i] === 1) run.low[i] = 0;   // Big Bend is not nearly Big Ben
       if (run.low[i] < 2 || !r[8]) return;
       const d = km(t.lat, t.lon, r[6], r[7]);
       if (d <= Math.max(100, 2 * t.reach)) home = true; else far.push([i, d, part(r[1].split(/[,:(]/)[0]) || String(C.from.pls[r[11]] || '').split(',').some(part)]);
     });
-    far.forEach(([i, d, called]) => { if (!called || (home && d > 500)) { run.low[i] = 1; run.alike[i] = 2; } });
+    far.forEach(([i, d, called]) => { if (t.sight || !called || (home && d > 500)) { run.low[i] = 1; run.alike[i] = 2; } });
+    if (!t.sight) return;
+    // The cams that show the sight are the answer, also when only their sentence says so, or when the words of its name are apart: "Sydney Harbour Bridge and Opera House".
+    const shows = i => { run.low[i] = 3; run.alike[i] = 0; run.points[i] = Math.max(run.points[i], 10); };
+    const words = t.called.slice(0, t.own).map(c => c.split(' ').filter(w => !EMPTY.has(w))).filter(l => l.length > 1);
+    C.rows.forEach((r, i) => { if (t.cams.indexOf(r[0]) >= 0 || (r[8] && km(t.lat, t.lon, r[6], r[7]) < 30 && words.some(l => l.every(w => C.names[i].indexOf(' ' + w + ' ') >= 0)))) shows(i); });
+  }
+  // What is left of a question without the words for what happens there, or '' when it has none: "volcano erupting" becomes "volcano".
+  // While somebody types, the last word may be the start of one ("bird watc").
+  const LITTLE = [...EMPTY, ...DOING].filter(w => w.length > 4);
+  function without(things, typing) {
+    const rest = things.filter((t, k) => !DOING.has(t.word) && !(typing && k && k === things.length - 1 && t.word.length > 2 && LITTLE.some(w => w.indexOf(t.word) === 0)));
+    return rest.length && rest.length < things.length ? rest.map(t => t.word).join(' ') : '';
   }
 
   // Everything there is to say about a question, or null when nothing was asked. All lists hold row numbers of WTC_ALL.cams, in the file's order.
@@ -327,21 +377,33 @@
   //   fixed    the question with a typing mistake put right, when that is what was searched for
   //   guess    what it may have been, when we are not sure enough to search for that instead
   //   town     a town or region it names, with near = [[row, km], ..]: the closest cams that are not in main
-  //   missing  the words we have nothing for in that town ("eye" in "london eye"): the lists are about the town alone then, and asked is its name
+  //   missing  the words we have nothing for in that town ("bridge" in "bridge lisbon"): the lists are about the town alone then, and asked is its name
+  //   only     how many cams have every word, when that were so few that we looked without a word like "landing" or "erupting". Then fixed is what we looked for
+  //   pointed  the question has not the name of that town, but of something in it ("taj mahal" for Agra)
+  //   begun    its whole name, when only the start of it is there yet
   function find(question, typing, right) {
     if (!readyCams()) return null;
     let things = askedFor(question), guess = '';
     if (!things.length) return null;
-    let run = runOver(things), place = townIn(things, typing && !run.n);
+    let run = runOver(things), place = townIn(things, typing && !run.n ? question : '');
     if (!run.n && !place) {   // no cam has the name of that place as a whole: try its words one by one
       const single = askedFor(question, true);
       if (single.length > things.length) { things = single; run = runOver(things); }
+    }
+    const rest = run.n < 4 ? without(things, typing) : '';
+    if (rest) {
+      // "Moss landing" is a harbour that we do not have, and not our one lava field with moss: so only when it brings several cams, or those near a town.
+      const again = find(rest, typing, right), n = again && !again.missing ? again.main.length : 0;
+      if (n > Math.max(2, run.n) || (!run.n && again && again.town && !again.missing && n + again.near.length)) {
+        run.low.forEach((v, i) => { if (v) again.all.win(i); });   // the ones that have every word stay the first
+        return Object.assign(again, { fixed: again.fixed || rest, only: run.n });
+      }
     }
     if (!right && !run.n && !place && !pageHits(things).full.length) {
       // Nothing at all. With the mistakes put right it is asked again as a whole, so that "nothern lights" finds all that "northern lights" finds.
       const better = putRight(things, typing), again = better && find(better.words, typing, true);
       if (again && again.main.length + again.near.length + again.more.length) {
-        if (typing || better.sure) return Object.assign(again, { fixed: better.words });
+        if (better.sure) return Object.assign(again, { fixed: better.words });
         guess = better.words;
       }
     }
@@ -354,15 +416,17 @@
     // Whole words win. The start of a word only counts while there is no whole one: "paris" must not bring up every parish church.
     // And what only looks like the name of a place is never the answer, at most something that may fit too.
     const main = whole.length ? whole : started.length ? started : loose, names = whole.length ? alike.filter(i => run.alike[i] === 2) : alike;
-    const more = (whole.length ? looseWhole : started.length ? loose : []).concat(names), out = { things, main, more, alike: names, all: run, fixed: '', guess, town: null, near: [], missing: '', asked: '' };
+    const more = (whole.length ? looseWhole : started.length ? loose : []).concat(names), out = { things, main, more, alike: names, all: run, fixed: '', guess, town: null, near: [], missing: '', asked: '', only: -1 };
     if (place) {
       const have = new Set(main), t = place.town;
-      out.town = t; out.rest = place.rest.map(x => x.word).join(' ');
+      out.town = t; out.rest = place.rest.map(x => x.word).join(' '); out.pointed = !place.begun && !T.own.has(place.name); out.begun = place.begun ? t.name : '';
       out.near = near(t.lat, t.lon, t.reach || (main.length ? 60 : 300), place.rest, have);
-      if (!main.length && place.rest.some(x => !x.name) && !(out.near.length && out.near[0][1] <= Math.max(100, t.reach))) {
+      if (!main.length && place.rest.some(x => !x.name || T.sights.has(spelt(x.word, LONG))) && !(out.near.length && out.near[0][1] <= Math.max(100, t.reach))) {
         // The town is known, but nothing like the rest is anywhere near it. Then the town itself is a better answer than a canal on the other side of the world.
-        const asked = T.own.has(place.name) ? place.name : t.name, own = more.length > names.length ? null : find(asked, typing, true);
-        if (own && own.main.length + own.near.length) return Object.assign(own, typing && out.rest.length < 3 ? {} : { missing: out.rest, asked });   // "london e" is still being typed
+        let asked = place.name, own = more.length > names.length ? null : find(asked, typing, true);
+        if (own && out.pointed && !own.main.length) own = find(asked = t.name, typing, true);   // "times square" has cams of its own, "taj mahal" only those near Agra
+        // "london e" is still being typed. And there is a guide for "times square new year", so nothing is missing: pages() has it, and these are the cams to watch it.
+        if (own && own.main.length + own.near.length) return Object.assign(own, (typing && out.rest.length < 3) || (P && P.rows.some(x => place.rest.every(r => isAbout(x, r)))) ? {} : { missing: out.rest, asked });
         out.near = [];
       } else if (!main.length && !out.near.length) {
         // Nothing around it: the ones that are not too far, or else simply the closest few. Their distance is always shown with them.
@@ -379,7 +443,7 @@
     // One walk along the list, keeping the best few: quicker than sorting thousands of cams at every letter.
     for (let i = 0; i < found.all.low.length; i++) {
       if (!found.all.low[i] || found.all.alike[i]) continue;
-      let k = found.all.points[i] * 10 + (C.rows[i][10] & 1 ? -200 : 0);
+      let k = found.all.points[i] * 10 + (C.rows[i][10] & 1 ? -200 : 0) - (C.rows[i][5] === '/mountain.svg' ? 15 : 0);   // a drawing comes after the real pictures
       const worst = best.length === max ? best[max - 1][1] : -999;
       if (k + 3 <= worst) continue;   // not good enough, not even in daylight: no need to work out where the sun is
       if (day(C.rows[i])) k += 3;
@@ -392,43 +456,62 @@
     return best.map(x => x[0]);
   }
 
+  // Cams of an answer, the best fitting ones first. Cams that fit just as well stay in the order they had.
+  const ordered = (found, rows) => (found ? rows.slice().sort((a, b) => found.all.points[b] - found.all.points[a]) : rows);
+
   // Pages that fit: those where every word fits first, then (for a question of several words) the best page for each single word.
   const WEIGHT = { Country: 0.6, State: 0.5, Region: 0.5, Place: 0.5, 'Kind of cam': 0.7, Theme: 0.55, 'Right now': 0.9, Page: 0.4, Guide: 0 };
+  const STORY = /^(Guide|Page|Right now)$/;   // pages with something to read
+  // Some of them say what they are about ("fireworks|ball drop|midnight" is the New Year guide, although its title does not have it). That has to be there as a whole: a ball is not the ball drop.
+  const isAbout = (x, t, typing) => !!x.about && (t.whole.some(w => x.about.indexOf(w.trim()) >= 0) || (typing && t.word.length > 4 && x.about.some(a => a.indexOf(t.word) === 0)));
   function pageHits(things, extra, typing) {
     let full = [];
     const part = things.map(() => null);
     if (!readyPages() || !things.length) return { full, part: [] };
     for (const x of P.rows) {
-      let all = true, sum = 0, inTitle = 0, low = 3;
+      let all = true, sum = 0, inTitle = 0, low = 3, about = !!x.about;
       things.forEach((t, k) => {
-        const a = fit(x.title, t), here = x.p[3] === 'Country' && t.area && t.area.lands.size < 3 && t.area.lands.has(x.p[0]), b = here ? 3 : fit(x.other, t);   // here: Queensland is in Australia
+        const a = fit(x.title, t), here = x.p[3] === 'Country' && t.area && t.area.lands.size < 3 && t.area.lands.has(x.p[0]), b = here || isAbout(x, t, typing) ? 3 : x.about ? 0 : fit(x.other, t);   // here: Queensland is in Australia
         const v = Math.max(a > 1 ? a : 0, b === 3 ? 1.6 : b === 2 ? 1 : 0);
         if (a > 1) inTitle += t.word.split(' ').length;
         if (!v) all = false;
+        if (b !== 3) about = false;
         sum += v; low = Math.min(low, Math.max(a, b));
         if (a === 3 && things.length > 1 && t.word.length > 2 && x.p[3] !== 'Guide' && !(P.names.has(x.title.trim()) && x.title.indexOf(' ' + t.word) > 0)) {   // "bay" alone is not Mobile Bay
           const s = 1 / x.words + (WEIGHT[x.p[3]] || 0) + Math.log10(1 + x.p[2]) * 0.2;
           if (!part[k] || s > part[k].s) part[k] = { s, x };
         }
       });
-      if (all) full.push({ low, s: sum / things.length + 1.5 * Math.min(1, inTitle / x.words) + (WEIGHT[x.p[3]] || 0) + Math.log10(1 + x.p[2]) * 0.2 + (extra || []).filter(w => x.title.indexOf(' ' + w + ' ') >= 0).length, x });
+      if (all) full.push({ low, s: sum / things.length + 1.5 * Math.min(1, inTitle / x.words) + (WEIGHT[x.p[3]] || 0) + Math.log10(1 + x.p[2]) * 0.2 + (about ? (x.p[3] === 'Guide' ? 3 : 2) : 0) + (extra || []).filter(w => x.title.indexOf(' ' + w + ' ') >= 0).length, x });
     }
     // Here too: the start of a word only counts while there is no whole one, or while somebody is still typing.
     if (!typing && full.some(f => f.low === 3)) full = full.filter(f => f.low === 3);
     const whole = full.sort((a, b) => b.s - a.s).map(f => f.x);
     return { full: whole, part: part.filter((p, i) => p && whole.indexOf(p.x) < 0 && part.findIndex(q => q && q.x === p.x) === i).map(p => p.x) };
   }
+  // The pages for a question, as rows of places.js. fits = how many of them fit the whole question, or its town: the others are only a help.
   function pages(question, max, typing) {
     // Little words like "tonight" are not needed for a page to fit, but they do say which one of two is meant.
-    const things = askedFor(question), hits = pageHits(things, plain(question).split(' ').filter(w => EMPTY.has(w) && w.length > 4), typing), out = hits.full.concat(hits.part);
+    const things = askedFor(question), little = plain(question).split(' ').filter(w => EMPTY.has(w) && w.length > 4), hits = pageHits(things, little, typing), typed = typing ? plain(question) : '';
+    let fits = hits.full.length;
+    const story = !P || fits || typed.length < 5 ? [] : P.rows.filter(x => x.about && x.about.some(a => a.indexOf(typed) === 0));   // "christmas lig"
+    const out = story.concat(hits.full.concat(hits.part).filter(x => story.indexOf(x) < 0));
+    fits += story.length;
     const place = P && townIn(things), page = (type, name) => P.rows.find(x => x.p[3] === type && x.p[0] === name && out.indexOf(x) < 0);
     if (place) {
       // "nyc" is the page of New York, the city. "Lisbon" has no page of its own, but Portugal has.
-      const own = page('Place', place.town.name), home = page('Country', place.town.country);
+      const own = place.pages.map(n => page('Place', n) || page('Region', n)).find(Boolean), home = page('Country', place.town.country);
       if (own) out.unshift(own);
       if (home && out.length < 3) out.push(home);
+      fits++;
     }
-    return out.slice(0, max).map(x => x.p);
+    // "times square new year": what was asked besides the place can be what a guide is about.
+    const what = (place ? place.rest : things).filter(t => !t.name);
+    if (what.length && (place || what.length < things.length)) {
+      const more = pageHits(what, little, typing).full.filter(x => out.indexOf(x) < 0 && what.every(t => isAbout(x, t, typing)));
+      out.unshift(...more); fits += more.length;
+    }
+    return Object.assign(out.slice(0, max).map(x => x.p), { fits });
   }
 
   // Where the sun is overhead right now (NOAA's short formula, good to a fraction of a degree). The same sums as globe.js.
@@ -466,7 +549,7 @@
     return day;
   }
 
-  const W = window.WTCFind = { plain, askedFor, find, top, pages, near, daylight, towns: readyTowns, inArea: n => (readyCams() && readyTowns() && T.areas.get(n) ? inArea(T.areas.get(n)) : null) };
+  const W = window.WTCFind = { plain, askedFor, find, top, ordered, pages, near, daylight, towns: readyTowns, inArea: n => (readyCams() && readyTowns() && T.areas.get(n) ? inArea(T.areas.get(n)) : null) };
   if (!window.document) return;   // the tests in Node stop here
 
   // ------------------------------------------------------------------ Part 3: loading
@@ -559,34 +642,37 @@
     const startLine = p => line(p[1], 'fd-page fd-start', `<span class="fd-ic">${ICONS[p[2]]}</span><span class="fd-txt"><b>${p[0]}</b> <i>${p[3]}</i></span>`);
     const camLine = (i, km) => {
       const r = A().cams[i], s = stateOf(r);
-      return line('/cam/' + r[0], 'fd-cam' + (km == null ? '' : ' fd-near'), `<span class="fd-pic"><img src="${esc(picture(r))}"${byDay(r)} alt="" width="96" height="54"></span><span class="fd-txt"><b>${esc(tidy(r[1]))}</b><i><em class="${s[0]}">${s[1]}</em> ${esc(placeOf(r) || kindOf(r))}${km == null ? '' : ', ' + distance(km)}</i></span>`);
+      return line('/cam/' + r[0], 'fd-cam' + (km == null ? '' : ' fd-near'), `<span class="fd-pic"><img src="${esc(picture(r))}"${byDay(r)} alt="" width="96" height="54"></span><span class="fd-txt"><b>${esc(tidy(r[1]))}</b><i><em class="${s[0]}">${s[1]}</em> ${esc(placeOf(r) || kindOf(r))}${km == null ? '' : ', ' + distance(km)}</i>${ownPage(r) ? '<i>Picture on foto-webcam.eu</i>' : ''}</span>`);
     };
     const title = t => { const e = el('p', 'fd-t'); e.textContent = t; e.setAttribute('role', 'presentation'); return e; };
 
     // What to show for what is in the field now.
     function draw() {
-      const q = input.value.trim(), out = [];
+      const q = input.value.trim(), out = [], found = plain(q) ? find(q, true) : null;
       let told = '';
       const group = (t, lines) => { if (lines.length) out.push(title(t), ...lines); };
-      if (!plain(q)) {   // nothing typed yet, or only signs
+      if (!plain(q) || (found && !found.all.n && plain(q).split(' ').every(w => EMPTY.has(w)))) {   // nothing typed yet, only signs, or only a word like "webcam"
         out.push(title('Good places to start'), ...START.map(startLine));
       } else {
-        const found = find(q, true), asked = found && (found.fixed || found.asked) || q, pg = pages(found && found.fixed || q, 6, true);
-        if (found && found.fixed && !found.missing) out.push(title(`Nothing for “${q}”. Did you mean “${found.fixed}”?`));
-        group('Places', pg.map(pageLine));
+        const said = found && found.fixed || q, asked = found && found.asked || said, pg = pages(found && found.begun || said, 6, true);
+        // What is really called that, then what is close to it, then (for the name of a place) one or two that only look like it.
+        const best = found ? top(found, 8) : [], may = found ? found.alike.slice(0, best.length < 6 ? 2 : 8 - best.length) : [], by = found ? found.near.slice(0, 8 - best.length - may.length) : [], n = best.length + by.length + may.length;
+        if (found && found.fixed && !found.missing && found.only < 0) out.push(title(`Nothing for “${q}”. Did you mean “${found.fixed}”?`));
+        const none = found && !n && !pg.fits;   // nothing has all of it: that comes first, and what may help after it
+        if (none) out.push(title(`Nothing found for “${q}”.${pg.length || found.guess ? '' : ' Check the spelling, or start here:'}`));
+        if (none && found.guess) out.push(line(browse(found.guess), 'fd-all', `<span class="fd-ic">${ICONS.see}</span><span class="fd-txt"><b>Did you mean “${esc(found.guess)}”?</b></span>`));
+        group(none ? 'These pages may help' : pg.length && STORY.test(pg[0][3]) ? 'Pages' : 'Places', pg.map(pageLine));
         if (found) {
-          // What is really called that, then what is close to it, then (for the name of a place) one or two that only look like it.
-          const best = top(found, 8), may = found.alike.slice(0, best.length < 6 ? 2 : 8 - best.length), by = found.near.slice(0, 8 - best.length - may.length);
           const says = found.missing || (by.length && !best.length) ? nothingHere(asked, found).join('. ') : '', around = by.filter(x => isClose(found, x)), far = by.slice(around.length), row = x => camLine(x[0], x[1]);
           group(best.length && says || 'Cams', best.map(i => camLine(i)));
           group(best.length ? closeTo(found) : says, around.map(row));
           group(around.length ? 'Further away' : says, far.map(row));
           group(best.length + by.length ? 'These may fit too' : `Nothing is called “${asked}”, but these may fit`, may.map(i => camLine(i)));
-          const all = found.main.length + found.more.length, left = best.length ? all > best.length + may.length : all + found.near.length > by.length + may.length;
-          if (left) out.push(line(browse(asked), 'fd-all', `<span class="fd-ic">${ICONS.see}</span><span class="fd-txt"><b>See all ${best.length ? many(all, 'cam') + ' ' : ''}for “${esc(asked)}”</b></span>`));
-          const n = best.length + by.length + may.length;
-          if (!n && !pg.length) out.push(title(`Nothing found for “${q}”. Check the spelling, or start here:`), ...START.map(startLine));
-          told = [pg.length && many(pg.length, 'place'), n && many(n, 'cam')].filter(Boolean).join(' and ') || 'Nothing found';
+          // The number is the one in the heading of the browse page: the cams that really fit and are not resting. What only may fit comes under them there, without a number.
+          const all = found.main.filter(i => !(A().cams[i][10] & 1)).length, left = found.main.length + found.more.length + (best.length ? 0 : found.near.length) > n;
+          if (left) out.push(line(browse(asked), 'fd-all', `<span class="fd-ic">${ICONS.see}</span><span class="fd-txt"><b>${all > best.length ? `See all ${many(all, 'cam')}` : 'See more'} for “${esc(asked)}”</b></span>`));
+          if (none && !pg.length && !found.guess) out.push(...START.map(startLine));
+          told = (none ? 'Nothing found. ' : '') + [pg.length && many(pg.length, 'page'), n && many(n, 'cam')].filter(Boolean).join(' and ');
         } else if (failed) {
           const p = title('The list of cams did not arrive. '), b = el('button', 'fd-again', 'Try again');
           b.type = 'button'; b.onclick = () => { failed = false; fetch(); input.focus(); }; p.appendChild(b); out.push(p); told = p.textContent;
@@ -655,16 +741,18 @@
     return { show, hide, draw, isOpen: () => open };
   }
   // "the Lake District", "the Isle of Skye", but just "Lisbon".
+  // The name of a sight has its "the" with it already (the Eiffel Tower).
+  const called = t => (t.sight ? t.name : the(t.name));
   const the = name => (/(District|Coast|Islands|Mountains|Lakes|Canal|Canyon|Riviera|Keys|Banks|Tatras|Dolomites|Seychelles|Galapagos|Serengeti|Causeway)$|^(Isle of|Cliffs of|Costa|Great Wall)\b/.test(name) ? 'the ' : '') + name;
-  const closeTo = found => found.town ? 'Close to ' + the(found.town.name) : '';
+  const closeTo = found => found.town ? 'Close to ' + called(found.town) : '';
   const isClose = (found, x) => x[1] <= Math.max(60, found.town.reach);   // km: what is still called close to a town
   // What to say when nothing has the name of the town that somebody asked for, or when we only have the town: [title, the line under it].
   // We never say that there is no cam, or that these are the closest of all: the spot of some of our cams is not known.
   function nothingHere(q, found) {
-    const t = found.town, name = the(t.name), close = found.near.length && found.near[0][1] <= (t.reach || 15), map = 'These are the closest ones on our map.';
+    const t = found.town, name = called(t), close = found.near.length && found.near[0][1] <= (t.reach || 15), map = 'These are the closest ones on our map.';
     if (found.missing) return [`Nothing for “${found.missing}” near ${name}`, found.main.length ? `These are our cams for “${found.asked}”.` : close ? `These cams are close to ${name}.` : `These are the cams closest to ${name} on our map.`];
-    if (close) return [`Cams ${found.rest ? `for “${found.rest}” ` : ''}${t.reach ? 'in and around' : 'close to'} ${name}`, 'The closest ones come first.'];
-    return ['We have not found a cam for ' + (plain(q) === plain(t.name) ? name : `“${q}”`) + ' yet', map];
+    if (close && (found.rest || !(t.sight || found.pointed))) return [`Cams ${found.rest ? `for “${found.rest}” ` : ''}${t.reach ? 'in and around' : 'close to'} ${name}`, 'The closest ones come first.'];
+    return ['We have not found a cam for ' + (t.sight && !found.rest || plain(q) === plain(t.name) ? name : `“${q}”`) + ' yet', map];
   }
   // Pictures that do not come. YouTube answers with a small grey one when a video has none, and says "fine", so its size gives it away.
   function pictures(where, missing) {

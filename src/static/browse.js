@@ -97,14 +97,16 @@
   function work(s) {
     const found = s.q ? F.find(s.q) : null, out = [], fits = i => passes(A.cams[i], s);
     const main = about(s, found).filter(fits);
-    const parts = ordered(main, s).filter(p => p[1].length), titled = parts.length > 1 && main.length > 16;
+    // Santa Claus Village comes before every other Santa, and an eruption before all quiet volcanoes, also when it is dark there.
+    const first = found && !s.sort ? main.filter(i => found.all.first.includes(i)) : [], others = first.length ? main.filter(i => !first.includes(i)) : main;
+    const parts = [['', first]].concat(ordered(F.ordered(found, others), s)).filter(p => p[1].length), titled = parts.length > 1 && main.length > 16;
     // The first title would only repeat what the page already says, so it is left out unless it says something new.
     parts.forEach(([title, rows], k) => { if (titled && title && (k || s.sort === 'new')) out.push({ title }); rows.forEach(i => out.push({ i })); });
     const near = found ? found.near.filter(x => fits(x[0])).slice(0, 96) : [], close = near.filter(x => F.isClose(found, x)), also = found ? found.more.filter(fits) : [];
     const put = (title, rows) => { if (title && rows.length) out.push({ title }); rows.forEach(x => out.push({ i: x[0], km: x[1] })); };
     put(found && found.main.length ? F.closeTo(found) : '', close);   // for a town without cams of its own the heading of the page says it
     put(close.length ? 'Further away' : '', near.slice(close.length));
-    if (also.length) { if (main.length || near.length) out.push({ title: 'These may fit too' }); ordered(also, s).forEach(p => p[1].forEach(i => out.push({ i }))); }
+    if (also.length) { if (main.length || near.length) out.push({ title: 'These may fit too' }); ordered(F.ordered(found, also), s).forEach(p => p[1].forEach(i => out.push({ i }))); }
     return { n: main.length, up: awake(main), near, also: also.length, items: out, found };
   }
 
@@ -118,10 +120,19 @@
   // Two pages can have one name (New York is a state and a city, Georgia a country and a state): then it says which is which.
   const pageLink = (p, i, all) => `<a class="br-link" href="${F.esc(p[1])}">${F.esc(F.tidy(p[0]))}${all.some(q => q !== p && q[0] === p[0]) ? ' (' + F.typeOf(p).replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase()) + ')' : ''}${p[2] ? ` <span>${F.many(p[2], 'cam')}</span>` : ''}</a>`;
 
+  // Black pictures look like something broken. When it is night at all the places that were found, that is said above them, with a way to cams of that kind in daylight.
+  function night(w) {
+    const rows = w.items.filter(x => !x.title).slice(0, w.n || w.near.length).map(x => A.cams[x.i]).filter(r => !(r[10] & 1));
+    if (!rows.length || rows.some(r => light(r) === true)) return '';
+    const kind = Object.keys(KIND).find(k => rows.filter(r => r[3] >= 0 && A.cats[r[3]][0] === k).length * 2 > rows.length) || '', said = kind && (SAID[kind] || kind) + ' ';
+    return `It is dark there now${rows.every(r => light(r) === false) ? '' : ', or we cannot tell'}. <a class="br-link" href="/browse?${kind && 'kind=' + kind + '&amp;'}day=1">See ${said}cams in daylight now</a>`;
+  }
+
   // Heading, messages, filters and counts for the result w.
   function words(w) {
     const f = w.found, said = f && f.fixed || S.q, pg = S.q ? F.pages(said, 5) : [], any = w.items.length, lines = [], on = [S.q, S.kind, S.theme, S.country, S.area, S.show, S.day].filter(Boolean).length;
-    const filtered = on > (S.q ? 1 : 0), town = f && f.town && (f.missing || w.near.length) ? F.nothingHere(said, f) : null;
+    const filtered = on > (S.q ? 1 : 0), town = f && f.town && (f.missing || w.near.length) ? F.nothingHere(said, f) : null, story = !!pg.fits && !w.n && !town && !filtered;   // story: no cam, but a page that is about this ("fireworks")
+    if (f && f.only > 0) lines.push(`Only ${F.many(f.only, 'cam')} for “${F.esc(S.q)}”, so this is “${F.esc(said)}”.`); else
     if (f && f.fixed && !f.missing) lines.push(`Nothing for “${F.esc(S.q)}”, so this is “${F.esc(said)}”.`);
     if (f && f.missing) { h1.textContent = town[0]; lines.push(F.esc(filtered ? sentence(w.up || w.n, f.asked) + '.' : town[1])); }
     else if (w.n) h1.textContent = sentence(w.up || w.n, said);
@@ -130,16 +141,17 @@
       if (w.near.length && !f.main.length) lines.push('These are the closest ones that fit your filters.');
     } else if (town) { h1.textContent = town[0]; lines.push(F.esc(town[1])); }
     else {
-      h1.textContent = any ? 'Nothing is called “' + S.q + '”' : on > 1 ? 'Nothing fits all your filters' : 'Nothing found' + (S.q ? ' for “' + S.q + '”' : '');
-      if (any) lines.push('This may be what you are looking for.');
+      h1.textContent = story ? (pg.fits > 1 && pg.length > 1 ? 'These pages are' : 'This page is') + ' about “' + S.q + '”' : any ? 'Nothing is called “' + S.q + '”' : on > 1 ? 'Nothing fits all your filters' : 'Nothing found' + (S.q ? ' for “' + S.q + '”' : '');
+      if (any) lines.push(story ? 'These cams may fit too.' : 'This may be what you are looking for.');
       else if (f && f.guess) lines.push(`Did you mean <button type="button" class="br-link" data-q="${F.esc(f.guess)}">${F.esc(f.guess)}</button>?`);
       else if (S.q && !pg.length && on === 1) lines.push('Check the spelling, or try a country, a town or a kind of place, like “beach” or “Norway”.');
     }
     const unsure = S.day && !w.n ? about(S, f).filter(i => passes(A.cams[i], S, 'day') && light(A.cams[i]) === null).length : 0;
     if (unsure) lines.push(`For ${F.many(unsure, 'cam')} we cannot tell if it is light there now.`);
-    let html = lines.length ? '<p>' + lines.join(' ') + '</p>' : '';
+    if (!S.day) lines.push(night(w));
+    let html = lines.join('') ? '<p>' + lines.join(' ') + '</p>' : '';
     if (!w.n && filtered) html += without();
-    if (pg.length) html += `<p class="br-links"><span>${any ? 'See also:' : 'Try:'}</span> ${pg.map(pageLink).join(' ')}</p>`;
+    if (pg.length) html += `<p class="br-links${story ? ' br-story' : ''}">${story ? '' : `<span>${any ? 'See also:' : 'Try:'}</span> `}${(story ? pg.slice(0, pg.fits) : pg).map(pageLink).join(' ')}</p>`;
     note.innerHTML = html;
     resting.textContent = !w.n || w.up === w.n || f && f.missing ? '' : w.up ? 'and ' + (w.n - w.up).toLocaleString('en') + ' resting' : 'resting for now';
     document.title = plainPage() ? title : h1.textContent + ' | Watch This Cam';

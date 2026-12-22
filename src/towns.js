@@ -59,11 +59,11 @@ const TOWNS = [
   ['Sochi', 'RU', 43.59, 39.73], ['Vladivostok', 'RU', 43.12, 131.89], ['Kaunas', 'LT', 54.90, 23.90], ['Klaipeda', 'LT', 55.70, 21.13], ['Tartu', 'EE', 58.38, 26.72], ['Parnu', 'EE', 58.39, 24.50], ['Jurmala', 'LV', 56.97, 23.77],
   // Turkey, the Caucasus, the Middle East
   ['Izmir', 'TR', 38.42, 27.14], ['Ankara', 'TR', 39.93, 32.86], ['Antalya', 'TR', 36.90, 30.70], ['Bodrum', 'TR', 37.03, 27.43], ['Cappadocia', 'TR', 38.64, 34.83, 'goreme'], ['Tbilisi', 'GE', 41.72, 44.79],
-  ['Yerevan', 'AM', 40.18, 44.51], ['Baku', 'AZ', 40.41, 49.87], ['Jerusalem', 'IL', 31.78, 35.22, '>western wall'], ['Haifa', 'IL', 32.79, 34.99], ['Eilat', 'IL', 29.56, 34.95], ['Beirut', 'LB', 33.89, 35.50],
-  ['Amman', 'JO', 31.95, 35.93], ['Petra', 'JO', 30.33, 35.44], ['Abu Dhabi', 'AE', 24.45, 54.38], ['Doha', 'QA', 25.29, 51.53, '>qatar'], ['Mecca', 'SA', 21.42, 39.83, 'makkah'], ['Medina', 'SA', 24.47, 39.61],
+  ['Yerevan', 'AM', 40.18, 44.51], ['Baku', 'AZ', 40.41, 49.87], ['Jerusalem', 'IL', 31.78, 35.22, '>western wall|>wailing wall|>dome of the rock'], ['Haifa', 'IL', 32.79, 34.99], ['Eilat', 'IL', 29.56, 34.95], ['Beirut', 'LB', 33.89, 35.50],
+  ['Amman', 'JO', 31.95, 35.93], ['Petra', 'JO', 30.33, 35.44], ['Abu Dhabi', 'AE', 24.45, 54.38], ['Doha', 'QA', 25.29, 51.53, '>qatar'], ['Mecca', 'SA', 21.42, 39.83, 'makkah|>kaaba'], ['Medina', 'SA', 24.47, 39.61],
   ['Riyadh', 'SA', 24.71, 46.68, '>saudi arabia'], ['Jeddah', 'SA', 21.49, 39.19], ['Kuwait City', 'KW', 29.38, 47.98, '>kuwait'], ['Muscat', 'OM', 23.59, 58.41, '>oman'],
   // Africa
-  ['Cairo', 'EG', 30.04, 31.24], ['Giza', 'EG', 29.98, 31.13, '>pyramids'], ['Luxor', 'EG', 25.69, 32.64], ['Hurghada', 'EG', 27.26, 33.81], ['Sharm El Sheikh', 'EG', 27.92, 34.33], ['Marrakech', 'MA', 31.63, -7.99, 'marrakesh'],
+  ['Cairo', 'EG', 30.04, 31.24], ['Suez Canal', 'EG', 30.46, 32.35, 'suez', 80], ['Giza', 'EG', 29.98, 31.13], ['Luxor', 'EG', 25.69, 32.64], ['Hurghada', 'EG', 27.26, 33.81], ['Sharm El Sheikh', 'EG', 27.92, 34.33], ['Marrakech', 'MA', 31.63, -7.99, 'marrakesh'],
   ['Casablanca', 'MA', 33.57, -7.59], ['Agadir', 'MA', 30.42, -9.60], ['Tangier', 'MA', 35.77, -5.80], ['Tunis', 'TN', 36.81, 10.18], ['Dakar', 'SN', 14.69, -17.45, '>senegal'], ['Accra', 'GH', 5.60, -0.19, '>ghana'],
   ['Addis Ababa', 'ET', 9.03, 38.74, '>ethiopia'], ['Nairobi', 'KE', -1.29, 36.82], ['Mombasa', 'KE', -4.04, 39.67], ['Diani Beach', 'KE', -4.28, 39.59, 'diani'], ['Serengeti', 'TZ', -2.33, 34.83, '', 120],
   ['Mount Kilimanjaro', 'TZ', -3.07, 37.36, 'kilimanjaro'], ['Zanzibar', 'TZ', -6.16, 39.20], ['Victoria Falls', 'ZW', -17.92, 25.86], ['Johannesburg', 'ZA', -26.20, 28.05], ['Pretoria', 'ZA', -25.75, 28.19],
@@ -81,7 +81,7 @@ const TOWNS = [
   ['Tashkent', 'UZ', 41.30, 69.24, '>uzbekistan'], ['Samarkand', 'UZ', 39.65, 66.96], ['Nara', 'JP', 34.69, 135.80], ['Niigata', 'JP', 37.92, 139.04], ['Hakone', 'JP', 35.23, 139.02], ['Niseko', 'JP', 42.80, 140.69],
   ['Okinawa', 'JP', 26.50, 127.90, '', 60], ['Kumamoto', 'JP', 32.80, 130.71], ['Mount Aso', 'JP', 32.88, 131.10, 'aso'],
   // Australia, New Zealand, the Pacific
-  ['Brisbane', 'AU', -27.47, 153.03], ['Gold Coast', 'AU', -28.00, 153.43, 'surfers paradise'], ['Sunshine Coast', 'AU', -26.65, 153.07, '>mooloolaba', 35], ['Noosa', 'AU', -26.39, 153.09], ['Cairns', 'AU', -16.92, 145.77],
+  ['Brisbane', 'AU', -27.47, 153.03], ['Gold Coast', 'AU', -28.00, 153.43, 'surfers paradise'], ['Sunshine Coast', 'AU', -26.65, 153.07, '>mooloolaba', 35], ['Noosa', 'AU', -26.39, 153.09], ['Cairns', 'AU', -16.92, 145.77, '>great barrier reef|>barrier reef'],
   ['Byron Bay', 'AU', -28.64, 153.61], ['Bondi Beach', 'AU', -33.89, 151.27, 'bondi'], ['Wollongong', 'AU', -34.42, 150.89], ['Canberra', 'AU', -35.28, 149.13], ['Bells Beach', 'AU', -38.37, 144.28], ['Adelaide', 'AU', -34.93, 138.60],
   ['Perth', 'AU', -31.95, 115.86], ['Margaret River', 'AU', -33.95, 115.07], ['Darwin', 'AU', -12.46, 130.84], ['Hobart', 'AU', -42.88, 147.33], ['Uluru', 'AU', -25.34, 131.04, 'ayers rock'], ['Alice Springs', 'AU', -23.70, 133.88],
   ['Christchurch', 'NZ', -43.53, 172.64], ['Dunedin', 'NZ', -45.88, 170.50], ['Rotorua', 'NZ', -38.14, 176.25], ['Taupo', 'NZ', -38.69, 176.07], ['Wanaka', 'NZ', -44.70, 169.13], ['Milford Sound', 'NZ', -44.67, 167.93],
@@ -89,11 +89,11 @@ const TOWNS = [
   // The west of the USA
   ['Los Angeles', 'US', 34.05, -118.24, '>hollywood'], ['Santa Monica', 'US', 34.01, -118.50], ['Malibu', 'US', 34.03, -118.68], ['Huntington Beach', 'US', 33.66, -118.00], ['Santa Barbara', 'US', 34.42, -119.70], ['Santa Cruz', 'US', 36.97, -122.03],
   ['Sacramento', 'US', 38.58, -121.49], ['Lake Tahoe', 'US', 39.10, -120.03, 'tahoe', 35], ['Yosemite', 'US', 37.75, -119.59, '>half dome', 30], ['Big Sur', 'US', 36.27, -121.81, '', 40], ['Palm Springs', 'US', 33.83, -116.55],
-  ['Death Valley', 'US', 36.50, -117.00, '', 60], ['Joshua Tree', 'US', 33.90, -115.90, '', 40], ['Mount Shasta', 'US', 41.41, -122.19, 'shasta'], ['Seattle', 'US', 47.61, -122.33, '>space needle'], ['Portland, Oregon', 'US', 45.52, -122.68, 'portland'],
+  ['Death Valley', 'US', 36.50, -117.00, '', 60], ['Joshua Tree', 'US', 33.90, -115.90, '', 40], ['Mount Shasta', 'US', 41.41, -122.19, 'shasta'], ['Seattle', 'US', 47.61, -122.33], ['Portland, Oregon', 'US', 45.52, -122.68, 'portland'],
   ['Mount Rainier', 'US', 46.85, -121.76, 'rainier'], ['Mount St. Helens', 'US', 46.19, -122.19, 'mt st helens|st helens'], ['Mount Hood', 'US', 45.37, -121.70], ['Cannon Beach', 'US', 45.89, -123.96], ['Crater Lake', 'US', 42.94, -122.11],
   ['Denver', 'US', 39.74, -104.99], ['Aspen', 'US', 39.19, -106.82], ['Vail', 'US', 39.64, -106.37], ['Breckenridge', 'US', 39.48, -106.04], ['Salt Lake City', 'US', 40.76, -111.89], ['Park City', 'US', 40.65, -111.50], ['Moab', 'US', 38.57, -109.55],
   ['Zion National Park', 'US', 37.20, -112.99, 'zion'], ['Grand Canyon', 'US', 36.06, -112.11, '', 45], ['Phoenix', 'US', 33.45, -112.07], ['Sedona', 'US', 34.87, -111.76], ['Tucson', 'US', 32.22, -110.97], ['Flagstaff', 'US', 35.20, -111.65],
-  ['Albuquerque', 'US', 35.08, -106.65], ['Santa Fe', 'US', 35.69, -105.94], ['Yellowstone', 'US', 44.55, -110.60, '>old faithful', 65], ['Glacier National Park', 'US', 48.70, -113.72, '', 45], ['Big Sky', 'US', 45.28, -111.40], ['Reno', 'US', 39.53, -119.81],
+  ['Albuquerque', 'US', 35.08, -106.65], ['Santa Fe', 'US', 35.69, -105.94], ['Yellowstone', 'US', 44.55, -110.60, '', 65], ['Glacier National Park', 'US', 48.70, -113.72, '', 45], ['Big Sky', 'US', 45.28, -111.40], ['Reno', 'US', 39.53, -119.81],
   ['Boise', 'US', 43.62, -116.21], ['Anchorage', 'US', 61.22, -149.90], ['Juneau', 'US', 58.30, -134.42], ['Fairbanks', 'US', 64.84, -147.72], ['Brooks Falls', 'US', 58.55, -155.79, '>katmai'], ['Denali', 'US', 63.07, -151.01, 'mount mckinley'],
   ['Ketchikan', 'US', 55.34, -131.65], ['Waikiki', 'US', 21.28, -157.83], ['Oahu', 'US', 21.46, -157.98, '', 40], ['Kauai', 'US', 22.05, -159.50, '', 40],
   // The middle and the east of the USA
@@ -102,7 +102,7 @@ const TOWNS = [
   ['Cincinnati', 'US', 39.10, -84.51], ['Columbus', 'US', 39.96, -83.00], ['Indianapolis', 'US', 39.77, -86.16], ['Pittsburgh', 'US', 40.44, -80.00], ['Philadelphia', 'US', 39.95, -75.17], ['Baltimore', 'US', 39.29, -76.61],
   ['Washington, DC', 'US', 38.91, -77.04, 'washington dc|>white house'], ['Buffalo', 'US', 42.89, -78.88], ['Lake Placid', 'US', 44.28, -73.98], ['Burlington', 'US', 44.48, -73.21], ['Stowe', 'US', 44.47, -72.69],
   ['Mount Washington', 'US', 44.27, -71.30], ['Nantucket', 'US', 41.28, -70.10], ['Virginia Beach', 'US', 36.85, -75.98], ['Charlotte', 'US', 35.23, -80.84], ['Asheville', 'US', 35.60, -82.55], ['Smoky Mountains', 'US', 35.61, -83.49, 'great smoky mountains|>gatlinburg', 40],
-  ['Atlanta', 'US', 33.75, -84.39], ['Savannah', 'US', 32.08, -81.09], ['Charleston', 'US', 32.78, -79.93], ['Hilton Head', 'US', 32.16, -80.75], ['Jacksonville', 'US', 30.33, -81.66], ['Orlando', 'US', 28.54, -81.38, '>disney world'], ['Tampa', 'US', 27.95, -82.46],
+  ['Atlanta', 'US', 33.75, -84.39], ['Savannah', 'US', 32.08, -81.09], ['Charleston', 'US', 32.78, -79.93], ['Hilton Head', 'US', 32.16, -80.75], ['Jacksonville', 'US', 30.33, -81.66], ['Orlando', 'US', 28.54, -81.38], ['Tampa', 'US', 27.95, -82.46],
   ['West Palm Beach', 'US', 26.71, -80.05], ['Siesta Key', 'US', 27.27, -82.55], ['Cocoa Beach', 'US', 28.32, -80.61], ['Mackinac Island', 'US', 45.85, -84.62, 'mackinac|>mackinac bridge'], ['Traverse City', 'US', 44.76, -85.62],
   // Canada, Mexico, Middle and South America, the Caribbean
   ['Montreal', 'CA', 45.50, -73.57], ['Quebec City', 'CA', 46.81, -71.21], ['Ottawa', 'CA', 45.42, -75.70], ['Halifax', 'CA', 44.65, -63.58], ['Banff', 'CA', 51.18, -115.57], ['Lake Louise', 'CA', 51.42, -116.18], ['Jasper', 'CA', 52.87, -118.08],
@@ -116,6 +116,51 @@ const TOWNS = [
   ['La Paz', 'BO', -16.50, -68.15, '>bolivia'], ['Santiago', 'CL', -33.45, -70.67, 'santiago de chile'], ['Valparaiso', 'CL', -33.05, -71.62], ['Torres del Paine', 'CL', -50.94, -73.41], ['Buenos Aires', 'AR', -34.60, -58.38], ['Ushuaia', 'AR', -54.80, -68.30],
   ['Bariloche', 'AR', -41.13, -71.31], ['Mendoza', 'AR', -32.89, -68.84], ['Iguazu Falls', 'AR', -25.69, -54.44, 'iguacu|iguassu|iguazu'], ['Montevideo', 'UY', -34.90, -56.16, '>uruguay'], ['Sao Paulo', 'BR', -23.55, -46.63], ['Florianopolis', 'BR', -27.60, -48.55],
   ['Salvador', 'BR', -12.97, -38.50], ['Brasilia', 'BR', -15.79, -47.88], ['Copacabana', 'BR', -22.97, -43.18, '>ipanema'],
+];
+
+// Famous sights that people ask for by name. Most of them have no cam, and then the search says so and shows the closest ones: "We have not found a cam for Big Ben yet".
+// Without this list it only looked at the letters: Big Ben was Big Bend in Texas, and Central Park a park in Calgary.
+// A cam that has the name of the sight in its own name, or in the sentence about what you can see there, still comes first.
+// [name the way it is said inside a sentence, country, latitude, longitude, other names (as above), the town page that goes with it, km around it (as above)]
+const SIGHTS = [
+  // London and the rest of Britain
+  ['Big Ben', 'GB', 51.501, -0.125, 'houses of parliament|palace of westminster', 'London'], ['Buckingham Palace', 'GB', 51.501, -0.142, '', 'London'], ['Westminster Abbey', 'GB', 51.499, -0.127, '', 'London'],
+  ['Downing Street', 'GB', 51.503, -0.128, '10 downing street', 'London'], ['the London Eye', 'GB', 51.503, -0.120, '', 'London'], ['the Tower of London', 'GB', 51.508, -0.076, 'tower bridge', 'London'], ['the Shard', 'GB', 51.505, -0.087, '', 'London'],
+  ["St Paul's Cathedral", 'GB', 51.514, -0.098, '', 'London'], ['Covent Garden', 'GB', 51.512, -0.123, '', 'London'], ['Oxford Street', 'GB', 51.515, -0.142, '', 'London'], ['Abbey Road', 'GB', 51.532, -0.178, 'abbey road crossing', 'London'],
+  ['Wembley Stadium', 'GB', 51.556, -0.280, 'wembley', 'London'], ['Heathrow Airport', 'GB', 51.470, -0.454, 'heathrow|london heathrow|lhr', 'London'], ['Gatwick Airport', 'GB', 51.154, -0.182, 'gatwick|london gatwick', 'London'],
+  ['Windsor Castle', 'GB', 51.484, -0.604, ''], ['Stonehenge', 'GB', 51.179, -1.826, 'stone henge'], ['the White Cliffs of Dover', 'GB', 51.131, 1.359, 'cliffs of dover|>dover'],
+  ['Edinburgh Castle', 'GB', 55.949, -3.200, '', 'Edinburgh'], ['Ben Nevis', 'GB', 56.797, -5.004, '', 'Fort William'],
+  // France, Spain, Italy, Germany, the north
+  ['the Eiffel Tower', 'FR', 48.858, 2.294, 'tour eiffel', 'Paris'], ['Notre-Dame', 'FR', 48.853, 2.350, 'notre dame de paris|notre dame cathedral', 'Paris'], ['the Arc de Triomphe', 'FR', 48.874, 2.295, 'arc du triomphe', 'Paris'],
+  ['the Louvre', 'FR', 48.861, 2.338, 'louvre museum|louvre pyramid', 'Paris'], ['the Champs-Élysées', 'FR', 48.870, 2.308, '', 'Paris'], ['the Moulin Rouge', 'FR', 48.884, 2.332, '', 'Paris'],
+  ['Versailles', 'FR', 48.805, 2.120, 'palace of versailles', 'Paris'], ['Disneyland Paris', 'FR', 48.872, 2.776, 'euro disney|disney paris', 'Paris'],
+  ['the Sagrada Familia', 'ES', 41.404, 2.174, 'la sagrada familia', 'Barcelona'], ['La Rambla', 'ES', 41.381, 2.173, 'las ramblas|ramblas', 'Barcelona'], ['Park Güell', 'ES', 41.414, 2.153, 'parc guell', 'Barcelona'],
+  ['Camp Nou', 'ES', 41.381, 2.123, 'nou camp', 'Barcelona'], ['the Alhambra', 'ES', 37.176, -3.588, 'alhambra palace'],
+  ['the Trevi Fountain', 'IT', 41.901, 12.483, 'fontana di trevi', 'Rome'], ['the Spanish Steps', 'IT', 41.906, 12.483, '', 'Rome'], ['the Pantheon', 'IT', 41.899, 12.477, '', 'Rome'],
+  ['the Leaning Tower of Pisa', 'IT', 43.723, 10.397, 'leaning tower|tower of pisa'], ["St Mark's Square", 'IT', 45.434, 12.339, 'piazza san marco', 'Venice'],
+  ['the Brandenburg Gate', 'DE', 52.516, 13.378, 'brandenburger tor', 'Berlin'], ['the Berlin Wall', 'DE', 52.535, 13.390, '>east side gallery|>checkpoint charlie', 'Berlin'], ['Schiphol Airport', 'NL', 52.310, 4.768, 'schiphol|amsterdam airport', 'Amsterdam'],
+  ['the Little Mermaid', 'DK', 55.693, 12.599], ['the Blue Lagoon', 'IS', 63.880, -22.449, '', 'Reykjavik'],
+  // Greece, Turkey, Egypt, the Middle East, Russia
+  ['the Acropolis', 'GR', 37.972, 23.726, 'parthenon|acropolis of athens', 'Athens'], ['Hagia Sophia', 'TR', 41.009, 28.980, 'ayasofya', 'Istanbul'], ['the Blue Mosque', 'TR', 41.005, 28.977, '', 'Istanbul'],
+  ['the Pyramids of Giza', 'EG', 29.977, 31.133, 'pyramids|giza pyramids|egyptian pyramids|great pyramid|great pyramids|>sphinx|>great sphinx'], ['the Dead Sea', 'JO', 31.50, 35.48, '', '', 35],
+  ['the Burj Khalifa', 'AE', 25.197, 55.274, '', 'Dubai'], ['Palm Jumeirah', 'AE', 25.112, 55.139, '', 'Dubai'], ['Red Square', 'RU', 55.754, 37.620, '>kremlin'],
+  // Asia and the Pacific
+  ['the Golden Temple', 'IN', 31.620, 74.877], ['the Forbidden City', 'CN', 39.916, 116.397, '>tiananmen square|>tiananmen'], ['Marina Bay Sands', 'SG', 1.283, 103.861, '>marina bay|>gardens by the bay', 'Singapore'],
+  ['the Petronas Towers', 'MY', 3.158, 101.712, 'petronas twin towers|petronas'], ['Borobudur', 'ID', -7.608, 110.204], ['Mount Bromo', 'ID', -7.942, 112.953, 'bromo'],
+  ['the Sydney Opera House', 'AU', -33.857, 151.215, '', 'Sydney'], ['the Twelve Apostles', 'AU', -38.662, 143.105, '12 apostles'], ['Hobbiton', 'NZ', -37.872, 175.683],
+  // New York and the east of the USA
+  ['the Statue of Liberty', 'US', 40.689, -74.045, 'lady liberty|>liberty island|>ellis island', 'New York'], ['Central Park', 'US', 40.783, -73.965, '', 'New York'], ['the Empire State Building', 'US', 40.748, -73.986, 'empire state', 'New York'],
+  ['Wall Street', 'US', 40.706, -74.009, '', 'New York'], ['Rockefeller Center', 'US', 40.759, -73.979, 'rockefeller|rockefeller plaza', 'New York'], ['Grand Central Terminal', 'US', 40.753, -73.977, 'grand central|grand central station', 'New York'],
+  ['One World Trade Center', 'US', 40.713, -74.013, 'world trade center|freedom tower|>ground zero', 'New York'], ['JFK Airport', 'US', 40.641, -73.778, 'jfk|kennedy airport|john f kennedy airport', 'New York'],
+  ['the US Capitol', 'US', 38.890, -77.009, 'united states capitol'], ['the Lincoln Memorial', 'US', 38.889, -77.050], ['the Pentagon', 'US', 38.872, -77.056], ['Disney World', 'US', 28.385, -81.564, 'walt disney world|magic kingdom'],
+  // The middle and the west of the USA
+  ["O'Hare Airport", 'US', 41.974, -87.907, 'ohare|chicago ohare', 'Chicago'], ['the Willis Tower', 'US', 41.879, -87.636, 'sears tower', 'Chicago'], ['the Gateway Arch', 'US', 38.625, -90.185, 'st louis arch'],
+  ['Mount Rushmore', 'US', 43.879, -103.459, 'rushmore'], ['Old Faithful', 'US', 44.460, -110.828, 'old faithful geyser', 'Yellowstone'], ['Grand Prismatic Spring', 'US', 44.525, -110.838, 'grand prismatic', 'Yellowstone'],
+  ['Antelope Canyon', 'US', 36.862, -111.374, '', 'Lake Powell and Lees Ferry'], ['Horseshoe Bend', 'US', 36.879, -111.510, '', 'Lake Powell and Lees Ferry'], ['the Hoover Dam', 'US', 36.016, -114.738, '', 'Las Vegas'], ['Area 51', 'US', 37.235, -115.811, '', 'Las Vegas'],
+  ['the Space Needle', 'US', 47.620, -122.349, '', 'Seattle'], ['Alcatraz', 'US', 37.827, -122.423, 'alcatraz island', 'San Francisco'], ['the Hollywood Sign', 'US', 34.134, -118.322, '', 'Los Angeles'], ['Disneyland', 'US', 33.812, -117.919, 'disneyland california', 'Los Angeles'],
+  // Mexico and South America
+  ['Chichen Itza', 'MX', 20.684, -88.568, 'chichen'], ['Christ the Redeemer', 'BR', -22.952, -43.210, 'christ redeemer|cristo redentor', 'Rio de Janeiro'], ['the Nazca Lines', 'PE', -14.739, -75.130, 'nazca'],
+  ['Salar de Uyuni', 'BO', -20.13, -67.49, 'uyuni|uyuni salt flats', '', 60],
 ];
 
 // Parts of a country. A cam counts as being there when its country fits and its spot is inside the shape:
@@ -155,4 +200,4 @@ const PARTS = [
   ['The Caribbean', 'west indies', 'CB BL SX VI VG DO AG AI AW BB BQ BS CU CW DM GD GP HT JM KN KY LC MF MQ MS PR TC TT VC'], ['Oceania', 'the pacific|south pacific', 'AU NZ CK FJ GU MP NC NU PF PG SB TO VU WS'],
 ];
 
-module.exports = { TOWNS, AREAS, PARTS };
+module.exports = { TOWNS, SIGHTS, AREAS, PARTS };
