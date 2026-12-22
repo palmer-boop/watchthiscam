@@ -81,6 +81,10 @@ const isPhoto = c => c.type === 'image' && !c.isMjpeg;
 // Networks we show under an open licence or with their operator's permission (research/networks.json): the credit line each one asks for.
 const NETS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'networks.json'))); } catch (e) { return {}; } })();
 const netOf = c => (c.net && NETS[c.net]) || null;
+// Every foto-webcam.eu cam plays in that network's own player (its rules ask for that, or for the picture to open their page when clicked).
+for (const c of cams) { const m = c.type === 'image' && (c.imageUrl || '').match(/foto-webcam\.eu\/webcam\/([^/]+)\//); if (!m) continue;
+  Object.assign(c, { net: 'foto-webcam', thumbUrl: `https://www.foto-webcam.eu/webcam/${m[1]}/current/400.jpg`, playerUrl: `https://www.foto-webcam.eu/webcam/${m[1]}/?frame=1`, source: `https://www.foto-webcam.eu/webcam/${m[1]}/` }); }
+const isFW = c => c.net === 'foto-webcam' && !!c.playerUrl;
 // The picture on a card: the small one when the operator publishes one.
 const thumb = c => c.type === 'image' ? c.thumbUrl || c.imageUrl : isPlayer(c) ? (c.thumbUrl || '/live.svg') : `https://i.ytimg.com/vi/${c.videoId}/mqdefault.jpg`;
 const bigThumb = c => isYT(c) ? `https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg` : c.type === 'image' ? c.imageUrl : thumb(c);
@@ -122,6 +126,9 @@ function playerInner(c) {
 <iframe id="netframe" src="${esc(c.embedUrl)}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)}"></iframe>`;
   if (c.type !== 'image') return `<span class="pill"><span class="dot"></span>LIVE</span>
 <iframe id="ytframe" src="${embed(c)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)}"></iframe>`;
+  if (isFW(c)) return `<iframe class="fwframe" src="${esc(c.playerUrl)}" scrolling="no" allowfullscreen title="${esc(c.name)}"></iframe>`;
+  // Six cameras in a ring on an ocean buoy, sent as one very wide picture: shown as a view you can drag round (src/static/cam.js).
+  if (c.strip) return `<span class="pill snap"><span class="dot"></span>PHOTO</span><div class="look" id="look" tabindex="0" role="img" aria-label="${esc(c.name)}: a wide view all the way round. Drag it, or use the left and right arrow keys, to look around."><img id="camimg" draggable="false" src="${esc(c.imageUrl)}" alt="" data-refresh="${c.refreshSeconds || 600}"></div>`;
   const wid = windyId(c);
   if (wid) return `<iframe class="windyplayer" src="https://webcams.windy.com/webcams/public/embed/player/${wid}/day" allow="autoplay; fullscreen" allowfullscreen title="${esc(c.name)}"></iframe>`;
   const live = c.isMjpeg;
@@ -475,12 +482,20 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
 const BULK = ['cam', 'embed', 'wc'], PUT = new Set(), SIGS = {}, SAMPLE = +process.env.WTC_SAMPLE || 0;
 const pageSig = require('./research/pagesig.js');
 const cleanLinksIn = s => s.replace(/(["'`=])(\/(?!\/)[^"'`\s<>?#]*)\.html(?=["'`\s<>?#\\])/g, '$1$2').replace(/(["'`])\.html(?=["'`>\s#?\\])/g, '$1');
+// Lists that show pictures from a network with a credit line (research/networks.json) end with that credit, whatever kind of page it is.
+const netCredits = html => { const l = Object.values(NETS).filter(N => new RegExp('<img[^>]+src="https?://[^"]*' + N.host.replace(/\./g, '\\.')).test(html)); return l.length && !html.includes('class="netcredit"') ? html.replace(/<\/main>(?![\s\S]*<\/main>)/, () => `<p class="netcredit">Some pictures on this page come from ${l.map(N => `<a href="${esc(N.home)}" target="_blank" rel="noopener">${esc(N.name)}</a>`).join(', ')}.</p>\n</main>`) : html; };
 function put(rel, text) {
-  const html = /\.html$/.test(rel), t = html ? cleanLinksIn(text) : text, f = path.join(DIST, rel);
+  const html = /\.html$/.test(rel), t = html ? cleanLinksIn(/^cam\//.test(rel) ? netCredits(text) : text) : text, f = path.join(DIST, rel);
   PUT.add(rel); if (/^cam\//.test(rel)) SIGS[rel] = pageSig(rel, t);
-  let was = null; try { was = fs.readFileSync(f, 'utf8'); } catch (e) {}
-  if (was !== t) fs.writeFileSync(f, t);
+  // Four helpers compare and write the files side by side (a virus scanner makes each new file slow); never more than 160 waiting, to go easy on memory.
+  while (Atomics.load(GATE, 0) > 160) Atomics.wait(GATE, 0, Atomics.load(GATE, 0), 100);
+  Atomics.add(GATE, 0, 1); WRITERS[PUT.size % WRITERS.length].postMessage([f, t]);
 }
+const GATE = new Int32Array(new SharedArrayBuffer(8));   // [files on their way, files that failed]
+const WRITERS = [1, 2, 3, 4].map(() => new (require('worker_threads').Worker)(`const { parentPort, workerData } = require('worker_threads'), fs = require('fs'), G = workerData;
+parentPort.on('message', ([f, t]) => { try { let was = null; try { was = fs.readFileSync(f, 'utf8'); } catch (e) {} if (was !== t) fs.writeFileSync(f, t); } catch (e) { Atomics.add(G, 1, 1); } Atomics.sub(G, 0, 1); Atomics.notify(G, 0); });`, { eval: true, workerData: GATE }));
+// Wait until every file is on disk (before reading one back, and at the end).
+function settle() { while (Atomics.load(GATE, 0) > 0) Atomics.wait(GATE, 0, Atomics.load(GATE, 0), 100); if (Atomics.load(GATE, 1)) throw new Error(Atomics.load(GATE, 1) + ' files could not be written'); }
 fs.mkdirSync(DIST, { recursive: true });
 for (const f of fs.readdirSync(DIST)) if (!BULK.includes(f)) fs.rmSync(path.join(DIST, f), { recursive: true, force: true });
 for (const d of BULK) fs.mkdirSync(path.join(DIST, d), { recursive: true });
@@ -506,8 +521,8 @@ fs.writeFileSync(path.join(DIST, 'manifest.webmanifest'), JSON.stringify({
     { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }],
 }, null, 1));
 fs.writeFileSync(path.join(DIST, 'sw.js'), `// Watch This Cam service worker: network-first for the app, so rebuilds show at once; cache is the offline fallback.
-var V='wtc-v4';
-var SHELL=['/','/styles.css','/browse.html','/thrills.html','/map.html','/wall.html','/favourites.html','/about.html','/cams.js','/meta.js','/ids.js','/wall.js','/cam.js','/icon.svg'];
+var V='wtc-v5';
+var SHELL=['/','/styles.css','/browse.html','/thrills.html','/map.html','/wall.html','/favourites.html','/about.html','/cam.js','/pick.js','/find.js','/icon.svg'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL).catch(function(){});}).then(function(){return self.skipWaiting();}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
 self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;if(new URL(r.url).origin!==location.origin)return;
@@ -558,7 +573,7 @@ setInterval(function(){if(photo||document.hidden)return;if(el.currentTime!==last
 el.addEventListener('click',function(){el.play().catch(function(){});});
 })();</script></body></html>`);
 // The Wall: enough per-cam info to embed many at once.
-fs.writeFileSync(path.join(DIST, 'wall.js'), 'window.WALL=' + JSON.stringify(cams.filter(awake).map(c => ({
+fs.writeFileSync(path.join(DIST, 'wall.js'), 'window.WALL=' + JSON.stringify(cams.filter(c => awake(c) && !isFW(c) && !c.strip).map(c => ({
   id: c.id, n: c.name, co: c.countryLabel, type: c.type, ...(c.mla != null ? { g: [Math.round(c.mla), Math.round(c.mln)] } : {}),
   src: c.type === 'image' ? c.imageUrl : isPlayer(c) ? c.embedUrl : `https://www.youtube-nocookie.com/embed/${c.videoId}?autoplay=1&mute=1&playsinline=1&controls=0&rel=0`,
 }))) + ';');
@@ -584,7 +599,7 @@ while (featuredSet.length < 14 && featuredSet.length < cams.length) {
   if (!featuredSet.includes(c)) featuredSet.push(c);
 }
 const featured = featuredSet[0];
-const strip = cams.slice(0, 10).map(card).join('\n');
+const strip = cams.slice(0, 8).map(card).join('\n');
 const CAT_ICON = { city: '🏙️', beach: '🏖️', surf: '🌊', harbour: '⚓', transport: '✈️', traffic: '🚦',
   wildlife: '🦉', nature: '🌲', mountain: '⛰️', ski: '🏔️', volcano: '🌋', weather: '🌤️', landmark: '🗼', bar: '🍸', space: '🛰️', other: '📷' };
 const catTiles = Object.keys(CATS).filter(k => cams.some(c => c.category === k))
@@ -646,53 +661,55 @@ const thrills = cams.filter(c => ['volcano', 'surf', 'bar'].includes(c.category)
 // Live viewer counts (YouTube only) for "Busiest right now".
 const watchers = c => { const m = (c.watching || '').match(/([\d,]+)\s*watching/i); return m ? parseInt(m[1].replace(/,/g, ''), 10) || 0 : 0; };
 const busiest = cams.filter(c => watchers(c) > 0).sort((a, b) => watchers(b) - watchers(a)).slice(0, 8);
-fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam — live cameras from around the world',
-  'Hit the button and get a random live camera from somewhere in the world. Beaches, cities, harbours, wildlife and the downright odd.', null, '/', SITE_JSONLD) + header + `
+fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam: live cameras from around the world',
+  'Thousands of free live cameras from around the world: beaches, cities, harbours, mountains, wildlife and the downright odd. Search for a place, or hit the button for a random one.', null, '/', SITE_JSONLD) + header + `
 <main class="wrap">
 <section class="hero">
 <div>
 <h1>Could someone be <em>watching</em> right now?</h1>
-<p>One button. A random live camera from somewhere in the world. A beach in Portugal, a train platform in Tokyo, an eagle's nest, a bar in Key West — you never know what you'll get.</p>
+<p>One button. A random live camera from somewhere in the world. A beach in Portugal, a train platform in Tokyo, an eagle's nest, a bar in Key West. You never know what you'll get.</p>
+<form class="findbig" action="/browse" role="search"><input data-find name="q" type="search" placeholder="Search a place or a kind of cam" aria-label="Search for a live cam" autocomplete="off"><button class="btn" type="submit">Search</button></form>
 <div class="actions">
 <a class="btn big" href="/random.html"><span class="dice">🎲</span> Surprise me</a>
-<button class="btn big ghost" id="surfstart">▶ Auto surf</button>
-<a class="btn big ghost" href="/browse.html">Browse ${cams.length} cams</a>
-<button class="btn big ghost" id="installbtn" hidden>⬇ Install app</button>
+<button class="btn big ghost" id="surfstart">Auto surf</button>
+<a class="btn big ghost" href="/map.html">Open the map</a>
+<button class="btn big ghost" id="installbtn" hidden>Install app</button>
 </div>
-<div class="stats"><div><b>${cams.filter(awake).length}</b> live cams</div><div><b>${new Set(cams.map(c=>c.countryLabel).filter(Boolean)).size}</b> countries</div><div><b>${Object.keys(CATS).filter(k=>cams.some(c=>c.category===k)).length}</b> kinds</div></div>
+<div class="stats"><div><b>${cams.filter(awake).length.toLocaleString('en')}</b> live cams</div><div><b>${new Set(cams.map(c=>c.countryLabel).filter(Boolean)).size}</b> countries</div><div><b>${Object.keys(CATS).filter(k=>cams.some(c=>c.category===k)).length}</b> kinds</div></div>
 </div>
 <a class="player hero-player" href="/cam/${featured.id}.html" id="heroLink" title="${esc(featured.name)}">
-<span class="pill"><span class="dot"></span>LIVE</span>
-<img id="heroImg" ${ONERR} src="${thumb(featured)}" alt="${esc(featured.name)}">
-<span class="hero-cap" id="heroCap">${flag(featured.country) ? flag(featured.country) + ' ' : ''}${esc(featured.name)}</span>
+<span class="pill" id="heroPill"><span class="dot"></span>LIVE</span>
+<img id="heroImg" ${ONERR} src="${bigThumb(featured)}" alt="${esc(featured.name)}">
+<span class="hero-cap" id="heroCap"><b>${esc(featured.name)}</b></span>
 </a>
 </section>
 <!--HAPPENING-->${NY_ON ? `<a class="nowstripe" id="nye" href="/wall#mode=newyear&amp;n=6&amp;zoom=60"><b>🎆 Follow midnight</b><span>New Year’s Eve live, city by city, from New Zealand to Hawaii</span><em>Watch →</em></a>
 <script>if(Date.now()>Date.UTC(2027,0,1,10,15))document.getElementById('nye').style.display='none';</script>
 ` : ''}${XMAS_ON ? `<a class="nowstripe" id="xmas" href="/guide/christmas-live-cams.html"><b>🎄 Christmas markets</b><span>Market squares, Santa’s village and the lights, live</span><em>Watch →</em></a>
 <script>(function(){var d=new Date();if(d.getMonth()===0&&d.getDate()>6)document.getElementById('xmas').style.display='none';})();</script>` : ''}
+<div class="section-head"><h2>Good to watch now <span class="muted-h">it is daytime there</span></h2><a href="/browse.html">Browse all ${cams.length.toLocaleString('en')} →</a></div>
+<div class="grid" id="goodgrid">${strip}</div>
 <a class="cotd" id="cotd" hidden href="#"></a>
+<div class="section-head" id="goldenhead" hidden><h2>Golden hour <span class="muted-h">sunrise and sunset, live right now</span></h2><a href="/live/sunset.html">Sunsets happening now →</a></div>
+<div class="grid" id="goldengrid"></div>
+<!--NEWROW-->
 <section class="globe-sec" id="globesec">
-<div class="section-head"><h2>🌍 Spin the globe <span class="muted-h">every dot is a live cam</span></h2><a href="/map.html">Flat map →</a></div>
+<div class="section-head"><h2>Spin the globe <span class="muted-h">every dot is a live cam</span></h2><a href="/map.html">Open the big map →</a></div>
 <div class="globe-box" id="globebox">
-<div id="globe" role="img" aria-label="A spinning globe with a dot for every live cam on Watch This Cam"></div>
+<div id="globe" role="img" aria-label="A spinning globe with a dot for the live cams on Watch This Cam"></div>
 <button class="btn globe-tap" id="globetap" hidden>👆 Spin it yourself</button>
 <div class="globe-card" id="globecard" hidden></div>
-<noscript><div class="globe-fallback"><a class="btn big" href="/map.html">🗺️ Open the world map</a></div></noscript>
+<noscript><div class="globe-fallback"><a class="btn big" href="/map.html">Open the world map</a></div></noscript>
 </div>
 <p class="globe-help"><span class="gdot red"></span> live video &nbsp; <span class="gdot amber"></span> photo cam that refreshes. Drag to spin, zoom in, tap a dot to see that cam. The dark side is where it's night right now.</p>
 <p class="globe-credit">Earth imagery: NASA Blue Marble, Black Marble and MODIS, via NASA GIBS (ESDIS). Public domain.</p>
 </section>
-<div class="section-head" id="goldenhead" hidden><h2>🌅 Golden hour <span class="muted-h">sunrise &amp; sunset, live right now</span></h2><a href="/live/sunset.html">Sunsets happening now →</a></div>
-<div class="grid" id="goldengrid"></div>
-<div class="section-head" id="nighthead" hidden><h2>🌃 Night owl <span class="muted-h">glowing in the dark right now</span></h2></div>
+<div class="section-head" id="nighthead" hidden><h2>Night owl <span class="muted-h">lit up in the dark right now</span></h2></div>
 <div class="grid" id="nightgrid"></div>
-<div class="section-head" id="recenthead" hidden><h2>🕘 Recently watched</h2></div>
+<div class="section-head" id="recenthead" hidden><h2>Recently watched</h2></div>
 <div class="grid" id="recentgrid"></div>
-<div class="section-head"><h2>⚡ Thrills <span class="muted-h">the dramatic ones</span></h2><a href="/thrills.html">See all →</a></div>
+<div class="section-head"><h2>Thrills <span class="muted-h">the dramatic ones</span></h2><a href="/thrills.html">See all →</a></div>
 <div class="grid">${thrills.slice(0, 8).map(card).join('')}</div>
-${busiest.length >= 4 ? `<div class="section-head"><h2>🔥 Busiest right now <span class="muted-h">most people watching</span></h2></div>
-<div class="grid">${busiest.map(card).join('')}</div>` : ''}
 <div class="section-head"><h2>Browse by kind</h2></div>
 <div class="tiles">${catTiles}</div>
 <div class="section-head"><h2>Browse by place</h2><a href="/place/${countrySlug[topCountries[0]]}.html">See all →</a></div>
@@ -709,63 +726,16 @@ ${hubStates.length >= 4 ? `<div class="section-head"><h2>USA by state</h2></div>
 <a class="guidecard" href="/live/warmest.html"><b>The warmest cams in the world right now</b><span>Ranked by live temperature</span></a>
 <a class="guidecard" href="/live/coldest.html"><b>The coldest cams in the world right now</b><span>Ranked by live temperature</span></a>
 <a class="guidecard" href="/live/snowing.html"><b>Where is it snowing right now?</b><span>Live cams with snow falling</span></a>
-<a class="guidecard" href="/live/northern-lights.html"><b>Northern lights tonight</b><span>Live aurora forecast + cams in the dark</span></a>
-<a class="guidecard" href="/live/earthquakes.html"><b>Earthquakes this week</b><span>Live map + the nearest cams</span></a>
-<a class="guidecard" href="/new.html"><b>Newest cams</b><span>Just added</span></a>
+<a class="guidecard" href="/live/northern-lights.html"><b>Northern lights tonight</b><span>Live aurora forecast and cams in the dark</span></a>
+<a class="guidecard" href="/live/earthquakes.html"><b>Earthquakes this week</b><span>Live map and the nearest cams</span></a>
 </div>
 <div class="section-head"><h2>Guides</h2><a href="/guide/">See all →</a></div>
 <div class="guidegrid">
 <!--HOME_GUIDES-->
 </div>
-<div class="section-head"><h2>A few to start you off</h2><a href="/browse.html">See all →</a></div>
-<div class="grid">${strip}</div>
 </main>
-<script src="/meta.js"></script>
-<script src="/cams.js"></script>
-<script>
-(function(){
-var ss=document.getElementById('surfstart');
-function metaCard(c){return '<a class="card" href="/cam/'+c.i+'.html"><div class="thumb"><span class="pill'+(c.snap?' snap':'')+'"><span class="dot"></span>'+(c.snap?'PHOTO':'LIVE')+'</span><img loading="lazy" onerror="var k=this.closest(\\'.card\\');if(k)k.style.display=\\'none\\'" src="'+c.t+'"></div><div class="meta"><b>'+c.n+'</b><span>'+[c.co,c.catL].filter(Boolean).join(' · ')+'</span></div></a>';}
-// Recently watched (from localStorage)
-(function(){var rc=[];try{rc=JSON.parse(localStorage.getItem('wtc_recent')||'[]')}catch(e){}
- if(!rc.length||!window.CAMS)return;var byId={};CAMS.forEach(function(c){byId[c.id]=c;});
- var list=rc.map(function(id){return byId[id];}).filter(Boolean).slice(0,8);if(!list.length)return;
- document.getElementById('recenthead').hidden=false;
- document.getElementById('recentgrid').innerHTML=list.map(function(c){return '<a class="card" href="/cam/'+c.id+'.html"><div class="thumb"><span class="pill'+(c.snap?' snap':'')+'"><span class="dot"></span>'+(c.snap?'PHOTO':'LIVE')+'</span><img loading="lazy" onerror="var k=this.closest(\\'.card\\');if(k)k.style.display=\\'none\\'" src="'+c.t+'"></div><div class="meta"><b>'+c.n+'</b><span>'+[c.co,c.catL].filter(Boolean).join(' · ')+'</span></div></a>';}).join('');})();if(ss)ss.onclick=function(){try{sessionStorage.setItem('wtc_surf','1')}catch(e){}location.href='/random.html';};
-// Cam of the day: same pick for everyone each day, changes daily (seeded by the date)
-(function(){var meta=window.CAMMETA||[],good={volcano:1,beach:1,surf:1,mountain:1,nature:1,landmark:1,city:1,harbour:1,wildlife:1,ski:1};
- var pool=meta.filter(function(m){return good[m.cat];});if(!pool.length)return;
- pool.sort(function(a,b){return a.i<b.i?-1:1;});
- var m=pool[Math.floor(Date.now()/86400000)%pool.length],el=document.getElementById('cotd');
- el.href='/cam/'+m.i+'.html';
- el.innerHTML='<img src="'+m.t+'" onerror="this.onerror=null;this.src=\\'/ph.svg\\'"><div class="cotd-text"><span class="cotd-badge">🌟 Cam of the day</span><b>'+m.n+'</b><span>'+[m.co,m.catL].filter(Boolean).join(' · ')+'</span></div>';
- el.hidden=false;})();
-// Golden hour: cams where it's sunrise/sunset there right now (computed live on load)
-(function(){var meta=window.CAMMETA||[],now=new Date(),utc=now.getUTCHours()+now.getUTCMinutes()/60;
- var scenic={beach:1,surf:1,city:1,landmark:1,nature:1,mountain:1,harbour:1,ski:1};
- var g=meta.filter(function(m){var h=((utc+m.off)%24+24)%24;return (h>=5&&h<8)||(h>=17.3&&h<20.3);}).filter(function(m){return scenic[m.cat];});
- for(var k=g.length-1;k>0;k--){var j=Math.random()*(k+1)|0,t=g[k];g[k]=g[j];g[j]=t;}
- g=g.slice(0,8);if(!g.length)return;
- document.getElementById('goldenhead').hidden=false;
- document.getElementById('goldengrid').innerHTML=g.map(metaCard).join('');
-})();
-// Night owl: cams where it's deep night there right now (cities glowing)
-(function(){var meta=window.CAMMETA||[],now=new Date(),utc=now.getUTCHours()+now.getUTCMinutes()/60;
- var nc={city:1,landmark:1,bar:1,harbour:1,beach:1,surf:1,volcano:1};
- var g=meta.filter(function(m){var h=((utc+m.off)%24+24)%24;return h>=20.5||h<5;}).filter(function(m){return nc[m.cat];});
- for(var k=g.length-1;k>0;k--){var j=Math.random()*(k+1)|0,t=g[k];g[k]=g[j];g[j]=t;}g=g.slice(0,8);if(!g.length)return;
- document.getElementById('nighthead').hidden=false;
- document.getElementById('nightgrid').innerHTML=g.map(metaCard).join('');
-})();
-var reel=${JSON.stringify(featuredSet.map(c => ({ id: c.id, t: thumb(c), cap: (flag(c.country) ? flag(c.country) + ' ' : '') + c.name })))};
-var img=document.getElementById('heroImg'),cap=document.getElementById('heroCap'),link=document.getElementById('heroLink');
-reel.forEach(function(r){var p=new Image();p.src=r.t;});
-function show(r){img.src=r.t;cap.textContent=r.cap;link.href='/cam/'+r.id+'.html';}
-var i=Math.floor(Math.random()*reel.length);show(reel[i]);   // start on a random cam each page load
-setInterval(function(){i=(i+1)%reel.length;img.style.opacity=.25;setTimeout(function(){show(reel[i]);img.style.opacity=1;},180);},4000);
-})();
-</script>
-<script src="/globe.js?v=2" defer></script>` + footer);
+<script src="/home.js" defer></script>
+<script src="/globe.js?v=3" defer></script>` + footer);
 
 // ---- Browse (search + filter, client side) ----
 const chips = ['all', ...Object.keys(CATS).filter(k => cams.some(c => c.category === k))]
@@ -800,21 +770,15 @@ applyHash();render();
 fs.writeFileSync(path.join(DIST, 'random.html'), head('Random cam — Watch This Cam', 'A random live camera.').replace('content="index,follow"', 'content="noindex,follow"') + `
 <canvas id="s" style="position:fixed;inset:0;width:100%;height:100%;background:#000;image-rendering:pixelated"></canvas>
 <div style="position:fixed;right:22px;top:18px;font:800 22px/1 'Courier New',monospace;color:#9bff9b;text-shadow:0 0 8px rgba(100,255,120,.7);letter-spacing:3px" id="ch"></div>
-<script src="/meta.js"></script>
+<script src="/pick.js"></script>
 <script>
-var ids=${JSON.stringify(cams.map(c => c.id))};
-var vids=${JSON.stringify(cams.filter(c => awake(c) && !(c.type === 'image' && !c.isMjpeg)).map(c => c.id))};
 function smart(){try{return localStorage.getItem('wtc_smart')!=='0'}catch(e){return true}}
 function vidOnly(){try{return localStorage.getItem('wtc_vid')==='1'}catch(e){return false}}
-var META={};(window.CAMMETA||[]).forEach(function(m){META[m.i]=m;});
-function isDay(id){var m=META[id];if(!m)return true;var h=(new Date().getUTCHours()+m.off+24)%24;return h>=6&&h<20;}
 function seen(){try{return JSON.parse(sessionStorage.getItem('wtc_seen')||'[]')}catch(e){return[]}}
-var base=ids;if(vids.length>5&&(vidOnly()||Math.random()<0.6))base=vids;
-var pool=base;if(smart()){var d=base.filter(isDay);if(d.length>5)pool=d;}
-var sn=seen(),fresh=pool.filter(function(id){return sn.indexOf(id)<0;});if(fresh.length>3)pool=fresh;
-var target='/cam/'+pool[Math.floor(Math.random()*pool.length)]+'.html';
+var target='',waiting=false;
+WTCPick({day:smart(),video:vidOnly(),seen:seen()},function(id){target='/cam/'+(id||'${cams[0].id}')+'.html';if(waiting)location.replace(target);});
 document.getElementById('ch').textContent='CH '+(Math.floor(Math.random()*98)+2);
-var sc=document.getElementById('s'),done=false;function go(){if(done)return;done=true;location.replace(target);}
+var sc=document.getElementById('s'),done=false;function go(){if(done)return;done=true;if(target)location.replace(target);else waiting=true;}
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){go();}
 else{try{var ctx=sc.getContext('2d'),w=sc.width=Math.min(innerWidth,520),h=sc.height=Math.min(innerHeight,300),f=0;
  (function d2(){var im=ctx.createImageData(w,h),dd=im.data;for(var i=0;i<dd.length;i+=4){var v=Math.random()*255|0;dd[i]=dd[i+1]=dd[i+2]=v;dd[i+3]=255;}ctx.putImageData(im,0,0);if(++f<13)requestAnimationFrame(d2);else go();})();
@@ -885,15 +849,18 @@ const camTitle = c => {
   if ((t + ' | Watch This Cam').length <= 68) t += ' | Watch This Cam';   // the brand goes first when space is short
   return t;
 };
-const feedKind = c => isYT(c) || isPlayer(c) || c.isMjpeg ? 'video' : windyId(c) ? 'windy' : 'photo';
+const feedKind = c => isYT(c) || isPlayer(c) || c.isMjpeg ? 'video' : windyId(c) ? 'windy' : isFW(c) ? 'fw' : 'photo';
 const ONYT = c => isYT(c) && RESTING[c.id] && RESTING[c.id].yt;   // still live on YouTube, but its owner has turned off showing it on other sites
 const noEmbed = c => !!(OWN_PAGE[c.id] || ONYT(c));   // no embed offered: it would not play on another site
 const camDesc = c => {
   if (!awake(c)) return `${seoName(c)}${c.place && !seoName(c).toLowerCase().includes(c.place.toLowerCase()) ? ', ' + c.place : ''}: this camera is having a rest at the moment. See where it is, who runs it and other live cameras like it on Watch This Cam. Free, no sign-up.`;
   const k = feedKind(c), n = seoName(c), local = LOCAL_WORD[c.country];
-  const what = k === 'video' ? 'live video from the camera' : k === 'windy' ? 'the latest picture from the camera and a timelapse of the day' : `a live photo from the camera, updated ${every(c.refreshSeconds)}`;
+  const what = k === 'video' ? 'live video from the camera' : k === 'fw' ? 'a sharp new picture about every 10 minutes, and you can look back through the day' : c.strip ? 'the latest picture from a ring of six cameras out at sea' : k === 'windy' ? 'the latest picture from the camera and a timelapse of the day' : `a live photo from the camera, updated ${every(c.refreshSeconds)}`;
   const extras = c.loc === 'exact' || c.loc === 'city' ? ' Plus the weather there now, sunrise and sunset, and the local time.' : c.tz ? ' Plus the local time there.' : '';
-  const base = `See ${n}${c.place && !n.toLowerCase().includes(c.place.toLowerCase()) ? ', ' + c.place : ''} right now${local ? ' (' + local + ')' : ''}: ${what}.${extras}`;
+  const spot = `${n}${c.place && !n.toLowerCase().includes(c.place.toLowerCase()) ? ', ' + c.place : ''}`;
+  const long = c.why ? `${spot}: ${c.why} See ${what}.` : '';
+  if (long) return long + (long.length + extras.length < 200 ? extras : '') + ' Free, no sign-up.';
+  const base = `See ${spot} right now${local ? ' (' + local + ')' : ''}: ${what}.${extras}`;
   return base + (base.length < 110 ? ' One of thousands of live cameras from around the world on Watch This Cam.' : '') + ' Free, no sign-up.';
 };
 const fmtCoord = (la, lo) => `${Math.abs(la).toFixed(2)}°${la >= 0 ? 'N' : 'S'}, ${Math.abs(lo).toFixed(2)}°${lo >= 0 ? 'E' : 'W'}`;
@@ -906,15 +873,19 @@ function camFaq(c) {
     : isYT(c) ? `Yes. It is a live video stream that ${op} broadcasts on YouTube, and it plays here as it happens. If the player shows an error, the operator has taken the stream offline for now.`
     : c.direct ? `Yes. It is live video straight from the camera, published by ${op}. If the video stops, you see the camera's latest picture instead.`
     : isPlayer(c) ? `Yes. It is a live video stream. The camera's operator publishes it through ${c.network || op}, and it plays here in that network's own player. If the player stays blank, the stream is offline for now.`
+    : k === 'fw' ? `It is a live photo cam, not moving video. foto-webcam.eu takes a new, very sharp picture about every 10 minutes and it plays here in their own player. Drag the bar under the picture to look back through the day.`
+    : c.strip ? `It is a live photo cam, not moving video. Six cameras on the buoy take pictures in daylight, and the newest set is shown here as one wide view. At night it is just dark out there.`
     : k === 'windy' ? `It is a near-live view. The picture comes from the windy.com webcam player, which shows the camera's latest image and a timelapse of the day.`
     : c.isMjpeg ? `Yes. It is a live motion stream straight from the camera, published by ${op}.`
-    : `It is a live photo cam, not moving video. ${op} publishes a fresh still from the camera, updated ${every(c.refreshSeconds)}, and this page reloads it for you.` });
+    : `It is a live photo cam, not moving video. ${op} publishes a fresh still from the camera, updated ${every(c.refreshSeconds)}, and this page reloads it for you.${c.replayUrl ? ' You can also play a short film of about the last 24 hours.' : ''}` });
   if (c.place) qa.push({ q: 'Where is this camera?', a: `It is in ${NEEDS_THE.has(c.place) ? 'the ' : ''}${c.place.replace(/, (USA|UK|Netherlands|Philippines|UAE|Maldives|Bahamas|Faroe Islands|Dominican Republic)$/, ', the $1')}.${c.loc === 'exact' ? ` The camera sits at about ${fmtCoord(c.lat, c.lon)}, and the map on this page shows the spot.` : ''}` });
   if (c.tz) qa.push({ q: 'What time is it there?', a: `The camera is in the ${c.tz.replace(/_/g, ' ')} time zone. The local time is shown under the player${c.loc === 'exact' || c.loc === 'city' ? ', along with the weather, sunrise and sunset' : ''}.` });
   qa.push({ q: 'Who runs this camera?', a: c.direct
     ? `${op} runs it and publishes the live video. Watch This Cam plays it and links back to the source.`
     : isPlayer(c)
     ? `The camera's own operator streams it through ${c.network || op}, a camera hosting service. Watch This Cam shows that network's player and links back to it.`
+    : netOf(c)
+    ? `${netOf(c).name} runs it and publishes the pictures. Watch This Cam shows them and links back to the source.`
     : k === 'windy'
     ? `It is listed in the public webcam directory on windy.com, which credits the original operator. Watch This Cam shows windy.com's own player and links back to it.`
     : `${op} runs it and publishes it for anyone to watch. Watch This Cam does not host the feed. It shows the public stream and links back to the source.` });
@@ -960,7 +931,8 @@ function embedInner(c) {
   if (isPlayer(c)) return `<iframe src="${esc(c.embedUrl)}" allow="autoplay; fullscreen" allowfullscreen title="${t}"></iframe>`;
   const wid = windyId(c);
   if (wid) return `<iframe src="https://webcams.windy.com/webcams/public/embed/player/${wid}/day" allow="autoplay; fullscreen" allowfullscreen title="${t}"></iframe>`;
-  return `<img id="i" src="${esc(c.imageUrl)}" alt="${t}">${c.isMjpeg ? '' : `<script>(function(){var i=document.getElementById('i'),u=${inlineJson(c.imageUrl)};setInterval(function(){i.src=u+(u.indexOf('?')<0?'?':'&')+'_t='+Date.now();},${(c.refreshSeconds || 10) * 1000});})();</script>`}`;
+  const pic = `<img id="i" src="${esc(c.imageUrl)}" alt="${t}">`;
+  return `${isFW(c) ? `<a href="${esc(c.source)}" target="_blank" rel="noopener">${pic}</a>` : pic}${c.isMjpeg ? '' : `<script>(function(){var i=document.getElementById('i'),u=${inlineJson(c.imageUrl)};setInterval(function(){i.src=u+(u.indexOf('?')<0?'?':'&')+'_t='+Date.now();},${(c.refreshSeconds || 10) * 1000});})();</script>`}`;
 }
 const embedCode = c => `<iframe src="${SITE_URL}/embed/${c.id}" style="width:100%;aspect-ratio:16/9.7;border:0" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)}"></iframe>
 <p style="font-size:13px"><a href="${SITE_URL}/cam/${c.id}">${esc(c.name)}</a> on <a href="${SITE_URL}/">Watch This Cam</a></p>`;
@@ -1006,12 +978,13 @@ cams.forEach((c, i) => {
 <button class="iconbtn sm" id="vidonly" title="Shuffle only to live video cams (skip photo cams)">📹 Video only</button>
 <span class="kbd-hint">Tip: <kbd>Space</kbd> shuffle · <kbd>←</kbd> <kbd>→</kbd> flick · <kbd>Esc</kbd> stop</span>
 </div>
-<div class="player" id="player">
+<div class="player${isFW(c) ? ' fw' : c.strip ? ' wide' : ''}" id="player">
 ${ONYT(c) ? `<style>.ytonly { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-decoration: none; color: #fff; } .ytonly img { filter: brightness(.55); } .ytonly .ytgo { position: relative; background: #e62117; color: #fff; font-weight: 700; font-size: 20px; padding: 14px 26px; border-radius: 999px; box-shadow: 0 4px 18px rgba(0, 0, 0, .4); } .ytonly:hover .ytgo, .ytonly:focus .ytgo { background: #c4170f; } .ytonly .ytwhy { position: relative; font-size: 16px; text-shadow: 0 1px 4px rgba(0, 0, 0, .8); padding: 0 16px; text-align: center; }</style><a class="ytonly" href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg" alt="${esc(c.name)}" onerror="this.style.visibility='hidden'"><span class="ytgo">▶ Watch it live on YouTube</span><span class="ytwhy">${esc(c.channel || 'Its owner')} only lets this stream play on YouTube</span></a>` : RESTING[c.id] ? playerInner(c).replace('<span class="pill"><span class="dot"></span>LIVE</span>', '<span class="pill snap">RESTING</span>') : playerInner(c)}
 </div>
 <div class="cam-actions">
 <button class="iconbtn" id="fav" data-id="${c.id}">♡ Save</button>
 ${isYT(c) && !ONYT(c) ? `<button class="iconbtn" id="sound" data-mute="${embed(c)}" data-unmute="${embed(c).replace('mute=1', 'mute=0')}">🔇 Sound</button>` : ''}
+${c.replayUrl && awake(c) ? `<button class="iconbtn" id="replay" data-src="${esc(c.replayUrl)}">▶ Play the last 24 hours</button>` : ''}
 <button class="iconbtn" id="fs">⛶ Fullscreen</button>
 <button class="iconbtn" id="share">🔗 Share</button>
 ${noEmbed(c) ? '' : `<button class="iconbtn" id="embedbtn" aria-expanded="false" aria-controls="embedbox">&lt;/&gt; Embed</button>`}
@@ -1055,7 +1028,7 @@ ${(() => { const t = tideFor(c); return t ? `<dt>Tides</dt><dd><a href="https://
 <p class="credit">${windyId(c)
   ? `A near-live view via windy.com's own webcam player (press play for the day's timelapse). Watch This Cam embeds it and links back to the source.`
   : c.type === 'image'
-  ? `Published by ${esc(c.channel || 'its operator')}. Watch This Cam shows it refreshing and links back to the source.`
+  ? `Published by ${esc(c.channel || 'its operator')}. Watch This Cam ${isFW(c) ? 'shows their own player' : 'shows it refreshing'} and links back to the source.`
   : c.direct
   ? `Live video published by ${esc(c.channel || 'its operator')}. Watch This Cam plays it straight from them and links back to the source.`
   : isPlayer(c)
@@ -1071,11 +1044,8 @@ ${related.length ? `<div class="box"><h3>More like this</h3>${related.map(r => `
 </div>
 </main>
 <canvas id="tvstatic"></canvas><div id="tvch"></div>
-${c.mla != null ? `<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>` : ''}
-<script>window.CAM=${inlineJson(D)};</script>
-<script src="/ids.js"></script>
-<script src="/meta.js"></script>
+<script>window.CAM=${inlineJson(D)};${c.tz || c.mla == null ? '' : `CAM.off=${GEO[c.country] ? GEO[c.country].off : Math.round((c.mln || 0) / 15)};`}</script>
+<script src="/pick.js"></script>
 <script src="/cam.js"></script>` + footer);
 });
 
@@ -1471,8 +1441,8 @@ fs.writeFileSync(path.join(DIST, 'sunpts.js'), 'window.SUNPTS=' + JSON.stringify
 if (cams.some(c => c.id === 'wall')) throw new Error('a cam has the id "wall", which the /embed/wall page needs');
 fs.writeFileSync(path.join(DIST, 'wallpool.json'), JSON.stringify(sunPts.filter(p => p[6]).map(p => [p[0], p[1], p[2], p[4], p[5], p[6]])));
 fs.mkdirSync(path.join(DIST, 'wc'), { recursive: true });
-for (const c of cams) put(`wc/${c.id}.json`, JSON.stringify({ n: c.name, p: c.place || c.countryLabel || '',
-  t: c.type === 'image' ? 'i' : isPlayer(c) ? 'p' : 'y', s: c.type === 'image' ? c.imageUrl : isPlayer(c) ? c.embedUrl : c.videoId }));
+if (!SAMPLE) for (const c of cams) put(`wc/${c.id}.json`, JSON.stringify({ n: c.name, p: c.place || c.countryLabel || '',
+  t: c.type === 'image' ? 'i' : isPlayer(c) ? 'p' : 'y', s: c.type === 'image' ? c.imageUrl : isPlayer(c) ? c.embedUrl : c.videoId, ...(isPlayer(c) && c.thumbUrl ? { i: c.thumbUrl } : {}) }));
 fs.writeFileSync(path.join(DIST, 'embed', 'wall.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live webcam wall | Watch This Cam</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${SITE_URL}/wall">
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#fff;font:16px/1.25 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
@@ -1571,7 +1541,7 @@ ${liveNav('northern-lights')}
 ${liveNav('earthquakes')}
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-<script src="/meta.js"></script><script src="/live.js"></script>` + footer);
+<script src="/all.js"></script><script src="/live.js"></script>` + footer);
 }
 // Newest cams: by the day each first appeared on the site (research/added.json, kept by merge.js).
 const ADDED = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'added.json'))); } catch (e) { return {}; } })();
@@ -2356,6 +2326,7 @@ ${guideTrips(a.slug)}
 <script>(function(){[].forEach.call(document.querySelectorAll('.pwhen'),function(e){var d=new Date(e.dataset.t);if(isNaN(d))return;e.textContent=${inlineJson(a.momentLabel || 'It happens')}+' there: '+d.toLocaleString([], {weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})+' your time';});})();</script>` : ''}` + footer);
 }
 // "Featured in": a cam that a guide picks links back to that guide.
+settle();
 for (const [id, gs] of Object.entries(FEATURED)) {
   const f = path.join(DIST, 'cam', id + '.html'); if (!fs.existsSync(f)) continue;
   const box = `<div class="box"><h3>Featured in</h3>${gs.slice(0, 4).map(g => `<a class="guidelink" href="${cleanPath(g.p)}">${esc(g.title)} →</a>`).join('')}</div>\n`;
@@ -2560,8 +2531,12 @@ const ORDER = (() => {
   // The home page: the best scenic cams whose card shows the real view, enough for some to be in daylight, at sunrise or at sunset at any hour.
   // [id, name, place, 0 / 1 / 2 as above, card picture, latitude, longitude, kind of place]
   const HOME_NOT = /\b(inside|indoor|studio|nest|feeder|kitten|pupp|office|church|chapel|cathedral|shrine|mass)\b/i;
-  fs.writeFileSync(path.join(DIST, 'home.json'), JSON.stringify(ORDER.filter(c => awake(c) && realFrame(c) && c.loc !== 'country' && c.mla != null && SCENIC[c.category] >= 2.5 && !HOME_NOT.test(c.name)).slice(0, 520)
+  fs.writeFileSync(path.join(DIST, 'home.json'), JSON.stringify(ORDER.filter(c => awake(c) && realFrame(c) && !isFW(c) && !c.strip && c.loc !== 'country' && c.mla != null && SCENIC[c.category] >= 2.5 && !HOME_NOT.test(c.name)).slice(0, 520)
     .map(c => [c.id, seoName(c), c.place, isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), rnd(c.mla, 1), rnd(c.mln, 1), c.catLabel])));
+  // The newest cams on the home page: the best of the latest day or days on which cams were added.
+  { const f = path.join(DIST, 'index.html'), when = c => awake(c) && ADDED[c.id] > ADDED_START ? ADDED[c.id] : '', days = uniq(cams.map(when).filter(Boolean)).reverse(), pick = [];
+    for (const d of days) { if (pick.length >= 8) break; pick.push(...ORDER.filter(c => when(c) === d && !isFW(c) && !c.strip).slice(0, 8 - pick.length)); }
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('<!--NEWROW-->', () => pick.length < 4 ? '' : `<div class="section-head"><h2>Newest cams <span class="muted-h">just added</span></h2><a href="/new.html">See all the new ones →</a></div>\n<div class="grid">${pick.map(card).join('')}</div>`)); }
   // Search: every page that is about a place, a kind, a theme or a subject. [title, address, cams, type, other words people use for it]
   const ALSO = { US: 'united states america usa', GB: 'united kingdom great britain england scotland wales northern ireland', AE: 'united arab emirates dubai', NL: 'holland', CZ: 'czech republic', TR: 'turkiye', CD: 'congo', BL: 'saint barthelemy', KR: 'korea', AQ: 'south pole', CH: 'swiss alps', AT: 'austrian alps', IE: 'irish eire', DE: 'deutschland', ES: 'espana', IT: 'italia', NO: 'norge', SE: 'sverige', FI: 'suomi', PT: 'portuguese', FR: 'french', JP: 'nippon' };
   const KIND_ALSO = { city: 'town street people square downtown', beach: 'sea seaside coast sand', surf: 'waves surfing swell', harbour: 'harbor port boats ships marina', transport: 'airport plane train railway', traffic: 'road highway motorway cars', wildlife: 'animal animals birds zoo', nature: 'river lake forest view', mountain: 'mountains peak alps', ski: 'snow skiing slopes resort', volcano: 'volcanoes eruption lava', weather: 'sky clouds', landmark: 'famous monument', bar: 'pub nightlife', space: 'earth iss nasa' };
@@ -2668,7 +2643,7 @@ console.log('built', cams.length, 'cam pages +', hubUrls.length, 'hub pages (', 
     if (f.isDirectory()) { cleanLinks(p); continue; }
     if (!/\.(html|js)$/.test(f.name) || PUT.has(path.relative(DIST, p).replace(/\\/g, '/'))) continue;
     const s = fs.readFileSync(p, 'utf8');
-    const t = cleanLinksIn(s);
+    const t = cleanLinksIn(/\.html$/.test(f.name) ? netCredits(s) : s);
     if (t !== s) fs.writeFileSync(p, t);
   }
 })(DIST);
@@ -2685,7 +2660,7 @@ if (process.env.WTC_STATS) {
 
 // ---- Sitemap with <lastmod>: the day each page's words or list of cams last changed (research/lastmod.json, see pagesig.js).
 // Search engines use it to tell what is new; research/indexnow.js uses it to send only the pages that changed.
-{
+if (!SAMPLE) {
   const LM_FILE = path.join(ROOT, 'research', 'lastmod.json'), today = new Date().toISOString().slice(0, 10);
   let old = {}; try { old = JSON.parse(fs.readFileSync(LM_FILE, 'utf8')); } catch (e) {}
   const now = {}; let changed = 0;
@@ -2707,6 +2682,7 @@ if (process.env.WTC_STATS) {
 // ---- Tidy up and count. Pages of cams that have left the site go; and the host (Cloudflare Pages, free plan) refuses a site of more than
 // 20,000 files, so stop well before that with a clear message instead of finding out from a failed publish.
 {
+  settle(); WRITERS.forEach(w => w.terminate());
   let gone = 0, files = 0;
   if (!SAMPLE) for (const d of BULK) for (const f of fs.readdirSync(path.join(DIST, d))) { const rel = d + '/' + f; if (!PUT.has(rel) && rel !== 'embed/wall.html') { fs.rmSync(path.join(DIST, rel), { recursive: true }); gone++; } }
   (function count(dir) { for (const f of fs.readdirSync(dir, { withFileTypes: true })) if (f.isDirectory()) count(path.join(dir, f.name)); else files++; })(DIST);

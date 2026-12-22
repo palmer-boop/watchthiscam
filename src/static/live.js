@@ -136,7 +136,7 @@ if(mode==='aurora'){(function(){
 
 // ---- Earthquakes this week, and the nearest cam to each ----
 if(mode==='quakes'){(function(){
- var cams=(window.CAMMETA||[]).filter(function(m){return m.x;});
+ var cams=((window.WTC_ALL||{}).cams||[]).filter(function(c){return c[8]&&!(c[10]&1);}).map(function(c){return {i:c[0],n:c[1],la:c[6],ln:c[7]};});
  function nearest(la,ln){var b=null,bd=1e9;for(var i=0;i<cams.length;i++){var d=km(la,ln,cams[i].la,cams[i].ln);if(d<bd){bd=d;b=cams[i];}}return bd<=400?{c:b,km:bd}:null;}
  var map=null;try{map=L.map('bigmap',{worldCopyJump:true,preferCanvas:true}).setView([20,10],2);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',subdomains:'abc',maxZoom:9,minZoom:1}).addTo(map);}catch(e){}

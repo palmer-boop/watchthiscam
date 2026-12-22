@@ -1,6 +1,6 @@
 // Watch This Cam: everything a cam page does. The page sets window.CAM = { id, n, la, ln, loc, tz }.
 (function(){
-var CAM=window.CAM||{},cur=CAM.id,ids=(window.IDS||[cur]);
+var CAM=window.CAM||{},cur=CAM.id;
 var REPORT_URL='https://wtc-report.dark-frog-60a0.workers.dev/report';
 function $(i){return document.getElementById(i);}
 
@@ -16,23 +16,17 @@ function flash(go){
  (function draw(){var im=ctx.createImageData(w,h),d=im.data;for(var i=0;i<d.length;i+=4){var v=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;}ctx.putImageData(im,0,0);if(++f<13)requestAnimationFrame(draw);else fin();})();
  setTimeout(fin,650);
 }
-var META={};(window.CAMMETA||[]).forEach(function(m){META[m.i]=m;});
-function isDay(id){var m=META[id];if(!m)return true;var h=(new Date().getUTCHours()+m.off+24)%24;return h>=6&&h<20;}
 function smart(){try{return localStorage.getItem('wtc_smart')!=='0'}catch(e){return true}}
 function seen(){try{return JSON.parse(sessionStorage.getItem('wtc_seen')||'[]')}catch(e){return[]}}
 function vidOnly(){try{return localStorage.getItem('wtc_vid')==='1'}catch(e){return false}}
-function rnd(){var vids=(window.VIDS||[]),base=ids;
- // Lead with live video: the toggle forces it, otherwise ~60% of shuffles land on a video cam.
- if(vids.length>5&&(vidOnly()||Math.random()<0.6))base=vids;
- var pool=base;
- if(smart()){var day=base.filter(function(id){return id!==cur&&isDay(id);});if(day.length>5)pool=day;}
- var sn=seen(),fresh=pool.filter(function(id){return id!==cur&&sn.indexOf(id)<0;});
- if(fresh.length>3)pool=fresh;   // avoid cams already seen this session
- var id=cur,n=0;while(id===cur&&pool.length>1&&n++<40)id=pool[Math.floor(Math.random()*pool.length)];return '/cam/'+id+'.html';}
 // Remember this cam: for avoid-repeat surfing (session) and the Recently-watched row (persistent)
 try{var _sn=seen();if(_sn.indexOf(cur)<0){_sn.push(cur);if(_sn.length>60)_sn=_sn.slice(-60);sessionStorage.setItem('wtc_seen',JSON.stringify(_sn));}}catch(e){}
 try{var _rc=JSON.parse(localStorage.getItem('wtc_recent')||'[]').filter(function(x){return x!==cur;});_rc.unshift(cur);if(_rc.length>12)_rc=_rc.slice(0,12);localStorage.setItem('wtc_recent',JSON.stringify(_rc));}catch(e){}
-function goRnd(){var u=rnd();flash(function(){location.href=u;});}
+// The next cam is chosen while the static flickers (pick.js); if that small list does not come, /random tries again.
+function goRnd(){var u='',shown=false;function go(){if(shown&&u)location.href=u;}
+ WTCPick({day:smart(),video:vidOnly(),seen:seen().concat(cur)},function(id){u=id?'/cam/'+id+'.html':'/random.html';go();});
+ flash(function(){shown=true;go();});}
+setTimeout(WTCPick.warm,2500);
 var s=$('surprise');if(s)s.onclick=function(e){e.preventDefault();goRnd();};
 
 // Auto surf: auto-flip to a random cam every DUR, surviving page loads via sessionStorage. Speed in localStorage.
@@ -81,12 +75,12 @@ if(rp){var rk='wtc_rep_'+cur,sent=false;try{sent=localStorage.getItem(rk)==='1'}
 var tz=CAM.tz||'',la=CAM.la,ln=CAM.ln,located=(CAM.loc==='exact'||CAM.loc==='city');
 function fmtTime(d){
  if(tz){try{return d.toLocaleTimeString('en-GB',{timeZone:tz,hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?([ap])m/i,function(_,x){return x.toLowerCase()+'m';});}catch(e){}}
- var m=META[cur],off=m?m.off:0,t=new Date(d.getTime()+off*3600000),h=t.getUTCHours(),mn=t.getUTCMinutes();
+ var t=new Date(d.getTime()+(CAM.off||0)*3600000),h=t.getUTCHours(),mn=t.getUTCMinutes();
  return ((h%12)||12)+':'+(mn<10?'0':'')+mn+(h<12?'am':'pm');}
 function localYMD(d){
  if(tz){try{var p=new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d),o={};p.forEach(function(x){o[x.type]=+x.value;});return [o.year,o.month,o.day];}catch(e){}}
  var t=new Date(d.getTime()+Math.round((ln||0)/15)*3600000);return [t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()];}
-function localHour(d){var m=META[cur],off=m?m.off:0;return ((d.getUTCHours()+d.getUTCMinutes()/60+off)%24+24)%24;}
+function localHour(d){return ((d.getUTCHours()+d.getUTCMinutes()/60+(CAM.off||0))%24+24)%24;}
 // Sunrise/sunset for the camera's own calendar day (the standard sunrise equation; good to a minute or two).
 function sunTimes(){
  if(la==null||ln==null)return null;
@@ -105,7 +99,7 @@ function dayNow(){var d=new Date();
  if(sun){if(sun.polar)return sun.polar==='day';return d>=sun.rise&&d<sun.set;}
  var h=localHour(d);return h>=6&&h<20;}
 var lt=$('localtime'),nt=$('nowtime');
-if((lt||nt)&&(tz||META[cur])){(function p(){var d=new Date(),txt=(dayNow()?'☀️':'🌙')+' '+fmtTime(d);
+if((lt||nt)&&(tz||CAM.off!=null)){(function p(){var d=new Date(),txt=(dayNow()?'☀️':'🌙')+' '+fmtTime(d);
  if(lt)lt.textContent=' · '+txt+' local';if(nt)nt.textContent=txt;setTimeout(p,20000);})();}
 if(sun&&$('nowrise')){
  if(sun.polar){$('nowrise').textContent=sun.polar==='day'?'Sun up all day':'No sunrise today';$('nowset').textContent=sun.polar==='day'?'No sunset today':'Dark all day';}
@@ -150,10 +144,41 @@ document.addEventListener('keydown',function(e){
  else if(e.key==='Escape'&&surfing){set(false);stop();}
 });
 
+// Play the last 24 hours (USGS river cams): the film is only fetched when asked for.
+var rep=$('replay');
+if(rep){var film=null,pic=$('camimg'),repTxt=rep.innerHTML;rep.onclick=function(){
+ if(film){film.pause();film.remove();film=null;pic.style.visibility='';rep.innerHTML=repTxt;rep.classList.remove('on');return;}
+ film=document.createElement('video');film.className='film';film.controls=true;film.muted=true;film.playsInline=true;film.autoplay=true;film.loop=true;film.src=rep.dataset.src;
+ film.onerror=function(){if(!film)return;film.remove();film=null;pic.style.visibility='';rep.classList.remove('on');rep.innerHTML='The film is not there right now';rep.disabled=true;};
+ pic.style.visibility='hidden';pl.appendChild(film);rep.classList.add('on');rep.innerHTML='◼ Back to the latest picture';};}
+
+// Ocean buoys: one very wide picture that goes all the way round, so it can be turned for ever. Drag, swipe, or use the arrow keys.
+var look=$('look');
+if(look){(function(){
+ var im=$('camimg'),u=im.getAttribute('src'),x=0,ring=0,auto=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),drag=null,last=0,seenIt=true;
+ function size(){ring=im.naturalWidth?look.clientHeight*im.naturalWidth/im.naturalHeight:0;}
+ function paint(){if(ring)look.style.backgroundPosition=(-(((x%ring)+ring)%ring)).toFixed(1)+'px 0';}
+ function use(src){look.style.backgroundImage='url("'+src.replace(/"/g,'%22')+'")';look.classList.add('on');size();paint();}
+ if(im.complete&&im.naturalWidth)use(u);else im.addEventListener('load',function(){use(u);});
+ addEventListener('resize',function(){size();paint();});document.addEventListener('fullscreenchange',function(){setTimeout(function(){size();paint();},200);});
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){seenIt=e[0].isIntersecting;}).observe(look);
+ look.addEventListener('pointerdown',function(e){auto=false;drag=[e.clientX,x];look.classList.add('held');try{look.setPointerCapture(e.pointerId);}catch(err){}});
+ look.addEventListener('pointermove',function(e){if(drag){x=drag[1]-(e.clientX-drag[0]);paint();}});
+ function drop(){drag=null;look.classList.remove('held');}look.addEventListener('pointerup',drop);look.addEventListener('pointercancel',drop);
+ look.addEventListener('keydown',function(e){if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();e.stopPropagation();auto=false;x+=(e.key==='ArrowRight'?1:-1)*60;paint();});
+ (function step(t){if(auto&&seenIt&&!document.hidden&&last){x+=Math.min(60,t-last)*0.018;paint();}last=t;if(auto)requestAnimationFrame(step);})(0);
+ setInterval(function(){var n=new Image(),v=u+(u.indexOf('?')<0?'?':'&')+'_t='+Date.now();n.onload=function(){im.src=v;use(v);};n.src=v;},(+im.dataset.refresh||600)*1000);
+})();}
+
 // Mini map: zoomed right in when we know the camera's own position, wider when we only know the city or country.
-if(window.L&&$('minimap')&&la!=null){try{
+// The map library is only fetched when the box is about to come into view.
+function lib(done){if(window.L){done();return;}var c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css';document.head.appendChild(c);
+ var j=document.createElement('script');j.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';j.onload=done;document.head.appendChild(j);}
+function mini(){try{
  var z=CAM.loc==='exact'?10:CAM.loc==='city'?8:4;
  var mm=L.map('minimap',{zoomControl:false,attributionControl:false,scrollWheelZoom:false}).setView([la,ln],z);
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{subdomains:'abc',maxZoom:13,minZoom:2}).addTo(mm);
  L.circleMarker([la,ln],{radius:7,weight:2,color:'#2f80ed',fillColor:'#5aa2ff',fillOpacity:.95}).addTo(mm);}catch(e){}}
+var mmEl=$('minimap');
+if(mmEl&&la!=null){if('IntersectionObserver' in window){new IntersectionObserver(function(es,ob){if(es.some(function(e){return e.isIntersecting;})){ob.disconnect();lib(mini);}},{rootMargin:'400px'}).observe(mmEl);}else lib(mini);}
 })();

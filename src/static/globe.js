@@ -58,11 +58,13 @@
   }
 
   function build() {
-    if (!window.Globe || !window.CAMMETA) { fallback(); return; }
+    if (!window.Globe) { fallback(); return; }
+    if (!window.WTC_ALL) { load('/all.js', function () { if (window.WTC_ALL) build(); else fallback(); }, function () { fallback('The globe didn’t load this time.'); }); return; }
     var el = document.getElementById('globe'), card = document.getElementById('globecard');
-    // Reuse the homepage's meta.js. Only cams placed on the camera itself or its city (country-centre guesses pile up as blocks).
+    // /all.js is fetched here, when the globe is about to show, not with the page. Only cams whose spot is known (to the camera or its town).
     // Point: [lat, lon, video?1:0, id, name, country, kind, thumb]
-    var pts = window.CAMMETA.filter(function (m) { return m.x === 1 || m.x === 2; }).map(function (m) { return [m.la, m.ln, m.snap ? 0 : 1, m.i, m.n, m.co, m.catL, m.t]; });
+    var A = window.WTC_ALL, pts = A.cams.filter(function (c) { return c[8] && !(c[10] & 1); }).map(function (c) {
+      return [c[6], c[7], c[4] === 2 ? 0 : 1, c[0], c[1], A.pls[c[11]] || A.cos[c[2]] || '', A.cats[c[3]] ? A.cats[c[3]][1] : '', c[4] === 0 ? 'https://i.ytimg.com/vi/' + c[5] + '/mqdefault.jpg' : c[5]]; });
     var vids = pts.filter(function (p) { return p[2]; });
     var baseR = small ? 0.38 : 0.34, dotStep = -1;
     try {
