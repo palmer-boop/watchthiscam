@@ -2033,17 +2033,23 @@ ${liveNav('earthquakes')}
 // Newest cams: by the day each first appeared on the site (research/added.json, kept by merge.js).
 const ADDED = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'added.json'))); } catch (e) { return {}; } })();
 const ADDED_START = '2026-10-26';
-const newest = cams.filter(c => ADDED[c.id] && ADDED[c.id] > ADDED_START).sort((a, b) => ADDED[b.id].localeCompare(ADDED[a.id]) || RANK[a.id] - RANK[b.id]);
+const newest = cams.filter(c => awake(c) && ADDED[c.id] && ADDED[c.id] > ADDED_START).sort((a, b) => ADDED[b.id].localeCompare(ADDED[a.id]) || RANK[a.id] - RANK[b.id]);
 {
-  const byDay = {}; newest.slice(0, 240).forEach(c => (byDay[ADDED[c.id]] = byDay[ADDED[c.id]] || []).push(c));
+  const byDay = {}; newest.forEach(c => (byDay[ADDED[c.id]] = byDay[ADDED[c.id]] || []).push(c));
+  // On a day with very many new cams we show some of the best from each side of the world in turn, so that there is daylight among them at any hour. About 240 cams in all; Browse has the rest.
+  const inTurn = l => { const by = [[], [], []], out = []; l.forEach(c => by[side(c)].push(c)); while (out.length < l.length) by.forEach(x => { if (x.length) out.push(x.shift()); }); return out; };
+  const toRest = '<p class="seeall"><a class="btn ghost" href="/browse?sort=new">See all cams, newest first</a></p>'; let room = 240, cut = false;
+  const day = (d, i) => { const all = byDay[d], n = Math.min(all.length, i ? 48 : 96); if (room < Math.min(n, 24)) { room = 0; return ''; }
+    const l = inTurn(all).slice(0, Math.min(n, room)), first = !cut && l.length < all.length; room -= l.length; if (first) cut = true;
+    return `<div class="section-head"><h2>Added ${fmtDay(d)} <span class="muted-h inone">${l.length < all.length ? many(l.length) + ' of ' : ''}${many(all.length)} ${all.length === 1 ? 'cam' : 'cams'}</span></h2></div>\n${sunGrid(l.filter(sunAt).length > 5 ? 'light' : '', l, landKind, i > 0)}${first ? '\n' + toRest : ''}`; };
   const fmtDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-  const desc = newest.length ? `The newest live webcams on Watch This Cam: ${newest.length} cameras added since launch, latest first. See what has just been switched on, from beaches and harbours to barns and bars.` : 'The newest live webcams added to Watch This Cam.';
+  const desc = newest.length ? `The newest live webcams on Watch This Cam: ${many(newest.length)} cameras added since launch, latest first. See what has just been switched on, from beaches and harbours to barns and bars.` : 'The newest live webcams added to Watch This Cam.';
   fs.writeFileSync(path.join(DIST, 'new.html'), head('Newest live cams: just added | Watch This Cam', desc, newest[0] ? sharePic(newest.find(c => isYT(c)) || newest[0]) : null, '/new.html', liveLd('Newest live cams', desc, '/new.html')) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › Newest cams</nav>
-<div class="hubhead"><h1>Newest live cams</h1><p>${newest.length ? `${newest.length} cameras added since we relaunched, latest first.` : 'Nothing new since launch yet. Check back soon.'}</p></div>
-${Object.keys(byDay).sort().reverse().map(d => `<div class="section-head"><h2>Added ${fmtDay(d)} <span class="muted-h">${byDay[d].length}${newest.filter(c => ADDED[c.id] === d).length > byDay[d].length ? ' of ' + newest.filter(c => ADDED[c.id] === d).length : ''} cams</span></h2></div>
-<div class="grid">${byDay[d].map(card).join('')}</div>`).join('\n')}
+<div class="hubhead"><h1>Newest live cams</h1><p>${newest.length ? `${many(newest.length)} cameras added since we relaunched, latest first.` : 'Nothing new since launch yet. Check back soon.'}</p></div>
+${Object.keys(byDay).sort().reverse().map(day).filter(Boolean).join('\n')}
+${toRest}
 ${hubFooter}
 </main>` + footer);
 }
@@ -2057,7 +2063,7 @@ ${LIVE_PAGES.map(l => `<a class="guidecard" href="/live/${l.slug}.html"><b>${esc
 <a class="guidecard" href="/news/"><b>Happening now</b><span>Big events, through the cams that can see them</span></a>
 <a class="guidecard" href="/live/northern-lights.html"><b>Northern lights tonight</b><span>NOAA forecast + cams in the dark</span></a>
 <a class="guidecard" href="/live/earthquakes.html"><b>Earthquakes this week</b><span>Live map + the nearest cams</span></a>
-<a class="guidecard" href="/new.html"><b>Newest cams</b><span>${newest.length ? newest.length + ' added since launch' : 'Just added'}</span></a>
+<a class="guidecard" href="/new.html"><b>Newest cams</b><span>${newest.length ? many(newest.length) + ' added since launch' : 'Just added'}</span></a>
 </div>
 </main>` + footer);
 
