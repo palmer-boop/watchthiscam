@@ -425,7 +425,7 @@
      "pacifica-pier-closeup-pacifica-ca",
      "mori-point-pacifica-ca",
      "point-reyes-national-seashore",
-     "san-francisco-camera",
+     "san-francisco-bay-from-pier-23-cafe",
      "mersea-restaurant-bay-view-san-francisco",
      "san-francisco-oakland-bay-bridge-camera"
     ]
@@ -491,9 +491,9 @@
     38,
     -122.98
    ],
-   "san-francisco-camera": [
-    37.79,
-    -122.4
+   "san-francisco-bay-from-pier-23-cafe": [
+    37.803,
+    -122.401
    ],
    "mersea-restaurant-bay-view-san-francisco": [
     37.824,
@@ -630,7 +630,6 @@
      "south-lake-tahoe-california",
      "palisades-tahoe-ski-resort-palisades-bas",
      "sierra-at-tahoe-grandview",
-     "truckee-california-truckee-railroad-muse",
      "bear-valley-mountain-resort-summit",
      "reno-arch-camera",
      "rno-airport-reno",
@@ -705,10 +704,6 @@
    "sierra-at-tahoe-grandview": [
     38.8,
     -120.081
-   ],
-   "truckee-california-truckee-railroad-muse": [
-    39.328,
-    -120.183
    ],
    "bear-valley-mountain-resort-summit": [
     38.492,
