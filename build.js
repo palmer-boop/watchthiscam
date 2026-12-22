@@ -95,7 +95,12 @@ const isFW = c => c.net === 'foto-webcam' && !!c.playerUrl;
 // foto-webcam.eu lets its pictures be shown where a click on the picture opens its own page. Only card() below does that, so lists made any
 // other way (search, map, share pictures, small lists) get a drawing instead of their picture.
 const thumb = c => isFW(c) ? '/mountain.svg' : realThumb(c);
-const realThumb = c => c.type === 'image' ? c.thumbUrl || c.imageUrl : isPlayer(c) ? (c.thumbUrl || '/live.svg') : `https://i.ytimg.com/vi/${c.videoId}/mqdefault.jpg`;
+// Wide panoramas (research/panos.json), shown as a view you can drag round. r: how many times wider than high; c: where its best part is, 0 to 1; full: it closes into a whole circle.
+const PANOS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'panos.json'))); } catch (e) { return {}; } })();
+const pano = c => c.type === 'image' && PANOS[c.id] || null;
+const panoPic = c => c.imageUrl.replace(/\/(default|half|original|full|thumbnail)$/, '') + '/quarter';   // Roundshot's 512 pixels high version
+const panoAt = c => { const p = pano(c), k = p.r * 9 / 16; return Math.round(Math.max(0, Math.min(1, (p.c * k - .5) / (k - 1))) * 100); };   // so that a card shows the best part
+const realThumb = c => pano(c) ? panoPic(c) : c.type === 'image' ? c.thumbUrl || c.imageUrl : isPlayer(c) ? (c.thumbUrl || '/live.svg') : `https://i.ytimg.com/vi/${c.videoId}/mqdefault.jpg`;
 const bigThumb = c => isFW(c) ? DEFAULT_OG : isYT(c) ? `https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg` : c.type === 'image' ? c.imageUrl : thumb(c);
 // Windy webcams expose an embeddable player (timelapse + near-live) keyed by the webcam id in the source URL.
 const windyId = c => { const m = (c.source || '').match(/windy\.com\/webcams\/(\d+)/); return m ? m[1] : null; };
@@ -124,7 +129,8 @@ const tideBox = c => {
   const [la, ln] = s ? [s[1], s[2]] : c.loc === 'exact' ? [c.mla, c.mln] : [t.lat, t.lon];
   return `<section class="tidebox" ${s ? surfLine(c.id, s) : `data-la="${la}" data-ln="${ln}"`}><h2>${s ? 'Surf and tides' : 'Tides'}</h2>${s ? '<p class="wavein" hidden></p>' : ''}<div class="tidein"></div><p><a href="https://tides.watch/${t ? 'spots/' + t.slug + '/' : ''}">${t ? 'All tide times for ' + esc(t.name) : 'Tide times'} on tides.watch →</a></p>${BEACH_AT[c.id] && t ? `<p>${esc(t.name)} is the nearest beach we have tide times for, about ${Math.round(kmBetween(c.lat, c.lon, t.lat, t.lon))} km away.</p>` : ''}${s ? coastMates(c) : ''}</section><script src="/tides.js" defer></script>`;
 };
-const plainName = s => ' ' + s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+const ODD = { ø: 'o', ł: 'l', đ: 'd', ð: 'd', þ: 'th', ß: 'ss', æ: 'ae', œ: 'oe' };
+const plainName = s => ' ' + s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[øłđðþßæœ]/g, x => ODD[x]).replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
 TIDES.forEach(s => { s.k = plainName(s.name); });
 // The tides.watch beach for a cam: one named in the cam's own name (40 km at most), else the nearest (25 km at most).
 const tideFor = c => { if (c.lat == null || c.lon == null || !['beach', 'surf', 'harbour', 'nature'].includes(c.category)) return null; const k = plainName(c.name); let best = null, bd = 1e9, named = null, nd = 40; for (const s of TIDES) { const d = kmBetween(c.lat, c.lon, s.lat, s.lon); if (d < bd) { bd = d; best = s; } if (d < nd && s.k.length > 6 && k.includes(s.k)) { nd = d; named = s; } } return named || (bd <= 25 ? best : null); };
@@ -138,12 +144,14 @@ function playerInner(c) {
   if (isFW(c)) return `<iframe class="fwframe" src="${esc(c.playerUrl)}" scrolling="no" allowfullscreen title="${esc(c.name)}"></iframe>`;
   // Six cameras in a ring on an ocean buoy, sent as one very wide picture: shown as a view you can drag round (src/static/cam.js).
   if (c.strip) return `<span class="pill snap"><span class="dot"></span>PHOTO</span><div class="look" id="look" tabindex="0" role="img" aria-label="${esc(c.name)}: a wide view all the way round. Drag it, or use the left and right arrow keys, to look around."><img id="camimg" draggable="false" src="${esc(c.imageUrl)}" alt="" data-refresh="${c.refreshSeconds || 600}"></div>`;
+  const P = pano(c);
+  if (P) return `<span class="pill snap"><span class="dot"></span>PHOTO</span><div class="look" id="look" data-c="${P.c}"${P.full ? '' : ' data-ends'} tabindex="0" role="img" aria-label="${esc(c.name)}: a wide view${P.full ? ' all the way round' : ''}. Drag it, or use the left and right arrow keys, to look around."><img id="camimg" draggable="false" src="${esc(panoPic(c))}" alt="" data-refresh="${c.refreshSeconds || 600}"></div>`;
   const wid = windyId(c);
   if (wid) return `<iframe class="windyplayer" src="https://webcams.windy.com/webcams/public/embed/player/${wid}/day" allow="autoplay; fullscreen" allowfullscreen title="${esc(c.name)}"></iframe>`;
-  const live = c.isMjpeg;
+  const live = c.isMjpeg, now = !live && !!(netOf(c) || {}).bust;   // bust: this operator's fixed address can hand out an old copy, so the time goes behind it from the first moment
   return `<span class="pill${live ? '' : ' snap'}"><span class="dot"></span><span id="campilltxt">${live ? 'LIVE' : 'PHOTO'}</span></span>
-<img class="contain" id="camimg" onerror="this.onerror=null;this.src='/ph.svg'" src="${esc(c.imageUrl)}" alt="${esc(c.name)}"${live ? '' : ` data-refresh="${c.refreshSeconds || 10}"`}>
-${live ? '' : `<script>(function(){var i=document.getElementById('camimg'),t=document.getElementById('campilltxt'),u=${JSON.stringify(c.imageUrl)},s=(+i.dataset.refresh||10)*1000;i.addEventListener('load',function(){if((''+i.src).indexOf('/ph.svg')<0&&t)t.textContent='PHOTO';});setInterval(function(){if(t)t.textContent='REFRESHING';i.src=u+(u.indexOf('?')<0?'?':'&')+'_t='+Date.now();},s);})();</script>`}`;
+<img class="contain" id="camimg" onerror="this.onerror=null;this.src='/ph.svg'"${now ? '' : ` src="${esc(c.imageUrl)}"`} alt="${esc(c.name)}"${live ? '' : ` data-refresh="${c.refreshSeconds || 10}"`}>
+${live ? '' : `<script>(function(){var i=document.getElementById('camimg'),t=document.getElementById('campilltxt'),u=${JSON.stringify(c.imageUrl)},s=(+i.dataset.refresh||10)*1000;i.addEventListener('load',function(){if((''+i.src).indexOf('/ph.svg')<0&&t)t.textContent='PHOTO';});function go(){i.src=u+(u.indexOf('?')<0?'?':'&')+'_t='+Date.now();}${now ? 'go();' : ''}setInterval(function(){if(t)t.textContent='REFRESHING';go();},s);})();</script>`}`;
 }
 
 const REGION_NAMES = new Intl.DisplayNames(['en'], { type: 'region' });
@@ -602,7 +610,7 @@ const HIDEMINI = `onerror="var m=this.closest('.mini');if(m)m.style.display='non
 // Time zones: a table of names, and each cam's place in it (all.js uses them; the browser works out the offset, summer time included).
 const TZS = [...new Set(cams.map(c => c.tz).filter(Boolean))], tzIdx = {}; TZS.forEach((z, i) => tzIdx[z] = i);
 // Our own small player for live video that operators publish openly as a plain stream. It only plays the California road cams and the hosts of our own list.
-const PLAY_HOSTS = [...new Set(cams.filter(c => c.direct && c.videoUrl).flatMap(c => [c.videoUrl, c.thumbUrl]).filter(Boolean).map(u => new URL(u).host))];
+const PLAY_HOSTS = [...new Set(cams.filter(c => c.direct && c.videoUrl).flatMap(c => [c.videoUrl, c.thumbUrl]).filter(u => /^https:/.test(u || '')).map(u => new URL(u).host))];
 fs.writeFileSync(path.join(DIST, 'play.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Live video | Watch This Cam</title>
 <style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video,img{width:100%;height:100%;object-fit:contain;display:block}#n{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:8px;background:rgba(0,0,0,.65);color:#fff;font:16px system-ui,sans-serif}</style></head><body>
 <video id="v" muted autoplay playsinline></video><span id="n" hidden>Video paused by the operator: latest picture</span>
@@ -632,7 +640,7 @@ const livePill = c => RESTING[c.id] ? `<span class="pill snap">RESTING</span>` :
   : `<span class="pill"><span class="dot"></span>LIVE</span>`;
 const cardWith = (c, sub) => isFW(c) ? `<div class="card"><a class="thumb" href="${esc(c.source)}" target="_blank" rel="noopener" title="Opens this camera on foto-webcam.eu">${livePill(c)}<span class="pill out">foto-webcam.eu ↗</span><img loading="lazy" ${HIDECARD} src="${esc(realThumb(c))}" alt="${esc(c.name)}"></a>
 <a class="meta" href="/cam/${c.id}.html"><b>${flag(c.country) ? flag(c.country) + ' ' : ''}${esc(c.name)}</b><span>${esc(sub)}</span></a></div>` : `<a class="card" href="/cam/${c.id}.html">
-<div class="thumb">${livePill(c)}<img loading="lazy" ${HIDECARD} src="${thumb(c)}" alt="${esc(c.name)}"></div>
+<div class="thumb">${livePill(c)}<img loading="lazy"${(netOf(c) || {}).bust && c.type === 'image' ? ` onload="if(!this.dataset.k){this.dataset.k=1;this.src+='?t='+Math.floor(Date.now()/6e5)}"` : ''}${c.strip ? ' style="object-position:39.8% 0"' : pano(c) ? ` style="object-position:${panoAt(c)}% 50%"` : ''} ${HIDECARD} src="${esc(thumb(c))}" alt="${esc(c.name)}"></div>
 <div class="meta"><b>${flag(c.country) ? flag(c.country) + ' ' : ''}${esc(c.name)}</b><span>${esc(sub)}</span></div></a>`;
 const card = c => cardWith(c, [c.countryLabel, c.catLabel].filter(Boolean).join(' · '));
 
@@ -981,7 +989,7 @@ const noEmbed = c => !!(OWN_PAGE[c.id] || ONYT(c));   // no embed offered: it wo
 const camDesc = c => {
   if (!awake(c)) return `${seoName(c)}${c.place && !seoName(c).toLowerCase().includes(c.place.toLowerCase()) ? ', ' + c.place : ''}: this camera is having a rest at the moment. See where it is, who runs it and other live cameras like it on Watch This Cam. Free, no sign-up.`;
   const k = feedKind(c), n = seoName(c), local = LOCAL_WORD[c.country];
-  const what = k === 'video' ? 'live video from the camera' : k === 'fw' ? 'a sharp new picture about every 10 minutes, and you can look back through the day' : c.strip ? 'the latest picture from a ring of six cameras out at sea' : k === 'windy' ? 'the latest picture from the camera and a timelapse of the day' : `a live photo from the camera, updated ${every(c.refreshSeconds)}`;
+  const what = k === 'video' ? 'live video from the camera' : k === 'fw' ? 'a sharp new picture about every 10 minutes, and you can look back through the day' : c.strip ? 'the latest picture from a ring of six cameras out at sea' : pano(c) ? `a wide ${pano(c).full ? 'all-round ' : ''}photo you can drag, updated ${every(c.refreshSeconds)}` : k === 'windy' ? 'the latest picture from the camera and a timelapse of the day' : `a live photo from the camera, updated ${every(c.refreshSeconds)}`;
   const extras = c.loc === 'exact' || c.loc === 'city' ? ' Plus the weather there now, sunrise and sunset, and the local time.' : c.tz ? ' Plus the local time there.' : '';
   const spot = `${n}${c.place && !n.toLowerCase().includes(c.place.toLowerCase()) ? ', ' + c.place : ''}`;
   if (c.tour) return `${n}: a live stream that moves from one camera to the next, so the view keeps changing. Watch it on Watch This Cam. Free, no sign-up.`;
@@ -1001,6 +1009,7 @@ function camFaq(c) {
     : c.direct ? `Yes. It is live video straight from the camera, published by ${op}. If the video stops, you see the camera's latest picture instead.`
     : isPlayer(c) ? `Yes. It is a live video stream. The camera's operator publishes it through ${c.network || op}, and it plays here in that network's own player. If the player stays blank, the stream is offline for now.`
     : k === 'fw' ? `It is a live photo cam, not moving video. foto-webcam.eu takes a new, very sharp picture about every 10 minutes and it plays here in their own player. Drag the bar under the picture to look back through the day.`
+    : pano(c) ? `It is a live photo cam, not moving video. ${op} takes a new wide picture ${every(c.refreshSeconds)}${pano(c).full ? ', all the way round' : ''}. Drag it, or use the arrow keys, to look around.`
     : c.strip ? `It is a live photo cam, not moving video. Six cameras on the buoy take pictures in daylight, and the newest set is shown here as one wide view. At night it is just dark out there.`
     : k === 'windy' ? `It is a near-live view. The picture comes from the windy.com webcam player, which shows the camera's latest image and a timelapse of the day.`
     : c.isMjpeg ? `Yes. It is a live motion stream straight from the camera, published by ${op}.`

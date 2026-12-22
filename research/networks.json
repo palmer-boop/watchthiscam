@@ -45,7 +45,8 @@
   "credit": "Picture: MET Norway",
   "licence": "Licence CC BY 4.0.",
   "licenceUrl": "https://www.met.no/en/free-meteorological-data/Licensing-and-crediting",
-  "host": "obs-view.met.no"
+  "host": "obs-view.met.no",
+  "skip": "the licence page does not mention the cameras"
  },
  "phenocam": {
   "name": "PhenoCam Network",
@@ -62,7 +63,8 @@
   "credit": "Data from Kiruna allsky camera provided by Kiruna Atmospheric and Geophysical Observatory at Swedish Institute of Space Physics",
   "licence": "Licence CC BY 4.0.",
   "licenceUrl": "https://www.irf.se/en/forskning/kago/license/",
-  "host": "www.irf.se"
+  "host": "www.irf.se",
+  "bust": true
  },
  "imo": {
   "name": "Icelandic Meteorological Office",
@@ -80,10 +82,11 @@
  "meteogalicia": {
   "name": "MeteoGalicia",
   "home": "https://www.meteogalicia.gal/",
-  "credit": "Picture: MeteoGalicia, Xunta de Galicia",
+  "credit": "Fonte dos datos: Xunta de Galicia (MeteoGalicia), shown unaltered at the time of viewing",
   "licence": "Licence CC BY-SA 4.0.",
-  "licenceUrl": "https://abertos.xunta.gal/catalogo/medio-abiente/-/dataset/0385/json-camaras-meteogalicia",
-  "host": "www.meteogalicia.gal"
+  "licenceUrl": "https://abertos.xunta.gal/condicions-de-uso",
+  "host": "www.meteogalicia.gal",
+  "bust": true
  },
  "trento": {
   "name": "Provincia autonoma di Trento",
@@ -91,7 +94,8 @@
   "credit": "Picture: Provincia autonoma di Trento",
   "licence": "Licence CC BY 4.0.",
   "licenceUrl": "https://www.provincia.tn.it/en/Informative/Legal-notes-and-credits",
-  "host": "pctrento.it"
+  "host": "pctrento.it",
+  "skip": "the province’s licence does not clearly cover this address"
  },
  "meteotrentino": {
   "name": "Meteotrentino",
@@ -117,12 +121,13 @@
   "licence": "Open use, the source must be named.",
   "licenceUrl": "https://opendata.swiss/en/dataset/wetterkameras",
   "host": "backend.roundshot.com",
-  "match": "MeteoSwiss|MeteoSchweiz|MeteoSuisse"
+  "match": "MeteoSwiss|MeteoSchweiz|MeteoSuisse",
+  "skip": "the open data entry covers only the list of cameras, not the pictures"
  },
  "fvg": {
   "name": "Protezione Civile Friuli Venezia Giulia",
   "home": "https://www.protezionecivile.fvg.it/",
-  "credit": "Source: Protezione Civile della Regione Friuli Venezia Giulia",
+  "credit": "Fonte: Protezione Civile della Regione Friuli Venezia Giulia; ARPA FVG, www.meteo.fvg.it",
   "licence": "Licence CC BY 4.0.",
   "licenceUrl": "https://monitor.protezionecivile.fvg.it/licenza",
   "host": "www.osmer.fvg.it"
@@ -138,7 +143,7 @@
  "izana": {
   "name": "AEMET Izaña",
   "home": "https://izana.aemet.es/",
-  "credit": "Source: AEMET, Izaña Atmospheric Research Center",
+  "credit": "© AEMET, Izaña Atmospheric Research Center, shown at the time of viewing",
   "licence": "Free to reuse with the source named.",
   "licenceUrl": "https://izana.aemet.es/legal-notice/",
   "host": "izana.aemet.es"
@@ -149,12 +154,13 @@
   "credit": "Source: Cabildo Insular de La Palma, open data",
   "licence": "Free to reuse with the source named.",
   "licenceUrl": "https://www.opendatalapalma.es/pages/avisolegal",
-  "host": "locserhom.ddns.net"
+  "host": "locserhom.ddns.net",
+  "skip": "no terms for the pictures"
  },
  "vigo": {
   "name": "Concello de Vigo",
   "home": "https://datos.vigo.org/",
-  "credit": "Source: Concello de Vigo, open data",
+  "credit": "Fuente de los datos: Ayuntamiento de Vigo, shown live at the time of viewing",
   "licence": "Licence ODC-BY.",
   "licenceUrl": "https://datos.vigo.org/es/condiciones-de-uso-de-los-datos/",
   "host": "camaras.vigo.org"
@@ -165,14 +171,15 @@
   "credit": "Video: INGV Osservatorio Etneo",
   "licence": "Licence CC BY 4.0.",
   "licenceUrl": "https://doi.org/10.13127/etna/tvchn",
-  "host": "garr.tv"
+  "host": "garr.tv",
+  "ownTerms": true
  },
  "bizkaia": {
   "name": "Diputación Foral de Bizkaia",
   "home": "https://www.bizkaimove.eus/",
-  "credit": "Source: Diputación Foral de Bizkaia",
+  "credit": "Fuente de los datos: www.opendatabizkaia.eus",
   "licence": "Licence CC BY 4.0.",
-  "licenceUrl": "https://opendata.euskadi.eus/catalogo/-/trafico/",
+  "licenceUrl": "https://www.opendatabizkaia.eus/es/info/aviso-legal",
   "host": "www.bizkaimove.eus"
  },
  "vitoria": {
@@ -197,7 +204,8 @@
   "credit": "Picture: Comune di San Vincenzo",
   "licence": "Licence CC BY 4.0.",
   "licenceUrl": "https://www.comune.sanvincenzo.li.it/Note-legali",
-  "host": "lnx.comune.sanvincenzo.li.it"
+  "host": "lnx.comune.sanvincenzo.li.it",
+  "skip": "no terms for the camera pages"
  },
  "pievepelago": {
   "name": "Comune di Pievepelago",
@@ -245,6 +253,7 @@
   "credit": "Source: Stadt Bretten",
   "licence": "Licence CC BY 4.0.",
   "licenceUrl": "https://opendata.readi.de/dataset/ac67a1e6-ccac-4d6b-9f97-253fb3e092a0",
-  "host": "www.bretten.de"
+  "host": "www.bretten.de",
+  "skip": "two different statements about the terms"
  }
 }

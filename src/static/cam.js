@@ -152,12 +152,13 @@ if(rep){var film=null,pic=$('camimg'),repTxt=rep.innerHTML;rep.onclick=function(
  film.onerror=function(){if(!film)return;film.remove();film=null;pic.style.visibility='';rep.classList.remove('on');rep.innerHTML='The film is not there right now';rep.disabled=true;};
  pic.style.visibility='hidden';pl.appendChild(film);rep.classList.add('on');rep.innerHTML='◼ Back to the latest picture';};}
 
-// Ocean buoys: one very wide picture that goes all the way round, so it can be turned for ever. Drag, swipe, or use the arrow keys.
+// Ocean buoys and panoramas: one very wide picture. One that goes all the way round can be turned for ever; one with two ends (data-ends) stops there. Drag, swipe, or use the arrow keys.
 var look=$('look');
 if(look){(function(){
  var im=$('camimg'),u=im.getAttribute('src'),x=0,ring=0,auto=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),drag=null,last=0,seenIt=true;
- function size(){ring=im.naturalWidth?look.clientHeight*im.naturalWidth/im.naturalHeight:0;}
- function paint(){if(ring)look.style.backgroundPosition=(-(((x%ring)+ring)%ring)).toFixed(1)+'px 0';}
+ var ends=look.hasAttribute('data-ends'),at=+look.dataset.c||0,way=1;
+ function size(){ring=im.naturalWidth?look.clientHeight*im.naturalWidth/im.naturalHeight:0;if(ring&&at){x=at*ring-look.clientWidth/2;at=0;}}
+ function paint(){if(!ring)return;if(ends){var m=Math.max(0,ring-look.clientWidth);if(x<=0){x=0;way=1;}else if(x>=m){x=m;way=-1;}}look.style.backgroundPosition=(ends?-x:-(((x%ring)+ring)%ring)).toFixed(1)+'px 0';}
  function use(src){look.style.backgroundImage='url("'+src.replace(/"/g,'%22')+'")';look.classList.add('on');size();paint();}
  if(im.complete&&im.naturalWidth)use(u);else im.addEventListener('load',function(){use(u);});
  addEventListener('resize',function(){size();paint();});document.addEventListener('fullscreenchange',function(){setTimeout(function(){size();paint();},200);});
@@ -166,7 +167,7 @@ if(look){(function(){
  look.addEventListener('pointermove',function(e){if(drag){x=drag[1]-(e.clientX-drag[0]);paint();}});
  function drop(){drag=null;look.classList.remove('held');}look.addEventListener('pointerup',drop);look.addEventListener('pointercancel',drop);
  look.addEventListener('keydown',function(e){if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();e.stopPropagation();auto=false;x+=(e.key==='ArrowRight'?1:-1)*60;paint();});
- (function step(t){if(auto&&seenIt&&!document.hidden&&last){x+=Math.min(60,t-last)*0.018;paint();}last=t;if(auto)requestAnimationFrame(step);})(0);
+ (function step(t){if(auto&&seenIt&&!document.hidden&&last){x+=Math.min(60,t-last)*0.018*way;paint();}last=t;if(auto)requestAnimationFrame(step);})(0);
  setInterval(function(){var n=new Image(),v=u+(u.indexOf('?')<0?'?':'&')+'_t='+Date.now();n.onload=function(){im.src=v;use(v);};n.src=v;},(+im.dataset.refresh||600)*1000);
 })();}
 
