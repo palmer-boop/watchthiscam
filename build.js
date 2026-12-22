@@ -108,10 +108,12 @@ const OWNTHUMB = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT
 const realThumb = c => pano(c) ? panoPic(c) : c.type === 'image' ? c.thumbUrl || (OWNTHUMB[c.id] && OWNTHUMB[c.id].own ? `/thumbs/${c.id}.jpg` : c.imageUrl) : isPlayer(c) ? (c.thumbUrl || '/live.svg') : `https://i.ytimg.com/vi/${c.videoId}/mqdefault.jpg`;
 // windy.com also keeps the last picture each camera took by daylight: used in link previews (never a black square), and by day.js where it is dark at the moment.
 const WINDYNOW = '/_/preview/plain/current/';
-const hasDay = c => c.type === 'image' && !c.thumbUrl && (c.imageUrl || '').includes(WINDYNOW) && !RESTING[c.id];
-const dayPic = c => c.imageUrl.replace(WINDYNOW, WINDYNOW.replace('current', 'daylight'));
-const dayAt = c => hasDay(c) && c.mla != null && (c.loc === 'exact' || c.loc === 'city') ? ` data-day="${c.mla.toFixed(1)},${c.mln.toFixed(1)}"` : '';
-const sharePic = c => hasDay(c) ? dayPic(c) : bigThumb(c);
+// For cams under a free licence we keep a small daylight picture ourselves (research/thumbs-make.mjs): { day: the date it was taken }.
+const ownDay = c => c.type === 'image' && !c.strip && !pano(c) && (OWNTHUMB[c.id] || {}).day;
+const hasDay = c => c.type === 'image' && !RESTING[c.id] && !!(ownDay(c) || !c.thumbUrl && (c.imageUrl || '').includes(WINDYNOW));
+const dayPic = c => ownDay(c) ? `/thumbs/${c.id}.jpg` : c.imageUrl.replace(WINDYNOW, WINDYNOW.replace('current', 'daylight'));
+const dayAt = c => hasDay(c) && c.mla != null && (c.loc === 'exact' || c.loc === 'city') ? ` data-day="${c.mla.toFixed(1)},${c.mln.toFixed(1)}"${ownDay(c) ? ` data-src="${dayPic(c)}"` : ''}` : '';
+const sharePic = c => ownDay(c) || (OWNTHUMB[c.id] || {}).own ? `https://www.watchthiscam.com/thumbs/${c.id}.jpg` : hasDay(c) ? dayPic(c) : bigThumb(c);
 const bigThumb = c => isFW(c) ? DEFAULT_OG : isYT(c) ? `https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg` : c.type === 'image' ? c.imageUrl : thumb(c);
 // Windy webcams expose an embeddable player (timelapse + near-live) keyed by the webcam id in the source URL.
 const windyId = c => { const m = (c.source || '').match(/windy\.com\/webcams\/(\d+)/); return m ? m[1] : null; };
@@ -167,7 +169,7 @@ ${live ? '' : `<script>(function(){var i=document.getElementById('camimg'),t=doc
 
 const REGION_NAMES = new Intl.DisplayNames(['en'], { type: 'region' });
 const regionName = cc => { try { const n = cc && cc !== 'XX' && cc !== 'CB' ? REGION_NAMES.of(cc) : ''; return n && n !== cc ? n.replace('Türkiye', 'Turkey').replace(' SAR China', '') : ''; } catch (e) { return ''; } };
-const NEEDS_THE = new Set(['U.S. Virgin Islands', 'Cayman Islands', 'Turks & Caicos Islands', 'USA', 'UK', 'Netherlands', 'Caribbean', 'Philippines', 'UAE', 'Maldives', 'Bahamas', 'Czech Republic', 'Faroe Islands', 'Cook Islands', 'Falkland Islands', 'British Virgin Islands', 'Dominican Republic', 'United States', 'United Kingdom',
+const NEEDS_THE = new Set(['Grand Canyon', 'Aleutian Islands', 'Great Smoky Mountains', 'U.S. Virgin Islands', 'Cayman Islands', 'Turks & Caicos Islands', 'USA', 'UK', 'Netherlands', 'Caribbean', 'Philippines', 'UAE', 'Maldives', 'Bahamas', 'Czech Republic', 'Faroe Islands', 'Cook Islands', 'Falkland Islands', 'British Virgin Islands', 'Dominican Republic', 'United States', 'United Kingdom',
   'Isle of Man', 'Allgäu', 'Chiemgau', 'Kitzbühel Alps', 'Arlberg', 'Zillertal', 'Dolomites', 'Westfjords', 'Outer Banks', 'Florida Keys', 'San Juan Islands', 'High Tatras', 'Isle of Wight', 'Belgian Coast', 'Masai Mara', 'Noto Peninsula', 'Cinque Terre', 'Engadine', 'Italian Riviera', 'Slovenian Coast', 'Spanish Pyrenees', 'White Mountains', 'Kootenays', 'Oregon Coast']);
 function blurb(c) {
   if (c.tour) return 'This stream moves from one camera to the next, so the view keeps changing. Stay a few minutes and you see more of them.';   // research/fixes.json: a tour of several cams
@@ -200,7 +202,7 @@ const slugify = s => String(s).toLowerCase().replace(/&/g, ' and ').replace(/[^a
 function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
 // research/enrich-geo.js output: exact coords + IANA time zone (+ US state) for direct-feed cams.
 const GEOX = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'geo.json'))); } catch (e) { return {}; } })();
-for (const c of cams) { const g = c.imageUrl && GEOX[c.imageUrl]; if (g) { if (c.lat == null || c.lon == null) { c.lat = g.lat; c.lon = g.lon; } c.tz = g.tz; if (g.st) c.state = g.st; } }
+for (const c of cams) { const g = c.imageUrl && GEOX[c.imageUrl]; if (g && !/cruise ship, view from on board|bridge cam$/i.test(c.name)) {   /* a ship has no fixed spot */ if (c.lat == null || c.lon == null) { c.lat = g.lat; c.lon = g.lon; } c.tz = g.tz; if (g.st) c.state = g.st; } }
 // research/places.json: where a cam is when its operator gives no position, looked up from its name: [latitude, longitude, town, time zone, US state].
 // It is the town or the named beach or square, not the camera itself, so these pins count as "town level" everywhere.
 const PLACED = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'places.json'))); } catch (e) { return {}; } })();
@@ -377,14 +379,20 @@ const CITIES = [
   ['St. Croix','CB|VI',['st. croix','saint croix','christiansted','frederiksted'],17.74,-64.73,'America/St_Thomas','',2],
   ['Santos and Guarujá','BR',['santos','guarujá','praia grande, são paulo'],-23.97,-46.31,'America/Sao_Paulo','',2],
   ['Valparaíso and Viña del Mar','CL',['valparaíso','valparaiso','viña del mar','reñaca','concón'],-33.03,-71.58,'America/Santiago','',2],
+  ['Grand Canyon','US',['grand canyon','bright angel creek'],36.06,-112.14,'America/Phoenix','Arizona',2],
+  ['Aleutian Islands','US',['aleutian islands','aleutians'],52.9,-169.3,'America/Adak','Alaska',2],
+  ['Mauna Kea and Mauna Loa','US',['mauna kea','mauna loa'],19.65,-155.53,'Pacific/Honolulu','Hawaii',2],
+  ['Great Smoky Mountains','US',['great smoky','smoky mountains','gatlinburg','newfound gap','pigeon forge'],35.62,-83.5,'America/New_York','',2],
   ['Patagonia','AR|CL',['patagonia','el chaltén','ushuaia','bariloche','cerro catedral','isla tova','isla tovita','puerto madryn','calafate','perito moreno','torres del paine','puerto williams','punta arenas','puerto natales','chubut','fitz roy','villa la angostura','san martín de los andes',"villa o'higgins",'alto palena'],-46,-69.5,'America/Argentina/Buenos_Aires','',1],
 ];
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityDefs = CITIES.map(([name, ccs, terms, lat, lon, tz, st, region]) => ({ name, cc: ccs.split('|')[0], ccs: ccs.split('|'), lat, lon, tz, st, region: region || 0, slug: slugify(plainName(name)), re: new RegExp('(?<![\\p{L}\\p{N}_])(' + terms.map(reEsc).join('|') + ')(?![\\p{L}\\p{N}_])', 'iu') }));
-// Names that contain a city word but are somewhere else (Porto Moniz is Madeira, Piazza Venezia is Rome).
-const CITY_NOT = { miami: /little miami/i, split: /unije/i, chattanooga: /nashville to chattanooga/i, tokyo: /kiso observatory/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia|venezia giulia/i, yellowstone: /old faithful inn|miles city/i, dolomites: /sompdogna|sella nevea|friuli|monte cavallo/i, 'santos-and-guaruja': /santos.dumont/i, 'valparaiso-and-vina-del-mar': /san antonio/i, 'long-beach': /new york|washington|mississippi|island|carolina|\bN\.?Y\b|\bWA\b/i, vigo: /cangas de/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning/i };
+// Names that contain a city word but are somewhere else (unless the camera's own position says it is right there after all) (Porto Moniz is Madeira, Piazza Venezia is Rome).
+const CITY_NOT = { miami: /little miami/i, 'grand-canyon': /snowbowl/i, split: /unije/i, chattanooga: /nashville to chattanooga/i, tokyo: /kiso observatory/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia|venezia giulia/i, yellowstone: /old faithful inn|miles city/i, dolomites: /sompdogna|sella nevea|friuli|monte cavallo/i, 'santos-and-guaruja': /santos.dumont/i, 'valparaiso-and-vina-del-mar': /san antonio/i, 'long-beach': /new york|washington|mississippi|island|carolina|\bN\.?Y\b|\bWA\b/i, vigo: /cangas de/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning/i };
+// "Ithaca, New York: the hawks" means the state, not the city, unless the place named is a part of the city.
+const nyState = x => { const m = /^([^:]+), New York\b(?! City)/.exec(x) || /^([^:]+), N\.?Y\.?\b/.exec(x); return !!m && !/times square|brooklyn|manhattan|queens|bronx|staten|harlem|central park|coney|broadway|sixth avenue|fifth avenue|long island city|rockaway|nyc|new york/i.test(m[1]); };
 // A cam belongs to a town when its title, its name here or its area says so (and, in the USA, its state agrees).
-const cityOf = c => { const said = [c.was, c.name, c.area].filter(Boolean), at = c.state || (c.country === 'US' && stateFromName(c.name || '')) || ''; return cityDefs.find(d => d.ccs.includes(c.country) && !(d.st && at && d.st !== at) && said.some(x => d.re.test(x)) && !(CITY_NOT[d.slug] && said.some(x => CITY_NOT[d.slug].test(x)))) || null; };
+const cityOf = c => { const said = [c.was, c.name, c.area].filter(Boolean), at = c.state || (c.country === 'US' && stateFromName(c.name || '')) || ''; return cityDefs.find(d => d.ccs.includes(c.country) && !(d.st && at && d.st !== at) && said.some(x => d.re.test(x)) && !(CITY_NOT[d.slug] && said.some(x => CITY_NOT[d.slug].test(x)) && !(c.lat != null && !c.byName && Math.abs(c.lat - d.lat) < 0.12 && Math.abs(c.lon - d.lon) < 0.15)) && !(d.slug === 'new-york' && said.some(nyState))) || null; };
 // Countries with a single time zone: lets a cam with no coordinates still show the right local time.
 const COUNTRY_TZ = { IE: 'Europe/Dublin', PT: 'Europe/Lisbon', GB: 'Europe/London', JP: 'Asia/Tokyo', IT: 'Europe/Rome', NL: 'Europe/Amsterdam', ES: 'Europe/Madrid', CH: 'Europe/Zurich', TH: 'Asia/Bangkok', NZ: 'Pacific/Auckland', FI: 'Europe/Helsinki', NO: 'Europe/Oslo', SE: 'Europe/Stockholm', IS: 'Atlantic/Reykjavik', AT: 'Europe/Vienna', DE: 'Europe/Berlin', FR: 'Europe/Paris', KR: 'Asia/Seoul', HK: 'Asia/Hong_Kong', TW: 'Asia/Taipei', SG: 'Asia/Singapore', IN: 'Asia/Kolkata', AE: 'Asia/Dubai', VN: 'Asia/Ho_Chi_Minh', PH: 'Asia/Manila', MY: 'Asia/Kuala_Lumpur', GR: 'Europe/Athens', TR: 'Europe/Istanbul', CZ: 'Europe/Prague', HU: 'Europe/Budapest', PL: 'Europe/Warsaw', DK: 'Europe/Copenhagen', BE: 'Europe/Brussels', IL: 'Asia/Jerusalem', ZA: 'Africa/Johannesburg', KE: 'Africa/Nairobi', EG: 'Africa/Cairo', MA: 'Africa/Casablanca', SI: 'Europe/Ljubljana', GT: 'America/Guatemala', NA: 'Africa/Windhoek', NI: 'America/Managua', CR: 'America/Costa_Rica', BG: 'Europe/Sofia', LI: 'Europe/Vaduz', AZ: 'Asia/Baku', LU: 'Europe/Luxembourg', BA: 'Europe/Sarajevo', CN: 'Asia/Shanghai', CO: 'America/Bogota', PE: 'America/Lima', CL: 'America/Santiago',
   IM: 'Europe/London', FO: 'Atlantic/Faroe', CV: 'Atlantic/Cape_Verde', BM: 'Atlantic/Bermuda', DO: 'America/Santo_Domingo', BW: 'Africa/Gaborone', HR: 'Europe/Zagreb', LV: 'Europe/Riga', CY: 'Asia/Nicosia', ME: 'Europe/Podgorica', EE: 'Europe/Tallinn', GE: 'Asia/Tbilisi', RS: 'Europe/Belgrade', LT: 'Europe/Vilnius', SK: 'Europe/Bratislava', RO: 'Europe/Bucharest', MT: 'Europe/Malta', HN: 'America/Tegucigalpa', PA: 'America/Panama', JO: 'Asia/Amman', NP: 'Asia/Kathmandu', SA: 'Asia/Riyadh', ZW: 'Africa/Harare', BS: 'America/Nassau', PF: 'Pacific/Tahiti', UA: 'Europe/Kyiv', AR: 'America/Argentina/Buenos_Aires', UY: 'America/Montevideo', MK: 'Europe/Skopje', AL: 'Europe/Tirane', MV: 'Indian/Maldives', TN: 'Africa/Tunis', GI: 'Europe/Gibraltar', MC: 'Europe/Monaco', AD: 'Europe/Andorra', VI: 'America/St_Thomas', SX: 'America/Lower_Princes', TZ: 'Africa/Dar_es_Salaam', UG: 'Africa/Kampala', QA: 'Asia/Qatar', LK: 'Asia/Colombo', KH: 'Asia/Phnom_Penh', EC: 'America/Guayaquil', CU: 'America/Havana', FJ: 'Pacific/Fiji', MU: 'Indian/Mauritius' };
@@ -526,7 +534,7 @@ const varied = l => { const left = bestFirst(l), out = [];
     out.push(left.splice(bi, 1)[0]); }
   return out; };
 // at Lake Tahoe, on Sanibel Island, in Dublin
-const AT_PLACE = /^(Lake|Mount) |^(June Mountain|Mammoth Mountain|Kilauea|Sakurajima|Morskie Oko|Cape Canaveral|Starbase|Mobile Bay|Snoqualmie Pass)$/, ON_PLACE = / Island$|^Isle of |^(Oregon|Belgian|Slovenian) Coast$|^(Martha.s Vineyard|Cape Cod|Outer Banks|Italian Riviera)$/;
+const AT_PLACE = /^(Lake|Mount) |^(June Mountain|Mammoth Mountain|Kilauea|Sakurajima|Morskie Oko|Cape Canaveral|Starbase|Mobile Bay|Snoqualmie Pass)$/, ON_PLACE = / Island$|^Isle of |^(Oregon|Belgian|Slovenian) Coast$|^(Martha.s Vineyard|Cape Cod|Outer Banks|Italian Riviera|Mauna Kea and Mauna Loa)$/;
 const inWord = name => AT_PLACE.test(name) ? 'at' : ON_PLACE.test(name) ? 'on' : 'in';
 const inThe = name => (NEEDS_THE.has(name) ? 'the ' : '') + name, many = n => n.toLocaleString('en-US');
 for (const c of cams) if (!awake(c)) c.blurb = `This camera${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''} ${OWN_PAGE[c.id] ? 'cannot be played here at the moment, but you can watch it on YouTube' : OWNSITE(c) ? 'is shown by its owner on its own website only' : RESTING[c.id].yt ? 'can only be watched on YouTube at the moment' : 'is having a rest: it had stopped when we last checked'}. ${OWNSITE(c) ? 'We link to it there.' : 'We keep its page in case it comes back.'}`;
@@ -1285,7 +1293,7 @@ ${noEmbed(c) ? '' : `<div class="embedbox" id="embedbox" hidden>
 </div>`}
 <h1>${esc(seoName(c))}</h1>
 <p class="where">${[cityLink, regionLink, stateLink, countryLink, c.catLabel ? `<a href="/kind/${c.category}.html">${esc(c.catLabel)}</a>` : ''].filter(Boolean).join(' · ')}${hasNow ? '' : '<span id="localtime" class="localtime"></span>'}</p>
-<p class="about">${esc(c.blurb)}</p>${NOTES[c.id] ? `\n<p class="about placenote">${esc(NOTES[c.id])}</p>` : ''}${dayAt(c) ? `\n<figure class="byday"${dayAt(c)} hidden><img data-src="${esc(dayPic(c))}" alt="${esc(c.name)} by daylight" width="400" height="224"><figcaption>It is dark there now. This is the last picture this camera took by daylight.</figcaption></figure>` : ''}
+<p class="about">${esc(c.blurb)}</p>${NOTES[c.id] ? `\n<p class="about placenote">${esc(NOTES[c.id])}</p>` : ''}${dayAt(c) ? `\n<figure class="byday"${dayAt(c)} hidden><img data-src="${esc(dayPic(c))}" alt="${esc(c.name)} by daylight" width="400" height="224"><figcaption>It is dark there now. ${ownDay(c) ? `This is what it looks like by day: a picture from ${new Date(ownDay(c)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'This is the last picture this camera took by daylight.'}</figcaption></figure>` : ''}
 ${hasNow ? `<div class="nowstrip" id="now">
 <div><span>Local time</span><b id="nowtime">&nbsp;</b></div>
 <div><span>Weather ${c.loc === 'exact' ? 'at the camera' : (/^near /.test(townOf(c)) ? '' : 'in ') + esc(townOf(c))}</span><b id="nowwx">&nbsp;</b><i id="nowwx2"></i></div>
@@ -1549,6 +1557,8 @@ const hubButtons = (list, extra) => `<div class="actions"><a class="btn" id="pic
 const HUBJS = '<script src="/hub.js?v=1" defer></script>';
 const hubUrls = [];
 // The picture a shared list page shows: a YouTube still if the list has one, else the first picture we may show.
+// The line under the headline of a place: how many cams, how many of them live video, and what the others do.
+const countLine = (n, live, where, kinds) => `${many(n)} live ${n === 1 ? 'camera' : 'cameras'} from ${where}${kinds.length ? `: ${kinds.join(', ')}` : ''}. ${n === 1 ? (live ? 'It is live video.' : 'It is a photo cam, which regularly sends a new picture.') : live === n ? 'All of them are live video.' : !live ? 'They are photo cams, which regularly send a new picture.' : live === 1 ? 'One is live video, the others regularly send a new picture.' : n - live === 1 ? 'All but one are live video.' : `${many(live)} are live video, the others regularly send a new picture.`}`;
 const ogOf = l => { const c = l.find(c => awake(c) && isYT(c)) || l.find(c => awake(c) && !isFW(c)); return c ? sharePic(c) : null; };
 const livecount = l => l.filter(c => awake(c) && !(c.type === 'image' && !c.isMjpeg)).length;
 // One description shape for every place page: long enough to say something, and true for 1 cam or 200.
@@ -1592,7 +1602,7 @@ for (const co of hubCountries) {
   const live = livecount(list);
   const title = `${name} Live Webcams: watch ${many(list.length)} ${list.length === 1 ? 'camera' : 'cameras'} now`;
   const desc = hubDesc(many(list.length), inThe(name), topCats, localPhrase(co));
-  const intro = `${many(list.length)} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${inThe(name)} right now${topCats.length ? `: ${topCats.join(', ')}` : ''}.${live ? (list.length === 1 ? ' It is live video.' : ` ${live} of them ${live === 1 ? 'is' : 'are'} live video.`) : ''} Pick one to watch, or hit Surprise me to shuffle through them.`;
+  const intro = countLine(list.length, live, inThe(name), topCats) + ' Pick one to watch, or hit Surprise me to shuffle through them.';
   const gb = guideBits('place:' + countrySlug[co], list), sub = subIn(name), [start, first] = gb.top ? ['', []] : startHere(list, sub), others = list.filter(c => !first.includes(c));
   const partOf = c => c.region ? goRegion(c.region) : co === 'US' ? c.state && hubStateSet.has(c.state) && goState(c.state) : c.city && hubCitySet.has(c.city) && c.city.name !== name && goCity(c.city);
   const grid = inParts(others, sub, partOf, 'More of ' + inThe(name)), left = list.filter(c => !grid.includes(`/cam/${c.id}.html`) && !first.includes(c)).length;
@@ -1673,7 +1683,7 @@ for (const d of hubCities) {
   const title = `${name} Live Webcams: watch ${list.length} ${list.length === 1 ? 'camera' : 'cameras'} now`;
   const inLand = inName + (cross ? ' in ' + landWords : country && !name.includes(country) ? ', ' + country : '');   // "North Iceland", not "North Iceland, Iceland"
   const desc = hubDesc(list.length, inLand, topCats, '', inWord(name));
-  const intro = `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${inLand} right now${topCats.length ? `: ${topCats.join(', ')}` : ''}.${live ? (list.length === 1 ? ' It is live video.' : live === list.length ? ' All of them are live video.' : ` ${live} of them ${live === 1 ? 'is' : 'are'} live video.`) : ''} Pick one, or hit Surprise me to shuffle.`;
+  const intro = countLine(list.length, live, inLand, topCats) + ' Pick one, or hit Surprise me to shuffle.';
   const gb = guideBits('city:' + d.slug, list), sub = subIn(name, country), [start, first] = gb.top ? ['', []] : startHere(list, sub), region = !cross && cityRegion[d.slug], others = list.filter(c => !first.includes(c));
   // in a big region page (the Dolomites, North Iceland) or a town: what else there is close by, in the same state, region or country
   const home = d.st && hubStateSet.has(d.st) ? [goState(d.st)] : region ? [goRegion(region)] : [], kin = hubCities.filter(o => o !== d && (d.st ? o.st === d.st : o.ccs.some(x => d.ccs.includes(x)))).map(o => [o, kmBetween(d.lat, d.lon, o.lat, o.lon)]).sort((a, b) => a[1] - b[1]).slice(0, 14).map(x => goCity(x[0]));
@@ -1726,7 +1736,7 @@ for (const st of hubStates) {
     title: `${st} Live Webcams: watch ${list.length} ${list.length === 1 ? 'camera' : 'cameras'} now`,
     desc: hubDesc(list.length, st + ', USA', topCats),
     h1: `Live webcams in ${st}`,
-    intro: `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${st} right now${topCats.length ? `: ${topCats.join(', ')}` : ''}.${live ? (list.length === 1 ? ' It is live video.' : ` ${live} of them ${live === 1 ? 'is' : 'are'} live video.`) : ''} Pick one, or hit Surprise me to shuffle.`,
+    intro: countLine(list.length, live, st, topCats) + ' Pick one, or hit Surprise me to shuffle.',
     crumbsHtml: `<a href="/">Home</a> › ${countrySlug.US ? `<a href="/place/${countrySlug.US}.html">USA</a>` : 'USA'} › ${esc(st)}`,
     crumbLd: [['Home', '/'], ['USA', countrySlug.US ? '/place/' + countrySlug.US : '/browse'], [st]],
     clock: clockLine(st, list), buttons: mapButton('state', slugify(st), list), sub: subIn(st), all: '/browse?q=' + encodeURIComponent(st),
@@ -1735,6 +1745,10 @@ for (const st of hubStates) {
     after: trip ? `<div class="section-head"><h2>Plan a trip to ${esc(st)}</h2></div><div class="triprow">${trip}</div>` : '' });
 }
 const THEME_COPY = {
+  'mountain-huts': ['Live Mountain Hut Webcams', 'The view from mountain huts and refuges'],
+  'observatories': ['Observatory & Telescope Webcams', 'Big telescopes and the sky above them'],
+  'ocean-buoys': ['Live Ocean Buoy Cams', 'The open sea, seen from weather buoys far from land'],
+  'river-cams': ['Live River Cams', 'Rivers and creeks, seen from their gauging stations'],
   'airports': ['Live Airport Webcams', 'Runways, aprons and aircraft on approach'],
   'lighthouses': ['Live Lighthouse Webcams', 'Lighthouses and the coast around them'],
   'ports-and-ships': ['Live Port & Ship Webcams', 'Harbours, ferries, marinas and cruise ports'],
@@ -2894,7 +2908,7 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   fs.writeFileSync(path.join(DIST, 'all.js'), 'window.WTC_ALL=' + JSON.stringify({ cats, cos, pls, tzs: TZS, fw: Object.fromEntries(cams.filter(isFW).map(c => [c.id, (c.source.match(/\/webcam\/([^/]+)/) || [])[1]])), cams: ORDER.map(c => {
     const known = c.loc === 'exact' ? 1 : c.loc === 'city' ? 2 : 0;
     return [c.id, seoName(c), at(ci[c.countryLabel]), at(ki[c.category]), isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), known ? rnd(c.mla, known === 1 ? 3 : 2) : null, known ? rnd(c.mln, known === 1 ? 3 : 2) : null, known,
-      c.tz ? tzIdx[c.tz] : -1, (awake(c) ? 0 : 1) + (fresh.has(c.id) ? 2 : 0) + (realFrame(c) ? 4 : 0), at(pi[c.place])];
+      c.tz ? tzIdx[c.tz] : -1, (awake(c) ? 0 : 1) + (fresh.has(c.id) ? 2 : 0) + (realFrame(c) ? 4 : 0) + (ownDay(c) && awake(c) ? 8 : 0), at(pi[c.place])];
   }) }) + ';');
   // "Surprise me": eight small files that together hold every awake cam, one picked at random when the button is pressed. [id, live video 1 / photo 0, latitude, longitude]
   fs.mkdirSync(path.join(DIST, 'pool'), { recursive: true });

@@ -20,7 +20,7 @@
   "home": "https://www.ndbc.noaa.gov/buoycams.shtml",
   "credit": "Picture: NOAA National Data Buoy Center",
   "licence": "US public domain.",
-  "licenceUrl": "https://www.ndbc.noaa.gov/",
+  "licenceUrl": "https://www.weather.gov/disclaimer",
   "host": "www.ndbc.noaa.gov"
  },
  "vegagerdin": {
@@ -269,7 +269,7 @@
   "name": "National Park Service",
   "home": "https://www.nps.gov/subjects/webcams/",
   "credit": "Picture: National Park Service",
-  "licence": "US public domain.",
+  "licence": "US public domain. No protection is claimed in original U.S. Government works.",
   "licenceUrl": "https://www.nps.gov/aboutus/disclaimer.htm",
   "host": [
    "www.nps.gov",
@@ -324,7 +324,7 @@
   "home": "https://www.glerl.noaa.gov/metdata/",
   "credit": "Picture: NOAA GLERL",
   "licence": "US public domain.",
-  "licenceUrl": "https://www.glerl.noaa.gov/",
+  "licenceUrl": "https://www.glerl.noaa.gov/home/notice.html",
   "host": "www.glerl.noaa.gov"
  },
  "usgs-volcanoes": {
@@ -432,7 +432,7 @@
  "npolar": {
   "name": "Norwegian Polar Institute",
   "home": "https://www.npolar.no/en/",
-  "credit": "Picture: Norwegian Polar Institute",
+  "credit": "Credit: Norwegian Polar Institute, Zeppelin Webcamera Time Series",
   "licence": "Licence CC BY 4.0.",
   "licenceUrl": "https://doi.org/10.21334/npolar.2013.9fd6dae0",
   "host": "app.npolar.no"

@@ -10,6 +10,9 @@ for (const c of cams) {
   else if (r.k === 'img' && (r.s === 'gone' || r.s === 'stale' && r.h == null || r.c === 404)) out[c.id] = {};
   else if (r.k === 'yt' && ['ended', 'gone', 'noembed'].includes(r.s)) out[c.id] = r.s === 'noembed' && r.ps === 'OK' ? { yt: true } : {};   // yt = still live, only on YouTube
 }
+// The calm look at the YouTube pages (slowyt.mjs) is newer than the sweep above, so it wins, both ways.
+let Y = {}; try { Y = JSON.parse(fs.readFileSync(path.join(R, 'net/fresh/yt-slow.json'))); } catch (e) {}
+for (const c of cams) { const y = c.videoId && Y[c.videoId]; if (!y || y.at < at) continue; if (y.s === 'live') delete out[c.id]; else if (y.s === 'noembed') out[c.id] = { yt: true }; else if (y.s === 'ended' || y.s === 'gone') out[c.id] = {}; }
 // Put to rest by hand, because somebody looked: a frozen picture, a "temporarily unavailable" card. { id: { last: date of the last real picture, if known, seen: date we looked, why } }
 const H = JSON.parse(fs.readFileSync(path.join(R, 'resting-hand.json'))), ids = new Set(cams.map(c => c.id));
 // own = the owner's page: its terms do not let other sites show the picture, so our page only links there.
