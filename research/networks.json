@@ -403,5 +403,38 @@
   "licence": "OpenMB licence.",
   "licenceUrl": "https://www.gov.mb.ca/openmb/licence.html",
   "host": "www.manitoba511.ca"
+ },
+ "noirlab": {
+  "name": "International Gemini Observatory / NSF NOIRLab",
+  "home": "https://www.gemini.edu/",
+  "credit": "Credit: International Gemini Observatory/NOIRLab/NSF/AURA",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://noirlab.edu/public/copyright/",
+  "host": "www.gemini.edu"
+ },
+ "rubin": {
+  "name": "NSF-DOE Vera C. Rubin Observatory",
+  "home": "https://rubinobservatory.org/",
+  "credit": "Credit: NSF-DOE Vera C. Rubin Observatory/NOIRLab/SLAC/AURA",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://rubinobservatory.org/gallery/media-policy",
+  "host": "storage.googleapis.com",
+  "match": "epo_rubintv_data"
+ },
+ "effelsberg": {
+  "name": "Max Planck Institute for Radio Astronomy",
+  "home": "https://www.mpifr-bonn.mpg.de/en/effelsberg/webcam",
+  "credit": "Source: Max-Planck-Institut für Radioastronomie",
+  "licence": "Licence CC BY-SA 4.0.",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "host": "effwebcam.mpifr-bonn.mpg.de"
+ },
+ "npolar": {
+  "name": "Norwegian Polar Institute",
+  "home": "https://www.npolar.no/en/",
+  "credit": "Picture: Norwegian Polar Institute",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://doi.org/10.21334/npolar.2013.9fd6dae0",
+  "host": "app.npolar.no"
  }
 }

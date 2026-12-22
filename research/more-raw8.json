@@ -4335,23 +4335,6 @@
   "verified": ""
  },
  {
-  "name": "Alamudun District · East",
-  "location": "unknown, Kyrgyzstan",
-  "country": "KG",
-  "countryName": "Kyrgyzstan",
-  "category": "nature",
-  "imageUrl": "https://imgproxy.windy.com/_/preview/plain/current/1727857696/original.jpg",
-  "lat": 42.63968,
-  "lon": 74.62808,
-  "isMjpeg": false,
-  "https": true,
-  "refreshSeconds": 600,
-  "operator": "windy.com",
-  "sourcePage": "https://windy.com/webcams/1727857696",
-  "terms": "Webcam via windy.com; links to the Windy webcam page.",
-  "verified": ""
- },
- {
   "name": "La Plaine-des-Palmistes: Saint Denis",
   "location": "La Plaine-des-Palmistes, France",
   "country": "FR",

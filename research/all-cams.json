@@ -38864,22 +38864,6 @@
   "countryName": "Spain"
  },
  {
-  "id": "hawaii-mauna-kea-mt-from-mauna-loa-obser",
-  "name": "Hawaii: Mauna Kea Mt. from Mauna Loa Observatory (looking to",
-  "country": "US",
-  "category": "mountain",
-  "type": "image",
-  "imageUrl": "https://imgproxy.windy.com/_/preview/plain/current/1295042416/original.jpg",
-  "isMjpeg": false,
-  "refreshSeconds": 600,
-  "channel": "windy.com",
-  "source": "https://windy.com/webcams/1295042416",
-  "terms": "Webcam via windy.com; links to the Windy webcam page.",
-  "lat": 19.53655,
-  "lon": -155.57604,
-  "countryName": "United States"
- },
- {
   "id": "district-of-poprad-lomnick-sedlo",
   "name": "District of Poprad: Lomnické sedlo",
   "country": "SK",
@@ -40480,22 +40464,6 @@
   "countryName": "Norway"
  },
  {
-  "id": "ny-alesund-north-east-kongsfjorden",
-  "name": "Ny-Alesund · North-east: Kongsfjorden",
-  "country": "NO",
-  "category": "nature",
-  "type": "image",
-  "imageUrl": "https://imgproxy.windy.com/_/preview/plain/current/1447838456/original.jpg",
-  "isMjpeg": false,
-  "refreshSeconds": 600,
-  "channel": "windy.com",
-  "source": "https://windy.com/webcams/1447838456",
-  "terms": "Webcam via windy.com; links to the Windy webcam page.",
-  "lat": 78.90683,
-  "lon": 11.88892,
-  "countryName": "Norway"
- },
- {
   "id": "victoria-north-east-tas-salvatur-hill",
   "name": "Victoria · North-east: Tas-Salvatur Hill",
   "country": "MT",
@@ -40862,22 +40830,6 @@
   "lat": -34.0569,
   "lon": 18.8469,
   "countryName": "South Africa"
- },
- {
-  "id": "alamudun-district-east",
-  "name": "Alamudun District · East",
-  "country": "KG",
-  "category": "nature",
-  "type": "image",
-  "imageUrl": "https://imgproxy.windy.com/_/preview/plain/current/1727857696/original.jpg",
-  "isMjpeg": false,
-  "refreshSeconds": 600,
-  "channel": "windy.com",
-  "source": "https://windy.com/webcams/1727857696",
-  "terms": "Webcam via windy.com; links to the Windy webcam page.",
-  "lat": 42.63968,
-  "lon": 74.62808,
-  "countryName": "Kyrgyzstan"
  },
  {
   "id": "la-plaine-des-palmistes-saint-denis",
@@ -47349,22 +47301,6 @@
   "lat": -44.67137,
   "lon": 167.92803,
   "countryName": "New Zealand"
- },
- {
-  "id": "hawaii-mauna-loa-mt-looking-to-south-fro",
-  "name": "Hawaii: Mauna Loa Mt. (looking to South from Mauna Kea Obser",
-  "country": "US",
-  "category": "mountain",
-  "type": "image",
-  "imageUrl": "https://imgproxy.windy.com/_/preview/plain/current/1294954667/original.jpg",
-  "isMjpeg": false,
-  "refreshSeconds": 600,
-  "channel": "windy.com",
-  "source": "https://windy.com/webcams/1294954667",
-  "terms": "Webcam via windy.com; links to the Windy webcam page.",
-  "lat": 19.82646,
-  "lon": -155.47199,
-  "countryName": "United States"
  },
  {
   "id": "theewaterskloof-local-municipality-north",
@@ -54233,6 +54169,56 @@
   "lat": 48.1728,
   "lon": 16.3511,
   "why": "The Eisring Süd ice rink and long rows of houses in front, the Millennium Tower and the Donau City towers far behind."
+ },
+ {
+  "id": "ny-alesund-north-east-kongsfjorden",
+  "name": "Ny-Ålesund: the village and the fjord from Zeppelin mountain",
+  "country": "NO",
+  "category": "nature",
+  "type": "image",
+  "net": "npolar",
+  "area": "Ny-Ålesund, Svalbard",
+  "imageUrl": "https://app.npolar.no/zeppelin-webcam/latest",
+  "refreshSeconds": 600,
+  "channel": "Norwegian Polar Institute",
+  "source": "https://data.npolar.no/dataset/9fd6dae0-863b-11e2-8036-005056ad0004",
+  "lat": 78.9067,
+  "lon": 11.8883,
+  "why": "A tiny research village far below on an Arctic fjord, with mountains and a glacier on the other shore."
+ },
+ {
+  "id": "hawaii-mauna-kea-mt-from-mauna-loa-obser",
+  "name": "Mauna Loa Observatory: lava field and Mauna Kea",
+  "country": "US",
+  "state": "Hawaii",
+  "category": "mountain",
+  "type": "image",
+  "net": "noaa-gml",
+  "area": "Mauna Loa, Big Island",
+  "imageUrl": "https://gml.noaa.gov/webdata/mlo/webcam/northcam.jpg",
+  "refreshSeconds": 900,
+  "channel": "NOAA Global Monitoring Laboratory",
+  "source": "https://gml.noaa.gov/obop/mlo/livecam/livecam.html",
+  "lat": 19.53655,
+  "lon": -155.57604,
+  "why": "A tall measuring tower on black lava, with the long shape of Mauna Kea behind it."
+ },
+ {
+  "id": "hawaii-mauna-loa-mt-looking-to-south-fro",
+  "name": "Mauna Kea, Hawaii: Mauna Loa on the horizon",
+  "country": "US",
+  "state": "Hawaii",
+  "category": "mountain",
+  "type": "image",
+  "net": "noaa-gml",
+  "area": "Mauna Kea, Big Island",
+  "imageUrl": "https://gml.noaa.gov/webdata/mlo/webcam/mkcam.jpg",
+  "refreshSeconds": 900,
+  "channel": "NOAA Global Monitoring Laboratory",
+  "source": "https://gml.noaa.gov/obop/mlo/livecam/livecam.html",
+  "lat": 19.82646,
+  "lon": -155.47199,
+  "why": "The long back of the Mauna Loa volcano, seen between two slopes of its neighbour Mauna Kea."
  },
  {
   "id": "dobratsch-summit-looking-along-the-gail-valley",
@@ -66041,5 +66027,85 @@
    "mountain"
   ],
   "why": "The road drops between tall evergreens to the village and the lake, with mountains behind; very white in winter."
+ },
+ {
+  "id": "haleakala-maui-the-crater-from-the-summit",
+  "name": "Haleakalā, Maui: the crater from the summit",
+  "country": "US",
+  "category": "volcano",
+  "type": "image",
+  "net": "nps",
+  "state": "Hawaii",
+  "area": "Haleakalā National Park",
+  "imageUrl": "https://www.nps.gov/webcams-hale/HaleSummitCamCrater.jpg",
+  "refreshSeconds": 600,
+  "channel": "National Park Service",
+  "source": "https://www.nps.gov/media/webcam/view.htm?id=56F5E0DC-9116-8502-7F673D0FF0B8378A",
+  "lat": 20.7151,
+  "lon": -156.2498,
+  "tags": [
+   "national-park"
+  ],
+  "why": "Old cinder cones on the floor of a huge crater, so high up that the clouds often lie below it."
+ },
+ {
+  "id": "glacier-bay-alaska-bartlett-cove",
+  "name": "Glacier Bay, Alaska: Bartlett Cove",
+  "country": "US",
+  "category": "nature",
+  "type": "image",
+  "net": "nps",
+  "state": "Alaska",
+  "area": "Glacier Bay National Park",
+  "imageUrl": "https://www.nps.gov/webcams-glba/BartlettLagoon.jpg",
+  "refreshSeconds": 600,
+  "channel": "National Park Service",
+  "source": "https://www.nps.gov/media/webcam/view.htm?id=81B46702-1DD8-B71B-0BF47E9DB5A237C2",
+  "lat": 58.455,
+  "lon": -135.887,
+  "tags": [
+   "national-park"
+  ],
+  "why": "A still cove between dark fir trees. On a clear day the high Fairweather Range stands behind it."
+ },
+ {
+  "id": "glacier-bay-alaska-tlingit-trail-and-the-public-dock",
+  "name": "Glacier Bay, Alaska: Tlingit Trail and the public dock",
+  "country": "US",
+  "category": "nature",
+  "type": "image",
+  "net": "nps",
+  "state": "Alaska",
+  "area": "Glacier Bay National Park",
+  "imageUrl": "https://www.nps.gov/webcams-glba/TlingitTrail.jpg",
+  "refreshSeconds": 600,
+  "channel": "National Park Service",
+  "source": "https://www.nps.gov/media/webcam/view.htm?id=81B46720-1DD8-B71B-0B4AA07A2DC9D393",
+  "lat": 58.4553,
+  "lon": -135.8868,
+  "tags": [
+   "national-park"
+  ],
+  "why": "The shore path at Bartlett Cove, with the long public dock reaching out into the water behind it."
+ },
+ {
+  "id": "glacier-bay-alaska-the-lower-bay",
+  "name": "Glacier Bay, Alaska: the lower bay",
+  "country": "US",
+  "category": "nature",
+  "type": "image",
+  "net": "nps",
+  "state": "Alaska",
+  "area": "Glacier Bay National Park",
+  "imageUrl": "https://www.nps.gov/webcams-glba/LowerBay.jpg",
+  "refreshSeconds": 600,
+  "channel": "National Park Service",
+  "source": "https://www.nps.gov/media/webcam/view.htm?id=81B4672D-1DD8-B71B-0B04336F55ECDD47",
+  "lat": 58.4547,
+  "lon": -135.8885,
+  "tags": [
+   "national-park"
+  ],
+  "why": "Wide cold water and a wooded point at the mouth of the bay."
  }
 ]

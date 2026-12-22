@@ -600,5 +600,64 @@
   "replaces": [
    "https://imgproxy.windy.com/_/preview/plain/current/1230041594/original.jpg"
   ]
+ },
+ {
+  "id": "ny-alesund-north-east-kongsfjorden",
+  "name": "Ny-Ålesund: the village and the fjord from Zeppelin mountain",
+  "country": "NO",
+  "category": "nature",
+  "type": "image",
+  "net": "npolar",
+  "area": "Ny-Ålesund, Svalbard",
+  "imageUrl": "https://app.npolar.no/zeppelin-webcam/latest",
+  "refreshSeconds": 600,
+  "channel": "Norwegian Polar Institute",
+  "source": "https://data.npolar.no/dataset/9fd6dae0-863b-11e2-8036-005056ad0004",
+  "lat": 78.9067,
+  "lon": 11.8883,
+  "why": "A tiny research village far below on an Arctic fjord, with mountains and a glacier on the other shore.",
+  "replaces": [
+   "https://imgproxy.windy.com/_/preview/plain/current/1447838456/original.jpg"
+  ]
+ },
+ {
+  "id": "hawaii-mauna-kea-mt-from-mauna-loa-obser",
+  "name": "Mauna Loa Observatory: lava field and Mauna Kea",
+  "country": "US",
+  "state": "Hawaii",
+  "category": "mountain",
+  "type": "image",
+  "net": "noaa-gml",
+  "area": "Mauna Loa, Big Island",
+  "imageUrl": "https://gml.noaa.gov/webdata/mlo/webcam/northcam.jpg",
+  "refreshSeconds": 900,
+  "channel": "NOAA Global Monitoring Laboratory",
+  "source": "https://gml.noaa.gov/obop/mlo/livecam/livecam.html",
+  "lat": 19.53655,
+  "lon": -155.57604,
+  "why": "A tall measuring tower on black lava, with the long shape of Mauna Kea behind it.",
+  "replaces": [
+   "https://imgproxy.windy.com/_/preview/plain/current/1295042416/original.jpg"
+  ]
+ },
+ {
+  "id": "hawaii-mauna-loa-mt-looking-to-south-fro",
+  "name": "Mauna Kea, Hawaii: Mauna Loa on the horizon",
+  "country": "US",
+  "state": "Hawaii",
+  "category": "mountain",
+  "type": "image",
+  "net": "noaa-gml",
+  "area": "Mauna Kea, Big Island",
+  "imageUrl": "https://gml.noaa.gov/webdata/mlo/webcam/mkcam.jpg",
+  "refreshSeconds": 900,
+  "channel": "NOAA Global Monitoring Laboratory",
+  "source": "https://gml.noaa.gov/obop/mlo/livecam/livecam.html",
+  "lat": 19.82646,
+  "lon": -155.47199,
+  "why": "The long back of the Mauna Loa volcano, seen between two slopes of its neighbour Mauna Kea.",
+  "replaces": [
+   "https://imgproxy.windy.com/_/preview/plain/current/1294954667/original.jpg"
+  ]
  }
 ]

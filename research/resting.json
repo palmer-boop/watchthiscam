@@ -239,10 +239,6 @@
   "last": "2026-12-15",
   "since": "2026-12-22"
  },
- "ny-alesund-north-east-kongsfjorden": {
-  "last": "2026-11-19",
-  "since": "2026-12-22"
- },
  "kaluga-north-west": {
   "last": "2026-11-12",
   "since": "2026-12-22"
@@ -479,6 +475,16 @@
  },
  "mawson-station": {
   "own": "https://www.antarctica.gov.au/antarctic-operations/webcams/mawson/",
+  "since": "2026-12-22"
+ },
+ "sixth-avenue-west-village": {
+  "since": "2026-12-22"
+ },
+ "mittenwald-the-wetterstein-range-and-the-zugspitze": {
+  "since": "2026-12-22"
+ },
+ "ny-alesund-north-east-kongsfjorden": {
+  "note": "It is polar night in Ny-Ålesund. The sun does not come up there until the middle of February, so the picture is black for now.",
   "since": "2026-12-22"
  },
  "sr-20-at-sr-1-looking-east-c020": {
