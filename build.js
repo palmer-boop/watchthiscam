@@ -2007,9 +2007,11 @@ const snowPts = (() => {
   const month = new Date().getMonth(), up = c => month > 4 && month < 9 ? -c.mla : c.mla;   // from June to September the winter is in the south
   const fit = cams.filter(c => awake(c) && (c.loc === 'exact' || c.loc === 'city') && !['space', 'bar', 'other', 'traffic'].includes(c.category) && !c.themes.some(t => SNOW_NOT.has(t)) && !/\binside\b|indoor|\broom\b|studio|barn|stable|office/i.test(c.name));
   const face = c => (isFW(c) ? 2e4 : 0) + (isPhoto(c) ? 1e4 : 0) + RANK[c.id], list = fit.slice().sort((a, b) => face(a) - face(b)), out = [], hill = c => /^(ski|mountain|volcano)$/.test(c.category);
-  const take = (ok, km, most) => { for (const c of list) if (most > 0 && out.length < 240 && ok(c) && !out.some(o => Math.abs(o.mla - c.mla) < km / 100 && kmBetween(o.mla, o.mln, c.mla, c.mln) < km)) { out.push(c); most--; } };
-  take(c => c.category === 'ski' && up(c) > 25, 12, 240); take(c => hill(c) && up(c) > 27, 45, 60); take(c => up(c) > 42, 220, 240); take(c => up(c) > 35, 120, 240); take(hill, 60, 240);
-  const beside = (c, o) => o !== c && hill(o) === hill(c) && (LOOKS[o.id] || 3) >= 3 && !out.includes(o) && (c.loc === 'exact' && o.loc === 'exact' ? Math.abs(o.mla - c.mla) < .05 && kmBetween(o.mla, o.mln, c.mla, c.mln) < 4 : c.loc === o.loc && c.place === o.place);
+  const close = (a, b, km) => Math.abs(a.mla - b.mla) < km / 100 && kmBetween(a.mla, a.mln, b.mla, b.mln) < km;
+  const take = (ok, km, most, other = km) => { for (const c of list) if (most > 0 && out.length < 240 && ok(c) && !out.some(o => close(o, c, o.place === c.place ? km : other))) { out.push(c); most--; } };
+  // A ski area with a name of its own gets a spot of its own, also right beside another one (Brighton and Solitude beside Deer Valley, Lech beside Zürs).
+  take(c => c.category === 'ski' && up(c) > 25, 12, 240, 2); take(c => hill(c) && up(c) > 27, 45, 60); take(c => up(c) > 42, 220, 240); take(c => up(c) > 35, 120, 240); take(hill, 60, 240);
+  const beside = (c, o) => o !== c && hill(o) === hill(c) && (LOOKS[o.id] || 3) >= 3 && !out.includes(o) && (c.loc === 'exact' && o.loc === 'exact' ? close(o, c, 4) : c.loc === o.loc && (c.place === o.place || close(o, c, 2) && !out.some(x => x.place === o.place)));
   return out.map(c => { const by = bestFirst(fit.filter(o => beside(c, o))).slice(0, 3).map(o => [o.id, o.name]); return [c.id, c.name, c.place, thumb(c), +c.mla.toFixed(3), +c.mln.toFixed(3), ...(by.length ? [by] : [])]; });
 })();
 fs.writeFileSync(path.join(DIST, 'snowpts.js'), 'window.SNOWPTS=' + JSON.stringify(snowPts) + ';');
