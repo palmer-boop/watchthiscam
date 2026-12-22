@@ -22,6 +22,12 @@ function vidOnly(){try{return localStorage.getItem('wtc_vid')==='1'}catch(e){ret
 // Remember this cam: for avoid-repeat surfing (session) and the Recently-watched row (persistent)
 try{var _sn=seen();if(_sn.indexOf(cur)<0){_sn.push(cur);if(_sn.length>60)_sn=_sn.slice(-60);sessionStorage.setItem('wtc_seen',JSON.stringify(_sn));}}catch(e){}
 try{var _rc=JSON.parse(localStorage.getItem('wtc_recent')||'[]').filter(function(x){return x!==cur;});_rc.unshift(cur);if(_rc.length>12)_rc=_rc.slice(0,12);localStorage.setItem('wtc_recent',JSON.stringify(_rc));}catch(e){}
+// Opened from one of our lists (day.js kept it for this tab): Prev and Next walk through that list, and a line says where you are in it.
+// Only straight from that list or from cam to cam. For everybody else, and for a cam that is not in the list, they stay as they are.
+(function(){var l=null,r=document.referrer,o=location.origin;try{l=JSON.parse(sessionStorage.getItem('wtc_list')||'null');if(l&&r!==o+l.at&&r.indexOf(o+'/cam/')!==0){sessionStorage.removeItem('wtc_list');l=null;}}catch(e){}
+ var n=l&&l.ids?l.ids.length:0,i=n?l.ids.indexOf(cur):-1,w=document.querySelector('.cam .where');if(i<0||n<3||!w)return;
+ if(i||!l.cut)$('prev').href='/cam/'+l.ids[(i+n-1)%n];if(i<n-1||!l.cut)$('next').href='/cam/'+l.ids[(i+1)%n];
+ var p=document.createElement('p'),a=document.createElement('a');p.className='inlist';a.href=l.at;a.textContent=(i+1)+' of '+l.of;p.appendChild(a);w.parentNode.insertBefore(p,w);})();
 // The next cam is chosen while the static flickers (pick.js); if that small list does not come, /random tries again.
 function goRnd(){var u='',shown=false;function go(){if(shown&&u)location.href=u;}
  WTCPick({day:smart(),video:vidOnly(),seen:seen().concat(cur)},function(id){u=id?'/cam/'+id+'.html':'/random.html';go();});
