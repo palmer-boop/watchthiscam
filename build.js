@@ -2057,20 +2057,6 @@ ${Object.keys(byDay).sort().reverse().map(d => `<div class="section-head"><h2>Ad
 ${hubFooter}
 </main>` + footer);
 }
-// "Right now" index
-fs.writeFileSync(path.join(DIST, 'live', 'index.html'), head('Right now: live weather, aurora and earthquakes over the cams | Watch This Cam', 'What is happening right now where the cameras are: sunsets and sunrises, the warmest and coldest cams, tonight’s northern lights forecast and this week’s earthquakes.', null, '/live/', liveLd('Right now', 'Live data laid over the cams.', '/live/')) + header + `
-<main class="wrap">
-<nav class="crumbs"><a href="/">Home</a> › Right now</nav>
-<div class="hubhead"><h1>Right now</h1><p>What is happening this minute where the cameras are.</p></div>
-<div class="guidegrid">
-${LIVE_PAGES.map(l => `<a class="guidecard" href="/live/${l.slug}.html"><b>${esc(l.nav)}</b><span>${esc(l.sub)}</span></a>`).join('\n')}
-<a class="guidecard" href="/news/"><b>Happening now</b><span>Big events, through the cams that can see them</span></a>
-<a class="guidecard" href="/live/northern-lights.html"><b>Northern lights tonight</b><span>NOAA forecast + cams in the dark</span></a>
-<a class="guidecard" href="/live/earthquakes.html"><b>Earthquakes this week</b><span>Live map + the nearest cams</span></a>
-<a class="guidecard" href="/new.html"><b>Newest cams</b><span>${newest.length ? newest.length + ' added since launch' : 'Just added'}</span></a>
-</div>
-</main>` + footer);
-
 // ---- Guides / articles (editorial, every pick grounded in a real cam) ----
 fs.mkdirSync(path.join(DIST, 'guide'), { recursive: true });
 // The instant (ms) at which a wall-clock time such as '2027-01-01T00:00' arrives in a time zone.
@@ -2758,7 +2744,7 @@ for (const a of ARTICLES) {
   if (a.slug === 'christmas-live-cams') XMAS_SET.push(...resolved.filter(r => !isPhoto(r.c) && !/tram|reindeer|capitol|Stary S|Tallinn|Kazimierz|Mioveni/i.test(r.c.name + r.why)).map(r => r.c.id));
   if (a.slug === 'new-years-eve-live-cams') NY_SET.push(...resolved.filter(r => r.at).map(r => [r.at, r.c.id]));
   const p = `/guide/${a.slug}.html`;
-  articleUrls.push({ p, slug: a.slug, title: a.title, desc: a.desc, n: resolved.length });
+  articleUrls.push({ p, slug: a.slug, title: a.title, desc: a.desc, n: resolved.length, cams: resolved.map(r => r.c) });
   if (!/christmas|new-year|halloween|december|winter|santa/.test(a.slug) || (XMAS_ON && a.slug === 'christmas-live-cams')) for (const r of resolved) if (r.why && !GUIDE_WHY[r.c.id]) GUIDE_WHY[r.c.id] = r.why;
   for (const r of resolved) (FEATURED[r.c.id] = FEATURED[r.c.id] || []).push({ p, title: a.title });
   // Share/OG image: prefer a YouTube thumbnail (stable, daytime) over a live image-cam snapshot (can be dark/flaky).
@@ -2795,14 +2781,17 @@ for (const [id, gs] of Object.entries(FEATURED)) {
   if (html.includes(at) && !html.includes('<h3>Featured in</h3>')) put(`cam/${id}.html`, html.replace(at, () => box + at));
 }
 // Guides index
-const guideCards = articleUrls.map(a => `<a class="guidecard" href="${cleanPath(a.p)}"><b>${esc(a.title)}</b><span>${a.n} cams</span></a>`).join('');
+const guideCards = (used => articleUrls.map(a => menuBox(cleanPath(a.p), a.title, a.n + ' cams', menuImg(a.slug === 'christmas-live-cams' ? a.cams.slice(0, 1) : a.cams, used))).join('\n'))(new Set());
 fs.writeFileSync(path.join(DIST, 'guide', 'index.html'), head('Guides to the world’s best live cams | Watch This Cam', 'Hand-picked guides to the best live cameras in the world: volcanoes, the northern lights, beaches, ski resorts and more.', null, '/guide/', [
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Watch This Cam guides', url: SITE_URL + '/guide/', isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
 ]) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › Guides</nav>
 <div class="hubhead"><h1>Guides</h1><p>Hand-picked tours of the best live cameras in the world: the dramatic, the beautiful and the strangely watchable.</p></div>
-<div class="guidegrid">${guideCards}</div>
+<div class="menugrid">
+${guideCards}
+</div>
+${MENUPICK}
 </main>` + footer);
 
 // ---- "Happening now" pages: a news event told through the cams that can see it (research/events.json) ----
@@ -2821,6 +2810,7 @@ for (const ev of EVENTS) {
     .concat(s.match ? cams.filter(c => new RegExp(s.match, 'i').test(c.was) && !(s.ids || []).includes(c.id)).sort((x, y) => (isPhoto(x) ? 1 : 0) - (isPhoto(y) ? 1 : 0)) : []) })).filter(s => s.cams.length);
   const allCams = secs.flatMap(s => s.cams);
   if (allCams.length < 3) { console.log('  event', ev.slug, 'skipped: fewer than 3 of its cams exist'); continue; }
+  ev.cams = allCams;   // for the picture in the menu pages
   newsUrls.push(p); if (isLive) liveEvents.push({ ...ev, p, n: allCams.length });
   const img = absUrl(bigThumb(allCams.find(isYT) || allCams[0]));
   const ld = [
@@ -2858,16 +2848,33 @@ ${ev.map !== false ? '<script src="https://cdnjs.cloudflare.com/ajax/libs/leafle
 }
 // Index of event pages (live first, then past)
 {
-  const row = ev => `<a class="guidecard" href="/news/${ev.slug}.html"><b>${esc(ev.short || ev.title)}</b><span>${ev.status === 'standing' ? 'Always on' : ev.status === 'live' && (!ev.until || ev.until >= TODAY) ? 'Happening now' : longDate(ev.published)}</span></a>`;
+  const used = new Set(), row = ev => menuBox(`/news/${ev.slug}.html`, ev.short || ev.title, ev.status === 'standing' ? 'Always on' : ev.status === 'live' && (!ev.until || ev.until >= TODAY) ? 'Happening now' : longDate(ev.published), menuImg(ev.cams, used));
   const shown = EVENTS.filter(ev => newsUrls.includes(`/news/${ev.slug}.html`)).sort((a, b) => b.published.localeCompare(a.published));
   fs.writeFileSync(path.join(DIST, 'news', 'index.html'), head('Happening now: news you can watch live | Watch This Cam', 'Storms, eruptions and other big events, told through the live cameras that can see them, with official warnings and live conditions.', null, '/news/', liveLd('Happening now', 'News events through live cams.', '/news/')) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › Happening now</nav>
 <div class="hubhead"><h1>Happening now</h1><p>When something big is going on and our cameras can see it, we gather them on one page with the official warnings. For the everyday version, see <a href="/live/">Right now</a>.</p></div>
-${shown.length ? `<div class="guidegrid">${shown.map(row).join('\n')}</div>` : '<p class="note">Nothing big near our cameras at the moment.</p>'}
+${shown.length ? `<div class="menugrid">\n${shown.map(row).join('\n')}\n</div>\n${MENUPICK}` : '<p class="note">Nothing big near our cameras at the moment.</p>'}
 ${hubFooter}
 </main>` + footer);
 }
+{ const used = new Set(), pics = l => menuImg(l, used), ev = liveEvents[0] || EVENTS.filter(e => newsUrls.includes(`/news/${e.slug}.html`)).sort((x, y) => y.published.localeCompare(x.published))[0], kinds = (...k) => ORDER.filter(c => k.includes(c.category));
+  const lists = { sunset: kinds('beach', 'harbour'), sunrise: kinds('beach', 'harbour', 'surf'), warm: kinds('beach').filter(c => Math.abs(c.mla) < 20), cold: kinds('nature', 'mountain', 'city').filter(c => c.mla > 60 && !c.themes.includes('northern-lights')), snow: kinds('ski') };
+// "Right now" index
+fs.writeFileSync(path.join(DIST, 'live', 'index.html'), bodyLive(head('Right now: live weather, aurora and earthquakes over the cams | Watch This Cam', 'What is happening right now where the cameras are: sunsets and sunrises, the warmest and coldest cams, tonight’s northern lights forecast and this week’s earthquakes.', null, '/live/', liveLd('Right now', 'Live data laid over the cams.', '/live/')), 'menu') + header + `
+<main class="wrap">
+<nav class="crumbs"><a href="/">Home</a> › Right now</nav>
+<div class="hubhead"><h1>Right now</h1><p>What is happening this minute where the cameras are.</p></div>
+<div class="menugrid">
+${LIVE_PAGES.map(l => menuBox(`/live/${l.slug}.html`, l.nav, esc(l.sub), pics(lists[l.mode]), l.mode)).join('\n')}
+${menuBox('/news/', 'Happening now', liveEvents[0] ? 'Now: ' + esc(ev.short || ev.title) : 'Big events, through the cams that can see them', ev ? pics(ev.cams) : '')}
+${menuBox('/live/northern-lights.html', 'Northern lights tonight', 'NOAA forecast + cams in the dark', pics(ORDER.filter(c => c.themes.includes('northern-lights'))), 'aurora')}
+${menuBox('/live/earthquakes.html', 'Earthquakes this week', 'Live map + the nearest cams', pics(kinds('volcano')), 'quakes')}
+${menuBox('/new.html', 'Newest cams', newest.length ? newest.length.toLocaleString('en') + ' added since launch' : 'Just added', pics(newest))}
+</div>
+${MENUPICK}
+</main>
+<script src="/snowpts.js" defer></script><script src="/live.js?v=${versionOf('live.js')}" defer></script>` + footer); }
 // Homepage strip for live events (the homepage is written earlier; it carries a marker). It hides itself after "until".
 { const f = path.join(DIST, 'index.html'), ev = liveEvents[0];
   const strip = ev ? `<a class="nowstripe" href="${ev.p}" data-until="${ev.until || ''}"><span class="livedot"></span><b>Happening now</b><span>${esc(ev.short || ev.title)}: ${ev.n} cams and the official warnings</span><em>Watch →</em></a>
@@ -2889,6 +2896,7 @@ const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-
     '/blog/* /guide/ 301',
     '/tag/* /browse 301', '/category/* /browse 301', '/webcams/* /browse 301', '/uncategorized/* /browse 301',
     '/page/* / 301', '/feed/* / 301', '/comments/* / 301', '/author/* /about 301',
+    '/now /live/ 301', '/right-now /live/ 301',   // what people type for the Right now pages
     ...[2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018].map(y => '/' + y + '/* /guide/ 301'),
     // the old numbered camera pages (/10/10.php ...): back to the button
     ...Array.from({ length: 400 }, (_, i) => '/' + (i + 1) + '/' + (i + 1) + '.php / 301'),

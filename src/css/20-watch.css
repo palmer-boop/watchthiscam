@@ -17,6 +17,9 @@ div.card > a { display: block; color: inherit; text-decoration: none; }
 .card .thumb .pill.byday { left: auto; right: 8px; background: rgba(255, 246, 214, .94); color: #4a3500; font-weight: 600; }
 .card .thumb .pill.out { left: auto; right: 8px; top: auto; bottom: 8px; background: rgba(24, 33, 47, .82); color: #fff; font-weight: 600; }
 .card .thumb .pill.out, .br-grid .card .thumb .pill.out, .br-grid .card .thumb .pill.byday { white-space: nowrap; font-size: 14px; }
+/* Favourites: the top right corner of a card belongs to the heart */
+.fv .card .thumb .pill.byday { top: auto; bottom: 8px; }
+.fv-heart { z-index: 3; }
 @media (max-width: 600px) { .br-grid .card .thumb .pill.out, .br-grid .card .thumb .pill.byday { font-size: 13px; padding: 2px 8px; right: 6px; } .br-grid .card .thumb .pill.out { bottom: 6px; } .br-grid .card .thumb .pill.byday { top: auto; bottom: 6px; left: auto; } }
 
 /* Home */
