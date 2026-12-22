@@ -8,7 +8,7 @@
 //
 // The address always says what you are looking at, so a copied link shows the same thing and the Back button works:
 //   /map#5.2/51.4/-1.2&show=video&day=1&kind=beach&night=1&cam=<id>     zoom/latitude/longitude, the filters, the open card
-//   /map#country=portugal    /map#state=california    /map#city=lisbon   opens there, with the list of its cams
+//   /map#country=portugal    /map#state=california    /map#region=bavaria    /map#city=lisbon   opens there, with the list of its cams
 //   /map#cam=<id>                                                        opens at that cam
 (() => {
   'use strict';
@@ -36,6 +36,7 @@
   const hovers = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   let map = null, dots = null; // the MapLibre map, and its source with our cams in it
+  const regionNames = {}; // region address to its name
   let cams = [], towns = []; // every awake cam, best first as in the file, and the places that hold several cams on one point
   let resting = []; // cams that have stopped for now: they keep their page, but are not on the map
   let failed = false; // the list of cams did not come
@@ -153,11 +154,12 @@
       const p = name.split(', '), usa = p.length > 1 && p[p.length - 1] === 'USA';
       return { name, state: usa ? slug(p[p.length - 2]) : '', towns: p.map((part, n) => slug(p.slice(0, n + 1).join(' '))) };
     });
+    (all.rgs || []).forEach(([key, name, rows]) => { regionNames[key] = name; for (const n of rows) if (all.cams[n]) (all.cams[n].in = all.cams[n].in || []).push(key); });
     const cam = (r, i) => {
       const place = places[r[11]] || nowhere, country = countries[r[2]] || nowhere, kind = all.cats[r[3]] || ['', ''];
       return {
         i, id: r[0], name: r[1], place: place.name || country.name, townSlugs: place.towns, state: place.state, country: country.slug, kind: kind[0], kindName: kind[1],
-        video: r[4] !== 2, youtube: r[4] === 0, pic: r[5], lat: r[6], lon: r[7], spot: r[8], town: -1, tz: all.tzs[r[9]] || '', ownDay: r[10] & 8, // spot: 1 the camera's own, 2 only its town or area, 0 unknown
+        video: r[4] !== 2, youtube: r[4] === 0, pic: r[5], lat: r[6], lon: r[7], spot: r[8], town: -1, tz: all.tzs[r[9]] || '', ownDay: r[10] & 8, regions: r.in || [], // spot: 1 the camera's own, 2 only its town or area, 0 unknown
       };
     };
     cams = all.cams.filter(r => !(r[10] & 1)).map(cam);
@@ -181,6 +183,7 @@
 
   // The cams of a country, a state or a town, by the name in its page address ("portugal", "california", "lisbon").
   function camsOf(type, name, from = cams) {
+    if (type === 'region') return from.filter(c => c.regions.includes(name));
     if (type !== 'city') return from.filter(c => c[type] === name);
     // The build knows at least the town of every cam on a town page. A cam without any spot is from somewhere else: "New York" is also a whole state.
     const some = from.filter(c => c.spot && c.townSlugs.includes(name)), centre = some.find(c => c.spot === 2);
@@ -258,7 +261,7 @@
       if (view) a.view = { zoom: Math.min(MAX_ZOOM, +view[1]), center: [Math.max(-180, Math.min(180, +view[3])), Math.max(-84, Math.min(84, +view[2]))] };
       else if (eq > 0) try { a[part.slice(0, eq)] = decodeURIComponent(part.slice(eq + 1)); } catch (e) { /* half an address: leave that bit out */ }
     }
-    a.placeType = ['city', 'state', 'country'].find(type => a[type]);
+    a.placeType = ['city', 'region', 'state', 'country'].find(type => a[type]);
     return a;
   }
 
@@ -828,7 +831,7 @@ ${c.spot === 2 ? '<p class="mv-soft">Exact spot not known, only the area.</p>' :
     if (bare) return openNearby(bare, cams.some(c => c.spot && km(bare, c) < 40) ? 'The closest cams first' : 'No cam on the map there yet. These are the closest.', 'city=' + name, how);
     const known = all.length ? all : camsOf(type, name, resting), one = known.length === 1;
     if (!known.length) { closeList(true); note('We have no cams called that yet.'); return; }
-    const parts = known[0].place.split(', '), title = type === 'country' ? parts[parts.length - 1] : type === 'state' ? parts[parts.length - 2] : parts[0];
+    const parts = known[0].place.split(', '), title = type === 'region' ? regionNames[name] : type === 'country' ? parts[parts.length - 1] : type === 'state' ? parts[parts.length - 2] : parts[0];
     if (!some.length) {
       closeList(true);
       note(!all.length ? `The ${one ? 'cam' : 'cams'} in ${title} ${one ? 'is' : 'are'} resting at the moment, so the map does not show ${one ? 'it' : 'them'}.`
@@ -900,8 +903,10 @@ ${c.spot === 2 ? '<p class="mv-soft">Exact spot not known, only the area.</p>' :
     kobenhavn: 'copenhagen', goteborg: 'gothenburg', warszawa: 'warsaw', bucuresti: 'bucharest', beograd: 'belgrade', moskva: 'moscow', athina: 'athens',
   }));
   const full = s => s.replace(/[^ ]+/g, w => SAME.get(w) || w); // " mt fuji " becomes " mount fuji "
+  // States and provinces by their two letters, only for what somebody types ("austin tx", "vancouver bc"): in a name, "la" and "de" are ordinary words.
+  const SHORT = new Map('al alabama,ak alaska,az arizona,ar arkansas,ca california,co colorado,ct connecticut,de delaware,fl florida,ga georgia,hi hawaii,id idaho,il illinois,in indiana,ia iowa,ks kansas,ky kentucky,la louisiana,me maine,md maryland,ma massachusetts,mi michigan,mn minnesota,ms mississippi,mo missouri,mt montana,ne nebraska,nv nevada,nh new hampshire,nj new jersey,nm new mexico,ny new york,nc north carolina,nd north dakota,oh ohio,ok oklahoma,or oregon,pa pennsylvania,ri rhode island,sc south carolina,sd south dakota,tn tennessee,tx texas,ut utah,vt vermont,va virginia,wa washington,wv west virginia,wi wisconsin,wy wyoming,bc british columbia,ab alberta,on ontario,qc quebec,ns nova scotia,nb new brunswick,pei prince edward island,uk uk,usa usa'.split(',').map(x => [x.slice(0, x.indexOf(' ')), x.slice(x.indexOf(' ') + 1)]));
   const both = s => { const a = plain(s), b = full(a); return a === b ? a : a + b; };
-  const TYPE = { Country: { key: 'country', word: 'Country', rank: 3 }, State: { key: 'state', word: 'State in the USA', rank: 2 }, Place: { key: 'city', word: 'Place', rank: 2 }, 'Kind of cam': { key: 'kind', word: 'Show only this kind', rank: 1 } };
+  const TYPE = { Country: { key: 'country', word: 'Country', rank: 3 }, State: { key: 'state', word: 'State in the USA', rank: 2 }, Region: { key: 'region', word: 'Region', rank: 2 }, Place: { key: 'city', word: 'Place', rank: 2 }, 'Kind of cam': { key: 'kind', word: 'Show only this kind', rank: 1 } };
   let places = null, found = [], active = -1;
 
   // Everything that is searched has a text, with first its name, then its place and then its kind. nameEnd and placeEnd say where those stop.
@@ -912,7 +917,7 @@ ${c.spot === 2 ? '<p class="mv-soft">Exact spot not known, only the area.</p>' :
     let sum = 0;
     for (const word of words) {
       let best = 0;
-      for (const w of SAME.has(word) ? [word, SAME.get(word)] : [word]) {
+      for (const w of [word, SAME.get(word), words.length > 1 && SHORT.get(word)].filter(Boolean)) {
         let n = 3, at = t.text.indexOf(` ${w} `);
         if (at < 0) { n = 2; at = t.text.indexOf(' ' + w); }
         if (at < 0 && w.length > 3) { n = 1; at = t.text.indexOf(w); }

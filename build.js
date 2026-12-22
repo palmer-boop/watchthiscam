@@ -421,6 +421,7 @@ const OWNSITE = c => (RESTING[c.id] || {}).own;   // the owner's terms do not le
 for (const c of cams) if (OWNSITE(c)) { c.imageUrl = '/mountain.svg'; delete c.thumbUrl; delete c.refreshSeconds; }
 const OWN_PAGE = { 'broad-haven-beach-pembrokeshire': 'https://www.havensports.co.uk/broad-haven-webcam/' };
 const PROVINCE = require('./src/provinces.js'), PROVS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'regions.json'))); } catch (e) { return {}; } })();
+const CANADA = /^(Alberta|British Columbia|Manitoba|New Brunswick|Newfoundland and Labrador|Northwest Territories|Nova Scotia|Nunavut|Ontario|Prince Edward Island|Quebec|Saskatchewan|Yukon)$/, OVER = { 'New York': 'Ontario', Michigan: 'Ontario', Minnesota: 'Ontario', Washington: 'British Columbia', Alaska: 'British Columbia', Vermont: 'Quebec', Maine: 'New Brunswick' };   // OVER: a town right on the border, where the rough map says the other side
 // The place of a cam in words, most exact first: "Tokyo, Japan", "Sexten, Dolomites, Italy", "near Vík, South Iceland".
 function placeOf(c, d) {
   let own = c.area || '';
@@ -431,7 +432,10 @@ function placeOf(c, d) {
     else if (d.region === 1 && !parts.some(x => d.name.includes(x) || plainName(x).includes(' ' + last + ' '))) own = [parts[0], d.name, ...parts.slice(1)].join(', ');
   } else if (d && !/^near /.test(own)) own = d.name;
   if (!own && !d && c.loc !== 'country' && c.lat != null) own = PROVINCE(c.country, PROVS[c.id], c.countryLabel);   // no town known: at least the province
-  const bits = [...new Set([own, c.state, c.countryLabel].filter(Boolean).join(', ').split(', '))];
+  // In Canada people say the province, as they say the state in the USA: "Banff, Alberta, Canada".
+  const from = c.country === 'CA' && c.loc !== 'country' && PROVS[c.id] ? OVER[PROVS[c.id][0]] || PROVS[c.id][0] : '';
+  let prov = CANADA.test(from) ? from : ''; if (prov) { own = own.replace('Montréal', 'Montreal'); own = own.replace(/, (AB|BC|MB|NB|NL|NS|ON|PE|QC|SK|YT)\b/, ''); if (own.split(', ').some(x => CANADA.test(x))) prov = ''; }
+  const bits = [...new Set([own, c.state, prov, c.countryLabel].filter(Boolean).join(', ').split(', '))];
   return bits.filter((x, i) => !(i && i === bits.length - 1 && bits[i - 1].endsWith(' ' + x))).join(', ');   // "North Iceland" says the country already
 }
 for (const c of cams) {
@@ -1804,9 +1808,7 @@ for (const r of hubRegions) {
   const list = [...varied(regionCams[r.slug].filter(c => c.category !== 'traffic')), ...regionCams[r.slug].filter(c => c.category === 'traffic')], live = livecount(list), land = countryName[r.cc], [prep, ...rest] = r.at.split(' ');
   const byCat = {}; list.forEach(c => byCat[c.category] = (byCat[c.category] || 0) + 1);
   const topCats = Object.entries(byCat).filter(([k]) => k !== 'other').sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => CATS[k].toLowerCase()), where = r.at + (r.full.includes(land) || r.name.includes(land) ? '' : ', ' + land);
-  const towns = byNumber(hubCities.filter(d => cityRegion[d.slug] === r).map(goCity)), m = list.filter(c => ON_MAP.has(c)), la = m.map(c => c.lat), lo = m.map(c => c.lon);
-  // the map opens on the whole region: the zoom at which its cams fit in a small window
-  const box = m.length ? [Math.min(...la), Math.min(...lo), Math.max(...la), Math.max(...lo)] : null, zoom = box && Math.max(3, Math.min(11, Math.log2(Math.min(360 * 360 / 512 / Math.max(0.05, box[3] - box[1]), 360 * 360 / 512 / Math.max(0.05, (box[2] - box[0]) / Math.cos((box[0] + box[2]) / 2 * Math.PI / 180))))));
+  const towns = byNumber(hubCities.filter(d => cityRegion[d.slug] === r).map(goCity));
   writeHub({ dir: 'region', slug: r.slug, list, lede: r.lede,
     title: `${r.full} Live Webcams: watch ${list.length} ${list.length === 1 ? 'camera' : 'cameras'} now`,
     desc: `Watch ${list.length} live webcams ${where} right now. ${r.lede} Free to watch, no sign-up.`,
@@ -1815,7 +1817,7 @@ for (const r of hubRegions) {
     crumbsHtml: `<a href="/">Home</a> › <a href="/place/${countrySlug[r.cc]}.html">${esc(land)}</a> › ${esc(r.name)}`,
     crumbLd: [['Home', '/'], [land, '/place/' + countrySlug[r.cc]], [r.name]],
     clock: clockLine(rest.join(' '), list), sub: subIn(r.name), all: '/browse?country=' + countrySlug[r.cc],
-    buttons: box ? `<a class="btn ghost" href="/map#${zoom.toFixed(1)}/${((box[0] + box[2]) / 2).toFixed(2)}/${((box[1] + box[3]) / 2).toFixed(2)}">See them on the map</a>` : '<a class="btn ghost" href="/map">World map of cams</a>',
+    buttons: mapButton('region', r.slug, list),
     partOf: c => c.city && hubCitySet.has(c.city) && cityRegion[c.city.slug] === r && goCity(c.city), restName: 'More of ' + inThe(r.name),
     after: NO_TRIP.has(r.cc) ? '' : hubTrip(r.name, 'region:' + r.slug, r.name.split(' and ')[0] + ', ' + land, r.at),
     links: moreLinks([`Towns and places ${r.at}`, towns], ['More of ' + inThe(land), [goCountry(r.cc), ...byNumber([...hubRegions.filter(o => o.cc === r.cc && o !== r).map(goRegion), ...hubCities.filter(d => d.ccs.includes(r.cc) && !cityRegion[d.slug] && d.name !== land).map(goCity)]).slice(0, 18)]], ['The same kinds of cam around the world', kindsIn(list)]) });
@@ -2907,7 +2909,9 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   const rnd = (x, n) => +(+x).toFixed(n);
   // Every cam, in ORDER: [id, name, country, kind of place, 0 YouTube video / 1 other live video / 2 photo that refreshes, card picture (YouTube: the video id),
   // latitude, longitude, spot known 1 to the camera / 2 to the town / 0 not at all, time zone, 1 resting + 2 new this month + 4 the card shows the real view, place]
-  fs.writeFileSync(path.join(DIST, 'all.js'), 'window.WTC_ALL=' + JSON.stringify({ cats, cos, pls, tzs: TZS, fw: Object.fromEntries(cams.filter(isFW).map(c => [c.id, (c.source.match(/\/webcam\/([^/]+)/) || [])[1]])), cams: ORDER.map(c => {
+  // rgs: the regions with a page, [address, name, which rows of cams are in it].
+  const rowOf = new Map(ORDER.map((c, i) => [c, i]));
+  fs.writeFileSync(path.join(DIST, 'all.js'), 'window.WTC_ALL=' + JSON.stringify({ cats, cos, pls, tzs: TZS, rgs: hubRegions.map(r => [r.slug, r.name, regionCams[r.slug].map(c => rowOf.get(c)).filter(i => i != null).sort((a, b) => a - b)]), fw: Object.fromEntries(cams.filter(isFW).map(c => [c.id, (c.source.match(/\/webcam\/([^/]+)/) || [])[1]])), cams: ORDER.map(c => {
     const known = c.loc === 'exact' ? 1 : c.loc === 'city' ? 2 : 0;
     return [c.id, seoName(c), at(ci[c.countryLabel]), at(ki[c.category]), isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), known ? rnd(c.mla, known === 1 ? 3 : 2) : null, known ? rnd(c.mln, known === 1 ? 3 : 2) : null, known,
       c.tz ? tzIdx[c.tz] : -1, (awake(c) ? 0 : 1) + (fresh.has(c.id) ? 2 : 0) + (realFrame(c) ? 4 : 0) + (ownDay(c) && awake(c) ? 8 : 0), at(pi[c.place])];
@@ -2922,7 +2926,8 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   // The best 520, and for the picture tiles at least three of every kind from each side of the world, so that a tile always finds one in daylight.
   const BARS = new Set((() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'bars.json'))); } catch (e) { return []; } })());   // pictures with black bars round them (research/net/home/bars.py)
   const homeFit = ORDER.filter(c => awake(c) && !BARS.has(c.id) && realFrame(c) && !isFW(c) && !c.strip && !c.tour && (LOOKS[c.id] || 3) >= 3 && c.loc !== 'country' && c.mla != null && !HOME_NOT.test(c.name)), homeBest = homeFit.filter(c => SCENIC[c.category] >= 2.5).slice(0, 520);
-  const homeMore = Object.keys(CATS).flatMap(k => [0, 1, 2].flatMap(z => homeFit.filter(c => c.category === k && side(c) === z).slice(0, 3))).filter(c => !homeBest.includes(c));
+  // (and a dozen thrills from each side, for the row of thrills)
+  const homeMore = uniq([...Object.keys(CATS).flatMap(k => [0, 1, 2].flatMap(z => homeFit.filter(c => c.category === k && side(c) === z).slice(0, 3))), ...[0, 1, 2].flatMap(z => homeFit.filter(c => thrills.includes(c) && side(c) === z).slice(0, 14))].map(c => c.id)).map(id => homeFit.find(c => c.id === id)).filter(c => !homeBest.includes(c));
   const homeRows = [...homeBest, ...homeMore], justIn = new Set(), dayOf = c => ADDED[c.id] > ADDED_START ? ADDED[c.id] : '', THR = new Set(thrills);
   for (const d of uniq(homeRows.map(dayOf).filter(Boolean)).sort().reverse()) if (justIn.size < 60) homeRows.forEach(c => dayOf(c) === d && justIn.add(c));
   fs.writeFileSync(path.join(DIST, 'home.json'), JSON.stringify(homeRows

@@ -436,5 +436,13 @@
   "licence": "Licence CC BY 4.0.",
   "licenceUrl": "https://doi.org/10.21334/npolar.2013.9fd6dae0",
   "host": "app.npolar.no"
+ },
+ "geonet": {
+  "name": "GeoNet New Zealand",
+  "home": "https://www.geonet.org.nz/volcano/cameras",
+  "credit": "Image: GeoNet. We acknowledge the New Zealand GeoNet programme and its sponsors NHC, Earth Sciences NZ, LINZ, NEMA and MBIE",
+  "licence": "Licence CC BY 3.0 NZ.",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0/nz/",
+  "host": "images.geonet.org.nz"
  }
 }
