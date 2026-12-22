@@ -7,6 +7,9 @@
 .starthere { margin: 0 0 30px; }
 .starthere h2 { font-size: 26px; line-height: 1.25; margin: 26px 0 14px; }
 .grid.three { grid-template-columns: repeat(3, 1fr); }
+.grid.told { grid-template-columns: repeat(3, 1fr); }   /* a short list: the sentence about each cam stands under its picture */
+@media (max-width: 1000px) { .grid.told { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) { .grid.told { grid-template-columns: 1fr; } }
 .card .meta em { display: block; font-style: normal; font-size: 17px; line-height: 1.45; color: #3c4657; margin: 5px 0 7px; }
 .part { margin-top: 36px; }
 .hubchips + .part, .hubhead + .part { margin-top: 24px; }
@@ -58,7 +61,7 @@
 /* Browse: "4,706 cams", and smaller beside it "and 178 resting" */
 .br-rest { font-size: 18px; color: var(--muted); }
 .br-rest:empty { display: none; }
-.grid:not(.three) .card .meta em { display: none; }   /* a card that moved down from "Where to start" */
+.grid:not(.three):not(.told) .card .meta em { display: none; }   /* a card that moved down from "Where to start" */
 
 /* the road cams of a town, only as names */
 .roads { margin: 30px 0 6px; }

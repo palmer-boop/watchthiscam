@@ -85,6 +85,9 @@ div.card > a { display: block; color: inherit; text-decoration: none; }
 /* Cam page */
 .cam .about { font-size: 20px; line-height: 1.6; }
 .cam .where, .cam .resting { font-size: 17px; line-height: 1.55; }
+.livetag { display: inline-flex; align-items: center; gap: 7px; margin-right: 12px; font-size: 16px; font-weight: 700; letter-spacing: .04em; color: #b3142a; }
+.livetag i { width: 9px; height: 9px; border-radius: 50%; background: var(--live); }
+.livetag.rest { color: #5c6675; }
 .box h3 { font-size: 17px; text-transform: none; letter-spacing: 0; color: var(--ink); }
 .facts { font-size: 16px; }
 .mini span { font-size: 16px; }

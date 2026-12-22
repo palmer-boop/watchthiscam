@@ -152,12 +152,12 @@ TIDES.forEach(s => { s.k = plainName(s.name); });
 // The tides.watch beach for a cam: one named in the cam's own name (40 km at most), else the nearest (25 km at most).
 const tideFor = c => { if (c.lat == null || c.lon == null || !['beach', 'surf', 'harbour', 'nature'].includes(c.category)) return null; const k = plainName(c.name); let best = null, bd = 1e9, named = null, nd = 40; for (const s of TIDES) { const d = kmBetween(c.lat, c.lon, s.lat, s.lon); if (d < bd) { bd = d; best = s; } if (d < nd && s.k.length > 6 && k.includes(s.k)) { nd = d; named = s; } } return named || (bd <= 25 ? best : null); };
 const embed = c => `https://www.youtube-nocookie.com/embed/${c.videoId}?autoplay=1&mute=1&playsinline=1&rel=0`;
+// Nothing may lie on top of somebody else's player (YouTube asks that of everybody), so LIVE or RESTING stands in the line under the name. Our own photo cams have their label in the picture.
+const liveTag = c => RESTING[c.id] ? '<span class="livetag rest">RESTING</span>' : c.type === 'image' && !c.isMjpeg ? '' : '<span class="livetag"><i></i>LIVE</span>';
 // Player markup differs by source: YouTube iframe, MJPEG <img> stream, or a still image we refresh ourselves.
 function playerInner(c) {
-  if (isPlayer(c)) return `<span class="pill"><span class="dot"></span>LIVE</span>
-<iframe id="netframe" src="${esc(c.embedUrl)}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)}"></iframe>`;
-  if (c.type !== 'image') return `<span class="pill"><span class="dot"></span>LIVE</span>
-<iframe id="ytframe" src="${embed(c)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)}"></iframe>`;
+  if (isPlayer(c)) return `<iframe id="netframe" src="${esc(c.embedUrl)}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)}"></iframe>`;
+  if (c.type !== 'image') return `<iframe id="ytframe" src="${embed(c)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)}"></iframe>`;
   if (isFW(c)) return `<iframe class="fwframe" src="${esc(c.playerUrl)}" scrolling="no" allowfullscreen title="${esc(c.name)}"></iframe>`;
   // Six cameras in a ring on an ocean buoy, sent as one very wide picture: shown as a view you can drag round (src/static/cam.js).
   if (c.strip) return `<span class="pill snap"><span class="dot"></span>PHOTO</span><div class="look" id="look" tabindex="0" role="img" aria-label="${esc(c.name)}: a wide view all the way round. Drag it, or use the left and right arrow keys, to look around."><img id="camimg" draggable="false" src="${esc(c.imageUrl)}" alt="" data-refresh="${c.refreshSeconds || 600}"></div>`;
@@ -1343,9 +1343,9 @@ cams.forEach((c, i) => {
 <button class="iconbtn sm" id="vidonly" title="Shuffle only to live video cams (skip photo cams)">📹 Video only</button>
 </div>
 <h1>${esc(seoName(c))}</h1>
-<p class="where">${[...spots, c.catLabel ? `<a href="/kind/${c.category}.html">${esc(c.catLabel)}</a>` : ''].filter(Boolean).join(' · ')}${hasNow ? '' : '<span id="localtime" class="localtime"></span>'}</p>
+<p class="where">${liveTag(c)}${[...spots, c.catLabel ? `<a href="/kind/${c.category}.html">${esc(c.catLabel)}</a>` : ''].filter(Boolean).join(' · ')}${hasNow ? '' : '<span id="localtime" class="localtime"></span>'}</p>
 <div class="player${isFW(c) ? ' fw' : c.strip ? ' wide' : ''}" id="player">
-${ONYT(c) ? `<style>.ytonly { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-decoration: none; color: #fff; } .ytonly img { filter: brightness(.55); } .ytonly .ytgo { position: relative; background: #e62117; color: #fff; font-weight: 700; font-size: 20px; padding: 14px 26px; border-radius: 999px; box-shadow: 0 4px 18px rgba(0, 0, 0, .4); } .ytonly:hover .ytgo, .ytonly:focus .ytgo { background: #c4170f; } .ytonly .ytwhy { position: relative; font-size: 16px; text-shadow: 0 1px 4px rgba(0, 0, 0, .8); padding: 0 16px; text-align: center; }</style><a class="ytonly" href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg" alt="${esc(c.name)}" onerror="this.style.visibility='hidden'"><span class="ytgo">▶ Watch it live on YouTube</span><span class="ytwhy">${esc(c.channel || 'Its owner')} only lets this stream play on YouTube</span></a>` : OWNSITE(c) ? `<a class="ownsite" href="${OWNSITE(c)}" target="_blank" rel="noopener"><img src="/mountain.svg" alt=""><span class="goto">See it on its owner’s website ↗</span><span class="why">${esc(c.channel)} shows this camera only there</span></a>` : RESTING[c.id] ? playerInner(c).replace('<span class="pill"><span class="dot"></span>LIVE</span>', '<span class="pill snap">RESTING</span>') : playerInner(c)}
+${ONYT(c) ? `<style>.ytonly { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-decoration: none; color: #fff; } .ytonly img { filter: brightness(.55); } .ytonly .ytgo { position: relative; background: #e62117; color: #fff; font-weight: 700; font-size: 20px; padding: 14px 26px; border-radius: 999px; box-shadow: 0 4px 18px rgba(0, 0, 0, .4); } .ytonly:hover .ytgo, .ytonly:focus .ytgo { background: #c4170f; } .ytonly .ytwhy { position: relative; font-size: 16px; text-shadow: 0 1px 4px rgba(0, 0, 0, .8); padding: 0 16px; text-align: center; }</style><a class="ytonly" href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg" alt="${esc(c.name)}" onerror="this.style.visibility='hidden'"><span class="ytgo">▶ Watch it live on YouTube</span><span class="ytwhy">${esc(c.channel || 'Its owner')} only lets this stream play on YouTube</span></a>` : OWNSITE(c) ? `<a class="ownsite" href="${OWNSITE(c)}" target="_blank" rel="noopener"><img src="/mountain.svg" alt=""><span class="goto">See it on its owner’s website ↗</span><span class="why">${esc(c.channel)} shows this camera only there</span></a>` : playerInner(c)}
 </div>
 <div class="cam-actions">
 <button class="iconbtn" id="fav" data-id="${c.id}">♡ Save</button>
@@ -1601,15 +1601,17 @@ const SUNWORD = { light: 'Cams where it is light now come first.', evening: 'Cam
 const sunHow = (at, list) => list.filter(sunAt).length < 16 ? '' : at in SUNSORT ? SUNSORT[at] : 'light', sunAt = c => awake(c) && c.mla != null && (c.loc === 'exact' || c.loc === 'city') ? ` data-at="${c.mla.toFixed(1)},${c.mln.toFixed(1)}"` : '';
 // A card that says where its cam is, for the order by daylight and for the button at the top (hub.js). Also on the pages of places so wide that it can be day at one end and night at the other: the USA, Spain with the Canary Islands.
 const cardAt = (c, sub, say) => cardWith(c, sub, say).replace('class="card"', `class="card"${sunAt(c)}`), wide = list => { const l = list.filter(sunAt).map(c => c.mln); return l.length > 3 && Math.max(...l) - Math.min(...l) > 12; };
+// Twelve cams or fewer: then there is room to say under every picture what you see there.
+const toldGrid = (list, sub, one = cardWith) => { const told = list.length < 13 && list.filter(c => c.why).length * 2 >= list.length; return list.length ? `<div class="grid${told ? ' told' : ''}">${list.map(c => one(c, sub(c), told ? c.why || '' : '')).join('')}</div>` : ''; };
 const sunGrid = (how, list, sub, quiet) => {
-  const cards = list.map(c => (how ? cardAt : cardWith)(c, sub(c)));
-  if (!how) return `<div class="grid">${cards.join('')}</div>`;
+  if (!how) return toldGrid(list, sub);
+  const cards = list.map(c => cardAt(c, sub(c)));
   return `${quiet ? '' : `<p class="sunnote" hidden>${SUNWORD[how]}</p>`}<div class="grid">${cards.join('')}</div>
 <script data-how="${how}">(function(s){try{var g=s.previousElementSibling,R=Math.PI/180,d=Date.now()/864e5-10957.5,m=(357.529+.98560028*d)*R,L=(280.459+.98564736*d+1.915*Math.sin(m)+.02*Math.sin(2*m))*R,e=23.438*R,r=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),x=Math.asin(Math.sin(e)*Math.sin(L)),t=(18.697374558+24.06570982441908*d)%24*15,w=s.dataset.how,q=document.querySelector('.starthere .grid'),k=[],l=[],a=[],b=[];[].concat([].slice.call(q?q.children:[]),[].slice.call(g.children)).forEach(function(c){var p=(c.dataset.at||'').split(','),h=(t+ +p[1])*R-r,u=Math.asin(Math.sin(p[0]*R)*Math.sin(x)+Math.cos(p[0]*R)*Math.cos(x)*Math.cos(h))/R,o=((h/R/15+12)%24+24)%24;var f=p.length>1&&(w==='dark'?u<-8:u>-2||w==='evening'&&o>15&&o<22.5);if(c.parentNode===q)(f?k:l).push(c);else(f?a:b).push(c)});if(q){while(k.length<3&&a.length)k.push(a.shift());while(k.length<3&&l.length)k.push(l.shift());a=k.slice(3).concat(a);b=l.concat(b);k.slice(0,3).forEach(function(c){q.appendChild(c)})}a.concat(b).forEach(function(c){g.appendChild(c)});var n=g.previousElementSibling;if(n&&n.className==='sunnote')n.hidden=!a.length||!b.length}catch(e){}})(document.currentScript)</script>`;
 };
 // A long list in parts: a few cams of each region, state or town with a link to the rest, then everything that is in none of them.
 function inParts(list, sub, partOf, restName) {
-  const one = wide(list) ? cardAt : cardWith, flat = l => l.length ? `<div class="grid">${l.slice(0, 160).map(c => one(c, sub(c))).join('')}</div>` : ''; if (list.length < 36) return flat(list);
+  const one = wide(list) ? cardAt : cardWith, flat = l => toldGrid(l.slice(0, 160), sub, one); if (list.length < 36) return flat(list);
   const parts = {}; for (const c of list) { const p = partOf(c); if (p) (parts[p[1]] = parts[p[1]] || { p, l: [] }).l.push(c); }
   const good = Object.values(parts).filter(x => x.l.filter(isView).length >= 4).sort((a, b) => b.p[2] - a.p[2]); if (good.length < 3) return flat(list);
   const each = l => good.length > 14 || l.length < 8 ? 4 : 8, shown = new Set(good.flatMap(x => x.l)), rest = list.filter(c => !shown.has(c));
@@ -1635,6 +1637,8 @@ const pickButton = (list, say) => awakeIn(list) < 2 ? '' : `<a class="btn" id="p
 const hubButtons = (list, say, extra) => `<div class="actions">${pickButton(list, say)}${extra || ''}${wallOf(list)}</div>`;
 const HUBJS = `<script src="/hub.js?v=${versionOf('hub.js')}" defer></script>`;
 const hubUrls = [];
+// A page of a place where every cam rests has nothing to show for now: it stays, but search engines need not send anybody there.
+const asleep = (list, h) => awakeIn(list) ? h : h.replace('content="index,follow"', 'content="noindex,follow"');
 // The cams of a list that have stopped for now come last in it, and are named apart from its number.
 const restLine = list => { const r = list.length - awakeIn(list); return !r || r === list.length ? '' : r === 1 ? ' One more is resting: it has stopped for now.' : ` ${many(r)} more are resting: they have stopped for now.`; };
 // The line under the headline of a place: how many cams, how many of them live video, what the others do, and how many are resting.
@@ -1686,9 +1690,9 @@ const LONG = 50, partChips = (list, query, parks) => {
 };
 // Country pages
 for (const co of hubCountries) {
-  const list = varied(cams.filter(c => c.country === co)), name = countryName[co], p = `/place/${countrySlug[co]}.html`;
-  hubUrls.push(p);
-  const n = awakeIn(list), topCats = topKinds(list, 4), say = `Surprise me in ${inThe(name)}`;
+  const list = varied(cams.filter(c => c.country === co)), name = countryName[co], p = `/place/${countrySlug[co]}.html`, n = awakeIn(list);
+  if (n) hubUrls.push(p);
+  const topCats = topKinds(list, 4), say = `Surprise me in ${inThe(name)}`;
   const title = name + ' Live Webcams' + watchNow(n);
   const desc = hubDesc(n, inThe(name), topCats, localPhrase(co));
   const intro = countLine(list, inThe(name), topCats) + pickLine(list, say, 'Pick one to watch');
@@ -1702,7 +1706,7 @@ for (const co of hubCountries) {
       { '@type': 'ListItem', position: 2, name: 'Browse', item: SITE_URL + '/browse' },
       { '@type': 'ListItem', position: 3, name }] },
   ].concat(gb.ld);
-  fs.writeFileSync(path.join(DIST, 'place', countrySlug[co] + '.html'), head(gb.title || title, gb.desc || desc, ogOf(list), p, ld) + header + `
+  fs.writeFileSync(path.join(DIST, 'place', countrySlug[co] + '.html'), asleep(list, head(gb.title || title, gb.desc || desc, ogOf(list), p, ld)) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/browse.html">Browse</a> › ${esc(name)}</nav>
 <div class="hubhead"><h1>Live webcams in ${esc(inThe(name))}</h1>${LOCAL_HUB[co] ? `<p class="localname" lang="${LOCAL_HUB[co][0]}">${esc(LOCAL_HUB[co][1])}</p>` : ''}${gb.lede}<p>${introHtml(intro)}</p>${clockLine(inThe(name), list)}
@@ -1727,8 +1731,21 @@ const coastSections = list => {
 };
 
 // Category pages
+// The sights everybody knows stand first on the page of landmarks: that is what most people come for.
+const FAMOUS = [
+  'paris-quartier-de-chaillot-paris-la-tour', 'times-square-new-york-duffy-square', 'sydney-harbour-bridge-and-opera-house-fr', 'rome',
+  'san-francisco-golden-gate-bridge-and-pal', 'tokyo-tower-live-camera', 'vatican-city-st-peters-square', 'venice-italy-rialto-bridge-streaming-fro',
+  'jerusalem-the-western-wall', 'berlin', 'prague-north-west-charles-bridge-prague-', 'webcam-nl-2',
+  'earthtv-white-house', 'cologne-cologne-cathedral', 'miyajima-the-floating-torii-gate', 'milan-north-west-duomo-di-milano',
+  'tower-bridge-from-the-harpy-houseboat', 'kyoto-the-great-torii-of-fushimi-inari-taisha', 'sacr-c-ur-de-montmartre', 'asakusa',
+  'madrid-cibeles-fountain-and-the-puerta-de-alcala', 'matsumoto-castle-the-honmaru-garden-and-the-keep', 'the-iconic-view-of-fallingwater', 'venice-san-marco-basin-in-streaming',
+  'vienna-hofburg-and-heldenplatz-from-city-hall-tower', 'st-petersburg-st-isaacs-cathedral-and-the-palace-bridge', 'toronto-cn-tower-and-the-gardiner-expres', 'castillo-de-san-marcos-fort',
+  'olavinlinna-castle-savonlinna', 'jerusalem-the-main-plaza-of-the-western-wall', 'realviewcam360-rome-italy-ramsat-hq-vati', 'miyajima-itsukushima-shrine-entrance',
+  'paris-skyline-with-the-eiffel-tower',
+];
+const famousFirst = l => { const at = new Map(FAMOUS.map((id, i) => [id, i])), f = l.filter(c => at.has(c.id) && awake(c)).sort((a, b) => at.get(a.id) - at.get(b.id)); return f.concat(l.filter(c => !f.includes(c))); };
 for (const k of hubCats) {
-  const surf = k === 'surf', list = bestFirst(inKind(k)), n = awakeIn(list), label = CAT_PAGE[k] || CATS[k], say = `Random ${oneCam(k)}`, p = `/kind/${k}.html`;
+  const surf = k === 'surf', list = k === 'landmark' ? famousFirst(bestFirst(inKind(k))) : bestFirst(inKind(k)), n = awakeIn(list), label = CAT_PAGE[k] || CATS[k], say = `Random ${oneCam(k)}`, p = `/kind/${k}.html`;
   hubUrls.push(p);
   const countries = [...new Set(list.filter(awake).map(c => c.countryLabel).filter(Boolean))];
   const live = livecount(list), lc = label.toLowerCase();
@@ -1763,7 +1780,7 @@ for (const d of hubCities) {
   const list = [...varied(cityCams[d.slug].filter(c => c.category !== 'traffic')), ...cityCams[d.slug].filter(c => c.category === 'traffic')], name = d.name, p = `/city/${d.slug}.html`, inName = inThe(name);
   // a city that is also the whole country: same cams as the country page, so that page is the one search engines should keep
   const twin = (countryName[d.cc] || '') === name && countrySlug[d.cc] ? `/place/${countrySlug[d.cc]}.html` : '';
-  if (!twin) hubUrls.push(p);
+  if (!twin && awakeIn(list)) hubUrls.push(p);
   const topCats = topKinds(list, 3), say = `Surprise me ${inWord(name)} ${inName}`;
   // a lake or a coast can lie in more than one country: name each country that has a cam on this page
   const lands = d.ccs.filter(cc => cc === d.cc || list.some(c => c.country === cc)).filter((cc, i, l) => cc !== 'CB' || l.length === 1).map(cc => [countryName[cc] || COUNTRIES[cc] || '', countrySlug[cc]]).filter(x => x[0]), cross = lands.length > 1;
@@ -1784,12 +1801,12 @@ for (const d of hubCities) {
       ...home.map(h => ({ '@type': 'ListItem', position: 3, name: h[0], item: SITE_URL + cleanPath(h[1]) })),
       { '@type': 'ListItem', position: 3 + home.length, name }] },
   ].concat(gb.ld);
-  fs.writeFileSync(path.join(DIST, 'city', d.slug + '.html'), head(gb.title || title, gb.desc || desc, ogOf(list), twin || p, ld) + header + `
+  fs.writeFileSync(path.join(DIST, 'city', d.slug + '.html'), asleep(list, head(gb.title || title, gb.desc || desc, ogOf(list), twin || p, ld)) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › ${cross ? lands.map(x => x[1] ? `<a href="/place/${x[1]}.html">${esc(x[0])}</a>` : esc(x[0])).join(', ') : (country && countrySlug[d.cc]) ? `<a href="/place/${countrySlug[d.cc]}.html">${esc(country)}</a>` : `<a href="/browse.html">Browse</a>`}${home.map(h => ` › <a href="${h[1]}">${esc(h[0])}</a>`).join('')} › ${esc(name)}</nav>
 <div class="hubhead"><h1>Live webcams ${inWord(name)} ${esc(inName)}</h1>${gb.lede}<p>${introHtml(intro)}</p>${clockLine(inName, list, [d.lat, d.lon])}
 ${hubButtons(list, say, mapButton('city', d.slug, list))}${nearTowns(d)}</div>
-${start}${others.length ? `<div class="grid">${others.map(c => cardWith(c, sub(c))).join('')}</div>` : ''}
+${start}${toldGrid(others, sub)}
 ${roads.length ? `<details class="roads"${roads.length < 9 ? ' open' : ''}><summary>${roads.length === 1 ? 'One more road cam' : roads.length + ' more road cams'} ${inWord(name)} ${esc(inName)}</summary><ul>${roads.map(c => `<li><a href="/cam/${c.id}.html">${esc(c.name)}</a></li>`).join('')}</ul></details>\n` : ''}${gb.bottom}${NO_TRIP.has(d.cc) ? '' : hubTrip(name, 'city:' + d.slug, (d.region ? name.split(' and ')[0] : name) + (country && country !== name ? ', ' + country : ''))}${moreLinks([`More ${home.length ? inWord(home[0][0]) + ' ' + inThe(home[0][0]) + ' and close by' : country ? 'of ' + inThe(country) : 'places'}`, [...home, ...kin]], ['The same kinds of cam around the world', kindsIn(list)])}
 </main>${HUBJS}` + footer);
 }
@@ -1816,13 +1833,14 @@ ${links}
 </main>${HUBJS}` + footer);
 }
 fs.mkdirSync(path.join(DIST, 'state'), { recursive: true });
+const STATE_SAID = { Georgia: 'Georgia, USA', 'New York': 'New York State', Washington: 'Washington State' };   // these names also belong to a country, a city and a capital
 for (const st of hubStates) {
   const list = videoFirst(stateCams[st]), n = awakeIn(list), topCats = topKinds(list, 3), say = `Surprise me in ${st}`, towns = byNumber(hubCities.filter(d => d.st === st && d.name !== st).map(goCity)), id = 'state=' + slugify(st);
   const trip = tripLinks(st, ['state:' + slugify(st)]);
   writeHub({ dir: 'state', slug: slugify(st), list, say, chips: n > LONG ? hubChips('in ' + st, id, list, towns, 'Towns and places') : '',
-    title: st + ' Live Webcams' + watchNow(n),
+    title: (STATE_SAID[st] || st) + ' Live Webcams' + watchNow(n),
     desc: hubDesc(n, st + ', USA', topCats),
-    h1: `Live webcams in ${st}`,
+    h1: `Live webcams in ${STATE_SAID[st] || st}`,
     intro: countLine(list, st, topCats) + pickLine(list, say),
     crumbsHtml: `<a href="/">Home</a> › ${countrySlug.US ? `<a href="/place/${countrySlug.US}.html">USA</a>` : 'USA'} › ${esc(st)}`,
     crumbLd: [['Home', '/'], ['USA', countrySlug.US ? '/place/' + countrySlug.US : '/browse'], [st]],
@@ -2156,7 +2174,6 @@ const ARTICLES = [
       { id: 'zeln-trh-brno', why: 'Zelný trh, the old vegetable market square in Brno, Czechia, with a Christmas market and a tree in December.' },
       { id: 'leavenworth-washington-from-downtown', why: 'Leavenworth, Washington, a mountain town built to look like a Bavarian village and known for its Christmas lights.' },
       { id: 'bank-of-america-winter-village-skatecam', why: 'The ice rink at Bryant Park’s Winter Village in New York.' },
-      { id: 'jackson-hole-town-square-see-the-action', why: 'The town square in Jackson, Wyoming, with its arches made of elk antlers.' },
       { id: 'digital-tallinn-citycam', why: 'Tallinn, the capital of Estonia, whose old town hosts one of Europe’s best-known Christmas markets.' },
       { id: 'grote-markt-groningen', why: 'The Grote Markt, the main square of Groningen in the north of the Netherlands.' },
       { id: 'muikku-kuopion-tori', why: 'The market square in Kuopio, Finland.' },
@@ -2210,7 +2227,7 @@ const ARTICLES = [
     picks: [
       { id: 'webcamsydney-1-of-harbour', tz: 'Australia/Sydney', why: 'Sydney Harbour, home of one of the most watched fireworks shows on earth, fired from the Harbour Bridge.' },
       { id: 'shibuya-scramble-crossing-camera', why: 'Shibuya crossing in Tokyo. Japan mostly sees the year in quietly, with temple bells rather than fireworks.' },
-      { id: 'gwanghwamun-boulevard-seoul-korea-i', why: 'Central Seoul, a short walk from the Bosingak bell, which is rung at midnight.' },
+      { id: 'seoul-gyeongbokgung-palace-and-the-mountains', why: 'Central Seoul and Gyeongbokgung Palace, a short walk from the Bosingak bell, which is rung at midnight.' },
       { id: 'overlooking-taipei-from-xiangshan-taipei', why: 'Taipei from Xiangshan, the hill people climb to watch the fireworks on the Taipei 101 tower.' },
       { id: 'camera-downtown-singapore', why: 'Downtown Singapore, where the countdown is held around Marina Bay.' },
       { id: 'port-of-helsinki-west-harbour-south', why: 'Helsinki, from the harbour.' },
@@ -2697,7 +2714,7 @@ const ARTICLES = [
       { id: 'gary-in-weather-camera-wells-street-beac', why: 'Wells Street Beach in Gary, Indiana, at the southern end of Lake Michigan.' },
       { id: 'port-huron-michigan-usa', why: 'Port Huron, where Lake Huron pours into the St. Clair River, with Canada across the water.' },
       { id: 'caseville-lake-huron-michigan', why: 'Caseville on Saginaw Bay, Lake Huron.' },
-      { id: 'painesville-township-park-ohio', why: 'Painesville Township Park on the Ohio shore of Lake Erie.' },
+      { id: 'port-lorain', why: 'The boat docks at Lorain, a port on the Ohio shore of Lake Erie.' },
       { id: 'buffalo-toronto-public-media-roof', why: 'Buffalo, from the roof of its public broadcaster, near the eastern end of Lake Erie.' },
       { id: 'niagara-falls-3', why: 'Niagara Falls, where the water of the upper lakes drops on its way to Lake Ontario.' },
       { id: 'toronto-cn-tower-and-the-gardiner-expres', why: 'Toronto and the CN Tower, on the north shore of Lake Ontario.' },

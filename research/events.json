@@ -270,7 +270,7 @@
     "p": "The east side of the range, where the wind comes first and the snow follows on Sunday evening. Conway Summit is the highest point on Highway 395.",
     "ids": [
      "mammoth-mountain-the-summit",
-     "mammoth-mountain-main-lodge",
+     "main-lodge-woolly",
      "mammoth-mountain-mccoy-station",
      "mammoth-mountain-canyon-lodge",
      "mammoth-mountain-chair-14-outpost",
@@ -343,7 +343,7 @@
     37.631,
     -119.033
    ],
-   "mammoth-mountain-main-lodge": [
+   "main-lodge-woolly": [
     37.651,
     -119.037
    ],
