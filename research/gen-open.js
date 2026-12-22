@@ -2,9 +2,10 @@
 // node research/gen-open.js <folder with <source>/final.json> [source source ...]
 // A cam keeps its id for ever: one we already have (same picture, video or player address) keeps its row's id. Every cam needs a network with a credit
 // line in research/networks.json, found by the host of its picture; an unknown host stops the run, so nothing goes in without its licence line.
+// --exact also takes out what a second check has rejected: cams of the networks in the named sources that no final.json has any more.
 const fs = require('fs'), path = require('path');
 const R = __dirname, read = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(R, f), 'utf8')); } catch (e) { return d; } };
-const dir = process.argv[2], only = process.argv.slice(3);
+const exact = process.argv.includes('--exact'), args = process.argv.slice(2).filter(a => a !== '--exact'), dir = args[0], only = args.slice(1);
 const NETS = read('networks.json', {}), old = read('open-cams.json', []), all = read('all-cams.json', []), gone = read('gone.json', {}), looks = read('looks.json', {});
 const key = c => c.playerUrl && /foto-webcam/.test(c.playerUrl) ? c.playerUrl : c.videoUrl || c.imageUrl || c.playerUrl;
 const host = u => { try { return new URL(u).host.replace(/^www\./, ''); } catch (e) { return ''; } };
@@ -14,10 +15,11 @@ const tidy = s => String(s || '').replace(/\s+[–—]\s+/g, ', ').replace(/[–
 const mine = new Map(old.map(c => [key(c), c])), openIds = new Set(old.map(c => c.id));
 const taken = new Set([...all.filter(c => !openIds.has(c.id)).map(c => c.id), ...Object.keys(gone), ...old.map(c => c.id)]);
 const haveUrl = new Set(all.filter(c => !openIds.has(c.id)).flatMap(c => [c.imageUrl, c.videoUrl, c.embedUrl]).filter(Boolean));
-const out = new Map(old.map(c => [key(c), c])); let added = 0, kept = 0; const bad = [], hosts = {};
+const out = new Map(old.map(c => [key(c), c])); let added = 0, kept = 0; const bad = [], hosts = {}, touched = new Set(), wanted = new Set();
 for (const src of fs.readdirSync(dir)) {
-  const f = path.join(dir, src, 'final.json'); if (!fs.existsSync(f) || (only.length && !only.includes(src))) continue;
+  const f = path.join(dir, src, 'final.json'); if (!fs.existsSync(f)) continue;
   const j = JSON.parse(fs.readFileSync(f, 'utf8')), rows = Array.isArray(j) ? j : j.picks || j.cams || j.final || [];
+  rows.forEach(p => wanted.add(key(p))); if (only.length && !only.includes(src)) continue;
   for (const p of rows) {
     const k = key(p), hs = [p.imageUrl, p.videoUrl, p.playerUrl].filter(Boolean).map(host);
     const net = Object.keys(NETS).find(n => [].concat(NETS[n].host).some(h => hs.some(x => x === h.replace(/^www\./, '') || x.endsWith('.' + h.replace(/^www\./, '')))) && (!NETS[n].match || new RegExp(NETS[n].match, 'i').test((p.operator || '') + ' ' + k)));
@@ -36,9 +38,10 @@ for (const src of fs.readdirSync(dir)) {
     if (p.replayUrl) c.replayUrl = p.replayUrl; if (p.strip) c.strip = p.strip;
     Object.assign(c, { channel: tidy(p.operator || NETS[net].name), source: p.sourcePage, lat: +(+p.lat).toFixed(5), lon: +(+p.lon).toFixed(5) });
     if (p.tags && p.tags.length) c.tags = p.tags; if (p.why) c.why = tidy(p.why); if (NETS[net].ownTerms && p.terms) c.credit = tidy(p.terms).replace(/\.$/, '');
-    out.set(k, c); if (p.score) looks[id] = p.score;
+    out.set(k, c); touched.add(net); if (p.score) looks[id] = p.score;
   }
 }
+const dropped = []; if (exact) for (const [k, c] of out) if (touched.has(c.net) && !wanted.has(k) && !c.id.startsWith('fw-')) { dropped.push(c.id); out.delete(k); delete looks[c.id]; }
 if (Object.keys(hosts).length) { console.log('NO CREDIT LINE for these hosts (add them to research/networks.json first):', JSON.stringify(hosts)); process.exitCode = 1; }
 else { fs.writeFileSync(path.join(R, 'open-cams.json'), '[\n' + [...out.values()].map(c => JSON.stringify(c)).join(',\n') + '\n]\n'); fs.writeFileSync(path.join(R, 'looks.json'), JSON.stringify(looks).replace(/,/g, ',\n') + '\n'); }
-console.log('new', added, '| kept', kept, '| all open cams', out.size, '| left out', bad.length); if (bad.length) console.log(bad.slice(0, 20).join('\n'));
+console.log('new', added, '| kept', kept, '| all open cams', out.size, '| left out', bad.length, '| taken out again', dropped.length); if (dropped.length) console.log(dropped.join('\n')); if (bad.length) console.log(bad.slice(0, 20).join('\n'));

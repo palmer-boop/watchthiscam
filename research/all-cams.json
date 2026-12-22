@@ -22040,7 +22040,7 @@
   "type": "image",
   "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/gullfoss_1.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "Vegagerdin (Icelandic Road & Coastal Administration)",
   "source": "https://umferdin.is/en/cameras",
   "terms": "Public road-authority webcam; no explicit reuse licence - attribute 'Vegagerdin'. Stable filename overwritten in place."
@@ -42015,26 +42015,6 @@
   "tz": "America/Toronto"
  },
  {
-  "id": "fw-bardolino",
-  "name": "Bardolino, Lake Garda",
-  "country": "IT",
-  "category": "nature",
-  "type": "image",
-  "net": "foto-webcam",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/bardolino/current/720.jpg",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/bardolino/current/400.jpg",
-  "playerUrl": "https://www.foto-webcam.eu/webcam/bardolino/?frame=1",
-  "refreshSeconds": 600,
-  "channel": "foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/bardolino/",
-  "lat": 45.543,
-  "lon": 10.7257,
-  "tags": [
-   "lake"
-  ],
-  "why": "Olive trees and open water on the east shore of Lake Garda."
- },
- {
   "id": "ocean-buoy-41009",
   "name": "Ocean buoy, 20 nautical miles off Cape Canaveral",
   "country": "XX",
@@ -42091,24 +42071,6 @@
   "why": "Rocky summit ridge high above the Gail valley, which runs west towards a long line of peaks."
  },
  {
-  "id": "bad-kleinkirchheim-stone-arch-on-the-flow-country-trail",
-  "name": "Bad Kleinkirchheim, stone arch on the Flow Country Trail",
-  "country": "AT",
-  "category": "mountain",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Bad Kleinkirchheim, Carinthia",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/countrytrail/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/countrytrail/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/countrytrail/current/400.jpg",
-  "channel": "Bad Kleinkirchheimer Bergbahnen, on foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/countrytrail/",
-  "lat": 46.78337,
-  "lon": 13.82682,
-  "why": "A stone arch on the mountain bike trail at 2,030 m, with the rounded Wöllaner Nock behind."
- },
- {
   "id": "bad-kleinkirchheim-larch-woods-facing-the-kaiserburg",
   "name": "Bad Kleinkirchheim, larch woods facing the Kaiserburg",
   "country": "AT",
@@ -42128,28 +42090,6 @@
    "ski"
   ],
   "why": "Larch trees by the Nockalmbahn top station at 1,870 m, looking across the valley to the Kaiserburg."
- },
- {
-  "id": "falkertsee-mountain-lake-with-wooden-houses",
-  "name": "Falkertsee, mountain lake with wooden houses",
-  "country": "AT",
-  "category": "nature",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Falkert, Carinthia",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/heidi-hotel/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/heidi-hotel/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/heidi-hotel/current/400.jpg",
-  "channel": "Heidi-Hotel Falkertsee, on foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/heidi-hotel/",
-  "lat": 46.86131,
-  "lon": 13.82969,
-  "tags": [
-   "lake",
-   "ski"
-  ],
-  "why": "A small lake at 1,880 m with a wooden house on the shore and the open Falkert ski slopes behind."
  },
  {
   "id": "turracher-hohe-looking-down-on-the-turracher-see",
@@ -42194,49 +42134,6 @@
    "river"
   ],
   "why": "The village of Dellach beside the Drau river, seen from the wooded south side of the valley."
- },
- {
-  "id": "winklern-the-moll-river-winding-through-its-valley",
-  "name": "Winklern, the Möll river winding through its valley",
-  "country": "AT",
-  "category": "mountain",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Winklern, Carinthia",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/winklern/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/winklern/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/winklern/current/400.jpg",
-  "channel": "foto-webcam.eu with the Gemeinde Winklern",
-  "source": "https://www.foto-webcam.eu/webcam/winklern/",
-  "lat": 46.87288,
-  "lon": 12.86306,
-  "tags": [
-   "village",
-   "river"
-  ],
-  "why": "The village of Winklern below, with the Möll curling through the valley towards snowy peaks."
- },
- {
-  "id": "mortschach-the-moll-valley-and-the-lienz-dolomites",
-  "name": "Mörtschach, the Möll valley and the Lienz Dolomites",
-  "country": "AT",
-  "category": "mountain",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Mörtschach, Carinthia",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/moertschach/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/moertschach/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/moertschach/current/400.jpg",
-  "channel": "foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/moertschach/",
-  "lat": 46.9282,
-  "lon": 12.91631,
-  "tags": [
-   "village"
-  ],
-  "why": "Village and farms on the valley floor, with the jagged Lienz Dolomites closing the view."
  },
  {
   "id": "obervellach-looking-down-the-moll-valley",
@@ -42483,24 +42380,6 @@
   "why": "The steep sided Kals valley running north between wooded mountains towards the Großglockner."
  },
  {
-  "id": "matrei-in-osttirol-town-below-the-hintereggkogel",
-  "name": "Matrei in Osttirol, town below the Hintereggkogel",
-  "country": "AT",
-  "category": "mountain",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Matrei in Osttirol",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/steigerhof/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/steigerhof/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/steigerhof/current/400.jpg",
-  "channel": "Tourismusverband Osttirol, on foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/steigerhof/",
-  "lat": 46.99461,
-  "lon": 12.54786,
-  "why": "Matrei spread over the valley floor, with the pointed Hintereggkogel rising behind it."
- },
- {
   "id": "virgen-village-below-a-long-wall-of-high-peaks",
   "name": "Virgen, village below a long wall of high peaks",
   "country": "AT",
@@ -42608,24 +42487,6 @@
   "why": "Climbers on walls of blue ice; the operator calls it Austria's largest artificial ice climbing park."
  },
  {
-  "id": "kolm-saigurn-hamlet-at-the-end-of-the-rauris-valley",
-  "name": "Kolm-Saigurn, hamlet at the end of the Rauris valley",
-  "country": "AT",
-  "category": "mountain",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Rauris, Salzburg",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/sonnblickbasis/current/720.jpg",
-  "refreshSeconds": 1800,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/sonnblickbasis/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/sonnblickbasis/current/400.jpg",
-  "channel": "Naturfreundehaus Kolm-Saigurn, on foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/sonnblickbasis/",
-  "lat": 47.06948,
-  "lon": 12.9846,
-  "why": "A few houses at 1,618 m below a ring of dark cliffs and high slopes."
- },
- {
   "id": "rauris-valley-from-the-gamskopf",
   "name": "Rauris valley from the Gamskopf",
   "country": "AT",
@@ -42662,27 +42523,6 @@
   "why": "High peaks above a steep forest ridge, from a camera of the Austrian railways at 2,100 m."
  },
  {
-  "id": "saalfelden-the-ritzensee-and-the-town",
-  "name": "Saalfelden, the Ritzensee and the town",
-  "country": "AT",
-  "category": "nature",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Saalfelden, Salzburg",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/saalfelden/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/saalfelden/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/saalfelden/current/400.jpg",
-  "channel": "Saalfelden Leogang tourism, on foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/saalfelden/",
-  "lat": 47.41672,
-  "lon": 12.84778,
-  "tags": [
-   "lake"
-  ],
-  "why": "The small Ritzensee in front of the town of Saalfelden, with mountains all round."
- },
- {
   "id": "sausteige-above-maishofen-and-zell-am-see",
   "name": "Sausteige, above Maishofen and Zell am See",
   "country": "AT",
@@ -42699,27 +42539,6 @@
   "lat": 47.38224,
   "lon": 12.76478,
   "why": "From 1,805 m over the valley of Maishofen and Zell am See to a long row of peaks."
- },
- {
-  "id": "leoganger-steinberge-from-the-grosser-asitz",
-  "name": "Leoganger Steinberge from the Großer Asitz",
-  "country": "AT",
-  "category": "ski",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Leogang, Salzburg",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/asitz/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/asitz/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/asitz/current/400.jpg",
-  "channel": "Saalfelden Leogang tourism, on foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/asitz/",
-  "lat": 47.40247,
-  "lon": 12.70229,
-  "tags": [
-   "ski"
-  ],
-  "why": "The pale rock walls of the Leoganger Steinberge, with ski slopes and forest in front."
  },
  {
   "id": "lofer-saalach-river-rapids-at-the-teufelssteg",
@@ -43340,66 +43159,6 @@
   "why": "The city of Innsbruck far below, with the Wipptal and the Stubai Alps behind."
  },
  {
-  "id": "innsbruck-the-inn-river-from-the-university-roof",
-  "name": "Innsbruck, the Inn river from the university roof",
-  "country": "AT",
-  "category": "city",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Innsbruck, Tyrol",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/innsbruck-uni-west/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/innsbruck-uni-west/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/innsbruck-uni-west/current/400.jpg",
-  "channel": "University of Innsbruck, on foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/innsbruck-uni-west/",
-  "lat": 47.26417,
-  "lon": 11.38411,
-  "tags": [
-   "river"
-  ],
-  "why": "The Inn running past apartment blocks, with snowy mountains on both sides."
- },
- {
-  "id": "mosern-the-peace-bell-above-the-inn-valley",
-  "name": "Mösern, the Peace Bell above the Inn valley",
-  "country": "AT",
-  "category": "landmark",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Seefeld in Tirol",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/moesern/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/moesern/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/moesern/current/400.jpg",
-  "channel": "Tourismusverband Seefeld, on foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/moesern/",
-  "lat": 47.31269,
-  "lon": 11.14292,
-  "tags": [
-   "river"
-  ],
-  "why": "A great bell on a lookout terrace, high above the Inn and its valley."
- },
- {
-  "id": "seefeld-in-tirol-from-the-brunschkopf-lookout",
-  "name": "Seefeld in Tirol from the Brunschkopf lookout",
-  "country": "AT",
-  "category": "mountain",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Seefeld in Tirol",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/seefeld/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/seefeld/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/seefeld/current/400.jpg",
-  "channel": "Tourismusverband Seefeld, on foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/seefeld/",
-  "lat": 47.32911,
-  "lon": 11.16102,
-  "why": "A viewing platform among the trees, with Seefeld on its plateau and mountains behind."
- },
- {
   "id": "karwendel-mountains-from-the-tolzer-hutte",
   "name": "Karwendel mountains from the Tölzer Hütte",
   "country": "AT",
@@ -43493,27 +43252,6 @@
   "why": "The Kitzbüheler Horn with its ski runs, above the town and fields of St. Johann."
  },
  {
-  "id": "kitzbuhel-finish-of-the-hahnenkamm-race",
-  "name": "Kitzbühel, finish of the Hahnenkamm race",
-  "country": "AT",
-  "category": "ski",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Kitzbühel, Tyrol",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/zielhaus-hahnenkamm/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/zielhaus-hahnenkamm/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/zielhaus-hahnenkamm/current/400.jpg",
-  "channel": "Kitzbüheler Ski Club, on foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/zielhaus-hahnenkamm/",
-  "lat": 47.4432,
-  "lon": 12.38349,
-  "tags": [
-   "ski"
-  ],
-  "why": "The finish slope of the Hahnenkamm race, with Kitzbühel and the Kitzbüheler Horn behind."
- },
- {
   "id": "tannheim-village-under-rocky-peaks",
   "name": "Tannheim, village under rocky peaks",
   "country": "AT",
@@ -43534,45 +43272,6 @@
    "church"
   ],
   "why": "Tannheim and its church tower across open fields, with a row of rocky peaks behind."
- },
- {
-  "id": "schruns-rooftops-in-the-montafon-valley",
-  "name": "Schruns, rooftops in the Montafon valley",
-  "country": "AT",
-  "category": "mountain",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Schruns, Vorarlberg",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/schruns/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/schruns/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/schruns/current/400.jpg",
-  "channel": "Marktgemeinde Schruns, on foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/schruns/",
-  "lat": 47.08194,
-  "lon": 9.92577,
-  "why": "The rooftops of Schruns, with pointed peaks standing over the Montafon."
- },
- {
-  "id": "furkajoch-snow-marker-on-the-mountain-pass",
-  "name": "Furkajoch, snow marker on the mountain pass",
-  "country": "AT",
-  "category": "mountain",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Furkajoch, Vorarlberg",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/furkajoch/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/furkajoch/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/furkajoch/current/400.jpg",
-  "channel": "foto-webcam.eu with Wetterring Vorarlberg",
-  "source": "https://www.foto-webcam.eu/webcam/furkajoch/",
-  "lat": 47.264,
-  "lon": 9.82775,
-  "tags": [
-   "snow stake"
-  ],
-  "why": "A tall snow depth marker on open slopes at 1,630 m, with a ring of mountains behind."
  },
  {
   "id": "damuls-ski-slopes-at-the-hasenbuhel",
@@ -43650,50 +43349,6 @@
   "why": "A steep pointed peak and forest ridges from 2,070 m, reaching out to the Rhine valley."
  },
  {
-  "id": "schrocken-white-church-in-a-mountain-village",
-  "name": "Schröcken, white church in a mountain village",
-  "country": "AT",
-  "category": "mountain",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Schröcken, Vorarlberg",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/schroecken/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/schroecken/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/schroecken/current/400.jpg",
-  "channel": "Gemeinde Schröcken, on foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/schroecken/",
-  "lat": 47.25675,
-  "lon": 10.094,
-  "tags": [
-   "village",
-   "church"
-  ],
-  "why": "A slim white church tower and a cluster of houses, with the Hochkünzelspitze behind."
- },
- {
-  "id": "lech-am-arlberg-the-village-and-its-mountains",
-  "name": "Lech am Arlberg, the village and its mountains",
-  "country": "AT",
-  "category": "ski",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Lech am Arlberg",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/oberlech/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/oberlech/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/oberlech/current/400.jpg",
-  "channel": "foto-webcam.eu, at Pension Bergland",
-  "source": "https://www.foto-webcam.eu/webcam/oberlech/",
-  "lat": 47.21717,
-  "lon": 10.14485,
-  "tags": [
-   "village",
-   "ski"
-  ],
-  "why": "The roofs of Lech along the valley floor, under steep mountains, seen from Oberlech."
- },
- {
   "id": "rufikopf-high-ski-fields-above-lech",
   "name": "Rüfikopf, high ski fields above Lech",
   "country": "AT",
@@ -43752,24 +43407,6 @@
   "lat": 47.1495,
   "lon": 10.16595,
   "why": "Looks down the valley to Stuben from the avalanche gallery of the Flexen road."
- },
- {
-  "id": "dornbirn-and-lake-constance-from-the-karren",
-  "name": "Dornbirn and Lake Constance from the Karren",
-  "country": "AT",
-  "category": "city",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Dornbirn, Vorarlberg",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/dornbirn/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/dornbirn/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/dornbirn/current/400.jpg",
-  "channel": "Dornbirner Seilbahn, on foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/dornbirn/",
-  "lat": 47.38806,
-  "lon": 9.75051,
-  "why": "The city of Dornbirn spread over the Rhine valley, with Lake Constance on the horizon."
  },
  {
   "id": "hard-on-lake-constance-harbour-with-white-ships",
@@ -43958,90 +43595,6 @@
    "vineyards"
   ],
   "why": "Vineyards in front, Bozen (Bolzano) in the valley and the Schlern behind."
- },
- {
-  "id": "eppan-villages-among-the-vineyards",
-  "name": "Eppan, villages among the vineyards",
-  "country": "IT",
-  "category": "nature",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Eppan, South Tyrol",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/eppan/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/eppan/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/eppan/current/400.jpg",
-  "channel": "Hotel Ansitz Rungghof, on foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/eppan/",
-  "lat": 46.45009,
-  "lon": 11.28785,
-  "tags": [
-   "vineyards",
-   "village"
-  ],
-  "why": "Rows of vines and the villages of St. Michael and St. Pauls, with the mountains round Meran far off."
- },
- {
-  "id": "ritten-the-flat-topped-schlern-and-the-dolomites",
-  "name": "Ritten, the flat topped Schlern and the Dolomites",
-  "country": "IT",
-  "category": "mountain",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Ritten (Renon), South Tyrol",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/ritten/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/ritten/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/ritten/current/400.jpg",
-  "channel": "Berggasthof Plörr, on foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/ritten/",
-  "lat": 46.56383,
-  "lon": 11.41371,
-  "why": "Larch trees and farmhouses in front, with the Schlern and a line of Dolomite peaks behind."
- },
- {
-  "id": "seiser-alm-huts-and-chapel-at-the-zallinger",
-  "name": "Seiser Alm, huts and chapel at the Zallinger",
-  "country": "IT",
-  "category": "mountain",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Seiser Alm (Alpe di Siusi), South Tyrol",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/zallinger/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/zallinger/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/zallinger/current/400.jpg",
-  "channel": "Zallinger mountain inn, on foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/zallinger/",
-  "lat": 46.51194,
-  "lon": 11.68872,
-  "tags": [
-   "hut",
-   "ski"
-  ],
-  "why": "Wooden huts and a little chapel at 2,055 m on the Seiser Alm, with the Schlern behind."
- },
- {
-  "id": "st-christina-the-saslong-ski-run-in-val-gardena",
-  "name": "St. Christina, the Saslong ski run in Val Gardena",
-  "country": "IT",
-  "category": "ski",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Val Gardena (Gröden), South Tyrol",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/st-christina/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/st-christina/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/st-christina/current/400.jpg",
-  "channel": "Dorfhotel Beludei, on foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/st-christina/",
-  "lat": 46.55982,
-  "lon": 11.71605,
-  "tags": [
-   "ski",
-   "village"
-  ],
-  "why": "The village of St. Christina with the Saslong World Cup run cut through the forest above."
  },
  {
   "id": "lusen-farmland-facing-the-sarntal-alps",
@@ -44309,24 +43862,6 @@
    "lake"
   ],
   "why": "The Freibergsee in the forest with the Rubihorn behind, seen from the Heini-Klopfer ski flying hill."
- },
- {
-  "id": "oberstdorf-meadow-with-old-trees-and-the-alps",
-  "name": "Oberstdorf, meadow with old trees and the Alps",
-  "country": "DE",
-  "category": "nature",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Oberstdorf, Bavaria",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/scheibenhaus/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/scheibenhaus/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/scheibenhaus/current/400.jpg",
-  "channel": "Scheibenhaus Oberstdorf, on foto-webcam.eu",
-  "source": "https://www.foto-webcam.eu/webcam/scheibenhaus/",
-  "lat": 47.39335,
-  "lon": 10.28168,
-  "why": "Gnarled old trees in a meadow at the southern edge of Oberstdorf, with high mountains behind."
  },
  {
   "id": "obermaiselstein-village-in-the-oberallgau",
@@ -44709,24 +44244,6 @@
    "church"
   ],
   "why": "A village with a pointed church tower among fields, with the Hochries behind."
- },
- {
-  "id": "hochries-summit-looking-towards-the-wendelstein",
-  "name": "Hochries summit, looking towards the Wendelstein",
-  "country": "DE",
-  "category": "mountain",
-  "type": "image",
-  "net": "foto-webcam",
-  "area": "Samerberg, Bavaria",
-  "imageUrl": "https://www.foto-webcam.eu/webcam/hochries/current/720.jpg",
-  "refreshSeconds": 600,
-  "playerUrl": "https://www.foto-webcam.eu/webcam/hochries/?frame=1",
-  "thumbUrl": "https://www.foto-webcam.eu/webcam/hochries/current/400.jpg",
-  "channel": "foto-webcam.eu with DAV Rosenheim",
-  "source": "https://www.foto-webcam.eu/webcam/hochries/",
-  "lat": 47.74721,
-  "lon": 12.24904,
-  "why": "From the hut on top of the Hochries across ridges and valleys to the Wendelstein."
  },
  {
   "id": "schleching-villages-in-the-chiemgau-alps",
@@ -47401,5 +46918,1852 @@
    "ice"
   ],
   "why": "Wide river below flat-topped hills, covered in broken ice in winter."
+ },
+ {
+  "id": "faskrudsfjordur-fjord-ringed-by-mountains",
+  "name": "Faskrudsfjordur: fjord ringed by mountains",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Faskrudsfjordur, East Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/vikurgerdi_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.89561,
+  "lon": -13.85469,
+  "tags": [
+   "fjord",
+   "mountain"
+  ],
+  "why": "A calm fjord below a long wall of mountains, white in winter. The operator says it looks into Faskrudsfjordur."
+ },
+ {
+  "id": "faskrudsfjordur-coast-road-toward-the-sea",
+  "name": "Faskrudsfjordur: coast road toward the sea",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Faskrudsfjordur, East Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/vikurgerdi_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.89561,
+  "lon": -13.85469,
+  "tags": [
+   "sea",
+   "fjord"
+  ],
+  "why": "The coast road runs out along the fjord toward the open sea."
+ },
+ {
+  "id": "kambaskridur-road-cut-into-a-steep-scree-slope",
+  "name": "Kambaskridur: road cut into a steep scree slope",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Breiddalsvik, East Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/kambaskridur_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.79823,
+  "lon": -13.89013,
+  "tags": [
+   "mountain"
+  ],
+  "why": "The ring road bends around a steep slope of loose rock."
+ },
+ {
+  "id": "mjosund-high-plateau-on-the-road-to-seydisfjordur",
+  "name": "Mjosund: high plateau on the road to Seydisfjordur",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Seydisfjordur, East Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/mjosund_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 65.23973,
+  "lon": -14.17074,
+  "tags": [
+   "mountain"
+  ],
+  "why": "A bare high plateau with a fenced mountain road and ridges behind. Deep in snow in December. The operator says it looks toward Seydisfjordur."
+ },
+ {
+  "id": "fjardarheidi-mountain-pass-on-the-seydisfjordur-road",
+  "name": "Fjardarheidi: mountain pass on the Seydisfjordur road",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Seydisfjordur, East Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/fjardarheidi_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 65.26617,
+  "lon": -14.25833,
+  "tags": [
+   "mountain"
+  ],
+  "why": "A smooth, open mountain pass with sharp peaks along the skyline, all white in December."
+ },
+ {
+  "id": "hvalnesskridur-road-under-a-steep-scree-mountain",
+  "name": "Hvalnesskridur: road under a steep scree mountain",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Hvalnes, Southeast Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/hvalnesskridur_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.44588,
+  "lon": -14.50837,
+  "tags": [
+   "mountain"
+  ],
+  "why": "The ring road runs along the foot of a huge grey scree slope."
+ },
+ {
+  "id": "hvaldalsa-black-gravel-river-and-the-sea",
+  "name": "Hvaldalsa: black gravel, river and the sea",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Hvalnes, Southeast Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/hvaldalsa_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.42019,
+  "lon": -14.53758,
+  "tags": [
+   "river",
+   "sea"
+  ],
+  "why": "A river crosses a wide plain of black gravel under a steep mountainside, with the sea at the edge of the picture."
+ },
+ {
+  "id": "breiddalsheidi-mountain-pass-between-rocky-crags",
+  "name": "Breiddalsheidi: mountain pass between rocky crags",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Breiddalur, East Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/breiddalsheidi_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.90668,
+  "lon": -14.6018,
+  "tags": [
+   "mountain"
+  ],
+  "why": "A mountain pass with a tiny hut and a line of rocky crags above. Deep in snow in December."
+ },
+ {
+  "id": "hestgerdi-layered-cliffs-above-the-water",
+  "name": "Hestgerdi: layered cliffs above the water",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "near Hofn, Southeast Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/hestgerdi_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.19237,
+  "lon": -15.745,
+  "tags": [
+   "mountain",
+   "cliff"
+  ],
+  "why": "Stepped cliffs behind shallow water and rust-coloured grassland, with the ring road in front."
+ },
+ {
+  "id": "holmur-wetland-pools-and-a-wall-of-mountains",
+  "name": "Holmur: wetland pools and a wall of mountains",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "near Hofn, Southeast Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/holmur_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.28127,
+  "lon": -15.47055,
+  "tags": [
+   "mountain",
+   "wetland"
+  ],
+  "why": "Pools and yellow grass beside the ring road, with a line of mountains along the whole horizon."
+ },
+ {
+  "id": "kvisker-ring-road-below-the-mountains",
+  "name": "Kvisker: ring road below the mountains",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Oraefi, Southeast Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/kvisker_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 63.96978,
+  "lon": -16.42157,
+  "tags": [
+   "mountain"
+  ],
+  "why": "The ring road crosses a small bridge on a wide plain, with mountains behind."
+ },
+ {
+  "id": "kvisker-pools-and-flats-beside-the-ring-road",
+  "name": "Kvisker: pools and flats beside the ring road",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Oraefi, Southeast Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/kvisker_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 63.96978,
+  "lon": -16.42157,
+  "tags": [
+   "wetland"
+  ],
+  "why": "A dead straight road between shallow pools that catch the light when the sun is low."
+ },
+ {
+  "id": "vegaskard-winding-road-through-the-highlands",
+  "name": "Vegaskard: winding road through the highlands",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Modrudalur, Northeast Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/vegaskard_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 65.44225,
+  "lon": -15.93948,
+  "tags": [
+   "mountain"
+  ],
+  "why": "An S-shaped road winds through empty highlands to a line of rounded mountains."
+ },
+ {
+  "id": "skinnastadur-country-road-through-dark-scrub",
+  "name": "Skinnastadur: country road through dark scrub",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Oxarfjordur, Northeast Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/skinnastadur_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 66.06144,
+  "lon": -16.4454,
+  "tags": [
+   "road"
+  ],
+  "why": "A country road through dark scrub, with a farm and hills beyond."
+ },
+ {
+  "id": "tjornes-coast-road-around-a-lagoon",
+  "name": "Tjornes: coast road around a lagoon",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Tjornes, Northeast Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/tjornes_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 66.12962,
+  "lon": -16.95305,
+  "tags": [
+   "lagoon"
+  ],
+  "why": "The road curls down past a lagoon and a dark headland."
+ },
+ {
+  "id": "skeidararsandur-black-sand-and-the-glacier-behind",
+  "name": "Skeidararsandur: black sand and the glacier behind",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Skaftafell, Southeast Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/gigjukvisl_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 63.93622,
+  "lon": -17.35027,
+  "tags": [
+   "mountain",
+   "glacier"
+  ],
+  "why": "Black sand in front, a pale band of glacier ice behind it and a high snowy peak to the right."
+ },
+ {
+  "id": "lomagnupur-giant-cliff-above-the-ring-road",
+  "name": "Lomagnupur: giant cliff above the ring road",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Lomagnupur, South Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/lomagnupur_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 63.95665,
+  "lon": -17.49972,
+  "tags": [
+   "mountain"
+  ],
+  "why": "An enormous flat-topped cliff wall standing over the plain."
+ },
+ {
+  "id": "eldhraun-moss-covered-lava-along-the-ring-road",
+  "name": "Eldhraun: moss-covered lava along the ring road",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Kirkjubaejarklaustur, South Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/eldhraun_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 63.73383,
+  "lon": -18.19802,
+  "tags": [
+   "lava"
+  ],
+  "why": "Lumpy lava under thick grey-green moss as far as the eye can see."
+ },
+ {
+  "id": "hamundarstadahals-woods-below-mountain-peaks",
+  "name": "Hamundarstadahals: woods below mountain peaks",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Dalvik, North Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/hamundarstadahals_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 65.9525,
+  "lon": -18.459,
+  "tags": [
+   "mountain",
+   "forest"
+  ],
+  "why": "Young trees in a valley with a ring of sharp peaks behind them, all white in December."
+ },
+ {
+  "id": "hamundarstadahals-mountain-valley-near-dalvik",
+  "name": "Hamundarstadahals: mountain valley near Dalvik",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Dalvik, North Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/hamundarstadahals_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 65.9525,
+  "lon": -18.459,
+  "tags": [
+   "mountain"
+  ],
+  "why": "A road curls through a valley dotted with young trees, under one big smooth mountain."
+ },
+ {
+  "id": "saudanes-steep-slope-above-the-sea-near-olafsfjordur",
+  "name": "Saudanes: steep slope above the sea near Olafsfjordur",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Olafsfjordur, North Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/olafsfjardarvegur_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 66.04235,
+  "lon": -18.52075,
+  "tags": [
+   "mountain",
+   "sea"
+  ],
+  "why": "A road cut across a very steep slope, with the sea at the end of it."
+ },
+ {
+  "id": "mulagong-cliff-road-above-eyjafjordur",
+  "name": "Mulagong: cliff road above Eyjafjordur",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Olafsfjordur, North Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/mulagong_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 66.07317,
+  "lon": -18.53733,
+  "tags": [
+   "fjord"
+  ],
+  "why": "A road high beside dark fjord water, with mountains on the far shore. The operator says it looks into Eyjafjordur."
+ },
+ {
+  "id": "bakkaselsbrekka-mountain-above-the-ring-road",
+  "name": "Bakkaselsbrekka: mountain above the ring road",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Oxnadalsheidi, North Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/bakkaselsbrekka_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 65.47639,
+  "lon": -18.66528,
+  "tags": [
+   "mountain"
+  ],
+  "why": "A dome-shaped mountain fills the picture above a sharp bend in the ring road."
+ },
+ {
+  "id": "siglufjordur-road-steep-mountains-above-the-sea",
+  "name": "Siglufjordur road: steep mountains above the sea",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Siglufjordur, North Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/siglufjardarvegur_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 66.17837,
+  "lon": -18.9752,
+  "tags": [
+   "mountain",
+   "sea"
+  ],
+  "why": "Mountainsides drop straight to a surf-edged shore, with one thin road along the foot."
+ },
+ {
+  "id": "almenningar-cliff-road-above-the-sea",
+  "name": "Almenningar: cliff road above the sea",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Siglufjordur, North Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/almenningar_2.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 66.15811,
+  "lon": -19.0424,
+  "tags": [
+   "sea"
+  ],
+  "why": "A coast road rounds a rocky hillside with the sea below."
+ },
+ {
+  "id": "reynisfjall-jagged-peak-near-vik",
+  "name": "Reynisfjall: jagged peak near Vik",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Vik, South Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/reynisfjall_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 63.45432,
+  "lon": -19.05603,
+  "tags": [
+   "mountain"
+  ],
+  "why": "A sharp, craggy mountain right behind the ring road, white in December."
+ },
+ {
+  "id": "reynisfjall-hairpin-bend-over-the-farm-valley",
+  "name": "Reynisfjall: hairpin bend over the farm valley",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Vik, South Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/reynisfjall_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 63.45432,
+  "lon": -19.05603,
+  "tags": [
+   "mountain"
+  ],
+  "why": "The ring road swings down in a tight bend to a wide valley of fields and low hills."
+ },
+ {
+  "id": "nordurardalur-steep-mountain-over-a-braided-river",
+  "name": "Nordurardalur: steep mountain over a braided river",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Skagafjordur, North Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/nordurard_skagaf_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 65.43068,
+  "lon": -19.16218,
+  "tags": [
+   "mountain",
+   "river"
+  ],
+  "why": "A layered mountainside above a flat valley floor where river channels split and join."
+ },
+ {
+  "id": "markarfljot-ring-road-toward-a-long-line-of-cliffs",
+  "name": "Markarfljot: ring road toward a long line of cliffs",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "near Seljalandsfoss, South Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/markarfljot_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 63.62147,
+  "lon": -20.0292,
+  "tags": [
+   "mountain"
+  ],
+  "why": "The ring road crosses a wide plain toward a long line of cliffs, with a waterfall showing as a thin white streak in the middle."
+ },
+ {
+  "id": "kambar-ring-road-high-above-the-southern-plain",
+  "name": "Kambar: ring road high above the southern plain",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Hveragerdi, South Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/kambar_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.01268,
+  "lon": -21.235,
+  "tags": [
+   "road"
+  ],
+  "why": "The ring road runs along the top edge of the heath, white in December, with flat land and a strip of sea far below on the left. The operator says it looks toward Reykjavik."
+ },
+ {
+  "id": "kambar-ring-road-loop-above-hveragerdi",
+  "name": "Kambar: ring road loop above Hveragerdi",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Hveragerdi, South Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/kambar_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.01268,
+  "lon": -21.235,
+  "tags": [
+   "mountain"
+  ],
+  "why": "The ring road makes a wide loop in front of a wall of folded hills. The operator says it looks toward Hveragerdi."
+ },
+ {
+  "id": "sandskeid-craggy-peak-beside-the-ring-road",
+  "name": "Sandskeid: craggy peak beside the ring road",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "near Reykjavik, Southwest Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/sandskeid_2.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.06558,
+  "lon": -21.58065,
+  "tags": [
+   "mountain"
+  ],
+  "why": "One craggy peak stands behind a wide open plain, with the ring road down the side."
+ },
+ {
+  "id": "litla-kaffistofan-steam-rising-on-the-horizon",
+  "name": "Litla Kaffistofan: steam rising on the horizon",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "near Reykjavik, Southwest Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/litla_kaffistofan_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.05322,
+  "lon": -21.49105,
+  "tags": [
+   "steam"
+  ],
+  "why": "The ring road runs straight toward hills where columns of white steam rise."
+ },
+ {
+  "id": "hellisheidi-ring-road-toward-a-craggy-ridge",
+  "name": "Hellisheidi: ring road toward a craggy ridge",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Hellisheidi, Southwest Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/hellisheidi_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.0183,
+  "lon": -21.34264,
+  "tags": [
+   "mountain"
+  ],
+  "why": "A sweeping bend of the ring road leads to a craggy mountain ridge, with steam drifting behind it."
+ },
+ {
+  "id": "mosfellsheidi-broad-mountain-across-the-heath",
+  "name": "Mosfellsheidi: broad mountain across the heath",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Mosfellsheidi, Southwest Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/mosfellsheidi_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.21403,
+  "lon": -21.34477,
+  "tags": [
+   "mountain"
+  ],
+  "why": "A wide open heath with one broad mountain at the end of it."
+ },
+ {
+  "id": "gjabakki-lake-and-mountains-near-thingvellir",
+  "name": "Gjabakki: lake and mountains near Thingvellir",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Thingvellir, South Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/gjabakki_1.jpg",
+  "refreshSeconds": 1800,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.24812,
+  "lon": -21.02303,
+  "tags": [
+   "lake",
+   "mountain"
+  ],
+  "why": "Low dark scrub, a strip of lake behind it and mountains along the skyline."
+ },
+ {
+  "id": "lyngdalsheidi-moorland-road-and-steep-mountains",
+  "name": "Lyngdalsheidi: moorland road and steep mountains",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Laugarvatn, South Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/lyngdalsheidi_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.20182,
+  "lon": -20.8062,
+  "tags": [
+   "mountain"
+  ],
+  "why": "A road bends across open moorland toward steep, ribbed mountains."
+ },
+ {
+  "id": "svinavatn-s-bend-road-and-a-flat-topped-hill",
+  "name": "Svinavatn: S-bend road and a flat-topped hill",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Grimsnes, South Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/svinavatn_4.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.1061,
+  "lon": -20.70218,
+  "tags": [
+   "hill"
+  ],
+  "why": "A smooth S-bend across farmland with a table-shaped hill behind."
+ },
+ {
+  "id": "hellisbru-ring-road-below-the-cliffs-near-selfoss",
+  "name": "Hellisbru: ring road below the cliffs near Selfoss",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Selfoss, South Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/hellisbru_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 63.95193,
+  "lon": -21.02155,
+  "tags": [
+   "mountain"
+  ],
+  "why": "The ring road runs over a plain below steep cliffs, just north of Selfoss."
+ },
+ {
+  "id": "svinadalur-road-winding-up-a-deep-valley",
+  "name": "Svinadalur: road winding up a deep valley",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Budardalur, West Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/svinadalur_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 65.30912,
+  "lon": -21.74175,
+  "tags": [
+   "mountain"
+  ],
+  "why": "A dark road snakes up a deep valley, seen over a rocky outcrop. All white in December."
+ },
+ {
+  "id": "sveifluhals-steep-ridge-above-the-krysuvik-road",
+  "name": "Sveifluhals: steep ridge above the Krysuvik road",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Krysuvik, Southwest Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/sveifluhals_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 63.96642,
+  "lon": -21.94527,
+  "tags": [
+   "mountain"
+  ],
+  "why": "A steep, smooth ridge above an empty road through the hills."
+ },
+ {
+  "id": "hafnarfjall-steep-dark-mountain-by-the-ring-road",
+  "name": "Hafnarfjall: steep dark mountain by the ring road",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Borgarnes, West Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/hafnarfjall_2.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.46512,
+  "lon": -21.96405,
+  "tags": [
+   "mountain"
+  ],
+  "why": "A steep dark mountainside drops to rusty grassland, with the sea on the left."
+ },
+ {
+  "id": "krysuvik-road-jagged-ridge-near-kleifarvatn",
+  "name": "Krysuvik road: jagged ridge near Kleifarvatn",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Krysuvik, Southwest Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/kleifarvatn_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 63.91898,
+  "lon": -22.01583,
+  "tags": [
+   "mountain"
+  ],
+  "why": "A narrow road through open country, with a dark jagged ridge along the top. The lake Kleifarvatn itself is not in the picture."
+ },
+ {
+  "id": "strandarheidi-bay-and-mountains-beyond-the-lava",
+  "name": "Strandarheidi: bay and mountains beyond the lava",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Reykjanes, Southwest Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/strandarheidi_4.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.00181,
+  "lon": -22.22888,
+  "tags": [
+   "sea",
+   "mountain",
+   "lava"
+  ],
+  "why": "The Keflavik road crosses rough lava, with a bay and a long mountain beyond it."
+ },
+ {
+  "id": "blikdalsa-layered-mountain-across-the-fjord",
+  "name": "Blikdalsa: layered mountain across the fjord",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Kjalarnes, Southwest Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/blikdalsa_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.2664,
+  "lon": -21.83288,
+  "tags": [
+   "mountain",
+   "fjord"
+  ],
+  "why": "A flat-topped mountain with ribbed sides rises on the far side of the water."
+ },
+ {
+  "id": "haffjardara-mountain-range-on-snaefellsnes",
+  "name": "Haffjardara: mountain range on Snaefellsnes",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Snaefellsnes, West Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/haffjardara_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.84188,
+  "lon": -22.32123,
+  "tags": [
+   "mountain"
+  ],
+  "why": "A full range of mountains behind golden grass and a lone road, white-topped in December."
+ },
+ {
+  "id": "haffjardara-river-bridge-on-the-snaefellsnes-road",
+  "name": "Haffjardara: river bridge on the Snaefellsnes road",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Snaefellsnes, West Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/haffjardara_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.84188,
+  "lon": -22.32123,
+  "tags": [
+   "river",
+   "bridge"
+  ],
+  "why": "A small road bridge over a river, with ponds and mountains behind."
+ },
+ {
+  "id": "festarfjall-road-among-black-rocks-near-grindavik",
+  "name": "Festarfjall: road among black rocks near Grindavik",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Grindavik, Southwest Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/festarfjall_4.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 63.85905,
+  "lon": -22.34338,
+  "tags": [
+   "mountain"
+  ],
+  "why": "A curving coast road squeezed between steep slopes and jagged black rock."
+ },
+ {
+  "id": "klettshals-pass-fjord-far-below-westfjords",
+  "name": "Klettshals pass: fjord far below, Westfjords",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Westfjords, Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/klettshals_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 65.66248,
+  "lon": -22.58965,
+  "tags": [
+   "fjord",
+   "mountain"
+  ],
+  "why": "From a high pass you look down a valley to a shining fjord."
+ },
+ {
+  "id": "klettshals-hill-mountain-wall-and-a-strip-of-sea",
+  "name": "Klettshals hill: mountain wall and a strip of sea",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Westfjords, Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/klettshals_-_brekka_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 65.65142,
+  "lon": -22.57662,
+  "tags": [
+   "mountain",
+   "fjord"
+  ],
+  "why": "The road bends round a steep rocky mountainside, with bright water beyond."
+ },
+ {
+  "id": "reykjanesviti-sea-stack-in-the-open-atlantic",
+  "name": "Reykjanesviti: sea stack in the open Atlantic",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Reykjanes, Southwest Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/reykjanesviti_2.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 63.81567,
+  "lon": -22.70433,
+  "tags": [
+   "sea",
+   "sea stack"
+  ],
+  "why": "A rock stack stands in the sea just off the shore, with waves around its foot. The operator says it looks toward Eldey island."
+ },
+ {
+  "id": "fossahlid-hillside-road-above-the-fjord-westfjords",
+  "name": "Fossahlid: hillside road above the fjord, Westfjords",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Westfjords, Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/fossahlid_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 65.95793,
+  "lon": -22.78245,
+  "tags": [
+   "fjord"
+  ],
+  "why": "A road follows a steep rocky hillside, straight above dark fjord water."
+ },
+ {
+  "id": "vatnaleid-pass-road-down-to-the-southern-plain",
+  "name": "Vatnaleid: pass road down to the southern plain",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Snaefellsnes, West Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/vatnaleid_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.90772,
+  "lon": -22.86325,
+  "tags": [
+   "mountain"
+  ],
+  "why": "The road leaves a mountain pass and looks out over a wide plain dotted with ponds."
+ },
+ {
+  "id": "kjalkafjordur-tidal-flats-at-the-head-of-a-fjord",
+  "name": "Kjalkafjordur: tidal flats at the head of a fjord",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Westfjords, Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/kjalkafjordur_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 65.59001,
+  "lon": -22.91441,
+  "tags": [
+   "fjord"
+  ],
+  "why": "A coast road curls round the head of a shallow fjord with wide mudflats."
+ },
+ {
+  "id": "dyrafjordur-fjord-view-from-the-tunnel-mouth",
+  "name": "Dyrafjordur: fjord view from the tunnel mouth",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Dyrafjordur, Westfjords, Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/dyrafjardargong_4.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 65.8345,
+  "lon": -23.232,
+  "tags": [
+   "fjord",
+   "mountain"
+  ],
+  "why": "The road leaves a tunnel and runs beside a long steel-grey fjord with mountains on both sides."
+ },
+ {
+  "id": "gemlufallsheidi-zigzag-road-up-a-mountain-valley",
+  "name": "Gemlufallsheidi: zigzag road up a mountain valley",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Westfjords, Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/gemlufallsheidi_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 65.94062,
+  "lon": -23.4364,
+  "tags": [
+   "mountain"
+  ],
+  "why": "A thin road zigzags up through a bare mountain valley, all white in December."
+ },
+ {
+  "id": "frodarheidi-pass-peaks-with-the-sea-beyond",
+  "name": "Frodarheidi pass: peaks with the sea beyond",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Snaefellsnes, West Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/frodarheidi_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.84802,
+  "lon": -23.47988,
+  "tags": [
+   "mountain",
+   "sea"
+  ],
+  "why": "A mountain road curves between pointed peaks, with the sea in the gap."
+ },
+ {
+  "id": "bulandshofdi-surf-bay-below-a-big-mountain",
+  "name": "Bulandshofdi: surf bay below a big mountain",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Olafsvik, West Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/bulandshofdi_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.94161,
+  "lon": -23.49781,
+  "tags": [
+   "sea",
+   "mountain"
+  ],
+  "why": "Waves roll into a curved bay below a big mountain, with the coast road along the edge."
+ },
+ {
+  "id": "kleifaheidi-table-mountain-above-a-stream",
+  "name": "Kleifaheidi: table mountain above a stream",
+  "country": "IS",
+  "category": "mountain",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Patreksfjordur, Westfjords, Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/kleifaheidi_4.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 65.51205,
+  "lon": -23.6922,
+  "tags": [
+   "mountain"
+  ],
+  "why": "A flat-topped, ribbed mountain above a stream and a lonely road."
+ },
+ {
+  "id": "litli-kroppur-wide-valley-with-table-mountains",
+  "name": "Litli-Kroppur: wide valley with table mountains",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Borgarfjordur, West Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/litli_kroppur_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 64.63818,
+  "lon": -21.4492,
+  "tags": [
+   "mountain"
+  ],
+  "why": "A country road through a broad valley, with flat-topped mountains along the side."
+ },
+ {
+  "id": "mulagong-olafsfjordur-and-its-steep-peaks",
+  "name": "Mulagong: Olafsfjordur and its steep peaks",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Olafsfjordur, North Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/mulagong_3.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 66.084,
+  "lon": -18.6065,
+  "tags": [
+   "fjord",
+   "mountain"
+  ],
+  "why": "A straight road runs down beside the fjord toward steep, pointed peaks, white in December. The operator says it looks into Olafsfjordur."
+ },
+ {
+  "id": "almenningar-road-cut-into-a-sea-cliff",
+  "name": "Almenningar: road cut into a sea cliff",
+  "country": "IS",
+  "category": "nature",
+  "type": "image",
+  "net": "vegagerdin",
+  "area": "Siglufjordur, North Iceland",
+  "imageUrl": "https://www.vegagerdin.is/vgdata/vefmyndavelar/almenningar_1.jpg",
+  "refreshSeconds": 600,
+  "channel": "Icelandic Road and Coastal Administration (Vegagerdin)",
+  "source": "https://umferdin.is/en",
+  "lat": 66.15811,
+  "lon": -19.0424,
+  "tags": [
+   "sea"
+  ],
+  "why": "A narrow road clings to a rocky mountainside high above the sea."
+ },
+ {
+  "id": "yllas-northern-lights-camera-lapland",
+  "name": "Yllas scenic road through the pines, Lapland",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Yllas, Kolari, Lapland",
+  "imageUrl": "https://weathercam.digitraffic.fi/C1454405.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C1454405.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 67.56319,
+  "lon": 24.17946,
+  "tags": [
+   "forest"
+  ],
+  "why": "Pines along the scenic road at Yllas, thick with snow in winter. The operator itself calls this its Yllas northern lights camera; at night it goes to black and white."
+ },
+ {
+  "id": "yllas-scenic-road-pines-on-the-open-fell-lapland",
+  "name": "Yllas scenic road: pines on the open fell, Lapland",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Yllas, Kolari, Lapland",
+  "imageUrl": "https://weathercam.digitraffic.fi/C1454407.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C1454407.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 67.56319,
+  "lon": 24.17946,
+  "tags": [
+   "forest"
+  ],
+  "why": "Pines on an open fell slope beside the Yllas scenic road, crusted white with snow in December."
+ },
+ {
+  "id": "ropinsalmi-fells-behind-the-lake-enontekio",
+  "name": "Ropinsalmi: fells behind the lake, Enontekio",
+  "country": "FI",
+  "category": "mountain",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Enontekio, Lapland",
+  "imageUrl": "https://weathercam.digitraffic.fi/C1451207.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C1451207.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 68.67537,
+  "lon": 21.59284,
+  "tags": [
+   "fell",
+   "lake"
+  ],
+  "why": "Rounded fells behind a lake, with birches in front. In December the sun stays below the hills and the sky glows red and gold at midday."
+ },
+ {
+  "id": "ropinsalmi-wide-lake-view-enontekio",
+  "name": "Ropinsalmi: wide lake view, Enontekio",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Enontekio, Lapland",
+  "imageUrl": "https://weathercam.digitraffic.fi/C1451208.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C1451208.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 68.67537,
+  "lon": 21.59284,
+  "tags": [
+   "fell",
+   "lake"
+  ],
+  "why": "Second view from Ropinsalmi, straight over the lake to low fells on the horizon."
+ },
+ {
+  "id": "kelottijarvi-lake-and-fellside-enontekio",
+  "name": "Kelottijarvi lake and fellside, Enontekio",
+  "country": "FI",
+  "category": "mountain",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Enontekio, Lapland",
+  "imageUrl": "https://weathercam.digitraffic.fi/C1458507.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C1458507.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 68.51985,
+  "lon": 22.02324,
+  "tags": [
+   "fell",
+   "lake"
+  ],
+  "why": "A long, gentle fell rising straight from the lake shore, white in winter."
+ },
+ {
+  "id": "saarikoski-fell-and-wind-turbines-enontekio",
+  "name": "Saarikoski fell and wind turbines, Enontekio",
+  "country": "FI",
+  "category": "mountain",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Enontekio, Lapland",
+  "imageUrl": "https://weathercam.digitraffic.fi/C1458107.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C1458107.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 68.80655,
+  "lon": 21.25211,
+  "tags": [
+   "fell"
+  ],
+  "why": "A lone fell with small wind turbines on top, seen across low birch scrub."
+ },
+ {
+  "id": "hietajoki-valley-enontekio",
+  "name": "Hietajoki valley, Enontekio",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Enontekio, Lapland",
+  "imageUrl": "https://weathercam.digitraffic.fi/C1458606.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C1458606.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 68.47186,
+  "lon": 22.41191,
+  "tags": [
+   "valley"
+  ],
+  "why": "A wide valley with birch woods in front and an open sky."
+ },
+ {
+  "id": "nuvvus-fells-utsjoki",
+  "name": "Nuvvus fells, Utsjoki",
+  "country": "FI",
+  "category": "mountain",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Utsjoki, Lapland",
+  "imageUrl": "https://weathercam.digitraffic.fi/C1459407.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C1459407.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 69.78526,
+  "lon": 26.23045,
+  "tags": [
+   "fell"
+  ],
+  "why": "Fells folding into each other beyond birch scrub near Nuvvus."
+ },
+ {
+  "id": "petajaskoski-river-view-rovaniemi",
+  "name": "Petajaskoski river view, Rovaniemi",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Rovaniemi, Lapland",
+  "imageUrl": "https://weathercam.digitraffic.fi/C1450208.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C1450208.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 66.28502,
+  "lon": 25.3404,
+  "tags": [
+   "river"
+  ],
+  "why": "A tall birch beside a wide river, frozen and misty in December. The operator names it a river view."
+ },
+ {
+  "id": "postojoki-reservoir-sodankyla",
+  "name": "Postojoki reservoir, Sodankyla",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Sodankyla, Lapland",
+  "imageUrl": "https://weathercam.digitraffic.fi/C1450707.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C1450707.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 67.7349,
+  "lon": 26.7577,
+  "tags": [
+   "lake"
+  ],
+  "why": "A wide reservoir with birches at the edge and low hills on the horizon. Frozen over in December."
+ },
+ {
+  "id": "hirvaspaa-open-land-and-dark-forest-inari",
+  "name": "Hirvaspaa: open land and dark forest, Inari",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Inari, Lapland",
+  "imageUrl": "https://weathercam.digitraffic.fi/C1450807.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C1450807.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 68.56965,
+  "lon": 26.20327,
+  "tags": [
+   "forest"
+  ],
+  "why": "Open ground in front of a dark forest and a long hill."
+ },
+ {
+  "id": "akasjarvi-lake-muonio",
+  "name": "Akasjarvi lake, Muonio",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Muonio, Lapland",
+  "imageUrl": "https://weathercam.digitraffic.fi/C1451508.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C1451508.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 67.86093,
+  "lon": 24.12451,
+  "tags": [
+   "lake"
+  ],
+  "why": "A lake framed by pines with low hills on the far shore. Frozen and snow-covered in December."
+ },
+ {
+  "id": "nitsijarvi-lake-inari",
+  "name": "Nitsijarvi lake, Inari",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Inari, Lapland",
+  "imageUrl": "https://weathercam.digitraffic.fi/C1457305.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C1457305.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 69.28425,
+  "lon": 28.03758,
+  "tags": [
+   "lake"
+  ],
+  "why": "A lake with small tree-covered islands and a wide open horizon."
+ },
+ {
+  "id": "vuokatti-ski-slopes-sotkamo",
+  "name": "Vuokatti ski slopes, Sotkamo",
+  "country": "FI",
+  "category": "ski",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Vuokatti, Sotkamo",
+  "imageUrl": "https://weathercam.digitraffic.fi/C1255007.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C1255007.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 64.14139,
+  "lon": 28.29242,
+  "tags": [
+   "ski"
+  ],
+  "why": "The whole hill of ski runs at Vuokatti seen from below, with a ski jump at the side. The operator names it the Vuokatti slopes."
+ },
+ {
+  "id": "himos-ski-slopes-across-the-lake-jamsa",
+  "name": "Himos ski slopes across the lake, Jamsa",
+  "country": "FI",
+  "category": "ski",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Himos, Jamsa",
+  "imageUrl": "https://weathercam.digitraffic.fi/C0951208.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C0951208.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 61.8892,
+  "lon": 25.28764,
+  "tags": [
+   "ski",
+   "lake"
+  ],
+  "why": "Ski runs and wooden cabins on the hillside, with the lake in front."
+ },
+ {
+  "id": "olavinlinna-castle-savonlinna",
+  "name": "Olavinlinna castle, Savonlinna",
+  "country": "FI",
+  "category": "landmark",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Savonlinna",
+  "imageUrl": "https://weathercam.digitraffic.fi/C0351808.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C0351808.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 61.86968,
+  "lon": 28.90575,
+  "tags": [
+   "castle",
+   "lake"
+  ],
+  "why": "The three round towers of Olavinlinna castle behind the piers of a bridge, seen over the water and lit up after dark. The operator names the preset Olavinlinna."
+ },
+ {
+  "id": "punkaharju-lake-view-savonlinna",
+  "name": "Punkaharju lake view, Savonlinna",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Punkaharju, Savonlinna",
+  "imageUrl": "https://weathercam.digitraffic.fi/C0356105.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C0356105.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 61.76604,
+  "lon": 29.37041,
+  "tags": [
+   "lake"
+  ],
+  "why": "A big lake beside the Punkaharju road with low wooded shores. In December the ice makes swirls on the water."
+ },
+ {
+  "id": "kallavesi-lake-from-tikkalansaari-kuopio",
+  "name": "Kallavesi lake from Tikkalansaari, Kuopio",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Kuopio",
+  "imageUrl": "https://weathercam.digitraffic.fi/C0855708.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C0855708.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 62.94685,
+  "lon": 27.67123,
+  "tags": [
+   "lake"
+  ],
+  "why": "A wooded headland and islands on Lake Kallavesi. The operator names it a lake view towards Kallavesi."
+ },
+ {
+  "id": "laitaatsalmi-small-islands-in-the-lake-savonlinna",
+  "name": "Laitaatsalmi: small islands in the lake, Savonlinna",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Savonlinna",
+  "imageUrl": "https://weathercam.digitraffic.fi/C0650808.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C0650808.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 61.87788,
+  "lon": 28.84671,
+  "tags": [
+   "lake"
+  ],
+  "why": "Two tiny islands and a bare rock on a still lake framed by spruce."
+ },
+ {
+  "id": "visuvesi-lake-through-the-birches-ruovesi",
+  "name": "Visuvesi lake through the birches, Ruovesi",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Ruovesi",
+  "imageUrl": "https://weathercam.digitraffic.fi/C0454908.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C0454908.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 62.11844,
+  "lon": 23.92539,
+  "tags": [
+   "lake"
+  ],
+  "why": "A dark, still lake with trees mirrored in it, seen past birches and a pine."
+ },
+ {
+  "id": "saunajarvi-lake-shore-kuhmo",
+  "name": "Saunajarvi lake shore, Kuhmo",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Kuhmo",
+  "imageUrl": "https://weathercam.digitraffic.fi/C1262607.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C1262607.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 63.93068,
+  "lon": 29.97615,
+  "tags": [
+   "lake"
+  ],
+  "why": "A quiet road along a stony shore, with the lake behind birches and one tall pine."
+ },
+ {
+  "id": "vassor-reeds-along-a-wide-bay-mustasaari",
+  "name": "Vassor: reeds along a wide bay, Mustasaari",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Mustasaari, near Vaasa",
+  "imageUrl": "https://weathercam.digitraffic.fi/C1054507.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C1054507.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 63.15915,
+  "lon": 22.00878,
+  "tags": [
+   "bay"
+  ],
+  "why": "Reeds along a wide, flat bay with a low wooded shore behind. Patchy ice in December."
+ },
+ {
+  "id": "raippaluoto-sea-and-wooded-islands-near-vaasa",
+  "name": "Raippaluoto: sea and wooded islands, near Vaasa",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Mustasaari, near Vaasa",
+  "imageUrl": "https://weathercam.digitraffic.fi/C1050607.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C1050607.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 63.2067,
+  "lon": 21.47342,
+  "tags": [
+   "sea"
+  ],
+  "why": "Sea and small wooded islands from the Raippaluoto bridge, with a wind sock at the side. The operator names it a sea view."
+ },
+ {
+  "id": "vestonmaki-forest-to-the-horizon-toivakka",
+  "name": "Vestonmaki: forest to the horizon, Toivakka",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Toivakka, near Jyvaskyla",
+  "imageUrl": "https://weathercam.digitraffic.fi/C0950708.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C0950708.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 62.05145,
+  "lon": 26.05167,
+  "tags": [
+   "forest"
+  ],
+  "why": "Spruce and birch forest falling away to blue hills on the horizon."
+ },
+ {
+  "id": "kotka-bay-from-kotkansaari",
+  "name": "Kotka bay from Kotkansaari",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Kotka",
+  "imageUrl": "https://weathercam.digitraffic.fi/C0352408.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C0352408.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 60.46391,
+  "lon": 26.92134,
+  "tags": [
+   "sea"
+  ],
+  "why": "A calm, sheltered bay with apartment blocks along the far wooded shore. The operator names it a sea view."
+ },
+ {
+  "id": "kirjalansalmi-cable-bridge-kaarina",
+  "name": "Kirjalansalmi cable bridge, Kaarina",
+  "country": "FI",
+  "category": "transport",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Kaarina, Turku archipelago",
+  "imageUrl": "https://weathercam.digitraffic.fi/C0255006.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C0255006.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 60.36714,
+  "lon": 22.35857,
+  "tags": [
+   "bridge"
+  ],
+  "why": "Looking along a cable-stayed bridge between its concrete towers, with reeds and water below on the right."
+ },
+ {
+  "id": "huikku-bridge-to-hailuoto-island-oulunsalo",
+  "name": "Huikku bridge to Hailuoto island, Oulunsalo",
+  "country": "FI",
+  "category": "transport",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Oulunsalo, Oulu",
+  "imageUrl": "https://weathercam.digitraffic.fi/C1265601.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C1265601.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 65.03365,
+  "lon": 25.081,
+  "tags": [
+   "bridge",
+   "sea"
+  ],
+  "why": "A straight road bridge running out over the sea, white with ice and snow in December. The operator labels the direction To Hailuoto."
+ },
+ {
+  "id": "jyrkka-bridge-and-dark-water-sonkajarvi",
+  "name": "Jyrkka bridge and dark water, Sonkajarvi",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Sonkajarvi",
+  "imageUrl": "https://weathercam.digitraffic.fi/C0858201.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C0858201.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 63.77721,
+  "lon": 27.80882,
+  "tags": [
+   "bridge"
+  ],
+  "why": "A narrow bridge crossing black, still water between wooded banks."
+ },
+ {
+  "id": "kaunispaa-highway-and-snow-fence-on-the-open-fell",
+  "name": "Kaunispaa: highway and snow fence on the open fell",
+  "country": "FI",
+  "category": "nature",
+  "type": "image",
+  "net": "digitraffic",
+  "area": "Saariselka, Inari, Lapland",
+  "imageUrl": "https://weathercam.digitraffic.fi/C1450402.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://weathercam.digitraffic.fi/C1450402.jpg?thumbnail=true",
+  "channel": "Fintraffic",
+  "source": "https://www.digitraffic.fi/en/road-traffic/",
+  "lat": 68.45088,
+  "lon": 27.42372,
+  "tags": [
+   "fell",
+   "road"
+  ],
+  "why": "The highway curves over an open fell beside a long wooden snow fence, deep in snow in December."
+ },
+ {
+  "id": "buholmsrasa-rocky-shore-and-the-sea-trondelag",
+  "name": "Buholmsrasa: rocky shore and the sea, Trondelag",
+  "country": "NO",
+  "category": "nature",
+  "type": "image",
+  "net": "met-norway",
+  "area": "Osen, Trondelag",
+  "imageUrl": "https://obs-view.met.no/obswebcam/last/site1_webcam_buholmsrasa.jpg",
+  "refreshSeconds": 900,
+  "channel": "Norwegian Meteorological Institute (MET Norway)",
+  "source": "https://obs-view.met.no/obswebcam/",
+  "lat": 64.40164,
+  "lon": 10.45059,
+  "tags": [
+   "sea"
+  ],
+  "why": "A low rocky shore and open water, with low hills on the far side, seen from the Buholmsrasa lighthouse station."
+ },
+ {
+  "id": "jadraas-pine-forest-gastrikland",
+  "name": "Jadraas pine forest, Gastrikland",
+  "country": "SE",
+  "category": "nature",
+  "type": "image",
+  "net": "phenocam",
+  "area": "Jadraas, Gavleborg",
+  "imageUrl": "https://phenocam.nau.edu/data/latest/jadraas.jpg",
+  "refreshSeconds": 3600,
+  "channel": "PhenoCam Network",
+  "source": "https://phenocam.nau.edu/webcam/sites/jadraas/",
+  "lat": 60.8148,
+  "lon": 16.5063,
+  "tags": [
+   "forest"
+  ],
+  "why": "Tall pines behind a clearing of young trees, at a university research forest.",
+  "credit": "Image: PhenoCam Network, licence CC BY 4.0. Research at the Jadraas Experimental Forest, Sweden, is supported by the Swedish University of Agricultural Science"
+ },
+ {
+  "id": "kiruna-aurora-sky-camera-swedish-lapland",
+  "name": "Kiruna aurora sky camera, Swedish Lapland",
+  "country": "SE",
+  "category": "nature",
+  "type": "image",
+  "net": "irf",
+  "area": "Kiruna",
+  "imageUrl": "https://www.irf.se/alis/allsky/krn/latest_medium.jpeg",
+  "refreshSeconds": 300,
+  "thumbUrl": "https://www.irf.se/alis/allsky/krn/latest_small.jpeg",
+  "channel": "Swedish Institute of Space Physics (IRF), KAGO",
+  "source": "https://www.irf.se/en/forskning/kago/firmamentkamera/",
+  "lat": 67.84072,
+  "lon": 20.41112,
+  "tags": [
+   "aurora",
+   "observatory"
+  ],
+  "why": "The whole sky over Kiruna in one round picture, from horizon to horizon. The space institute takes one every minute in the dark to watch for the northern lights."
  }
 ]

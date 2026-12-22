@@ -406,5 +406,6 @@
  "beppu-bay-camera-limited-express-yufuin-": {"category":"transport"},
  "la-linea-de-la-concepcion-west-small-boa": {"country":"GI"},
  "shevron-place-channel2": {"area":"Awaji"},
- "webcam-nl": {"area":"Amsterdam"}
+ "webcam-nl": {"area":"Amsterdam"},
+ "gullfoss-waterfall": {"refreshSeconds":300}
 }

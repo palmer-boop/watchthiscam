@@ -14,7 +14,7 @@ footer, .credit, .licence, .nowcredit, .netcredit { font-size: 16px; line-height
 [hidden] { display: none !important; }
 /* a card whose picture opens the operator's own page (foto-webcam.eu asks for that) and whose name opens ours */
 div.card > a { display: block; color: inherit; text-decoration: none; }
-.card .thumb .pill.out { left: auto; right: 8px; background: rgba(24, 33, 47, .82); color: #fff; font-weight: 600; }
+.card .thumb .pill.out { left: auto; right: 8px; top: auto; bottom: 8px; background: rgba(24, 33, 47, .82); color: #fff; font-weight: 600; }
 
 /* Home */
 .hero { padding: 38px 0 22px; grid-template-columns: 1fr 1.08fr; gap: 40px; align-items: center; }
@@ -174,3 +174,23 @@ p.kbd-hint { margin: 10px 0 0; }
 .guidecard b { font-size: 18px; }
 .guidecard span { font-size: 16px; }
 @media (max-width: 720px) { .nowstrip { grid-template-columns: 1fr 1fr; } .nowstrip > div:nth-child(3) { border-left: 0; padding-left: 0; } }
+
+/* Short cuts at the top of a country page, the button under a long list, the sources on the About page */
+.hubchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.hubchips .chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; font-size: 16px; font-weight: 600; color: #3c4657; white-space: nowrap; }
+.hubchips .chip:hover { border-color: #a9b6c8; }
+.hubchips .chip i { font-style: normal; font-weight: 500; color: var(--muted); margin-left: 7px; }
+.hubchips + .grid, .hubchips + .cityguide { margin-top: 22px; }
+.seeall { margin: 22px 0 6px; }
+.sources { padding-left: 22px; }
+.sources li { margin: 8px 0; }
+.page h2 { margin-top: 34px; }
+@media (max-width: 700px) {
+  .hubchips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px 10px; padding: 2px 16px; scrollbar-width: none; }
+  .hubchips::-webkit-scrollbar { display: none; }
+}
+.page h1 { line-height: 1.2; }
+@media (max-width: 700px) {
+  .hubhead .actions { display: flex; gap: 8px; }
+  .hubhead .actions .btn { flex: 1 1 auto; justify-content: center; padding: 0 10px; white-space: nowrap; }
+}

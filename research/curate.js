@@ -238,7 +238,8 @@ for (const c of pool) {
 }
 
 // Accents are dropped before slugging so Fécamp makes fecamp, not f-camp (14 Dec 2026; existing ids are kept as they are).
-const slug = c => (c.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'cam').slice(0, 40);
+// Since 22 Dec 2026 a long name is cut at a whole word, up to 56 characters.
+const slug = c => { const t = c.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/ø/gi, 'o').replace(/ł/gi, 'l').replace(/đ/gi, 'd').replace(/ı/g, 'i').replace(/['’]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'cam'; if (t.length <= 56) return t; const x = t.slice(0, 57); return x.slice(0, x.lastIndexOf('-')); };
 // A new id must not collide with any page the site already has (YouTube or not).
 let ALLPREV = []; try { ALLPREV = JSON.parse(fs.readFileSync('all-cams.json')); } catch (e) {}
 const taken = new Set([...Object.values(prevId), ...ALLPREV.map(c => c.id)]);

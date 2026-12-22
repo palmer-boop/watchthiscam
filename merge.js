@@ -100,8 +100,11 @@ fs.writeFileSync(ADDED_FILE, JSON.stringify(added));
 
 // Remember the pages that leave the site (dead streams): build.js redirects their old addresses to the country page.
 { const GONE_FILE = path.join(R, 'gone.json'); let gone = {}; try { gone = JSON.parse(fs.readFileSync(GONE_FILE)); } catch (e) {}
+  // only cams that were really on the site count: what the published version (origin/main) had, or already had down as gone
+  const pub = f => { try { return JSON.parse(require('child_process').execFileSync('git', ['show', 'origin/main:research/' + f], { cwd: R, maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] })); } catch (e) { return null; } };
+  const liveCams = pub('all-cams.json'), live = liveCams && new Set([...liveCams.map(c => c.id), ...Object.keys(pub('gone.json') || {})]);
   for (const c of PREV) if (!ids.has(c.id) && !MOVED[c.id]) gone[c.id] = c.country || 'XX';
-  for (const id of Object.keys(gone)) if (ids.has(id)) delete gone[id];
+  for (const id of Object.keys(gone)) if (ids.has(id) || (live && !live.has(id))) delete gone[id];
   fs.writeFileSync(GONE_FILE, JSON.stringify(gone, null, 1) + '\n'); }
 
 console.log(`merged: ${yt.length} youtube + ${players.length} player + ${raw.length} raw image + ${open.length} open network = ${all.length} total`);
