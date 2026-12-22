@@ -972,7 +972,7 @@ ${hubStates.length >= 4 ? `<div class="section-head"><h2>USA by state</h2></div>
 // ---- Browse, favourites, the widget page, and the towns the search knows. They need ORDER and seoName, so this runs further down, right after /places.js is written. ----
 function findPages() {
   // /towns.js: where well-known towns and regions are, so that the search can offer the closest cams. The rows are explained in src/towns.js.
-  const { TOWNS, AREAS, PARTS } = require('./src/towns.js');
+  const { TOWNS, SIGHTS, AREAS, PARTS } = require('./src/towns.js');
   const land = cc => (cams.find(c => c.country === cc) || {}).countryLabel || COUNTRIES[cc] || regionName(cc), has = new Set(cams.map(c => c.countryLabel));
   const known = new Set(), towns = [], listed = new Map(TOWNS.map(t => [t[0], t]));
   // Our own city pages first (one row for each name, with the other names and the reach that src/towns.js has for it), then the towns that are only in src/towns.js.
@@ -983,7 +983,13 @@ function findPages() {
   for (const [name, cc, lat, lon, also, reach] of TOWNS) if (!known.has(name)) towns.push([name, land(cc), lat, lon, ...(also || reach ? [also || ''] : []), ...(reach ? [reach] : [])]);
   const areas = AREAS.map(([name, also, ccs, shape, not]) => [name, also, ccs.split('|').map(land), shape || 0, ...(not ? [not] : [])])
     .concat(PARTS.map(([name, also, ccs]) => [name, also, [...new Set(ccs.split(' ').map(land))].filter(l => has.has(l)), 0])).filter(a => a[2].length);
-  fs.writeFileSync(path.join(DIST, 'towns.js'), 'window.WTC_TOWNS=' + JSON.stringify({ towns, areas }) + ';');
+  // Famous sights, each with the cams that have its name in the sentence about what you can see there: they show it, even when their own name does not say so.
+  const says = cams.filter(c => c.why && awake(c)).map(c => [c, plainName(c.why)]), farOff = (c, la, ln) => (c.loc === 'exact' || c.loc === 'city') && c.mla != null && kmBetween(c.mla, c.mln, la, ln) > 60;
+  const sights = SIGHTS.map(([name, cc, la, ln, also, home, reach]) => {
+    const called = [name.replace(/^the /, ''), ...(also || '').split('|').filter(n => n && n[0] !== '>')].map(plainName);
+    return [name, land(cc), la, ln, also || '', home || '', reach || 0, says.filter(([c, t]) => c.country === cc && called.some(n => t.includes(n)) && !farOff(c, la, ln)).map(([c]) => c.id)];
+  });
+  fs.writeFileSync(path.join(DIST, 'towns.js'), 'window.WTC_TOWNS=' + JSON.stringify({ towns, sights, areas }) + ';');
 
   // /browse: 48 real cards in the page itself, so there is something to see (and to follow, for search engines) before any script runs. src/static/browse.js does the rest.
   // These cards read word for word like the ones that browse.js makes from /all.js, so nothing changes under your eyes when it takes over.
@@ -2969,7 +2975,9 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
     fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('<!--NEWROW-->', () => pick.length < 4 ? '' : `<div class="section-head"><h2>Newest cams <span class="muted-h">just added</span></h2><a href="/new.html">See all <span class="roomy">the new ones </span>→</a></div>\n<div class="grid fewer" id="newgrid">${pick.map(card).join('')}</div>`)); }
   // Search: every page that is about a place, a kind, a theme or a subject. [title, address, cams, type, other words people use for it]
   const ALSO = { US: 'united states america usa', GB: 'united kingdom great britain england scotland wales northern ireland', AE: 'united arab emirates dubai', NL: 'holland', CZ: 'czech republic', TR: 'turkiye', CD: 'congo', BL: 'saint barthelemy', KR: 'korea', AQ: 'south pole', CH: 'swiss alps', AT: 'austrian alps', IE: 'irish eire', DE: 'deutschland', ES: 'espana', IT: 'italia', NO: 'norge', SE: 'sverige', FI: 'suomi', PT: 'portuguese', FR: 'french', JP: 'nippon' };
-  const KIND_ALSO = { city: 'town street people square downtown', beach: 'sea seaside coast sand', surf: 'waves surfing swell', harbour: 'harbor port boats ships marina', transport: 'airport plane train railway', traffic: 'road highway motorway cars', wildlife: 'animal animals birds zoo', nature: 'river lake forest view', mountain: 'mountains peak alps', ski: 'snow skiing slopes resort', volcano: 'volcanoes eruption lava', weather: 'sky clouds', landmark: 'famous monument', bar: 'pub nightlife', space: 'earth iss nasa' };
+  const KIND_ALSO = { city: 'town street people square downtown', beach: 'sea seaside coast sand', surf: 'waves surfing swell', harbour: 'harbor port boats ships marina', transport: 'airport plane train railway', traffic: 'road highway motorway cars', wildlife: 'animal animals birds zoo', nature: 'river lake forest view', mountain: 'mountains peak alps', ski: 'snow skiing slopes resort', volcano: 'volcanoes eruption lava', weather: 'sky clouds storm thunder thunderstorm lightning rain fog wind', landmark: 'famous monument', bar: 'pub nightlife', space: 'earth iss nasa' };
+  // What people type for the subject of a guide, when its title does not have the word. With one of these the guide is the first answer (find.js).
+  const GUIDE_ALSO = { 'new-years-eve-live-cams': 'new year|fireworks|firework|countdown|ball drop|midnight', 'christmas-live-cams': 'christmas|santa|santa claus|christmas lights|christmas tree|christmas market|north pole' };
   const P = [];
   for (const co of hubCountries) P.push([countryName[co], '/place/' + countrySlug[co], nByCountry[co], 'Country', ALSO[co] || '']);
   for (const st of hubStates) P.push([st, '/state/' + slugify(st), stateCams[st].length, 'State', 'usa']);
@@ -2977,9 +2985,10 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   for (const d of hubCities) P.push([d.name, '/city/' + d.slug, cityCams[d.slug].length, 'Place', COUNTRIES[d.cc] || '']);
   for (const k of hubCats) P.push([CATS[k], '/kind/' + k, cams.filter(c => c.category === k).length, 'Kind of cam', KIND_ALSO[k] || '']);
   for (const t of hubThemes) P.push([t.name, '/theme/' + t.slug, themeCams[t.slug].length, 'Theme', '']);
-  for (const a of ARTICLES) if (articleUrls.some(u => u.p === `/guide/${a.slug}.html`)) P.push([a.title, '/guide/' + a.slug, 0, 'Guide', '']);
+  for (const a of ARTICLES) if (articleUrls.some(u => u.p === `/guide/${a.slug}.html`)) P.push([a.title, '/guide/' + a.slug, 0, 'Guide', GUIDE_ALSO[a.slug] || '']);
   for (const l of LIVE_PAGES) P.push([l.title, '/live/' + l.slug, 0, 'Right now', '']);
-  P.push(['All places', '/places', 0, 'Page', 'every country region town list index'], ['Northern lights tonight', '/live/northern-lights', 0, 'Right now', 'aurora'], ['Earthquakes this week', '/live/earthquakes', 0, 'Right now', 'quake'], ['Newest cams', '/new', 0, 'Page', 'latest just added'], ['The cam wall', '/wall', 0, 'Page', 'tv screen many cams'], ['World map of cams', '/map', 0, 'Page', 'world map near me']);
+  P.push(['All places', '/places', 0, 'Page', 'every country region town list index'], ['Northern lights tonight', '/live/northern-lights', 0, 'Right now', 'aurora'], ['Earthquakes this week', '/live/earthquakes', 0, 'Right now', 'quake'], ['Newest cams', '/new', 0, 'Page', 'latest just added'], ['The cam wall', '/wall', 0, 'Page', 'tv screen many cams'], ['World map of cams', '/map', 0, 'Page', 'world map near me'],
+    ...(NY_ON ? [['Follow midnight on New Year’s Eve', '/midnight', 0, 'Page', GUIDE_ALSO['new-years-eve-live-cams']]] : []));
   fs.writeFileSync(path.join(DIST, 'places.js'), 'window.WTC_PLACES=' + JSON.stringify(P) + ';');
 }
 findPages();
