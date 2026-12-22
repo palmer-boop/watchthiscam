@@ -1414,8 +1414,9 @@ fs.writeFileSync(path.join(DIST, 'thrills.html'), head('Thrills | Watch This Cam
 // The page already makes sense before any script runs: the list of countries under the map is also what people get when the map cannot open.
 const ON_MAP = new Set(cams.filter(c => awake(c) && (c.loc === 'exact' || c.loc === 'city')));   // awake, and we know the spot or at least the town
 const NO_SPOT = cams.filter(c => awake(c) && !ON_MAP.has(c)).length;
-// The map button on a country, state or town page. Where we know no cam's spot yet there is nothing to zoom to, so it opens the whole map instead.
-const mapButton = (kind, slug, list) => list.some(c => ON_MAP.has(c)) ? `<a class="btn ghost" href="/map#${kind}=${slug}"><span class="roomy">See ${list.length === 1 ? 'it' : 'them'} on the map</span><span class="tight">Map</span></a>` : '<a class="btn ghost" href="/map">World map<span class="roomy"> of cams</span></a>';
+// The map button on a country, state or town page. Where we know no cam's spot yet there is nothing to zoom to, so it opens the whole map instead. (On a phone the buttons are short, see .tight.)
+const WORLDMAP = '<a class="btn ghost" href="/map"><span class="roomy">World map of cams</span><span class="tight">World map</span></a>';
+const mapButton = (kind, slug, list) => list.some(c => ON_MAP.has(c)) ? `<a class="btn ghost" href="/map#${kind}=${slug}"><span class="roomy">See ${list.length === 1 ? 'it' : 'them'} on the map</span><span class="tight">Map</span></a>` : WORLDMAP;
 {
   const num = n => n.toLocaleString('en'), kinds = hubCats.filter(k => cams.some(c => c.category === k && ON_MAP.has(c))), nations = new Set([...ON_MAP].map(c => c.countryLabel).filter(Boolean)).size;
   const byCount = hubCountries.slice().sort((x, y) => nByCountry[y] - nByCountry[x]), row = (href, name, n) => `<li><a href="${href}"><span>${esc(name)}</span> ${nTag(n)}</a></li>`, land = co => row('/place/' + countrySlug[co], countryName[co], nByCountry[co]);
@@ -1639,7 +1640,7 @@ function guideBits(key, list) {
 // Short cuts at the top of a country page, and of a long state or region page: its kinds of cam (which open in Browse, filtered), and its states, regions or towns with pages of their own.
 const chip = (href, text, n, extra) => `<a class="chip" href="${href}"${extra || ''}>${esc(text)}${n ? `<i>${many(n)}</i>` : ''}</a>`;
 function hubChips(where, query, list, parts, partWord) {
-  const [most, max] = /^country/.test(query) ? [9, 14] : [8, 7];   // one line each on a state or region page, which has more to say above them
+  const [most, max] = /^country/.test(query) ? [9, 14] : [7, 6];   // one line each on a state or region page, which has more to say above them
   if (list.length < 8) return '';
   const kinds = Object.keys(CATS).filter(k => k !== 'other').map(k => [k, list.filter(c => awake(c) && isKind(c, k)).length]).filter(x => x[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, most);
   return (kinds.length > 1 ? `<nav class="hubchips" aria-label="Kinds of cam ${esc(where)}">${kinds.map(([x, n]) => chip(`/browse?kind=${x}&amp;${query}`, CATS[x], n, ' rel="nofollow"')).join('')}</nav>` : '')
@@ -1717,7 +1718,7 @@ for (const k of hubCats) {
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/browse.html">Browse</a> › ${esc(label)}</nav>
 <div class="hubhead"><h1>${surf ? 'Live surf cams, tides and surf report' : 'Live ' + esc(lc)}</h1><p>${introHtml(intro)}</p>${surf ? '<p>Pick your coast to see its cams side by side. Under each one: the next tide, and for the US, Ireland, the UK, Belgium and the Netherlands how big the waves are now and tomorrow.</p><p id="surftop"></p>' : ''}
-<div class="actions">${pickButton(list, say)}<a class="btn ghost" href="/browse.html#${k}">Filter<span class="roomy"> in Browse</span></a>${['beach', 'surf', 'ski', 'wildlife', 'city'].includes(k) ? `<a class="btn ghost" href="/wall#mode=${k === 'wildlife' ? 'animals' : k}&n=6"><span class="roomy">📺 Watch them on a wall</span><span class="tight">Wall</span></a>` : ''}</div>${surf ? '' : partChips(list, 'kind=' + k)}</div>
+<div class="actions">${pickButton(list, say)}<a class="btn ghost" href="/browse.html#${k}"><span class="roomy">Filter in Browse</span><span class="tight">Filter</span></a>${['beach', 'surf', 'ski', 'wildlife', 'city'].includes(k) ? `<a class="btn ghost" href="/wall#mode=${k === 'wildlife' ? 'animals' : k}&n=6"><span class="roomy">📺 Watch them on a wall</span><span class="tight">Wall</span></a>` : ''}</div>${surf ? '' : partChips(list, 'kind=' + k)}</div>
 ${surf ? coastSections(list) : start + sunGrid(how, shown, subWhere)}
 ${surf ? `<p class="note" id="tidecredit">Tides come from <a href="https://tides.watch/">tides.watch</a>, our own tide site. Waves come from the US National Weather Service and, for Ireland, the UK, Belgium and the Netherlands, <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0). They are forecasts for the sea near each beach, so the waves on the cam can look bigger or smaller. Not for navigation, and not a safety check: ask locally before you paddle out.</p><script src="/tides.js" defer></script>` : ''}
 ${list.length > shown.length + first.length ? `<p class="seeall"><a class="btn ghost" href="/browse?kind=${k}">See all ${many(n)}</a></p>` : ''}
@@ -1852,7 +1853,7 @@ for (const t of hubThemes) {
     intro: `${what}. ${many(n)} live cameras${from}${live ? `, ${live} of them live video` : ''}.${restLine(list)}${pickLine(list, say)}`,
     crumbsHtml: `<a href="/">Home</a> › <a href="/browse.html">Browse</a> › ${esc(t.name)}`,
     crumbLd: [['Home', '/'], ['Browse', '/browse'], [t.name]],
-    buttons: '<a class="btn ghost" href="/map.html">World map<span class="roomy"> of cams</span></a>', sub: subWhere, all: '/browse?theme=' + t.slug,
+    buttons: WORLDMAP, sub: subWhere, all: '/browse?theme=' + t.slug,
     links: moreLinks(['More themes', hubThemes.filter(o => o !== t && /^road-/.test(o.slug) === /^road-/.test(t.slug)).map(goTheme)], ['Kinds of cam', allKinds()]) });
 }
 // ---- Region pages (Bavaria, the Canary Islands, British Columbia...) ----
@@ -2036,11 +2037,11 @@ const ADDED_START = '2026-10-26';
 const newest = cams.filter(c => awake(c) && ADDED[c.id] && ADDED[c.id] > ADDED_START).sort((a, b) => ADDED[b.id].localeCompare(ADDED[a.id]) || RANK[a.id] - RANK[b.id]);
 {
   const byDay = {}; newest.forEach(c => (byDay[ADDED[c.id]] = byDay[ADDED[c.id]] || []).push(c));
-  // On a day with very many new cams we show some of the best from each side of the world in turn, so that there is daylight among them at any hour. About 240 cams in all; Browse has the rest.
+  // On a day with very many new cams we show some of the best from each side of the world in turn, so that there is daylight among them at any hour: first the cards with a real view on them, then the ones with a title picture, then the ones with only a drawing. About 240 cams in all; Browse has the rest.
   const inTurn = l => { const by = [[], [], []], out = []; l.forEach(c => by[side(c)].push(c)); while (out.length < l.length) by.forEach(x => { if (x.length) out.push(x.shift()); }); return out; };
   const toRest = '<p class="seeall"><a class="btn ghost" href="/browse?sort=new">See all cams, newest first</a></p>'; let room = 240, cut = false;
   const day = (d, i) => { const all = byDay[d], n = Math.min(all.length, i ? 48 : 96); if (room < Math.min(n, 24)) { room = 0; return ''; }
-    const l = inTurn(all).slice(0, Math.min(n, room)), first = !cut && l.length < all.length; room -= l.length; if (first) cut = true;
+    const l = [realFrame, c => !realFrame(c) && isYT(c), c => !realFrame(c) && !isYT(c)].flatMap(f => inTurn(all.filter(f))).slice(0, Math.min(n, room)), first = !cut && l.length < all.length; room -= l.length; if (first) cut = true;
     return `<div class="section-head"><h2>Added ${fmtDay(d)} <span class="muted-h inone">${l.length < all.length ? many(l.length) + ' of ' : ''}${many(all.length)} ${all.length === 1 ? 'cam' : 'cams'}</span></h2></div>\n${sunGrid(l.filter(sunAt).length > 5 ? 'light' : '', l, landKind, i > 0)}${first ? '\n' + toRest : ''}`; };
   const fmtDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const desc = newest.length ? `The newest live webcams on Watch This Cam: ${many(newest.length)} cameras added since launch, latest first. See what has just been switched on, from beaches and harbours to barns and bars.` : 'The newest live webcams added to Watch This Cam.';
