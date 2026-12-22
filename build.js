@@ -1975,7 +1975,7 @@ fs.mkdirSync(path.join(DIST, 'live'), { recursive: true });
 // One checked spot per patch of the world (about 1 degree square, wider if that is too many), best cam first.
 const nowPts = (() => {
   const rank = c => (isPhoto(c) ? 1 : 0) + (c.category === 'traffic' ? 2 : 0);
-  const src = cams.filter(c => c.loc === 'exact' || c.loc === 'city').sort((a, b) => rank(a) - rank(b));
+  const src = cams.filter(c => awake(c) && (c.loc === 'exact' || c.loc === 'city')).sort((a, b) => rank(a) - rank(b));
   for (const grid of [1, 2, 3, 5]) {
     const seen = new Set(), out = [];
     for (const c of src) { const k = Math.round(c.mla / grid) + ':' + Math.round(c.mln / grid); if (seen.has(k)) continue; seen.add(k); out.push([c.id, c.name, c.place, thumb(c), c.mla, c.mln]); }
@@ -2001,7 +2001,7 @@ const SUN_KINDS = new Set(['beach', 'surf', 'harbour', 'city', 'mountain', 'ski'
 const SUN_NOT = /(nest|feeder|kitten|pupp|\bdogs?\b|\bcats?\b|inside|indoor|\broom\b|studio|\bbar\b|\bpub\b|saloon|aquarium|\bzoo\b|barn|church|chapel|cathedral|shrine|\bmass\b|altar|office|museum|warehouse|stable|hive|tank)/i;
 const sunPts = (() => {
   const rank = c => (c.type === 'youtube' ? 0 : isPhoto(c) ? 2 : 1);
-  const src = cams.filter(c => (c.loc === 'exact' || c.loc === 'city') && SUN_KINDS.has(c.category) && !SUN_NOT.test(c.was + ' ' + c.name) && !c.themes.includes('indoors') && !c.themes.includes('churches')).sort((a, b) => rank(a) - rank(b));
+  const src = cams.filter(c => awake(c) && (c.loc === 'exact' || c.loc === 'city') && SUN_KINDS.has(c.category) && !SUN_NOT.test(c.was + ' ' + c.name) && !c.themes.includes('indoors') && !c.themes.includes('churches')).sort((a, b) => rank(a) - rank(b));
   const seen = new Set(), out = [];
   for (const c of src) { const k = Math.round(c.mla * 4) + ':' + Math.round(c.mln * 4); if (seen.has(k)) continue; seen.add(k); out.push([c.id, c.name, c.place, thumb(c), +c.mla.toFixed(2), +c.mln.toFixed(2), c.type === 'youtube' ? c.videoId : '', c.type === 'image' ? 1 : 0]); }
   return out;
