@@ -181,7 +181,9 @@ function blurb(c) {
   }[c.category] || `A live camera${where}, streaming right now.`;
   return t;
 }
-for (const c of cams) { c.catLabel = CATS[c.category] || 'Other'; c.countryLabel = COUNTRIES[c.country] || (c.countryName && !/^unknown$/i.test(c.countryName) ? c.countryName : '') || regionName(c.country); c.blurb = c.why || blurb(c); }
+// research/sees.json: one sentence for each cam about what you can see there, written from its own picture and checked by a second pair of eyes (22 Dec 2026).
+const SEES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'sees.json'))); } catch (e) { return {}; } })();
+for (const c of cams) { if (!c.why && SEES[c.id]) c.why = SEES[c.id]; c.catLabel = CATS[c.category] || 'Other'; c.countryLabel = COUNTRIES[c.country] || (c.countryName && !/^unknown$/i.test(c.countryName) ? c.countryName : '') || regionName(c.country); c.blurb = c.why || blurb(c); }
 
 // ---- Location model: coordinates, real time zones, cities, US states, themes ----
 const slugify = s => String(s).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -514,7 +516,8 @@ for (const c of cams) if (awake(c) && c.themes.includes('churches') && isYT(c)) 
 // Road pages: four or more cameras on the same highway (drivers search for "US-395 webcams"). Built like a themed page,
 // so every camera on the road links to it under "Also in".
 const ROAD_COPY = {};
-{ const roadOf = c => { const n = c.was || c.name || ''; let m = c.country === 'US' && n.match(/^(US-\d+|SR-\d+|I-\d+)\b/); if (m) return m[1]; m = c.country === 'NZ' && n.match(/\bSH ?(\d+[A-Z]?)\b/); return m ? 'SH' + m[1] : ''; };
+{ const roadIn = (n, cc) => { let m = cc === 'US' && n.match(/^(US-\d+|SR-\d+|I-\d+)\b/); if (m) return m[1]; m = cc === 'US' && n.match(/: (US-\d+|SR-\d+|I-\d+)\b/); if (m) return m[1]; m = cc === 'NZ' && n.match(/\bSH ?(\d+[A-Z]?)\b/); return m ? 'SH' + m[1] : ''; };
+  const roadOf = c => roadIn(c.was || '', c.country) || roadIn(c.name || '', c.country);   // the operator's own name first: it always says the road
   const groups = {}; for (const c of cams) { const r = roadOf(c); if (r) (groups[r + '|' + c.country] = groups[r + '|' + c.country] || []).push(c); }
   for (const [key, list] of Object.entries(groups)) {
     if (list.length < 4) continue;
@@ -1463,7 +1466,7 @@ const hubUrls = [];
 const ogOf = l => { const c = l.find(c => awake(c) && isYT(c)) || l.find(c => awake(c) && !isFW(c)); return c ? bigThumb(c) : null; };
 const livecount = l => l.filter(c => awake(c) && !(c.type === 'image' && !c.isMjpeg)).length;
 // One description shape for every place page: long enough to say something, and true for 1 cam or 200.
-const hubDesc = (n, where, cats, local) => `Watch ${n} live ${+n === 1 ? 'webcam' : 'webcams'} in ${where} right now${local ? ` (${local})` : ''}${cats.length ? `: ${cats.slice(0, 3).join(', ')}${cats.length >= 3 ? ' and more' : ''}` : ''}. Pick a camera and see what is happening there this very minute. Free to watch, no sign-up.`;
+const hubDesc = (n, where, cats, local, prep = 'in') => `Watch ${n} live ${+n === 1 ? 'webcam' : 'webcams'} ${prep} ${where} right now${local ? ` (${local})` : ''}${cats.length ? `: ${cats.slice(0, 3).join(', ')}${cats.length >= 3 ? ' and more' : ''}` : ''}. Pick a camera and see what is happening there this very minute. Free to watch, no sign-up.`;
 
 // "Live webcams in <country>" the way people there type it (Search Console: "cameras portugal ao vivo", "webkamera").
 const LOCAL_HUB = { PT: ['pt', 'Webcams ao vivo em Portugal'], BR: ['pt', 'Câmeras ao vivo no Brasil'], ES: ['es', 'Webcams en directo en España'], FR: ['fr', 'Webcams en direct en France'],
@@ -1582,7 +1585,7 @@ for (const d of hubCities) {
   const live = livecount(list), country = cross ? lands[0][0] : countryName[d.cc] || '', landWords = cross ? lands.slice(0, -1).map(x => x[0]).join(', ') + ' and ' + lands[lands.length - 1][0] : country;
   const title = `${name} Live Webcams: watch ${list.length} ${list.length === 1 ? 'camera' : 'cameras'} now`;
   const inLand = inName + (cross ? ' in ' + landWords : country && !name.includes(country) ? ', ' + country : '');   // "North Iceland", not "North Iceland, Iceland"
-  const desc = hubDesc(list.length, inLand, topCats);
+  const desc = hubDesc(list.length, inLand, topCats, '', inWord(name));
   const intro = `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${inLand} right now${topCats.length ? `: ${topCats.join(', ')}` : ''}.${live ? (list.length === 1 ? ' It is live video.' : live === list.length ? ' All of them are live video.' : ` ${live} of them ${live === 1 ? 'is' : 'are'} live video.`) : ''} Pick one, or hit Surprise me to shuffle.`;
   const gb = guideBits('city:' + d.slug, list);
   const ld = [
@@ -2862,7 +2865,7 @@ fs.writeFileSync(path.join(DIST, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   sitemapUrls.map(u => `<url><loc>${SITE_URL}${cleanPath(u)}</loc></url>`).join('\n') + `\n</urlset>\n`);
 
-console.log('built', cams.length, 'cam pages +', hubUrls.length, 'hub pages (', hubStates.length, 'states,', hubThemes.length, 'themes ) +', articleUrls.length, 'guides +', liveUrls.length, 'live pages; sitemap', sitemapUrls.length, 'urls');
+console.log('built', cams.length, 'cam pages (', cams.filter(c => c.why).length, 'with a sentence of their own,', Object.keys(SEES).length, 'from sees.json ) +', hubUrls.length, 'hub pages (', hubStates.length, 'states,', hubThemes.length, 'themes ) +', articleUrls.length, 'guides +', liveUrls.length, 'live pages; sitemap', sitemapUrls.length, 'urls');
 
 // ---- Clean internal links. Cloudflare Pages serves /x for x.html and answers /x.html with a redirect to /x,
 // so every internal link written as ".html" cost visitors and Google's crawler an extra hop. Link straight to /x.

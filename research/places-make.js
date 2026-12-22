@@ -4,7 +4,8 @@
 const fs = require('fs'), path = require('path'), R = __dirname, N = path.join(R, 'net');
 const J = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } };
 const cams = J(path.join(R, 'all-cams.json')), byId = Object.fromEntries(cams.map(c => [c.id, c])), was = J(path.join(R, 'places.json'), {}), F = {};
-for (const f of fs.readdirSync(path.join(N, 'places')).filter(f => /^final.*\.json$/.test(f))) Object.assign(F, J(path.join(N, 'places', f), {}));
+// the hand-corrected ones come last, so they always win
+for (const f of fs.readdirSync(path.join(N, 'places')).filter(f => /^final.*\.json$/.test(f)).sort((a, b) => (a === 'final-hand.json') - (b === 'final-hand.json') || (a < b ? -1 : 1))) Object.assign(F, J(path.join(N, 'places', f), {}));
 const states = J(path.join(N, 'us-states.json')).features;
 const inRing = (x, y, r) => { let q = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) q = !q; return q; };
 const inState = (la, ln) => { for (const f of states) { const g = f.geometry; if ((g.type === 'Polygon' ? [g.coordinates] : g.coordinates).some(p => inRing(ln, la, p[0]))) return f.properties.name; } return ''; };

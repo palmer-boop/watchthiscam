@@ -36,7 +36,7 @@
  "elves-village-levi-lapland": {"category":"landmark"},
  "venice-italy-rialto-bridge-streaming-fro": {"category":"landmark"},
  "j-ras-rg-i-durb": {"category":"wildlife","country":"LV","countryName":null},
- "castelul-bran-dracula-s-castle-casa-din-": {"category":"landmark"},
+ "castelul-bran-dracula-s-castle-casa-din-": {"category":"landmark","country":"RO","area":"Bran"},
  "northern-light-kilpisj-rvi-finland-north": {"category":"nature"},
  "assisi-basilica-di-san-francesco": {"category":"landmark"},
  "porini-rhino-camp": {"category":"wildlife"},
@@ -716,5 +716,9 @@
  "looking-north-along-sh59-toward-pukerua-": {"category":"traffic"},
  "clarence-river-bridges-grafton": {"category":"landmark"},
  "rogue-river-bridge-gold-beach": {"category":"landmark"},
- "willamette-falls-viewpoint-oregon-city": {"category":"traffic"}
+ "willamette-falls-viewpoint-oregon-city": {"category":"traffic"},
+ "scheveningen-noord-boulevard-en-beach-ca": {"country":"NL","area":"Scheveningen"},
+ "ter-heijde-beach-camera": {"country":"NL","area":"Ter Heijde"},
+ "storkar-i-fulltofta-storkh-gn": {"country":"SE","area":"Fulltofta"},
+ "yeung-uk-san-tsuen-wetland-park": {"country":"HK"}
 }
