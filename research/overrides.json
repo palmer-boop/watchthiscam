@@ -749,11 +749,6 @@
   "country": "US",
   "state": "Florida"
  },
- "CzoaZyGqUsE": {
-  "note": "madeline-island-yacht-club",
-  "country": "US",
-  "state": "Wisconsin"
- },
  "jhCh3dsEv-M": {
   "note": "gate-house-plaza-view",
   "country": "US",
@@ -1830,12 +1825,6 @@
   "category": "landmark",
   "state": "North Dakota"
  },
- "W6eCjgNWv4E": {
-  "note": "Lyngen North Aurora Cam",
-  "name": "Lyngen North Aurora Cam",
-  "country": "NO",
-  "category": "nature"
- },
  "exshoGpNXZk": {
   "note": "Reykjavík Aurora Cam",
   "name": "Reykjavík Aurora Cam",
@@ -1865,13 +1854,6 @@
   "name": "Nuuk Fjord Aurora Cam",
   "country": "GL",
   "category": "nature"
- },
- "zSHHC6ozNDk": {
-  "note": "Aurora Camp, Moose Mountain, Fairbanks",
-  "name": "Aurora Camp, Moose Mountain, Fairbanks",
-  "country": "US",
-  "category": "nature",
-  "state": "Alaska"
  },
  "zEFbX2Yo0ks": {
   "note": "Tromsø Harbour and City Centre",
@@ -5145,14 +5127,6 @@
   "hand": 1,
   "state": "California"
  },
- "itJI-3uiYkI": {
-  "note": "June Mountain: by the chalet",
-  "name": "June Mountain: by the chalet",
-  "country": "US",
-  "category": "ski",
-  "hand": 1,
-  "state": "California"
- },
  "-U--7tKsSQU": {
   "note": "June Mountain: the upper slopes",
   "name": "June Mountain: the upper slopes",
@@ -5241,13 +5215,6 @@
   "name": "Centrair, Nagoya's airport: planes at the gates",
   "country": "JP",
   "category": "transport",
-  "hand": 1
- },
- "vcIzz0n7xWk": {
-  "note": "Yokohama: Minato Mirai from the Kishamichi",
-  "name": "Yokohama: Minato Mirai from the Kishamichi",
-  "country": "JP",
-  "category": "city",
   "hand": 1
  },
  "fl0YqYWGvd8": {
@@ -5755,12 +5722,6 @@
   "country": "PH",
   "category": "city"
  },
- "fU2kD55yWPw": {
-  "note": "Reindeer cam, Salla Wilderness Park, Lapland",
-  "name": "Reindeer cam, Salla Wilderness Park, Lapland",
-  "country": "FI",
-  "category": "wildlife"
- },
  "nRaCx6YahgY": {
   "note": "Praia Grande, São Paulo Coast",
   "name": "Praia Grande, São Paulo Coast",
@@ -6001,12 +5962,6 @@
   "country": "ZA",
   "category": "beach"
  },
- "KjoR4nIrFqc": {
-  "note": "Porto: Ribeira and Vila Nova de Gaia",
-  "name": "Porto: Ribeira and Vila Nova de Gaia",
-  "country": "PT",
-  "category": "city"
- },
  "zDafUrLjqKE": {
   "note": "Navarre Beach pier",
   "name": "Navarre Beach pier",
@@ -6027,12 +5982,6 @@
   "country": "JP",
   "category": "city"
  },
- "Q4QBFga-PSo": {
-  "note": "Grand Harbour, Malta: ship spotting",
-  "name": "Grand Harbour, Malta: ship spotting",
-  "country": "MT",
-  "category": "harbour"
- },
  "zCDf2lxCXuU": {
   "note": "Southampton: Coopers Beach",
   "name": "Southampton: Coopers Beach",
@@ -6040,5 +5989,56 @@
   "category": "beach",
   "hand": 1,
   "state": "New York"
+ },
+ "zHmLLuF4AWU": {
+  "note": "madeline-island-yacht-club",
+  "country": "US",
+  "state": "Wisconsin"
+ },
+ "TV6mzs-DtQM": {
+  "note": "Lyngen North Aurora Cam",
+  "name": "Lyngen North Aurora Cam",
+  "country": "NO",
+  "category": "nature"
+ },
+ "66ntAAShemE": {
+  "note": "Aurora Camp, Moose Mountain, Fairbanks",
+  "name": "Aurora Camp, Moose Mountain, Fairbanks",
+  "country": "US",
+  "category": "nature",
+  "state": "Alaska"
+ },
+ "N_LHs73UJjs": {
+  "note": "June Mountain: by the chalet",
+  "name": "June Mountain: by the chalet",
+  "country": "US",
+  "category": "ski",
+  "hand": 1,
+  "state": "California"
+ },
+ "M33p76aXBdc": {
+  "note": "Yokohama: Minato Mirai from the Kishamichi",
+  "name": "Yokohama: Minato Mirai from the Kishamichi",
+  "country": "JP",
+  "category": "city",
+  "hand": 1
+ },
+ "NZtRhiUtoGQ": {
+  "note": "Reindeer cam, Salla Wilderness Park, Lapland",
+  "name": "Reindeer cam, Salla Wilderness Park, Lapland",
+  "country": "FI",
+  "category": "wildlife"
+ },
+ "z-pGnaalf0w": {
+  "note": "Porto: Ribeira and Vila Nova de Gaia",
+  "name": "Porto: Ribeira and Vila Nova de Gaia",
+  "country": "PT",
+  "category": "city"
+ },
+ "EkxTOCDVObE": {
+  "note": "Grand Harbour, Malta: ship spotting",
+  "name": "Grand Harbour, Malta: ship spotting",
+  "country": "MT",
+  "category": "harbour"
  }
 }
