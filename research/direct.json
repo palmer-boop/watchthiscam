@@ -49,17 +49,22 @@
  },
  {
   "id": "vienna-rathausplatz",
-  "name": "Vienna: Rathausplatz",
+  "name": "Vienna: Rathausplatz from the City Hall tower",
   "country": "AT",
   "category": "city",
   "type": "image",
-  "imageUrl": "https://imgproxy.windy.com/_/preview/plain/current/1203615598/original.jpg",
-  "isMjpeg": false,
-  "refreshSeconds": 600,
-  "channel": "windy.com",
-  "source": "https://windy.com/webcams/1203615598",
-  "terms": "Webcam via windy.com; links to the Windy webcam page.",
-  "tz": "Europe/Vienna"
+  "net": "wien",
+  "area": "Vienna",
+  "imageUrl": "https://www.wien.gv.at/webcam-rturm/rturm10.jpeg",
+  "refreshSeconds": 3600,
+  "channel": "City of Vienna (Stadt Wien)",
+  "source": "https://www.wien.gv.at/en/content/webcam-city-hall",
+  "lat": 48.21085,
+  "lon": 16.35735,
+  "why": "Straight down from the City Hall tower onto the paths, stalls and trees of the square below.",
+  "replaces": [
+   "https://imgproxy.windy.com/_/preview/plain/current/1203615598/original.jpg"
+  ]
  },
  {
   "id": "vienna-rathausplatz-and-the-burgtheater",
@@ -67,13 +72,18 @@
   "country": "AT",
   "category": "city",
   "type": "image",
-  "imageUrl": "https://imgproxy.windy.com/_/preview/plain/current/1234952309/original.jpg",
-  "isMjpeg": false,
-  "refreshSeconds": 600,
-  "channel": "windy.com",
-  "source": "https://windy.com/webcams/1234952309",
-  "terms": "Webcam via windy.com; links to the Windy webcam page.",
-  "tz": "Europe/Vienna"
+  "net": "wien",
+  "area": "Vienna",
+  "imageUrl": "https://www.wien.gv.at/webcam-rturm/rturm9.jpeg",
+  "refreshSeconds": 3600,
+  "channel": "City of Vienna (Stadt Wien)",
+  "source": "https://www.wien.gv.at/en/content/webcam-city-hall",
+  "lat": 48.21085,
+  "lon": 16.35735,
+  "why": "The white Burgtheater across the City Hall square, where the big markets, film nights and the ice rink are held.",
+  "replaces": [
+   "https://imgproxy.windy.com/_/preview/plain/current/1234952309/original.jpg"
+  ]
  },
  {
   "id": "augsburg-rathausplatz",
@@ -533,5 +543,62 @@
   "embedUrl": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=CID_BHYP000002DB&app_mode=view",
   "network": "Ozolio",
   "tz": "America/Chicago"
+ },
+ {
+  "id": "vienna",
+  "name": "Vienna: Donau City towers and the Giant Ferris Wheel",
+  "country": "AT",
+  "category": "city",
+  "type": "image",
+  "net": "wien",
+  "area": "Vienna",
+  "imageUrl": "https://www.wien.gv.at/webcam-wturm/wturm7.jpeg",
+  "refreshSeconds": 3600,
+  "channel": "City of Vienna (Stadt Wien)",
+  "source": "https://www.wien.gv.at/en/content/webcam-watertower",
+  "lat": 48.1728,
+  "lon": 16.3511,
+  "why": "The tall towers by the Danube and the old Giant Ferris Wheel, over the roofs of the city.",
+  "replaces": [
+   "https://imgproxy.windy.com/_/preview/plain/current/1197467664/original.jpg"
+  ]
+ },
+ {
+  "id": "vienna-2",
+  "name": "Vienna: St Stephen's Cathedral and the Karlskirche",
+  "country": "AT",
+  "category": "city",
+  "type": "image",
+  "net": "wien",
+  "area": "Vienna",
+  "imageUrl": "https://www.wien.gv.at/webcam-wturm/wturm10.jpeg",
+  "refreshSeconds": 3600,
+  "channel": "City of Vienna (Stadt Wien)",
+  "source": "https://www.wien.gv.at/en/content/webcam-watertower",
+  "lat": 48.1728,
+  "lon": 16.3511,
+  "why": "St Stephen's Cathedral on the left, the dome of the Karlskirche on the right, and a sea of roofs in between, seen from the water tower in the south of the city.",
+  "replaces": [
+   "https://imgproxy.windy.com/_/preview/plain/current/1197467792/original.jpg"
+  ]
+ },
+ {
+  "id": "vienna-blick-auf-den-eisring-s-d",
+  "name": "Vienna: north over the city from the water tower",
+  "country": "AT",
+  "category": "city",
+  "type": "image",
+  "net": "wien",
+  "area": "Vienna",
+  "imageUrl": "https://www.wien.gv.at/webcam-wturm/wturm3.jpeg",
+  "refreshSeconds": 3600,
+  "channel": "City of Vienna (Stadt Wien)",
+  "source": "https://www.wien.gv.at/en/content/webcam-watertower",
+  "lat": 48.1728,
+  "lon": 16.3511,
+  "why": "The Eisring Süd ice rink and long rows of houses in front, the Millennium Tower and the Donau City towers far behind.",
+  "replaces": [
+   "https://imgproxy.windy.com/_/preview/plain/current/1230041594/original.jpg"
+  ]
  }
 ]

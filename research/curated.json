@@ -31514,5 +31514,83 @@
   "channel": "Ha Noi Live Cam",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=kTIrhoR48wk"
+ },
+ {
+  "id": "schweitzer-idaho-the-outback-bowl-slopes",
+  "name": "Schweitzer, Idaho: the Outback Bowl slopes",
+  "country": "US",
+  "state": "Idaho",
+  "area": "Sandpoint",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "B6k3gfxXxLc",
+  "channel": "Schweitzer",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=B6k3gfxXxLc"
+ },
+ {
+  "id": "schweitzer-idaho-white-ski-runs-from-colburn-triple",
+  "name": "Schweitzer, Idaho: white ski runs from Colburn Triple",
+  "country": "US",
+  "state": "Idaho",
+  "area": "Sandpoint",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "6-8KuVdZJWA",
+  "channel": "Schweitzer",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=6-8KuVdZJWA"
+ },
+ {
+  "id": "tamarack-idaho-the-marina-on-lake-cascade",
+  "name": "Tamarack, Idaho: the marina on Lake Cascade",
+  "country": "US",
+  "state": "Idaho",
+  "area": "Donnelly",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "AjWJk4x5mGw",
+  "channel": "Tamarack Resort",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=AjWJk4x5mGw"
+ },
+ {
+  "id": "tamarack-idaho-osprey-meadows-and-lake-cascade",
+  "name": "Tamarack, Idaho: Osprey Meadows and Lake Cascade",
+  "country": "US",
+  "state": "Idaho",
+  "area": "Donnelly",
+  "category": "nature",
+  "type": "youtube",
+  "videoId": "4tV07tNZ9Jg",
+  "channel": "Tamarack Resort",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=4tV07tNZ9Jg"
+ },
+ {
+  "id": "steamboat-the-gondola-at-the-foot-of-the-mountain",
+  "name": "Steamboat: the gondola at the foot of the mountain",
+  "country": "US",
+  "state": "Colorado",
+  "area": "Steamboat Springs",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "oKKj_upaoCI",
+  "channel": "Steamboat Resort",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=oKKj_upaoCI"
+ },
+ {
+  "id": "mount-bachelor-oregon-snowy-trees-at-cloudchaser",
+  "name": "Mount Bachelor, Oregon: snowy trees at Cloudchaser",
+  "country": "US",
+  "state": "Oregon",
+  "area": "Bend",
+  "category": "ski",
+  "type": "youtube",
+  "videoId": "gAftCYziGW4",
+  "channel": "Mt. Bachelor",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=gAftCYziGW4"
  }
 ]

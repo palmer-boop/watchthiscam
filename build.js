@@ -514,7 +514,7 @@ for (const c of cams) if (awake(c) && c.themes.includes('churches') && isYT(c)) 
 // Road pages: four or more cameras on the same highway (drivers search for "US-395 webcams"). Built like a themed page,
 // so every camera on the road links to it under "Also in".
 const ROAD_COPY = {};
-{ const roadOf = c => { const n = c.name || ''; let m = c.country === 'US' && n.match(/^(US-\d+|SR-\d+|I-\d+)\b/); if (m) return m[1]; m = c.country === 'NZ' && n.match(/\bSH ?(\d+[A-Z]?)\b/); return m ? 'SH' + m[1] : ''; };
+{ const roadOf = c => { const n = c.was || c.name || ''; let m = c.country === 'US' && n.match(/^(US-\d+|SR-\d+|I-\d+)\b/); if (m) return m[1]; m = c.country === 'NZ' && n.match(/\bSH ?(\d+[A-Z]?)\b/); return m ? 'SH' + m[1] : ''; };
   const groups = {}; for (const c of cams) { const r = roadOf(c); if (r) (groups[r + '|' + c.country] = groups[r + '|' + c.country] || []).push(c); }
   for (const [key, list] of Object.entries(groups)) {
     if (list.length < 4) continue;
@@ -765,6 +765,8 @@ const hubCats = Object.keys(CATS).filter(k => cams.some(c => c.category === k));
 const topCountries = hubCountries.slice().sort((a, b) => nByCountry[b] - nByCountry[a]).slice(0, 18);
 const placeTiles = topCountries.map(co => `<a class="tile" href="/place/${countrySlug[co]}.html"><b>${esc(countryName[co])}</b><span>${nByCountry[co].toLocaleString('en')}</span></a>`).join('');
 const cityCams = {}; cams.forEach(c => { const d = c.city; if (d) (cityCams[d.slug] = cityCams[d.slug] || []).push(c); });
+// A town page is for views of the town: of its road cams only the ones worth a look, and those last. (London has 45 junctions.)
+for (const k in cityCams) { const views = cityCams[k].filter(c => c.category !== 'traffic'), roads = bestFirst(cityCams[k].filter(c => c.category === 'traffic')), good = roads.filter(c => (LOOKS[c.id] || 0) >= 3).slice(0, 12); cityCams[k] = [...views, ...(views.length + good.length >= 2 ? good : roads.slice(0, 4))]; }
 const hubCities = cityDefs.filter(d => (cityCams[d.slug] || []).length >= 2);
 const topCities = hubCities.slice().sort((a, b) => cityCams[b.slug].length - cityCams[a.slug].length).slice(0, 20);
 const cityTiles = topCities.map(d => `<a class="tile" href="/city/${d.slug}.html"><b>${esc(d.name)}</b><span>${cityCams[d.slug].length}</span></a>`).join('');
@@ -1569,15 +1571,17 @@ const nearTowns = d => { const l = hubCities.filter(o => o !== d).map(o => [o, k
 // City pages (the biggest webcam-search queries)
 fs.mkdirSync(path.join(DIST, 'city'), { recursive: true });
 for (const d of hubCities) {
-  const list = varied(cityCams[d.slug]), name = d.name, p = `/city/${d.slug}.html`, inName = inThe(name);
+  const list = [...varied(cityCams[d.slug].filter(c => c.category !== 'traffic')), ...cityCams[d.slug].filter(c => c.category === 'traffic')], name = d.name, p = `/city/${d.slug}.html`, inName = inThe(name);
   // a city that is also the whole country: same cams as the country page, so that page is the one search engines should keep
   const twin = (countryName[d.cc] || '') === name && countrySlug[d.cc] ? `/place/${countrySlug[d.cc]}.html` : '';
   if (!twin) hubUrls.push(p);
   const byCat = {}; list.forEach(c => byCat[c.category] = (byCat[c.category] || 0) + 1);
   const topCats = Object.entries(byCat).filter(([k]) => k !== 'other').sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => CATS[k].toLowerCase());
-  const live = livecount(list), country = countryName[d.cc] || '';
+  // a lake or a coast can lie in more than one country: name each country that has a cam on this page
+  const lands = d.ccs.filter(cc => cc === d.cc || list.some(c => c.country === cc)).filter((cc, i, l) => cc !== 'CB' || l.length === 1).map(cc => [countryName[cc] || COUNTRIES[cc] || '', countrySlug[cc]]).filter(x => x[0]), cross = lands.length > 1;
+  const live = livecount(list), country = cross ? lands[0][0] : countryName[d.cc] || '', landWords = cross ? lands.slice(0, -1).map(x => x[0]).join(', ') + ' and ' + lands[lands.length - 1][0] : country;
   const title = `${name} Live Webcams: watch ${list.length} ${list.length === 1 ? 'camera' : 'cameras'} now`;
-  const inLand = inName + (country && !name.includes(country) ? ', ' + country : '');   // "North Iceland", not "North Iceland, Iceland"
+  const inLand = inName + (cross ? ' in ' + landWords : country && !name.includes(country) ? ', ' + country : '');   // "North Iceland", not "North Iceland, Iceland"
   const desc = hubDesc(list.length, inLand, topCats);
   const intro = `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${inLand} right now${topCats.length ? `: ${topCats.join(', ')}` : ''}.${live ? (list.length === 1 ? ' It is live video.' : live === list.length ? ' All of them are live video.' : ` ${live} of them ${live === 1 ? 'is' : 'are'} live video.`) : ''} Pick one, or hit Surprise me to shuffle.`;
   const gb = guideBits('city:' + d.slug, list);
@@ -1590,7 +1594,7 @@ for (const d of hubCities) {
   ].concat(gb.ld);
   fs.writeFileSync(path.join(DIST, 'city', d.slug + '.html'), head(gb.title || title, gb.desc || desc, ogOf(list), twin || p, ld) + header + `
 <main class="wrap">
-<nav class="crumbs"><a href="/">Home</a> › ${(country && countrySlug[d.cc]) ? `<a href="/place/${countrySlug[d.cc]}.html">${esc(country)}</a>` : `<a href="/browse.html">Browse</a>`} › ${esc(name)}</nav>
+<nav class="crumbs"><a href="/">Home</a> › ${cross ? lands.map(x => x[1] ? `<a href="/place/${x[1]}.html">${esc(x[0])}</a>` : esc(x[0])).join(', ') : (country && countrySlug[d.cc]) ? `<a href="/place/${countrySlug[d.cc]}.html">${esc(country)}</a>` : `<a href="/browse.html">Browse</a>`} › ${esc(name)}</nav>
 <div class="hubhead"><h1>Live webcams ${inWord(name)} ${esc(inName)}</h1>${gb.lede}<p>${esc(intro)}</p>
 <div class="actions"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a>${mapButton('city', d.slug, list)}</div>${nearTowns(d)}</div>
 ${gb.top}<div class="grid">${list.map(card).join('')}</div>
