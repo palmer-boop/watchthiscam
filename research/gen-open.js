@@ -1,0 +1,43 @@
+// Takes the checked finds of the camera hunts (one final.json per source) into research/open-cams.json, which merge.js adds to the site.
+// node research/gen-open.js <folder with <source>/final.json> [source source ...]
+// A cam keeps its id for ever: one we already have (same picture, video or player address) keeps its row's id. Every cam needs a network with a credit
+// line in research/networks.json, found by the host of its picture; an unknown host stops the run, so nothing goes in without its licence line.
+const fs = require('fs'), path = require('path');
+const R = __dirname, read = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(R, f), 'utf8')); } catch (e) { return d; } };
+const dir = process.argv[2], only = process.argv.slice(3);
+const NETS = read('networks.json', {}), old = read('open-cams.json', []), all = read('all-cams.json', []), gone = read('gone.json', {}), looks = read('looks.json', {});
+const key = c => c.playerUrl && /foto-webcam/.test(c.playerUrl) ? c.playerUrl : c.videoUrl || c.imageUrl || c.playerUrl;
+const host = u => { try { return new URL(u).host.replace(/^www\./, ''); } catch (e) { return ''; } };
+const slug = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/ø/gi, 'o').replace(/ł/gi, 'l').replace(/ð/gi, 'd').replace(/þ/gi, 'th').replace(/æ/gi, 'ae').toLowerCase().replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const cut = s => { if (s.length <= 56) return s; const t = s.slice(0, 57); return t.slice(0, t.lastIndexOf('-')); };
+const tidy = s => String(s || '').replace(/\s+[–—]\s+/g, ', ').replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
+const mine = new Map(old.map(c => [key(c), c])), openIds = new Set(old.map(c => c.id));
+const taken = new Set([...all.filter(c => !openIds.has(c.id)).map(c => c.id), ...Object.keys(gone), ...old.map(c => c.id)]);
+const haveUrl = new Set(all.filter(c => !openIds.has(c.id)).flatMap(c => [c.imageUrl, c.videoUrl, c.embedUrl]).filter(Boolean));
+const out = new Map(old.map(c => [key(c), c])); let added = 0, kept = 0; const bad = [], hosts = {};
+for (const src of fs.readdirSync(dir)) {
+  const f = path.join(dir, src, 'final.json'); if (!fs.existsSync(f) || (only.length && !only.includes(src))) continue;
+  const j = JSON.parse(fs.readFileSync(f, 'utf8')), rows = Array.isArray(j) ? j : j.picks || j.cams || j.final || [];
+  for (const p of rows) {
+    const k = key(p), hs = [p.imageUrl, p.videoUrl, p.playerUrl].filter(Boolean).map(host);
+    const net = Object.keys(NETS).find(n => [].concat(NETS[n].host).some(h => hs.some(x => x === h.replace(/^www\./, '') || x.endsWith('.' + h.replace(/^www\./, '')))) && (!NETS[n].match || new RegExp(NETS[n].match, 'i').test((p.operator || '') + ' ' + k)));
+    if (!net) { hosts[hs[0]] = (hosts[hs[0]] || 0) + 1; continue; }
+    if (haveUrl.has(p.imageUrl) || haveUrl.has(p.videoUrl)) { bad.push('already on the site: ' + p.name); continue; }
+    if (!p.name || !p.category || p.lat == null || Math.abs(p.lat) > 90 || Math.abs(p.lon) > 180 || !/^https:/.test(k)) { bad.push('row not complete: ' + p.name + ' ' + k); continue; }
+    const was = mine.get(k); let id = was && was.id;
+    if (!id) { const base = cut(slug(p.name)); id = base; for (let n = 2; taken.has(id); n++) id = p.area && n === 2 && !base.includes(slug(p.area)) ? cut(base + '-' + slug(p.area)) : base.slice(0, 52) + '-' + n; taken.add(id); added++; } else kept++;
+    const c = { id, name: tidy(p.name), country: p.country || 'XX', category: p.category, type: p.videoUrl || (p.playerUrl && net !== 'foto-webcam') ? 'player' : 'image', net };
+    if (p.countryName) c.countryName = p.countryName; if (p.state) c.state = p.state; if (p.area) c.area = tidy(p.area);
+    if (c.type === 'image') { c.imageUrl = p.imageUrl; c.refreshSeconds = p.refreshSeconds || 600; if (p.isMjpeg) c.isMjpeg = true; if (p.playerUrl) c.playerUrl = p.playerUrl; }
+    else if (p.videoUrl) { c.direct = true; c.videoUrl = p.videoUrl; c.network = p.operator; c.embedUrl = '/play?v=' + encodeURIComponent(p.videoUrl) + (p.imageUrl ? '&s=' + encodeURIComponent(p.imageUrl) : ''); }
+    else { c.embedUrl = c.playerUrl = p.playerUrl; c.network = p.network || NETS[net].name; }
+    const th = p.thumbUrl || (c.type === 'player' ? p.imageUrl : ''); if (th && th !== c.imageUrl) c.thumbUrl = th;
+    if (p.replayUrl) c.replayUrl = p.replayUrl; if (p.strip) c.strip = p.strip;
+    Object.assign(c, { channel: tidy(p.operator || NETS[net].name), source: p.sourcePage, lat: +(+p.lat).toFixed(5), lon: +(+p.lon).toFixed(5) });
+    if (p.tags && p.tags.length) c.tags = p.tags; if (p.why) c.why = tidy(p.why);
+    out.set(k, c); if (p.score) looks[id] = p.score;
+  }
+}
+if (Object.keys(hosts).length) { console.log('NO CREDIT LINE for these hosts (add them to research/networks.json first):', JSON.stringify(hosts)); process.exitCode = 1; }
+else { fs.writeFileSync(path.join(R, 'open-cams.json'), '[\n' + [...out.values()].map(c => JSON.stringify(c)).join(',\n') + '\n]\n'); fs.writeFileSync(path.join(R, 'looks.json'), JSON.stringify(looks).replace(/,/g, ',\n') + '\n'); }
+console.log('new', added, '| kept', kept, '| all open cams', out.size, '| left out', bad.length); if (bad.length) console.log(bad.slice(0, 20).join('\n'));

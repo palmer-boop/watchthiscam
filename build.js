@@ -332,6 +332,10 @@ const THEMES = [
   ['waterfalls', 'Waterfalls', '💦', /\bfalls\b|waterfall|wasserfall|\bcascata\b/i],
   ['national-parks', 'National parks', '🏕️', /national park|yellowstone|yosemite|grand canyon|glacier np|denali|mount rainier|grand teton|great smoky|katmai|acadia|zion\b|crater lake/i],
   ['universities', 'Universities', '🎓', /universit|\bcampus\b|college\b/i],
+  ['river-cams', 'River cams', '🏞️', /river gauge|river cam\b/i],
+  ['ocean-buoys', 'Ocean buoy cams', '🌊', /ocean buoy/i],
+  ['observatories', 'Observatories & telescopes', '🔭', /observator|telescope|sternwarte/i],
+  ['mountain-huts', 'Mountain huts', '🛖', /\bhut\b|h[uü]tte\b|\brifugio\b|\brefuge\b/i],
   ['glaciers', 'Glaciers', '🧊', /glacier|gletscher|ghiacciaio/i],
   ['squares-and-markets', 'Squares & markets', '⛲', /\bmarket\b|\bsquare\b|\bplaza\b|piazza|\bplatz\b|\bplace d[eu]\b|\bpra[cç]a\b|rynek/i],
   ['piers-and-boardwalks', 'Piers & boardwalks', '🎡', /\bpier\b|boardwalk|promenade|seafront/i],
@@ -353,7 +357,9 @@ const THEMES = [
 ].map(([slug, name, icon, re]) => ({ slug, name, icon, re }));
 // A lake or castle named in a road camera's title does not make it a lake cam.
 const NOT_FOR_ROADS = new Set(['lakes-and-rivers', 'waterfalls', 'castles', 'squares-and-markets', 'national-parks', 'glaciers', 'lighthouses', 'churches', 'farm-cams', 'eagle-cams', 'owl-cams', 'cat-cams', 'dog-cams', 'falcon-cams']);
-for (const c of cams) c.themes = THEMES.filter(t => (t.re.test(c.name || '') && !(c.category === 'traffic' && NOT_FOR_ROADS.has(t.slug))) || (t.slug === 'national-parks' && /nps\.gov/.test(c.imageUrl || ''))).map(t => t.slug);
+// A cam from the open networks can also carry a theme as a tag (research/open-cams.json).
+const THEME_TAG = { 'river-cams': 'river', 'ocean-buoys': 'buoy', 'observatories': 'observatory', 'mountain-huts': 'hut', 'northern-lights': 'aurora', 'lighthouses': 'lighthouse', 'glaciers': 'glacier', 'waterfalls': 'waterfall', 'castles': 'castle', 'bridges': 'bridge' };
+for (const c of cams) c.themes = THEMES.filter(t => (THEME_TAG[t.slug] && (c.tags || []).includes(THEME_TAG[t.slug])) || (t.re.test(c.name || '') && !(c.category === 'traffic' && NOT_FOR_ROADS.has(t.slug))) || (t.slug === 'national-parks' && /nps\.gov/.test(c.imageUrl || ''))).map(t => t.slug);
 // A pick made by YouTube video id follows the cam when its stream restarts under a new id (research/heal.json: old id -> new id).
 const HEAL = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'heal.json'))); } catch (e) { return {}; } })();
 const healed = v => { for (let n = 0; HEAL[v] && n < 8; n++) v = HEAL[v]; return v; };
@@ -2492,7 +2498,7 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'surf.js'), 'export default ' + JSON
 fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON.stringify(cams.filter(awake).map(c => {
   const known = c.loc === 'exact' ? 1 : c.loc === 'city' ? 2 : 0;
   return [c.id, c.name, c.place || c.countryLabel || '', c.catLabel, c.type !== 'image' || c.isMjpeg ? 1 : 0, c.tz || '', (c.themes || []).concat(XMAS_ON && /market|stall|huts/i.test(XMAS_WHY[c.id] || '') ? ['christmas', 'market', 'markets', 'stalls'] : []).join(' '), c.category,
-    known ? +c.mla.toFixed(3) : 0, known ? +c.mln.toFixed(3) : 0, known, c.channel || '', NOTES[c.id] || GUIDE_WHY[c.id] || ''];
+    known ? +c.mla.toFixed(3) : 0, known ? +c.mln.toFixed(3) : 0, known, c.channel || '', NOTES[c.id] || GUIDE_WHY[c.id] || c.why || ''];
 })) + ';\n');
 
 // ---- The light data files the pages share (22 Dec 2026). Nothing here is needed to open a page: each is fetched when it is first wanted. ----
