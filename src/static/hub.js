@@ -1,5 +1,5 @@
 // Watch This Cam: the list pages (a country, region, state, town or kind of cam).
-// 1. "It is 18:34 in Vienna, and dark. Daylight there: 07:43 to 16:03."   2. "Surprise me" picks one of the cams on this page.
+// 1. "It is 18:34 in Vienna, and dark. Daylight there: 07:43 to 16:03."   2. The button "Surprise me in Scotland" or "Random beach cam" opens one of the cams on this page.
 (function () {
   var line = document.getElementById('hubtime'), pick = document.getElementById('pickone'), R = Math.PI / 180;
   // Sunrise and sunset (ms) at a spot, for the day it is there now. The same sums as on the cam pages, good to a minute or two.
@@ -24,9 +24,18 @@
     };
     draw(); setInterval(draw, 60000);
   } catch (e) { line.remove(); }
-  if (pick) pick.addEventListener('click', function (e) {
-    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  // A cam where there is something to see now: in daylight, for city streets also in the evening, for the northern lights in the dark (the same rule as the order of the cards, see sunGrid in build.js).
+  // Only when at least three cams on the page are; the ones without data-at we cannot tell. The link itself gets the new address, so opening it in a new tab works too.
+  function good(a, how, now) {
+    var at = (a.closest('.card').dataset.at || '').split(','); if (at.length < 2) return false;
+    var s = sun(+at[0], +at[1], now), up = !s.never && (s.always || (now > s.up && now < s.down)), hour = ((now / 36e5 + at[1] / 15) % 24 + 24) % 24;
+    return how === 'dark' ? !s.always && (!!s.never || now > s.down + 36e5 || now < s.up - 36e5) : up || (how === 'evening' && hour > 15 && hour < 22.5);
+  }
+  function roll() {
     var l = [].filter.call(document.querySelectorAll('.grid a.card, .grid .card a.meta'), function (a) { return a.offsetParent && !/RESTING/.test(a.closest('.card').textContent); });
-    if (l.length < 2) return; e.preventDefault(); location.href = l[Math.floor(Math.random() * l.length)].href;
-  });
+    var s = document.querySelector('script[data-how]'), how = s ? s.dataset.how : 'light', now = Date.now(), best = l.filter(function (a) { return good(a, how, now); });
+    if (best.length > 2) l = best;
+    if (l.length) pick.href = l[Math.floor(Math.random() * l.length)].href;
+  }
+  if (pick) ['click', 'auxclick'].forEach(function (t) { pick.addEventListener(t, roll); });
 })();
