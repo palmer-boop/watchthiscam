@@ -6,6 +6,8 @@ const cams = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', dataFile)));
 // Cams that have stopped (research/make-resting.js): they keep their page, go last in lists, and are left out of anything that picks a cam.
 const RESTING = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'resting.json'))); } catch (e) { return {}; } })();
 const awake = c => !RESTING[c.id];
+// A number beside a link counts the cams that are awake, and so does the page it opens. The resting ones are named apart there ("8 more are resting").
+const awakeIn = l => l.filter(awake).length;
 // Asleep for more than three weeks, or only shown on its owner's site: the page stays for people who have the address, but Google is not sent there.
 const quiet = c => { const r = RESTING[c.id]; return !!r && (!!r.own || Date.now() - Date.parse(r.since || new Date()) > 21 * 864e5); };
 // California road cams come with the agency's own codes in the name ("TVD32 -- I-80 : ...") and a kind guessed from it (a "Beach Blvd"
@@ -131,6 +133,8 @@ const licenceLine = c => { const N = netOf(c); if (N) return `<p class="licence"
 const TIDES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'tides-spots.json'))); } catch (e) { return []; } })();
 const kmBetween = (a, b, c, d) => { const R = 6371, t = x => x * Math.PI / 180, dla = t(c - a), dlo = t(d - b); const h = Math.sin(dla / 2) ** 2 + Math.cos(t(a)) * Math.cos(t(c)) * Math.sin(dlo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
 const SURF = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'surf-spots.json')));
+// The surf page also has the cams on a surf spot that are filed under beaches or harbours, so they count as surf wherever a number or a filter says Surf.
+const isKind = (c, k) => c.category === k || (k === 'surf' && !!SURF[c.id] && awake(c)), inKind = k => cams.filter(c => isKind(c, k));
 // The tide box on a cam page: the surf spot, else the camera's own position, else the nearest tides.watch beach (25 km at most).
 const coastSlug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const surfLine = (id, s) => `data-surf="${id}" data-coast="${coastSlug(s[4])}" data-la="${s[1]}" data-ln="${s[2]}"`;
@@ -553,7 +557,7 @@ const varied = l => { const left = bestFirst(l), out = [];
 // at Lake Tahoe, on Sanibel Island, in Dublin
 const AT_PLACE = /^(Lake|Mount) |^(June Mountain|Mammoth Mountain|Kilauea|Sakurajima|Morskie Oko|Cape Canaveral|Starbase|Mobile Bay|Snoqualmie Pass)$/, ON_PLACE = / Island$|^Isle of |^(Oregon|Belgian|Slovenian) Coast$|^(Martha.s Vineyard|Cape Cod|Outer Banks|Italian Riviera|Mauna Kea and Mauna Loa)$/;
 const inWord = name => AT_PLACE.test(name) ? 'at' : ON_PLACE.test(name) ? 'on' : 'in';
-const inThe = name => (NEEDS_THE.has(name) ? 'the ' : '') + name, many = n => n.toLocaleString('en-US');
+const inThe = name => (NEEDS_THE.has(name) ? 'the ' : '') + name, many = n => n.toLocaleString('en-US'), nTag = n => n ? `<span class="n">${many(n)}</span>` : '';
 for (const c of cams) if (!awake(c)) c.blurb = `This camera${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''} ${OWN_PAGE[c.id] ? 'cannot be played here at the moment, but you can watch it on YouTube' : OWNSITE(c) ? 'is shown by its owner on its own website only' : RESTING[c.id].yt ? 'can only be watched on YouTube at the moment' : 'is having a rest: it had stopped when we last checked'}. ${OWNSITE(c) ? 'We link to it there.' : 'We keep its page in case it comes back.'}`;
 for (const c of cams) if (awake(c) && c.themes.includes('churches') && isYT(c)) c.blurb = `A live view of a place of worship${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''}. A service, a wedding or a funeral may be on camera, so please be respectful.`;
 // Road pages: four or more cameras on the same highway (drivers search for "US-395 webcams"). Built like a themed page,
@@ -689,7 +693,7 @@ const BULK = ['cam', 'embed', 'wc'], PUT = new Set(), SIGS = {}, SAMPLE = +proce
 const pageSig = require('./research/pagesig.js');
 const cleanLinksIn = s => s.replace(/(["'`=])(\/(?!\/)[^"'`\s<>?#]*)\.html(?=["'`\s<>?#\\])/g, '$1$2').replace(/(["'`])\.html(?=["'`>\s#?\\])/g, '$1');
 // Lists that show pictures from a network with a credit line (research/networks.json) end with that credit, whatever kind of page it is.
-const NCOUNTRY = new Set(cams.map(c => c.countryLabel).filter(Boolean)).size;
+const NCOUNTRY = new Set(cams.filter(awake).map(c => c.countryLabel).filter(Boolean)).size;
 const PIC_NET = {}; cams.forEach(c => { if (c.net && NETS[c.net]) for (const u of [c.imageUrl, c.thumbUrl]) if (u) PIC_NET[u] = c.net; });
 const listed = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0] || '';
 const netCredits = html => { if (html.includes('class="netcredit"')) return html; const n = new Set(); for (const m of html.matchAll(/<img[^>]+?src="(https?:[^"]+)"/g)) { const k = PIC_NET[m[1].replace(/&amp;/g, '&')]; if (k) n.add(k); }
@@ -797,12 +801,12 @@ const CAT_ICON = { city: '🏙️', beach: '🏖️', surf: '🌊', harbour: '�
 // The kinds people come for get a picture (the page swaps in one that is in daylight right now); the rest are plain tiles.
 const KIND_PICS = ['beach', 'city', 'mountain', 'wildlife', 'harbour', 'volcano', 'landmark', 'nature', 'ski', 'surf', 'transport', 'bar'].filter(k => cams.some(c => c.category === k));
 const KIND_USED = new Set(ORDER.filter(showable).slice(0, 8));
-const kindPics = KIND_PICS.map(k => { const c = ORDER.find(c => c.category === k && showable(c) && realFrame(c) && !KIND_USED.has(c)) || ORDER.find(c => c.category === k && showable(c)); return `<a class="kindpic" href="/kind/${k}.html" data-kind="${esc(CATS[k])}"><img loading="lazy" ${ONERR} src="${c ? thumb(c) : '/ph.svg'}" alt=""><b>${CATS[k]}</b><span>${cams.filter(c => c.category === k).length.toLocaleString('en')} cams</span></a>`; }).join('');
+const kindPics = KIND_PICS.map(k => { const c = ORDER.find(c => c.category === k && showable(c) && realFrame(c) && !KIND_USED.has(c)) || ORDER.find(c => c.category === k && showable(c)); return `<a class="kindpic" href="/kind/${k}.html" data-kind="${esc(CATS[k])}"><img loading="lazy" ${ONERR} src="${c ? thumb(c) : '/ph.svg'}" alt=""><b>${CATS[k]}</b><span>${awakeIn(inKind(k)).toLocaleString('en')} cams</span></a>`; }).join('');
 const catTiles = Object.keys(CATS).filter(k => !KIND_PICS.includes(k) && cams.some(c => c.category === k))
-  .map(k => `<a class="tile" href="/kind/${k}.html"><b>${CAT_ICON[k] || ''} ${CATS[k]}</b><span>${cams.filter(c => c.category === k).length}</span></a>`).join('');
+  .map(k => `<a class="tile" href="/kind/${k}.html"><b>${CAT_ICON[k] || ''} ${CATS[k]}</b><span>${awakeIn(inKind(k))}</span></a>`).join('');
 // ---- Hub (landing page) helpers: one page per country and per category (SEO) ----
 const nByCountry = {}, nByCat = {};
-cams.forEach(c => { nByCountry[c.country] = (nByCountry[c.country] || 0) + 1; nByCat[c.category] = (nByCat[c.category] || 0) + 1; });
+cams.forEach(c => { nByCountry[c.country] = (nByCountry[c.country] || 0) + (awake(c) ? 1 : 0); }); Object.keys(CATS).forEach(k => { nByCat[k] = awakeIn(inKind(k)); });
 const countryName = {};
 cams.forEach(c => { if (c.country && c.country !== 'XX' && c.countryLabel) countryName[c.country] = c.countryLabel; });
 const hubCountries = Object.keys(countryName).sort((a, b) => countryName[a].localeCompare(countryName[b]));
@@ -835,8 +839,8 @@ const isView = c => awake(c) && c.category !== 'traffic' && (LOOKS[c.id] || 3) >
   } }
 // The region that a town page belongs to: where most of its cams lie.
 const cityRegion = {}; for (const d of hubCities) { const l = cityCams[d.slug], n = {}; l.forEach(c => { if (c.region) n[c.region.slug] = (n[c.region.slug] || 0) + 1; }); const [slug, most] = Object.entries(n).sort((a, b) => b[1] - a[1])[0] || []; if (slug && most > l.length * 0.6) cityRegion[d.slug] = hubRegions.find(r => r.slug === slug); }
-const topCities = hubCities.slice().sort((a, b) => cityCams[b.slug].length - cityCams[a.slug].length).slice(0, 20);
-const cityTiles = topCities.map(d => `<a class="tile" href="/city/${d.slug}.html"><b>${esc(d.name)}</b><span>${cityCams[d.slug].length}</span></a>`).join('');
+const topCities = hubCities.slice().sort((a, b) => awakeIn(cityCams[b.slug]) - awakeIn(cityCams[a.slug])).slice(0, 20);
+const cityTiles = topCities.map(d => `<a class="tile" href="/city/${d.slug}.html"><b>${esc(d.name)}</b><span>${awakeIn(cityCams[d.slug])}</span></a>`).join('');
 const hubCitySet = new Set(hubCities);
 // US state hubs + theme hubs (a page only exists once there is enough on it).
 const stateCams = {}; cams.forEach(c => { if (c.state) (stateCams[c.state] = stateCams[c.state] || []).push(c); });
@@ -846,7 +850,7 @@ const themeCams = {}; THEMES.forEach(t => themeCams[t.slug] = cams.filter(c => c
 const hubThemes = THEMES.filter(t => themeCams[t.slug].length >= 4);
 const hubThemeSet = new Set(hubThemes.map(t => t.slug));
 const themeBySlug = {}; THEMES.forEach(t => themeBySlug[t.slug] = t);
-const themeTiles = hubThemes.filter(t => !ROAD_COPY[t.slug]).sort((a, b) => themeCams[b.slug].length - themeCams[a.slug].length).slice(0, 20).map(t => `<a class="tile" href="/theme/${t.slug}.html"><b>${esc(t.name)}</b><span>${themeCams[t.slug].length.toLocaleString('en')}</span></a>`).join('');
+const themeTiles = hubThemes.filter(t => !ROAD_COPY[t.slug]).sort((a, b) => awakeIn(themeCams[b.slug]) - awakeIn(themeCams[a.slug])).slice(0, 20).map(t => `<a class="tile" href="/theme/${t.slug}.html"><b>${esc(t.name)}</b><span>${awakeIn(themeCams[t.slug]).toLocaleString('en')}</span></a>`).join('');
 // "Plan a trip" links. Booking landing pages are checked ones only (research/booking-pages.json); GetYourGuide search links never go stale.
 const AFF = { on: true, booking: '2321831', gyg: 'KWHAG0B' };
 const BOOKING_PAGES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'booking-pages.json'))); } catch (e) { return {}; } })();
@@ -951,7 +955,7 @@ fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam: live camer
 ${themeTiles ? `<div class="section-head"><h2>Browse by theme</h2></div>
 <div class="tiles five">${themeTiles}</div>` : ''}
 ${hubStates.length >= 4 ? `<div class="section-head"><h2>USA by state</h2></div>
-<div class="tiles">${hubStates.slice().sort((a, b) => stateCams[b].length - stateCams[a].length).slice(0, 12).map(st => `<a class="tile" href="/state/${slugify(st)}.html"><b>${esc(st)}</b><span>${stateCams[st].length}</span></a>`).join('')}</div>` : ''}
+<div class="tiles">${hubStates.slice().sort((a, b) => awakeIn(stateCams[b]) - awakeIn(stateCams[a])).slice(0, 12).map(st => `<a class="tile" href="/state/${slugify(st)}.html"><b>${esc(st)}</b><span>${awakeIn(stateCams[st])}</span></a>`).join('')}</div>` : ''}
 <div class="section-head"><h2>Right now</h2><a href="/live/">See all →</a></div>
 <div class="guidegrid three">
 <a class="guidecard" href="/live/sunset.html"><b>Watch a sunset right now</b><span>Live cams where the sun is going down</span></a>
@@ -993,10 +997,10 @@ function findPages() {
   const placed = c => (c.loc === 'exact' || c.loc === 'city') && c.mla != null, mates = c => cams.filter(x => placed(x) && c.tz && x.tz === c.tz && x.countryLabel === c.countryLabel);
   const spot = c => { const m = placed(c) ? [c] : mates(c), la = m.map(x => x.mla), ln = m.map(x => x.mln); return m.length ? [Math.min(...la), Math.min(...ln), Math.max(...la), Math.max(...ln)].map(n => n.toFixed(2)).join(',') : ''; };
   const bcard = c => isFW(c) ? `<div class="card" data-p="${spot(c)}"><a class="thumb" href="${esc(c.source)}" target="_blank" rel="noopener" title="Opens this camera on foto-webcam.eu">${livePill(c)}<span class="pill out">foto-webcam.eu ↗</span><img loading="lazy" src="${esc(realThumb(c))}" alt=""></a><a class="meta" href="/cam/${c.id}"><b>${esc(tidy(seoName(c)))}</b><span>${esc(where(c) || c.catLabel)}</span></a></div>` : `<a class="card" href="/cam/${c.id}" data-p="${spot(c)}"><div class="thumb">${livePill(c)}<img loading="lazy" src="${esc(isYT(c) ? `https://i.ytimg.com/vi/${c.videoId}/mqdefault.jpg` : thumb(c))}" alt=""></div><div class="meta"><b>${esc(tidy(seoName(c)))}</b><span>${esc(where(c) || c.catLabel)}</span></div></a>`;
-  const option = co => { const l = countryName[co]; return `<option value="${countrySlug[co]}" data-name="${esc(l)}"${NEEDS_THE.has(l) ? ` data-in="the ${esc(l)}"` : ''}>${esc(l)} (${nByCountry[co].toLocaleString('en')})</option>`; };
+  const option = co => { const l = countryName[co]; return `<option value="${countrySlug[co]}" data-name="${esc(l)}"${NEEDS_THE.has(l) ? ` data-in="the ${esc(l)}"` : ''}>${esc(l)}${nByCountry[co] ? ` (${many(nByCountry[co])})` : ''}</option>`; };
   fs.writeFileSync(path.join(DIST, 'browse.html'), head('Browse all live cams | Watch This Cam', 'Browse every live camera on Watch This Cam by country, city, US state and type: beaches, cities, harbours, wildlife, mountains and more. All free to watch.', null, '/browse.html') + header + `
 <main class="wrap br">
-<div class="br-head"><h1 id="br-h" tabindex="-1">All ${cams.length.toLocaleString('en')} cams</h1><button type="button" class="br-link" id="br-clear" hidden>Show all cams</button></div>
+<div class="br-head"><h1 id="br-h" tabindex="-1">All ${many(awakeIn(cams))} cams</h1><span class="br-rest" id="br-rest">${awakeIn(cams) < cams.length ? `and ${many(cams.length - awakeIn(cams))} resting` : ''}</span><button type="button" class="br-link" id="br-clear" hidden>Show all cams</button></div>
 <nav class="br-kinds" id="br-kinds" aria-label="Kinds of cam"><a class="chip on" href="/browse" data-kind="" aria-current="true">All</a>${hubCats.map(k => `<a class="chip" href="/kind/${k}" data-kind="${k}">${esc(CATS[k])}</a>`).join('')}</nav>
 <div class="br-bar">
 <button type="button" class="br-day" id="br-day" role="switch" aria-checked="false"><span class="br-knob"></span>Daylight now</button>
@@ -1013,11 +1017,11 @@ ${ORDER.filter(awake).slice(0, 48).map(bcard).join('\n')}
 <script>
 // Before anything is painted: the places that are in daylight come first (the sun sums are the ones in find.js). browse.js goes on with the same moment, BR_NOW.
 (function(){
-var st=history.state&&history.state.br,t=Date.now(),now=window.BR_NOW=st&&st.now>t-36e5?st.now:t,g=document.getElementById('br-grid'),h=document.getElementById('br-h'),d=new Date(now),R=Math.PI/180;
+var st=history.state&&history.state.br,t=Date.now(),now=window.BR_NOW=st&&st.now>t-36e5?st.now:t,g=document.getElementById('br-grid'),h=document.getElementById('br-h'),z=document.getElementById('br-rest'),d=new Date(now),R=Math.PI/180;
 // Shows the cards again when the waiting is over. Also when browse.js does not arrive (see its tag).
-window.BR_BACK=function(title){g.classList.remove('br-wait');g.setAttribute('aria-busy','false');if(title)h.textContent=title;g.querySelectorAll('img[data-src]').forEach(function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src');});};
+window.BR_BACK=function(title){g.classList.remove('br-wait');g.setAttribute('aria-busy','false');if(title){h.textContent=title;z.textContent='';}g.querySelectorAll('img[data-src]').forEach(function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src');});};
 // Somebody asked for something: these 48 cards are not the answer, so they are empty boxes until the list is here.
-if(/[?&](q|kind|country|show|day|sort)=[^&]/.test(location.search)||location.hash.length>1){
+if(/[?&](q|kind|theme|country|region|state|show|day|sort)=[^&]/.test(location.search)||location.hash.length>1){z.textContent='';
  g.classList.add('br-wait');g.setAttribute('aria-busy','true');g.querySelectorAll('img').forEach(function(i){i.setAttribute('data-src',i.src);i.removeAttribute('src');});
  var q=(new URLSearchParams(location.search).get('q')||'').trim();h.textContent=q?'Looking for “'+q+'”':'Finding the cams';return;}
 var a=2*Math.PI/365*(now-Date.UTC(d.getUTCFullYear(),0,1))/864e5,C=Math.cos,N=Math.sin;
@@ -1052,7 +1056,7 @@ g.querySelectorAll('.card').forEach(function(c){var p=c.getAttribute('data-p').s
   // /widget: find a cam, copy the code. src/static/widget.js does the work; the four cams under the field are examples to start with.
   const examples = ['beach', 'city', 'wildlife', 'harbour'].map(k => ORDER.find(c => c.category === k && awake(c) && isYT(c) && realFrame(c) && c.place && !/webcam|live/i.test(seoName(c)))).filter(Boolean);
   const wrow = c => `<button type="button" class="fd-row fd-cam" data-id="${c.id}"><span class="fd-pic"><img loading="lazy" src="${esc(isYT(c) ? `https://i.ytimg.com/vi/${c.videoId}/mqdefault.jpg` : thumb(c))}" alt="" width="96" height="54"></span><span class="fd-txt"><b>${esc(tidy(seoName(c)))}</b><i><em class="${isPhoto(c) ? 'photo' : 'live'}">${isPhoto(c) ? 'PHOTO' : 'LIVE'}</em> ${esc(where(c) || c.catLabel)}</i></span><span class="wg-use">Use this</span></button>`;
-  fs.writeFileSync(path.join(DIST, 'widget.html'), head('Free live webcam for your website: embed any cam | Watch This Cam', `Add a live webcam to your website or blog for free. Pick any of ${cams.length.toLocaleString('en')} cams, copy one piece of code, done. No account needed.`, null, '/widget.html', liveLd('Free live webcam widget', 'Embed any Watch This Cam camera on your own site.', '/widget.html')) + header + `
+  fs.writeFileSync(path.join(DIST, 'widget.html'), head('Free live webcam for your website: embed any cam | Watch This Cam', `Add a live webcam to your website or blog for free. Pick any of ${awakeIn(cams).toLocaleString('en')} cams, copy one piece of code, done. No account needed.`, null, '/widget.html', liveLd('Free live webcam widget', 'Embed any Watch This Cam camera on your own site.', '/widget.html')) + header + `
 <main class="wrap"><div class="wg">
 <h1>A free live webcam for your website</h1>
 <p>Running a hotel, a surf school, a town website or a blog? You can put any camera from Watch This Cam on your own page. It is free, there is no account, and it keeps working as long as the camera does.</p>
@@ -1378,12 +1382,12 @@ fs.writeFileSync(path.join(DIST, 'about.html'), head('About | Watch This Cam', '
 <main class="wrap"><div class="page">
 <h1>About Watch This Cam</h1>
 <p>Watch This Cam started back in 2011 as a bit of fun: hit a button and get dropped onto a random live webcam from somewhere in the world. You never knew what you'd get.</p>
-<p>This is the 2026 revival, with ${cams.length.toLocaleString('en-US')} cams from ${NCOUNTRY} countries. Every one is a camera that its own operator (a town, a surf club, a harbour, a university, a wildlife charity) chose to put online for everyone. We don't host any video. We point you at it and link back to the source.</p>
+<p>This is the 2026 revival, with ${many(awakeIn(cams))} live cams from ${NCOUNTRY} countries. Every one is a camera that its own operator (a town, a surf club, a harbour, a university, a wildlife charity) chose to put online for everyone. We don't host any video. We point you at it and link back to the source.</p>
 <p>So go on. <a href="/random.html">Hit the button</a> and see where you end up.</p>
 <h2>What you will not find here</h2>
 <p>No private cameras and none that were left open by accident. We also leave out schools, nurseries, playgrounds, pools and changing rooms, and cams whose owners do not want them shown on other sites.</p>
 <h2 id="sources">Where the pictures come from</h2>
-<p>${cams.filter(isYT).length.toLocaleString('en-US')} of the cams are live streams that their owners run on YouTube. The other ${cams.filter(c => !isYT(c)).length.toLocaleString('en-US')} come from the owners' own sites and players: road, weather and river services, national parks, observatories, ski resorts, harbours and hotels. Some also come through windy.com.</p>
+<p>${many(awakeIn(cams.filter(isYT)))} of the cams are live streams that their owners run on YouTube. The other ${many(awakeIn(cams.filter(c => !isYT(c))))} come from the owners' own sites and players: road, weather and river services, national parks, observatories, ski resorts, harbours and hotels. Some also come through windy.com.</p>
 <p>These share their pictures under open terms or let other sites show them. Thank you to all of them:</p>
 <ul class="sources">${Object.entries(NETS).map(([k, N]) => [N, cams.filter(c => c.net === k).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(([N, n]) => `<li><a href="${esc(N.home)}" target="_blank" rel="noopener">${esc(N.name)}</a>, ${n} ${n === 1 ? 'cam' : 'cams'}. ${esc(N.licence)}</li>`).join('')}</ul>
 <p>Our map is made with OpenFreeMap and OpenMapTiles, from data by OpenStreetMap contributors.</p>
@@ -1414,7 +1418,7 @@ const NO_SPOT = cams.filter(c => awake(c) && !ON_MAP.has(c)).length;
 const mapButton = (kind, slug, list) => list.some(c => ON_MAP.has(c)) ? `<a class="btn ghost" href="/map#${kind}=${slug}">See ${list.length === 1 ? 'it' : 'them'} on the map</a>` : '<a class="btn ghost" href="/map">World map of cams</a>';
 {
   const num = n => n.toLocaleString('en'), kinds = hubCats.filter(k => cams.some(c => c.category === k && ON_MAP.has(c))), nations = new Set([...ON_MAP].map(c => c.countryLabel).filter(Boolean)).size;
-  const byCount = hubCountries.slice().sort((x, y) => nByCountry[y] - nByCountry[x]), row = (href, name, n) => `<li><a href="${href}"><span>${esc(name)}</span> <span class="n">${num(n)}</span></a></li>`, land = co => row('/place/' + countrySlug[co], countryName[co], nByCountry[co]);
+  const byCount = hubCountries.slice().sort((x, y) => nByCountry[y] - nByCountry[x]), row = (href, name, n) => `<li><a href="${href}"><span>${esc(name)}</span> ${nTag(n)}</a></li>`, land = co => row('/place/' + countrySlug[co], countryName[co], nByCountry[co]);
   // Well-known towns with no cam on the map yet. The map can still go there and show the closest cams.
   const bareTowns = cityDefs.filter(d => !(cityCams[d.slug] || []).some(c => ON_MAP.has(c))).map(d => [d.name, d.lat, d.lon]);
   const icon = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -1529,11 +1533,11 @@ const CAT_PAGE = {
   weather: 'Weather & Sky Cams', landmark: 'Landmark Cams', bar: 'Bar & Nightlife Cams', space: 'Space Cams', other: 'Webcams',
 };
 // Every hub links to every other hub: the internal-link backbone that helps Google crawl + rank.
-const placesNav = hubCountries.map(co => `<a href="/place/${countrySlug[co]}.html">${esc(countryName[co])}<span class="n">${nByCountry[co]}</span></a>`).join('');
+const placesNav = hubCountries.map(co => `<a href="/place/${countrySlug[co]}.html">${esc(countryName[co])}${nTag(nByCountry[co])}</a>`).join('');
 // Under a list page: the places and kinds of cam that belong with it. The whole list is on one page of its own, /places.
-const goCity = d => [d.name, `/city/${d.slug}.html`, cityCams[d.slug].length], goRegion = r => [r.name, r.href, regionCams[r.slug].length], goState = st => [st, `/state/${slugify(st)}.html`, stateCams[st].length];
-const goCountry = co => [countryName[co], `/place/${countrySlug[co]}.html`, nByCountry[co]], goKind = k => [CATS[k], `/kind/${k}.html`, nByCat[k]], goTheme = t => [t.name, `/theme/${t.slug}.html`, themeCams[t.slug].length];
-const byNumber = l => l.slice().sort((a, b) => b[2] - a[2]), linkRow = l => `<nav class="linkrow">${l.map(([t, h, n]) => `<a href="${h}">${esc(t)}<span class="n">${many(n)}</span></a>`).join('')}</nav>`;
+const goCity = d => [d.name, `/city/${d.slug}.html`, awakeIn(cityCams[d.slug])], goRegion = r => [r.name, r.href, awakeIn(regionCams[r.slug])], goState = st => [st, `/state/${slugify(st)}.html`, awakeIn(stateCams[st])];
+const goCountry = co => [countryName[co], `/place/${countrySlug[co]}.html`, nByCountry[co]], goKind = k => [CATS[k], `/kind/${k}.html`, nByCat[k]], goTheme = t => [t.name, `/theme/${t.slug}.html`, awakeIn(themeCams[t.slug])];
+const byNumber = l => l.slice().sort((a, b) => b[2] - a[2]), linkRow = l => `<nav class="linkrow">${l.map(([t, h, n]) => `<a href="${h}"${/^\/browse\?/.test(h) ? ' rel="nofollow"' : ''}>${esc(t)}${nTag(n)}</a>`).join('')}</nav>`;
 const moreLinks = (...rows) => `<section class="hubnav">
 ${rows.filter(r => r[1].length).map(([h, l]) => `<div class="section-head"><h2>${esc(h)}</h2></div>${linkRow(l)}`).join('\n')}
 <p class="seeall"><a class="btn ghost" href="/places.html">All places and kinds of cam</a></p>
@@ -1852,7 +1856,7 @@ for (const r of hubRegions) {
   const { PARTS } = require('./src/towns.js'), used = new Set(), parts = [];
   for (const want of ['Europe', 'North America', 'Central America', 'The Caribbean', 'South America', 'Asia', 'Africa', 'Oceania']) { const [, , ccs] = PARTS.find(p => p[0] === want) || [, , '']; const l = hubCountries.filter(co => !used.has(co) && (want === 'Asia' ? (ccs + ' ' + (PARTS.find(p => p[0] === 'The Middle East') || [, , ''])[2]) : ccs).split(' ').includes(co) && !(want === 'Asia' && co === 'EG')); l.forEach(co => used.add(co)); if (l.length) parts.push([want, l]); }
   const other = hubCountries.filter(co => !used.has(co)); if (other.length) parts.push(['Everywhere else', other]);
-  const link = ([t, h, n]) => `<a href="${h}">${esc(t)}<span class="n">${many(n)}</span></a>`, inUS = st => byNumber(hubCities.filter(d => d.st === st && d.name !== st).map(goCity));
+  const link = ([t, h, n]) => `<a href="${h}">${esc(t)}${nTag(n)}</a>`, inUS = st => byNumber(hubCities.filter(d => d.st === st && d.name !== st).map(goCity));
   const land = co => `<div class="landrow"><h3>${link(goCountry(co))}</h3><p>${placesIn(co).map(link).join(' ')}</p></div>`;   // a country with regions or towns of its own gets a row, the others share one
   const lands = (l, more) => { const own = l.filter(co => placesIn(co).length), bare = l.filter(co => !placesIn(co).length); return own.map(land).join('') + (more || '') + (bare.length ? `<div class="landrow bare"><p>${bare.map(goCountry).map(link).join(' ')}</p></div>` : ''); };
   const total = hubCountries.length + hubRegions.length + hubCities.length + hubStates.length, desc = `Every place with live webcams on Watch This Cam: ${hubCountries.length} countries and territories, ${hubStates.length} US states, and ${hubRegions.length + hubCities.length} regions, towns and national parks. Pick a place to see its cams.`;
@@ -1862,7 +1866,7 @@ for (const r of hubRegions) {
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' }, { '@type': 'ListItem', position: 2, name: 'Browse', item: SITE_URL + '/browse' }, { '@type': 'ListItem', position: 3, name: 'All places' }] }]) + header + `
 <main class="wrap allplaces">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/browse.html">Browse</a> › All places</nav>
-<div class="hubhead"><h1>All places with live webcams</h1><p>${many(total)} places have a page of their own: ${hubCountries.length} countries and territories, the US states, and every region, town and national park where we have a few good cams. The number is how many cams there are.</p></div>
+<div class="hubhead"><h1>All places with live webcams</h1><p>${many(total)} places have a page of their own: ${hubCountries.length} countries and territories, the US states, and every region, town and national park where we have a few good cams. The number is how many live cams there are.</p></div>
 <nav class="hubchips" aria-label="Parts of the world">${parts.map(([t, l]) => `<a class="chip" href="#${slugify(t)}">${esc(t)}</a>`).join('')}<a class="chip" href="#us-states">US states</a><a class="chip" href="#kinds">Kinds of cam</a></nav>
 ${parts.map(([t, l]) => `<section id="${slugify(t)}"><h2>${esc(t)}</h2>${lands(l.filter(co => co !== 'US'), l.includes('US') ? `<div class="landrow"><h3>${link(goCountry('US'))}</h3><p>The states and their towns are <a href="#us-states">further down</a>.</p></div>` : '')}</section>`).join('\n')}
 <section id="us-states"><h2>US states</h2>${hubStates.map(st => `<div class="landrow"><h3>${link(goState(st))}</h3>${inUS(st).length ? `<p>${inUS(st).map(link).join(' ')}</p>` : ''}</div>`).join('')}</section>
@@ -2933,13 +2937,14 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   const fresh = new Set(cams.filter(c => ADDED[c.id] && ADDED[c.id] >= new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)).map(c => c.id));
   const rnd = (x, n) => +(+x).toFixed(n);
   // Every cam, in ORDER: [id, name, country, kind of place, 0 YouTube video / 1 other live video / 2 photo that refreshes, card picture (YouTube: the video id),
-  // latitude, longitude, spot known 1 to the camera / 2 to the town / 0 not at all, time zone, 1 resting + 2 new this month + 4 the card shows the real view, place]
-  // rgs: the regions with a page, [address, name, which rows of cams are in it].
+  // latitude, longitude, spot known 1 to the camera / 2 to the town / 0 not at all, time zone, 1 resting + 2 new this month + 4 the card shows the real view
+  // + 8 has a day picture of its own + 16 on a surf spot but of another kind, place]
+  // rgs: the regions with a page, [address, name, which rows of cams are in it, how to say it when that is not "in <name>"].
   const rowOf = new Map(ORDER.map((c, i) => [c, i]));
-  fs.writeFileSync(path.join(DIST, 'all.js'), 'window.WTC_ALL=' + JSON.stringify({ cats, cos, pls, tzs: TZS, rgs: hubRegions.map(r => [r.slug, r.name, regionCams[r.slug].map(c => rowOf.get(c)).filter(i => i != null).sort((a, b) => a - b)]), fw: Object.fromEntries(cams.filter(isFW).map(c => [c.id, (c.source.match(/\/webcam\/([^/]+)/) || [])[1]])), cams: ORDER.map(c => {
+  fs.writeFileSync(path.join(DIST, 'all.js'), 'window.WTC_ALL=' + JSON.stringify({ cats, cos, pls, tzs: TZS, rgs: hubRegions.map(r => [r.slug, r.name, regionCams[r.slug].map(c => rowOf.get(c)).filter(i => i != null).sort((a, b) => a - b), ...(r.at === 'in ' + r.name ? [] : [r.at])]), fw: Object.fromEntries(cams.filter(isFW).map(c => [c.id, (c.source.match(/\/webcam\/([^/]+)/) || [])[1]])), cams: ORDER.map(c => {
     const known = c.loc === 'exact' ? 1 : c.loc === 'city' ? 2 : 0;
     return [c.id, seoName(c), at(ci[c.countryLabel]), at(ki[c.category]), isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), known ? rnd(c.mla, known === 1 ? 3 : 2) : null, known ? rnd(c.mln, known === 1 ? 3 : 2) : null, known,
-      c.tz ? tzIdx[c.tz] : -1, (awake(c) ? 0 : 1) + (fresh.has(c.id) ? 2 : 0) + (realFrame(c) ? 4 : 0) + (ownDay(c) && awake(c) ? 8 : 0), at(pi[c.place])];
+      c.tz ? tzIdx[c.tz] : -1, (awake(c) ? 0 : 1) + (fresh.has(c.id) ? 2 : 0) + (realFrame(c) ? 4 : 0) + (ownDay(c) && awake(c) ? 8 : 0) + (c.category !== 'surf' && isKind(c, 'surf') ? 16 : 0), at(pi[c.place])];
   }) }) + ';');
   // "Surprise me": eight small files that together hold every awake cam, one picked at random when the button is pressed. [id, live video 1 / photo 0, latitude, longitude]
   fs.mkdirSync(path.join(DIST, 'pool'), { recursive: true });
@@ -2972,11 +2977,11 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   const KIND_ALSO = { city: 'town street people square downtown', beach: 'sea seaside coast sand', surf: 'waves surfing swell', harbour: 'harbor port boats ships marina', transport: 'airport plane train railway', traffic: 'road highway motorway cars', wildlife: 'animal animals birds zoo', nature: 'river lake forest view', mountain: 'mountains peak alps', ski: 'snow skiing slopes resort', volcano: 'volcanoes eruption lava', weather: 'sky clouds', landmark: 'famous monument', bar: 'pub nightlife', space: 'earth iss nasa' };
   const P = [];
   for (const co of hubCountries) P.push([countryName[co], '/place/' + countrySlug[co], nByCountry[co], 'Country', ALSO[co] || '']);
-  for (const st of hubStates) P.push([st, '/state/' + slugify(st), stateCams[st].length, 'State', 'usa']);
-  for (const r of hubRegions) P.push([r.name, '/region/' + r.slug, regionCams[r.slug].length, 'Region', [COUNTRIES[r.cc] || '', r.also].filter(Boolean).join(' ')]);
-  for (const d of hubCities) P.push([d.name, '/city/' + d.slug, cityCams[d.slug].length, 'Place', COUNTRIES[d.cc] || '']);
-  for (const k of hubCats) P.push([CATS[k], '/kind/' + k, cams.filter(c => c.category === k).length, 'Kind of cam', KIND_ALSO[k] || '']);
-  for (const t of hubThemes) P.push([t.name, '/theme/' + t.slug, themeCams[t.slug].length, 'Theme', '']);
+  for (const st of hubStates) P.push([st, '/state/' + slugify(st), awakeIn(stateCams[st]), 'State', 'usa']);
+  for (const r of hubRegions) P.push([r.name, '/region/' + r.slug, awakeIn(regionCams[r.slug]), 'Region', [COUNTRIES[r.cc] || '', r.also].filter(Boolean).join(' ')]);
+  for (const d of hubCities) P.push([d.name, '/city/' + d.slug, awakeIn(cityCams[d.slug]), 'Place', COUNTRIES[d.cc] || '']);
+  for (const k of hubCats) P.push([CATS[k], '/kind/' + k, nByCat[k], 'Kind of cam', KIND_ALSO[k] || '']);
+  for (const t of hubThemes) P.push([t.name, '/theme/' + t.slug, awakeIn(themeCams[t.slug]), 'Theme', '']);
   for (const a of ARTICLES) if (articleUrls.some(u => u.p === `/guide/${a.slug}.html`)) P.push([a.title, '/guide/' + a.slug, 0, 'Guide', '']);
   for (const l of LIVE_PAGES) P.push([l.title, '/live/' + l.slug, 0, 'Right now', '']);
   P.push(['All places', '/places', 0, 'Page', 'every country region town list index'], ['Northern lights tonight', '/live/northern-lights', 0, 'Right now', 'aurora'], ['Earthquakes this week', '/live/earthquakes', 0, 'Right now', 'quake'], ['Newest cams', '/new', 0, 'Page', 'latest just added'], ['The cam wall', '/wall', 0, 'Page', 'tv screen many cams'], ['World map of cams', '/map', 0, 'Page', 'world map near me']);
@@ -2988,7 +2993,6 @@ findPages();
 // It says what the site is and where things are. It holds no list of cameras on purpose, and must never point at the data files.
 {
   const U = p => SITE_URL + p.replace(/\.html$/, '');
-  const nCountries = new Set(cams.map(c => c.countryLabel).filter(Boolean)).size;
   const guides = ARTICLES.filter(a => articleUrls.some(u => u.p === `/guide/${a.slug}.html`));
   const liveTitle = p => { const l = LIVE_PAGES.find(x => `/live/${x.slug}.html` === p); return l ? l.nav : /northern/.test(p) ? 'Northern lights tonight' : /earthquake/.test(p) ? 'Recent earthquakes and the nearest cameras' : p; };
   // Each section: a heading, then lines. A line is plain text, or [label, address] for a link.
@@ -3040,7 +3044,7 @@ findPages();
       "When you use a camera from here in an answer, please credit Watch This Cam and link to the camera's page.",
     ]],
   ];
-  const intro = `Watch This Cam is a free website for watching live public webcams from around the world. It has ${cams.length.toLocaleString('en')} cameras in ${nCountries} countries: beaches, city streets, harbours, ski resorts, volcanoes, wildlife, airports, bars and churches. Every camera is published openly by whoever runs it, and each camera page names the operator and links back to them.`;
+  const intro = `Watch This Cam is a free website for watching live public webcams from around the world. It has ${many(awakeIn(cams))} live cameras in ${NCOUNTRY} countries: beaches, city streets, harbours, ski resorts, volcanoes, wildlife, airports, bars and churches. Every camera is published openly by whoever runs it, and each camera page names the operator and links back to them.`;
   fs.writeFileSync(path.join(DIST, 'llms.txt'), `# Watch This Cam\n\n> ${intro}\n\nWebsite: ${SITE_URL}/\nThis guide as a web page: ${SITE_URL}/ai\n\n` +
     S.map(([h, lines]) => `## ${h}\n\n` + lines.map(l => Array.isArray(l) ? `- [${l[0]}](${l[1]})` : `- ${l}`).join('\n')).join('\n\n') + '\n');
   const linkify = t => esc(t).replace(/https:\/\/www\.watchthiscam\.com\/[a-z]+(?=[ .,]|$)/g, m => `<a href="${m}">${m}</a>`);

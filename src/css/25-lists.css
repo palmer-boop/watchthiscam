@@ -53,6 +53,10 @@
 
 /* the road cams of a town, only as names */
 .roads { margin: 30px 0 6px; }
+.inone { white-space: nowrap; }   /* "96 of 1,636 cams" */
+/* Browse: "4,706 cams", and smaller beside it "and 178 resting" */
+.br-rest { font-size: 18px; color: var(--muted); }
+.br-rest:empty { display: none; }
 .roads summary { padding: 10px 0; color: var(--blue-2); font-size: 19px; font-weight: 600; cursor: pointer; }
 .roads ul { columns: 3 280px; column-gap: 28px; margin: 4px 0 0; padding: 0; list-style: none; }
 .roads li { break-inside: avoid; }
