@@ -2467,13 +2467,6 @@
   "category": "beach",
   "state": "Florida"
  },
- "p1s7EdZgGvU": {
-  "note": "Ormond Beach",
-  "name": "Ormond Beach",
-  "country": "US",
-  "category": "beach",
-  "state": "Florida"
- },
  "iv7n8iufcVM": {
   "note": "Flagler Beach pier",
   "name": "Flagler Beach pier",
@@ -9663,14 +9656,6 @@
   "area": "Funchal, Madeira",
   "hand": 1
  },
- "fKTj-u1o-v0": {
-  "note": "Madalena do Mar, Madeira: the cliff and the sea",
-  "name": "Madalena do Mar, Madeira: the cliff and the sea",
-  "country": "PT",
-  "category": "nature",
-  "area": "Madalena do Mar, Madeira",
-  "hand": 1
- },
  "1E344lR458g": {
   "note": "Câmara de Lobos: the town from Cruz da Caldeira",
   "name": "Câmara de Lobos: the town from Cruz da Caldeira",
@@ -12578,14 +12563,6 @@
   "area": "Fernie, British Columbia",
   "hand": 1
  },
- "ByXmanATswI": {
-  "note": "Montréal: Trudeau Airport, runway 24L",
-  "name": "Montréal: Trudeau Airport, runway 24L",
-  "country": "CA",
-  "category": "transport",
-  "area": "Montréal, Quebec",
-  "hand": 1
- },
  "9DKPJMm3ug4": {
   "note": "North Beach Park, Michigan: sunsets on Lake Michigan",
   "name": "North Beach Park, Michigan: sunsets on Lake Michigan",
@@ -15088,5 +15065,790 @@
   "category": "harbour",
   "area": "Marysville",
   "hand": 1
+ },
+ "P3UsFFhbko0": {
+  "note": "Ormond Beach",
+  "name": "Ormond Beach",
+  "country": "US",
+  "category": "beach",
+  "state": "Florida"
+ },
+ "S7RkQIwGG4o": {
+  "note": "Madalena do Mar, Madeira: the cliff and the sea",
+  "name": "Madalena do Mar, Madeira: the cliff and the sea",
+  "country": "PT",
+  "category": "nature",
+  "area": "Madalena do Mar, Madeira",
+  "hand": 1
+ },
+ "upSFl7-nn7U": {
+  "note": "Montréal: Trudeau Airport, runway 24L",
+  "name": "Montréal: Trudeau Airport, runway 24L",
+  "country": "CA",
+  "category": "transport",
+  "area": "Montréal, Quebec",
+  "hand": 1
+ },
+ "97MtSzOZXNk": {
+  "note": "East Brookfield, Massachusetts: Lake Lashaway",
+  "name": "East Brookfield, Massachusetts: Lake Lashaway",
+  "country": "US",
+  "state": "Massachusetts",
+  "category": "nature",
+  "area": "East Brookfield",
+  "hand": 1
+ },
+ "PD9-QyHwK9Q": {
+  "note": "Mount Washington Observatory: the view north",
+  "name": "Mount Washington Observatory: the view north",
+  "country": "US",
+  "state": "New Hampshire",
+  "category": "mountain",
+  "area": "Mount Washington",
+  "hand": 1
+ },
+ "jJNYgv-jQfw": {
+  "note": "Mount Washington Observatory: the view west",
+  "name": "Mount Washington Observatory: the view west",
+  "country": "US",
+  "state": "New Hampshire",
+  "category": "mountain",
+  "area": "Mount Washington",
+  "hand": 1
+ },
+ "ildHe_RG1Mk": {
+  "note": "Stratton Mountain, Vermont: the Snow Bowl run",
+  "name": "Stratton Mountain, Vermont: the Snow Bowl run",
+  "country": "US",
+  "state": "Vermont",
+  "category": "ski",
+  "area": "Stratton",
+  "hand": 1
+ },
+ "ATM2utwOLOE": {
+  "note": "Stratton Mountain, Vermont: the Sun Bowl base",
+  "name": "Stratton Mountain, Vermont: the Sun Bowl base",
+  "country": "US",
+  "state": "Vermont",
+  "category": "ski",
+  "area": "Stratton",
+  "hand": 1
+ },
+ "3INg_0i89WU": {
+  "note": "Sugarloaf, Maine: the Narrow Gauge trail",
+  "name": "Sugarloaf, Maine: the Narrow Gauge trail",
+  "country": "US",
+  "state": "Maine",
+  "category": "ski",
+  "area": "Carrabassett Valley",
+  "hand": 1
+ },
+ "S4hEEbmJpsw": {
+  "note": "Key West: calm water by the Beachside Resort",
+  "name": "Key West: calm water by the Beachside Resort",
+  "country": "US",
+  "state": "Florida",
+  "category": "nature",
+  "area": "Key West",
+  "hand": 1
+ },
+ "Gj-IH23PWDA": {
+  "note": "Key West: the street corner at Baby's Coffee",
+  "name": "Key West: the street corner at Baby's Coffee",
+  "country": "US",
+  "state": "Florida",
+  "category": "city",
+  "area": "Key West",
+  "hand": 1
+ },
+ "8aIcr1rAA5o": {
+  "note": "Key West: boats at the Harborside Motel",
+  "name": "Key West: boats at the Harborside Motel",
+  "country": "US",
+  "state": "Florida",
+  "category": "harbour",
+  "area": "Key West",
+  "hand": 1
+ },
+ "C3UaeQ-kD0Q": {
+  "note": "Myrtle Beach: the long beach from the Arcadian",
+  "name": "Myrtle Beach: the long beach from the Arcadian",
+  "country": "US",
+  "state": "South Carolina",
+  "category": "beach",
+  "area": "Myrtle Beach",
+  "hand": 1
+ },
+ "MAPDh0XDtZs": {
+  "note": "Myrtle Beach: the sea at Sea Watch Resort",
+  "name": "Myrtle Beach: the sea at Sea Watch Resort",
+  "country": "US",
+  "state": "South Carolina",
+  "category": "beach",
+  "area": "Myrtle Beach",
+  "hand": 1
+ },
+ "36MiI7NltHk": {
+  "note": "Duluth: the Aerial Lift Bridge up close",
+  "name": "Duluth: the Aerial Lift Bridge up close",
+  "country": "US",
+  "state": "Minnesota",
+  "category": "harbour",
+  "area": "Duluth",
+  "hand": 1
+ },
+ "rCec9HDbFwA": {
+  "note": "Two Harbors: Lake Superior from the old depot",
+  "name": "Two Harbors: Lake Superior from the old depot",
+  "country": "US",
+  "state": "Minnesota",
+  "category": "harbour",
+  "area": "Two Harbors",
+  "hand": 1
+ },
+ "D9AskIvSBsw": {
+  "note": "Watertown, New York: Public Square from above",
+  "name": "Watertown, New York: Public Square from above",
+  "country": "US",
+  "state": "New York",
+  "category": "city",
+  "area": "Watertown",
+  "hand": 1
+ },
+ "TXQcLxneF5A": {
+  "note": "Northport, Wisconsin: the road to the island ferry",
+  "name": "Northport, Wisconsin: the road to the island ferry",
+  "country": "US",
+  "state": "Wisconsin",
+  "category": "harbour",
+  "area": "Northport, Door County",
+  "hand": 1
+ },
+ "qiraUqgVOrs": {
+  "note": "Chattanooga: Walnut Street walking bridge, north camera",
+  "name": "Chattanooga: Walnut Street walking bridge, north camera",
+  "country": "US",
+  "state": "Tennessee",
+  "category": "landmark",
+  "area": "Chattanooga",
+  "hand": 1
+ },
+ "M27EyWnUabs": {
+  "note": "White Cloud, Michigan: the town from the water tower",
+  "name": "White Cloud, Michigan: the town from the water tower",
+  "country": "US",
+  "state": "Michigan",
+  "category": "city",
+  "area": "White Cloud",
+  "hand": 1
+ },
+ "uUeyh-ZBrNo": {
+  "note": "Staunton, Virginia: West Beverley Street",
+  "name": "Staunton, Virginia: West Beverley Street",
+  "country": "US",
+  "state": "Virginia",
+  "category": "city",
+  "area": "Staunton",
+  "hand": 1
+ },
+ "pkHBcvRuyaA": {
+  "note": "Balneário Camboriú: the busy crossing by the beach",
+  "name": "Balneário Camboriú: the busy crossing by the beach",
+  "country": "BR",
+  "category": "city",
+  "area": "Balneário Camboriú",
+  "hand": 1
+ },
+ "70k6DTrLzIQ": {
+  "note": "Ubatuba: food carts at the end of Praia Grande",
+  "name": "Ubatuba: food carts at the end of Praia Grande",
+  "country": "BR",
+  "category": "beach",
+  "area": "Ubatuba",
+  "hand": 1
+ },
+ "XIo9QIA2Kmw": {
+  "note": "Balneário Camboriú: skyscrapers along Praia Central",
+  "name": "Balneário Camboriú: skyscrapers along Praia Central",
+  "country": "BR",
+  "category": "beach",
+  "area": "Balneário Camboriú",
+  "hand": 1
+ },
+ "vrF9aUslyFo": {
+  "note": "Balneário Camboriú: the hill road Estrada da Rainha",
+  "name": "Balneário Camboriú: the hill road Estrada da Rainha",
+  "country": "BR",
+  "category": "traffic",
+  "area": "Balneário Camboriú",
+  "hand": 1
+ },
+ "s10bmXh4TtA": {
+  "note": "Viña del Mar: rooftops down to the sea",
+  "name": "Viña del Mar: rooftops down to the sea",
+  "country": "CL",
+  "category": "city",
+  "area": "Viña del Mar",
+  "hand": 1
+ },
+ "x4nWJFbESLw": {
+  "note": "Bom Jesus do Norte, Brazil: the bridge and the town",
+  "name": "Bom Jesus do Norte, Brazil: the bridge and the town",
+  "country": "BR",
+  "category": "city",
+  "area": "Bom Jesus do Norte",
+  "hand": 1
+ },
+ "dkyI6rPJXXo": {
+  "note": "Santo Antônio de Pádua, Brazil: the main square",
+  "name": "Santo Antônio de Pádua, Brazil: the main square",
+  "country": "BR",
+  "category": "city",
+  "area": "Santo Antônio de Pádua",
+  "hand": 1
+ },
+ "ZXioePuiFIw": {
+  "note": "Bariloche: the lake, the town and the mountain roads",
+  "name": "Bariloche: the lake, the town and the mountain roads",
+  "country": "AR",
+  "category": "city",
+  "area": "Bariloche",
+  "hand": 1
+ },
+ "890WmHX7h6U": {
+  "note": "Pensacola Beach: Santa Rosa Island (east)",
+  "name": "Pensacola Beach: Santa Rosa Island (east)",
+  "country": "US",
+  "state": "Florida",
+  "category": "beach",
+  "area": "Pensacola Beach",
+  "hand": 1
+ },
+ "802ZoL3nrg8": {
+  "note": "Nashville: the west side from a TV tower",
+  "name": "Nashville: the west side from a TV tower",
+  "country": "US",
+  "state": "Tennessee",
+  "category": "city",
+  "area": "Nashville",
+  "hand": 1
+ },
+ "v-t7uryGcgI": {
+  "note": "Fort Myers Beach: where the pier is being rebuilt",
+  "name": "Fort Myers Beach: where the pier is being rebuilt",
+  "country": "US",
+  "state": "Florida",
+  "category": "beach",
+  "area": "Fort Myers Beach",
+  "hand": 1
+ },
+ "HLbtd83VL3U": {
+  "note": "Illinois Railway Museum: the view from the tower",
+  "name": "Illinois Railway Museum: the view from the tower",
+  "country": "US",
+  "state": "Illinois",
+  "category": "transport",
+  "area": "Union",
+  "hand": 1
+ },
+ "n3sNEqI4FvQ": {
+  "note": "Illinois Railway Museum: Car Line Junction",
+  "name": "Illinois Railway Museum: Car Line Junction",
+  "country": "US",
+  "state": "Illinois",
+  "category": "transport",
+  "area": "Union",
+  "hand": 1
+ },
+ "1bydhcrDaoM": {
+  "note": "Kent, Ohio: the lake at the Lake House Kitchen",
+  "name": "Kent, Ohio: the lake at the Lake House Kitchen",
+  "country": "US",
+  "state": "Ohio",
+  "category": "nature",
+  "area": "Kent",
+  "hand": 1
+ },
+ "u5dt2mHDuxQ": {
+  "note": "St. Paul, Minnesota: freight trains at the yard",
+  "name": "St. Paul, Minnesota: freight trains at the yard",
+  "country": "US",
+  "state": "Minnesota",
+  "category": "transport",
+  "area": "St. Paul",
+  "hand": 1
+ },
+ "kmkH60um3YM": {
+  "note": "Irwin, Idaho: the South Fork of the Snake River",
+  "name": "Irwin, Idaho: the South Fork of the Snake River",
+  "country": "US",
+  "state": "Idaho",
+  "category": "nature",
+  "area": "Irwin",
+  "hand": 1
+ },
+ "IlFpEw6xwag": {
+  "note": "Alpine, Wyoming: the town in its wide valley",
+  "name": "Alpine, Wyoming: the town in its wide valley",
+  "country": "US",
+  "state": "Wyoming",
+  "category": "city",
+  "area": "Alpine",
+  "hand": 1
+ },
+ "0oBe5v9g2ok": {
+  "note": "Grand Teton National Park: the view from Dornan's",
+  "name": "Grand Teton National Park: the view from Dornan's",
+  "country": "US",
+  "state": "Wyoming",
+  "category": "nature",
+  "area": "Moose",
+  "hand": 1
+ },
+ "1x3-yuBWVv4": {
+  "note": "Thermopolis, Wyoming: the path by the cooling ponds",
+  "name": "Thermopolis, Wyoming: the path by the cooling ponds",
+  "country": "US",
+  "state": "Wyoming",
+  "category": "nature",
+  "area": "Thermopolis",
+  "hand": 1
+ },
+ "lrkKxtHV70E": {
+  "note": "Thermopolis, Wyoming: the hot springs' lower terrace",
+  "name": "Thermopolis, Wyoming: the hot springs' lower terrace",
+  "country": "US",
+  "state": "Wyoming",
+  "category": "nature",
+  "area": "Thermopolis",
+  "hand": 1
+ },
+ "p22vtnqPfa8": {
+  "note": "Gillette, Wyoming: the town on the open plains",
+  "name": "Gillette, Wyoming: the town on the open plains",
+  "country": "US",
+  "state": "Wyoming",
+  "category": "weather",
+  "area": "Gillette",
+  "hand": 1
+ },
+ "iqMYy_bkuhI": {
+  "note": "Sheridan, Wyoming: the town and the mountains",
+  "name": "Sheridan, Wyoming: the town and the mountains",
+  "country": "US",
+  "state": "Wyoming",
+  "category": "mountain",
+  "area": "Sheridan",
+  "hand": 1
+ },
+ "aPI6MqPSoD0": {
+  "note": "Rockerville, South Dakota: the road to the Black Hills",
+  "name": "Rockerville, South Dakota: the road to the Black Hills",
+  "country": "US",
+  "state": "South Dakota",
+  "category": "nature",
+  "area": "Rockerville",
+  "hand": 1
+ },
+ "ELdPHcv-2vI": {
+  "note": "Mammoth Lakes: Woolly's snow tubing hill",
+  "name": "Mammoth Lakes: Woolly's snow tubing hill",
+  "country": "US",
+  "state": "California",
+  "category": "ski",
+  "area": "Mammoth Lakes",
+  "hand": 1
+ },
+ "BH-9QONvk1A": {
+  "note": "Mammoth Mountain: skiers at Eagle Lodge",
+  "name": "Mammoth Mountain: skiers at Eagle Lodge",
+  "country": "US",
+  "state": "California",
+  "category": "ski",
+  "area": "Mammoth Lakes",
+  "hand": 1
+ },
+ "HfX4H3MSwXs": {
+  "note": "Winter Park Resort: high up at Lunch Rock",
+  "name": "Winter Park Resort: high up at Lunch Rock",
+  "country": "US",
+  "state": "Colorado",
+  "category": "ski",
+  "area": "Winter Park",
+  "hand": 1
+ },
+ "Zf21nwFUyUs": {
+  "note": "Steamboat: the chairlift at Four Points",
+  "name": "Steamboat: the chairlift at Four Points",
+  "country": "US",
+  "state": "Colorado",
+  "category": "ski",
+  "area": "Steamboat Springs",
+  "hand": 1
+ },
+ "Zv8HYwaXjBg": {
+  "note": "Brighton, Utah: the top of the Crest lift",
+  "name": "Brighton, Utah: the top of the Crest lift",
+  "country": "US",
+  "state": "Utah",
+  "category": "ski",
+  "area": "Brighton",
+  "hand": 1
+ },
+ "C1uivrcaOG8": {
+  "note": "Park Rapids, Minnesota: Main Street, looking south",
+  "name": "Park Rapids, Minnesota: Main Street, looking south",
+  "country": "US",
+  "state": "Minnesota",
+  "category": "city",
+  "area": "Park Rapids",
+  "hand": 1
+ },
+ "WmCvQQ2eZxg": {
+  "note": "Bear Mountain, Big Bear: the top of Bear Peak",
+  "name": "Bear Mountain, Big Bear: the top of Bear Peak",
+  "country": "US",
+  "state": "California",
+  "category": "ski",
+  "area": "Big Bear Lake",
+  "hand": 1
+ },
+ "qPqufIWZAd4": {
+  "note": "Snow Valley, California: the view from Slide Peak",
+  "name": "Snow Valley, California: the view from Slide Peak",
+  "country": "US",
+  "state": "California",
+  "category": "ski",
+  "area": "Running Springs",
+  "hand": 1
+ },
+ "ObYKq2Ckbqo": {
+  "note": "Port Angeles, Washington: the small airport",
+  "name": "Port Angeles, Washington: the small airport",
+  "country": "US",
+  "state": "Washington",
+  "category": "transport",
+  "area": "Port Angeles",
+  "hand": 1
+ },
+ "1-FFKHkaYJE": {
+  "note": "Sierra-at-Tahoe: the busy plaza",
+  "name": "Sierra-at-Tahoe: the busy plaza",
+  "country": "US",
+  "state": "California",
+  "category": "ski",
+  "area": "Sierra-at-Tahoe",
+  "hand": 1
+ },
+ "0shWeR7Fvpg": {
+  "note": "Deer Valley: the slopes from Keetley Point",
+  "name": "Deer Valley: the slopes from Keetley Point",
+  "country": "US",
+  "state": "Utah",
+  "category": "ski",
+  "area": "Park City",
+  "hand": 1
+ },
+ "iJ4B0i0tkc0": {
+  "note": "Palisades Tahoe: the terrace at Alpine Lodge",
+  "name": "Palisades Tahoe: the terrace at Alpine Lodge",
+  "country": "US",
+  "state": "California",
+  "category": "ski",
+  "area": "Lake Tahoe",
+  "hand": 1
+ },
+ "QNhljtGY6vs": {
+  "note": "Palisades Tahoe: skiers resting at the Alpine Chalet",
+  "name": "Palisades Tahoe: skiers resting at the Alpine Chalet",
+  "country": "US",
+  "state": "California",
+  "category": "ski",
+  "area": "Lake Tahoe",
+  "hand": 1
+ },
+ "TERghSgEi_o": {
+  "note": "Mission Ridge, Washington: the Mimi ski run",
+  "name": "Mission Ridge, Washington: the Mimi ski run",
+  "country": "US",
+  "state": "Washington",
+  "category": "ski",
+  "area": "Mission Ridge",
+  "hand": 1
+ },
+ "Tbt6_787CB8": {
+  "note": "Tofino: the wide sands of Cox Bay",
+  "name": "Tofino: the wide sands of Cox Bay",
+  "country": "CA",
+  "category": "beach",
+  "area": "Tofino",
+  "hand": 1
+ },
+ "sRPP5b3J_VY": {
+  "note": "Newport, Oregon: Yaquina Bay and its bridge",
+  "name": "Newport, Oregon: Yaquina Bay and its bridge",
+  "country": "US",
+  "state": "Oregon",
+  "category": "harbour",
+  "area": "Newport",
+  "hand": 1
+ },
+ "X2sB7zlmT5s": {
+  "note": "Ashland, Oregon: the stage in Lithia Park",
+  "name": "Ashland, Oregon: the stage in Lithia Park",
+  "country": "US",
+  "state": "Oregon",
+  "category": "nature",
+  "area": "Ashland",
+  "hand": 1
+ },
+ "cJg57DfzptM": {
+  "note": "Ashland, Oregon: Main Street at the Columbia Hotel",
+  "name": "Ashland, Oregon: Main Street at the Columbia Hotel",
+  "country": "US",
+  "state": "Oregon",
+  "category": "city",
+  "area": "Ashland",
+  "hand": 1
+ },
+ "lOU7-4_0Isw": {
+  "note": "Times Square, New York: 1540 Broadway view",
+  "name": "Times Square, New York: 1540 Broadway view",
+  "country": "US",
+  "state": "New York",
+  "category": "city",
+  "area": "New York",
+  "hand": 1
+ },
+ "xbx61YpBlgc": {
+  "note": "Seattle: Red Square at the University of Washington",
+  "name": "Seattle: Red Square at the University of Washington",
+  "country": "US",
+  "state": "Washington",
+  "category": "city",
+  "area": "Seattle",
+  "hand": 1
+ },
+ "UJ_xlqKDXOA": {
+  "note": "Bridgeport, Alabama: trains at the depot museum",
+  "name": "Bridgeport, Alabama: trains at the depot museum",
+  "country": "US",
+  "state": "Alabama",
+  "category": "transport",
+  "area": "Bridgeport",
+  "hand": 1
+ },
+ "pMt97RnUwug": {
+  "note": "Ixtapa: the beach from a seafront hotel",
+  "name": "Ixtapa: the beach from a seafront hotel",
+  "country": "MX",
+  "category": "beach",
+  "area": "Ixtapa",
+  "hand": 1
+ },
+ "kqgWOPB3E2k": {
+  "note": "Fernie: Cedar Bowl from the top of the lift",
+  "name": "Fernie: Cedar Bowl from the top of the lift",
+  "country": "CA",
+  "category": "ski",
+  "area": "Fernie, British Columbia",
+  "hand": 1
+ },
+ "0ADwbNaaQIA": {
+  "note": "Fernie: the Lizard run between the trees",
+  "name": "Fernie: the Lizard run between the trees",
+  "country": "CA",
+  "category": "ski",
+  "area": "Fernie, British Columbia",
+  "hand": 1
+ },
+ "DMo1658Z2V4": {
+  "note": "Parry Sound, Ontario: the bandstand in the town centre",
+  "name": "Parry Sound, Ontario: the bandstand in the town centre",
+  "country": "CA",
+  "category": "city",
+  "area": "Parry Sound, Ontario",
+  "hand": 1
+ },
+ "ygedW8Q-pOc": {
+  "note": "Ottawa: the skyline on the horizon",
+  "name": "Ottawa: the skyline on the horizon",
+  "country": "CA",
+  "category": "city",
+  "area": "Ottawa, Ontario",
+  "hand": 1
+ },
+ "0_Q0YJOaiu8": {
+  "note": "Montréal: the university falcons' roof, camera 3",
+  "name": "Montréal: the university falcons' roof, camera 3",
+  "country": "CA",
+  "category": "wildlife",
+  "area": "Montreal",
+  "hand": 1
+ },
+ "ziG9Ky_5B3g": {
+  "note": "Montréal: the university falcons' nest box, camera 1",
+  "name": "Montréal: the university falcons' nest box, camera 1",
+  "country": "CA",
+  "category": "wildlife",
+  "area": "Montreal",
+  "hand": 1
+ },
+ "j_rQ1Wky7l0": {
+  "note": "Big Sur: California condors at the release pen",
+  "name": "Big Sur: California condors at the release pen",
+  "country": "US",
+  "state": "California",
+  "category": "wildlife",
+  "area": "Big Sur",
+  "hand": 1
+ },
+ "pkOthyOKhXc": {
+  "note": "Big Sur: the condor nest in a hollow tree",
+  "name": "Big Sur: the condor nest in a hollow tree",
+  "country": "US",
+  "state": "California",
+  "category": "wildlife",
+  "area": "Big Sur",
+  "hand": 1
+ },
+ "5vvWqjygRtI": {
+  "note": "Turpentine Creek, Arkansas: Dutchess the tiger",
+  "name": "Turpentine Creek, Arkansas: Dutchess the tiger",
+  "country": "US",
+  "state": "Arkansas",
+  "category": "wildlife",
+  "area": "Eureka Springs",
+  "hand": 1
+ },
+ "5KjEXLo4qS0": {
+  "note": "Little Miami Conservancy, Ohio: bald eagles, camera 4",
+  "name": "Little Miami Conservancy, Ohio: bald eagles, camera 4",
+  "country": "US",
+  "state": "Ohio",
+  "category": "wildlife",
+  "area": "Little Miami River",
+  "hand": 1
+ },
+ "FwmMIzEoU-o": {
+  "note": "Outer Banks: bird feeders by the osprey nest",
+  "name": "Outer Banks: bird feeders by the osprey nest",
+  "country": "US",
+  "state": "North Carolina",
+  "category": "wildlife",
+  "area": "Outer Banks",
+  "hand": 1
+ },
+ "fRZfmrpAAM0": {
+  "note": "Castle Rock, Wisconsin: the falcon lookout",
+  "name": "Castle Rock, Wisconsin: the falcon lookout",
+  "country": "US",
+  "state": "Wisconsin",
+  "category": "wildlife",
+  "area": "Bluff Siding",
+  "hand": 1
+ },
+ "E5T2eHM8tcI": {
+  "note": "Catalina Island: the Two Harbors bald eagle nest",
+  "name": "Catalina Island: the Two Harbors bald eagle nest",
+  "country": "US",
+  "state": "California",
+  "category": "wildlife",
+  "area": "Catalina Island",
+  "hand": 1
+ },
+ "CYcOoLIU8wA": {
+  "note": "Mission: Wolf, Colorado: the wolves at Zeab's Den",
+  "name": "Mission: Wolf, Colorado: the wolves at Zeab's Den",
+  "country": "US",
+  "state": "Colorado",
+  "category": "wildlife",
+  "area": "Westcliffe",
+  "hand": 1
+ },
+ "cPuBcCOvB1g": {
+  "note": "Ford City, Pennsylvania: bird feeders at Crooked Creek",
+  "name": "Ford City, Pennsylvania: bird feeders at Crooked Creek",
+  "country": "US",
+  "state": "Pennsylvania",
+  "category": "wildlife",
+  "area": "Ford City",
+  "hand": 1
+ },
+ "7N_KlxHzrkg": {
+  "note": "Raglan: the waves at Manu Bay",
+  "name": "Raglan: the waves at Manu Bay",
+  "country": "NZ",
+  "category": "surf",
+  "area": "Raglan",
+  "hand": 1
+ },
+ "gfJ4wIhnULQ": {
+  "note": "Nelson Tasman, New Zealand: the inlet and the hills",
+  "name": "Nelson Tasman, New Zealand: the inlet and the hills",
+  "country": "NZ",
+  "category": "nature",
+  "area": "Tasman",
+  "hand": 1
+ },
+ "gEbrHdFRgpQ": {
+  "note": "Melbourne: a busy crossing under the trees",
+  "name": "Melbourne: a busy crossing under the trees",
+  "country": "AU",
+  "category": "city",
+  "area": "Melbourne",
+  "hand": 1
+ },
+ "VuZaWzhXSAI": {
+  "note": "Orange: the falcons' ledge",
+  "name": "Orange: the falcons' ledge",
+  "country": "AU",
+  "category": "wildlife",
+  "area": "Orange",
+  "hand": 1
+ },
+ "_DUQnPjPC_8": {
+  "note": "Barstow, California: the big BNSF railway yard",
+  "name": "Barstow, California: the big BNSF railway yard",
+  "country": "US",
+  "state": "California",
+  "category": "transport",
+  "area": "Barstow",
+  "hand": 1
+ },
+ "MkE5YevlhO8": {
+  "note": "Parksville, BC: the sea from Tigh-Na-Mara",
+  "name": "Parksville, BC: the sea from Tigh-Na-Mara",
+  "country": "CA",
+  "category": "nature",
+  "area": "Parksville, British Columbia",
+  "hand": 1
+ },
+ "8ft5kUvq27U": {
+  "note": "Birmingham, Alabama: trains by Sloss Furnaces",
+  "name": "Birmingham, Alabama: trains by Sloss Furnaces",
+  "country": "US",
+  "state": "Alabama",
+  "category": "transport",
+  "area": "Birmingham",
+  "hand": 1
+ },
+ "H-_sGi4Sbtk": {
+  "note": "Base at Stratton Mountain Resort",
+  "country": "US",
+  "state": "Vermont",
+  "area": "Stratton"
+ },
+ "9E00W9R_Cnc": {
+  "note": "Summit At Stratton Mountain Resort",
+  "country": "US",
+  "state": "Vermont",
+  "area": "Stratton"
+ },
+ "AhcH03HwuH0": {
+  "note": "Mid Mountain at Stratton Mountain Resort",
+  "country": "US",
+  "state": "Vermont",
+  "area": "Stratton"
  }
 }

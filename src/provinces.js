@@ -2,6 +2,7 @@
 // Comes from research/regions.json { cam id: [province, larger region, country, latitude, longitude] } (Natural Earth's names, made by research/regions-make.mjs).
 const REGION = { IT: 1 };                                             // here the larger region is what people know (Tuscany, not Massa-Carrara)
 const SAY = {                                                          // names Natural Earth writes in another way than visitors would
+  Hordaland: 'Vestland', 'Sogn og Fjordane': 'Vestland', Oppland: 'Innlandet', Hedmark: 'Innlandet', 'Aust-Agder': 'Agder', 'Vest-Agder': 'Agder', 'Sør-Trøndelag': 'Trøndelag', 'Nord-Trøndelag': 'Trøndelag',   // Norway joined these counties in 2018 and 2020
   Lombardia: 'Lombardy', Piemonte: 'Piedmont', Toscana: 'Tuscany', Sardegna: 'Sardinia', 'Trentino-Alto Adige': 'South Tyrol and Trentino', "Valle d'Aosta": 'Aosta Valley', Lazio: 'Lazio',
   'Corse-du-Sud': 'Corsica', 'Haute-Corse': 'Corsica', Highland: 'Scottish Highlands', 'Shetland Islands': 'Shetland', Halton: 'Cheshire', 'Las Palmas': 'Canary Islands', 'Santa Cruz de Tenerife': 'Canary Islands',
   'South Bohemian': 'South Bohemia', 'South Moravian': 'South Moravia', 'Central Bohemian': 'Central Bohemia', 'Moravian-Silesian': 'Moravia-Silesia', 'Plzeň-': 'Plzeň Region',

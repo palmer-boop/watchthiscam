@@ -82,7 +82,9 @@ function fmtTime(d){
 function localYMD(d){
  if(tz){try{var p=new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d),o={};p.forEach(function(x){o[x.type]=+x.value;});return [o.year,o.month,o.day];}catch(e){}}
  var t=new Date(d.getTime()+Math.round((ln||0)/15)*3600000);return [t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()];}
-function localHour(d){return ((d.getUTCHours()+d.getUTCMinutes()/60+(CAM.off||0))%24+24)%24;}
+function localHour(d){
+ if(tz){try{var o={};new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'numeric',minute:'numeric',hour12:false}).formatToParts(d).forEach(function(x){o[x.type]=+x.value;});if(o.hour>=0)return o.hour%24+(o.minute||0)/60;}catch(e){}}
+ return ((d.getUTCHours()+d.getUTCMinutes()/60+(CAM.off||0))%24+24)%24;}
 // Sunrise/sunset for the camera's own calendar day (the standard sunrise equation; good to a minute or two).
 function sunTimes(){
  if(la==null||ln==null)return null;

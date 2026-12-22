@@ -207,7 +207,8 @@ const slugify = s => String(s).toLowerCase().replace(/&/g, ' and ').replace(/[^a
 function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
 // research/enrich-geo.js output: exact coords + IANA time zone (+ US state) for direct-feed cams.
 const GEOX = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'geo.json'))); } catch (e) { return {}; } })();
-for (const c of cams) { const g = c.imageUrl && GEOX[c.imageUrl]; if (g && !/cruise ship, view from on board|bridge cam$/i.test(c.name)) {   /* a ship has no fixed spot */ if (c.lat == null || c.lon == null) { c.lat = g.lat; c.lon = g.lon; } c.tz = g.tz; if (g.st) c.state = g.st; } }
+const BYHAND = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'fixes.json'))); } catch (e) { return {}; } })();   // corrections by hand win: a cam on a river bank may lie in the state across the water
+for (const c of cams) { const g = c.imageUrl && GEOX[c.imageUrl]; if (g && !/cruise ship, view from on board|bridge cam$/i.test(c.name)) {   /* a ship has no fixed spot */ if (c.lat == null || c.lon == null) { c.lat = g.lat; c.lon = g.lon; } c.tz = g.tz; if (g.st && !(BYHAND[c.id] || {}).state) c.state = g.st; } }
 // research/places.json: where a cam is when its operator gives no position, looked up from its name: [latitude, longitude, town, time zone, US state].
 // It is the town or the named beach or square, not the camera itself, so these pins count as "town level" everywhere.
 const PLACED = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'places.json'))); } catch (e) { return {}; } })();
@@ -231,12 +232,12 @@ const CITIES = [
   ['Berlin','DE',['berlin'],52.52,13.4,'Europe/Berlin'],['Munich','DE',['munich','munchen','münchen'],48.14,11.58,'Europe/Berlin'],['Zurich','CH',['zurich'],47.38,8.54,'Europe/Zurich'],['Geneva','CH',['geneva'],46.2,6.14,'Europe/Zurich'],
   ['Zermatt','CH',['zermatt','matterhorn'],46.02,7.75,'Europe/Zurich'],['Athens','GR',['athens'],37.98,23.73,'Europe/Athens'],['Istanbul','TR',['istanbul'],41.01,28.98,'Europe/Istanbul'],['Dubai','AE',['dubai'],25.2,55.27,'Asia/Dubai'],
   ['Singapore','SG',['singapore'],1.35,103.82,'Asia/Singapore'],['Hong Kong','HK',['hong kong'],22.32,114.17,'Asia/Hong_Kong'],['Bangkok','TH',['bangkok'],13.76,100.5,'Asia/Bangkok'],['Seoul','KR',['seoul'],37.57,126.98,'Asia/Seoul'],
-  ['Taipei','TW',['taipei'],25.03,121.57,'Asia/Taipei'],['Reykjavik','IS',['reykjavik'],64.15,-21.94,'Atlantic/Reykjavik'],['Rio de Janeiro','BR',['rio de janeiro'],-22.91,-43.17,'America/Sao_Paulo'],['Cape Town','ZA',['cape town','table mountain','bloubergstrand'],-33.92,18.42,'Africa/Johannesburg'],
+  ['Taipei','TW',['taipei'],25.03,121.57,'Asia/Taipei'],['New Taipei','TW',['new taipei','jiufen','tamsui','wulai','xinbei'],25.01,121.46,'Asia/Taipei','',1],['Reykjavik','IS',['reykjavik'],64.15,-21.94,'Atlantic/Reykjavik'],['Rio de Janeiro','BR',['rio de janeiro'],-22.91,-43.17,'America/Sao_Paulo'],['Cape Town','ZA',['cape town','table mountain','bloubergstrand'],-33.92,18.42,'Africa/Johannesburg'],
   ['Auckland','NZ',['auckland'],-36.85,174.76,'Pacific/Auckland'],['Queenstown','NZ',['queenstown'],-45.03,168.66,'Pacific/Auckland'],['Toronto','CA',['toronto'],43.65,-79.38,'America/Toronto'],['Vancouver','CA',['vancouver'],49.28,-123.12,'America/Vancouver'],
   ['Edinburgh','GB',['edinburgh'],55.95,-3.19,'Europe/London'],['Nazare','PT',['nazare','nazaré','nazar'],39.6,-9.07,'Europe/Lisbon'],['Madeira','PT',['madeira','funchal','machico'],32.65,-16.91,'Atlantic/Madeira'],['Tenerife','ES',['tenerife'],28.29,-16.63,'Atlantic/Canary'],
   ['Corfu','GR',['corfu'],39.62,19.92,'Europe/Athens'],['Santorini','GR',['santorini'],36.39,25.46,'Europe/Athens'],['Jackson Hole','US',['jackson hole'],43.48,-110.76,'America/Denver','Wyoming'],['Niagara Falls','CA',['niagara'],43.09,-79.07,'America/Toronto'],
   ['Zakopane','PL',['zakopane','kuznice','kasprowy'],49.3,19.95,'Europe/Warsaw'],['Palma de Mallorca','ES',['palma de mallorca'],39.57,2.65,'Europe/Madrid'],['Rhodes','GR',['rhodes','lindos'],36.43,28.22,'Europe/Athens'],
-  ['Constanta','RO',['constanta','constanța'],44.18,28.63,'Europe/Bucharest'],['Tromso','NO',['tromso','tromsø','troms'],69.65,18.96,'Europe/Oslo'],
+  ['Constanța','RO',['constanta','constanța'],44.18,28.63,'Europe/Bucharest'],['Tromsø','NO',['tromso','tromsø','troms'],69.65,18.96,'Europe/Oslo'],
   ['Riga','LV',['riga'],56.95,24.11,'Europe/Riga'],['Warsaw','PL',['warsaw','warszaw'],52.23,21.01,'Europe/Warsaw'],['Tallinn','EE',['tallinn'],59.44,24.75,'Europe/Tallinn'],
   // 13 Dec 2026: US beach towns + cities that competitor sites have pages for (gap list)
   ['Atlantic City','US',['atlantic city'],39.36,-74.42,'America/New_York','New Jersey'],['Ocean City, NJ','US',['ocean city, nj','ocean city fishing club'],39.28,-74.57,'America/New_York','New Jersey'],
@@ -249,7 +250,7 @@ const CITIES = [
   ['Navarre Beach','US',['navarre'],30.38,-86.86,'America/Chicago','Florida'],['Pensacola Beach','US',['pensacola'],30.33,-87.14,'America/Chicago','Florida'],
   ['Destin-Fort Walton Beach','US',['destin','fort walton','okaloosa'],30.39,-86.50,'America/Chicago','Florida'],['Panama City Beach','US',['panama city'],30.18,-85.80,'America/Chicago','Florida'],
   ['Daytona Beach','US',['daytona','ormond beach','ponce inlet'],29.21,-81.02,'America/New_York','Florida'],['St. Augustine','US',['st. augustine','st augustine','saint augustine'],29.90,-81.31,'America/New_York','Florida'],
-  ['Cape Canaveral','US',['cape canaveral','kennedy space center','space coast'],28.47,-80.58,'America/New_York','Florida'],['Fort Myers Beach','US',['fort myers'],26.45,-81.95,'America/New_York','Florida'],
+  ['Cape Canaveral','US',['cape canaveral','kennedy space center','space coast'],28.47,-80.58,'America/New_York','Florida'],['Fort Myers Beach','US',['fort myers beach'],26.45,-81.95,'America/New_York','Florida'],
   ['Sanibel Island','US',['sanibel'],26.45,-82.10,'America/New_York','Florida'],['Anna Maria Island','US',['anna maria'],27.53,-82.73,'America/New_York','Florida'],
   ['Orange Beach','US',['orange beach','gulf shores'],30.29,-87.57,'America/Chicago','Alabama'],['Mobile Bay','US',['mobile bay','mobile, al','uss alabama'],30.69,-88.04,'America/Chicago','Alabama'],
   ['Galveston','US',['galveston'],29.30,-94.80,'America/Chicago','Texas'],['South Padre Island','US',['south padre'],26.11,-97.17,'America/Chicago','Texas'],
@@ -392,11 +393,15 @@ const CITIES = [
   ['Patagonia','AR|CL',['patagonia','el chaltén','ushuaia','bariloche','cerro catedral','isla tova','isla tovita','puerto madryn','calafate','perito moreno','torres del paine','puerto williams','punta arenas','puerto natales','chubut','fitz roy','villa la angostura','san martín de los andes',"villa o'higgins",'alto palena'],-46,-69.5,'America/Argentina/Buenos_Aires','',1],
   ['Jamaica','CB',['jamaica','montego bay','negril','ocho rios'],18.11,-77.3,'America/Jamaica','',2],['Santiago','CL',['santiago'],-33.45,-70.66,'America/Santiago'],
   ['Florianópolis','BR',['florianópolis','florianopolis'],-27.6,-48.5,'America/Sao_Paulo'],['Querétaro','MX',['querétaro','queretaro'],20.59,-100.39,'America/Mexico_City','',2],
+  // 22 Dec 2026, last round of the evening: places the newest finds brought to five good cams
+  ['Taitung','TW',['taitung'],22.76,121.14,'Asia/Taipei','',1],['Ubatuba','BR',['ubatuba'],-23.44,-45.07,'America/Sao_Paulo'],['Savonlinna','FI',['savonlinna'],61.87,28.88,'Europe/Helsinki'],
+  ['Schweitzer','US',['schweitzer','sandpoint'],48.37,-116.62,'America/Los_Angeles','Idaho',2],['Stratton Mountain','US',['stratton'],43.11,-72.91,'America/New_York','Vermont',2],['Nuuk','GL',['nuuk'],64.18,-51.72,'America/Nuuk'],
+  ['Kruger and Sabi Sand','ZA',['kruger','sabi sand','sabi sands','klaserie','olifants river'],-24.6,31.4,'Africa/Johannesburg','',2],['Hakone','JP',['hakone'],35.23,139.02,'Asia/Tokyo'],
 ];
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityDefs = CITIES.map(([name, ccs, terms, lat, lon, tz, st, region]) => ({ name, cc: ccs.split('|')[0], ccs: ccs.split('|'), lat, lon, tz, st, region: region || 0, slug: slugify(plainName(name)), re: new RegExp('(?<![\\p{L}\\p{N}_])(' + terms.map(reEsc).join('|') + ')(?![\\p{L}\\p{N}_])', 'iu') }));
 // Names that contain a city word but are somewhere else (unless the camera's own position says it is right there after all) (Porto Moniz is Madeira, Piazza Venezia is Rome).
-const CITY_NOT = { miami: /little miami/i, 'grand-canyon': /snowbowl/i, split: /unije/i, chattanooga: /nashville to chattanooga/i, tokyo: /kiso observatory/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia|venezia giulia/i, yellowstone: /old faithful inn|miles city/i, dolomites: /sompdogna|sella nevea|friuli|monte cavallo/i, 'santos-and-guaruja': /santos.dumont/i, 'valparaiso-and-vina-del-mar': /san antonio/i, 'long-beach': /new york|washington|mississippi|island|carolina|\bN\.?Y\b|\bWA\b/i, vigo: /cangas de/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning/i };
+const CITY_NOT = { miami: /little miami/i, 'mount-fuji': /hakone/i, taipei: /new taipei|jiufen|tamsui|wulai/i, 'new-taipei': /taoyuan/i, munich: /f[uü]rstenfeld/i, 'morskie-oko': /przedni staw/i, honolulu: /wahiawa/i, vancouver: /vancouver island/i, madrid: /sierra de madrid/i, nashville: /nashville to chattanooga/i, 'grand-canyon': /snowbowl/i, split: /unije/i, chattanooga: /nashville to chattanooga/i, tokyo: /kiso observatory/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia|venezia giulia/i, yellowstone: /old faithful inn|miles city/i, dolomites: /sompdogna|sella nevea|friuli|monte cavallo/i, 'santos-and-guaruja': /santos.dumont/i, 'valparaiso-and-vina-del-mar': /san antonio/i, 'long-beach': /new york|washington|mississippi|island|carolina|\bN\.?Y\b|\bWA\b/i, vigo: /cangas de/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning/i };
 // "Ithaca, New York: the hawks" means the state, not the city, unless the place named is a part of the city.
 const nyState = x => { const m = /^([^:]+), New York\b(?! City)/.exec(x) || /^([^:]+), N\.?Y\.?\b/.exec(x); return !!m && !/times square|brooklyn|manhattan|queens|bronx|staten|harlem|central park|coney|broadway|sixth avenue|fifth avenue|long island city|rockaway|nyc|new york/i.test(m[1]); };
 // A cam belongs to a town when its title, its name here or its area says so (and, in the USA, its state agrees).
@@ -444,8 +449,9 @@ function placeOf(c, d) {
   // In Canada people say the province, as they say the state in the USA: "Banff, Alberta, Canada".
   const from = c.country === 'CA' && c.loc !== 'country' && PROVS[c.id] ? OVER[PROVS[c.id][0]] || PROVS[c.id][0] : '';
   let prov = CANADA.test(from) ? from : ''; if (prov) { own = own.replace('Montréal', 'Montreal'); own = own.replace(/, (AB|BC|MB|NB|NL|NS|ON|PE|QC|SK|YT)\b/, ''); if (own.split(', ').some(x => CANADA.test(x))) prov = ''; }
+  if (c.country === 'US' && c.state) own = own.replace(/, [A-Z]{2}(?=$|, )/, '');                                             // "Portsmouth, NH" is the page's name; the state follows in full
   const bits = [...new Set([own, c.state, prov, c.countryLabel].filter(Boolean).join(', ').split(', '))];
-  return bits.filter((x, i) => !(i && i === bits.length - 1 && bits[i - 1].endsWith(' ' + x))).join(', ');   // "North Iceland" says the country already
+  return bits.filter((x, i) => !(i && bits[i - 1].endsWith(' ' + x) && (i === bits.length - 1 || x === c.state))).join(', ');   // "North Iceland" says the country already, "Central Florida" the state
 }
 for (const c of cams) {
   const d = c.city = cityOf(c);
@@ -508,9 +514,10 @@ const THEME_TAG = { 'river-cams': 'river', 'ocean-buoys': 'buoy', 'observatories
 for (const c of cams) c.themes = THEMES.filter(t => (THEME_TAG[t.slug] && (c.tags || []).includes(THEME_TAG[t.slug])) || ((t.re.test(c.was) || t.re.test(c.name || '')) && !(c.category === 'traffic' && NOT_FOR_ROADS.has(t.slug))) || (t.slug === 'national-parks' && /nps\.gov/.test(c.imageUrl || ''))).map(t => t.slug);
 // A word in a name is not always the thing itself: Lourdes is a sanctuary but no zoo, Ponte di Legno is a village, Goat's Eye is a ski lift. Found by reading every theme page on 22 December 2026.
 const THEME_NOT = {
-  'airports': /Ferris wheel/, 'birds': /bee nest|Crow.s Nest|Heron Point/i, 'bridges': /Ponte di Legno|Ponte de Sor|Brückenau|Twin Bridges|Spences Bridge|near Fishing Bridge|Southwark Bridge Road|beach and pier/i,
-  'castles': /Castle Peak|Castle Beach|^Lenk:|^Krk:/, 'cat-cams': /Cat Tien|Cat Eye/, 'churches': /nest box|falcon nest/i, 'dog-cams': /Dog Canyon|prairie dog/i, 'farm-cams': /Goat.s Eye|Sheep Rock|Cow Canyon/,
-  'glaciers': /Glacier (NP|National Park|Bay|Basin)|West Glacier/, 'indoors': /the road outside/, 'lakes-and-rivers': /^Nashville: the saloons|trains at|Santo Stefano church|River City|fish tank|Duffey Lake Road|Diamond Lake junction/, 'lighthouses': /Kalapaki Beach/, 'mountain-huts': /wildlife refuge/i,
+  'osprey-cams': /Osprey Meadows/, 'eagle-cams': /eagle-owl|eagle owl/i,
+  'airports': /Ferris wheel/, 'birds': /Osprey Meadows|bee nest|Crow.s Nest|Heron Point/i, 'bridges': /Ponte di Legno|Ponte de Sor|Brückenau|Twin Bridges|Spences Bridge|near Fishing Bridge|Southwark Bridge Road|beach and pier/i,
+  'castles': /Corfe Castle [Ss]tation|Castle Peak|Castle Beach|^Lenk:|^Krk:/, 'cat-cams': /Cat Tien|Cat Eye|cat screen/i, 'churches': /nest box|falcon nest/i, 'dog-cams': /Dog Canyon|prairie dog/i, 'farm-cams': /Goat.s Eye|Sheep Rock|Cow Canyon/,
+  'glaciers': /Glacier (NP|National Park|Bay|Basin)|West Glacier/, 'indoors': /the road outside/, 'lakes-and-rivers': /Snake River Brewing|Mad River Glen|Insel Hiddensee|Hiddensee island|^Nashville: the saloons|trains at|Santo Stefano church|River City|fish tank|Duffey Lake Road|Diamond Lake junction/, 'lighthouses': /Kalapaki Beach/, 'mountain-huts': /wildlife refuge/i,
   'national-parks': /Grand Canyon Express|Charlestown|^Boston|Rendezvous Ski|Miles City/, 'observatories': /underwater|bird observatory/i, 'ports-and-ships': /^Bar Harbor|Bay Harbor|Blue Harbor Resort|Porto de Galinhas|underwater|osprey nest|Harwich Port|Sag Harbor$|^Sag Harbor|City Airport|^Albissola|Key West: Schooner Wharf Bar|golf course|Harbor Freeway|Harbor Boulevard|Harbour Motorway|Upper Harbour Bridge|Highway \d|^Ferry Lane|open Baltic|on the Seine|on the Danube|canal beside|Via Marina|Monfalcone beach|^Port Ainé|Lees Ferry|^Port Orford|airfield|Port Jervis/i,
   'railways': /near a railway overpass|^Romanshorn/, 'squares-and-markets': /Market Street Bridge|Boardwalk Plaza|plaza and the slopes/, 'underwater': /above (the )?water|Sharky|Reef Resorts|REEF Surf|Green Reef|Shark River|Aquarium Resort|the beach (by|at)|Bay from the aquarium|Spring Bayou|African penguins|and open sea/i,
   'universities': /Lourdes Hill|hospital|airport|nest|construction site/i, 'waterfalls': /Little Falls|Wasserfallboden|Turners Falls|Red Lake Falls|Franklin Falls|Ribbon Falls|Cooks Falls/,
@@ -890,7 +897,7 @@ function hubTrip(name, key, where, at) {
 const tripKeys = c => [c.city && 'city:' + c.city.slug, c.state && 'state:' + slugify(c.state), c.country && 'country:' + c.country].filter(Boolean);
 const tripName = c => (c.city && c.city.name) || c.state || c.countryLabel || '';
 // Thrills: the dramatic ones.
-const THRILL = /volcano|nazar|aurora|fuji|matterhorn|jungfrau|times square|vegas|bourbon|nightlife|night|safari|africa|lion|storm|hurricane|falls|piccadilly|rocket|shibuya|big ?wave|pipeline|banzai/i;
+const THRILL = /\bvolcano|\bnazar|\baurora\b|\b(?:mount|mt\.?) fuji\b|\bmatterhorn\b(?! over)|\bjungfrau|\btimes square\b|\blas vegas\b(?!,? new mexico)|\bbourbon\b|\bnightlife\b|\bsafari\b|\bwaterhole\b|\blions?\b(?!s? (?:gate|head|chair)| helicop)|\bstorm\b|\bwaterfalls?\b|\b(?:niagara|horseshoe|victoria|iguazu|yosemite|snoqualmie|multnomah) falls\b|\bpiccadilly\b|\brockets?\b|\bstarship\b|\bshibuya\b|\bbig ?waves?\b|\bpipeline\b|\bbanzai\b/i;
 // "Closer to home" on the home page: the best cams of every time zone, in /near/<zone>.json. The visitor's own clock says which one to fetch, so nobody is asked where they are.
 const NEAR = {};
 for (const c of ORDER) if (c.tz && awake(c) && showable(c) && !isFW(c) && !c.strip && !c.tour && !['traffic', 'other', 'space'].includes(c.category) && (LOOKS[c.id] || 3) >= 3 && c.loc !== 'country' && c.mla != null) (NEAR[c.tz] = NEAR[c.tz] || []).push(c);
@@ -1285,10 +1292,11 @@ cams.forEach((c, i) => {
   const ld = camJsonLd(c).concat([{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }]);
   const hasNow = c.loc === 'exact' || c.loc === 'city';
   const D = { id: c.id, n: c.name }; if (c.mla != null && c.loc !== 'country') { D.la = c.mla; D.ln = c.mln; D.loc = c.loc; } if (c.tz) D.tz = c.tz;
-  const cityLink = c.city && hubCitySet.has(c.city) ? `<a href="/city/${c.city.slug}.html">${esc(c.city.name)}</a>` : c.area ? esc(c.area.split(', ').filter((x, i) => !i || (x !== c.countryLabel && x !== c.state)).join(', ')) : '';
+  const cityLink = c.city && hubCitySet.has(c.city) ? `<a href="/city/${c.city.slug}.html">${esc(c.city.name)}</a>` : c.area ? esc(c.area.split(', ').filter(x => x !== c.countryLabel && x !== c.state && !(c.region && x === c.region.name)).join(', ')) : '';   // no place word twice in the line
   const stateLink = c.state && hubStateSet.has(c.state) && !(c.city && c.city.name === c.state) ? `<a href="/state/${slugify(c.state)}.html">${esc(c.state)}</a>` : '';
   const regionLink = c.region ? `<a href="${c.region.href}">${esc(c.region.name)}</a>` : '';
   const countryLink = (c.country && c.country !== 'XX' && countrySlug[c.country]) ? `<a href="/place/${countrySlug[c.country]}.html">${esc(c.countryLabel)}</a>` : (c.countryLabel ? esc(c.countryLabel) : '');
+  const bare = h => h.replace(/<[^>]+>/g, ''), spots = [cityLink, regionLink, stateLink, countryLink].filter((h, i, l) => h && !l.slice(0, i).some(o => bare(o) === bare(h)));
   const themeLinks = c.themes.filter(t => hubThemeSet.has(t)).map(t => `<a href="/theme/${t}.html">${esc(themeBySlug[t].name)}</a>`);
   const trip = TRIP_CATS.has(c.category) && c.country && c.country !== 'XX' ? tripLinks(tripName(c), tripKeys(c)) : '';
   put(`embed/${c.id}.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1336,7 +1344,7 @@ ${noEmbed(c) ? '' : `<div class="embedbox" id="embedbox" hidden>
 <button class="iconbtn" id="copyembed">Copy code</button>
 </div>`}
 <h1>${esc(seoName(c))}</h1>
-<p class="where">${[cityLink, regionLink, stateLink, countryLink, c.catLabel ? `<a href="/kind/${c.category}.html">${esc(c.catLabel)}</a>` : ''].filter(Boolean).join(' · ')}${hasNow ? '' : '<span id="localtime" class="localtime"></span>'}</p>
+<p class="where">${[...spots, c.catLabel ? `<a href="/kind/${c.category}.html">${esc(c.catLabel)}</a>` : ''].filter(Boolean).join(' · ')}${hasNow ? '' : '<span id="localtime" class="localtime"></span>'}</p>
 <p class="about">${esc(c.blurb)}</p>${NOTES[c.id] ? `\n<p class="about placenote">${esc(NOTES[c.id])}</p>` : ''}${dayAt(c) ? `\n<figure class="byday"${dayAt(c)} hidden><img data-src="${esc(dayPic(c))}" alt="${esc(c.name)} by daylight" width="400" height="224"><figcaption>It is dark there now. ${ownDay(c) ? `This is what it looks like by day: a picture from ${new Date(ownDay(c)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'This is the last picture this camera took by daylight.'}</figcaption></figure>` : ''}
 ${hasNow ? `<div class="nowstrip" id="now">
 <div><span>Local time</span><b id="nowtime">&nbsp;</b></div>
@@ -1357,7 +1365,7 @@ ${faq.map(x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></detai
 <div class="box"><h3>About this cam</h3>
 <dl class="facts">
 <dt>Type</dt><dd><a href="/kind/${c.category}.html">${esc(c.catLabel)}</a></dd>
-${[cityLink, regionLink, stateLink, countryLink].some(Boolean) ? `<dt>Where</dt><dd>${[cityLink, regionLink, stateLink, countryLink].filter(Boolean).join(', ')}</dd>` : ''}
+${spots.length ? `<dt>Where</dt><dd>${spots.join(', ')}</dd>` : ''}
 ${c.loc === 'exact' ? `<dt>Position</dt><dd>${fmtCoord(c.lat, c.lon)}</dd>` : ''}
 ${c.tz ? `<dt>Time zone</dt><dd>${esc(/^Etc\/GMT[+-]\d/.test(c.tz) ? 'UTC' + (c.tz[7] === '+' ? '−' : '+') + c.tz.slice(8) : c.tz.replace(/_/g, ' '))}</dd>` : ''}
 ${themeLinks.length ? `<dt>Also in</dt><dd>${themeLinks.join(', ')}</dd>` : ''}
@@ -1395,7 +1403,7 @@ fs.writeFileSync(path.join(DIST, 'about.html'), head('About | Watch This Cam', '
 <p>This is the 2026 revival, with ${cams.length.toLocaleString('en-US')} cams from ${NCOUNTRY} countries. Every one is a camera that its own operator (a town, a surf club, a harbour, a university, a wildlife charity) chose to put online for everyone. We don't host any video. We point you at it and link back to the source.</p>
 <p>So go on. <a href="/random.html">Hit the button</a> and see where you end up.</p>
 <h2>What you will not find here</h2>
-<p>No private cameras and none that were left open by accident. We also leave out schools, nurseries, playgrounds, pools and changing rooms, and cams whose owners do not want them shown on other sites.</p>
+<p>No private cameras and none that were left open by accident. We also leave out cams in schools, nurseries and changing rooms, cams that look closely at a playground or at people in a pool, and cams whose owners do not want them shown on other sites.</p>
 <h2 id="sources">Where the pictures come from</h2>
 <p>${cams.filter(isYT).length.toLocaleString('en-US')} of the cams are live streams that their owners run on YouTube. The other ${cams.filter(c => !isYT(c)).length.toLocaleString('en-US')} come from the owners' own sites and players: road, weather and river services, national parks, observatories, ski resorts, harbours and hotels. Some also come through windy.com.</p>
 <p>These share their pictures under open terms or let other sites show them. Thank you to all of them:</p>
@@ -2708,7 +2716,7 @@ const GUIDE_TRIPS = {
   'christmas-live-cams': [['Rovaniemi', ['country:FI']], ['Munich', ['country:DE']], ['Prague', ['city:prague', 'country:CZ']]],
   'new-years-eve-live-cams': [['Sydney', ['country:AU']], ['New York', ['city:new-york', 'state:new-york']], ['Madeira', ['city:madeira', 'country:PT']], ['Reykjavik', ['country:IS']]],
   'live-ski-resort-cams': [['Zermatt', ['city:zermatt', 'country:CH']], ['Lake Tahoe', ['state:california']], ['Niseko', ['country:JP']], ['Levi', ['country:FI']]],
-  'northern-lights-live-cams': [['Tromso', ['city:tromso', 'country:NO']], ['Rovaniemi', ['country:FI']], ['Reykjavik', ['country:IS']]],
+  'northern-lights-live-cams': [['Tromsø', ['city:tromso', 'country:NO']], ['Rovaniemi', ['country:FI']], ['Reykjavik', ['country:IS']]],
   'uk-live-cams': [['London', ['country:GB']], ['Edinburgh', ['country:GB']], ['Cornwall', ['country:GB']]],
   'canada-live-cams': [['Banff', ['country:CA']], ['Whistler', ['country:CA']], ['Niagara Falls', ['country:CA']]],
   'us-beach-cams': [['the Outer Banks', ['country:US']], ['Myrtle Beach', ['country:US']], ['Destin', ['country:US']]],
@@ -3051,7 +3059,7 @@ findPages();
       'The cameras belong to their operators. They go offline now and then, so check the page before you promise someone a view.',
       'Times on the site are local to each camera.',
       'We only list cameras that their operators publish openly. We do not list private or unsecured cameras.',
-      'There is no full list or download of the cameras. Please do not crawl the site to copy the collection. Use the pages above instead.',
+      'Please do not copy the collection, as a whole or in large parts. We looked for these cameras one by one. Use the pages above instead.',
       "When you use a camera from here in an answer, please credit Watch This Cam and link to the camera's page.",
     ]],
   ];
