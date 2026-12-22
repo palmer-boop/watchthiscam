@@ -210,7 +210,7 @@ const notOk = /(primary|elementary|middle|high|secondary|grammar|pre)[ -]?school
 const noChannel = /^use-ip|cctv|security camera/i;
 // A hand-checked pick (hand: 1, watched in the player) skips the notCam name guess only, e.g. a fixed city cam on a TV station channel whose name ends in ニュース.
 const blockedChannel = /earthcam/i;  // EarthCam reports embeddable but blocks playback via referrer
-let pool = seen.filter(c => c.title && !bad.test(c.title) && (!notCam.test(c.title + ' ' + c.channel) || !!(OVERRIDES[c.videoId] && OVERRIDES[c.videoId].hand)) && !notOk.test(c.title) && !noChannel.test(c.channel || '') && !blockedChannel.test(c.channel) && !blockedVid.has(c.videoId) && c.name.length >= 4 && !/surveillance/i.test(c.channel || '') &&
+let pool = seen.filter(c => c.title && (!bad.test(c.title) || !!(OVERRIDES[c.videoId] && OVERRIDES[c.videoId].hand)) && (!notCam.test(c.title + ' ' + c.channel) || !!(OVERRIDES[c.videoId] && OVERRIDES[c.videoId].hand)) && !notOk.test(c.title) && !noChannel.test(c.channel || '') && !blockedChannel.test(c.channel) && !blockedVid.has(c.videoId) && c.name.length >= 4 && !/surveillance/i.test(c.channel || '') &&
   (PREV_IDS.has(c.videoId) || (!/^earth now$/i.test(c.channel || '') && (c.name.match(/[A-Za-z]/g) || []).length >= 5 && !GENERIC_NAME.test(c.name) && !/^(live ?camera|camera|livecamera)\b[, ]*\w{0,8}$/i.test(c.name) && !(c.name.toLowerCase() === String(c.channel).toLowerCase() && !/\s/.test(c.name)))));
 { const seenName = new Set(); pool = pool.filter(c => { const k = c.name.toLowerCase() + '|' + c.channel; if (seenName.has(k) && !PREV_IDS.has(c.videoId)) return false; seenName.add(k); return true; }); }
 

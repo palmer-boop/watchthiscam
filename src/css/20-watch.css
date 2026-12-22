@@ -101,6 +101,7 @@ p.kbd-hint { margin: 10px 0 0; }
 .look:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
 .look img { object-fit: contain; }
 .look.on img { visibility: hidden; }
+.turnhint { margin: 10px 0 0; font-size: 17px; color: var(--ink-2, #3b4658); }
 .player .film { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; z-index: 3; }
 .player:fullscreen .film { z-index: 3; }
 

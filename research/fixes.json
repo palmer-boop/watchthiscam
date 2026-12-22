@@ -1,4 +1,5 @@
 {
+ "gregory-south-dakota": {"state":"South Dakota","area":"Gregory","rough":1},
  "grindavik-mosaic": {"category":"volcano","tour":1},
  "westendorf-apartment-anita": {"category":"ski"},
  "schweiz-panorama-webcams-swiss-alps": {"category":"mountain","tour":1},
@@ -39,7 +40,7 @@
  "northern-light-kilpisj-rvi-finland-north": {"category":"nature"},
  "assisi-basilica-di-san-francesco": {"category":"landmark"},
  "porini-rhino-camp": {"category":"wildlife"},
- "earthtv-white-house": {"category":"landmark"},
+ "earthtv-white-house": {"category":"landmark","state":"District of Columbia","area":"Washington"},
  "rogoznica-croatia-panorama-view": {"category":"city"},
  "palheiro-golf-funchal-madeira-portal-net": {"category":"nature"},
  "flyforfun-gaisberg-startplatz-nord": {"category":"mountain"},
@@ -407,5 +408,20 @@
  "la-linea-de-la-concepcion-west-small-boa": {"country":"GI"},
  "shevron-place-channel2": {"area":"Awaji"},
  "webcam-nl": {"area":"Amsterdam"},
- "gullfoss-waterfall": {"refreshSeconds":300}
+ "gullfoss-waterfall": {"refreshSeconds":300},
+ "crested-butte-colorado": {"category":"city"},
+ "glenwood-springs-colorado": {"category":"ski"},
+ "saint-john-new-brunswick": {"category":"harbour"},
+ "topeka-kansas": {"category":"weather"},
+ "t-rshavn-faroe-islands": {"category":"city"},
+ "narragansett-rhode-island": {"category":"surf"},
+ "mountain-village-colorado": {"category":"ski"},
+ "blue-ridge-georgia": {"category":"city"},
+ "jasper-alabama": {"category":"weather"},
+ "blanchard": {"category":"city","state":"Oklahoma","area":"Blanchard"},
+ "flagstaff-arizona": {"category":"mountain"},
+ "lake-leelanau-michigan": {"category":"city"},
+ "sturgeon-bay-wisconsin": {"category":"nature"},
+ "charleston-south-carolina": {"category":"harbour"},
+ "caseville-lake-huron-michigan": {"category":"harbour"}
 }

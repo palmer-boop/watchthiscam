@@ -29,13 +29,16 @@
   "thumbUrl": "https://ipcamlive.com/player/snapshot.php?alias=5dcc7be5d5f02"
  },
  {
-  "name": "Gregory Butte, Lake Powell",
+  "name": "Gregory, South Dakota: the prairie from the town sign",
   "country": "US",
   "category": "nature",
   "network": "ipcamlive",
   "embedUrl": "https://ipcamlive.com/player/player.php?alias=gregory&autoplay=1",
   "sourcePage": "https://ipcamlive.com/player/player.php?alias=gregory&autoplay=1",
-  "thumbUrl": "https://ipcamlive.com/player/snapshot.php?alias=gregory"
+  "thumbUrl": "https://ipcamlive.com/player/snapshot.php?alias=gregory",
+  "state": "South Dakota",
+  "lat": 43.232,
+  "lon": -99.43
  },
  {
   "name": "Deadwood, South Dakota",

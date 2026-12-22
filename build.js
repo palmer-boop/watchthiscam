@@ -193,6 +193,7 @@ for (const c of cams) { const g = c.imageUrl && GEOX[c.imageUrl]; if (g) { if (c
 // It is the town or the named beach or square, not the camera itself, so these pins count as "town level" everywhere.
 const PLACED = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'places.json'))); } catch (e) { return {}; } })();
 for (const c of cams) { const p = PLACED[c.id]; if (p && c.lat == null) { c.lat = p[0]; c.lon = p[1]; c.byName = true; if (!c.area) c.area = p[2]; if (!c.tz && p[3]) c.tz = p[3]; if (!c.state && p[4] && c.country === 'US') c.state = p[4]; } }
+for (const c of cams) if (c.rough) c.byName = true;   // a position that was read off the map for the place, not for the camera
 const townOf = c => (c.city && !c.city.region && c.city.name) || c.area || (c.city && c.city.name) || c.countryLabel || '';
 // Curated city hubs — the biggest webcam-search queries. [display, country, match terms, lat, lon, time zone, US state]
 const CITIES = [
@@ -339,7 +340,7 @@ const COUNTRY_TZ = { IE: 'Europe/Dublin', PT: 'Europe/Lisbon', GB: 'Europe/Londo
   IM: 'Europe/London', FO: 'Atlantic/Faroe', CV: 'Atlantic/Cape_Verde', BM: 'Atlantic/Bermuda', DO: 'America/Santo_Domingo', BW: 'Africa/Gaborone', HR: 'Europe/Zagreb', LV: 'Europe/Riga', CY: 'Asia/Nicosia', ME: 'Europe/Podgorica', EE: 'Europe/Tallinn', GE: 'Asia/Tbilisi', RS: 'Europe/Belgrade', LT: 'Europe/Vilnius', SK: 'Europe/Bratislava', RO: 'Europe/Bucharest', MT: 'Europe/Malta', HN: 'America/Tegucigalpa', PA: 'America/Panama', JO: 'Asia/Amman', NP: 'Asia/Kathmandu', SA: 'Asia/Riyadh', ZW: 'Africa/Harare', BS: 'America/Nassau', PF: 'Pacific/Tahiti', UA: 'Europe/Kyiv', AR: 'America/Argentina/Buenos_Aires', UY: 'America/Montevideo', MK: 'Europe/Skopje', AL: 'Europe/Tirane', MV: 'Indian/Maldives', TN: 'Africa/Tunis', GI: 'Europe/Gibraltar', MC: 'Europe/Monaco', AD: 'Europe/Andorra', VI: 'America/St_Thomas', SX: 'America/Lower_Princes', TZ: 'Africa/Dar_es_Salaam', UG: 'Africa/Kampala', QA: 'Asia/Qatar', LK: 'Asia/Colombo', KH: 'Asia/Phnom_Penh', EC: 'America/Guayaquil', CU: 'America/Havana', FJ: 'Pacific/Fiji', MU: 'Indian/Mauritius' };
 // US states that sit in a single time zone (states split across two zones are left out rather than guessed).
 const STATE_TZ = (() => { const z = {}; const put = (tz, l) => l.split('|').forEach(s => z[s] = tz);
-  put('America/New_York', 'Connecticut|Delaware|Georgia|Maine|Maryland|Massachusetts|New Hampshire|New Jersey|New York|North Carolina|Ohio|Pennsylvania|Rhode Island|South Carolina|Vermont|Virginia|West Virginia');
+  put('America/New_York', 'Connecticut|Delaware|Georgia|Maine|Maryland|Massachusetts|New Hampshire|New Jersey|New York|North Carolina|Ohio|Pennsylvania|Rhode Island|South Carolina|Vermont|Virginia|West Virginia|District of Columbia');
   put('America/Chicago', 'Alabama|Arkansas|Illinois|Iowa|Louisiana|Minnesota|Mississippi|Missouri|Oklahoma|Wisconsin');
   put('America/Denver', 'Colorado|Montana|New Mexico|Utah|Wyoming'); put('America/Phoenix', 'Arizona');
   put('America/Los_Angeles', 'California|Nevada|Washington'); put('Pacific/Honolulu', 'Hawaii'); put('America/Anchorage', 'Alaska'); return z; })();
@@ -1146,7 +1147,7 @@ cams.forEach((c, i) => {
   const ld = camJsonLd(c).concat([{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }]);
   const hasNow = c.loc === 'exact' || c.loc === 'city';
   const D = { id: c.id, n: c.name }; if (c.mla != null) { D.la = c.mla; D.ln = c.mln; D.loc = c.loc; } if (c.tz) D.tz = c.tz;
-  const cityLink = c.city && hubCitySet.has(c.city) ? `<a href="/city/${c.city.slug}.html">${esc(c.city.name)}</a>` : c.area ? esc(c.area) : '';
+  const cityLink = c.city && hubCitySet.has(c.city) ? `<a href="/city/${c.city.slug}.html">${esc(c.city.name)}</a>` : c.area ? esc(c.area.split(', ').filter((x, i) => !i || (x !== c.countryLabel && x !== c.state)).join(', ')) : '';
   const stateLink = c.state && hubStateSet.has(c.state) && !(c.city && c.city.name === c.state) ? `<a href="/state/${slugify(c.state)}.html">${esc(c.state)}</a>` : '';
   const countryLink = (c.country && c.country !== 'XX' && countrySlug[c.country]) ? `<a href="/place/${countrySlug[c.country]}.html">${esc(c.countryLabel)}</a>` : (c.countryLabel ? esc(c.countryLabel) : '');
   const themeLinks = c.themes.filter(t => hubThemeSet.has(t)).map(t => `<a href="/theme/${t}.html">${esc(themeBySlug[t].name)}</a>`);
@@ -1187,7 +1188,7 @@ ${c.replayUrl && awake(c) ? `<button class="iconbtn" id="replay" data-src="${esc
 ${noEmbed(c) ? '' : `<button class="iconbtn" id="embedbtn" aria-expanded="false" aria-controls="embedbox">&lt;/&gt; Embed</button>`}
 <button class="iconbtn" id="report" title="Tell us this camera is offline or broken">⚑ Not working?</button>
 </div>
-<p class="kbd-hint">On a keyboard: <kbd>Space</kbd> for a random cam, <kbd>←</kbd> <kbd>→</kbd> to flick through, <kbd>Esc</kbd> to stop.</p>
+${c.strip || pano(c) ? '<p class="turnhint">This is a wide view. Drag the picture to look around.</p>\n' : ''}<p class="kbd-hint">On a keyboard: <kbd>Space</kbd> for a random cam, <kbd>←</kbd> <kbd>→</kbd> to flick through, <kbd>Esc</kbd> to stop.</p>
 ${angles.length ? `<p class="angles"><span>${c.loc === 'exact' ? 'Other cameras right here' : 'More from this spot'}</span>${angles.map(a => `<a href="/cam/${a.id}.html">${esc(a.name)}</a>`).join('')}</p>` : ''}
 ${noEmbed(c) ? '' : `<div class="embedbox" id="embedbox" hidden>
 <h2>Put this cam on your site</h2>
@@ -1219,7 +1220,7 @@ ${faq.map(x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></detai
 <dt>Type</dt><dd><a href="/kind/${c.category}.html">${esc(c.catLabel)}</a></dd>
 ${[cityLink, stateLink, countryLink].some(Boolean) ? `<dt>Where</dt><dd>${[cityLink, stateLink, countryLink].filter(Boolean).join(', ')}</dd>` : ''}
 ${c.loc === 'exact' ? `<dt>Position</dt><dd>${fmtCoord(c.lat, c.lon)}</dd>` : ''}
-${c.tz ? `<dt>Time zone</dt><dd>${esc(c.tz.replace(/_/g, ' '))}</dd>` : ''}
+${c.tz ? `<dt>Time zone</dt><dd>${esc(/^Etc\/GMT[+-]\d/.test(c.tz) ? 'UTC' + (c.tz[7] === '+' ? '−' : '+') + c.tz.slice(8) : c.tz.replace(/_/g, ' '))}</dd>` : ''}
 ${themeLinks.length ? `<dt>Also in</dt><dd>${themeLinks.join(', ')}</dd>` : ''}
 ${isYT(c) && watchers(c) > 0 ? `<dt>Watching</dt><dd>👁 ${watchers(c) >= 1000 ? (watchers(c) / 1000).toFixed(1) + 'k' : watchers(c)} on YouTube</dd>` : ''}
 ${(() => { const t = tideFor(c); return t ? `<dt>Tides</dt><dd><a href="https://tides.watch/spots/${t.slug}" rel="noopener">Tide times →</a></dd>` : ''; })()}
@@ -1236,7 +1237,7 @@ ${(() => { const t = tideFor(c); return t ? `<dt>Tides</dt><dd><a href="https://
   : `Streamed live by ${esc(c.channel || 'its operator')} on YouTube. Watch This Cam just points you at it.`}</p>
 ${licenceLine(c)}
 </div>
-${c.mla != null ? `<div class="box"><h3>Where in the world</h3><div id="minimap"></div>${c.loc === 'exact' ? '' : `<p class="credit" style="margin:8px 0 0">Roughly: the pin is placed in its ${c.loc === 'city' ? 'city' : 'country'}, not on the camera.</p>`}</div>` : ''}
+${c.mla != null ? `<div class="box"><h3>Where in the world</h3><div id="minimap"></div>${c.loc === 'exact' ? '' : `<p class="credit" style="margin:8px 0 0">Roughly: the pin marks the ${c.loc === 'city' ? 'area' : 'country'}, not the camera itself.</p>`}</div>` : ''}
 ${trip ? `<div class="box tripbox"><h3>Plan a trip</h3>${trip}</div>` : ''}
 </aside>
 </div>

@@ -15,7 +15,7 @@ const T = `
 paddington-live-webcam-london-uk|Paddington, London|GB||city
 nashville-live-webcam-tennessee|Nashville, Tennessee|US|TN|city
 crested-butte-live-webcam|Crested Butte, Colorado|US|CO|mountain
-gregory-buttes-webcam|Gregory Butte, Lake Powell|US||nature
+gregory-buttes-webcam|Gregory, South Dakota: the prairie from the town sign|US|SD|nature
 deadwood-webcam|Deadwood, South Dakota|US|SD|city
 norfolk-broads-webcam|Norfolk Broads|GB||nature
 akumal-webcam|Akumal|MX||beach

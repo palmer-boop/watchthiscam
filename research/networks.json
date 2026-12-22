@@ -263,5 +263,179 @@
   "licence": "Isle of Man Open Government Licence.",
   "licenceUrl": "https://www.gov.im/about-this-site/open-government-licence",
   "host": "images.gov.im"
+ },
+ "nps": {
+  "name": "National Park Service",
+  "home": "https://www.nps.gov/subjects/webcams/",
+  "credit": "Picture: National Park Service",
+  "licence": "US public domain.",
+  "licenceUrl": "https://www.nps.gov/aboutus/disclaimer.htm",
+  "host": [
+   "www.nps.gov",
+   "assets1.webcam.io"
+  ]
+ },
+ "wien": {
+  "name": "City of Vienna",
+  "home": "https://www.wien.gv.at/en/content/webcam-city-hall",
+  "credit": "Datenquelle: Stadt Wien, data.wien.gv.at",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "host": "www.wien.gv.at"
+ },
+ "eso": {
+  "name": "European Southern Observatory",
+  "home": "https://www.eso.org/public/outreach/webcams/",
+  "credit": "Credit: ESO",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://www.eso.org/public/copyright/",
+  "host": "www.eso.org"
+ },
+ "caltrans": {
+  "name": "Caltrans",
+  "home": "https://cwwp2.dot.ca.gov/vm/iframemap.htm",
+  "credit": "Picture: Caltrans (California Department of Transportation)",
+  "licence": "Public domain.",
+  "licenceUrl": "https://dot.ca.gov/conditions-of-use",
+  "host": [
+   "cwwp2.dot.ca.gov",
+   "wzmedia.dot.ca.gov"
+  ]
+ },
+ "noaa-gml": {
+  "name": "NOAA Global Monitoring Laboratory",
+  "home": "https://gml.noaa.gov/",
+  "credit": "Image provided by NOAA Global Monitoring Laboratory, Boulder, Colorado, USA (https://gml.noaa.gov)",
+  "licence": "US public domain.",
+  "licenceUrl": "https://gml.noaa.gov/about/disclaimer.html",
+  "host": "gml.noaa.gov"
+ },
+ "dhmz": {
+  "name": "Croatian Meteorological and Hydrological Service",
+  "home": "https://meteo.hr/",
+  "credit": "Izvor: DHMZ",
+  "licence": "Free to use when the source is named.",
+  "licenceUrl": "https://meteo.hr/o_nama.php?section=naslovnica&param=uvjeti",
+  "host": "vrijeme.hr"
+ },
+ "noaa-glerl": {
+  "name": "NOAA Great Lakes Environmental Research Laboratory",
+  "home": "https://www.glerl.noaa.gov/metdata/",
+  "credit": "Picture: NOAA GLERL",
+  "licence": "US public domain.",
+  "licenceUrl": "https://www.glerl.noaa.gov/",
+  "host": "www.glerl.noaa.gov"
+ },
+ "usgs-volcanoes": {
+  "name": "U.S. Geological Survey, volcano observatories",
+  "home": "https://www.usgs.gov/programs/VHP",
+  "credit": "Picture: U.S. Geological Survey",
+  "licence": "US public domain.",
+  "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "host": [
+   "volcview.wr.usgs.gov",
+   "volcanoes.usgs.gov"
+  ],
+  "ownTerms": true
+ },
+ "nws": {
+  "name": "US National Weather Service",
+  "home": "https://www.weather.gov/",
+  "credit": "Picture: National Weather Service",
+  "licence": "US public domain.",
+  "licenceUrl": "https://www.weather.gov/disclaimer",
+  "host": "www.weather.gov"
+ },
+ "austin": {
+  "name": "City of Austin",
+  "home": "https://data.mobility.austin.gov/",
+  "credit": "Picture: City of Austin",
+  "licence": "Public domain.",
+  "licenceUrl": "https://data.austintexas.gov/Transportation-and-Mobility/Traffic-Cameras/b4k4-adkb",
+  "host": "cctv.austinmobility.io"
+ },
+ "iowa-dot": {
+  "name": "Iowa Department of Transportation",
+  "home": "https://www.511ia.org/",
+  "credit": "Picture: Iowa Department of Transportation",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "host": [
+   "atmsqf.iowadot.gov",
+   "video.iowadot.gov"
+  ]
+ },
+ "oregon-dot": {
+  "name": "Oregon Department of Transportation",
+  "home": "https://www.tripcheck.com/",
+  "credit": "Camera courtesy of ODOT, TripCheck.com",
+  "licence": "Free to use when the source is named.",
+  "licenceUrl": "https://www.tripcheck.com/Pages/Frequently-Asked-Questions",
+  "host": "www.tripcheck.com",
+  "ownTerms": true
+ },
+ "wsdot": {
+  "name": "Washington State Department of Transportation",
+  "home": "https://wsdot.com/travel/real-time/",
+  "credit": "Camera image provided by WSDOT",
+  "licence": "Shown with permission for other websites. Not endorsed by WSDOT.",
+  "licenceUrl": "https://wsdot.wa.gov/about/policies/use-travel-information",
+  "host": "images.wsdot.wa.gov"
+ },
+ "montana-mesonet": {
+  "name": "Montana Mesonet",
+  "home": "https://climate.umt.edu/mesonet/",
+  "credit": "Picture: Montana Mesonet, a service of the University of Montana",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "host": "mesonet.climate.umt.edu"
+ },
+ "drivebc": {
+  "name": "DriveBC",
+  "home": "https://www.drivebc.ca/",
+  "credit": "Contains information licensed under the Open Government Licence - British Columbia",
+  "licence": "Open Government Licence.",
+  "licenceUrl": "https://www2.gov.bc.ca/gov/content/data/policy-standards/open-data/open-government-licence-bc",
+  "host": "www.drivebc.ca"
+ },
+ "ontario-511": {
+  "name": "Ontario 511",
+  "home": "https://511on.ca/",
+  "credit": "Contains information licensed under the Open Government Licence - Ontario",
+  "licence": "Open Government Licence.",
+  "licenceUrl": "https://www.ontario.ca/page/open-government-licence-ontario",
+  "host": "511on.ca"
+ },
+ "toronto": {
+  "name": "City of Toronto",
+  "home": "https://open.toronto.ca/",
+  "credit": "Contains information licensed under the Open Government Licence - Toronto",
+  "licence": "Open Government Licence.",
+  "licenceUrl": "https://open.toronto.ca/open-data-licence/",
+  "host": "opendata.toronto.ca"
+ },
+ "manitoba-511": {
+  "name": "Manitoba 511",
+  "home": "https://www.manitoba511.ca/",
+  "credit": "Contains information from the Manitoba government, licensed under the OpenMB Information and Data Use Licence",
+  "licence": "OpenMB licence.",
+  "licenceUrl": "https://www.gov.mb.ca/openmb/licence.html",
+  "host": "www.manitoba511.ca"
+ },
+ "hakai": {
+  "name": "Hakai Institute",
+  "home": "https://hakai.org/",
+  "credit": "Picture: Hakai Institute",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "host": "hecate.hakai.org"
+ },
+ "smartatlantic": {
+  "name": "SmartAtlantic",
+  "home": "https://www.smartatlantic.ca/",
+  "credit": "Picture: SmartAtlantic, Marine Institute of Memorial University of Newfoundland",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "host": "www.smartatlantic.ca"
  }
 }

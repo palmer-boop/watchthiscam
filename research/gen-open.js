@@ -35,7 +35,7 @@ for (const src of fs.readdirSync(dir)) {
     if (!id) { const base = cut(slug(p.name)); id = base; for (let n = 2; taken.has(id); n++) id = p.area && n === 2 && !base.includes(slug(p.area)) ? cut(base + '-' + slug(p.area)) : base.slice(0, 52) + '-' + n; taken.add(id); added++; } else kept++;
     const O = s => own(tidy(s), p.country);
     const c = { id, name: O(p.name), country: p.country || 'XX', category: p.category, type: p.videoUrl || (p.playerUrl && net !== 'foto-webcam') ? 'player' : 'image', net };
-    if (p.countryName) c.countryName = p.countryName; if (p.state) c.state = p.state; if (p.area) c.area = O(p.area);
+    if (p.rough) c.rough = 1; if (p.countryName) c.countryName = p.countryName; if (p.state) c.state = p.state; if (p.area) c.area = O(p.area);
     if (c.type === 'image') { c.imageUrl = p.imageUrl; c.refreshSeconds = p.refreshSeconds || 600; if (p.isMjpeg) c.isMjpeg = true; if (p.playerUrl) c.playerUrl = p.playerUrl; }
     else if (p.videoUrl) { c.direct = true; c.videoUrl = p.videoUrl; c.network = p.operator; c.embedUrl = '/play?v=' + encodeURIComponent(p.videoUrl) + (p.imageUrl ? '&s=' + encodeURIComponent(p.imageUrl) : ''); }
     else { c.embedUrl = c.playerUrl = p.playerUrl; c.network = p.network || NETS[net].name; }
