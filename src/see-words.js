@@ -1,6 +1,7 @@
 // Things people look for that are often only in our sentence about what a cam shows, and not in its name: "palm trees", "steam train", "penguins".
 // Each line is one thing, with the other words for it. The build looks for these words in the sentences and gives the search the cams (sees in all.js).
 // Only things one can really see, and never the name of a place. A word with "-" in front counts in our sentences, but is not what somebody asks for.
+// A line with "*" in front is an animal: whoever asks for bears gets the cams of real bears before a ski lift in Bear Valley.
 module.exports = `palm trees|palm tree|palms|palm
 pier|piers
 jetty|jetties
@@ -103,69 +104,69 @@ pine trees|pine tree|pines
 fir trees|fir tree|firs
 forest|forests|woods|woodland
 waterhole|waterholes|watering hole
-elephants|elephant
-giraffes|giraffe
-zebras|zebra
-lions|lion
-hippos|hippo|hippopotamus
-rhinos|rhino|rhinoceros
-gorillas|gorilla
-chimpanzees|chimpanzee|chimps
-monkeys|monkey|macaques
-bears|bear
-bison
-buffalo|buffaloes
-wolves|wolf
-foxes|fox
-badgers|badger
-raccoons|raccoon
-squirrels|squirrel
-deer|stag|stags
-elk
-moose
-seals|seal
-sea lions|sea lion
-otters|otter|sea otters|sea otter
-dolphins|dolphin
-whales|whale|orca|orcas
-sharks|shark
-jellyfish|jelly fish
-turtles|turtle
-tortoises|tortoise
-crocodiles|crocodile
-alligators|alligator
-fish|fishes
-penguins|penguin
-puffins|puffin
-flamingos|flamingo
-swans|swan
-ducks|duck
-geese|goose
-gulls|gull|seagulls|seagull
-hens|hen|chickens|chicken|chicken coop
-hummingbirds|hummingbird
-parrots|parrot
-macaws|macaw
-storks|stork
-herons|heron
-egrets|egret
-ospreys|osprey
-owls|owl
-eagles|eagle
-falcons|falcon|peregrine|peregrines
-kestrels|kestrel
+*elephants|elephant
+*giraffes|giraffe
+*zebras|zebra
+*lions|lion
+*hippos|hippo|hippopotamus
+*rhinos|rhino|rhinoceros
+*gorillas|gorilla
+*chimpanzees|chimpanzee|chimps
+*monkeys|monkey|macaques
+*bears|bear
+*bison
+*buffalo|buffaloes
+*wolves|wolf
+*foxes|fox
+*badgers|badger
+*raccoons|raccoon
+*squirrels|squirrel
+*deer|stag|stags
+*elk
+*moose
+*seals|seal
+*sea lions|sea lion
+*otters|otter|sea otters|sea otter
+*dolphins|dolphin
+*whales|whale|orca|orcas
+*sharks|shark
+*jellyfish|jelly fish
+*turtles|turtle
+*tortoises|tortoise
+*crocodiles|crocodile
+*alligators|alligator
+*fish|fishes
+*penguins|penguin
+*puffins|puffin
+*flamingos|flamingo
+*swans|swan
+*ducks|duck
+*geese|goose
+*gulls|gull|seagulls|seagull
+*hens|hen|chickens|chicken|chicken coop
+*hummingbirds|hummingbird
+*parrots|parrot
+*macaws|macaw
+*storks|stork
+*herons|heron
+*egrets|egret
+*ospreys|osprey
+*owls|owl
+*eagles|eagle
+*falcons|falcon|peregrine|peregrines
+*kestrels|kestrel
 bird feeder|bird feeders|feeder|feeders
-birds|bird|seabirds
+*birds|bird|seabirds
 nest|nests|nest box
-cows|cow|cattle
-sheep|lambs|lamb
-goats|goat
-horses|horse|ponies|pony
-pigs|pig|piglets
-kittens|kitten
-cats|cat
-puppies|puppy
-dogs|dog
+*cows|cow|cattle
+*sheep|lambs|lamb
+*goats|goat
+*horses|horse|ponies|pony
+*pigs|pig|piglets
+*kittens|kitten
+*cats|cat
+*puppies|puppy
+*dogs|dog
 live music|guitar|guitars
 golf course|golf|fairway|fairways
 runway|runways

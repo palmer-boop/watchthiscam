@@ -179,9 +179,9 @@ document.addEventListener('keydown',function(e){
 var snapim=$('camimg');
 if(snapim&&snapim.dataset.refresh&&!$('look')){(function(){
  var i=snapim,t=$('campilltxt'),u=i.dataset.u||i.getAttribute('src'),s=(+i.dataset.refresh||10)*1000,ok=false,busy=false,tries=0,last=Date.now(),AGAIN=[4,12,30];
- function say(x){if(t)t.textContent=x;}
+ function say(x){if(t){t.textContent=x;t.parentNode.hidden=!x;}}
  // No answer from the camera: our own small picture by daylight, where we have one, and the date it is from.
- function lost(){if(i.dataset.own){i.src='/thumbs/'+CAM.id+'.jpg';say('Picture of '+i.dataset.own);}else i.src='/ph.svg';}
+ function lost(){if(i.dataset.own){i.src='/thumbs/'+CAM.id+'.jpg';say('Picture of '+i.dataset.own);}else{i.src='/ph.svg';say('');}}   // that drawing says "No picture right now" itself
  function later(){if(tries<AGAIN.length)setTimeout(go,AGAIN[tries++]*1000);}
  function go(){if(busy)return;busy=true;last=Date.now();if(ok)say('REFRESHING');var n=new Image();
   n.onload=function(){busy=false;ok=true;tries=0;i.onerror=null;i.src=n.src;say('PHOTO');};

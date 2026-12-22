@@ -155,10 +155,10 @@
       from: A, withPages: !!window.WTC_PLACES, rows: A.cams, names,
       places: A.pls.map(pad), countries: A.cos.map(pad), kinds: A.cats.map(k => (land(k) ? ' trains ' : pad(k[1]))).concat(' planes '), kindWords: A.cats.map(k => (land(k) ? ' train railway ' : kindWords[k[0]] || ' ')).concat(' airport plane '),
       kindOf: A.cams.map((r, i) => (r[3] === both && FLIES.test(names[i]) ? A.cats.length : r[3])),
-      looked: new Map(), vocabulary: null, things: new Map(),
+      looked: new Map(), vocabulary: null, things: new Map(), wild: A.cats.findIndex(k => k[0] === 'wildlife'),
     };
     // What is to be seen on a cam although its name does not say so, from the sentence on its page: "palm trees", "clock tower" (src/see-words.js).
-    (A.sees || []).forEach(s => { let at = 0; const rows = s[1].map(d => at += d); s[0].split('|').forEach(w => C.things.set(w, rows)); });
+    (A.sees || []).forEach(s => { let at = 0; const x = { rows: s[1].map(d => at += d), animal: !!s[2] }; s[0].split('|').forEach(w => C.things.set(w, x)); });
     regions();
     return C;
   }
@@ -239,7 +239,15 @@
     }
     // The sentence about it says that this can be seen there: as good as a whole word, but after the cams that have it in their name.
     const seen = !t.name && C.things.get(t.word);
-    if (seen) seen.forEach(i => { out.fits[i] = 3; if (out.points[i] < 7) out.points[i] = 7; });
+    if (seen) seen.rows.forEach(i => { out.fits[i] = 3; if (out.points[i] < 7) out.points[i] = 7; });
+    // Whoever asks for bears wants to see bears: the animal cams come first, but not one that only has the word in the name of its place (the eagles of Big Bear Lake). Elephant Mountain comes last.
+    if (seen && seen.animal) {
+      const real = new Set(seen.rows);
+      for (let i = 0; i < n; i++) {
+        const r = C.rows[i]; if (out.fits[i] < 3) continue;
+        if (r[3] !== C.wild) out.points[i] = Math.min(out.points[i], 8); else if (real.has(i) || !(r[11] >= 0 && place[r[11]])) out.points[i] += 4;
+      }
+    }
     if (C.looked.size > 40) C.looked.clear();
     C.looked.set(t.word, out);
     return out;
@@ -486,23 +494,24 @@
     const part = things.map(() => null);
     if (!readyPages() || !things.length) return { full, part: [] };
     for (const x of P.rows) {
-      let all = true, sum = 0, inTitle = 0, low = 3, about = !!x.about;
+      let all = true, sum = 0, inTitle = 0, low = 3, about = !!x.about, begun = false;
       things.forEach((t, k) => {
         const a = fit(x.title, t), here = x.p[3] === 'Country' && t.area && t.area.lands.size < 3 && t.area.lands.has(x.p[0]), b = here || isAbout(x, t, typing) ? 3 : x.about ? 0 : fit(x.other, t);   // here: Queensland is in Australia
         const v = Math.max(a > 1 ? a : 0, b === 3 ? 1.6 : b === 2 ? 1 : 0);
         if (a > 1) inTitle += t.word.split(' ').length;
         if (!v) all = false;
         if (b !== 3) about = false;
+        if (b === 2 && a < 2) begun = true;   // "church" is only the start of Churchill, one of the other words for Manitoba
         sum += v; low = Math.min(low, Math.max(a, b));
         if (a === 3 && things.length > 1 && t.word.length > 2 && x.p[3] !== 'Guide' && !(P.names.has(x.title.trim()) && x.title.indexOf(' ' + t.word) > 0)) {   // "bay" alone is not Mobile Bay
           const s = 1 / x.words + (WEIGHT[x.p[3]] || 0) + Math.log10(1 + x.p[2]) * 0.2;
           if (!part[k] || s > part[k].s) part[k] = { s, x };
         }
       });
-      if (all) full.push({ low, s: sum / things.length + 1.5 * Math.min(1, inTitle / x.words) + (WEIGHT[x.p[3]] || 0) + Math.log10(1 + x.p[2]) * 0.2 + (about ? (x.p[3] === 'Guide' ? 3 : 2) : 0) + (extra || []).filter(w => x.title.indexOf(' ' + w + ' ') >= 0).length, x });
+      if (all) full.push({ low, begun, s: sum / things.length + 1.5 * Math.min(1, inTitle / x.words) + (WEIGHT[x.p[3]] || 0) + Math.log10(1 + x.p[2]) * 0.2 + (about ? (x.p[3] === 'Guide' ? 3 : 2) : 0) + (extra || []).filter(w => x.title.indexOf(' ' + w + ' ') >= 0).length, x });
     }
     // Here too: the start of a word only counts while there is no whole one, or while somebody is still typing.
-    if (!typing && full.some(f => f.low === 3)) full = full.filter(f => f.low === 3);
+    if (full.some(f => f.low === 3)) full = full.filter(f => f.low === 3 || (typing && !f.begun));
     const whole = full.sort((a, b) => b.s - a.s).map(f => f.x);
     return { full: whole, part: part.filter((p, i) => p && whole.indexOf(p.x) < 0 && part.findIndex(q => q && q.x === p.x) === i).map(p => p.x) };
   }
