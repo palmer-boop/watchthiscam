@@ -811,11 +811,11 @@ const landKind = c => [c.countryLabel, c.catLabel].filter(Boolean).join(' · '),
 // A varied featured reel for the rotating hero: one strong cam per category, spread around the world.
 const featuredSet = [];
 const seenCat = new Set(), seenCo = new Set();
-const showable = c => awake(c) && !isFW(c) && !c.strip && !c.tour;
-// Cams of road agencies: some have a grand view, but there is a road in front of it. Not for the big picture, the kind tiles or the cam of the day.
+// Cams of road agencies: some have a grand view, but there is a road in front of it. Not for the pictures of the home page.
 const roadOwned = c => /caltrans|transportation|vegager|waka kotahi|transport (agency|for)|fintraffic|wsdot|drivebc|\b511\b|tripcheck|tr[àa]nsit|traffic/i.test(c.channel || '') && !/coast guard/i.test(c.channel);
+const showable = c => awake(c) && !isFW(c) && !c.strip && !c.tour && !roadOwned(c);
 for (const c of ORDER) {
-  if (seenCat.has(c.category) || !showable(c) || roadOwned(c)) continue;
+  if (seenCat.has(c.category) || !showable(c)) continue;
   featuredSet.push(c); seenCat.add(c.category); seenCo.add(c.country);
   if (featuredSet.length >= 14) break;
 }
@@ -907,7 +907,7 @@ const tripName = c => (c.city && c.city.name) || c.state || c.countryLabel || ''
 const THRILL = /\bvolcano|\bnazar|\baurora\b|\b(?:mount|mt\.?) fuji\b|\bmatterhorn\b(?! over)|\bjungfrau|\btimes square\b|\blas vegas\b(?!,? new mexico)|\bbourbon\b|\bnightlife\b|\bsafari\b|\bwaterhole\b|\blions?\b(?!s? (?:gate|head|chair)| helicop)|\bstorm\b|\bwaterfalls?\b|\b(?:niagara|horseshoe|victoria|iguazu|yosemite|snoqualmie|multnomah) falls\b|\bpiccadilly\b|\brockets?\b|\bstarship\b|\bshibuya\b|\bbig ?waves?\b|\bpipeline\b|\bbanzai\b/i;
 // "Closer to home" on the home page: the best cams of every time zone, in /near/<zone>.json. The visitor's own clock says which one to fetch, so nobody is asked where they are.
 const NEAR = {};
-for (const c of ORDER) if (c.tz && awake(c) && showable(c) && !isFW(c) && !c.strip && !c.tour && !['traffic', 'other', 'space'].includes(c.category) && (LOOKS[c.id] || 3) >= 3 && c.loc !== 'country' && c.mla != null) (NEAR[c.tz] = NEAR[c.tz] || []).push(c);
+for (const c of ORDER) if (c.tz && awake(c) && !isFW(c) && !c.strip && !c.tour && !['traffic', 'other', 'space'].includes(c.category) && (LOOKS[c.id] || 3) >= 3 && c.loc !== 'country' && c.mla != null) (NEAR[c.tz] = NEAR[c.tz] || []).push(c);
 for (const z in NEAR) {
   const pick = [], many = (k, v) => pick.filter(x => x[k] === v).length;
   for (const c of NEAR[z]) if (pick.length < 30 && many('place', c.place) < 2 && many('category', c.category) < 8) pick.push(c);
