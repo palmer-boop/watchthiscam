@@ -618,6 +618,11 @@
   // Good places to start when nothing has been typed yet.
   const START = [['Beaches', '/kind/beach', 'Kind of cam', 'Sun, sea and surf'], ['Northern lights tonight', '/live/northern-lights', 'Right now', 'Where they can be seen'],
     ['Newest cams', '/new', 'Right now', 'Just added'], ['Map', '/map', 'Page', 'Cams on a world map']];
+  // One cam in a list: its picture, its name, and where it is. Also for the lists on the wall page and the widget page.
+  const camText = (r, km) => {
+    const s = stateOf(r);
+    return `<span class="fd-pic"><img src="${esc(picture(r))}"${byDay(r)} alt="" width="96" height="54"></span><span class="fd-txt"><b>${esc(tidy(r[1]))}</b><i><em class="${s[0]}">${s[1]}</em> ${esc(placeOf(r) || kindOf(r))}${km == null ? '' : ', ' + distance(km)}</i>${ownPage(r) ? '<i>Picture on foto-webcam.eu</i>' : ''}</span>`;
+  };
   const browse = q => '/browse' + (q ? '?q=' + encodeURIComponent(q) : '');
 
   // The list under one search field. The field in the header, the big one on the home page and the full-height search on phones all use this.
@@ -640,10 +645,7 @@
     };
     const pageLine = p => line(p[1], 'fd-page', `<span class="fd-ic">${ICONS[p[3]] || PIN}</span><span class="fd-txt"><b>${esc(tidy(p[0]))}</b> <i>${TYPE[p[3]] || ''}</i></span>${p[2] ? `<span class="fd-n">${many(p[2], 'cam')}</span>` : ''}`);
     const startLine = p => line(p[1], 'fd-page fd-start', `<span class="fd-ic">${ICONS[p[2]]}</span><span class="fd-txt"><b>${p[0]}</b> <i>${p[3]}</i></span>`);
-    const camLine = (i, km) => {
-      const r = A().cams[i], s = stateOf(r);
-      return line('/cam/' + r[0], 'fd-cam' + (km == null ? '' : ' fd-near'), `<span class="fd-pic"><img src="${esc(picture(r))}"${byDay(r)} alt="" width="96" height="54"></span><span class="fd-txt"><b>${esc(tidy(r[1]))}</b><i><em class="${s[0]}">${s[1]}</em> ${esc(placeOf(r) || kindOf(r))}${km == null ? '' : ', ' + distance(km)}</i>${ownPage(r) ? '<i>Picture on foto-webcam.eu</i>' : ''}</span>`);
-    };
+    const camLine = (i, km) => line('/cam/' + A().cams[i][0], 'fd-cam' + (km == null ? '' : ' fd-near'), camText(A().cams[i], km));
     const title = t => { const e = el('p', 'fd-t'); e.textContent = t; e.setAttribute('role', 'presentation'); return e; };
 
     // What to show for what is in the field now.
@@ -864,7 +866,7 @@
 
   // The small tools the browse, favourites and widget pages share with the search.
   const fill = (input, q) => { if (input) attach(input).fill(q); };   // puts words in a field without opening its list
-  Object.assign(W, { load, loadAll, open: q => openSearch(null, q), attach, fill, esc, tidy, many, picture, byDay, ownPage, placeOf, kindOf, stateOf, typeOf: p => TYPE[p[3]] || '', distance, pictures, nothingHere, closeTo, isClose, browse });
+  Object.assign(W, { load, loadAll, open: q => openSearch(null, q), attach, fill, esc, tidy, many, picture, byDay, ownPage, placeOf, kindOf, stateOf, typeOf: p => TYPE[p[3]] || '', distance, camText, pictures, nothingHere, closeTo, isClose, browse });
 
   // ---- The header: search, menu, heart ----
   function start() {

@@ -1501,11 +1501,13 @@ const mapButton = (kind, slug, list) => list.some(c => ON_MAP.has(c)) ? `<a clas
 // ---- The Wall ----
 // The grids, full-screen mode, build-your-own walls with a shareable link, the swap timer and sunrise/sunset mode all live in
 // src/static/wallscreen.js and wallscreen.css. No adverts on this page: it is left running on screens with nobody watching.
+// Short addresses to type on a TV (the redirects near the end of this file): the ready-made walls, six cams at a time with the slideshow on. The same list is in wallscreen.js.
+const TV_WALLS = { beach: 'beach', animals: 'animals', snow: 'ski', surf: 'surf', city: 'city', sun: 'sun', christmas: 'christmas' };
 const WALL_LD = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Watch This Cam cam wall', url: SITE_URL + '/wall', applicationCategory: 'MultimediaApplication', operatingSystem: 'Any device with a web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   description: 'A free wall of live webcams for a TV, tablet or spare screen. Shows 1 to 24 cameras at once, with a slideshow, your own choice of cameras and a link to open the same wall on another screen.',
   featureList: ['Up to 24 live cams on one screen', 'Pick your own cams and share the wall as a link', 'Ready-made walls: beaches, surf, ski, animals, city streets, sunrise and sunset', 'Slideshow that opens each cam full size', 'Works with a TV remote', 'Embed code for other websites'] };
 fs.writeFileSync(path.join(DIST, 'wall.html'), head('Live webcam wall for your TV, tablet or spare screen | Watch This Cam', 'Make a free wall of live webcams for a TV, tablet or spare screen. Show up to 24 cams at once, pick your own and share the link, or follow the sunrise and sunset around the planet.', null, '/wall.html', [WALL_LD]) + header + `
-<link rel="stylesheet" href="/wallscreen.css?v=5">
+<link rel="stylesheet" href="/wallscreen.css?v=6">
 <main class="wrap">
 <div class="section-head cw-hide"><h1>📺 Cam wall <span class="muted-h">live cams for a TV, tablet or spare screen</span></h1></div>
 <div class="cw-ctl cw-hide">
@@ -1535,6 +1537,7 @@ fs.writeFileSync(path.join(DIST, 'wall.html'), head('Live webcam wall for your T
 <h2>Put it on a TV or tablet</h2>
 <p>Press Full screen and leave it running. The cams play without sound.</p>
 <p>To set up another screen, press Copy link and open that link on the TV or tablet. It opens straight into your wall, and one more tap makes it full screen.</p>
+<p>There are short addresses too, because typing with a remote is no fun: <b>watchthiscam.com/tv</b> for a mix from everywhere, <b>watchthiscam.com/tv/beach</b> for beaches, and in the same way ${listed(Object.keys(TV_WALLS).filter(k => k !== 'beach' && (k !== 'christmas' || XMAS_ON)).map(k => `<b>/tv/${k}</b>`))}. They all start with the slideshow on.</p>
 <h2>Slideshow and remote control</h2>
 <p>With the slideshow on, the wall shows all the cams, then opens one full size, then goes back. A timer along the bottom tells you what is coming next, and the cam it is about to open gets a yellow frame. The ⏱ button sets how long each cam stays open, from 30 seconds to 5 minutes.</p>
 <p>You can open a cam yourself too. Use the arrows on the remote or keyboard to pick one, press OK or Enter to open it, and press Back or OK to see them all again. With a mouse or a finger, tap the name under the cam.</p>
@@ -1552,7 +1555,7 @@ ${NY_ON ? `<h2>Follow midnight on New Year’s Eve</h2>
 <p>On this page, tap the name under any cam to open it on its own page.</p>
 </section>
 </main>
-<script src="/wall.js"></script><script src="/wallsets.js?v=2"></script><script src="/wallscreen.js?v=6"></script>` + footer);
+<script src="/wall.js"></script><script src="/wallsets.js?v=2"></script><script src="/wallscreen.js?v=7"></script>` + footer);
 
 // ---- Location & category landing pages (SEO hubs) ----
 fs.mkdirSync(path.join(DIST, 'place'), { recursive: true });
@@ -1765,7 +1768,7 @@ for (const k of hubCats) {
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/browse.html">Browse</a> › ${esc(label)}</nav>
 <div class="hubhead"><h1>${surf ? 'Live surf cams, tides and surf report' : 'Live ' + esc(lc)}</h1><p>${introHtml(intro)}</p>${surf ? '<p>Pick your coast to see its cams side by side. Under each one: the next tide, and for the US, Ireland, the UK, Belgium and the Netherlands how big the waves are now and tomorrow.</p><p id="surftop"></p>' : ''}
-<div class="actions">${pickButton(list, say)}<a class="btn ghost" href="/browse.html#${k}"><span class="roomy">Filter in Browse</span><span class="tight">Filter</span></a>${['beach', 'surf', 'ski', 'wildlife', 'city'].includes(k) ? `<a class="btn ghost" href="/wall#mode=${k === 'wildlife' ? 'animals' : k}&n=6"><span class="roomy">📺 Watch them on a wall</span><span class="tight">Wall</span></a>` : ''}</div>${surf ? '' : partChips(list, 'kind=' + k)}</div>
+<div class="actions">${pickButton(list, say)}<a class="btn ghost" href="/browse.html#${k}"><span class="roomy">Filter in Browse</span><span class="tight">Filter</span></a>${['beach', 'surf', 'ski', 'wildlife', 'city'].includes(k) ? `<a class="btn ghost" href="/wall#mode=${k === 'wildlife' ? 'animals' : k}&n=6&screen=1"><span class="roomy">📺 Watch them on a wall</span><span class="tight">Wall</span></a>` : ''}</div>${surf ? '' : partChips(list, 'kind=' + k)}</div>
 ${surf ? coastSections(list) : start + sunGrid(how, shown, subWhere)}
 ${surf ? `<p class="note">Tides come from <a href="https://tides.watch/">tides.watch</a>, our own tide site. Waves come from the US National Weather Service and, for Ireland, the UK, Belgium and the Netherlands, <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0). They are forecasts for the sea near each beach, so the waves on the cam can look bigger or smaller. Not for navigation, and not a safety check: ask locally before you paddle out. <span id="tidecredit"></span></p><script src="/tides.js" defer></script>` : ''}
 ${list.length > shown.length + first.length ? `<p class="seeall"><a class="btn ghost" href="/browse?kind=${k}">See all ${many(n)}</a></p>` : ''}
@@ -2976,6 +2979,7 @@ const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-
     '/blog/*hurricane* /news/ 301',
     '/blog/* /guide/ 301',
     '/tag/* /browse 301', '/category/* /browse 301', '/webcams/* /browse 301', '/uncategorized/* /browse 301',
+    '/tv /wall#n=6&zoom=60&screen=1 302', '/tv/* /wall#n=6&zoom=60&screen=1 302', ...Object.entries(TV_WALLS).map(([a, m]) => `/tv/${a} /wall#mode=${m}&n=6&zoom=60&screen=1 302`),   // TV_WALLS; the part after # may stand in a redirect
     '/page/* / 301', '/feed/* / 301', '/comments/* / 301', '/author/* /about 301',
     '/now /live/ 301', '/right-now /live/ 301',   // what people type for the Right now pages
     ...[2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018].map(y => '/' + y + '/* /guide/ 301'),
