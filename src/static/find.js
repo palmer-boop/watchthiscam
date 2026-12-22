@@ -157,7 +157,16 @@
       kindOf: A.cams.map((r, i) => (r[3] === both && FLIES.test(names[i]) ? A.cats.length : r[3])),
       looked: new Map(), vocabulary: null,
     };
+    regions();
     return C;
+  }
+  // The regions with a page of their own bring the list of their cams with them: "bavaria" is all of them, Munich too, and not only the cams that have the word in their name.
+  function regions() {
+    if (C && T) (C.from.rgs || []).forEach(g => {
+      const n = canon(g[1]); if (T.own.has(n)) return;   // the name of a town, or it is known already (Scotland)
+      const cams = new Uint8Array(C.rows.length); g[2].forEach(i => { cams[i] = 1; });
+      T.areas.set(n, { name: g[1], lands: new Set(g[2].map(i => C.from.cos[C.rows[i][2]])), cams, for: C.from }); T.names.add(n); T.own.add(n);
+    });
   }
   function readyPages() {
     const L = window.WTC_PLACES;
@@ -190,6 +199,7 @@
     }));
     T.rows.forEach(t => t.called.forEach(n => T.names.add(n)));
     T.areas.forEach((a, n) => { T.names.add(n); T.own.add(n); });
+    regions();
     if (C) { C.vocabulary = null; C.looked.clear(); }   // they did not know these names yet
     return T;
   }
@@ -433,6 +443,8 @@
         out.near = near(t.lat, t.lon, 2e4, place.rest, have).filter((x, i) => i < 6 || (i < 24 && x[1] < 1500));
       }
       if (out.near.length && more.length) { const by = new Set(out.near.map(x => x[0])), not = i => !by.has(i); out.more = more.filter(not); out.alike = names.filter(not); }
+      // Of most cams we only know the town. How far such a cam is from a sight in the same town is a guess, so it gets no number: "London, UK" says enough.
+      if (t.sight) out.near.forEach(x => { if (x[1] < 25 && C.rows[x[0]][8] === 2) x[1] = null; });
     }
     return out;
   }
