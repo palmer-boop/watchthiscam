@@ -66979,5 +66979,49 @@
    "forest"
   ],
   "why": "An enormous white radio dish rising out of a wooded valley, floodlit at night."
+ },
+ {
+  "id": "paranal-observatory-four-giant-telescopes-and-the-sky",
+  "name": "Paranal Observatory, four giant telescopes and the sky",
+  "country": "CL",
+  "category": "space",
+  "type": "image",
+  "net": "eso",
+  "area": "Paranal, Antofagasta Region",
+  "imageUrl": "https://www.eso.org/public/archives/static/pano/latest/pano_PV_960x.jpg",
+  "refreshSeconds": 7200,
+  "channel": "European Southern Observatory (ESO)",
+  "source": "https://www.eso.org/public/outreach/webcams/",
+  "lat": -24.627,
+  "lon": -70.404,
+  "tags": [
+   "observatory",
+   "telescope",
+   "desert",
+   "night sky"
+  ],
+  "why": "The four big buildings of the Very Large Telescope in one wide sweep. At night you see the stars above them, on dark nights the Milky Way, and sometimes orange laser beams."
+ },
+ {
+  "id": "llullaillaco-volcano-from-paranal-atacama-desert",
+  "name": "Llullaillaco volcano from Paranal, Atacama Desert",
+  "country": "CL",
+  "category": "volcano",
+  "type": "image",
+  "net": "eso",
+  "area": "Paranal, Antofagasta Region",
+  "imageUrl": "https://www.eso.org/public/archives/static/pano/latest/POI/preset_7.jpg",
+  "refreshSeconds": 7200,
+  "thumbUrl": "https://www.eso.org/public/archives/static/pano/latest/POI/460x/preset_7.jpg",
+  "channel": "European Southern Observatory (ESO)",
+  "source": "https://www.eso.org/public/outreach/webcams/",
+  "lat": -24.627,
+  "lon": -70.404,
+  "tags": [
+   "volcano",
+   "mountain",
+   "desert"
+  ],
+  "why": "The 6,739 metre volcano Llullaillaco on the border with Argentina, about 190 km away across the red Atacama Desert. Haze or cloud hides it on some days."
  }
 ]

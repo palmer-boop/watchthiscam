@@ -1,10 +1,10 @@
 // Local server for the preview folder: node serve.js [port]
-const http = require('http'), fs = require('fs'), path = require('path');
+const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
 const root = path.join(__dirname, 'dist');
 const port = process.argv[2] || process.env.PORT || 5195;
 const types = {
   // No charset here: cam pages are Latin-1 and blog pages UTF-8, each page's own meta tag decides.
-  '.html': 'text/html', '.php': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
+  '.html': 'text/html', '.php': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
   '.xml': 'application/xml', '.txt': 'text/plain', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.ico': 'image/x-icon', '.woff': 'font/woff', '.woff2': 'font/woff2',
 };
@@ -32,7 +32,10 @@ http.createServer((req, res) => {
     if (!file.startsWith(root)) break;
     if (fs.existsSync(file) && fs.statSync(file).isFile()) {
       if (!path.extname(p) && !p.endsWith('/') && c.endsWith('/index.html')) { res.writeHead(301, { Location: p + '/' }); return res.end(); }
-      res.writeHead(200, { 'Content-Type': types[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+      const ext = path.extname(file).toLowerCase(), head = { 'Content-Type': types[ext] || 'application/octet-stream', 'Cache-Control': 'no-cache' };
+      // Packed for the way, as on the live site, so that speed tests tell the truth.
+      if (/^\.(html|js|css|json|svg|xml|txt)$/.test(ext) && /gzip/.test(req.headers['accept-encoding'] || '')) { res.writeHead(200, { ...head, 'Content-Encoding': 'gzip' }); return fs.createReadStream(file).pipe(zlib.createGzip()).pipe(res); }
+      res.writeHead(200, head);
       return fs.createReadStream(file).pipe(res);
     }
   }

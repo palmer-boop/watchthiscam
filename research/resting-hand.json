@@ -100,5 +100,18 @@
  "tvd32-i-80-bay-bridge-sas-tower-east": {
   "seen": "2026-12-22",
   "why": "the owner shows a card instead of a picture"
+ },
+ "erect-crested-penguins-antipodes-island": {
+  "seen": "2026-12-22",
+  "note": "The satellite dish on the island has failed. Its owner says the live picture comes back in early January 2027. Until then the stream plays older film.",
+  "why": "text running through the picture on 22 December: \"... of the satellite dish has failed. The livestream resumes in early January 2027.\"; look again about 10 January"
+ },
+ "soccer-dome-installation": {
+  "seen": "2026-12-22",
+  "why": "never starts: the owner’s logo and a waiting circle, three times on 22 December"
+ },
+ "sessom-comanche": {
+  "seen": "2026-12-22",
+  "why": "never starts in the player, three times on 22 December"
  }
 }

@@ -462,7 +462,7 @@ const THEMES = [
   ['ports-and-ships', 'Ports & ships', '🚢', /cruise|\bport\b|\bporto? d[eoi]\b|harbou?r|\bferry|\bships?\b|\bmarina\b|\bdocks?\b|wharf|\bcanal\b|bridge cam$/i],
   ['cruise-ship-cams', 'Cruise ship cams', '🛳️', /bridge cam$|cruise ship, view from on board/i],
   ['railways', 'Railways', '🚂', /rail|\btrains?\b|train station|centraal station|bahnhof|\btram\b|\bsubway\b|\bmetro station/i],
-  ['lakes-and-rivers', 'Lakes & rivers', '🏞️', /\blake\b|\blago\b|\bam see\b|[a-zäöü]{4,}see\b|\briver\b|\bloch\b|fjord(en|s)?\b|reservoir/i],
+  ['lakes-and-rivers', 'Lakes & rivers', '🏞️', /\blake\b|\blago\b|\bam see\b|\b(?!tennessee\b)[a-zäöü]{4,}see\b|\briver\b|\bloch\b|fjord(en|s)?\b|reservoir/i],
   ['zoos-and-aquariums', 'Zoos & aquariums', '🐼', /\bzoo\b|aquarium|sanctuary|wildlife park/i],
   ['birds', 'Bird cams', '🦅', /\beagles?\b(?! beach)|\bospreys?\b|\bowls?\b|\bfalcons?\b|\bbirds?\b|\bnest\b|feeder|\bstorks?\b|puffin|hummingbird|\bherons?\b|kestrel|\bcondor|albatross/i],
   ['underwater', 'Underwater', '🐠', /underwater|\breef\b|aquarium|shark|manatee|octopus|kelp|jellyfish|open sea|deep ocean/i],
@@ -499,6 +499,17 @@ const NOT_FOR_ROADS = new Set(['lakes-and-rivers', 'waterfalls', 'castles', 'squ
 // A cam from the open networks can also carry a theme as a tag (research/open-cams.json).
 const THEME_TAG = { 'river-cams': 'river', 'ocean-buoys': 'buoy', 'observatories': 'observatory', 'mountain-huts': 'hut', 'northern-lights': 'aurora', 'lighthouses': 'lighthouse', 'glaciers': 'glacier', 'waterfalls': 'waterfall', 'castles': 'castle', 'bridges': 'bridge' };
 for (const c of cams) c.themes = THEMES.filter(t => (THEME_TAG[t.slug] && (c.tags || []).includes(THEME_TAG[t.slug])) || ((t.re.test(c.was) || t.re.test(c.name || '')) && !(c.category === 'traffic' && NOT_FOR_ROADS.has(t.slug))) || (t.slug === 'national-parks' && /nps\.gov/.test(c.imageUrl || ''))).map(t => t.slug);
+// A word in a name is not always the thing itself: Lourdes is a sanctuary but no zoo, Ponte di Legno is a village, Goat's Eye is a ski lift. Found by reading every theme page on 22 December 2026.
+const THEME_NOT = {
+  'airports': /Ferris wheel/, 'birds': /bee nest|Crow.s Nest|Heron Point/i, 'bridges': /Ponte di Legno|Brückenau|Bridgehampton|Bembridge|Twin Bridges|St Bridget|Groombridge|Cambridge|Spences Bridge|near Fishing Bridge|beach and pier/i,
+  'castles': /Castle Peak|Castle Beach|^Lenk:|^Krk:/, 'cat-cams': /Cat Tien|Cat Eye/, 'churches': /nest box|falcon nest/i, 'dog-cams': /Dog Canyon|prairie dog/i, 'farm-cams': /Goat.s Eye|Sheep Rock|Cow Canyon/,
+  'glaciers': /Glacier (NP|National Park|Bay|Basin)|West Glacier/, 'indoors': /the road outside/, 'lakes-and-rivers': /^Nashville: the saloons/, 'lighthouses': /Kalapaki Beach/, 'mountain-huts': /wildlife refuge/i,
+  'national-parks': /Grand Canyon Express|Charlestown|^Boston|Rendezvous Ski|Miles City/, 'observatories': /underwater|bird observatory/i, 'ports-and-ships': /^Bar Harbor|Bay Harbor|Blue Harbor Resort|Porto de Galinhas|underwater|osprey nest|Harwich Port|^Sag Harbor|City Airport|^Albissola/i,
+  'squares-and-markets': /Market Street Bridge|Boardwalk Plaza|plaza and the slopes/, 'underwater': /above (the )?water|Sharky|Reef Resorts|REEF Surf|Green Reef|Shark River|Aquarium Resort|the beach (by|at)|Bay from the aquarium|Spring Bayou|African penguins|and open sea/i,
+  'universities': /Lourdes Hill|hospital|airport|nest|construction site/i, 'waterfalls': /Little Falls|Wasserfallboden|Turners Falls|Red Lake Falls|Franklin Falls|Ribbon Falls|Cooks Falls/,
+  'zoos-and-aquariums': /^Lourdes|F[áa]tima|cat sanctuary|kitten|bird sanctuary|Rowe Sanctuary|whale sanctuary|condor sanctuary|farm sanctuary|the beach (by|at)|Bay from the aquarium/i,
+};
+for (const c of cams) c.themes = c.themes.filter(t => !(THEME_NOT[t] && THEME_NOT[t].test(c.name || '')));
 // A pick made by YouTube video id follows the cam when its stream restarts under a new id (research/heal.json: old id -> new id).
 const HEAL = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'heal.json'))); } catch (e) { return {}; } })();
 const healed = v => { for (let n = 0; HEAL[v] && n < 8; n++) v = HEAL[v]; return v; };
@@ -863,6 +874,14 @@ const tripKeys = c => [c.city && 'city:' + c.city.slug, c.state && 'state:' + sl
 const tripName = c => (c.city && c.city.name) || c.state || c.countryLabel || '';
 // Thrills: the dramatic ones.
 const THRILL = /volcano|nazar|aurora|fuji|matterhorn|jungfrau|times square|vegas|bourbon|nightlife|night|safari|africa|lion|storm|hurricane|falls|piccadilly|rocket|shibuya|big ?wave|pipeline|banzai/i;
+// "Closer to home" on the home page: the best cams of every time zone, in /near/<zone>.json. The visitor's own clock says which one to fetch, so nobody is asked where they are.
+const NEAR = {};
+for (const c of ORDER) if (c.tz && awake(c) && showable(c) && !isFW(c) && !c.strip && !c.tour && !['traffic', 'other', 'space'].includes(c.category) && (LOOKS[c.id] || 3) >= 3 && c.loc !== 'country' && c.mla != null) (NEAR[c.tz] = NEAR[c.tz] || []).push(c);
+for (const z in NEAR) {
+  const pick = [], many = (k, v) => pick.filter(x => x[k] === v).length;
+  for (const c of NEAR[z]) if (pick.length < 30 && many('place', c.place) < 2 && many('category', c.category) < 8) pick.push(c);
+  if (pick.length < 8) delete NEAR[z]; else NEAR[z] = pick;
+}
 const thrills = bestFirst(cams.filter(c => ['volcano', 'surf', 'bar'].includes(c.category) || THRILL.test(c.was + ' ' + c.catLabel)));
 
 fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam: live cameras from around the world',
@@ -896,6 +915,8 @@ fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam: live camer
 <script>(function(){var d=new Date();if(d.getMonth()===0&&d.getDate()>6)document.getElementById('xmas').style.display='none';})();</script>` : ''}
 <div class="section-head"><h2>Good to watch now <span class="muted-h">it is daytime there</span></h2><a href="/browse.html">Browse all <span class="roomy">${cams.filter(awake).length.toLocaleString('en')} </span>→</a></div>
 <div class="grid" id="goodgrid">${strip}</div>
+<div class="section-head" id="nearhead" data-zones="${esc(Object.keys(NEAR).sort().join('|'))}" hidden><h2>Closer to home <span class="muted-h" id="nearsub">cams in your part of the world</span></h2><a id="nearlink" href="/map">On the map →</a></div>
+<div class="grid fewer" id="neargrid"></div>
 <div class="section-head" id="recenthead" hidden><h2>Recently watched</h2></div>
 <div class="grid" id="recentgrid"></div>
 <a class="cotd" id="cotd" hidden href="#"></a>
@@ -2933,6 +2954,11 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   for (const d of uniq(homeRows.map(dayOf).filter(Boolean)).sort().reverse()) if (justIn.size < 60) homeRows.forEach(c => dayOf(c) === d && justIn.add(c));
   fs.writeFileSync(path.join(DIST, 'home.json'), JSON.stringify(homeRows
     .map(c => [c.id, seoName(c), c.place, isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), rnd(c.mla, 1), rnd(c.mln, 1), c.catLabel, c.tz || '', ...((justIn.has(c) ? 1 : 0) + (THR.has(c) ? 2 : 0) ? [(justIn.has(c) ? 1 : 0) + (THR.has(c) ? 2 : 0)] : [])])));
+  fs.mkdirSync(path.join(DIST, 'near'), { recursive: true });
+  for (const z in NEAR) {
+    const n = {}; NEAR[z].forEach(c => n[c.country] = (n[c.country] || 0) + 1); const [co, most] = Object.entries(n).sort((a, b) => b[1] - a[1])[0], own = most >= NEAR[z].length * 0.8 && co !== 'US' && countrySlug[co];
+    fs.writeFileSync(path.join(DIST, 'near', z.replace(/\//g, '-') + '.json'), JSON.stringify({ land: own ? inThe(countryName[co]) : '', href: own ? '/place/' + countrySlug[co] : '', cams: NEAR[z].map(c => [c.id, seoName(c), c.place, isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), rnd(c.mla, 1), rnd(c.mln, 1), c.catLabel, c.tz]) }));
+  }
   // The newest cams on the home page: the best of the latest day or days on which cams were added.
   { const f = path.join(DIST, 'index.html'), when = c => awake(c) && ADDED[c.id] > ADDED_START ? ADDED[c.id] : '', days = uniq(cams.map(when).filter(Boolean)).reverse(), pick = [];
     const many = (k, v) => pick.filter(x => x[k] && x[k] === v).length;

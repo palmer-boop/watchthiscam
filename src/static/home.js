@@ -57,6 +57,18 @@
     // Good to watch now: the best ones in daylight, changing a little every hour.
     var h = Math.floor(Date.now() / 3600000), start = day.length > 24 ? (h * 5) % Math.min(48, day.length - 8) : 0;
     var good = take(mixed(day.slice(start).concat(day.slice(0, start)), 2), 8); if (good.length >= 4) $('goodgrid').innerHTML = good.map(card).join('');
+    // Closer to home: the visitor's own time zone. By night only places that are lit up.
+    (function () {
+      var el = $('nearhead'), z = '', OLD = { 'Asia/Calcutta': 'Asia/Kolkata', 'Europe/Kiev': 'Europe/Kyiv', 'America/Buenos_Aires': 'America/Argentina/Buenos_Aires', 'Asia/Saigon': 'Asia/Ho_Chi_Minh', 'Asia/Katmandu': 'Asia/Kathmandu', 'Atlantic/Faeroe': 'Atlantic/Faroe', 'America/Godthab': 'America/Nuuk' };
+      try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      z = OLD[z] || z; if (!el || !z || ('|' + el.getAttribute('data-zones') + '|').indexOf('|' + z + '|') < 0) return;
+      fetch('/near/' + z.replace(/\//g, '-') + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (n) {
+        var l = n.cams.filter(function (c) { return !used[c[0]] && (sun(c[5], c[6]) > -3 || /streets|Harbours|Landmarks|Bars/.test(c[7])); }), turn = Math.floor(Date.now() / 86400000) % 3;
+        if (l.length > 11) l = l.slice(turn).concat(l.slice(0, turn)); if (l.length < 4) return;
+        if (n.land) { $('nearsub').textContent = 'live from ' + n.land; $('nearlink').href = n.href; $('nearlink').textContent = 'See all →'; }
+        fill('neargrid', take(l, l.length < 8 ? 4 : 8), 'nearhead');
+      }).catch(function () {});
+    })();
     // Cam of the day: the same one for everybody, unless it is dark there while you look.
     if (all.length) {
       var d0 = Math.floor(Date.now() / 86400000) * 37 % all.length, pick = null;
