@@ -1773,7 +1773,7 @@ ${moreLinks(['Other kinds of cam', allKinds(k)], [`Where most of these are`, byN
 </main>${HUBJS}` + footer);
 }
 
-// The town and region pages close to a town, nearest first (a region reaches further).
+// The town and region pages close to a town, nearest first (a region reaches further). At the top of a page with only a few cams, and under the cams where the page starts with big pictures.
 const nearTowns = d => { const l = hubCities.filter(o => o !== d).map(o => [o, kmBetween(d.lat, d.lon, o.lat, o.lon)]).filter(x => x[1] <= (d.region || x[0].region ? 110 : 80)).sort((a, b) => a[1] - b[1]).slice(0, 6); return l.length ? `<nav class="hubchips" aria-label="Places near ${esc(inThe(d.name))}"><span class="chipword">Near here</span>${l.map(([o]) => chip('/city/' + o.slug, o.name, awakeIn(cityCams[o.slug]))).join('')}</nav>` : ''; };
 // City pages (the biggest webcam-search queries)
 fs.mkdirSync(path.join(DIST, 'city'), { recursive: true });
@@ -1806,8 +1806,8 @@ for (const d of hubCities) {
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › ${cross ? lands.map(x => x[1] ? `<a href="/place/${x[1]}.html">${esc(x[0])}</a>` : esc(x[0])).join(', ') : (country && countrySlug[d.cc]) ? `<a href="/place/${countrySlug[d.cc]}.html">${esc(country)}</a>` : `<a href="/browse.html">Browse</a>`}${home.map(h => ` › <a href="${h[1]}">${esc(h[0])}</a>`).join('')} › ${esc(name)}</nav>
 <div class="hubhead"><h1>Live webcams ${inWord(name)} ${esc(inName)}</h1>${gb.lede}<p>${introHtml(intro)}</p>${clockLine(inName, list, [d.lat, d.lon])}
-${hubButtons(list, say, mapButton('city', d.slug, list))}${nearTowns(d)}</div>
-${start}${toldGrid(others, sub)}
+${hubButtons(list, say, mapButton('city', d.slug, list))}${start ? '' : nearTowns(d)}</div>
+${start}${toldGrid(others, sub)}${start ? nearTowns(d) : ''}
 ${roads.length ? `<details class="roads"${roads.length < 9 ? ' open' : ''}><summary>${roads.length === 1 ? 'One more road cam' : roads.length + ' more road cams'} ${inWord(name)} ${esc(inName)}</summary><ul>${roads.map(c => `<li><a href="/cam/${c.id}.html">${esc(c.name)}</a></li>`).join('')}</ul></details>\n` : ''}${gb.bottom}${NO_TRIP.has(d.cc) ? '' : hubTrip(name, 'city:' + d.slug, (d.region ? name.split(' and ')[0] : name) + (country && country !== name ? ', ' + country : ''))}${moreLinks([`More ${home.length ? inWord(home[0][0]) + ' ' + inThe(home[0][0]) + ' and close by' : country ? 'of ' + inThe(country) : 'places'}`, [...home, ...kin]], ['The same kinds of cam around the world', kindsIn(list)])}
 </main>${HUBJS}` + footer);
 }

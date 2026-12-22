@@ -13,6 +13,7 @@
 .card .meta em { display: block; font-style: normal; font-size: 17px; line-height: 1.45; color: #3c4657; margin: 5px 0 7px; }
 .part { margin-top: 36px; }
 .hubchips + .part, .hubhead + .part { margin-top: 24px; }
+.grid + .hubchips { margin-top: 26px; }
 .part .section-head { margin: 0 0 14px; }
 .part .section-head h2 a { color: var(--ink); font-size: inherit; }
 .part .section-head > a { padding: 8px 0; white-space: nowrap; }

@@ -156,7 +156,8 @@ p.kbd-hint { margin: 18px 0 0; }
   .hero p { margin: -6px 0 0; line-height: 1.5; }
   .hero-side { order: 2; }
   .film-row { display: none; }
-  .home .tiles, .home .tiles.more, .home .tiles.five, .kindpics { grid-template-columns: 1fr 1fr; }
+  .home .tiles, .home .tiles.more, .home .tiles.five, .kindpics { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }   /* minmax: a long word like Massachusetts does not make the page wider than the phone */
+  .home .tile { padding-left: 11px; padding-right: 9px; }
   .nowstripe { display: block; padding: 12px 0; }
   .nowstripe b { margin-right: 6px; }
   .nowstripe .livedot { margin-right: 9px; }
