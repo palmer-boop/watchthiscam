@@ -106,7 +106,7 @@ const LICENCE_LINES = [
   [/tripcheck\.com\/.*USCG|Coast Guard/i, 'Camera courtesy of the United States Coast Guard, shown via ODOT TripCheck.', 'https://www.tripcheck.com/'],
   [/tripcheck\.com/, 'Camera courtesy of ODOT (Oregon Department of Transportation), via TripCheck.', 'https://www.tripcheck.com/Pages/Frequently-Asked-Questions'],
 ];
-const licenceLine = c => { const N = netOf(c); if (N) return `<p class="licence">${esc(N.credit)}. ${esc(N.licence)} <a href="${esc(N.licenceUrl)}" target="_blank" rel="noopener">More</a></p>`; if (c.type !== 'image') return ''; const key = (c.imageUrl || '') + ' ' + (c.channel || ''); const m = LICENCE_LINES.find(([re]) => re.test(key)); return m ? `<p class="licence">${esc(m[1])} <a href="${esc(m[2])}" target="_blank" rel="noopener">Licence and terms</a></p>` : ''; };
+const licenceLine = c => { const N = netOf(c); if (N) return `<p class="licence">${esc(c.credit || N.credit)}. ${esc(N.licence)} <a href="${esc(N.licenceUrl)}" target="_blank" rel="noopener">More</a></p>`; if (c.type !== 'image') return ''; const key = (c.imageUrl || '') + ' ' + (c.channel || ''); const m = LICENCE_LINES.find(([re]) => re.test(key)); return m ? `<p class="licence">${esc(m[1])} <a href="${esc(m[2])}" target="_blank" rel="noopener">Licence and terms</a></p>` : ''; };
 // Tide-times cross-link to tides.watch: match a coastal cam to the nearest tide spot (contextual, not sitewide).
 const TIDES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'tides-spots.json'))); } catch (e) { return []; } })();
 const kmBetween = (a, b, c, d) => { const R = 6371, t = x => x * Math.PI / 180, dla = t(c - a), dlo = t(d - b); const h = Math.sin(dla / 2) ** 2 + Math.cos(t(a)) * Math.cos(t(c)) * Math.sin(dlo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
@@ -160,8 +160,8 @@ function blurb(c) {
     nature: `A live view over nature${where}, changing with the light and the weather.`,
     ski: `A live mountain cam${where}. Snow, cloud or blue sky, see it as it is now.`,
     mountain: `A live mountain view${where}. Watch the weather roll across the peaks.`,
-    volcano: `A live volcano cam${where}. Yes, really — the real thing, right now.`,
-    weather: `A live look at the sky${where}. Sun, cloud, storm — whatever's overhead now.`,
+    volcano: `A live volcano cam${where}. Yes, really: the real thing, right now.`,
+    weather: `A live look at the sky${where}. Sun, cloud, storm: whatever's overhead now.`,
     traffic: `A live road cam${where}. The traffic, the weather, the time of day.`,
     landmark: `A live view of a famous landmark${where}, exactly as it looks right now.`,
     bar: `A live cam from a bar${where}. Pull up a stool and watch the night unfold.`,
@@ -438,14 +438,14 @@ function camJsonLd(c) {
   const main = isPlayer(c)
     ? (c.thumbUrl ? {
         '@context': 'https://schema.org', '@type': 'VideoObject',
-        name: `${c.name} — live cam`, description: c.blurb,
+        name: `${c.name}, live cam`, description: c.blurb,
         thumbnailUrl: [absUrl(c.thumbUrl)], uploadDate: BUILD_DATE, embedUrl: c.direct ? SITE_URL + c.embedUrl : c.embedUrl, url,
         publication: { '@type': 'BroadcastEvent', isLiveBroadcast: true, startDate: BUILD_DATE },
       } : null)
     : c.type !== 'image'
     ? {
         '@context': 'https://schema.org', '@type': 'VideoObject',
-        name: `${c.name} — live cam`, description: c.blurb,
+        name: `${c.name}, live cam`, description: c.blurb,
         thumbnailUrl: [`https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg`],
         uploadDate: BUILD_DATE,
         embedUrl: `https://www.youtube-nocookie.com/embed/${c.videoId}`,
@@ -454,7 +454,7 @@ function camJsonLd(c) {
       }
     : isFW(c) ? null : {
         '@context': 'https://schema.org', '@type': 'ImageObject',
-        name: `${c.name} — live cam`, description: c.blurb,
+        name: `${c.name}, live cam`, description: c.blurb,
         contentUrl: c.imageUrl, thumbnailUrl: c.imageUrl, url,
       };
   const crumbs = {
@@ -514,7 +514,7 @@ const header = `<header class="top"><div class="wrap">
 <a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a>
 </nav></div></header>`;
 const footer = `<footer><div class="wrap">
-<span>Watch This Cam — a window onto the world. Cameras belong to their operators and link back to the source; some provided via windy.com and YouTube.</span>
+<span>Watch This Cam: a window onto the world. Cameras belong to their operators and link back to the source; some provided via windy.com and YouTube.</span>
 <span><a href="/about.html">About</a> &nbsp; <a href="/live/">Right now</a> &nbsp; <a href="/news/">Happening now</a> &nbsp; <a href="/new.html">Newest cams</a> &nbsp; <a href="/widget.html">Embed a cam</a> &nbsp; <a href="/random.html">Random cam</a></span>
 </div></footer>
 <script>
@@ -822,7 +822,7 @@ applyHash();render();
 </script>` + footer);
 
 // ---- Random ----
-fs.writeFileSync(path.join(DIST, 'random.html'), head('Random cam — Watch This Cam', 'A random live camera.').replace('content="index,follow"', 'content="noindex,follow"') + `
+fs.writeFileSync(path.join(DIST, 'random.html'), head('Random cam | Watch This Cam', 'A random live camera.').replace('content="index,follow"', 'content="noindex,follow"') + `
 <canvas id="s" style="position:fixed;inset:0;width:100%;height:100%;background:#000;image-rendering:pixelated"></canvas>
 <div style="position:fixed;right:22px;top:18px;font:800 22px/1 'Courier New',monospace;color:#9bff9b;text-shadow:0 0 8px rgba(100,255,120,.7);letter-spacing:3px" id="ch"></div>
 <script src="/pick.js"></script>
@@ -1114,17 +1114,17 @@ ${trip ? `<div class="box tripbox"><h3>Plan a trip</h3>${trip}</div>` : ''}
 });
 
 // ---- About ----
-fs.writeFileSync(path.join(DIST, 'about.html'), head('About — Watch This Cam', 'What Watch This Cam is: a free site for watching live public cameras from around the world, one click at a time. No account and nothing to install.', null, '/about.html') + header + `
+fs.writeFileSync(path.join(DIST, 'about.html'), head('About | Watch This Cam', 'What Watch This Cam is: a free site for watching live public cameras from around the world, one click at a time. No account and nothing to install.', null, '/about.html') + header + `
 <main class="wrap"><div class="page">
 <h1>About Watch This Cam</h1>
 <p>Watch This Cam started back in 2011 as a bit of fun: hit a button and get dropped onto a random live webcam from somewhere in the world. You never knew what you'd get.</p>
-<p>This is the 2026 revival. Every camera here is a public, live stream that its own operator — a town, a surf club, a harbour, a university, a wildlife charity — chose to put online. We don't host any video; we just point you at it and link back to the source.</p>
+<p>This is the 2026 revival. Every camera here is a public, live stream that its own operator (a town, a surf club, a harbour, a university, a wildlife charity) chose to put online. We don't host any video; we just point you at it and link back to the source.</p>
 <p>So go on. <a href="/random.html">Hit the button</a> and see where you end up.</p>
 <p class="credit">Not affiliated with any of the camera operators. If you run one of these cams and would like it removed, get in touch.</p>
 </div></main>` + footer);
 
 // ---- 404 (its presence also stops Cloudflare Pages serving the homepage as a 200 for unknown URLs) ----
-fs.writeFileSync(path.join(DIST, '404.html'), head('Page not found — Watch This Cam', 'That page does not exist.').replace('content="index,follow"', 'content="noindex,follow"') + header + `
+fs.writeFileSync(path.join(DIST, '404.html'), head('Page not found | Watch This Cam', 'That page does not exist.').replace('content="index,follow"', 'content="noindex,follow"') + header + `
 <main class="wrap"><div class="page">
 <h1>That cam has gone dark</h1>
 <p>We couldn't find that page. It may have moved, or the camera was taken offline.</p>
@@ -1149,10 +1149,10 @@ document.getElementById('empty').hidden=list.length>0;
 </script>` + footer);
 
 // ---- Thrills ----
-fs.writeFileSync(path.join(DIST, 'thrills.html'), head('Thrills — Watch This Cam', 'The most dramatic live cams on Watch This Cam: erupting volcanoes, big surf, city nightlife, safari waterholes and more. Free to watch, right now.', null, '/thrills.html') + header + `
+fs.writeFileSync(path.join(DIST, 'thrills.html'), head('Thrills | Watch This Cam', 'The most dramatic live cams on Watch This Cam: erupting volcanoes, big surf, city nightlife, safari waterholes and more. Free to watch, right now.', null, '/thrills.html') + header + `
 <main class="wrap">
 <div class="section-head"><h1>⚡ Thrills</h1><a href="/browse.html">Browse all →</a></div>
-<p style="color:var(--muted);margin:-6px 0 16px">Volcanoes, big surf, buzzing nightlife, safari waterholes — the cams with a bit of drama. ${thrills.length} of them.</p>
+<p style="color:var(--muted);margin:-6px 0 16px">Volcanoes, big surf, buzzing nightlife, safari waterholes: the cams with a bit of drama. ${thrills.length} of them.</p>
 <div class="grid">${thrills.map(card).join('\n')}</div>
 </main>` + footer);
 
@@ -1287,7 +1287,7 @@ function guideBits(key, list) {
   const byId = Object.fromEntries(list.map(c => [c.id, c]));
   const picks = (g.picks || []).filter(p => byId[p.id] && awake(byId[p.id]));
   const para = t => (Array.isArray(t) ? t : [t]).map(x => `<p>${esc(x)}</p>`).join('');
-  const top = picks.length ? `<section class="cityguide"><h2>${esc(g.picksTitle || 'Where to start')}</h2><ol class="picks">${picks.map(p => `<li><a href="/cam/${p.id}.html">${esc(byId[p.id].name)}</a> — ${esc(p.why)}</li>`).join('')}</ol></section>` : '';
+  const top = picks.length ? `<section class="cityguide"><h2>${esc(g.picksTitle || 'Where to start')}</h2><ol class="picks">${picks.map(p => `<li><a href="/cam/${p.id}.html">${esc(byId[p.id].name)}</a>: ${esc(p.why)}</li>`).join('')}</ol></section>` : '';
   const bottom = (g.sections || []).map(x => `<section class="cityguide"><h2>${esc(x.h)}</h2>${para(x.p)}</section>`).join('')
     + ((g.faq || []).length ? `<section class="faq"><h2>Questions</h2>${g.faq.map(x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('\n')}</section>` : '');
   const ld = (g.faq || []).length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }] : [];
@@ -1300,9 +1300,9 @@ for (const co of hubCountries) {
   const byCat = {}; list.forEach(c => byCat[c.category] = (byCat[c.category] || 0) + 1);
   const topCats = Object.entries(byCat).filter(([k]) => k !== 'other').sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => CATS[k].toLowerCase());
   const live = livecount(list);
-  const title = `${name} Live Webcams — watch ${list.length} ${list.length === 1 ? 'camera' : 'cameras'} now`;
+  const title = `${name} Live Webcams: watch ${list.length} ${list.length === 1 ? 'camera' : 'cameras'} now`;
   const desc = hubDesc(list.length, name, topCats, localPhrase(co));
-  const intro = `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${name} right now${topCats.length ? ` — ${topCats.join(', ')}` : ''}.${live ? (list.length === 1 ? ' It is live video.' : ` ${live} of them ${live === 1 ? 'is' : 'are'} live video.`) : ''} Pick one to watch, or hit Surprise me to shuffle through them.`;
+  const intro = `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${name} right now${topCats.length ? `: ${topCats.join(', ')}` : ''}.${live ? (list.length === 1 ? ' It is live video.' : ` ${live} of them ${live === 1 ? 'is' : 'are'} live video.`) : ''} Pick one to watch, or hit Surprise me to shuffle through them.`;
   const shown = list.slice(0, 160), gb = guideBits('place:' + countrySlug[co], list);
   const ld = [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Live webcams in ${name}`, description: gb.desc || desc, url: SITE_URL + cleanPath(p), isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
@@ -1341,9 +1341,9 @@ for (const k of hubCats) {
   hubUrls.push(p);
   const countries = [...new Set(list.map(c => c.countryLabel).filter(Boolean))];
   const live = livecount(list), lc = label.toLowerCase();
-  const title = surf ? `Live surf cams with tides and a surf report | Watch This Cam` : `Live ${label} — watch ${list.length} now | Watch This Cam`;
+  const title = surf ? `Live surf cams with tides and a surf report | Watch This Cam` : `Live ${label}: watch ${list.length} now | Watch This Cam`;
   const desc = surf ? `Watch ${list.length} live surf cams, grouped by coast, with tides and a wave forecast. California, Hawaii, Florida, Ireland, Cornwall, Portugal, South Africa and more. Free, no sign-up.` : `Watch ${list.length} live ${lc} from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'} right now${live ? `, ${live} of them live video` : ''}. Pick one, or shuffle through them with Surprise me. Free to watch, no sign-up.`;
-  const intro = `${list.length} live ${lc} from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'} around the world${live ? `, ${live} of them live video` : ''}. Watching is free — pick one, or hit Surprise me to shuffle.`;
+  const intro = `${list.length} live ${lc} from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'} around the world${live ? `, ${live} of them live video` : ''}. Watching is free: pick one, or hit Surprise me to shuffle.`;
   const shown = list.slice(0, 160);
   const ld = [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Live ${lc}`, description: desc, url: SITE_URL + cleanPath(p), isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
@@ -1374,9 +1374,9 @@ for (const d of hubCities) {
   const byCat = {}; list.forEach(c => byCat[c.category] = (byCat[c.category] || 0) + 1);
   const topCats = Object.entries(byCat).filter(([k]) => k !== 'other').sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => CATS[k].toLowerCase());
   const live = livecount(list), country = countryName[d.cc] || '';
-  const title = `${name} Live Webcams — watch ${list.length} ${list.length === 1 ? 'camera' : 'cameras'} now`;
+  const title = `${name} Live Webcams: watch ${list.length} ${list.length === 1 ? 'camera' : 'cameras'} now`;
   const desc = hubDesc(list.length, name + (country ? ', ' + country : ''), topCats);
-  const intro = `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${name}${country ? ', ' + country : ''} right now${topCats.length ? ` — ${topCats.join(', ')}` : ''}.${live ? (list.length === 1 ? ' It is live video.' : ` ${live} of them ${live === 1 ? 'is' : 'are'} live video.`) : ''} Pick one, or hit Surprise me to shuffle.`;
+  const intro = `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${name}${country ? ', ' + country : ''} right now${topCats.length ? `: ${topCats.join(', ')}` : ''}.${live ? (list.length === 1 ? ' It is live video.' : ` ${live} of them ${live === 1 ? 'is' : 'are'} live video.`) : ''} Pick one, or hit Surprise me to shuffle.`;
   const gb = guideBits('city:' + d.slug, list);
   const ld = [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Live webcams in ${name}`, description: gb.desc || desc, url: SITE_URL + cleanPath(p), isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
@@ -1422,10 +1422,10 @@ for (const st of hubStates) {
   const topCats = Object.entries(byCat).filter(([k]) => k !== 'other').sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => CATS[k].toLowerCase());
   const trip = tripLinks(st, ['state:' + slugify(st)]);
   writeHub({ dir: 'state', slug: slugify(st), list,
-    title: `${st} Live Webcams — watch ${list.length} ${list.length === 1 ? 'camera' : 'cameras'} now`,
+    title: `${st} Live Webcams: watch ${list.length} ${list.length === 1 ? 'camera' : 'cameras'} now`,
     desc: hubDesc(list.length, st + ', USA', topCats),
     h1: `Live webcams in ${st}`,
-    intro: `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${st} right now${topCats.length ? ` — ${topCats.join(', ')}` : ''}.${live ? (list.length === 1 ? ' It is live video.' : ` ${live} of them ${live === 1 ? 'is' : 'are'} live video.`) : ''} Pick one, or hit Surprise me to shuffle.`,
+    intro: `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${st} right now${topCats.length ? `: ${topCats.join(', ')}` : ''}.${live ? (list.length === 1 ? ' It is live video.' : ` ${live} of them ${live === 1 ? 'is' : 'are'} live video.`) : ''} Pick one, or hit Surprise me to shuffle.`,
     crumbsHtml: `<a href="/">Home</a> › ${countrySlug.US ? `<a href="/place/${countrySlug.US}.html">USA</a>` : 'USA'} › ${esc(st)}`,
     crumbLd: [['Home', '/'], ['USA', countrySlug.US ? '/place/' + countrySlug.US : '/browse'], [st]],
     after: trip ? `<div class="section-head"><h2>Plan a trip to ${esc(st)}</h2></div><div class="triprow">${trip}</div>` : '' });
@@ -1468,7 +1468,7 @@ for (const t of hubThemes) {
   const list = videoFirst(themeCams[t.slug]), live = livecount(list), [pageName, what] = THEME_COPY[t.slug] || ROAD_COPY[t.slug] || [`Live ${t.name} Webcams`, t.name];
   const countries = [...new Set(list.map(c => c.countryLabel).filter(Boolean))];
   writeHub({ dir: 'theme', slug: t.slug, list,
-    title: `${pageName} — watch ${list.length} now | Watch This Cam`,
+    title: `${pageName}: watch ${list.length} now | Watch This Cam`,
     desc: `${what}: ${list.length} live cameras from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'}, free to watch right now on Watch This Cam. Pick one, or shuffle through them with Surprise me.`,
     h1: pageName,
     intro: `${what}. ${list.length} live cameras from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'}${live ? `, ${live} of them live video` : ''}. Pick one, or hit Surprise me to shuffle.`,
@@ -1538,10 +1538,10 @@ const LIVE_PAGES = [
   { slug: 'sunrise', mode: 'sunrise', sun: 1, nav: 'Sunrises happening now', sub: 'Where the day is starting', title: 'Watch a sunrise right now: live cams where the sun is coming up', metaTitle: 'Live sunrise cams: watch the sun come up right now | Watch This Cam',
     desc: 'Somewhere in the world the sun is rising right now. These are the live webcams where it is happening, soonest first, with the cloudy ones at the bottom.',
     intro: 'The sun is always coming up somewhere. We work out where it is rising at our camera locations this minute, check the clouds, and list them soonest first, with the cloudy ones at the bottom. Not every camera faces east, so try a few.' },
-  { slug: 'warmest', mode: 'warm', nav: 'Warmest cams right now', sub: 'Who has the sunshine', title: 'The warmest live cams in the world right now', metaTitle: 'Warmest places right now — live webcams | Watch This Cam',
+  { slug: 'warmest', mode: 'warm', nav: 'Warmest cams right now', sub: 'Who has the sunshine', title: 'The warmest live cams in the world right now', metaTitle: 'Warmest places right now: live webcams | Watch This Cam',
     desc: 'The warmest live webcam locations in the world right now, ranked by the current temperature. Click through and see the heat for yourself.',
     intro: 'Where is it hot right now? We check the temperature at our camera locations around the world and rank them, warmest first. Click any one to watch it live.' },
-  { slug: 'coldest', mode: 'cold', nav: 'Coldest cams right now', sub: 'Who is freezing', title: 'The coldest live cams in the world right now', metaTitle: 'Coldest places right now — live webcams | Watch This Cam',
+  { slug: 'coldest', mode: 'cold', nav: 'Coldest cams right now', sub: 'Who is freezing', title: 'The coldest live cams in the world right now', metaTitle: 'Coldest places right now: live webcams | Watch This Cam',
     desc: 'The coldest live webcam locations in the world right now, ranked by the current temperature. Click through and watch the snow and ice live.',
     intro: 'Where is it properly cold right now? We check the temperature at our camera locations around the world and rank them, coldest first. Click any one to watch it live.' },
   { slug: 'snowing', mode: 'snow', nav: 'Where it is snowing now', sub: 'Live snow, heaviest first', title: 'Is it snowing right now? Live cams where snow is falling', metaTitle: 'Where is it snowing right now? Live snow webcams | Watch This Cam',
@@ -1574,7 +1574,7 @@ ${liveNav(l.slug)}
   const zone = cams.filter(c => ((c.loc === 'exact' || c.loc === 'city') && c.mla >= 62) || c.themes.includes('northern-lights'))
     .filter(c => c.category !== 'traffic' && c.mla != null).sort((a, b) => (isPhoto(a) ? 1 : 0) - (isPhoto(b) ? 1 : 0)).slice(0, 60);
   const title = 'Northern lights tonight: the aurora forecast and live cams', desc = 'Will the northern lights show tonight? The live Kp index and three-day aurora forecast from NOAA, plus live cams from inside the aurora zone and which of them are in the dark right now.';
-  fs.writeFileSync(path.join(DIST, 'live', 'northern-lights.html'), bodyLive(head('Northern lights tonight — live aurora forecast and cams | Watch This Cam', desc, null, p, liveLd(title, desc, p)), 'aurora') + header + `
+  fs.writeFileSync(path.join(DIST, 'live', 'northern-lights.html'), bodyLive(head('Northern lights tonight: live aurora forecast and cams | Watch This Cam', desc, null, p, liveLd(title, desc, p)), 'aurora') + header + `
 <main class="wrap article">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/live/">Right now</a> › Northern lights tonight</nav>
 <div class="hubhead"><h1>Northern lights tonight</h1><p class="lede">Two things decide whether you see the aurora: how active the sun is, and whether it is dark and clear where the camera is. This page shows the first, live from NOAA, and tells you which of our northern cams are in the dark right now.</p></div>
@@ -1595,7 +1595,7 @@ ${liveNav('northern-lights')}
 {
   const p = '/live/earthquakes.html'; liveUrls.push(p);
   const title = 'Live earthquake map: this week’s quakes and the nearest cams', desc = 'Every earthquake of magnitude 4.5 or more in the past 7 days on a live map, from the US Geological Survey, with the nearest live webcam to each one.';
-  fs.writeFileSync(path.join(DIST, 'live', 'earthquakes.html'), bodyLive(head('Live earthquake map — recent quakes and the nearest webcams | Watch This Cam', desc, null, p, liveLd(title, desc, p)), 'quakes') + header + `
+  fs.writeFileSync(path.join(DIST, 'live', 'earthquakes.html'), bodyLive(head('Live earthquake map: recent quakes and the nearest webcams | Watch This Cam', desc, null, p, liveLd(title, desc, p)), 'quakes') + header + `
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <main class="wrap article">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/live/">Right now</a> › Earthquakes this week</nav>
@@ -1617,7 +1617,7 @@ const newest = cams.filter(c => ADDED[c.id] && ADDED[c.id] > ADDED_START).sort((
   const byDay = {}; newest.slice(0, 240).forEach(c => (byDay[ADDED[c.id]] = byDay[ADDED[c.id]] || []).push(c));
   const fmtDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const desc = newest.length ? `The newest live webcams on Watch This Cam: ${newest.length} cameras added since launch, latest first. See what has just been switched on, from beaches and harbours to barns and bars.` : 'The newest live webcams added to Watch This Cam.';
-  fs.writeFileSync(path.join(DIST, 'new.html'), head('Newest live cams — just added | Watch This Cam', desc, newest[0] ? bigThumb(newest.find(c => isYT(c)) || newest[0]) : null, '/new.html', liveLd('Newest live cams', desc, '/new.html')) + header + `
+  fs.writeFileSync(path.join(DIST, 'new.html'), head('Newest live cams: just added | Watch This Cam', desc, newest[0] ? bigThumb(newest.find(c => isYT(c)) || newest[0]) : null, '/new.html', liveLd('Newest live cams', desc, '/new.html')) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › Newest cams</nav>
 <div class="hubhead"><h1>Newest live cams</h1><p>${newest.length ? `${newest.length} cameras added since we relaunched, latest first.` : 'Nothing new since launch yet. Check back soon.'}</p></div>
@@ -1627,7 +1627,7 @@ ${hubFooter}
 </main>` + footer);
 }
 // "Right now" index
-fs.writeFileSync(path.join(DIST, 'live', 'index.html'), head('Right now — live weather, aurora and earthquakes over the cams | Watch This Cam', 'What is happening right now where the cameras are: sunsets and sunrises, the warmest and coldest cams, tonight’s northern lights forecast and this week’s earthquakes.', null, '/live/', liveLd('Right now', 'Live data laid over the cams.', '/live/')) + header + `
+fs.writeFileSync(path.join(DIST, 'live', 'index.html'), head('Right now: live weather, aurora and earthquakes over the cams | Watch This Cam', 'What is happening right now where the cameras are: sunsets and sunrises, the warmest and coldest cams, tonight’s northern lights forecast and this week’s earthquakes.', null, '/live/', liveLd('Right now', 'Live data laid over the cams.', '/live/')) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › Right now</nav>
 <div class="hubhead"><h1>Right now</h1><p>What is happening this minute where the cameras are.</p></div>
@@ -1857,49 +1857,49 @@ const ARTICLES = [
     ],
   },
   {
-    slug: 'ireland-live-cams', title: 'Watch Ireland live — a little bit of home',
-    metaTitle: 'Live cams of Ireland — watch home right now | Watch This Cam',
-    desc: 'Live webcams from all over Ireland — the Forty Foot, Howth Harbour, Cobh, Lahinch and the Wild Atlantic Way. A window home, wherever you are in the world.',
-    lede: 'If home feels a long way off tonight, here’s the next best thing — cameras pointed at Ireland right now. The Forty Foot at first light, boats in Howth Harbour, a Dublin street in the rain. No ads, no edit, just home, live. Put the kettle on.',
+    slug: 'ireland-live-cams', title: 'Watch Ireland live: a little bit of home',
+    metaTitle: 'Live cams of Ireland: watch home right now | Watch This Cam',
+    desc: 'Live webcams from all over Ireland: the Forty Foot, Howth Harbour, Cobh, Lahinch and the Wild Atlantic Way. A window home, wherever you are in the world.',
+    lede: 'If home feels a long way off tonight, here’s the next best thing: cameras pointed at Ireland right now. The Forty Foot at first light, boats in Howth Harbour, a Dublin street in the rain. No ads, no edit, just home, live. Put the kettle on.',
     picks: [
-      { m: /sandycove|forty foot/i, country: 'IE', why: 'The Forty Foot at Sandycove — the famous sea-swimming spot on Dublin Bay. Watch the brave ones take the plunge, Christmas morning or any morning.' },
+      { m: /sandycove|forty foot/i, country: 'IE', why: 'The Forty Foot at Sandycove, the famous sea-swimming spot on Dublin Bay. Watch the brave ones take the plunge, Christmas morning or any morning.' },
       { m: /howth harbour|howth/i, country: 'IE', cat: 'harbour', why: 'Howth Harbour, boats rocking on the edge of Dublin Bay. You can nearly smell the chipper from here.' },
-      { m: /cobh/i, country: 'IE', why: 'Cobh in Cork Harbour — the Titanic’s last port of call, and the port so many emigrants sailed from. A poignant one if you left from here yourself.' },
-      { m: /rathmines/i, country: 'IE', why: 'Live over the Rathmines rooftops — the great green dome of the church against that unmistakable grey Dublin sky. As home as it gets.' },
-      { m: /collins avenue|cabra/i, country: 'IE', why: 'A Dublin street getting on with its day — buses, brollies and all. Nothing much happening, and somehow you still can’t look away. Pure home.' },
-      { m: /lahinch/i, country: 'IE', why: 'Lahinch in County Clare — Atlantic rollers and surfers in the cold. The Wild Atlantic Way doing its thing, live.' },
-      { m: /strandhill/i, country: 'IE', why: 'Strandhill in Sligo — big western skies and bigger waves, the Atlantic right in your face.' },
+      { m: /cobh/i, country: 'IE', why: 'Cobh in Cork Harbour, the Titanic’s last port of call, and the port so many emigrants sailed from. A poignant one if you left from here yourself.' },
+      { m: /rathmines/i, country: 'IE', why: 'Live over the Rathmines rooftops: the great green dome of the church against that unmistakable grey Dublin sky. As home as it gets.' },
+      { m: /collins avenue|cabra/i, country: 'IE', why: 'A Dublin street getting on with its day: buses, brollies and all. Nothing much happening, and somehow you still can’t look away. Pure home.' },
+      { m: /lahinch/i, country: 'IE', why: 'Lahinch in County Clare: Atlantic rollers and surfers in the cold. The Wild Atlantic Way doing its thing, live.' },
+      { m: /strandhill/i, country: 'IE', why: 'Strandhill in Sligo: big western skies and bigger waves, the Atlantic right in your face.' },
       { m: /derrynane|caherdaniel|kenmare/i, country: 'IE', why: 'Kerry, out on the Wild Atlantic Way near Derrynane. The kind of view that quietly has you checking flights.' },
-      { m: /dun laoghaire east pier|east pier/i, country: 'IE', why: 'The East Pier at Dún Laoghaire — the great Sunday-walk pier. Ninety-nine optional.' },
-      { m: /portrush/i, country: 'IE', why: 'Portrush up on the Causeway Coast in Antrim — surf and sea air on the north coast.' },
-      { m: /\bgpo\b/i, country: 'IE', why: 'O’Connell Street by the GPO — the beating heart of Dublin, and of 1916. The city rolling past the pillars.' },
+      { m: /dun laoghaire east pier|east pier/i, country: 'IE', why: 'The East Pier at Dún Laoghaire, the great Sunday-walk pier. Ninety-nine optional.' },
+      { m: /portrush/i, country: 'IE', why: 'Portrush up on the Causeway Coast in Antrim: surf and sea air on the north coast.' },
+      { m: /\bgpo\b/i, country: 'IE', why: 'O’Connell Street by the GPO, the beating heart of Dublin, and of 1916. The city rolling past the pillars.' },
     ],
   },
   {
     slug: 'wildest-live-cams', title: 'Live cams you won’t believe exist',
     metaTitle: 'The wildest live cams on the internet | Watch This Cam',
-    desc: 'The most unbelievable live cameras online — an erupting volcano, an underwater reef, an octopus tank, manatees, a Kenyan safari waterhole and the northern lights. All real, all live.',
-    lede: 'Some of these you have to see to believe. Every one is a real, public, live camera — nothing hacked, nothing dodgy — just the weird and wonderful corners of the world that almost nobody knows are being streamed right now.',
+    desc: 'The most unbelievable live cameras online: an erupting volcano, an underwater reef, an octopus tank, manatees, a Kenyan safari waterhole and the northern lights. All real, all live.',
+    lede: 'Some of these you have to see to believe. Every one is a real, public, live camera. Nothing hacked, nothing dodgy, just the weird and wonderful corners of the world that almost nobody knows are being streamed right now.',
     picks: [
-      { m: /mayon/i, why: 'An actively erupting volcano in the Philippines. Not a loop, not old footage — the real thing, and it glows after dark.' },
-      { m: /ol donyo/i, why: 'A waterhole at a lodge in Kenya. Elephants, giraffes and whoever else wanders down to drink — and it comes alive after dark.' },
+      { m: /mayon/i, why: 'An actively erupting volcano in the Philippines. Not a loop, not old footage: the real thing, and it glows after dark.' },
+      { m: /ol donyo/i, why: 'A waterhole at a lodge in Kenya. Elephants, giraffes and whoever else wanders down to drink, and it comes alive after dark.' },
       { m: /utopia village|deep ocean|open sea/i, why: 'A camera bolted to a reef wall in the Caribbean, streaming the fish traffic out in the blue. You’ll lose ten minutes easy.' },
       { m: /octopus/i, why: 'A live octopus in a tank at an Oregon science centre. Watch it hunt, sulk, or quietly rearrange its furniture.' },
-      { m: /manatee/i, why: 'Underwater with the manatees at a Florida spring — gentle giants drifting right past the lens.' },
+      { m: /manatee/i, why: 'Underwater with the manatees at a Florida spring: gentle giants drifting right past the lens.' },
       { m: /toba.*otter|sea otter/i, cat: 'wildlife', why: 'Sea otters, paws and all. Exactly as good as that sounds.' },
       { m: /riffles|katmai|brooks falls/i, why: 'Brown-bear country in Alaska. In salmon season they line up at the falls to catch fish mid-leap.' },
       { m: /lyngen|tromso|aurora|northern light/i, why: 'Aimed at the Arctic sky in northern Norway. When the aurora is out, there is no better seat in the house.' },
-      { m: /moody gardens penguin/i, why: 'A whole colony of penguins — waddling, swimming and squabbling — live.' },
+      { m: /moody gardens penguin/i, why: 'A whole colony of penguins, waddling, swimming and squabbling, live.' },
       { m: /\bshark\b/i, cat: 'wildlife', why: 'A tank full of sharks gliding past on a slow loop. Somehow more relaxing than it has any right to be.' },
-      { m: /fruit feeder/i, why: 'A fruit feeder deep in a Panama cloud forest — toucans, tanagers and hummingbirds dropping in all day.' },
+      { m: /fruit feeder/i, why: 'A fruit feeder deep in a Panama cloud forest: toucans, tanagers and hummingbirds dropping in all day.' },
       { m: /cura.?ao/i, cat: 'wildlife', why: 'A Caribbean sea aquarium off Curaçao, reef fish drifting past the glass.' },
     ],
   },
   {
     slug: 'best-live-cams', title: 'The best live cams in the world right now',
     metaTitle: 'The best live cams in the world right now | Watch This Cam',
-    desc: 'A hand-picked tour of the most watchable live cameras on the planet — an erupting volcano, the world’s busiest crossing, the northern lights and more. All free.',
-    lede: 'Thousands of cameras stream the world live, around the clock. These are the ones worth dropping everything for — a mix of the jaw-dropping, the beautiful and the quietly hypnotic. Every one is free and live right now.',
+    desc: 'A hand-picked tour of the most watchable live cameras on the planet: an erupting volcano, the world’s busiest crossing, the northern lights and more. All free.',
+    lede: 'Thousands of cameras stream the world live, around the clock. These are the ones worth dropping everything for: a mix of the jaw-dropping, the beautiful and the quietly hypnotic. Every one is free and live right now.',
     picks: [
       { m: /shibuya/i, cat: 'city', why: 'The busiest pedestrian crossing on earth. Hundreds surge across at every light change, neon reflecting off the wet tarmac. It never stops being mesmerising.' },
       { m: /mount etna volcano/i, cat: 'volcano', why: 'Europe’s most active volcano, live from Sicily. On a quiet day you’ll catch it steaming; on a louder one, glowing.' },
@@ -1908,21 +1908,21 @@ const ARTICLES = [
       { m: /rolling venice|venice/i, cat: 'city', country: 'IT', why: 'Gondolas and water-taxis drifting along the canal, no crowds to shoulder through. The next best thing to standing on the bridge.' },
       { m: /tromso|troms|lyngen/i, why: 'Deep in the Norwegian aurora zone. When the sky is clear and the lights are out, this is a front-row seat to the northern lights.' },
       { m: /kilauea summit - b1cam/i, why: 'A live USGS feed into the caldera of an active Hawaiian volcano. Quiet for now tends not to stay that way.' },
-      { m: /big bear bald eagle nest/i, cat: 'wildlife', why: 'A bald-eagle pair on the nest in California. Slow TV at its finest — and once the chicks arrive, you won’t look away.' },
+      { m: /big bear bald eagle nest/i, cat: 'wildlife', why: 'A bald-eagle pair on the nest in California. Slow TV at its finest, and once the chicks arrive, you won’t look away.' },
       { m: /la trattoria duval street/i, cat: 'city', why: 'The end-of-the-road party street in the Florida Keys, where it always seems to be happy hour. Pure people-watching.' },
-      { m: /coral city/i, why: 'A living coral reef streaming its fish traffic all day. Oddly calming — and you never know what will swim past next.' },
+      { m: /coral city/i, why: 'A living coral reef streaming its fish traffic all day. Oddly calming, and you never know what will swim past next.' },
     ],
   },
   {
     slug: 'live-volcano-cams', title: 'Live volcano cams: watch an eruption right now',
-    metaTitle: 'Live volcano cams — watch an eruption right now | Watch This Cam',
+    metaTitle: 'Live volcano cams: watch an eruption right now | Watch This Cam',
     desc: 'Watch active and erupting volcanoes live, from Etna and Kilauea to Mayon, Semeru and Fuego. Free volcano webcams that stream day and night, picked by hand.',
-    lede: 'Some of these are rumbling; a few are genuinely erupting as you read this. Live volcano cameras are the internet at its most humbling — nature doing its thing, no filter, no edit.',
+    lede: 'Some of these are rumbling; a few are genuinely erupting as you read this. Live volcano cameras are the internet at its most humbling: nature doing its thing, no filter, no edit.',
     picks: [
-      { m: /mount etna volcano/i, cat: 'volcano', why: 'Mount Etna, Sicily — Europe’s most active volcano, almost always doing something. Steam, glow, and now and then a proper show.' },
+      { m: /mount etna volcano/i, cat: 'volcano', why: 'Mount Etna, Sicily, Europe’s most active volcano, almost always doing something. Steam, glow, and now and then a proper show.' },
       { m: /kilauea summit - b1cam/i, why: 'Kilauea in Hawai’i, straight from the US Geological Survey. One of the most closely watched volcanoes on the planet.' },
-      { m: /mayon/i, why: 'Mayon in the Philippines, famous for its near-perfect cone — and, when it stirs, for glowing lava at night.' },
-      { m: /semeru/i, why: 'Semeru on Java, Indonesia — one of the country’s most restless peaks, often puffing ash high into the sky.' },
+      { m: /mayon/i, why: 'Mayon in the Philippines, famous for its near-perfect cone and, when it stirs, for glowing lava at night.' },
+      { m: /semeru/i, why: 'Semeru on Java, Indonesia, one of the country’s most restless peaks, often puffing ash high into the sky.' },
       { m: /fuego/i, why: 'Volcán de Fuego in Guatemala. “Fuego” means fire, and it earns the name with regular bursts.' },
       { id: 'sakurajima-the-crater-from-tarumizu', why: "Sakurajima in southern Japan, one of the country's most active volcanoes, filmed from Tarumizu. Its 1914 eruption poured out enough lava to join the island to the mainland." },
       { id: 'popocat-petl-volcano-from-tlamacas', why: "Popocatépetl, the active volcano south-east of Mexico City that locals call Don Goyo. This view comes from Tlamacas, high on its slopes." },
@@ -1957,14 +1957,14 @@ const ARTICLES = [
   {
     slug: 'best-beach-cams', title: 'The best beach cams for a hit of sunshine',
     metaTitle: 'The best live beach cams | Watch This Cam',
-    desc: 'Live beach webcams from the Caribbean, Florida, California, Thailand and more — check the waves, the weather and the crowd before you go.',
-    lede: 'Grey day where you are? Borrow some sunshine. These live beach cameras are good for checking the surf, the weather and the vibe — or just for a few minutes of waves and nothing else.',
+    desc: 'Live beach webcams from the Caribbean, Florida, California, Thailand and more. Check the waves, the weather and the crowd before you go.',
+    lede: 'Grey day where you are? Borrow some sunshine. These live beach cameras are good for checking the surf, the weather and the vibe, or just for a few minutes of waves and nothing else.',
     picks: [
-      { m: /maho beach st martin/i, why: 'Maho Beach, St Martin — the one where the planes land right over your head. Sunbathing with a jet-engine soundtrack.' },
-      { m: /venice beach/i, why: 'Venice Beach, Los Angeles — skaters, street performers and the Pacific. California people-watching at its best.' },
-      { m: /crystal bay beach resort/i, country: 'TH', why: 'A Thai island beach — palm trees, warm water and that unhurried pace. Instant armchair holiday.' },
-      { m: /galveston seawall|galveston/i, why: 'The Galveston seawall in Texas — a proper slice of the Gulf Coast, waves rolling in all day.' },
-      { m: /deerfield|manhattan beach|jacksonville beach/i, cat: 'surf', why: 'A Florida surf break — handy for a wave check, and easy watching when the sets roll through.' },
+      { m: /maho beach st martin/i, why: 'Maho Beach, St Martin, the one where the planes land right over your head. Sunbathing with a jet-engine soundtrack.' },
+      { m: /venice beach/i, why: 'Venice Beach, Los Angeles: skaters, street performers and the Pacific. California people-watching at its best.' },
+      { m: /crystal bay beach resort/i, country: 'TH', why: 'A Thai island beach: palm trees, warm water and that unhurried pace. Instant armchair holiday.' },
+      { m: /galveston seawall|galveston/i, why: 'The Galveston seawall in Texas, a proper slice of the Gulf Coast, waves rolling in all day.' },
+      { m: /deerfield|manhattan beach|jacksonville beach/i, cat: 'surf', why: 'A Florida surf break, handy for a wave check, and easy watching when the sets roll through.' },
     ],
   },
   {
@@ -2009,7 +2009,7 @@ const ARTICLES = [
   },
   {
     slug: 'live-airport-cams', title: 'Live airport cams: watch planes land right now',
-    metaTitle: 'Live airport webcams — watch planes land right now | Watch This Cam',
+    metaTitle: 'Live airport webcams: watch planes land right now | Watch This Cam',
     desc: 'Live airport and plane-spotting webcams: Maho Beach, Los Angeles, LaGuardia, Las Vegas, Madeira, Prague and more. Watch take-offs and landings as they happen.',
     lede: 'Plane spotting without the cold fingers. These cameras look at runways and final approaches around the world, so there is nearly always something landing somewhere.',
     picks: [
@@ -2021,7 +2021,7 @@ const ARTICLES = [
       { m: /Miami International Airport/i, why: 'Miami International Airport in Florida.' },
       { m: /Planespotting at Prague|Vaclav Havel/i, why: 'Václav Havel Airport in Prague, set up for plane spotters.' },
       { m: /New Chitose/i, why: 'New Chitose Airport on Hokkaido, in the north of Japan. Worth a look in winter, when the snow arrives.' },
-      { m: /Montreal Trudeau/i, why: 'Montréal–Trudeau in Canada, looking at runway 24R.' },
+      { m: /Montreal Trudeau/i, why: 'Montréal-Trudeau in Canada, looking at runway 24R.' },
       { m: /^Runway 23/i, country: 'AU', why: 'Adelaide Airport in South Australia, looking along runway 23.' },
       { m: /LANZAROTE AIRPORT/i, why: 'Lanzarote in the Canary Islands, where the holiday flights come in over the sea.' },
       { m: /Barbados Airport/i, why: 'Grantley Adams International in Barbados.' },
@@ -2030,7 +2030,7 @@ const ARTICLES = [
   },
   {
     slug: 'live-train-cams', title: 'Live train cams: railcams worth leaving on',
-    metaTitle: 'Live train cams — railcams from the USA, UK and beyond | Watch This Cam',
+    metaTitle: 'Live train cams: railcams from the USA, UK and beyond | Watch This Cam',
     desc: 'Live railcams from busy junctions and heritage lines: La Grange, Rochelle, Strasburg, Banbury, the West Somerset Railway, Amsterdam and Tokyo.',
     lede: 'A railcam is slow television at its best. Nothing happens, then a mile of freight rolls through. These are trained on busy junctions, big yards and a few lines that still run steam.',
     picks: [
@@ -2050,7 +2050,7 @@ const ARTICLES = [
   },
   {
     slug: 'national-park-live-cams', title: 'National parks, live: the best park cams',
-    metaTitle: 'Live national park webcams — Grand Canyon, Glacier, Katmai and more | Watch This Cam',
+    metaTitle: 'Live national park webcams: Grand Canyon, Glacier, Katmai and more | Watch This Cam',
     desc: 'Live webcams from national parks: Katmai’s bear falls, the Grand Canyon, Crater Lake, Glacier, the Great Smoky Mountains, Denali and Etosha in Namibia.',
     lede: 'The US National Park Service keeps cameras running in many of its parks, mostly to show the weather and the air quality. They also happen to be some of the best views on the internet. A few parks further afield are here too.',
     picks: [
@@ -2064,13 +2064,13 @@ const ARTICLES = [
       { m: /Bryce Canyon/i, why: 'Bryce Canyon in Utah.' },
       { m: /kilauea summit - b1cam/i, why: 'Halemaʻumaʻu crater at Kīlauea, in Hawaiʻi Volcanoes National Park.' },
       { m: /Okaukuejo waterhole/i, why: 'The Okaukuejo waterhole in Etosha National Park, Namibia. It is floodlit after dark, when the animals come in to drink.' },
-      { m: /Cradle Mountain/i, why: 'Cradle Mountain–Lake St Clair National Park in Tasmania.' },
+      { m: /Cradle Mountain/i, why: 'Cradle Mountain-Lake St Clair National Park in Tasmania.' },
       { m: /Two Medicine Lake/i, why: 'Two Medicine Lake and Sinopah Mountain in Glacier National Park.' },
     ],
   },
   {
     slug: 'live-nest-cams', title: 'Live nest cams: eagles, ospreys, falcons and owls',
-    metaTitle: 'Live nest cams — eagles, ospreys, falcons and owls | Watch This Cam',
+    metaTitle: 'Live nest cams: eagles, ospreys, falcons and owls | Watch This Cam',
     desc: 'Live bird nest cameras: the Big Bear and Decorah bald eagles, Cornell’s red-tailed hawks, a royal albatross in New Zealand, ospreys in England and Australia, and peregrine falcons.',
     lede: 'A nest cam is a slow story told over months: eggs, chicks, first flights. Seasons differ. Eagles in the north start in late winter, ospreys come back in spring, and the southern hemisphere runs the other way round. Out of season you will be looking at an empty nest.',
     picks: [
@@ -2095,7 +2095,7 @@ const ARTICLES = [
   },
   {
     slug: 'underwater-live-cams', title: 'Underwater live cams: reefs, sharks, otters and jellyfish',
-    metaTitle: 'Underwater live cams — reefs, sharks, otters and jellyfish | Watch This Cam',
+    metaTitle: 'Underwater live cams: reefs, sharks, otters and jellyfish | Watch This Cam',
     desc: 'Live underwater webcams: the Monterey Bay Aquarium kelp forest and jellies, a reef off Honduras, manatees in a Florida spring, sea otters and an urban reef at PortMiami.',
     lede: 'Some of these are in the sea and some are behind glass. Either way, it is the calmest corner of the site. Put one on and let the fish get on with it.',
     picks: [
@@ -2115,7 +2115,7 @@ const ARTICLES = [
   },
   {
     slug: 'hawaii-live-cams', title: 'Hawaii, live: beaches, surf and a volcano',
-    metaTitle: 'Live Hawaii webcams — Waikiki, Pipeline, Maui and Kīlauea | Watch This Cam',
+    metaTitle: 'Live Hawaii webcams: Waikiki, Pipeline, Maui and Kīlauea | Watch This Cam',
     desc: 'Live webcams from Hawaii: Banzai Pipeline on the North Shore, Waikiki, Maui’s whale sanctuary, Kauai’s beaches, Mauna Kea and the Kīlauea volcano.',
     lede: 'Hawaii is ten or eleven hours behind Europe, so by the time the evening drags over here, the sun is well up over there. A good one to open on a dark winter night.',
     picks: [
@@ -2134,7 +2134,7 @@ const ARTICLES = [
   },
   {
     slug: 'new-york-live-cams', title: 'New York City, live',
-    metaTitle: 'Live New York City webcams — skyline, harbour and Bryant Park | Watch This Cam',
+    metaTitle: 'Live New York City webcams: skyline, harbour and Bryant Park | Watch This Cam',
     desc: 'Live webcams from New York City: the Brooklyn Bridge and Lower Manhattan, New York Harbor, Bryant Park and its winter ice rink, and LaGuardia Airport.',
     lede: 'The skyline at dusk, ferries crossing the harbour, skaters going round in Bryant Park. New York is a good city to watch from a distance.',
     picks: [
@@ -2232,7 +2232,7 @@ const ARTICLES = [
       { id: 'south-padre-island-la-copa-inn', why: 'South Padre Island, near the southern tip of Texas.' },
       { id: 'huntington-beach-pier', why: 'Huntington Beach pier in California, the town that calls itself Surf City USA.' },
       { id: 'santa-monica-beach-pier-california', why: 'Santa Monica beach and pier, home of the “End of the Trail” sign for Route 66.' },
-      { id: 'seaside-oregon-the-beach', why: 'Seaside, Oregon, where the Lewis and Clark expedition boiled sea water for salt in the winter of 1805–06.' },
+      { id: 'seaside-oregon-the-beach', why: 'Seaside, Oregon, where the Lewis and Clark expedition boiled sea water for salt in the winter of 1805 to 1806.' },
       { id: 'banzai-pipeline-surf-north-shore-oahu-ha', why: 'The Banzai Pipeline on Oahu’s North Shore. Winter is big-wave season here.' },
       { id: 'napili-kai-beach-resort', why: 'Napili Bay on Maui’s west coast.' },
     ],
@@ -2290,7 +2290,7 @@ const ARTICLES = [
   },
   {
     slug: 'famous-mountain-live-cams', keepOrder: true, title: 'Famous mountains, live: Everest, Fuji, the Matterhorn and more',
-    metaTitle: 'Live mountain webcams — Everest, Mt Fuji, Matterhorn, Mont Blanc | Watch This Cam',
+    metaTitle: 'Live mountain webcams: Everest, Mt Fuji, Matterhorn, Mont Blanc | Watch This Cam',
     desc: 'Live webcams pointed at famous mountains: Mount Everest, Mount Fuji, the Matterhorn, Mont Blanc, the Jungfrau, the Zugspitze, the Dolomites, Table Mountain, Denali and Mount Rainier.',
     lede: 'Big mountains make their own weather, so open a few: if one is hidden in cloud, another will be clear. Several of these are still pictures that update every few minutes rather than video.',
     picks: [
@@ -2315,7 +2315,7 @@ const ARTICLES = [
   },
   {
     slug: 'cruise-ship-live-cams', keepOrder: true, title: 'Cruise ship cams: the view from the bridge',
-    metaTitle: 'Live cruise ship webcams — bridge cams from Princess and Norwegian | Watch This Cam',
+    metaTitle: 'Live cruise ship webcams: bridge cams from Princess and Norwegian | Watch This Cam',
     desc: 'Live bridge cams from Princess and Norwegian cruise ships, plus the ports they sail from. See where a ship is and what the weather is doing right now.',
     lede: 'Cruise lines put a camera on the bridge of each ship and publish the picture. It is a simple way to see where a ship is right now and what the sea is like. These are still photos that refresh about once a minute, not video.',
     picks: [
@@ -2401,12 +2401,12 @@ for (const [id, gs] of Object.entries(FEATURED)) {
 }
 // Guides index
 const guideCards = articleUrls.map(a => `<a class="guidecard" href="${cleanPath(a.p)}"><b>${esc(a.title)}</b><span>${a.n} cams</span></a>`).join('');
-fs.writeFileSync(path.join(DIST, 'guide', 'index.html'), head('Guides to the world’s best live cams | Watch This Cam', 'Hand-picked guides to the best live cameras in the world — volcanoes, the northern lights, beaches, ski resorts and more.', null, '/guide/', [
+fs.writeFileSync(path.join(DIST, 'guide', 'index.html'), head('Guides to the world’s best live cams | Watch This Cam', 'Hand-picked guides to the best live cameras in the world: volcanoes, the northern lights, beaches, ski resorts and more.', null, '/guide/', [
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Watch This Cam guides', url: SITE_URL + '/guide/', isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
 ]) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › Guides</nav>
-<div class="hubhead"><h1>Guides</h1><p>Hand-picked tours of the best live cameras in the world — the dramatic, the beautiful and the strangely watchable.</p></div>
+<div class="hubhead"><h1>Guides</h1><p>Hand-picked tours of the best live cameras in the world: the dramatic, the beautiful and the strangely watchable.</p></div>
 <div class="guidegrid">${guideCards}</div>
 </main>` + footer);
 

@@ -22,6 +22,7 @@ for (const src of fs.readdirSync(dir)) {
     const k = key(p), hs = [p.imageUrl, p.videoUrl, p.playerUrl].filter(Boolean).map(host);
     const net = Object.keys(NETS).find(n => [].concat(NETS[n].host).some(h => hs.some(x => x === h.replace(/^www\./, '') || x.endsWith('.' + h.replace(/^www\./, '')))) && (!NETS[n].match || new RegExp(NETS[n].match, 'i').test((p.operator || '') + ' ' + k)));
     if (!net) { hosts[hs[0]] = (hosts[hs[0]] || 0) + 1; continue; }
+    if (NETS[net].skip) { bad.push('waits, ' + NETS[net].skip + ': ' + p.name); continue; }
     if (haveUrl.has(p.imageUrl) || haveUrl.has(p.videoUrl)) { bad.push('already on the site: ' + p.name); continue; }
     if (!p.name || !p.category || p.lat == null || Math.abs(p.lat) > 90 || Math.abs(p.lon) > 180 || !/^https:/.test(k)) { bad.push('row not complete: ' + p.name + ' ' + k); continue; }
     const was = mine.get(k); let id = was && was.id;
@@ -34,7 +35,7 @@ for (const src of fs.readdirSync(dir)) {
     const th = p.thumbUrl || (c.type === 'player' ? p.imageUrl : ''); if (th && th !== c.imageUrl) c.thumbUrl = th;
     if (p.replayUrl) c.replayUrl = p.replayUrl; if (p.strip) c.strip = p.strip;
     Object.assign(c, { channel: tidy(p.operator || NETS[net].name), source: p.sourcePage, lat: +(+p.lat).toFixed(5), lon: +(+p.lon).toFixed(5) });
-    if (p.tags && p.tags.length) c.tags = p.tags; if (p.why) c.why = tidy(p.why);
+    if (p.tags && p.tags.length) c.tags = p.tags; if (p.why) c.why = tidy(p.why); if (NETS[net].ownTerms && p.terms) c.credit = tidy(p.terms).replace(/\.$/, '');
     out.set(k, c); if (p.score) looks[id] = p.score;
   }
 }

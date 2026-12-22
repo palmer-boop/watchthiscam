@@ -22,5 +22,229 @@
   "licence": "US public domain.",
   "licenceUrl": "https://www.ndbc.noaa.gov/",
   "host": "www.ndbc.noaa.gov"
+ },
+ "vegagerdin": {
+  "name": "Icelandic Road and Coastal Administration",
+  "home": "https://umferdin.is/en",
+  "credit": "Picture: Icelandic Road and Coastal Administration (Vegagerðin), road cameras, shown live at the time of viewing",
+  "licence": "Licence CC BY 4.0. Not endorsed by the IRCA.",
+  "licenceUrl": "https://www.vegagerdin.is/vegagerdin/gagnasafn/vefthjonustur/terms-and-conditions",
+  "host": "www.vegagerdin.is"
+ },
+ "digitraffic": {
+  "name": "Fintraffic",
+  "home": "https://www.digitraffic.fi/en/road-traffic/",
+  "credit": "Source: Fintraffic / digitraffic.fi, weather cameras",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://www.digitraffic.fi/en/terms-of-service/",
+  "host": "weathercam.digitraffic.fi"
+ },
+ "met-norway": {
+  "name": "MET Norway",
+  "home": "https://www.met.no/en",
+  "credit": "Picture: MET Norway",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://www.met.no/en/free-meteorological-data/Licensing-and-crediting",
+  "host": "obs-view.met.no"
+ },
+ "phenocam": {
+  "name": "PhenoCam Network",
+  "home": "https://phenocam.nau.edu/webcam/",
+  "credit": "Picture: PhenoCam Network",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://phenocam.nau.edu/webcam/fairuse_statement/",
+  "host": "phenocam.nau.edu",
+  "ownTerms": true
+ },
+ "irf": {
+  "name": "Swedish Institute of Space Physics",
+  "home": "https://www.irf.se/en/",
+  "credit": "Data from Kiruna allsky camera provided by Kiruna Atmospheric and Geophysical Observatory at Swedish Institute of Space Physics",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://www.irf.se/en/forskning/kago/license/",
+  "host": "www.irf.se"
+ },
+ "imo": {
+  "name": "Icelandic Meteorological Office",
+  "host": "en.vedur.is",
+  "skip": "the newest picture has no fixed address"
+ },
+ "madrid": {
+  "name": "Ayuntamiento de Madrid",
+  "home": "https://informo.madrid.es/",
+  "credit": "Origen de los datos: Ayuntamiento de Madrid",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://datos.madrid.es/dataset/202088-0-trafico-camaras",
+  "host": "informo.madrid.es"
+ },
+ "meteogalicia": {
+  "name": "MeteoGalicia",
+  "home": "https://www.meteogalicia.gal/",
+  "credit": "Picture: MeteoGalicia, Xunta de Galicia",
+  "licence": "Licence CC BY-SA 4.0.",
+  "licenceUrl": "https://abertos.xunta.gal/catalogo/medio-abiente/-/dataset/0385/json-camaras-meteogalicia",
+  "host": "www.meteogalicia.gal"
+ },
+ "trento": {
+  "name": "Provincia autonoma di Trento",
+  "home": "https://www.provincia.tn.it/",
+  "credit": "Picture: Provincia autonoma di Trento",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://www.provincia.tn.it/en/Informative/Legal-notes-and-credits",
+  "host": "pctrento.it"
+ },
+ "meteotrentino": {
+  "name": "Meteotrentino",
+  "home": "https://www.meteotrentino.it/",
+  "credit": "Source: Meteotrentino, Provincia autonoma di Trento",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://www.provincia.tn.it/Informative/Note-legali-e-crediti",
+  "host": "contenuti.meteotrentino.it"
+ },
+ "fgc": {
+  "name": "Ferrocarrils de la Generalitat de Catalunya",
+  "home": "https://www.fgc.cat/",
+  "credit": "Picture: Ferrocarrils de la Generalitat de Catalunya (FGC), open data",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://dadesobertes.fgc.cat/explore/dataset/webcams-actives-tim/",
+  "host": "backend.roundshot.com",
+  "match": "FGC|Ferrocarrils"
+ },
+ "meteoswiss": {
+  "name": "MeteoSwiss",
+  "home": "https://www.meteoswiss.admin.ch/",
+  "credit": "Source: MeteoSwiss, weather cameras",
+  "licence": "Open use, the source must be named.",
+  "licenceUrl": "https://opendata.swiss/en/dataset/wetterkameras",
+  "host": "backend.roundshot.com",
+  "match": "MeteoSwiss|MeteoSchweiz|MeteoSuisse"
+ },
+ "fvg": {
+  "name": "Protezione Civile Friuli Venezia Giulia",
+  "home": "https://www.protezionecivile.fvg.it/",
+  "credit": "Source: Protezione Civile della Regione Friuli Venezia Giulia",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://monitor.protezionecivile.fvg.it/licenza",
+  "host": "www.osmer.fvg.it"
+ },
+ "donana": {
+  "name": "Estación Biológica de Doñana",
+  "home": "https://icts-donana.csic.es/en",
+  "credit": "Source: Estación Biológica de Doñana (EBD-CSIC), ICTS-Doñana, shown live at the time of viewing",
+  "licence": "Free to reuse with the source named.",
+  "licenceUrl": "https://icts-donana.csic.es/en/node/3975",
+  "host": "streaming-camaras.ebd.csic.es"
+ },
+ "izana": {
+  "name": "AEMET Izaña",
+  "home": "https://izana.aemet.es/",
+  "credit": "Source: AEMET, Izaña Atmospheric Research Center",
+  "licence": "Free to reuse with the source named.",
+  "licenceUrl": "https://izana.aemet.es/legal-notice/",
+  "host": "izana.aemet.es"
+ },
+ "la-palma": {
+  "name": "Cabildo Insular de La Palma",
+  "home": "https://www.opendatalapalma.es/",
+  "credit": "Source: Cabildo Insular de La Palma, open data",
+  "licence": "Free to reuse with the source named.",
+  "licenceUrl": "https://www.opendatalapalma.es/pages/avisolegal",
+  "host": "locserhom.ddns.net"
+ },
+ "vigo": {
+  "name": "Concello de Vigo",
+  "home": "https://datos.vigo.org/",
+  "credit": "Source: Concello de Vigo, open data",
+  "licence": "Licence ODC-BY.",
+  "licenceUrl": "https://datos.vigo.org/es/condiciones-de-uso-de-los-datos/",
+  "host": "camaras.vigo.org"
+ },
+ "ingv": {
+  "name": "INGV Osservatorio Etneo",
+  "home": "https://www.ct.ingv.it/",
+  "credit": "Video: INGV Osservatorio Etneo",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://doi.org/10.13127/etna/tvchn",
+  "host": "garr.tv"
+ },
+ "bizkaia": {
+  "name": "Diputación Foral de Bizkaia",
+  "home": "https://www.bizkaimove.eus/",
+  "credit": "Source: Diputación Foral de Bizkaia",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://opendata.euskadi.eus/catalogo/-/trafico/",
+  "host": "www.bizkaimove.eus"
+ },
+ "vitoria": {
+  "name": "Ayuntamiento de Vitoria-Gasteiz",
+  "home": "https://www.vitoria-gasteiz.org/",
+  "credit": "Source: Ayuntamiento de Vitoria-Gasteiz",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://datos.gob.es/es/catalogo/l01010590-camaras-de-trafico-en-tiempo-real",
+  "host": "www.vitoria-gasteiz.org"
+ },
+ "catalan-traffic": {
+  "name": "Servei Català de Trànsit",
+  "home": "https://transit.gencat.cat/",
+  "credit": "Source: Servei Català de Trànsit, Generalitat de Catalunya, shown live at the time of viewing",
+  "licence": "Free to reuse with the source named.",
+  "licenceUrl": "https://web.gencat.cat/ca/avis-legal",
+  "host": "mct.gencat.cat"
+ },
+ "san-vincenzo": {
+  "name": "Comune di San Vincenzo",
+  "home": "https://www.comune.sanvincenzo.li.it/",
+  "credit": "Picture: Comune di San Vincenzo",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://www.comune.sanvincenzo.li.it/Note-legali",
+  "host": "lnx.comune.sanvincenzo.li.it"
+ },
+ "pievepelago": {
+  "name": "Comune di Pievepelago",
+  "home": "https://www.comune.pievepelago.mo.it/",
+  "credit": "Picture: Comune di Pievepelago",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://www.comune.pievepelago.mo.it/home/info/note-legali.html",
+  "host": "www.comune.pievepelago.mo.it"
+ },
+ "arso": {
+  "name": "Slovenian Environment Agency",
+  "home": "https://meteo.arso.gov.si/",
+  "credit": "Source: ARSO, Slovenian Environment Agency",
+  "licence": "Free to reuse with the source named.",
+  "licenceUrl": "https://meteo.arso.gov.si/uploads/meteo/help/sl/notice.html",
+  "host": "meteo.arso.gov.si"
+ },
+ "chmi": {
+  "name": "Czech Hydrometeorological Institute",
+  "home": "https://www.chmi.cz/",
+  "credit": "Source: Czech Hydrometeorological Institute (ČHMÚ)",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://www.chmi.cz/vylou%C4%8Den%C3%AD-odpov%C4%9Bdnosti",
+  "host": "produkty.chmi.cz"
+ },
+ "upper-austria": {
+  "name": "Land Oberösterreich",
+  "home": "https://www.land-oberoesterreich.gv.at/",
+  "credit": "Source: Land Oberösterreich",
+  "licence": "Free to reuse with the source named.",
+  "licenceUrl": "https://www.land-oberoesterreich.gv.at/nutzungsbedingungen.htm",
+  "host": "www.land-oberoesterreich.gv.at"
+ },
+ "dwd": {
+  "name": "Deutscher Wetterdienst",
+  "home": "https://www.dwd.de/",
+  "credit": "Source: Deutscher Wetterdienst",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://www.dwd.de/DE/service/rechtliche_hinweise/rechtliche_hinweise_node.html",
+  "host": "opendata.dwd.de"
+ },
+ "bretten": {
+  "name": "Stadt Bretten",
+  "home": "https://www.bretten.de/",
+  "credit": "Source: Stadt Bretten",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://opendata.readi.de/dataset/ac67a1e6-ccac-4d6b-9f97-253fb3e092a0",
+  "host": "www.bretten.de"
  }
 }
