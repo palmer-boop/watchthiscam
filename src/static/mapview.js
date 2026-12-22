@@ -159,7 +159,7 @@
       const place = places[r[11]] || nowhere, country = countries[r[2]] || nowhere, kind = all.cats[r[3]] || ['', ''];
       return {
         i, id: r[0], name: r[1], place: place.name || country.name, townSlugs: place.towns, state: place.state, country: country.slug, kind: kind[0], kindName: kind[1],
-        video: r[4] !== 2, youtube: r[4] === 0, pic: r[5], lat: r[6], lon: r[7], spot: r[8], town: -1, tz: all.tzs[r[9]] || '', ownDay: r[10] & 8, regions: r.in || [], // spot: 1 the camera's own, 2 only its town or area, 0 unknown
+        video: r[4] !== 2, youtube: r[4] === 0, pic: r[5], lat: r[6], lon: r[7], spot: r[8], town: -1, tz: all.tzs[r[9]] || '', ownDay: r[10] & 8, out: all.fw && all.fw[r[0]] ? 1 : 0, regions: r.in || [], // spot: 1 the camera's own, 2 only its town or area, 0 unknown
       };
     };
     cams = all.cams.filter(r => !(r[10] & 1)).map(cam);
@@ -760,7 +760,7 @@ ${c.spot === 2 ? '<p class="mv-soft">Exact spot not known, only the area.</p>' :
   function showList() {
     const l = list, some = l.find(), low = !!l.low && phone.matches;
     const old = panel.querySelector('.mv-rows'), down = old ? old.scrollTop : 0, held = panel.contains(document.activeElement) ? document.activeElement.dataset.cam : '';
-    const row = c => `<li><a class="mv-row" href="${esc(camPage(c))}" data-cam="${c.i}">${picture(c)}<span class="mv-row-text"><b>${esc(c.name)}</b><span>${esc(l.from ? howFar(l.from, c) : c.place || c.kindName)}</span></span></a></li>`;
+    const row = c => `<li><a class="mv-row" href="${esc(camPage(c))}" data-cam="${c.i}">${picture(c)}<span class="mv-row-text"><b>${esc(c.name)}</b><span>${esc(l.from ? howFar(l.from, c) : c.place || c.kindName)}</span>${c.out ? '<span>Picture on <i style="font-style:normal;white-space:nowrap">foto-webcam.eu</i></span>' : ''}</span></a></li>`;
     panel.className = 'mv-panel is-list' + (low ? ' is-low' : ''); panel.setAttribute('aria-label', l.title);
     panel.innerHTML = `<div class="mv-panel-top"><div><h2>${esc(l.title)}</h2><p>${esc(l.line ? l.line(some.length) : camsWord(some.length))}</p></div>`
       + `${low ? '<button type="button" class="btn ghost" data-do="see">See the list</button>' : ''}<button type="button" class="mv-x" data-do="close" aria-label="Close the list">${CROSS}</button></div>`
@@ -808,10 +808,13 @@ ${c.spot === 2 ? '<p class="mv-soft">Exact spot not known, only the area.</p>' :
     else if (down > 40) { if (card) closeCard(); else pressEmpty(); }
   });
 
-  const openView = how => openList({ title: 'Cams in view', address: 'list=view', find: inView }, how);
+  // foto-webcam.eu only lets its own pages show its pictures, so in a list its cams have a drawing (c.out). They come after the cams that have a picture.
+  // Not in a list of the closest cams: that one stays in the order of the distance.
+  const pictured = some => some.filter(c => !c.out).concat(some.filter(c => c.out));
+  const openView = how => openList({ title: 'Cams in view', address: 'list=view', find: () => pictured(inView()) }, how);
   function openSpot(title, some, area) {
     const ids = new Set(some.map(c => c.i));
-    openList({ title, find: () => shown.filter(c => ids.has(c.i)), line: area ? n => camsWord(n) + ', exact spots not known' : null });
+    openList({ title, find: () => pictured(shown.filter(c => ids.has(c.i))), line: area ? n => camsWord(n) + ', exact spots not known' : null });
     if (!card) keepInSight(some[0]);
   }
   // The closest cams to a point. One whose exact spot is known goes before one that is only somewhere in a town just as far away.
@@ -841,7 +844,7 @@ ${c.spot === 2 ? '<p class="mv-soft">Exact spot not known, only the area.</p>' :
     note('');
     const ids = new Set(some.map(c => c.i)), missing = all.length - some.length;
     openList({
-      title, low: phone.matches, address: type + '=' + encodeURIComponent(name), find: () => shown.filter(c => ids.has(c.i)),
+      title, low: phone.matches, address: type + '=' + encodeURIComponent(name), find: () => pictured(shown.filter(c => ids.has(c.i))),
       line: n => n === some.length ? camsWord(n) + ' on the map' : num(n) + ' of ' + camsWord(some.length) + ' match your filters',
       after: `${missing ? `<p>${num(missing)} more ${missing === 1 ? 'cam' : 'cams'} here ${missing === 1 ? 'has' : 'have'} no known spot yet.</p>` : ''}<a class="btn ghost" href="${esc(page)}">See the ${esc(title)} page</a>`,
     }, { quiet: true });

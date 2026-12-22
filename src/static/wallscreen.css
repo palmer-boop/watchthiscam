@@ -5,6 +5,17 @@
 .cw-ctl .chip { font-size: 16px; padding: 8px 14px; }
 .cw-ctl .btn { font-size: 17px; }
 .cw-note { font-size: 16px; color: var(--muted); }
+/* The cams that "Add a cam" finds: the same lines as under the search in the header. */
+#cwres .cw-note { width: 100%; }
+#cwres .fd-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 2px 14px; width: 100%; }
+#cwres .fd-row { width: 100%; min-height: 66px; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+#cwres .fd-row:hover { background: var(--panel-2); }
+.cw-add { flex: none; color: var(--blue-2); font-size: 16px; font-weight: 600; }
+#cwres [data-del] .cw-add { color: #1c7440; }
+/* The frame of the remote control on the set-up page. */
+body.cw-keys:not(.cw-on) main button:focus, body.cw-keys:not(.cw-on) main a:focus, body.cw-keys:not(.cw-on) main input:focus, body.cw-keys:not(.cw-on) main textarea:focus { outline: 4px solid #ffc83d; outline-offset: 0; box-shadow: 0 0 0 7px #16202f; }
+body.cw-keys:not(.cw-on) main .cw-c:focus { outline: 0; box-shadow: none; }
+body.cw-keys:not(.cw-on) .cw-t:focus-within { box-shadow: 0 0 0 4px #ffc83d, 0 0 0 7px #16202f; }
 #cwbuild { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 4px; }
 #cwq, #cwlinkurl { font: inherit; font-size: 17px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); width: min(100%, 520px); }
 #cwlinkurl { width: min(100%, 720px); }
@@ -15,7 +26,9 @@
 .cw { display: grid; gap: 10px; margin: 0 auto; }
 .cw-t { display: flex; flex-direction: column; background: #000; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; min-width: 0; min-height: 0; }
 .cw-p { position: relative; aspect-ratio: 16/9; background: #000; }
-.cw-p iframe, .cw-p img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+/* Televisions of 2020 and before do not know aspect-ratio, inset or clamp(). */
+@supports not (aspect-ratio: 16/9) { body:not(.cw-on) .cw-p { padding-top: 56.25%; } }
+.cw-p iframe, .cw-p img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
 .cw-c { display: flex; gap: .6em; align-items: baseline; flex: none; padding: 8px 10px; background: #0b0f17; color: #fff; font-size: 16px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-decoration: none; }
 .cw-c b { overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
 .cw-c span { color: #9fb0cc; flex: none; }
@@ -29,28 +42,32 @@
 .cw-about p { font-size: 18px; margin: 0 0 10px; }
 
 /* Screen mode: the wall fills the window, with the credit strip along the bottom. */
-body.cw-on { overflow: hidden; background: #000; --cwb: clamp(40px, 4vh, 64px); }
+body.cw-on { overflow: hidden; background: #000; --cwb: 5.2vh; }
+@supports (width: clamp(1px, 1vw, 2px)) { body.cw-on { --cwb: clamp(40px, 5.2vh, 112px); } }
 body.cw-on .top, body.cw-on footer, body.cw-on .cw-hide { display: none !important; }
 body.cw-on main { max-width: none; margin: 0; padding: 0; }
 body.cw-on .cw { position: fixed; top: 0; left: 0; right: 0; bottom: var(--cwb); gap: 8px; align-content: center; justify-content: center; background: #05080e; z-index: 60; }
 body.cw-on .cw-t { position: relative; border: 0; border-radius: 8px; box-shadow: 0 0 0 0 #ffc83d; transition: box-shadow .4s; }
 body.cw-on .cw-next, body.cw-keys .cw-t:focus-within, body.cw-on .cw-t[data-id]:hover { box-shadow: 0 0 0 4px #ffc83d; z-index: 1; }
-body.cw-on .cw-t.cw-big { position: absolute; inset: 0; z-index: 5; border-radius: 0; box-shadow: none !important; opacity: .999; grid-area: auto !important; }
-body.cw-on .cw-big .cw-c { font-size: clamp(18px, 1.5vw, 36px); }
+body.cw-on .cw-t.cw-big { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 5; border-radius: 0; box-shadow: none !important; opacity: .999; grid-area: auto !important; }
+body.cw-on .cw-big .cw-c { font-size: clamp(18px, 1.6vw, 61px); }
 body.cw-on .cw-big .cw-p img { object-fit: contain; }
 body.cw-keys #cwbrand button:focus { background: #ffc83d; color: #0b0f17; border-color: #ffc83d; }
 #cwbar { position: absolute; left: 0; top: 0; height: 3px; background: #ffc83d; transition: width 1s linear; }
 #cwbar[hidden] { display: none; }
 #cwtimer { overflow: hidden; text-overflow: ellipsis; color: #ffe2a0; flex: 1 1 auto; text-align: center; font-variant-numeric: tabular-nums; }
 body.cw-on .cw-p { aspect-ratio: auto; flex: 1 1 0; min-height: 0; }
-body.cw-on .cw-c { font-size: clamp(16px, 1.05vw, 26px); padding: .3em .7em; cursor: pointer; outline: 0; }
-body.cw-on #cwbrand { display: flex; position: fixed; left: 0; right: 0; bottom: 0; height: var(--cwb); z-index: 61; align-items: center; justify-content: space-between; gap: 14px; padding: 0 max(10px, 1vw); background: #0b0f17; color: #9fb0cc; font-size: clamp(16px, 1.05vw, 26px); white-space: nowrap; overflow: hidden; }
+/* Big enough to read from the sofa: 26 px on a screen of 1920. */
+body.cw-on .cw-c { font-size: 1.35vw; font-size: clamp(16px, 1.35vw, 52px); padding: .3em .7em; cursor: pointer; outline: 0; }
+body.cw-on #cwbrand { display: flex; position: fixed; left: 0; right: 0; bottom: 0; height: var(--cwb); z-index: 61; align-items: center; justify-content: space-between; gap: 14px; padding: 0 max(10px, 1vw); background: #0b0f17; color: #9fb0cc; font-size: 1.35vw; font-size: clamp(16px, 1.35vw, 52px); white-space: nowrap; overflow: hidden; }
 #cwbrand b { color: #fff; }
 #cwbrand .cw-acts { display: flex; gap: 8px; flex: none; }
-#cwbrand button { font: inherit; font-weight: 600; color: #e8edf6; background: #1b2434; border: 1px solid #33415a; border-radius: 8px; padding: .2em .7em; cursor: pointer; }
+/* While the timer says what comes next, that is more useful than our address. */
+body.cw-timer #cwbrand .cw-x:not(button) { display: none; }
+#cwbrand button { font: inherit; font-size: .85em; font-size: max(16px, .85em); font-weight: 600; color: #e8edf6; background: #1b2434; border: 1px solid #33415a; border-radius: 8px; padding: .2em .7em; cursor: pointer; }
 #cwbrand button:hover, #cwbrand button:focus-visible { background: #1666c9; border-color: #1666c9; color: #fff; outline: 0; }
 @media (max-width: 760px) { #cwbrand .cw-x { display: none; } .cw-row > b { min-width: 100%; } }
-@media (max-width: 520px) { body.cw-on { --cwb: 80px; } body.cw-on #cwbrand { flex-direction: column; justify-content: center; gap: 4px; } }
+@media (max-width: 520px) { #cwres .fd-row { padding-left: 0; padding-right: 0; } body.cw-on { --cwb: 80px; } body.cw-on #cwbrand { flex-direction: column; justify-content: center; gap: 4px; } }
 #cwembedbox { margin: 10px 0 4px; }
 #cwembedcode { display: block; box-sizing: border-box; width: min(100%, 720px); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: 16px/1.4 ui-monospace, Consolas, monospace; resize: vertical; }
 #cwembedmsg { display: block; margin-top: 6px; font-size: 16px; color: var(--muted); }
@@ -58,7 +75,7 @@ body.cw-on #cwbrand { display: flex; position: fixed; left: 0; right: 0; bottom:
 @media (min-width: 900px) and (min-height: 480px) and (max-height: 620px) and (min-resolution: 1.9dppx) {
   body.cw-on { --cwb: 28px; }
   body.cw-on .cw-c { font-size: 12px; padding: .2em .7em; }
-  body.cw-on #cwbrand { font-size: 13px; }
+  body.cw-on #cwbrand, body.cw-on #cwbrand button { font-size: 13px; }
   body.cw-on .cw-b { font-size: 18px; }
   body.cw-on .cw-big .cw-c { font-size: 16px; }
 }

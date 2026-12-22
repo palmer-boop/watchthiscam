@@ -3,7 +3,8 @@
 // a mode that swaps cams in and out, and a sunrise/sunset mode. The wall's state lives in the address after the #,
 // for example /wall#cams=a,b,c&n=4&rotate=60&screen=1
 // zoom=30 is the slideshow: the wall opens one cam full size for 30 seconds, goes back to all of them, then opens the next.
-// On a TV the arrow keys move between cams, OK opens one, and Back or OK goes back to the wall.
+// On a TV the arrow keys move between cams, OK opens one, and Back or OK goes back to the wall. On the set-up page they move between the buttons.
+// Old TV browsers read this file too, so it is written in old JavaScript.
 (function () {
   var W = window.WALL || [], wall = document.getElementById('cw');
   if (!wall || !W.length) return;
@@ -68,7 +69,7 @@
   function save() {
     try { localStorage.setItem('wtc_wall', JSON.stringify({ mode: S.mode, n: S.n, rot: S.rot, zoom: S.zoom, cams: S.cams })); } catch (e) {}
     var h = enc(linkScreen && S.screen);
-    try { history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : '')); } catch (e) {}
+    try { history.replaceState(history.state, '', location.pathname + location.search + (h ? '#' + h : '')); } catch (e) {}
   }
 
   // ---- which cams, in what order ----
@@ -200,7 +201,7 @@
       if (c.type === 'youtube') {
         f.onload = function () { listen(f); setTimeout(function () { listen(f); }, 2500); };
         f.src = c.src + '&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
-      } else f.src = c.src;
+      } else { f.onload = function () { f._in = true; }; f.src = c.src; }
       p.appendChild(f);
     }
     var a = document.createElement('a'); a.className = 'cw-c'; a.href = '/cam/' + c.id + '.html';
@@ -357,10 +358,10 @@
     if (had) hush(old);
     big = i; hear(); d.classList.remove('cw-next'); d.classList.add('cw-big'); document.body.classList.add('cw-zoomed'); if (had) sharp(old, false); sharp(i, true);
     if (!had) glide(d, from);
-    if (!auto) { party = false; phase = 'hand'; d.querySelector('.cw-c').focus({ preventScroll: true }); }
-    // The remote's Back button then means "back to the wall".
-    if (!auto && !(history.state && history.state.cwbig)) try { history.pushState({ cwbig: 1 }, '', location.href); } catch (e) {}
-    note();
+    if (!auto) { party = false; phase = 'hand'; }
+    // The slideshow was started with a button of the bar and the frame is still there, where nobody sees it: OK would stop the show now.
+    if (!auto || $('cwbrand').contains(document.activeElement)) aim(i);
+    step(); note();
   }
   function shrink() {
     if (big < 0) return;
@@ -378,8 +379,24 @@
     // Some browsers stop a player that starts to make sound by itself. Then carry on without the sound.
     setTimeout(function () { if (f._loud && f._st === 2) { hush([].indexOf.call(wall.children, f.parentNode.parentNode)); say(f, 'playVideo'); } }, 1800);
   }
-  function back() { if (history.state && history.state.cwbig) history.back(); else shrink(); }
-  window.addEventListener('popstate', function () { if (big >= 0 && !(history.state && history.state.cwbig)) shrink(); });
+  function aim(i) { var a = wall.children[i] && wall.children[i].querySelector('.cw-c'); if (a) a.focus({ preventScroll: true }); }
+  function back() { var i = big; shrink(); if (i >= 0) aim(i); }
+  // On many TVs the Back button of the remote belongs to the browser and never gets here as a key. So there is one step more in the history as soon as a cam
+  // opens: Back takes that step away, which means "all cams". When a cam goes back by itself the step stays for the next one, and when somebody presses Back
+  // while no cam is open, we go one further, so that nobody has to press twice to leave. (Chrome skips a step that was made before anybody pressed a key or
+  // touched the page. From the first key on it counts.)
+  var stepped = !!(history.state && history.state.cwbig);
+  function step() {
+    if (stepped) return;
+    try { var s = history.state || {}; s.cwall = 1; history.replaceState(s, '', location.href); history.pushState({ cwbig: 1 }, '', location.href); stepped = true; } catch (e) {}
+  }
+  window.addEventListener('popstate', function () {
+    var s = history.state || {}, was = stepped;
+    stepped = !!s.cwbig;
+    if (!was || !s.cwall) return;
+    save();   // the address of this step is from before; the wall may have been changed since
+    if (big >= 0) back(); else history.back();
+  });
   // YouTube sends a picture that suits the size of its player, so a cam that was small looks blocky when it opens. This lays the player
   // out at 1920 wide and scales it to fit, which makes YouTube send the sharp picture. The slideshow does it before a cam's turn comes.
   function sharp(i, on) {
@@ -388,10 +405,10 @@
     if (!on || k <= 1.05) { s.width = s.height = s.transform = s.transformOrigin = s.right = s.bottom = ''; return; }
     s.right = s.bottom = 'auto'; s.width = '1920px'; s.height = Math.round(h * k) + 'px'; s.transformOrigin = '0 0'; s.transform = 'scale(' + 1 / k + ')';
   }
-  // Can this cam be shown full size: a photo that has loaded, or a player that is not known to be stopped.
+  // Can this cam be shown full size: a photo that has loaded, a YouTube player that says it is playing, or a player of somebody else that has loaded (those never say anything).
   function good(i) {
     var d = wall.children[i], im = d && d.querySelector('img[data-u]'), f = d && d.querySelector('iframe');
-    return im ? im.naturalWidth > 0 : !!f && f._st === 1;
+    return im ? im.naturalWidth > 0 : !!f && (f._st === 1 || !!f._in);
   }
   function startWall() { warm = -1; phase = 'wall'; left = Math.max(12, Math.min(60, S.zoom)); note(); }
   function pickTurn() {
@@ -410,6 +427,7 @@
     if (bar) { bar.hidden = !(!party && S.screen && S.zoom && (phase === 'wall' || phase === 'one')); bar.style.width = Math.max(0, Math.min(100, 100 * left / (full || 1))) + '%'; }
     var nb = $('cwsnd'); if (nb) { nb.textContent = sound ? '🔊 Sound on' : '🔇 Sound off'; nb.setAttribute('aria-pressed', sound); }
     if (sound && big < 0 && !S.zoom && S.mode !== 'newyear') t = 'Open a cam to hear it'; if (el && t) el.textContent = t;
+    document.body.classList.toggle('cw-timer', S.screen && !!t);
     var lb = $('cwlong'); if (lb) { lb.hidden = !S.zoom; lb.textContent = '⏱ ' + (S.zoom < 60 ? S.zoom + ' sec' : S.zoom % 60 ? clock(S.zoom) : S.zoom / 60 + ' min'); }
     var sb = $('cwshow'); if (sb) sb.textContent = S.zoom ? 'Stop' : 'Slideshow';
   }
@@ -443,9 +461,14 @@
   function toggleSound() { sound = !sound; if (sound) hear(); else hush(big); note(); }
   // ---- remote control and keyboard ----
   function stops() { return [].slice.call(wall.querySelectorAll('.cw-c')).concat([].slice.call(document.querySelectorAll('#cwbrand button')).filter(function (b) { return !b.hidden && b.offsetWidth; })); }
-  function move(k) {
+  // The key, also for old TV browsers that only give its number. 461 and 10009 are Back on the remotes of LG and Samsung.
+  var KEYS = { 8: 'Backspace', 13: 'Enter', 27: 'Escape', 37: 'ArrowLeft', 38: 'ArrowUp', 39: 'ArrowRight', 40: 'ArrowDown', 461: 'GoBack', 10009: 'GoBack' };
+  function keyOf(e) { return KEYS[e.keyCode] || e.key || ''; }
+  function typing(e) { return /^(INPUT|TEXTAREA)$/.test(e.target.tagName); }
+  function move(k, seen) {
     var L = stops(), n = shown.length, at = L.indexOf(document.activeElement), to;
     if (at < 0) to = 0;
+    else if (!seen) return;   // the frame had faded: the first press only shows where it is
     else if (at < n) {
       if (k === 'ArrowLeft') to = at - 1; else if (k === 'ArrowRight') to = at + 1;
       else if (k === 'ArrowUp') to = at - cols; else to = at + cols < n ? at + cols : Math.floor(at / cols) < Math.floor((n - 1) / cols) ? n - 1 : n;
@@ -458,19 +481,53 @@
     keyTimer = setTimeout(function () { document.body.classList.remove('cw-keys'); }, 8000);
   }
   document.addEventListener('keydown', function (e) {
-    if (!S.screen || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-    if (/^Arrow/.test(e.key)) {
+    if (!S.screen || typing(e)) return;
+    var k = keyOf(e), seen = document.body.classList.contains('cw-keys');
+    if (S.zoom) step();
+    if (/^Arrow/.test(k)) {
       e.preventDefault(); keysOn();
-      if (big >= 0 && document.activeElement && document.activeElement.id === 'cwsnd' && e.key !== 'ArrowUp') return;
-      if (big >= 0 && e.key === 'ArrowDown') { if ($('cwsnd')) $('cwsnd').focus({ preventScroll: true }); }
-      else if (big >= 0 && e.key === 'ArrowUp') wall.children[big].querySelector('.cw-c').focus({ preventScroll: true });
-      else if (big >= 0) { var n = shown.length, i = (big + (/Left/.test(e.key) ? n - 1 : 1)) % n; if (n > 1) grow(i, false); }
-      else move(e.key);
-    } else if (e.key === 'Escape' || e.key === 'Backspace' || e.key === 'GoBack' || e.key === 'BrowserBack') {
-      if (big >= 0) { e.preventDefault(); e.stopImmediatePropagation(); back(); }
-    } else if (e.key === 'm' || e.key === 'M') toggleSound();
-    else if (e.key === 'Enter') keysOn();
+      if (big >= 0 && document.activeElement && document.activeElement.id === 'cwsnd' && k !== 'ArrowUp') return;
+      if (big >= 0 && k === 'ArrowDown') { if ($('cwsnd')) $('cwsnd').focus({ preventScroll: true }); }
+      else if (big >= 0 && k === 'ArrowUp') aim(big);
+      else if (big >= 0) { var n = shown.length, i = (big + (/Left/.test(k) ? n - 1 : 1)) % n; if (n > 1) grow(i, false); }
+      else move(k, seen);
+    } else if (/^(Escape|Backspace|GoBack|BrowserBack|XF86Back)$/.test(k)) {
+      if (big >= 0) { e.preventDefault(); e.stopImmediatePropagation(); keysOn(); back(); }
+    } else if (k === 'm' || k === 'M') toggleSound();
+    else if (k === 'Enter') {
+      keysOn();
+      if (e.repeat) e.preventDefault();   // OK is still held down
+      // A cam is open: OK goes back to all of them, whoever opened it, unless the arrows have put the frame on the Sound button.
+      else if (big >= 0) { if (!$('cwbrand').contains(document.activeElement)) { e.preventDefault(); back(); } }
+      else if (stops().indexOf(document.activeElement) < 0) { e.preventDefault(); move(k); }
+    }
   }, true);
+  // ---- the arrows on the set-up page ----
+  // A remote has no Tab key. The first arrow puts the frame on "Full screen", left and right go to the button beside it, up and down to the nearest one in the
+  // next line. Where there is none, or when it is far away, the page scrolls as it always does.
+  function walk(k) {
+    var main = wall.parentNode, at = document.activeElement, H = window.innerHeight, go = $('cwgo'), to = null, r = at.getBoundingClientRect(), up = k === 'ArrowUp', line = 1e9, far = 1e9;
+    var L = [].filter.call(main.querySelectorAll('button, a[href], input, textarea'), function (b) { return b.offsetWidth; }), i = L.indexOf(at);
+    if (i < 0) { r = go.getBoundingClientRect(); to = r.top >= 0 && r.bottom <= H ? go : null; }
+    else if (up ? r.bottom < 0 : k === 'ArrowDown' && r.top > H) return false;   // the frame is out of sight on that side: scroll there first
+    else if (!up && k !== 'ArrowDown') to = L[k === 'ArrowLeft' ? i - 1 : i + 1] || at;
+    else L.forEach(function (b) {
+      var q = b.getBoundingClientRect(), gap = up ? r.top - q.bottom : q.top - r.bottom, side = Math.abs((q.left + q.right - r.left - r.right) / 2);
+      if (gap < -4 || q.bottom < -H / 2 || q.top > H * 1.5) return;
+      if (gap < line - 20 || (gap < line + 20 && side < far)) { line = Math.min(line, gap); far = side; to = b; }
+    });
+    if (!to) return false;
+    clearTimeout(keyTimer); document.body.classList.add('cw-keys'); to.focus();
+    return true;
+  }
+  document.addEventListener('keydown', function (e) {
+    var k = keyOf(e), t = e.target;
+    if (S.screen || e.defaultPrevented || !/^Arrow/.test(k) || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+    if (t !== document.body && t !== document.documentElement && !wall.parentNode.contains(t)) return;   // the search and the menu of the header have arrows of their own
+    if (typing(e) && (t.tagName === 'TEXTAREA' || !/Up|Down/.test(k))) return;   // there the arrows move the cursor
+    if (walk(k)) e.preventDefault();
+  });
+  document.addEventListener('mousedown', function () { document.body.classList.remove('cw-keys'); });
   // In screen mode the name under a cam opens it full size; on the normal page it still leads to the cam's own page.
   wall.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('.cw-c') : null; if (!a || !S.screen) return;
@@ -521,6 +578,7 @@
     S.screen = false; sound = false; clearInterval(tick); phase = ''; linkScreen = false; document.body.classList.remove('cw-on');
     exitFs(); if (wl) { try { wl.release(); } catch (e) {} wl = null; }
     render(); save();
+    clearTimeout(keyTimer); $('cwgo').focus({ preventScroll: true });   // the button that was pressed is gone, and a remote has to go on from somewhere
   }
   function onFs() {
     if (!fsEl() && S.screen && !linkScreen) leave();
@@ -530,9 +588,10 @@
   document.addEventListener('webkitfullscreenchange', onFs);
   document.addEventListener('visibilitychange', wake);
   document.addEventListener('keydown', function (e) {
-    if (!S.screen || e.target.tagName === 'INPUT') return;
-    if (e.key === 'f' || e.key === 'F') { if (fsEl()) exitFs(); else goFull(); }
-    else if (e.key === 'Escape' && !fsEl()) leave();
+    if (!S.screen || typing(e)) return;
+    var k = keyOf(e);
+    if (k === 'f' || k === 'F') { if (fsEl()) exitFs(); else goFull(); }
+    else if (k === 'Escape' && !fsEl()) leave();
   });
 
   // ---- controls ----
@@ -566,13 +625,18 @@
     else if ((a = b.getAttribute('data-z')) != null) { S.zoom = +a; setUI(); save(); show(); }
     else if (b.id === 'cwsnd') toggleSound();
     else if (b.id === 'cwlong') { S.zoom = ZOOMS[(ZOOMS.indexOf(S.zoom) + 1) % ZOOMS.length]; if (phase === 'one') left = S.zoom; else if (phase === 'wall') startWall(); setUI(); save(); note(); }
-    else if (b.id === 'cwshow') { S.zoom = S.zoom ? 0 : 60; if (big >= 0) back(); setUI(); save(); show(); }
+    else if (b.id === 'cwshow') { S.zoom = S.zoom ? 0 : 60; if (big >= 0) shrink(); setUI(); save(); show(); }
     else if ((a = b.getAttribute('data-add'))) {
       if (S.cams.indexOf(a) < 0 && S.cams.length < MAXMINE) S.cams.push(a);
-      S.mode = 'mine'; change(); search();
+      S.mode = 'mine'; change(); again(a);
     } else if ((a = b.getAttribute('data-del'))) {
-      S.cams = S.cams.filter(function (x) { return x !== a; }); change(); search();
-    } else if (b.id === 'cwkeep') { S.cams = shown.map(function (c) { return c.id; }); S.mode = 'mine'; change(); }
+      var at = [].indexOf.call($('cwmine').children, b), left;
+      S.cams = S.cams.filter(function (x) { return x !== a; }); change(); again(a);
+      // Without a mouse the next cam in the row gets the frame, because the one that had it is gone.
+      if (at >= 0 && !e.detail) { left = $('cwmine').querySelectorAll('button'); (left[Math.min(at, left.length - 1)] || q).focus({ preventScroll: true }); }
+    } else if (b.id === 'cwnext') { at = most; most += MOST; search(true); left = res.querySelectorAll('.fd-row')[at]; if (left) left.focus({ preventScroll: true }); }
+    else if (b.hasAttribute('data-ask')) { q.value = b.getAttribute('data-ask'); search(); q.focus(); }
+    else if (b.id === 'cwkeep') { S.cams = shown.map(function (c) { return c.id; }); S.mode = 'mine'; change(); }
     else if (b.id === 'cwshuffle' || b.id === 'cwshuf2') { if (S.mode === 'mine' && S.cams.length) shuffle(S.cams); render(); save(); }
     else if (b.id === 'cwgo') enter(true);
     else if (b.id === 'cwfs') { if (fsEl()) exitFs(); else goFull(); }
@@ -584,6 +648,9 @@
     var u = SITE + '/wall#' + enc(true), box = $('cwlinkbox'), inp = $('cwlinkurl'), msg = $('cwlinkmsg');
     box.hidden = false; inp.value = u; inp.focus(); inp.select();
     var extra = S.mode === 'mix' ? ' It shows a fresh mix of cams each time.' : '';
+    // the short addresses (TV_WALLS in build.js)
+    var tv = { mix: 'tv', beach: 'tv/beach', animals: 'tv/animals', ski: 'tv/snow', surf: 'tv/surf', city: 'tv/city', sun: 'tv/sun', christmas: 'tv/christmas', newyear: 'midnight' }[S.mode];
+    if (tv) extra += ' Easier to type on a TV: watchthiscam.com/' + tv + ' (6 cams and the slideshow).';
     function done(ok) { msg.textContent = (ok ? 'Link copied. Open it on your TV or tablet and it goes straight to this wall.' : 'Copy this link and open it on your TV or tablet.') + extra; }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { done(true); }, function () { done(false); });
     else { var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} done(ok); }
@@ -595,30 +662,73 @@
     if (S.mode === 'mine' && S.cams.length) a.push('cams=' + S.cams.join(',')); else if (S.mode === 'newyear') a.push('cams=' + nyOrder(0).map(function (c) { return c.id; }).slice(0, MAXMINE).join(',')); else if (SETS[S.mode]) a.push('cams=' + shuffle(SETS[S.mode].slice()).slice(0, MAXMINE).join(',')); else a.push('mode=' + (S.mode === 'sun' ? 'sun' : 'mix'));
     a.push('n=' + Math.min(S.n, 9));
     if (S.rot) a.push('rotate=' + S.rot);
-    var code = '<iframe src="https://www.watchthiscam.com/embed/wall#' + a.join('&') + '" width="100%" height="640" style="width:100%;height:80vh;min-height:420px;max-height:760px;border:0" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="Live webcam wall"></iframe>\n<p style="font-size:13px">Live cams via <a href="https://www.watchthiscam.com/wall">Watch This Cam</a></p>';
+    var code = '<iframe src="https://www.watchthiscam.com/embed/wall#' + a.join('&') + '" width="100%" height="640" style="width:100%;height:80vh;min-height:420px;max-height:760px;border:0" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="Live webcam wall"></iframe>\n<p style="font-size:16px">Live cams via <a href="https://www.watchthiscam.com/wall">Watch This Cam</a></p>';
     box.hidden = false; ta.value = code; ta.focus(); ta.select();
     var note = ' Paste it into your own page. It shows up to 9 cams at once, and fewer on a small screen.';
     function done(ok) { if (msg) msg.textContent = (ok ? 'Embed code copied.' : 'Copy this code.') + note; }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(function () { done(true); }, function () { done(false); });
     else { var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} done(ok); }
   }
-  var q = $('cwq'), res = $('cwres');
-  function search() {
-    if (!q || !res) return;
-    var t = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    if (t.join('').length < 2) { res.innerHTML = ''; return; }
-    var out = [];
-    for (var i = 0; i < W.length && out.length < 60; i++) {
-      var c = W[i], h = (c.n + ' ' + (c.co || '')).toLowerCase(), ok = S.cams.indexOf(c.id) < 0;
-      for (var j = 0; ok && j < t.length; j++) if (h.indexOf(t[j]) < 0) ok = false;
-      if (ok) out.push(c);
-    }
-    out.sort(function (a, b) { return (a.type === 'image') - (b.type === 'image'); });
-    res.innerHTML = out.length
-      ? out.slice(0, 10).map(function (c) { return '<button type="button" class="chip" data-add="' + c.id + '">＋ ' + esc(c.n) + (c.co ? ' · ' + esc(c.co) : '') + (c.type === 'image' ? ' (photo)' : '') + '</button>'; }).join('')
-      : '<span class="cw-note">No cams match that. Try a place, like Bondi or Tokyo.</span>';
+  // ---- "Add a cam" ----
+  // It finds cams the way the search in the header does. That is find.js, and its lists only come when somebody goes to this field. A browser that cannot read
+  // find.js (an old TV), or does not get the lists, looks for the words in the names of the cams on this page.
+  var q = $('cwq'), res = $('cwres'), F = null, MOST = 10, most = MOST, simple = true;
+  function lists() {
+    var draw = function () { search(true); };
+    F = window.WTCFind; simple = !F;   // only now: this file runs before find.js
+    if (!F || window.WTC_ALL) return;
+    F.loadAll().then(draw, function () { simple = true; draw(); });
+    ['places', 'towns'].forEach(function (x) { F.load(x).then(draw, function () {}); });
   }
-  if (q) q.addEventListener('input', search);
+  // The cams that fit, as [id, how it looks in the list], and what to say about them.
+  function hits(text) {
+    var out = [], have = {}, say = '', f, A;
+    if (simple) {
+      var t = text.toLowerCase().split(/\s+/);
+      W.forEach(function (c) {
+        var h = (c.n + ' ' + (c.co || '')).toLowerCase();
+        if (t.every(function (x) { return h.indexOf(x) >= 0; })) out.push([c.id, '<span class="fd-txt"><b>' + esc(c.n) + '</b><i>' + esc((c.co || '') + (c.type === 'image' ? ' (photo)' : '')) + '</i></span>', c.type === 'image']);
+      });
+      out.sort(function (a, b) { return a[2] - b[2]; });
+      return { out: out, say: '' };
+    }
+    f = F.find(text, true); A = window.WTC_ALL.cams;
+    function take(i, km) { var id = A[i][0]; if (byId[id] && !have[id]) { have[id] = 1; out.push([id, F.camText(A[i], km)]); } }
+    if (f) {
+      F.top(f, 300).forEach(function (i) { take(i); });
+      f.near.forEach(function (x) { take(x[0], x[1]); });
+      if (f.missing || (!f.main.length && f.near.length)) say = esc(F.nothingHere(f.asked || f.fixed || text, f).join('. '));
+      else if (f.fixed && f.only < 0) say = 'Nothing for “' + esc(text) + '”. Showing “' + esc(f.fixed) + '”.';
+      if (!out.length && f.main.length) say = 'We have cams for that, but they can only be seen on their own pages.';
+      else if (!out.length && f.guess) say = 'No cams match that. Did you mean <button type="button" class="chip" data-ask="' + esc(f.guess) + '">' + esc(f.guess) + '</button>?';
+    }
+    return { out: out, say: say };
+  }
+  function search(keep) {
+    if (!q || !res) return;
+    var text = q.value.trim(), h, html = '';
+    if (keep !== true) most = MOST;
+    if (text.length < 2) { res.innerHTML = ''; return; }
+    if (!simple && !window.WTC_ALL) { res.innerHTML = '<span class="cw-note">Getting the list of cams.</span>'; return; }
+    h = hits(text);
+    if (S.cams.length >= MAXMINE) h.say = 'Your wall is full: it can have ' + MAXMINE + ' cams. Take one off to add another.';
+    if (!h.out.length) h.say = h.say || 'No cams match that. Try a place, like Bondi or Tokyo.';
+    if (h.say) html = '<span class="cw-note">' + h.say + '</span>';
+    if (h.out.length) html += '<div class="fd-list">' + h.out.slice(0, most).map(function (x) {
+      var on = S.cams.indexOf(x[0]) >= 0;
+      return '<button type="button" class="fd-row fd-cam" data-' + (on ? 'del' : 'add') + '="' + x[0] + '"' + (on ? ' title="Take off the wall"' : '') + '>' + x[1] + '<span class="cw-add">' + (on ? '✓ On your wall' : '＋ Add') + '</span></button>';
+    }).join('') + '</div>';
+    if (h.out.length > most) html += '<button type="button" class="chip" id="cwnext">Show more (' + most + ' of ' + h.out.length + ')</button>';
+    res.innerHTML = html;
+    if (window.WTCDay) window.WTCDay(res);
+  }
+  // A cam was added or taken off: the list says so, and the frame of the remote stays where it is.
+  function again(id) {
+    var had = res && res.contains(document.activeElement), b;
+    search(true);
+    b = had && res.querySelector('[data-add="' + id + '"], [data-del="' + id + '"]'); if (b) b.focus({ preventScroll: true });
+  }
+  if (q) { q.addEventListener('input', search); q.addEventListener('focus', lists); }
 
   // ---- start ----
   var fromLink = parse(location.hash), stored = null;
@@ -628,6 +738,7 @@
   function go() { setUI(); if (linkScreen) enter(false); else render(); }
   if (S.mode === 'sun') loadSun(go); else go();
   window.addEventListener('hashchange', function () {
+    if (location.hash === '#' + enc(linkScreen && S.screen)) return;   // Back, and nothing else has changed
     var o = parse(location.hash); if (!o) return;
     S.rot = 0; S.zoom = 0; S.cams = []; S.mode = 'mix'; apply(o);
     var scr = !!o.screen;

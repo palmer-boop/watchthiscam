@@ -8,7 +8,7 @@
   const SITE = 'https://www.watchthiscam.com', first = list.innerHTML;   // the examples that build.js put in the page
   let looking = false;   // somebody is typing: the list below the field follows
 
-  const row = r => { const s = F.stateOf(r); return `<button type="button" class="fd-row fd-cam" data-id="${r[0]}"><span class="fd-pic"><img src="${F.esc(F.picture(r))}" alt="" width="96" height="54"></span><span class="fd-txt"><b>${F.esc(F.tidy(r[1]))}</b><i><em class="${s[0]}">${s[1]}</em> ${F.esc(F.placeOf(r) || F.kindOf(r))}</i></span><span class="wg-use">Use this</span></button>`; };
+  const row = r => `<button type="button" class="fd-row fd-cam" data-id="${r[0]}">${F.camText(r)}<span class="wg-use">Use this</span></button>`;
   const cam = id => window.WTC_ALL.cams.find(r => r[0] === id);
 
   function pick(r, quiet) {
@@ -29,10 +29,11 @@
     const f = F.find(text, true), use = i => !(window.WTC_ALL.cams[i][10] & 1);
     const best = f ? F.top(f, 24).filter(use).slice(0, 8) : [], close = f && best.length < 8 ? f.near.map(x => x[0]).filter(use).slice(0, 8 - best.length) : [];
     const lines = [];
-    if (f && f.fixed && !f.missing) lines.push(`Nothing for “${text}”. Showing “${f.fixed}”.`);
+    if (f && f.fixed && !f.missing && f.only < 1) lines.push(`Nothing for “${text}”. Showing “${f.fixed}”.`);
     if (f && (f.missing || !best.length) && best.length + close.length) lines.push(F.nothingHere(f.fixed || text, f).join('. '));
     say.textContent = best.length + close.length ? lines.join(' ') : 'No cam fits that. Try a place, or a kind of cam like “beach”.';
     list.innerHTML = best.concat(close).map(i => row(window.WTC_ALL.cams[i])).join('');
+    if (window.WTCDay) window.WTCDay(list);
   }
   // Gets the lists the first time they are needed, and says so when that takes long or fails.
   let asked = 0;
