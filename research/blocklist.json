@@ -1,5 +1,5 @@
 {
- "note": "22 Dec 2026: Cg6RqNYY3mM BNU.tv Barra Sul taken off, a playground fills the middle of its picture. | Permanently excluded cams (dead/ended streams found by sweep.js + re-confirmed, or manually removed). videoIds for YouTube, imageUrls for raw. NZTA/roundshot/ipcamlive-redirect/observatory feeds flagged by sweep on 29 Oct were re-checked and found ALIVE (transient 0-byte or redirect) - do NOT blocklist those. | 13 Dec 2026: yHH8EWIR01Y Leavenworth Rhein Haus stream made private by Visit Leavenworth (gone from their channel). | 14 Dec 2026: 3 dead streams removed: G8RIAgPxaMc ABC7 San Francisco Camera (made private 13 Dec, no replacement), AiUwJwGAXn4 Hakuba Goryu Alps-daira (ended 7 Dec), a6v5zNvcIzQ Middelkerke Zeedijk Hotel Excelsior (ended 6 Dec). | 14 Dec 2026: 2 Los Angeles Skid Row cams removed on the site owner's call (they point at homeless tents): 3aRsjJylNM8 Skid Row Cam1 (Spotlight Rescue), 8ucy5a4oQ2g Skid Row - Los Angeles (Mexico Live). | 22 Dec 2026: fn_ZWTr0Tb8 and e2gC37ILQmk (war news streams, not cams); SXMC-MzSncI Sunset Grille and NqWd_-hB5ZA Alfagar Aparthotels (a hotel or bar swimming pool is the main view; pools stay out). | 22 Dec 2026: 1710170370 on windy.com (Talgar, a children’s centre: places for children stay out). | 22 Dec 2026: Painesville Township Park (Angelcam 17ldm386le): the owner lets only a few named sites show the player, ours is not one of them, so the page showed an empty box. | 22 Dec 2026: -Xtz0Jo5Ln8, jLm26eRhrWg, n28qm4yrGhk (channel Earth Now: \"Brazil Now\", \"Japan Now\", \"Iceland Now\") show recorded pictures of other people's cameras in four little boxes, some days old: not live and not theirs.",
+ "note": "22 Dec 2026: channels that send other people's cams on taken off (Joseph Shenouda, Mexico Live, Beach Live Cams, World Cams; ms36K copies SeeTheView), and g4fuUj6X7GY The Enclave (a pool fills the front). | 22 Dec 2026: Cg6RqNYY3mM BNU.tv Barra Sul taken off, a playground fills the middle of its picture. | Permanently excluded cams (dead/ended streams found by sweep.js + re-confirmed, or manually removed). videoIds for YouTube, imageUrls for raw. NZTA/roundshot/ipcamlive-redirect/observatory feeds flagged by sweep on 29 Oct were re-checked and found ALIVE (transient 0-byte or redirect) - do NOT blocklist those. | 13 Dec 2026: yHH8EWIR01Y Leavenworth Rhein Haus stream made private by Visit Leavenworth (gone from their channel). | 14 Dec 2026: 3 dead streams removed: G8RIAgPxaMc ABC7 San Francisco Camera (made private 13 Dec, no replacement), AiUwJwGAXn4 Hakuba Goryu Alps-daira (ended 7 Dec), a6v5zNvcIzQ Middelkerke Zeedijk Hotel Excelsior (ended 6 Dec). | 14 Dec 2026: 2 Los Angeles Skid Row cams removed on the site owner's call (they point at homeless tents): 3aRsjJylNM8 Skid Row Cam1 (Spotlight Rescue), 8ucy5a4oQ2g Skid Row - Los Angeles (Mexico Live). | 22 Dec 2026: fn_ZWTr0Tb8 and e2gC37ILQmk (war news streams, not cams); SXMC-MzSncI Sunset Grille and NqWd_-hB5ZA Alfagar Aparthotels (a hotel or bar swimming pool is the main view; pools stay out). | 22 Dec 2026: 1710170370 on windy.com (Talgar, a children’s centre: places for children stay out). | 22 Dec 2026: Painesville Township Park (Angelcam 17ldm386le): the owner lets only a few named sites show the player, ours is not one of them, so the page showed an empty box. | 22 Dec 2026: -Xtz0Jo5Ln8, jLm26eRhrWg, n28qm4yrGhk (channel Earth Now: \"Brazil Now\", \"Japan Now\", \"Iceland Now\") show recorded pictures of other people's cameras in four little boxes, some days old: not live and not theirs.",
  "videoIds": [
   "MD6hfzL8zQI",
   "c1g-xaAOWnA",
@@ -191,7 +191,23 @@
   "-Xtz0Jo5Ln8",
   "jLm26eRhrWg",
   "n28qm4yrGhk",
-  "Cg6RqNYY3mM"
+  "Cg6RqNYY3mM",
+  "75K1IfdF2MM",
+  "vnGuW9kuJv4",
+  "ffaZExAkVC8",
+  "Iu7iJMTcsoI",
+  "1FjdJRm6EWM",
+  "dD5BV_lH-0w",
+  "g4fuUj6X7GY",
+  "tnw2Jjz3KDw",
+  "_W0Gf1Le2qc",
+  "hMM3P2yicy4",
+  "WUphkO4YveU",
+  "KNFJTgYbGlc",
+  "iOpt4jD5CCI",
+  "3d3BSdKfJn0",
+  "xXnLHHE2iyQ",
+  "7b-UCNBtMBM"
  ],
  "imageUrls": [
   "https://ipcamlive.com/player/snapshot.php?alias=67619ece93982",

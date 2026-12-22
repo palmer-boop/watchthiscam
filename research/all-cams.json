@@ -6378,63 +6378,6 @@
   "source": "https://www.youtube.com/watch?v=nu6NE55_X7A"
  },
  {
-  "id": "colorado-springs",
-  "name": "Colorado Springs: Pikes Peak over Prospect Lake",
-  "country": "US",
-  "state": "Colorado",
-  "category": "nature",
-  "type": "youtube",
-  "videoId": "75K1IfdF2MM",
-  "channel": "Joseph Shenouda",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=75K1IfdF2MM"
- },
- {
-  "id": "breda-airport-vliegveld-seppe",
-  "name": "BREDA Airport Vliegveld Seppe",
-  "country": "NL",
-  "category": "transport",
-  "type": "youtube",
-  "videoId": "vnGuW9kuJv4",
-  "channel": "Joseph Shenouda",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=vnGuW9kuJv4"
- },
- {
-  "id": "rize-merkez-meydan-city-center",
-  "name": "Rize Merkez Meydan City Center",
-  "country": "TR",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "ffaZExAkVC8",
-  "channel": "Joseph Shenouda",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=ffaZExAkVC8"
- },
- {
-  "id": "zeppelin",
-  "name": "Zeppelin",
-  "country": "DE",
-  "category": "transport",
-  "type": "youtube",
-  "videoId": "Iu7iJMTcsoI",
-  "channel": "Joseph Shenouda",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=Iu7iJMTcsoI"
- },
- {
-  "id": "vatican-city-the-dome-of-st-peters-basilica",
-  "name": "Vatican City: the dome of St. Peter's Basilica",
-  "country": "VA",
-  "area": "Vatican City",
-  "category": "landmark",
-  "type": "youtube",
-  "videoId": "1FjdJRm6EWM",
-  "channel": "Joseph Shenouda",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=1FjdJRm6EWM"
- },
- {
   "id": "vleeshuis-oudenaarde-markt",
   "name": "VLeeshuis Oudenaarde Markt",
   "country": "BE",
@@ -6614,19 +6557,6 @@
   "channel": "SBS（静岡放送）",
   "watching": "2 watching",
   "source": "https://www.youtube.com/watch?v=bSvfz2PG1S8"
- },
- {
-  "id": "nyc-new-york-city-cams",
-  "name": "NYC New York City Cams",
-  "country": "US",
-  "state": "New York",
-  "category": "city",
-  "type": "youtube",
-  "videoId": "dD5BV_lH-0w",
-  "channel": "ms36K",
-  "watching": "10 watching",
-  "source": "https://www.youtube.com/watch?v=dD5BV_lH-0w",
-  "tour": 1
  },
  {
   "id": "bank-of-america-winter-village-skatecam",
@@ -8377,18 +8307,6 @@
   "channel": "株式会社 上野城公式",
   "watching": "6 watching",
   "source": "https://www.youtube.com/watch?v=rXBP07YI-wk"
- },
- {
-  "id": "orange-beach-the-enclave",
-  "name": "Orange Beach: The Enclave",
-  "country": "US",
-  "state": "Alabama",
-  "category": "beach",
-  "type": "youtube",
-  "videoId": "g4fuUj6X7GY",
-  "channel": "ENCO Electronic Systems",
-  "watching": "2 watching",
-  "source": "https://www.youtube.com/watch?v=g4fuUj6X7GY"
  },
  {
   "id": "panama-city-beach-white-sand-and-the-pier",
@@ -13679,29 +13597,6 @@
   "source": "https://www.youtube.com/watch?v=VCstDVViEJc"
  },
  {
-  "id": "negril-jamaica-rick-s-cafe-cliffs",
-  "name": "Negril, Jamaica: Rick's Cafe cliffs",
-  "country": "CB",
-  "category": "landmark",
-  "type": "youtube",
-  "videoId": "tnw2Jjz3KDw",
-  "channel": "Beach Live Cams",
-  "watching": "12 watching",
-  "source": "https://www.youtube.com/watch?v=tnw2Jjz3KDw"
- },
- {
-  "id": "anna-maria-island-holmes-beach",
-  "name": "Anna Maria Island: Holmes Beach",
-  "country": "US",
-  "state": "Florida",
-  "category": "beach",
-  "type": "youtube",
-  "videoId": "_W0Gf1Le2qc",
-  "channel": "Beach Live Cams",
-  "watching": "4 watching",
-  "source": "https://www.youtube.com/watch?v=_W0Gf1Le2qc"
- },
- {
   "id": "amaharashi-coast-takaoka",
   "name": "Amaharashi coast, Takaoka",
   "country": "JP",
@@ -13723,18 +13618,6 @@
   "channel": "Massachusetts Maritime Academy",
   "watching": "10 watching",
   "source": "https://www.youtube.com/watch?v=_OeFhA2XqqA"
- },
- {
-  "id": "key-west-southernmost-point",
-  "name": "Key West Southernmost Point",
-  "country": "US",
-  "state": "Florida",
-  "category": "landmark",
-  "type": "youtube",
-  "videoId": "hMM3P2yicy4",
-  "channel": "Beach Live Cams",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=hMM3P2yicy4"
  },
  {
   "id": "itaperuna-the-christ-statue-above-the-town",
@@ -13771,42 +13654,6 @@
   "channel": "Conserve Wildlife Foundation of NJ",
   "watching": "9 watching",
   "source": "https://www.youtube.com/watch?v=7yYAwq5b6cc"
- },
- {
-  "id": "venice-the-grand-canal-and-the-rialto-bridge",
-  "name": "Venice: the Grand Canal and the Rialto Bridge",
-  "country": "IT",
-  "area": "Venice",
-  "category": "landmark",
-  "type": "youtube",
-  "videoId": "WUphkO4YveU",
-  "channel": "World Cams",
-  "watching": "2 watching",
-  "source": "https://www.youtube.com/watch?v=WUphkO4YveU"
- },
- {
-  "id": "murter-croatia-slanica-beach",
-  "name": "Murter, Croatia: Slanica beach",
-  "country": "HR",
-  "area": "Murter",
-  "category": "beach",
-  "type": "youtube",
-  "videoId": "KNFJTgYbGlc",
-  "channel": "World Cams",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=KNFJTgYbGlc"
- },
- {
-  "id": "san-vincenzo-tuscany-waves-on-the-sandy-beach",
-  "name": "San Vincenzo, Tuscany: waves on the sandy beach",
-  "country": "IT",
-  "area": "San Vincenzo, Tuscany",
-  "category": "beach",
-  "type": "youtube",
-  "videoId": "iOpt4jD5CCI",
-  "channel": "World Cams",
-  "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=iOpt4jD5CCI"
  },
  {
   "id": "gary-in-weather-camera-wells-street-beac",
@@ -16674,7 +16521,7 @@
   "id": "ashdod-ashdod",
   "name": "ashdod ashdod",
   "country": "IL",
-  "category": "beach",
+  "category": "harbour",
   "type": "youtube",
   "videoId": "fcbaCxpUs9Y",
   "channel": "ashdod ashdod",
@@ -21350,17 +21197,6 @@
   "channel": "Victoria Golf",
   "watching": "1 watching",
   "source": "https://www.youtube.com/watch?v=tD34sHm2KRM"
- },
- {
-  "id": "peneco-beach-albufeira-portugal",
-  "name": "Peneco Beach - Albufeira, Portugal",
-  "country": "PT",
-  "category": "beach",
-  "type": "youtube",
-  "videoId": "3d3BSdKfJn0",
-  "channel": "Mexico Live",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=3d3BSdKfJn0"
  },
  {
   "id": "havre-de-grace-the-susquehanna-flats",
@@ -27341,18 +27177,6 @@
   "source": "https://www.youtube.com/watch?v=5q991w6Ha3k"
  },
  {
-  "id": "sardinia-the-beach-and-bay-at-spiaggia-bianche",
-  "name": "Sardinia: the beach and bay at Spiaggia Bianche",
-  "country": "IT",
-  "area": "Sardinia",
-  "category": "beach",
-  "type": "youtube",
-  "videoId": "xXnLHHE2iyQ",
-  "channel": "Mexico Live",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=xXnLHHE2iyQ"
- },
- {
   "id": "machico-madeira-boats-in-the-harbour",
   "name": "Machico, Madeira: boats in the harbour",
   "country": "PT",
@@ -27375,18 +27199,6 @@
   "channel": "Webcamtaxi",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=fKTj-u1o-v0"
- },
- {
-  "id": "cala-liberotto-sardinia-beach-on-the-gulf-of-orosei",
-  "name": "Cala Liberotto, Sardinia: beach on the Gulf of Orosei",
-  "country": "IT",
-  "area": "Cala Liberotto, Sardinia",
-  "category": "beach",
-  "type": "youtube",
-  "videoId": "7b-UCNBtMBM",
-  "channel": "World Cams",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=7b-UCNBtMBM"
  },
  {
   "id": "azuga-the-cazacu-ski-slope",
@@ -62527,7 +62339,7 @@
    "mountain",
    "summit"
   ],
-  "why": "From the 836 m summit, with a sea of cloud filling the lowlands on the day it was checked."
+  "why": "From the 836 m summit over the lowlands, which often lie under a sea of cloud."
  },
  {
   "id": "jizerka-mountain-hamlet-in-the-jizera-mountains",
@@ -62568,7 +62380,7 @@
    "mountain",
    "landmark"
   ],
-  "why": "The needle shaped Ještěd tower stands on the ridge beyond open fields, with the sun setting beside it on the day it was checked."
+  "why": "The needle-shaped Ještěd tower stands on its ridge beyond open fields."
  },
  {
   "id": "dukovany-nuclear-power-station-and-cooling-towers",
@@ -64431,7 +64243,7 @@
    "sea",
    "lighthouse"
   ],
-  "why": "The long breakwater running out to a white light tower, with boats alongside and the hills of the coast behind. There are building works along it at the moment."
+  "why": "The long breakwater running out to a white light tower, with boats alongside and the hills of the coast behind."
  },
  {
   "id": "snaefell-mountain-railway-crossing-at-the-bungalow",
@@ -68551,7 +68363,7 @@
    "telescope",
    "mountain"
   ],
-  "why": "Two observatory domes on a dark ridge high above the ocean, with a sea of clouds far below them on the day it was checked."
+  "why": "Two observatory domes on a dark ridge high above the ocean, often with a sea of clouds far below them."
  },
  {
   "id": "effelsberg-100-metre-radio-telescope-in-the-eifel-hills",

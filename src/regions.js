@@ -102,6 +102,7 @@ const REGIONS = [
   ['okinawa-and-amami', 'Okinawa and Amami', 'JP', { g: ['Okinawa'], p: ['Okinawa Prefecture'] }, 'Japan’s warm southern islands, with beaches, harbours and the busy streets of Naha.', { also: 'naha ryukyu' }],
   ['taitung-and-the-east-coast', 'Taitung and the East Coast', 'TW', { p: ['Taitung', 'Hualien'] }, 'Cliffs, surf beaches and quiet roads between the mountains and the Pacific.', { also: 'hualien green island' }],
   ['yakutia', 'Yakutia', 'RU', { p: ['Sakha Republic'] }, 'One of the coldest places where people live, with towns along the river Lena.', { also: 'siberia sakha' }],
+  ['us-virgin-islands', 'US Virgin Islands', 'CB', { u: ['United States Virgin Islands'] }, 'St. John, St. Croix and St. Thomas: clear water, small bays, beach bars, and sailing boats at anchor.', { the: 1, also: 'usvi st john st croix st thomas virgin islands cruz bay' }],
 ];
 // Pages we already had for a whole region (a /city/ address from the start), which only listed cams with the right word in their name. These get every cam of the region.
 // slug of the page: which cams, as above; box = [south, west, north, east]

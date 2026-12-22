@@ -170,31 +170,37 @@ const REGION_NAMES = new Intl.DisplayNames(['en'], { type: 'region' });
 const regionName = cc => { try { const n = cc && cc !== 'XX' && cc !== 'CB' ? REGION_NAMES.of(cc) : ''; return n && n !== cc ? n.replace('Türkiye', 'Turkey').replace(' SAR China', '') : ''; } catch (e) { return ''; } };
 const NEEDS_THE = new Set(['Grand Canyon', 'Aleutian Islands', 'Great Smoky Mountains', 'U.S. Virgin Islands', 'Cayman Islands', 'Turks & Caicos Islands', 'USA', 'UK', 'Netherlands', 'Caribbean', 'Philippines', 'UAE', 'Maldives', 'Bahamas', 'Czech Republic', 'Faroe Islands', 'Cook Islands', 'Falkland Islands', 'British Virgin Islands', 'Dominican Republic', 'United States', 'United Kingdom',
   'Isle of Man', 'Allgäu', 'Chiemgau', 'Kitzbühel Alps', 'Arlberg', 'Zillertal', 'Dolomites', 'Westfjords', 'Outer Banks', 'Florida Keys', 'San Juan Islands', 'High Tatras', 'Isle of Wight', 'Belgian Coast', 'Masai Mara', 'Noto Peninsula', 'Cinque Terre', 'Engadine', 'Italian Riviera', 'Slovenian Coast', 'Spanish Pyrenees', 'White Mountains', 'Kootenays', 'Oregon Coast']);
+const every = sec => { sec = +sec || 10; return sec < 60 ? `every ${sec} seconds` : sec < 90 ? 'every minute' : sec < 3600 ? `every ${Math.round(sec / 60)} minutes` : sec < 5400 ? 'every hour' : `every ${Math.round(sec / 3600)} hours`; };
+// A cam without a sentence of its own gets a plain line with its place in it. It is written a second time further down, when the places are known.
 function blurb(c) {
   if (c.tour) return 'This stream moves from one camera to the next, so the view keeps changing. Stay a few minutes and you see more of them.';   // research/fixes.json: a tour of several cams
-  const where = c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : '';
-  const t = {
-    city: `A live look at the streets${where}. Who knows what's walking past right now.`,
-    beach: `A live beach cam${where}. Check the waves, the weather and who's out today.`,
-    surf: `A live surf cam${where}. See what the swell is doing this very minute.`,
-    harbour: `Boats, ships and comings-and-goings, live from the water${where}.`,
-    transport: `Planes and trains on the move, streaming live${where}.`,
-    wildlife: `A live animal cam${where}. You never know who'll wander into shot.`,
-    nature: `A live view over nature${where}, changing with the light and the weather.`,
-    ski: `A live mountain cam${where}. Snow, cloud or blue sky, see it as it is now.`,
-    mountain: `A live mountain view${where}. Watch the weather roll across the peaks.`,
-    volcano: `A live volcano cam${where}. Yes, really: the real thing, right now.`,
-    weather: `A live look at the sky${where}. Sun, cloud, storm: whatever's overhead now.`,
-    traffic: `A live road cam${where}. The traffic, the weather, the time of day.`,
-    landmark: `A live view of a famous landmark${where}, exactly as it looks right now.`,
-    bar: `A live cam from a bar${where}. Pull up a stool and watch the night unfold.`,
-    space: `A live view from space. Earth, quietly turning.`,
-  }[c.category] || `A live camera${where}, streaming right now.`;
-  return t;
+  const ship = /^(.+?) (?:bridge cam$|cruise ship, view from on board)/i.exec(c.name || '');
+  if (ship && isPhoto(c)) return `The view ahead from ${ship[1]}${/princess|norwegian/i.test(c.channel || '') ? ', a ' + c.channel + ' ship' : ', a cruise ship at sea'}, in a new picture ${every(c.refreshSeconds)}. By day you see the ocean or the next port, at night mostly the dark.`;
+  if (/earth from space/i.test(c.name)) return 'Our planet from above, live from space. The picture goes dark when the camera is over the night side of the Earth.';
+  const town = c.place || c.countryLabel || '', first = town.split(', ')[0];
+  const at = !town ? '' : /^near /.test(town) ? ' ' + town : ` ${inWord(first)} ${inThe(first)}${town.slice(first.length)}`;
+  const how = isPhoto(c) ? `, in a new picture ${every(c.refreshSeconds)}` : ', live', trains = /\b(rail|railway|trains?|station|tram|tracks|depot|metro)\b/i.test(c.name), planes = /airport|runway|airfield|airstrip|aerodrome|planes?\b/i.test(c.name);
+  return {
+    city: `Street life${at}${how}. See who is out and about.`,
+    beach: `The beach${at}${how}. Check the waves, the weather and how busy it is.`,
+    surf: `The surf${at}${how}. See what the swell is doing before you go.`,
+    harbour: `The water${at}${how}. Boats come and go here, so stay a while.`,
+    transport: planes ? `Planes${at}${how}. Watch the runway and the sky above it.` : trains ? `Trains${at}${how}. If the track is empty, wait a little.` : `On the move${at}${how}.`,
+    wildlife: `Animals${at}${how}. You never know who wanders into the picture.`,
+    nature: `An outdoor view${at}${how}, changing with the light and the weather.`,
+    ski: `The slopes${at}${how}. See how much snow there is and what the sky is doing.`,
+    mountain: `The mountains${at}${how}. Watch the weather roll across the peaks.`,
+    volcano: `A volcano${at}${how}. Steam, cloud or glow, this is the real thing.`,
+    weather: `The sky${at}${how}. Sun, cloud or storm, see what is overhead.`,
+    traffic: `The road${at}${how}. See the traffic and the weather before you drive.`,
+    landmark: `A landmark${at}${how}, just as it looks today.`,
+    bar: `A bar${at}${how}. Pull up a stool and see who is in.`,
+    space: `The sky above${at.replace(/^ (in|at|on) /, ' ')}${how}. Best after dark there.`,
+  }[c.category] || `A camera${at}${how}.`;
 }
 // research/sees.json: one sentence for each cam about what you can see there, written from its own picture and checked by a second pair of eyes (22 Dec 2026).
 const SEES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'sees.json'))); } catch (e) { return {}; } })();
-for (const c of cams) { if (!c.why && SEES[c.id]) c.why = SEES[c.id]; c.catLabel = CATS[c.category] || 'Other'; c.countryLabel = COUNTRIES[c.country] || (c.countryName && !/^unknown$/i.test(c.countryName) ? c.countryName : '') || regionName(c.country); c.blurb = c.why || blurb(c); }
+for (const c of cams) { if (!c.why && SEES[c.id]) c.why = SEES[c.id]; c.catLabel = CATS[c.category] || 'Other'; c.countryLabel = COUNTRIES[c.country] || (c.countryName && !/^unknown$/i.test(c.countryName) ? c.countryName : '') || regionName(c.country); c.blurb = c.why || ''; }
 
 // ---- Location model: coordinates, real time zones, cities, US states, themes ----
 const slugify = s => String(s).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -467,6 +473,7 @@ const THEMES = [
   ['birds', 'Bird cams', '🦅', /\beagles?\b(?! beach)|\bospreys?\b|\bowls?\b|\bfalcons?\b|\bbirds?\b|\bnest\b|feeder|\bstorks?\b|puffin|hummingbird|\bherons?\b|kestrel|\bcondor|albatross/i],
   ['underwater', 'Underwater', '🐠', /underwater|\breef\b|aquarium|shark|manatee|octopus|kelp|jellyfish|open sea|deep ocean/i],
   ['northern-lights', 'Northern lights', '🌌', /aurora|northern lights|polarlicht|nordlys/i],
+  ['border-crossings', 'Border crossings', '🛂', /border (?:bridge|crossing)|\bpeace bridge\b|international bridge/i],
   ['bridges', 'Bridges', '🌉', /\bbridges?\b(?! cam)|(?:foot|draw|swing)bridge|brücke|\bponte\b|viaduct/i],
   ['waterfalls', 'Waterfalls', '💦', /\bfalls\b|waterfall|wasserfall|\bcascata\b/i],
   ['national-parks', 'National parks', '🏕️', /national park|yellowstone|yosemite|grand canyon|glacier np|denali|mount rainier|grand teton|great smoky|katmai|acadia|zion\b|crater lake/i],
@@ -516,8 +523,16 @@ const healed = v => { for (let n = 0; HEAL[v] && n < 8; n++) v = HEAL[v]; return
 // Hand-picked members of a themed page, by YouTube video id (research/theme-picks.json): the name alone does not say "this is indoors".
 { let TP = {}; try { TP = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'theme-picks.json'))); } catch (e) {}
   for (const t of THEMES) { const ids = new Set((Array.isArray(TP[t.slug]) ? TP[t.slug] : []).map(healed)); if (ids.size) for (const c of cams) if (c.videoId && ids.has(c.videoId) && !c.themes.includes(t.slug)) c.themes.push(t.slug); } }
+const AT_PLACE = /^(Lake|Mount) |^(June Mountain|Mammoth Mountain|Kilauea|Sakurajima|Morskie Oko|Cape Canaveral|Starbase|Mobile Bay|Snoqualmie Pass)$/, ON_PLACE = / Island$|^Isle of |^(Oregon|Belgian|Slovenian) Coast$|^(Martha.s Vineyard|Cape Cod|Outer Banks|Italian Riviera|Mauna Kea and Mauna Loa)$/;
+const inWord = name => AT_PLACE.test(name) ? 'at' : ON_PLACE.test(name) ? 'on' : 'in';
+const inThe = name => (NEEDS_THE.has(name) ? 'the ' : '') + name, many = n => n.toLocaleString('en-US');
+for (const c of cams) if (!awake(c)) c.blurb = `This camera${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''} ${OWN_PAGE[c.id] ? 'cannot be played here at the moment, but you can watch it on YouTube' : OWNSITE(c) ? 'is shown by its owner on its own website only' : RESTING[c.id].yt ? 'can only be watched on YouTube at the moment' : 'is having a rest: it had stopped when we last checked'}. ${OWNSITE(c) ? 'We link to it there.' : 'We keep its page in case it comes back.'}`;
+for (const c of cams) if (awake(c) && !c.why) c.blurb = blurb(c);
+// Cams inside a church: people pray, marry and mourn there.
+const IN_CHURCH = new Set(('niepokalan-w-adoration-chapel st-benedict-s-church-burwood-melbourne-a tyburn-convent-london-adoration cathedral-of-the-good-shepherd-singapore our-lady-of-guadalupe-church-doral-flori san-ignacio-chapel-manresa-spain-adorati divine-mercy-shrine-vilnius-lithuania basilica-of-the-sacred-heart-krak-w lourdes-leigh sacred-heart-and-holy-souls-church-acock st-clare-s-church-graiguecullen-carlow st-clare-s-church-carlow-back-camera st-bruno-church-chicago st-brigid-s-church-dunleer-co-louth our-lady-and-st-joseph-church-matlock-de st-bridget-s-baillieston bagenalstown-parish-church oranmore-parish-church-co-galway leighlin-parish-church-co-carlow sacred-heart-church-borris-co-carlow st-peter-s-church-leamington-spa sacred-heart-church-southend-on-sea st-mary-s-church-bennekerry holy-cross-church-myshall-co-carlow st-brigid-s-church-suncroft-co-kildare church-of-the-assumption-sooey-co-sligo st-fintan-s-church-ballinabranna-co-carl church-of-the-blessed-trinity-moone-co-k menaggio-lake-como-inside-santo-stefano-church st-james-church-medjugorje f-tima-chapel-of-the-apparitions jasna-g-ra-monastery-cz-stochowa').split(' '));
+for (const c of cams) if (awake(c) && IN_CHURCH.has(c.id)) c.blurb = `${c.why || `Inside a church in ${inThe(c.place || c.countryLabel)}, live.`} A service, a wedding or a funeral may be on camera, so please be respectful.`;
 // WTC_DUMP=<file> node build.js: only writes the list of cams with their places, for the tools in research/, and builds nothing.
-if (process.env.WTC_DUMP) { fs.writeFileSync(process.env.WTC_DUMP, JSON.stringify(cams.map(c => ({ id: c.id, name: c.name, was: c.was, area: c.area, state: c.state, country: c.country, label: c.countryLabel, lat: c.lat, lon: c.lon, exact: c.exact, tz: c.tz, city: c.city && c.city.name, place: c.place, cat: c.category, loc: c.loc, themes: c.themes })))); process.exit(0); }
+if (process.env.WTC_DUMP) { fs.writeFileSync(process.env.WTC_DUMP, JSON.stringify(cams.map(c => ({ id: c.id, name: c.name, was: c.was, area: c.area, state: c.state, country: c.country, label: c.countryLabel, lat: c.lat, lon: c.lon, exact: c.exact, tz: c.tz, city: c.city && c.city.name, place: c.place, cat: c.category, loc: c.loc, themes: c.themes, blurb: c.blurb })))); process.exit(0); }
 // Live viewer counts (YouTube only).
 const watchers = c => { const m = (c.watching || '').match(/([\d,]+)\s*watching/i); return m ? parseInt(m[1].replace(/,/g, ''), 10) || 0 : 0; };
 // ORDER is "best first, well mixed": awake cams, live video, a card that shows the real view, scenic kinds, and never the same operator,
@@ -553,11 +568,6 @@ const varied = l => { const left = bestFirst(l), out = [];
     out.push(left.splice(bi, 1)[0]); }
   return out; };
 // at Lake Tahoe, on Sanibel Island, in Dublin
-const AT_PLACE = /^(Lake|Mount) |^(June Mountain|Mammoth Mountain|Kilauea|Sakurajima|Morskie Oko|Cape Canaveral|Starbase|Mobile Bay|Snoqualmie Pass)$/, ON_PLACE = / Island$|^Isle of |^(Oregon|Belgian|Slovenian) Coast$|^(Martha.s Vineyard|Cape Cod|Outer Banks|Italian Riviera|Mauna Kea and Mauna Loa)$/;
-const inWord = name => AT_PLACE.test(name) ? 'at' : ON_PLACE.test(name) ? 'on' : 'in';
-const inThe = name => (NEEDS_THE.has(name) ? 'the ' : '') + name, many = n => n.toLocaleString('en-US');
-for (const c of cams) if (!awake(c)) c.blurb = `This camera${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''} ${OWN_PAGE[c.id] ? 'cannot be played here at the moment, but you can watch it on YouTube' : OWNSITE(c) ? 'is shown by its owner on its own website only' : RESTING[c.id].yt ? 'can only be watched on YouTube at the moment' : 'is having a rest: it had stopped when we last checked'}. ${OWNSITE(c) ? 'We link to it there.' : 'We keep its page in case it comes back.'}`;
-for (const c of cams) if (awake(c) && c.themes.includes('churches') && isYT(c)) c.blurb = `A live view of a place of worship${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''}. A service, a wedding or a funeral may be on camera, so please be respectful.`;
 // Road pages: four or more cameras on the same highway (drivers search for "US-395 webcams"). Built like a themed page,
 // so every camera on the road links to it under "Also in".
 const ROAD_COPY = {};
@@ -588,24 +598,27 @@ const cleanPath = p => (p || '/').replace(/\.html$/, '');
 // photo cams are refreshing stills, so ImageObject — claiming VideoObject there
 // with no <video> would be structured-data spam Google can penalise.
 const BUILD_DATE = new Date().toISOString().slice(0, 10) + 'T00:00:00+00:00';
+// research/added.json: the day each cam came to the site. Search engines get that day for a live video, not the day of the build.
+const ADDED = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'added.json'))); } catch (e) { return {}; } })();
+const addedAt = c => (ADDED[c.id] || BUILD_DATE.slice(0, 10)) + 'T00:00:00+00:00';
 function camJsonLd(c) {
   const url = `${SITE_URL}/cam/${c.id}`;
   const main = isPlayer(c)
     ? (c.thumbUrl ? {
         '@context': 'https://schema.org', '@type': 'VideoObject',
         name: `${c.name}, live cam`, description: c.blurb,
-        thumbnailUrl: [absUrl(c.thumbUrl)], uploadDate: BUILD_DATE, embedUrl: c.direct ? SITE_URL + c.embedUrl : c.embedUrl, url,
-        publication: { '@type': 'BroadcastEvent', isLiveBroadcast: true, startDate: BUILD_DATE },
+        thumbnailUrl: [absUrl(c.thumbUrl)], uploadDate: addedAt(c), embedUrl: c.direct ? SITE_URL + c.embedUrl : c.embedUrl, url,
+        publication: { '@type': 'BroadcastEvent', isLiveBroadcast: true, startDate: addedAt(c) },
       } : null)
     : c.type !== 'image'
     ? {
         '@context': 'https://schema.org', '@type': 'VideoObject',
         name: `${c.name}, live cam`, description: c.blurb,
         thumbnailUrl: [`https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg`],
-        uploadDate: BUILD_DATE,
+        uploadDate: addedAt(c),
         embedUrl: `https://www.youtube-nocookie.com/embed/${c.videoId}`,
         contentUrl: `https://www.youtube.com/watch?v=${c.videoId}`, url,
-        ...(awake(c) ? { publication: { '@type': 'BroadcastEvent', isLiveBroadcast: true, startDate: BUILD_DATE } } : {}),
+        ...(awake(c) ? { publication: { '@type': 'BroadcastEvent', isLiveBroadcast: true, startDate: addedAt(c) } } : {}),
       }
     : isFW(c) ? null : {
         '@context': 'https://schema.org', '@type': 'ImageObject',
@@ -1111,7 +1124,7 @@ const FIX_END = [[/\bHarbou$/, 'Harbour'], [/\bBeac$/, 'Beach'], [/\bAirpor$/, '
 const TAIL_JUNK = /[\s\-–—|:·,/&+]+$/;
 const untruncate = raw => {
   let n = String(raw);
-  if (n.length < 60) return n.replace(TAIL_JUNK, '').trim();
+  if (n.length !== 60) return n.replace(TAIL_JUNK, '').trim();   // a name of our own can be longer, and is whole
   for (const [re, w] of FIX_END) if (re.test(n)) return n.replace(re, w);
   const sep = Math.max(n.lastIndexOf(' - '), n.lastIndexOf(' – '), n.lastIndexOf(' — '), n.lastIndexOf(', '), n.lastIndexOf(' | '));
   if (sep >= 20 && n.length - sep <= 25) n = n.slice(0, sep);          // the cut landed in a short last part: drop that part
@@ -1124,6 +1137,7 @@ const untruncate = raw => {
 // windy.com leads with the council area ("Kiruna kommun: Nikkaluokta", "Waterford City Metropolitan District: Tramore"): people search for the place.
 const ADMIN_LEAD = /^(?:District of [^:]+|[^:]*\b(?:kommun|distrikt|District|ED|(?:Local )?Municipality|Region))\s*:\s*(?=\S)/i;
 const baseSeoName = c => {
+  if (c.name !== c.was) return c.name;   // research/names.json: a name written by hand stays as it is
   let n = untruncate(c.name).replace(/\s·\s(?:North|South|East|West)(?:-(?:east|west))?\s*:\s*/i, ': ').replace(/\s·\s(?:North|South|East|West)(?:-(?:east|west))?\s*$/i, '').replace(/\s{2,}/g, ' ').trim();
   for (let i = 0; i < 3; i++) { const m = n.replace(ADMIN_LEAD, ''); if (m === n || m.length < 3) break; n = m; }
   return n;
@@ -1145,7 +1159,6 @@ const SEO_NAMES = (() => {
   return out;
 })();
 const seoName = c => SEO_NAMES[c.id] || baseSeoName(c);
-const every = sec => { sec = +sec || 10; return sec < 60 ? `every ${sec} seconds` : sec < 90 ? 'every minute' : sec < 3600 ? `every ${Math.round(sec / 60)} minutes` : sec < 5400 ? 'every hour' : `every ${Math.round(sec / 3600)} hours`; };
 const NOTES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'notes.json'))); } catch (e) { return {}; } })();
 // The parts of a cam's place that its name does not say yet: "Shark" gets Monterey, California, USA; "Hanoi: Vinh Tuy Bridge" only Vietnam.
 const placeBits = (c, n) => { const N = ' ' + plainName(n).trim() + ' '; return (c.place || '').replace(/^near /, '').split(', ').filter(x => x && !N.includes(' ' + plainName(x).trim() + ' ')); };
@@ -1207,8 +1220,7 @@ function camFaq(c) {
     : k === 'windy'
     ? `It is listed in the public webcam directory on windy.com, which credits the original operator. Watch This Cam shows windy.com's own player and links back to it.`
     : `${op} runs it and publishes it for anyone to watch. Watch This Cam does not host the feed. It shows the public stream and links back to the source.` });
-  qa.push({ q: 'Is it free to watch?', a: 'Yes. Every camera on Watch This Cam is free to watch and you do not need an account.' });
-  qa.push({ q: 'Can I put this cam on my own website?', a: OWNSITE(c) ? `No. ${op} shows this camera only on its own website.` : noEmbed(c) ? `Not at the moment. ${op} has turned off showing its YouTube stream on other websites.` : 'Yes. Press Embed under the player and copy the code. It is free to use.' });
+  if (OWNSITE(c) || noEmbed(c)) qa.push({ q: 'Can I put this cam on my own website?', a: OWNSITE(c) ? `No. ${op} shows this camera only on its own website.` : noEmbed(c) ? `Not at the moment. ${op} has turned off showing its YouTube stream on other websites.` : '' });
   return qa;
 }
 // Same operator, same spot: the "other angles" of a place.
@@ -1272,7 +1284,7 @@ cams.forEach((c, i) => {
   const faq = camFaq(c);
   const ld = camJsonLd(c).concat([{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }]);
   const hasNow = c.loc === 'exact' || c.loc === 'city';
-  const D = { id: c.id, n: c.name }; if (c.mla != null) { D.la = c.mla; D.ln = c.mln; D.loc = c.loc; } if (c.tz) D.tz = c.tz;
+  const D = { id: c.id, n: c.name }; if (c.mla != null && c.loc !== 'country') { D.la = c.mla; D.ln = c.mln; D.loc = c.loc; } if (c.tz) D.tz = c.tz;
   const cityLink = c.city && hubCitySet.has(c.city) ? `<a href="/city/${c.city.slug}.html">${esc(c.city.name)}</a>` : c.area ? esc(c.area.split(', ').filter((x, i) => !i || (x !== c.countryLabel && x !== c.state)).join(', ')) : '';
   const stateLink = c.state && hubStateSet.has(c.state) && !(c.city && c.city.name === c.state) ? `<a href="/state/${slugify(c.state)}.html">${esc(c.state)}</a>` : '';
   const regionLink = c.region ? `<a href="${c.region.href}">${esc(c.region.name)}</a>` : '';
@@ -1364,7 +1376,7 @@ ${(() => { const t = tideFor(c); return t ? `<dt>Tides</dt><dd><a href="https://
   : `Streamed live by ${esc(c.channel || 'its operator')} on YouTube. Watch This Cam just points you at it.`}</p>
 ${licenceLine(c)}
 </div>
-${c.mla != null ? `<div class="box"><h3>Where in the world</h3><div id="minimap"></div>${c.loc === 'exact' ? '' : `<p class="credit" style="margin:8px 0 0">Roughly: the pin marks the ${c.loc === 'city' ? 'area' : 'country'}, not the camera itself.</p>`}</div>` : ''}
+${c.mla != null && c.loc !== 'country' ? `<div class="box"><h3>Where in the world</h3><div id="minimap"></div>${c.loc === 'exact' ? '' : '<p class="credit" style="margin:8px 0 0">Roughly: the pin marks the area, not the camera itself.</p>'}</div>` : ''}
 ${trip ? `<div class="box tripbox"><h3>Plan a trip</h3>${trip}</div>` : ''}
 </aside>
 </div>
@@ -1778,6 +1790,7 @@ for (const st of hubStates) {
     after: trip ? `<div class="section-head"><h2>Plan a trip to ${esc(st)}</h2></div><div class="triprow">${trip}</div>` : '' });
 }
 const THEME_COPY = {
+  'border-crossings': ['Live Border Crossing Webcams', 'The queues at border bridges between the USA, Mexico and Canada'],
   'mountain-huts': ['Live Mountain Hut Webcams', 'The view from mountain huts and refuges'],
   'observatories': ['Observatory & Telescope Webcams', 'Big telescopes and the sky above them'],
   'ocean-buoys': ['Live Ocean Buoy Cams', 'The open sea, seen from weather buoys far from land'],
@@ -2006,7 +2019,6 @@ ${liveNav('earthquakes')}
 <script src="/all.js"></script><script src="/live.js"></script>` + footer);
 }
 // Newest cams: by the day each first appeared on the site (research/added.json, kept by merge.js).
-const ADDED = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'added.json'))); } catch (e) { return {}; } })();
 const ADDED_START = '2026-10-26';
 const newest = cams.filter(c => ADDED[c.id] && ADDED[c.id] > ADDED_START).sort((a, b) => ADDED[b.id].localeCompare(ADDED[a.id]) || RANK[a.id] - RANK[b.id]);
 {
@@ -2133,7 +2145,7 @@ const ARTICLES = [
       { id: 'port-of-helsinki-west-harbour-south', why: 'Helsinki, from the harbour.' },
       { id: 'venice-san-marco-basin-in-streaming', why: 'St Mark’s Basin in Venice, where the fireworks go up over the water.' },
       { id: 'dn-skrapan-stockholm', why: 'Stockholm, from a tower above the city.' },
-      { m: /Rathmines Dublin|Collins Avenue Dublin|Cabra Road Dublin|Mountjoy Street Dublin/i, country: 'IE', why: 'A Dublin street at midnight.' },
+      { id: 'collins-avenue-dublin-ireland', why: 'A Dublin street at midnight.' },
       { id: 'funchal-city-from-s-o-roque-madeira-isla', why: 'Funchal in Madeira, looking down on the bay. The island’s New Year fireworks once held the world record for the largest display.' },
       { id: 'niagara-falls-3', why: 'Niagara Falls, lit up at night.' },
       { id: 'nyc-brooklyn-bridge-lower-manhattan-new-', why: 'Lower Manhattan and the Brooklyn Bridge. The ball drops in Times Square, a few miles uptown.' },
@@ -2187,7 +2199,7 @@ const ARTICLES = [
   {
     slug: 'nosy-live-cams', keepOrder: true, title: "Nosy? Live cams from inside bars, barns, cat rooms and one house full of raccoons",
     metaTitle: "Weird live cams: inside bars, barns, cat rooms and more | Watch This Cam",
-    desc: "Live cams from inside real places: an Italian couple's living room, a Key West bar, a barber shop, kitten rooms, a goat barn and an abandoned house taken over by raccoons. All streamed in the open by the people who run them.",
+    desc: "Live cams from inside real places: a Key West bar, a barber shop, a horse stall, kitten rooms, a goat barn and an abandoned house taken over by raccoons. All streamed in the open by the people who run them.",
     lede: "Every camera here is streamed in the open by the people who run it. Nothing hacked and nothing hidden: they want you to look. So go on, have a nosy.",
     picks: [
       { vid: '-cyNWUJmTxE', why: "Raccoons have taken over an abandoned house in the USA, and somebody feeds them in its rooms. This is the woodshed." },
@@ -2210,7 +2222,7 @@ const ARTICLES = [
       { vid: 'HaxnYyI7YvI', why: "Al Johnson's Swedish restaurant in Sister Bay, Wisconsin, keeps goats on its grass roof. This is their camera." },
       { vid: '7Y16dpih5Fo', why: "Sheet 1 at the St Paul Curling Club in Minnesota." },
       { vid: 'JrAq3Cbl9bE', why: "The elections warehouse in Pima County, Arizona. The county has to stream its ballot counting room by law, and it shows the warehouse as well." },
-      { vid: 'qbAMePGp0ks', why: "The studio of a local American radio station." },
+      { vid: 'qbAMePGp0ks', why: "They call it the studio cam, but it looks out of the radio station at the road. Pick-ups, delivery vans, a small Kentucky town going about its day." },
       { vid: 'L8UIy7leloU', why: "Squirt the turtle lives in a tank at Chinn Park Library in Virginia, and the library streams it." },
       { vid: 'dBzbfKXQDjI', why: "Inside a honey bee hive in Buchloe, Germany." },
       { vid: '1X836IyOHL8', why: "A big model railroad layout with the trains running." },
@@ -2222,17 +2234,15 @@ const ARTICLES = [
     desc: 'Live webcams from all over Ireland: the Forty Foot, Howth Harbour, Cobh, Lahinch and the Wild Atlantic Way. A window home, wherever you are in the world.',
     lede: 'If home feels a long way off tonight, here’s the next best thing: cameras pointed at Ireland right now. The Forty Foot at first light, boats in Howth Harbour, a Dublin street in the rain. No ads, no edit, just home, live. Put the kettle on.',
     picks: [
-      { m: /sandycove|forty foot/i, country: 'IE', why: 'The Forty Foot at Sandycove, the famous sea-swimming spot on Dublin Bay. Watch the brave ones take the plunge, Christmas morning or any morning.' },
-      { m: /howth harbour|howth/i, country: 'IE', cat: 'harbour', why: 'Howth Harbour, boats rocking on the edge of Dublin Bay. You can nearly smell the chipper from here.' },
-      { m: /cobh/i, country: 'IE', why: 'Cobh in Cork Harbour, the Titanic’s last port of call, and the port so many emigrants sailed from. A poignant one if you left from here yourself.' },
-      { m: /rathmines/i, country: 'IE', why: 'Live over the Rathmines rooftops: the great green dome of the church against that unmistakable grey Dublin sky. As home as it gets.' },
-      { m: /collins avenue|cabra/i, country: 'IE', why: 'A Dublin street getting on with its day: buses, brollies and all. Nothing much happening, and somehow you still can’t look away. Pure home.' },
-      { m: /lahinch/i, country: 'IE', why: 'Lahinch in County Clare: Atlantic rollers and surfers in the cold. The Wild Atlantic Way doing its thing, live.' },
-      { m: /strandhill/i, country: 'IE', why: 'Strandhill in Sligo: big western skies and bigger waves, the Atlantic right in your face.' },
-      { m: /derrynane|caherdaniel|kenmare/i, country: 'IE', why: 'Kerry, out on the Wild Atlantic Way near Derrynane. The kind of view that quietly has you checking flights.' },
-      { m: /dun laoghaire east pier|east pier/i, country: 'IE', why: 'The East Pier at Dún Laoghaire, the great Sunday-walk pier. Ninety-nine optional.' },
-      { m: /portrush/i, country: 'IE', why: 'Portrush up on the Causeway Coast in Antrim: surf and sea air on the north coast.' },
-      { m: /\bgpo\b/i, country: 'IE', why: 'O’Connell Street by the GPO, the beating heart of Dublin, and of 1916. The city rolling past the pillars.' },
+      { id: 'howth-ed-north', why: 'Howth Harbour, boats rocking on the edge of Dublin Bay. You can nearly smell the chipper from here.' },
+      { id: 'cobh-municipal-district-south', why: 'Cobh in Cork Harbour, the Titanic’s last port of call, and the port so many emigrants sailed from. A poignant one if you left from here yourself.' },
+      { id: 'collins-avenue-dublin-ireland', why: 'A Dublin street getting on with its day: buses, brollies and all. Nothing much happening, and somehow you still can’t look away. Pure home.' },
+      { id: 'lahinch-beach-co-clare', why: 'Lahinch in County Clare: Atlantic rollers and surfers in the cold. The Wild Atlantic Way doing its thing, live.' },
+      { id: 'strandhill-beach-co-sligo', why: 'Strandhill in Sligo: big western skies and bigger waves, the Atlantic right in your face.' },
+      { id: 'kenmare-municipal-district-caherdaniel-e', why: 'Kerry, out on the Wild Atlantic Way near Derrynane. The kind of view that quietly has you checking flights.' },
+      { id: 'dun-laoghaire-east-pier-dublin-bay', why: 'The East Pier at Dún Laoghaire, the great Sunday-walk pier. Ninety-nine optional.' },
+      { id: 'portrush-west-strand-beach-from-babushka', why: 'Portrush up on the Causeway Coast in Antrim: surf and sea air on the north coast.' },
+      { id: 'dublin-west-gpo-museum', why: 'O’Connell Street by the GPO, the beating heart of Dublin, and of 1916. The city rolling past the pillars.' },
     ],
   },
   {
@@ -2241,18 +2251,17 @@ const ARTICLES = [
     desc: 'The most unbelievable live cameras online: an erupting volcano, an underwater reef, an octopus tank, manatees, a Kenyan safari waterhole and the northern lights. All real, all live.',
     lede: 'Some of these you have to see to believe. Every one is a real, public, live camera. Nothing hacked, nothing dodgy, just the weird and wonderful corners of the world that almost nobody knows are being streamed right now.',
     picks: [
-      { m: /mayon/i, why: 'An actively erupting volcano in the Philippines. Not a loop, not old footage: the real thing, and it glows after dark.' },
-      { m: /ol donyo/i, why: 'A waterhole at a lodge in Kenya. Elephants, giraffes and whoever else wanders down to drink, and it comes alive after dark.' },
-      { m: /utopia village|deep ocean|open sea/i, why: 'A camera bolted to a reef wall in the Caribbean, streaming the fish traffic out in the blue. You’ll lose ten minutes easy.' },
-      { m: /octopus/i, why: 'A live octopus in a tank at an Oregon science centre. Watch it hunt, sulk, or quietly rearrange its furniture.' },
-      { m: /manatee/i, why: 'Underwater with the manatees at a Florida spring: gentle giants drifting right past the lens.' },
-      { m: /toba.*otter|sea otter/i, cat: 'wildlife', why: 'Sea otters, paws and all. Exactly as good as that sounds.' },
-      { m: /riffles|katmai|brooks falls/i, why: 'Brown-bear country in Alaska. In salmon season they line up at the falls to catch fish mid-leap.' },
-      { m: /lyngen|tromso|aurora|northern light/i, why: 'Aimed at the Arctic sky in northern Norway. When the aurora is out, there is no better seat in the house.' },
-      { m: /moody gardens penguin/i, why: 'A whole colony of penguins, waddling, swimming and squabbling, live.' },
-      { m: /\bshark\b/i, cat: 'wildlife', why: 'A tank full of sharks gliding past on a slow loop. Somehow more relaxing than it has any right to be.' },
-      { m: /fruit feeder/i, why: 'A fruit feeder deep in a Panama cloud forest: toucans, tanagers and hummingbirds dropping in all day.' },
-      { m: /cura.?ao/i, cat: 'wildlife', why: 'A Caribbean sea aquarium off Curaçao, reef fish drifting past the glass.' },
+      { id: 'mayon-volcano-is-erupting-in-the-philipp', why: 'An actively erupting volcano in the Philippines. Not a loop, not old footage: the real thing, and it glows after dark.' },
+      { id: 'ol-donyo-lodge', why: 'A waterhole at a lodge in Kenya. Elephants, giraffes and whoever else wanders down to drink, and it comes alive after dark.' },
+      { id: 'utopia-village-edge-of-wall-underwater-r', why: 'A camera bolted to a reef wall in the Caribbean, streaming the fish traffic out in the blue. You’ll lose ten minutes easy.' },
+      { id: 'southern-camera-in-octopus-tank-at-scien', why: 'A live octopus in a tank at an Oregon science centre. Watch it hunt, sulk, or quietly rearrange its furniture.' },
+      { id: 'underwater-manatee-at-homosassa-springs', why: 'Underwater with the manatees at a Florida spring: gentle giants drifting right past the lens.' },
+      { id: 'sea-otter-3', why: 'Sea otters, paws and all. Exactly as good as that sounds.' },
+      { id: 'lyngen-north-aurora-cam', why: 'Aimed at the Arctic sky in northern Norway. When the aurora is out, there is no better seat in the house.' },
+      { id: 'moody-gardens-penguin', why: 'A whole colony of penguins, waddling, swimming and squabbling, live.' },
+      { id: 'shark', why: 'A tank full of sharks gliding past on a slow loop. Somehow more relaxing than it has any right to be.' },
+      { id: 'tropical-birds-at-the-panama-fruit-feede', why: 'A fruit feeder deep in a Panama cloud forest: toucans, tanagers and hummingbirds dropping in all day.' },
+      { id: 'cura-ao-sea-aquarium', why: 'A Caribbean sea aquarium off Curaçao, reef fish drifting past the glass.' },
     ],
   },
   {
@@ -2261,16 +2270,16 @@ const ARTICLES = [
     desc: 'A hand-picked tour of the most watchable live cameras on the planet: an erupting volcano, the world’s busiest crossing, the northern lights and more. All free.',
     lede: 'Thousands of cameras stream the world live, around the clock. These are the ones worth dropping everything for: a mix of the jaw-dropping, the beautiful and the quietly hypnotic. Every one is free and live right now.',
     picks: [
-      { m: /shibuya/i, cat: 'city', why: 'The busiest pedestrian crossing on earth. Hundreds surge across at every light change, neon reflecting off the wet tarmac. It never stops being mesmerising.' },
-      { m: /mount etna volcano/i, cat: 'volcano', why: 'Europe’s most active volcano, live from Sicily. On a quiet day you’ll catch it steaming; on a louder one, glowing.' },
+      { id: 'shibuya-scramble-crossing-camera', why: 'The busiest pedestrian crossing on earth. Hundreds surge across at every light change, neon reflecting off the wet tarmac. It never stops being mesmerising.' },
+      { id: 'mount-etna-volcano-sicily-italy', why: 'Europe’s most active volcano, live from Sicily. On a quiet day you’ll catch it steaming; on a louder one, glowing.' },
       { id: 'camera-mt-fuji', why: 'Japan’s snow-capped cone above the rooftops. Worth catching at dawn, when the peak turns pink before the city wakes.' },
-      { m: /maho beach st martin/i, why: 'Jets on the Caribbean’s shortest approach come in just metres over the sunbathers’ heads. You’ll flinch every single time.' },
-      { m: /rolling venice|venice/i, cat: 'city', country: 'IT', why: 'Gondolas and water-taxis drifting along the canal, no crowds to shoulder through. The next best thing to standing on the bridge.' },
-      { m: /tromso|troms|lyngen/i, why: 'Deep in the Norwegian aurora zone. When the sky is clear and the lights are out, this is a front-row seat to the northern lights.' },
-      { m: /kilauea summit - b1cam/i, why: 'A live USGS feed into the caldera of an active Hawaiian volcano. Quiet for now tends not to stay that way.' },
-      { m: /big bear bald eagle nest/i, cat: 'wildlife', why: 'A bald-eagle pair on the nest in California. Slow TV at its finest, and once the chicks arrive, you won’t look away.' },
-      { m: /la trattoria duval street/i, cat: 'city', why: 'The end-of-the-road party street in the Florida Keys, where it always seems to be happy hour. Pure people-watching.' },
-      { m: /coral city/i, why: 'A living coral reef streaming its fish traffic all day. Oddly calming, and you never know what will swim past next.' },
+      { id: 'maho-beach-st-martin', why: 'Jets on the Caribbean’s shortest approach come in just metres over the sunbathers’ heads. You’ll flinch every single time.' },
+      { id: 'rolling-venice-in-venice-italy', why: 'Gondolas and water-taxis drifting along the canal, no crowds to shoulder through. The next best thing to standing on the bridge.' },
+      { id: 'lyngen-north-aurora-cam', why: 'Deep in the Norwegian aurora zone. When the sky is clear and the lights are out, this is a front-row seat to the northern lights.' },
+      { id: 'kilauea-summit-b1cam-caldera-halemaumau', why: 'A live USGS feed into the caldera of an active Hawaiian volcano. Quiet for now tends not to stay that way.' },
+      { id: 'big-bear-bald-eagle-nest-1', why: 'A bald-eagle pair on the nest in California. Slow TV at its finest, and once the chicks arrive, you won’t look away.' },
+      { id: 'la-trattoria-duval-street', why: 'The end-of-the-road party street in the Florida Keys, where it always seems to be happy hour. Pure people-watching.' },
+      { id: 'coral-city-camera', why: 'A living coral reef streaming its fish traffic all day. Oddly calming, and you never know what will swim past next.' },
     ],
   },
   {
@@ -2279,11 +2288,11 @@ const ARTICLES = [
     desc: 'Watch active and erupting volcanoes live, from Etna and Kilauea to Mayon, Semeru and Fuego. Free volcano webcams that stream day and night, picked by hand.',
     lede: 'Some of these are rumbling; a few are genuinely erupting as you read this. Live volcano cameras are the internet at its most humbling: nature doing its thing, no filter, no edit.',
     picks: [
-      { m: /mount etna volcano/i, cat: 'volcano', why: 'Mount Etna, Sicily, Europe’s most active volcano, almost always doing something. Steam, glow, and now and then a proper show.' },
-      { m: /kilauea summit - b1cam/i, why: 'Kilauea in Hawai’i, straight from the US Geological Survey. One of the most closely watched volcanoes on the planet.' },
-      { m: /mayon/i, why: 'Mayon in the Philippines, famous for its near-perfect cone and, when it stirs, for glowing lava at night.' },
-      { m: /semeru/i, why: 'Semeru on Java, Indonesia, one of the country’s most restless peaks, often puffing ash high into the sky.' },
-      { m: /fuego/i, why: 'Volcán de Fuego in Guatemala. “Fuego” means fire, and it earns the name with regular bursts.' },
+      { id: 'mount-etna-volcano-sicily-italy', why: 'Mount Etna, Sicily, Europe’s most active volcano, almost always doing something. Steam, glow, and now and then a proper show.' },
+      { id: 'kilauea-summit-b1cam-caldera-halemaumau', why: 'Kilauea in Hawai’i, straight from the US Geological Survey. One of the most closely watched volcanoes on the planet.' },
+      { id: 'mayon-volcano-is-erupting-in-the-philipp', why: 'Mayon in the Philippines, famous for its near-perfect cone and, when it stirs, for glowing lava at night.' },
+      { id: 'erupting-semeru-volcano-in-java-indonesi', why: 'Semeru on Java, Indonesia, one of the country’s most restless peaks, often puffing ash high into the sky.' },
+      { id: 'erupcion-del-volcan-de-fuego-en-ultra', why: 'Volcán de Fuego in Guatemala. “Fuego” means fire, and it earns the name with regular bursts.' },
       { id: 'sakurajima-the-crater-from-tarumizu', why: "Sakurajima in southern Japan, one of the country's most active volcanoes, filmed from Tarumizu. Its 1914 eruption poured out enough lava to join the island to the mainland." },
       { id: 'popocat-petl-volcano-from-tlamacas', why: "Popocatépetl, the active volcano south-east of Mexico City that locals call Don Goyo. This view comes from Tlamacas, high on its slopes." },
       { id: 'iceland-volcano-fagradalsfjall', why: "Iceland's Reykjanes Peninsula from Mount Þorbjörn, looking over Grindavík, Svartsengi and Fagradalsfjall, where eruptions have broken out again and again since 2021." },
@@ -2310,8 +2319,8 @@ const ARTICLES = [
       { id: 'northern-lights-midnight-sun-in-iceland-', why: 'Hólar, in the north of Iceland. In summer the same camera shows the midnight sun.' },
       { id: 'northumberland-aurora', why: 'Northumberland, in the north-east of England. The aurora reaches this far south only on strong nights.' },
       { id: 'verkalix-aurora-cam', why: 'A sky camera in Överkalix, in Swedish Lapland.' },
-      { m: /porjus/i, why: 'Porjus, in Swedish Lapland.' },
-      { m: /rovaniemi|arctic circle/i, why: 'Rovaniemi, on the Arctic Circle in Finnish Lapland.' },
+      { id: 'porjus-north-west-northern-lights-webcam', why: 'Porjus, in Swedish Lapland.' },
+      { id: 'ounasvaara-ski-resort-rovaniemi', why: 'Rovaniemi, on the Arctic Circle in Finnish Lapland.' },
     ],
   },
   {
@@ -2320,11 +2329,11 @@ const ARTICLES = [
     desc: 'Live beach webcams from the Caribbean, Florida, California, Thailand and more. Check the waves, the weather and the crowd before you go.',
     lede: 'Grey day where you are? Borrow some sunshine. These live beach cameras are good for checking the surf, the weather and the vibe, or just for a few minutes of waves and nothing else.',
     picks: [
-      { m: /maho beach st martin/i, why: 'Maho Beach, St Martin, the one where the planes land right over your head. Sunbathing with a jet-engine soundtrack.' },
-      { m: /venice beach/i, why: 'Venice Beach, Los Angeles: skaters, street performers and the Pacific. California people-watching at its best.' },
-      { m: /crystal bay beach resort/i, country: 'TH', why: 'A Thai island beach: palm trees, warm water and that unhurried pace. Instant armchair holiday.' },
-      { m: /galveston seawall|galveston/i, why: 'The Galveston seawall in Texas, a proper slice of the Gulf Coast, waves rolling in all day.' },
-      { m: /deerfield|manhattan beach|jacksonville beach/i, cat: 'surf', why: 'A Florida surf break, handy for a wave check, and easy watching when the sets roll through.' },
+      { id: 'maho-beach-st-martin', why: 'Maho Beach, St Martin, the one where the planes land right over your head. Sunbathing with a jet-engine soundtrack.' },
+      { id: 'los-angeles-venice-beach-venice-v-hotel-', why: 'Venice Beach, Los Angeles: skaters, street performers and the Pacific. California people-watching at its best.' },
+      { id: 'crystal-bay-beach-resort', why: 'A Thai island beach: palm trees, warm water and that unhurried pace. Instant armchair holiday.' },
+      { id: 'galveston-texas', why: 'The Galveston seawall in Texas, a proper slice of the Gulf Coast, waves rolling in all day.' },
+      { id: 'the-best-western-in-jacksonville-beach-f', why: 'A Florida surf break, handy for a wave check, and easy watching when the sets roll through.' },
     ],
   },
   {
@@ -2333,21 +2342,21 @@ const ARTICLES = [
     desc: "Live ski resort webcams from the Rockies, the Alps, Japan and Lapland. Check the snow, the cloud and the lift queues before you book or drive up.",
     lede: "A snow report tells you what the resort wants you to hear. A camera shows you what is actually there. Have a look before you book a trip or drive up the hill.",
     picks: [
-      { m: /breckenridge/i, why: "Breckenridge, Colorado, high in the Rockies." },
+      { id: 'breckenridge-ski-area-and-mountain-by-br', why: "Breckenridge, Colorado, high in the Rockies." },
       { vid: 'Vz_BJ5NJOM0', why: "Steamboat's snow cam in Colorado. The resort trademarked the name Champagne Powder for its snow." },
       { vid: 'uZ24vqOWEkQ', why: "Brighton, in the Wasatch mountains above Salt Lake City." },
       { vid: 'uE_ent5rC3Y', why: "Silver Lake Lodge at Deer Valley, Utah, one of the few resorts that is still for skiers only." },
       { vid: 'PF7oFF3_qTE', why: "Yes, Arizona. Snowbowl is on the San Francisco Peaks above Flagstaff." },
-      { m: /tahoe/i, why: "Lake Tahoe, on the California and Nevada line." },
+      { id: 'palisades-tahoe-ski-slopes-and-mountain-views', why: "Lake Tahoe, on the California and Nevada line." },
       { id: 'mammoth-mountain-the-summit', why: "The summit of Mammoth Mountain in California's Eastern Sierra, more than 11,000 feet up." },
       { vid: 'cuMEPeePwjY', why: "Dodge Ridge, in California's Sierra Nevada." },
       { vid: 'q6qjQWJETVY', why: "Not a resort: the general store at Strawberry on Highway 108 in the Sierra Nevada. People watch it to see how much snow has landed." },
       { vid: 'kTgqKDE1Sx8', why: "The base lodge at Smugglers' Notch in Vermont." },
       { vid: '2CvA9SJAEYM', why: "The base area at Loon Mountain in New Hampshire." },
       { vid: 'XWycI9JgAwU', why: "Sunshine Village, high above Banff in the Canadian Rockies." },
-      { m: /zermatt|matterhorn/i, why: "Zermatt, under the Matterhorn." },
-      { m: /dolomit/i, why: "The Italian Dolomites." },
-      { m: /österreich|osterreich|austria|tyrol|kitzb/i, cat: 'ski', why: "The Austrian Alps." },
+      { id: 'zermatt-south-matterhorn-glacier-matterh', why: "Zermatt, under the Matterhorn." },
+      { id: 'dolomiten-panorama-webcams-alpen-italien', why: "The Italian Dolomites." },
+      { id: 'wetter-panorama-webcams-sterreich', why: "The Austrian Alps." },
       { vid: '3uanx6n7LhQ', why: "Semmering in Lower Austria, about an hour from Vienna." },
       { vid: 'vBVWcSjPAZM', why: "Gudauri, in the Greater Caucasus in Georgia, seen from a cafe on the slopes." },
       { vid: 'TRNbQ-hsNws', why: "The Kalinderu slope at Bușteni, in Romania's Prahova valley." },
@@ -2373,19 +2382,19 @@ const ARTICLES = [
     desc: 'Live airport and plane-spotting webcams: Maho Beach, Los Angeles, LaGuardia, Las Vegas, Madeira, Prague and more. Watch take-offs and landings as they happen.',
     lede: 'Plane spotting without the cold fingers. These cameras look at runways and final approaches around the world, so there is nearly always something landing somewhere.',
     picks: [
-      { m: /maho beach st martin/i, why: 'Maho Beach on St Martin. The runway starts right behind the sand, so jets pass low over the beach on their way in.' },
-      { m: /runways 25L/i, why: 'Los Angeles International, pointed at the two southern runways, 25L and 25R.' },
-      { m: /LaGuardia/i, why: 'LaGuardia in New York City, from Flightradar24’s airport cameras.' },
-      { m: /LAS Vegas Airport/i, why: 'Harry Reid International in Las Vegas, with a view of runways 26R and 26L.' },
-      { m: /Madeira Island Airport/i, why: 'Madeira’s airport, where part of the runway is built out over the sea on pillars. Pilots need special training to land here.' },
-      { m: /Miami International Airport/i, why: 'Miami International Airport in Florida.' },
-      { m: /Planespotting at Prague|Vaclav Havel/i, why: 'Václav Havel Airport in Prague, set up for plane spotters.' },
-      { m: /New Chitose/i, why: 'New Chitose Airport on Hokkaido, in the north of Japan. Worth a look in winter, when the snow arrives.' },
-      { m: /Montreal Trudeau/i, why: 'Montréal-Trudeau in Canada, looking at runway 24R.' },
-      { m: /^Runway 23/i, country: 'AU', why: 'Adelaide Airport in South Australia, looking along runway 23.' },
-      { m: /LANZAROTE AIRPORT/i, why: 'Lanzarote in the Canary Islands, where the holiday flights come in over the sea.' },
-      { m: /Barbados Airport/i, why: 'Grantley Adams International in Barbados.' },
-      { m: /Midway Airport/i, why: 'Midway Airport in Chicago.' },
+      { id: 'maho-beach-st-martin', why: 'Maho Beach on St Martin. The runway starts right behind the sand, so jets pass low over the beach on their way in.' },
+      { id: 'lax-airport-action-runways-25l-25r', why: 'Los Angeles International, pointed at the two southern runways, 25L and 25R.' },
+      { id: 'new-york-laguardia-airport-and-the-manhattan-skyline', why: 'LaGuardia in New York City, from Flightradar24’s airport cameras.' },
+      { id: 'las-vegas-airport-with-views-of-26r-26l', why: 'Harry Reid International in Las Vegas, with a view of runways 26R and 26L.' },
+      { id: 'madeira-airport-planes-over-the-sea', why: 'Madeira’s airport, where part of the runway is built out over the sea on pillars. Pilots need special training to land here.' },
+      { id: 'miami-international-airport', why: 'Miami International Airport in Florida.' },
+      { id: 'planespotting-at-prague-vaclav-havel-air', why: 'Václav Havel Airport in Prague, set up for plane spotters.' },
+      { id: 'streaming-from-hokkaido-new-chitose-airp', why: 'New Chitose Airport on Hokkaido, in the north of Japan. Worth a look in winter, when the snow arrives.' },
+      { id: 'montreal-trudeau-airport-cyul-runway-24r', why: 'Montréal-Trudeau in Canada, looking at runway 24R.' },
+      { id: 'runway-23', why: 'Adelaide Airport in South Australia, looking along runway 23.' },
+      { id: 'lanzarote-airport', why: 'Lanzarote in the Canary Islands, where the holiday flights come in over the sea.' },
+      { id: 'barbados-airport-24-hr', why: 'Grantley Adams International in Barbados.' },
+      { id: 'midway-airport', why: 'Midway Airport in Chicago.' },
     ],
   },
   {
@@ -2394,18 +2403,18 @@ const ARTICLES = [
     desc: 'Live railcams from busy junctions and heritage lines: La Grange, Rochelle, Strasburg, Banbury, the West Somerset Railway, Amsterdam and Tokyo.',
     lede: 'A railcam is slow television at its best. Nothing happens, then a mile of freight rolls through. These are trained on busy junctions, big yards and a few lines that still run steam.',
     picks: [
-      { m: /La Grange, Kentucky/i, why: 'La Grange, Kentucky, where freight trains run straight down the middle of Main Street.' },
-      { m: /Rochelle, Illinois/i, why: 'Rochelle, Illinois. Union Pacific and BNSF main lines cross here on the level, and the town built a park just for watching it.' },
-      { m: /Strasburg, Pennsylvania/i, why: 'Strasburg, Pennsylvania, home of the Strasburg Rail Road, a heritage line that runs steam trains through Amish farmland.' },
-      { m: /Kearney, Nebraska/i, why: 'Kearney, Nebraska, on Union Pacific’s main line across the Great Plains.' },
-      { m: /Belen, New Mexico/i, why: 'The BNSF yard at Belen, New Mexico, on the main line across the Southwest.' },
-      { m: /Cheyenne, Wyoming/i, why: 'Cheyenne, Wyoming, a Union Pacific railway town.' },
-      { m: /Banbury/i, why: 'Banbury station in Oxfordshire, England.' },
-      { m: /Blue Anchor/i, why: 'Blue Anchor station on the West Somerset Railway in England, a heritage line that still runs steam.' },
-      { m: /Vijf Bruggen/i, why: 'The bridges on the approach to Amsterdam Centraal, filmed by ProRail, which runs the Dutch rail network.' },
-      { m: /Hamamatsu-cho/i, why: 'Railway tracks at Hamamatsuchō in central Tokyo.' },
-      { m: /Alishan Forest Railway/i, why: 'The Alishan Forest Railway in Taiwan, a narrow-gauge line that climbs into the mountains.' },
-      { m: /Galesburg, Illinois/i, why: 'Galesburg, Illinois, a busy BNSF junction.' },
+      { id: 'trains-in-the-street-at-la-grange-kentuc', why: 'La Grange, Kentucky, where freight trains run straight down the middle of Main Street.' },
+      { id: 'rochelle-illinois-usa', why: 'Rochelle, Illinois. Union Pacific and BNSF main lines cross here on the level, and the town built a park just for watching it.' },
+      { id: 'strasburg-pennsylvania-usa', why: 'Strasburg, Pennsylvania, home of the Strasburg Rail Road, a heritage line that runs steam trains through Amish farmland.' },
+      { id: 'kearney-nebraska-usa', why: 'Kearney, Nebraska, on Union Pacific’s main line across the Great Plains.' },
+      { id: 'bnsf-railway-yard-in-belen-new-mexico-us', why: 'The BNSF yard at Belen, New Mexico, on the main line across the Southwest.' },
+      { id: 'cheyenne-wyoming-usa', why: 'Cheyenne, Wyoming, a Union Pacific railway town.' },
+      { id: 'railcam-banbury-station-camera-showcase', why: 'Banbury station in Oxfordshire, England.' },
+      { id: 'wsr-blue-anchor-station-camera-1-west-so', why: 'Blue Anchor station on the West Somerset Railway in England, a heritage line that still runs steam.' },
+      { id: 'station-amsterdam-centraal-de-vijf-brugg', why: 'The bridges on the approach to Amsterdam Centraal, filmed by ProRail, which runs the Dutch rail network.' },
+      { id: 'hamamatsu-cho-railway-tracks-tokyo', why: 'Railway tracks at Hamamatsuchō in central Tokyo.' },
+      { id: 'alishan-forest-railway-camera-taiwan', why: 'The Alishan Forest Railway in Taiwan, a narrow-gauge line that climbs into the mountains.' },
+      { id: 'galesburg-illinois-usa', why: 'Galesburg, Illinois, a busy BNSF junction.' },
     ],
   },
   {
@@ -2414,18 +2423,17 @@ const ARTICLES = [
     desc: 'Live webcams from national parks: Katmai’s bear falls, the Grand Canyon, Crater Lake, Glacier, the Great Smoky Mountains, Denali and Etosha in Namibia.',
     lede: 'The US National Park Service keeps cameras running in many of its parks, mostly to show the weather and the air quality. They also happen to be some of the best views on the internet. A few parks further afield are here too.',
     picks: [
-      { m: /Brooks Falls/i, why: 'Brooks Falls in Katmai National Park, Alaska. In summer brown bears stand in the falls and catch salmon as they jump. It is quiet in winter.' },
-      { m: /Grand Canyon — Yavapai/i, why: 'The Grand Canyon from Yavapai Point on the South Rim.' },
-      { m: /Crater Lake — Wizard Island/i, why: 'Crater Lake in Oregon and Wizard Island, the cinder cone that rises out of the water.' },
-      { m: /Lake McDonald, Glacier/i, why: 'Lake McDonald in Glacier National Park, Montana.' },
-      { m: /Great Smoky Mountains — Look Rock/i, why: 'The Great Smoky Mountains from Look Rock, on the Tennessee side.' },
-      { m: /Mount Washburn/i, why: 'The view from Mount Washburn in Yellowstone.' },
-      { m: /Denali National Park/i, why: 'Denali National Park in Alaska.' },
-      { m: /Bryce Canyon/i, why: 'Bryce Canyon in Utah.' },
-      { m: /kilauea summit - b1cam/i, why: 'Halemaʻumaʻu crater at Kīlauea, in Hawaiʻi Volcanoes National Park.' },
-      { m: /Okaukuejo waterhole/i, why: 'The Okaukuejo waterhole in Etosha National Park, Namibia. It is floodlit after dark, when the animals come in to drink.' },
-      { m: /Cradle Mountain/i, why: 'Cradle Mountain-Lake St Clair National Park in Tasmania.' },
-      { m: /Two Medicine Lake/i, why: 'Two Medicine Lake and Sinopah Mountain in Glacier National Park.' },
+      { id: 'grand-canyon-yavapai-point', why: 'The Grand Canyon from Yavapai Point on the South Rim.' },
+      { id: 'crater-lake-wizard-island', why: 'Crater Lake in Oregon and Wizard Island, the cinder cone that rises out of the water.' },
+      { id: 'lake-mcdonald-glacier-np', why: 'Lake McDonald in Glacier National Park, Montana.' },
+      { id: 'great-smoky-mountains-look-rock', why: 'The Great Smoky Mountains from Look Rock, on the Tennessee side.' },
+      { id: 'mount-washburn-southwest-view', why: 'The view from Mount Washburn in Yellowstone.' },
+      { id: 'denali-national-park', why: 'Denali National Park in Alaska.' },
+      { id: 'bryce-canyon-national-park', why: 'Bryce Canyon in Utah.' },
+      { id: 'kilauea-summit-b1cam-caldera-halemaumau', why: 'Halemaʻumaʻu crater at Kīlauea, in Hawaiʻi Volcanoes National Park.' },
+      { id: 'the-okaukuejo-waterhole-in-etosha-nation', why: 'The Okaukuejo waterhole in Etosha National Park, Namibia. It is floodlit after dark, when the animals come in to drink.' },
+      { id: 'cradle-mountain-lake-saint-clair-nationa', why: 'Cradle Mountain-Lake St Clair National Park in Tasmania.' },
+      { id: 'two-medicine-lake-sinopah-mountain', why: 'Two Medicine Lake and Sinopah Mountain in Glacier National Park.' },
     ],
   },
   {
@@ -2434,19 +2442,19 @@ const ARTICLES = [
     desc: 'Live bird nest cameras: the Big Bear and Decorah bald eagles, Cornell’s red-tailed hawks, a royal albatross in New Zealand, ospreys in England and Australia, and peregrine falcons.',
     lede: 'A nest cam is a slow story told over months: eggs, chicks, first flights. Seasons differ. Eagles in the north start in late winter, ospreys come back in spring, and the southern hemisphere runs the other way round. Out of season you will be looking at an empty nest.',
     picks: [
-      { m: /Big Bear Bald Eagle Nest/i, why: 'The bald eagle nest above Big Bear Lake in California, home of the pair known as Jackie and Shadow.' },
-      { m: /Decorah Eagles/i, why: 'The bald eagle nest at Decorah, Iowa.' },
-      { m: /Cornell Red-tailed Hawks/i, why: 'Red-tailed hawks that nest on a light tower at Cornell University in Ithaca, New York.' },
-      { m: /Northern Royal Albatross/i, why: 'A northern royal albatross nest in New Zealand, run with the country’s Department of Conservation.' },
-      { m: /Manton Bay Ospreys/i, why: 'The Manton Bay ospreys at Rutland Water in England.' },
-      { m: /Port Lincoln Osprey/i, why: 'The osprey nest at Port Lincoln in South Australia.' },
-      { m: /FalconCam Project/i, why: 'Peregrine falcons in a nest box in Orange, Australia, part of a long-running university research project.' },
-      { m: /UMass Amherst Libraries Falcon/i, why: 'Peregrine falcons on the library tower at the University of Massachusetts Amherst.' },
-      { m: /West End Bald Eagle Nest/i, why: 'The West End bald eagle nest on Catalina Island, off the coast of California.' },
-      { m: /Audubon Boat House Osprey/i, why: 'An osprey nest on the coast of Maine.' },
-      { m: /Storchennest Kirchzarten/i, why: 'A white stork nest at Kirchzarten, on the edge of the Black Forest in Germany.' },
-      { m: /White stork nest, Pfreimd/i, why: 'A white stork nest on a rooftop in Pfreimd, Bavaria.' },
-      { m: /American Barn Owl/i, why: 'A barn owl nest box in Florida.' },
+      { id: 'big-bear-bald-eagle-nest-1', why: 'The bald eagle nest above Big Bear Lake in California, home of the pair known as Jackie and Shadow.' },
+      { id: 'decorah-eagles', why: 'The bald eagle nest at Decorah, Iowa.' },
+      { id: 'cornell-red-tailed-hawks', why: 'Red-tailed hawks that nest on a light tower at Cornell University in Ithaca, New York.' },
+      { id: 'northern-royal-albatross-nz-dept-of-cons', why: 'A northern royal albatross nest in New Zealand, run with the country’s Department of Conservation.' },
+      { id: 'lrwt-manton-bay-ospreys', why: 'The Manton Bay ospreys at Rutland Water in England.' },
+      { id: 'port-lincoln-osprey-wide', why: 'The osprey nest at Port Lincoln in South Australia.' },
+      { id: 'box-camera-falconcam-project', why: 'Peregrine falcons in a nest box in Orange, Australia, part of a long-running university research project.' },
+      { id: 'umass-amherst-libraries-falcon-2026', why: 'Peregrine falcons on the library tower at the University of Massachusetts Amherst.' },
+      { id: 'catalina-island-bald-eagles-on-their-cliff-nest', why: 'A bald eagle nest on a cliff of Catalina Island, off the coast of California.' },
+      { id: 'audubon-boat-house-osprey-nest', why: 'An osprey nest on the coast of Maine.' },
+      { id: 'storchennest-kirchzarten-jungst-rche-mar', why: 'A white stork nest at Kirchzarten, on the edge of the Black Forest in Germany.' },
+      { id: 'white-stork-nest-pfreimd', why: 'A white stork nest on a rooftop in Pfreimd, Bavaria.' },
+      { id: 'american-barn-owl-florida-1', why: 'A barn owl nest box in Florida.' },
       { id: 'winter-park-florida-bald-eagle-nest-wink', why: "Wink and Atlas, a bald eagle pair in Winter Park, Florida. Wink, the female, is blind in her right eye, and it has never stopped her hunting." },
       { id: 'central-florida-bald-eagle-nest-pepe-and', why: "Pepe and Muhlady's bald eagle nest in Central Florida, filmed in 4K." },
       { id: 'northeast-florida-bald-eagle-nest', why: "The North East Florida Eagle Cam from the American Eagle Foundation. The pair here are Gabrielle and Beau." },
@@ -2459,18 +2467,18 @@ const ARTICLES = [
     desc: 'Live underwater webcams: the Monterey Bay Aquarium kelp forest and jellies, a reef off Honduras, manatees in a Florida spring, sea otters and an urban reef at PortMiami.',
     lede: 'Some of these are in the sea and some are behind glass. Either way, it is the calmest corner of the site. Put one on and let the fish get on with it.',
     picks: [
-      { m: /^Kelp Forest/i, why: 'The kelp forest tank at Monterey Bay Aquarium in California.' },
-      { m: /Coral City Camera/i, why: 'An underwater camera on an urban reef at PortMiami in Florida. It is in the open sea, so whatever swims past is wild.' },
-      { m: /Utopia Village.*Reef/i, why: 'A camera fixed to the reef at Utila, an island off Honduras.' },
-      { m: /Manatee.*Homosassa|Homosassa.*Manatee/i, why: 'Homosassa Springs in Florida. Manatees gather in the warm spring water in the cooler months.' },
-      { m: /^Open Sea/i, why: 'The Open Sea tank at Monterey Bay Aquarium.' },
-      { m: /^Moon Jelly|^Jelly/i, why: 'Jellyfish drifting in the dark at Monterey Bay Aquarium.' },
-      { m: /^Sea Otter/i, why: 'Sea otters, on a live aquarium camera.' },
-      { m: /^Coral Reef/i, why: 'The coral reef tank at the California Academy of Sciences in San Francisco.' },
-      { m: /TOBA.*OTTER/i, why: 'The sea otter pool at Toba Aquarium in Japan.' },
-      { m: /Moody Gardens Penguin/i, why: 'The penguin habitat at Moody Gardens in Galveston, Texas.' },
-      { m: /^Shark/i, why: 'A shark tank, on a slow loop of fins.' },
-      { m: /Wahoo Bay Underwater/i, why: 'An underwater camera at Wahoo Bay in Florida.' },
+      { id: 'kelp-forest', why: 'The kelp forest tank at Monterey Bay Aquarium in California.' },
+      { id: 'coral-city-camera', why: 'An underwater camera on an urban reef at PortMiami in Florida. It is in the open sea, so whatever swims past is wild.' },
+      { id: 'utopia-village-sandy-channel-underwater-', why: 'A camera fixed to the reef at Utila, an island off Honduras.' },
+      { id: 'underwater-manatee-at-homosassa-springs', why: 'Homosassa Springs in Florida. Manatees gather in the warm spring water in the cooler months.' },
+      { id: 'open-sea', why: 'The Open Sea tank at Monterey Bay Aquarium.' },
+      { id: 'jelly-monterey-bay-aquarium', why: 'Jellyfish drifting in the dark at Monterey Bay Aquarium.' },
+      { id: 'sea-otter-3', why: 'Sea otters, on a live aquarium camera.' },
+      { id: 'coral-reef', why: 'The coral reef tank at the California Academy of Sciences in San Francisco.' },
+      { id: 'toba-auariuim-sea-otter-camera', why: 'The sea otter pool at Toba Aquarium in Japan.' },
+      { id: 'moody-gardens-penguin', why: 'The penguin habitat at Moody Gardens in Galveston, Texas.' },
+      { id: 'shark', why: 'A shark tank, on a slow loop of fins.' },
+      { id: 'wahoo-bay-underwater-camera', why: 'An underwater camera at Wahoo Bay in Florida.' },
     ],
   },
   {
@@ -2479,17 +2487,17 @@ const ARTICLES = [
     desc: 'Live webcams from Hawaii: Banzai Pipeline on the North Shore, Waikiki, Maui’s whale sanctuary, Kauai’s beaches, Mauna Kea and the Kīlauea volcano.',
     lede: 'Hawaii is ten or eleven hours behind Europe, so by the time the evening drags over here, the sun is well up over there. A good one to open on a dark winter night.',
     picks: [
-      { m: /Banzai Pipeline/i, why: 'Pipeline on Oahu’s North Shore, one of the best-known surf breaks in the world. Winter is the big-wave season.' },
+      { id: 'banzai-pipeline-surf-north-shore-oahu-ha', why: 'Pipeline on Oahu’s North Shore, one of the best-known surf breaks in the world. Winter is the big-wave season.' },
       { id: 'waikiki-from-a-lanai', why: 'Waikiki in Honolulu, from a balcony high above it.' },
       { id: 'hawaiian-monk-seal-habitat-waikiki-aquar', why: 'The Hawaiian monk seal pool at the Waikiki Aquarium.' },
-      { m: /Humpback Whale Marine Sanctuary/i, why: 'The humpback whale sanctuary off Maui. The whales winter in these waters, roughly December to April.' },
-      { m: /Napili Kai/i, why: 'Napili Bay on Maui, from a beach resort.' },
-      { m: /Kauai Beach/i, why: 'A beach on Kauai, the Garden Isle.' },
-      { m: /Kalapaki Beach/i, why: 'Kalapaki Beach on Kauai, with the lighthouse at Kukiʻi Point.' },
-      { m: /kīlauea volcano, hawaii/i, why: 'Kīlauea on the Big Island, one of the most active volcanoes on earth, watched by the US Geological Survey.' },
-      { m: /Mauna Kea|MaunaKea/i, why: 'Mauna Kea, the mountain on the Big Island where the big telescopes are.' },
-      { m: /Ala Moana/i, why: 'Ala Moana Beach Park in Honolulu.' },
-      { m: /South Shore Surf/i, why: 'The south shore of Oahu, from the Waikiki Aquarium.' },
+      { id: 'hawaii-humpback-whale-marine-sanctuary-i', why: 'The humpback whale sanctuary off Maui. The whales winter in these waters, roughly December to April.' },
+      { id: 'napili-kai-beach-resort', why: 'Napili Bay on Maui, from a beach resort.' },
+      { id: 'kauai-beach', why: 'A beach on Kauai, the Garden Isle.' },
+      { id: 'niumalu-south-kalapaki-beach-kuki-i-poin', why: 'Kalapaki Beach on Kauai, with the lighthouse at Kukiʻi Point.' },
+      { id: 'k-lauea-volcano-hawaii', why: 'Kīlauea on the Big Island, one of the most active volcanoes on earth, watched by the US Geological Survey.' },
+      { id: 'maunakea-east-view-meteor-shower-from-su', why: 'Mauna Kea, the mountain on the Big Island where the big telescopes are.' },
+      { id: 'honolulu-south-ala-moana-beach-park-hawa', why: 'Ala Moana Beach Park in Honolulu.' },
+      { id: 'south-shore-surf', why: 'The south shore of Oahu, from the Waikiki Aquarium.' },
     ],
   },
   {
@@ -2498,14 +2506,13 @@ const ARTICLES = [
     desc: 'Live webcams from New York City: the Brooklyn Bridge and Lower Manhattan, New York Harbor, Bryant Park and its winter ice rink, and LaGuardia Airport.',
     lede: 'The skyline at dusk, ferries crossing the harbour, skaters going round in Bryant Park. New York is a good city to watch from a distance.',
     picks: [
-      { m: /Brooklyn Bridge, Lower Manhattan/i, why: 'The Brooklyn Bridge, Lower Manhattan and the harbour in one shot.' },
-      { m: /New York Harbor, Brooklyn & Manhattan Skylin/i, why: 'New York Harbor with the Manhattan skyline behind it, from the Brooklyn waterfront.' },
-      { m: /Winter Village SkateCam|Bryant Park NYC Ice/i, why: 'The ice rink at Bryant Park’s Winter Village in Midtown.' },
-      { m: /^Bryant Park$/i, why: 'Bryant Park, the green square behind the New York Public Library.' },
-      { m: /Times Square/i, why: 'Times Square.' },
-      { m: /Upper East Side/i, why: 'Manhattan’s Upper East Side.' },
-      { m: /New York City Harbor, Brooklyn/i, why: 'The harbour from Brooklyn.' },
-      { m: /LaGuardia/i, why: 'LaGuardia Airport, for the planes.' },
+      { id: 'nyc-brooklyn-bridge-lower-manhattan-new-', why: 'The Brooklyn Bridge, Lower Manhattan and the harbour in one shot.' },
+      { id: 'new-york-city-new-york-harbor-brooklyn-m', why: 'New York Harbor with the Manhattan skyline behind it, from the Brooklyn waterfront.' },
+      { id: 'bank-of-america-winter-village-skatecam', why: 'The ice rink at Bryant Park’s Winter Village in Midtown.' },
+      { id: 'times-square-new-york-1560-broadway-view', why: 'Times Square.' },
+      { id: 'new-york-manhattan-upper-east-side', why: 'Manhattan’s Upper East Side.' },
+      { id: 'new-york-city-harbor-brooklyn-new-york', why: 'The harbour from Brooklyn.' },
+      { id: 'new-york-laguardia-airport-and-the-manhattan-skyline', why: 'LaGuardia Airport, for the planes.' },
     ],
   },
   {
@@ -2658,7 +2665,7 @@ const ARTICLES = [
       { id: 'mount-fuji-camera-from-lake-kawaguchiko', why: 'Mount Fuji (3,776 m) across Lake Kawaguchiko, one of the Fuji Five Lakes.' },
       { id: 'mt-fuji-and-lake-ashinoko-camera-from-ha', why: 'Fuji from the Hakone side, over Lake Ashi.' },
       { id: 'matterhorn-glacier-paradise', why: 'The Matterhorn (4,478 m) from Matterhorn Glacier Paradise above Zermatt, the highest cable-car station in Europe.' },
-      { id: 'jungfraujoch-panorama', why: 'The Jungfraujoch in Switzerland, home of Europe’s highest railway station at 3,454 m.' },
+      { id: 'jungfraujoch-panorama', why: 'Harder Kulm, the lookout above Interlaken. On a clear day the Eiger, the Mönch and the Jungfrau stand in a row behind it.' },
       { id: 'les-bossons-south-mont-blanc-du-tacul-mo', why: 'Mont Blanc du Tacul and Mont Blanc above Chamonix. Mont Blanc is the highest mountain in the Alps.' },
       { id: 'les-bossons-from-aiguille-du-midi-3-800-', why: 'The view from the Aiguille du Midi above Chamonix, at about 3,800 m.' },
       { id: 'zugspitze-summit', why: 'The top of the Zugspitze, Germany’s highest mountain (2,962 m).' },
@@ -2679,18 +2686,18 @@ const ARTICLES = [
     desc: 'Live bridge cams from Princess and Norwegian cruise ships, plus the ports they sail from. See where a ship is and what the weather is doing right now.',
     lede: 'Cruise lines put a camera on the bridge of each ship and publish the picture. It is a simple way to see where a ship is right now and what the sea is like. These are still photos that refresh about once a minute, not video.',
     picks: [
-      { m: /^Pride Of America bridge cam/i, why: 'Norwegian’s Pride of America, which sails around the Hawaiian islands.' },
-      { m: /^Sun Princess bridge cam/i, why: 'The view ahead from the bridge of Sun Princess.' },
-      { m: /^Norwegian Prima bridge cam/i, why: 'The view from Norwegian Prima.' },
-      { m: /^Caribbean Princess bridge cam/i, why: 'The view ahead from the bridge of Caribbean Princess.' },
-      { m: /^Norwegian Encore bridge cam/i, why: 'The view from Norwegian Encore.' },
-      { m: /^Diamond Princess bridge cam/i, why: 'The view ahead from the bridge of Diamond Princess.' },
-      { m: /^Norwegian Viva bridge cam/i, why: 'The view from Norwegian Viva.' },
-      { m: /^Discovery Princess bridge cam/i, why: 'The view ahead from the bridge of Discovery Princess.' },
-      { m: /Hamburg Harbour/i, why: 'Hamburg harbour in Germany, live video.' },
-      { m: /Stornoway Harbour/i, why: 'Stornoway harbour in the Outer Hebrides, a ferry and cruise port.' },
-      { m: /Port Everglades/i, why: 'Port Everglades in Fort Lauderdale, one of the big Florida cruise ports.' },
-      { m: /Hamilton Harbour, Bermuda/i, why: 'Hamilton Harbour in Bermuda, live video.' },
+      { id: 'pride-of-america-bridge-cam', why: 'Norwegian’s Pride of America, which sails around the Hawaiian islands.' },
+      { id: 'sun-princess-bridge-cam', why: 'The view ahead from the bridge of Sun Princess.' },
+      { id: 'norwegian-prima-bridge-cam', why: 'The view from Norwegian Prima.' },
+      { id: 'caribbean-princess-bridge-cam', why: 'The view ahead from the bridge of Caribbean Princess.' },
+      { id: 'norwegian-encore-bridge-cam', why: 'The view from Norwegian Encore.' },
+      { id: 'diamond-princess-bridge-cam', why: 'The view ahead from the bridge of Diamond Princess.' },
+      { id: 'norwegian-viva-bridge-cam', why: 'The view from Norwegian Viva.' },
+      { id: 'discovery-princess-bridge-cam', why: 'The view ahead from the bridge of Discovery Princess.' },
+      { id: 'hamburg-harbour', why: 'Hamburg harbour in Germany, live video.' },
+      { id: 'stornoway-harbour-hebridean', why: 'Stornoway harbour in the Outer Hebrides, a ferry and cruise port.' },
+      { id: 'miami-cruise-ships-at-portmiami', why: 'PortMiami, which calls itself the Cruise Capital of the World. The big ships usually leave in the late afternoon.' },
+      { id: 'hamilton-harbour-bermuda', why: 'Hamilton Harbour in Bermuda, live video.' },
     ],
   },
 ];
@@ -2711,10 +2718,11 @@ const GUIDE_TRIPS = {
 const guideTrips = slug => { const t = GUIDE_TRIPS[slug]; if (!t || !AFF.on) return ''; const credit = '<p class="credit">If you book through these links we may earn a small commission. It costs you nothing extra.</p>';
   return `<div class="section-head"><h2>Planning to go?</h2></div>\n${t.map(([n]) => `<a class="triplink" rel="sponsored nofollow noopener" target="_blank" href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(TRIP_SEARCH[n] || n)}&aid=${AFF.booking}&label=watchthiscam">Places to stay in ${esc(n)} <span>Booking.com →</span></a>\n<a class="triplink" rel="sponsored nofollow noopener" target="_blank" href="https://www.getyourguide.com/s/?q=${encodeURIComponent(n)}&partner_id=${AFF.gyg}&cmp=watchthiscam">Things to do in ${esc(n)} <span>GetYourGuide →</span></a>`).join('\n')}\n${credit}`; };
 const XMAS_SET = [], XMAS_WHY = {}, NY_SET = [];
-const GUIDE_WHY = {};   // the line a guide wrote about a cam, for the find-a-cam tool (seasonal guides left out: their lines go stale)
+const GUIDE_DATES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'guide-dates.json'))); } catch (e) { return {}; } })();
+const GUIDE_MISS = [], GUIDE_WHY = {};   // the line a guide wrote about a cam, for the find-a-cam tool (seasonal guides left out: their lines go stale)
 for (const a of ARTICLES) {
   const resolved = [], seen = new Set();
-  for (const pk of a.picks) { const c = pk.vid ? cams.find(x => x.videoId === healed(pk.vid)) : pk.id ? cams.find(x => x.id === pk.id) : pickCam(pk.m, pk.cat, pk.country); if (c && !seen.has(c.id)) { seen.add(c.id); resolved.push({ c, why: pk.why, tz: pk.tz }); } }
+  for (const pk of a.picks) { const c = pk.vid ? cams.find(x => x.videoId === healed(pk.vid)) : pk.id ? cams.find(x => x.id === pk.id) : pickCam(pk.m, pk.cat, pk.country); if (!c && pk.id) GUIDE_MISS.push(a.slug + ': ' + pk.id); if (c && !seen.has(c.id)) { seen.add(c.id); resolved.push({ c, why: pk.why, tz: pk.tz }); } }
   { const up = resolved.filter(r => awake(r.c)); if (up.length >= 3) resolved.splice(0, resolved.length, ...up); }   // a stopped cam comes back to the guide when it wakes
   if (resolved.length < 3) continue;
   if (a.moment) { for (const r of resolved) r.at = (r.c.tz || r.tz) ? zonedInstant(a.moment, r.c.tz || r.tz) : null; resolved.sort((x, y) => (x.at || 9e15) - (y.at || 9e15)); }
@@ -2729,8 +2737,11 @@ for (const a of ARTICLES) {
   // Share/OG image: prefer a YouTube thumbnail (stable, daytime) over a live image-cam snapshot (can be dark/flaky).
   const ogPick = resolved.find(r => isYT(r.c)) || resolved[0];
   const img = absUrl(bigThumb(ogPick.c));
+  // research/guide-dates.json: { slug: [first published, last changed, mark of its text and cams] }
+  const gsig = hash([a.title, a.desc, a.lede, ...resolved.map(r => r.c.id + r.why)].join('|')).toString(36), today = BUILD_DATE.slice(0, 10), GD = GUIDE_DATES[a.slug] = GUIDE_DATES[a.slug] || [today, today, gsig];
+  if (GD[2] !== gsig) { if (GD[2]) GD[1] = today; GD[2] = gsig; }
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.desc, url: SITE_URL + cleanPath(p), image: [img], datePublished: BUILD_DATE, dateModified: BUILD_DATE, author: { '@type': 'Organization', name: 'Watch This Cam' }, publisher: { '@type': 'Organization', name: 'Watch This Cam', logo: { '@type': 'ImageObject', url: SITE_URL + '/icon-512.png' } } },
+    { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.desc, url: SITE_URL + cleanPath(p), image: [img], datePublished: GD[0] + 'T00:00:00+00:00', dateModified: GD[1] + 'T00:00:00+00:00', author: { '@type': 'Organization', name: 'Watch This Cam' }, publisher: { '@type': 'Organization', name: 'Watch This Cam', logo: { '@type': 'ImageObject', url: SITE_URL + '/icon-512.png' } } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' },
       { '@type': 'ListItem', position: 2, name: 'Guides', item: SITE_URL + '/guide/' },
@@ -2761,6 +2772,8 @@ for (const [id, gs] of Object.entries(FEATURED)) {
 }
 // Guides index
 const guideCards = articleUrls.map(a => `<a class="guidecard" href="${cleanPath(a.p)}"><b>${esc(a.title)}</b><span>${a.n} cams</span></a>`).join('');
+if (GUIDE_MISS.length) console.log('guide picks without a cam:', GUIDE_MISS.join(', '));
+if (!SAMPLE) fs.writeFileSync(path.join(ROOT, 'research', 'guide-dates.json'), JSON.stringify(GUIDE_DATES).replace(/\],"/g, '],\n"') + '\n');
 fs.writeFileSync(path.join(DIST, 'guide', 'index.html'), head('Guides to the world’s best live cams | Watch This Cam', 'Hand-picked guides to the best live cameras in the world: volcanoes, the northern lights, beaches, ski resorts and more.', null, '/guide/', [
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Watch This Cam guides', url: SITE_URL + '/guide/', isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
 ]) + header + `
@@ -2866,7 +2879,7 @@ const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-
   const HUBS_FILE = path.join(ROOT, 'research', 'hubs-seen.json'), isPage = u => fs.existsSync(path.join(DIST, u.slice(1) + '.html'));
   let seen = []; try { seen = JSON.parse(fs.readFileSync(HUBS_FILE)); } catch (e) {}
   const hubsNow = ['city', 'region', 'state', 'place', 'theme', 'kind'].flatMap(d => fs.readdirSync(path.join(DIST, d)).filter(f => /\.html$/.test(f) && f !== 'index.html').map(f => '/' + d + '/' + f.slice(0, -5)));
-  const GONE_HUBS = { '/city/jackson-hole': '/state/wyoming', '/place/british-virgin-islands': '/place/caribbean' };
+  const GONE_HUBS = { '/city/jackson-hole': '/state/wyoming', '/place/british-virgin-islands': '/place/caribbean', '/place/u-s-virgin-islands': '/region/us-virgin-islands', '/place/sint-maarten': '/city/st-maarten' };
   for (const from of new Set([...seen, ...Object.keys(GONE_HUBS)])) {
     if (isPage(from)) continue;
     const [, kind, slug] = from.split('/'), d = kind === 'city' && cityDefs.find(x => x.slug === slug), reg = kind === 'region' && REGIONS.find(r => r[0] === slug), cands = [GONE_HUBS[from], reg && countrySlug[reg[2]] && '/place/' + countrySlug[reg[2]], d && d.st && '/state/' + slugify(d.st), d && countrySlug[d.cc] && '/place/' + countrySlug[d.cc], kind === 'state' && '/place/usa', '/browse'];

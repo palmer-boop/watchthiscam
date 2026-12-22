@@ -186,7 +186,7 @@
  "st-brides-spa-hotel-saundersfoot": {"category":"harbour"},
  "vollmer-peak-the-bay-area-from-the-berke": {"category":"nature"},
  "dhmos-rodoy": {"category":"city"},
- "ashdod-ashdod": {"category":"beach"},
+ "ashdod-ashdod": {"category":"harbour"},
  "nordkapp-havfiske": {"category":"harbour"},
  "camera-arvidsjaur": {"category":"city"},
  "renesse-aan-zee": {"category":"beach"},
@@ -742,5 +742,9 @@
  "fort-frances-noden-causeway-over-rainy-lake": {"category":"traffic"},
  "vancouver-ironworkers-bridge-and-north-shore-mountains": {"category":"traffic"},
  "polzeath-beach-community": {"area":"Polzeath, Cornwall"},
- "toronto-cn-tower-and-the-gardiner-expres": {"category":"landmark"}
+ "toronto-cn-tower-and-the-gardiner-expres": {"category":"landmark"},
+ "mauna-kea-two-observatory-domes-near-the-summit": {"why":"Two observatory domes on a dark ridge high above the ocean, often with a sea of clouds far below them."},
+ "milesovka-the-view-from-the-summit": {"why":"From the 836 m summit over the lowlands, which often lie under a sea of cloud."},
+ "liberec-the-jested-tower-on-its-mountain-ridge": {"why":"The needle-shaped Ještěd tower stands on its ridge beyond open fields."},
+ "peel-breakwater-lighthouse-and-the-irish-sea": {"why":"The long breakwater running out to a white light tower, with boats alongside and the hills of the coast behind."}
 }
