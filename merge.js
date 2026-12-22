@@ -8,8 +8,13 @@ const read = f => { try { return JSON.parse(fs.readFileSync(path.join(R, f))); }
 let BLOCK = { imageUrls: [] }; try { BLOCK = JSON.parse(fs.readFileSync(path.join(R, 'blocklist.json'))); } catch (e) {}
 const blockedUrl = new Set([...(BLOCK.imageUrls || []), ...(BLOCK.embedUrls || [])]);
 // direct.json: cams added or changed by hand in their final form (21 Dec 2026). "replaces" = the old feed address they took over from.
+// moved.json: the same camera twice, or a page that was not what it said (22 Dec 2026): old id -> [the page to go to, the feed it had]. build.js redirects the old address.
+let MOVED = {}; try { MOVED = JSON.parse(fs.readFileSync(path.join(R, 'moved.json'))); } catch (e) {}
+const movedVid = new Set(); for (const [, feed] of Object.values(MOVED)) /^[\w-]{11}$/.test(feed) ? movedVid.add(feed) : blockedUrl.add(feed);
 const direct = read('direct.json').map(({ replaces, ...c }) => { (replaces || []).forEach(u => blockedUrl.add(u)); return c; }), directId = new Set(direct.map(c => c.id));
-const yt = [...read('curated.json').map(c => ({ ...c, type: 'youtube' })).filter(c => !directId.has(c.id)), ...direct.filter(c => c.type === 'youtube')];
+// open-cams.json rows can take over an existing page ("replaces" = that page's old feed address).
+const OPEN = read('open-cams.json').map(({ replaces, ...c }) => { (replaces || []).forEach(u => blockedUrl.add(u)); return c; });
+const yt = [...read('curated.json').map(c => ({ ...c, type: 'youtube' })).filter(c => !directId.has(c.id) && !movedVid.has(c.videoId)), ...direct.filter(c => c.type === 'youtube')];
 
 // A cam keeps its id (and so its URL) for good: look up what it was called last time by its feed address.
 const PREV = read('all-cams.json'), prevId = {};
@@ -75,9 +80,12 @@ for (const f of rawFiles) {
 }
 
 // open-cams.json: cams from open-licence and operator-approved networks (22 Dec 2026), in their final form with fixed ids; research/networks.json holds each network's credit line.
-const open = read('open-cams.json').filter(c => !blockedUrl.has(c.imageUrl) && !blockedUrl.has(c.videoUrl));
+const open = OPEN.filter(c => !blockedUrl.has(c.imageUrl) && !blockedUrl.has(c.videoUrl));
 { const taken = new Set(open.map(c => c.id)); for (const c of [...yt, ...players, ...direct, ...raw]) if (taken.has(c.id)) throw new Error('open-cams id already used: ' + c.id); }
 const all = [...yt, ...players, ...direct.filter(c => c.type === 'player'), ...open.filter(c => c.type === 'player'), ...raw, ...direct.filter(c => c.type === 'image'), ...open.filter(c => c.type === 'image')];
+// fixes.json: corrections by hand or by eye (kind, name, country, state, town, position), id -> { field: value, or null to drop it }.
+let FIXES = {}; try { FIXES = JSON.parse(fs.readFileSync(path.join(R, 'fixes.json'))); } catch (e) {}
+for (const c of all) for (const [k, v] of Object.entries(FIXES[c.id] || {})) { if (v === null) delete c[k]; else c[k] = v; if (k === 'country' && !('countryName' in FIXES[c.id])) delete c.countryName; }
 const ids = new Set(); for (const c of all) { if (ids.has(c.id)) throw new Error('duplicate id: ' + c.id); ids.add(c.id); }
 const moved = PREV.filter(c => (c.imageUrl || c.embedUrl) && ids.has(c.id) === false).length;
 fs.writeFileSync(path.join(R, 'all-cams.json'), JSON.stringify(all, null, 1));
@@ -92,7 +100,7 @@ fs.writeFileSync(ADDED_FILE, JSON.stringify(added));
 
 // Remember the pages that leave the site (dead streams): build.js redirects their old addresses to the country page.
 { const GONE_FILE = path.join(R, 'gone.json'); let gone = {}; try { gone = JSON.parse(fs.readFileSync(GONE_FILE)); } catch (e) {}
-  for (const c of PREV) if (!ids.has(c.id)) gone[c.id] = c.country || 'XX';
+  for (const c of PREV) if (!ids.has(c.id) && !MOVED[c.id]) gone[c.id] = c.country || 'XX';
   for (const id of Object.keys(gone)) if (ids.has(id)) delete gone[id];
   fs.writeFileSync(GONE_FILE, JSON.stringify(gone, null, 1) + '\n'); }
 

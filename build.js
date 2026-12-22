@@ -2450,6 +2450,9 @@ const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-
   // list pages that used to exist and no longer have enough cams: old address -> the next best page (only if it is really gone)
   const GONE_HUBS = { '/city/jackson-hole': '/state/wyoming', '/place/south-korea': '/browse', '/city/seoul': '/browse', '/place/hong-kong': '/browse' };
   for (const [from, to] of Object.entries(GONE_HUBS)) if (!fs.existsSync(path.join(DIST, from.slice(1) + '.html'))) lines.push(`${from} ${to} 301`, `${from}.html ${to} 301`);
+  // the same camera twice, or a page that was not what it said (research/moved.json): old address -> the page that stays
+  let moved = {}; try { moved = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'moved.json'))); } catch (e) {}
+  for (const [id, [to]] of Object.entries(moved)) { if (cams.some(c => c.id === id)) continue; const t = cams.some(c => c.id === to) ? to : ''; for (const k of ['cam', 'embed']) lines.unshift(`/${k}/${id} ${t ? `/${k}/${t}` : '/browse'} 301`, `/${k}/${id}.html ${t ? `/${k}/${t}` : '/browse'} 301`); lines.unshift(`/wc/${id}.json ${t ? `/wc/${t}.json` : '/browse'} 301`); }
   // cams whose stream died (research/gone.json, kept by merge.js): send the old address to that country's page
   let gone = {}; try { gone = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'gone.json'))); } catch (e) {}
   const liveIds = new Set(cams.map(c => c.id)), handled = new Set(removed);
