@@ -31,11 +31,14 @@
   const camsWord = n => num(n) + (n === 1 ? ' cam' : ' cams');
 
   const phone = matchMedia('(max-width: 719px)'); // the same width as in 30-map.css
-  const flat = matchMedia('(max-height: 560px)'); // a phone on its side
+  const flat = matchMedia('(max-height: 560px), (min-width: 720px) and (max-width: 1023px) and (max-height: 900px)'); // a phone on its side or a small window; also as in 30-map.css
+  const low = matchMedia('(max-height: 740px)'); // most laptops: a card that stands up would not fit above its dot, so it lies down
   const hovers = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   let map = null, dots = null; // the MapLibre map, and its source with our cams in it
   let cams = [], towns = []; // every awake cam, best first as in the file, and the places that hold several cams on one point
+  let resting = []; // cams that have stopped for now: they keep their page, but are not on the map
+  let failed = false; // the list of cams did not come
   const bareTowns = JSON.parse($('mv-app').dataset.towns || '[]').map(([name, lat, lon]) => ({ name, lat, lon })); // well-known towns with no cam on the map yet
   let shown = []; // the cams on the map right now, after the filters
   let list = null, card = null; // the open list and the cam of the open card, or null
@@ -78,6 +81,12 @@
     return 12742 * Math.asin(Math.min(1, Math.sqrt(h)));
   }
   const away = d => (d < 1 ? 'less than 1' : d < 10 ? d.toFixed(1).replace('.0', '') : num(Math.round(d))) + ' km away';
+  // From a point to a cam, in words. Where we only know the town of one of the two, we say no more than that.
+  function howFar(from, c) {
+    const d = km(from, c), town = c.spot === 2 && c.place.includes(', ') ? towns[c.town].name : '';
+    if (c.spot === 1 && from.spot === 1) return away(d);
+    return town && d < 2 ? town : (town ? town + ', about ' : 'About ') + num(Math.max(1, Math.round(d))) + ' km away';
+  }
   const nearCopy = (lon, to) => lon + 360 * Math.round((to - lon) / 360); // the map repeats sideways: the copy of a spot that is closest to "to"
   const middle = a => a.slice().sort((x, y) => x - y)[a.length >> 1];
 
@@ -144,13 +153,15 @@
       const p = name.split(', '), usa = p.length > 1 && p[p.length - 1] === 'USA';
       return { name, state: usa ? slug(p[p.length - 2]) : '', towns: p.map((part, n) => slug(p.slice(0, n + 1).join(' '))) };
     });
-    cams = all.cams.filter(r => !(r[10] & 1)).map((r, i) => {
+    const cam = (r, i) => {
       const place = places[r[11]] || nowhere, country = countries[r[2]] || nowhere, kind = all.cats[r[3]] || ['', ''];
       return {
         i, id: r[0], name: r[1], place: place.name || country.name, townSlugs: place.towns, state: place.state, country: country.slug, kind: kind[0], kindName: kind[1],
         video: r[4] !== 2, youtube: r[4] === 0, pic: r[5], lat: r[6], lon: r[7], spot: r[8], town: -1, tz: all.tzs[r[9]] || '', // spot: 1 the camera's own, 2 only its town or area, 0 unknown
       };
-    });
+    };
+    cams = all.cams.filter(r => !(r[10] & 1)).map(cam);
+    resting = all.cams.filter(r => r[10] & 1).map(cam);
     // Where we only know the town, the build scatters its cams a little. Put them back on one point: they then open together as one list
     // instead of pretending to be street corners.
     const byPlace = new Map();
@@ -169,10 +180,10 @@
   }
 
   // The cams of a country, a state or a town, by the name in its page address ("portugal", "california", "lisbon").
-  function camsOf(type, name) {
-    if (type !== 'city') return cams.filter(c => c[type] === name);
+  function camsOf(type, name, from = cams) {
+    if (type !== 'city') return from.filter(c => c[type] === name);
     // The build knows at least the town of every cam on a town page. A cam without any spot is from somewhere else: "New York" is also a whole state.
-    const some = cams.filter(c => c.spot && c.townSlugs.includes(name)), centre = some.find(c => c.spot === 2);
+    const some = from.filter(c => c.spot && c.townSlugs.includes(name)), centre = some.find(c => c.spot === 2);
     return centre ? some.filter(c => km(centre, c) < 60) : some;
   }
 
@@ -202,7 +213,9 @@
   function showFilters(count, kinds) {
     const button = (id, on, n) => {
       $(id).classList.toggle('on', on); $(id).setAttribute('aria-pressed', String(on));
-      $(id).querySelector('.n').textContent = cams.length ? num(n) : '';
+      const el = $(id).querySelector('.n');
+      el.textContent = cams.length ? num(n) : '';
+      el.style.minWidth = el.offsetWidth + 'px'; // it never gets narrower than it was, so that no button moves away from under the pointer
     };
     button('mv-all', !state.video && !state.day, count.all);
     button('mv-video', state.video, count.video);
@@ -212,7 +225,7 @@
       if (!o.dataset.name) o.dataset.name = o.textContent;
       o.textContent = o.dataset.name + ' (' + num(kinds[o.value] || 0) + ')';
     }
-    $('mv-kind').value = state.kind;
+    $('mv-kind').value = state.kind; $('mv-kind').classList.toggle('on', !!state.kind);
   }
 
   // What MapLibre needs to know about each cam: its number, live video or not, exact spot or not, and which town it stands for (or a number of its own).
@@ -228,7 +241,7 @@
   function countView() {
     if (!map) return;
     const n = cams.length ? inView().length : 0, b = $('mv-inview');
-    b.hidden = false; b.disabled = !n;
+    b.hidden = failed; b.disabled = !n;
     b.querySelector('span').textContent = !cams.length ? 'Loading the cams' : n ? camsWord(n) + ' in view' : 'No cams in view';
   }
 
@@ -273,21 +286,28 @@
     if (!map || !cams.length) return;
     if (skipPop) { skipPop = false; save(); return; }
     const a = readAddress();
-    if (Object.keys(a).some(k => a[k])) go(a); // a link to a heading further down the page is not for us
+    if (!Object.keys(a).some(k => a[k])) return; // a link to a heading further down the page is not for us
+    readFilters(a); if (a.view) map.jumpTo(a.view);
+    go(a);
   });
-
-  // Show what an address asks for.
-  function go(a) {
+  function readFilters(a) {
     const known = [...$('mv-kind').options].some(o => o.value === a.kind);
     Object.assign(state, { video: a.show === 'video', day: a.day === '1', kind: known ? a.kind : '', night: a.night === '1' });
+  }
+
+  // Show what an address asks for. (Its filters and its view come first: when the page opens they are there long before the list of cams, and the
+  // visitor may have changed them by the time it arrives.)
+  function go(a) {
     closeCard(true);
     if (!a.placeType && a.list !== 'view') closeList(true);
     applyFilters(); drawNight();
-    if (a.view) map.jumpTo(a.view);
     if (a.placeType) openPlace(a.placeType, a[a.placeType], { stay: !!a.view, quiet: true });
     else if (a.list === 'view') openView({ quiet: true });
-    const c = a.cam && cams.find(x => x.id === a.cam);
-    if (c && c.spot) openCard(c, { fly: !a.view, quiet: true });
+    if (!a.cam) return;
+    const c = cams.find(x => x.id === a.cam), asleep = resting.find(x => x.id === a.cam);
+    if (c && c.spot) return openCard(c, { fly: !a.view, quiet: true });
+    note(asleep ? 'That cam is resting at the moment, so it is not on the map.' : c ? 'We do not know where that cam is, so it is not on the map yet.' : 'That cam is not on the map right now.',
+      c || asleep ? 'Open its page' : '', () => { location.href = camPage(c || asleep); });
   }
 
   // --------------------------------------------------------------------------------------------------------------------------------- the map
@@ -382,6 +402,7 @@
     map.on('moveend', () => {
       clearTimeout(saveSoon); saveSoon = setTimeout(save, 250);
       countView();
+      if (popup) seat(card, map.project(popup.getLngLat()), map.getZoom()); // it changes to the other side of its dot when that keeps more of it in sight
       if (list && list.address === 'list=view') showList();
     });
     map.on('resize', () => {
@@ -560,8 +581,9 @@
   }
   // Which cams get one: the best first, if the picture fits above its dot without touching another dot, another picture or a button.
   function roomForPeeks() {
-    const wanted = new Set(), singles = new Map(), f = free(), b = box.getBoundingClientRect(), most = phone.matches ? 6 : 12, w = 66, h = 74;
-    const taken = [$('mv-tools'), $('mv-inview'), document.querySelector('.mv-credit')].map(el => { const r = el.getBoundingClientRect(); return { left: r.left - b.left, top: r.top - b.top, right: r.right - b.left, bottom: r.bottom - b.top }; });
+    const wanted = new Set(), singles = new Map(), f = free(), most = phone.matches ? 6 : 12, w = 66, h = 74;
+    const taken = buttons();
+    if (me) { const at = map.project(me.getLngLat()); taken.push({ left: at.x - 20, top: at.y - 20, right: at.x + 20, bottom: at.y + 20 }); }
     for (const d of map.queryRenderedFeatures({ layers: ['cams'] })) {
       const p = d.properties, at = map.project(d.geometry.coordinates), r = p.cluster ? 24 : 11;
       taken.push({ left: at.x - r, top: at.y - r, right: at.x + r, bottom: at.y + r, i: p.cluster ? -1 : p.i });
@@ -571,7 +593,7 @@
       const mine = { left: at.x - w, top: at.y - 13 - h, right: at.x + w, bottom: at.y - 12, i: c.i };
       if (wanted.size === most) break;
       if (c === card || mine.left < f.left || mine.top < f.top || mine.right > f.right || mine.bottom > f.bottom) continue;
-      if (taken.some(t => t.i !== c.i && t.left < mine.right && t.right > mine.left && t.top < mine.bottom && t.bottom > mine.top)) continue;
+      if (taken.some(t => t.i !== c.i && touch(t, mine))) continue;
       taken.push(mine); wanted.add(c);
     }
     return wanted;
@@ -597,22 +619,44 @@
   // From the middle of the box to the middle of its free part, for easeTo.
   function aim() { const f = free(); return [(f.left + f.right - box.clientWidth) / 2, (f.top + f.bottom - box.clientHeight) / 2]; }
 
+  // The buttons and the credit lie over the map: here.
+  function buttons() {
+    const b = box.getBoundingClientRect();
+    return [$('mv-tools'), $('mv-inview'), document.querySelector('.mv-credit')].map(el => { const r = el.getBoundingClientRect(); return { left: r.left - b.left, top: r.top - b.top, right: r.right - b.left, bottom: r.bottom - b.top }; });
+  }
+  const touch = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+
+  // A card at its dot stands above it or below it. Answers where on the map the dot has to be for all of the card to be in sight, clear of the list and the
+  // buttons, and as close as possible to "at" (where the dot is now, or where we would like it best). It also turns the card to the side that it chose.
+  function seat(c, at, zoom) {
+    const f = free(), el = popup.getElement(), half = el.offsetWidth / 2, tall = el.offsetHeight + popup.options.offset, dot = 17, taken = buttons();
+    const world = 512 * 2 ** zoom, north = world * (0.5 - Math.asinh(Math.tan(c.lat * Math.PI / 180)) / 2 / Math.PI); // the map ends at the poles: this far above the dot
+    let best = { x: (f.left + f.right) / 2, y: tall + 10, above: true, far: Infinity }; // when it fits nowhere, at least its top is in sight
+    for (const above of [true, false]) {
+      const up = above ? tall : dot, down = above ? dot : tall; // what the dot with its card needs on either side
+      const west = half + f.left + 12, east = f.right - half - 12, top = Math.max(up + 10, box.clientHeight - world + north), bottom = Math.min(box.clientHeight - down - 10, north);
+      if (west > east || top > bottom) continue;
+      const xs = [at.x], ys = [at.y]; // stay, or move until it just clears one of the buttons
+      for (const t of taken) { xs.push(t.left - half - 10, t.right + half + 10); ys.push(t.top - down - 8, t.bottom + up + 8); }
+      for (const someX of xs) for (const someY of ys) {
+        const x = Math.max(west, Math.min(east, someX)), y = Math.max(top, Math.min(bottom, someY)), far = Math.hypot(x - at.x, y - at.y);
+        if (far < best.far && !taken.some(t => touch(t, { left: x - half, right: x + half, top: y - up, bottom: y + down }))) best = { x, y, above, far };
+      }
+    }
+    popup.options.anchor = best.above ? 'bottom' : 'top'; popup.setLngLat(popup.getLngLat());
+    return best;
+  }
+
   // Move the map just enough for a dot, and the card if it stands at the dot, to be in full sight.
   function keepInSight(c) {
-    const f = free(), b = box.getBoundingClientRect(), tools = $('mv-tools').getBoundingClientRect();
-    if (!popup) {
-      const here = [nearCopy(c.lon, map.getCenter().lng), c.lat], at = map.project(here), edge = 36;
-      const hidden = at.x > tools.left - b.left - 22 && at.y < tools.bottom - b.top + 22;
-      if (hidden || at.x < f.left + edge || at.x > f.right - edge || at.y < f.top + edge || at.y > f.bottom - edge) map.easeTo({ center: here, offset: aim(), duration: 350 });
+    const here = [nearCopy(c.lon, map.getCenter().lng), c.lat], at = map.project(here);
+    if (popup) {
+      const to = seat(c, at, map.getZoom());
+      if (to.far > 1) map.panBy([at.x - to.x, at.y - to.y], { duration: 350 });
       return;
     }
-    const p = popup.getElement().getBoundingClientRect(), count = $('mv-inview').getBoundingClientRect(); // count: the button with the number of cams in view
-    const left = b.left + f.left + 12, bottom = p.left < count.right + 8 ? count.top - 8 : b.bottom - 44; // 44: the credit stays free
-    const high = p.top < tools.bottom + 8, fits = tools.left - 12 - left >= p.width; // next to the buttons if there is room for it, else below them
-    const right = (high && fits ? tools.left : b.right) - 12, top = high && !fits ? tools.bottom + 8 : b.top + 12;
-    const dx = p.left < left ? p.left - left : p.right > right ? Math.min(p.right - right, p.left - left) : 0;
-    const dy = p.top < top ? p.top - top : p.bottom > bottom ? Math.min(p.bottom - bottom, p.top - top) : 0;
-    if (dx || dy) map.panBy([dx, dy], { duration: 350 });
+    const f = free(), edge = 36, [tools] = buttons(), hidden = at.x > tools.left - 22 && at.y < tools.bottom + 22;
+    if (hidden || at.x < f.left + edge || at.x > f.right - edge || at.y < f.top + edge || at.y > f.bottom - edge) map.easeTo({ center: here, offset: aim(), duration: 350 });
   }
 
   // ------------------------------------------------------------------------------------------------------------------- the card of one cam
@@ -648,24 +692,31 @@
     closeTip();
     if (popup) { popup.remove(); popup = null; }
     if (inPanel() && list) closeList(true);
+    forget('card');
     card = c; ringAt(c);
-    el.className = 'mv-card';
+    el.className = 'mv-card' + (inPanel() || low.matches ? ' is-lying' : '');
     el.innerHTML = `<a class="mv-card-pic" href="${esc(camPage(c))}" tabindex="-1" aria-hidden="true">${picture(c, true)}</a>
-<div class="mv-card-text"><h2>${esc(c.name)}</h2><p>${esc(c.place || c.kindName)}</p>
+<div class="mv-card-text"><h2>${esc(c.name)}</h2><p>${esc(c.place || c.kindName)}</p></div>
 <p class="mv-time" data-cam="${c.i}">${t.dark ? MOON : SUN}<span>${esc(t.text)}</span></p>
-${c.spot === 2 ? '<p class="mv-soft">We do not know the exact spot, only the area.</p>' : ''}</div>
+${c.spot === 2 ? '<p class="mv-soft">Exact spot not known, only the area.</p>' : ''}
 <div class="mv-acts"><a class="btn" href="${esc(camPage(c))}">${c.video ? 'Watch live' : 'See it now'}</a><button type="button" class="btn ghost" data-do="nearby">Cams nearby</button></div>
 <button type="button" class="mv-x" data-do="close" aria-label="Close">${CROSS}</button>`;
     el.querySelector('[data-do=close]').onclick = () => closeCard();
-    el.querySelector('[data-do=nearby]').onclick = () => { closeCard(true); openNearby(c, 'The closest cams first'); };
+    el.querySelector('[data-do=nearby]').onclick = () => { closeCard(true); openNearby(c, 'The closest cams first'); panel.focus({ preventScroll: true }); };
     if (inPanel()) {
       panel.className = 'mv-panel is-card'; panel.setAttribute('aria-label', c.name);
       panel.replaceChildren(el); panel.hidden = false; box.classList.add('has-sheet');
+      el.style.touchAction = panel.scrollHeight > panel.clientHeight ? 'pan-y' : ''; // on a very small screen a finger scrolls the card, elsewhere a swipe down closes it
     } else {
-      popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, focusAfterOpen: false, className: 'mv-pop', maxWidth: 'none', offset: 19 })
+      popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, focusAfterOpen: false, className: 'mv-pop', maxWidth: 'none', offset: 19, anchor: 'bottom' })
         .setLngLat([nearCopy(c.lon, map.getCenter().lng), c.lat]).setDOMContent(el).addTo(map);
     }
-    if (how.fly) { const [x, y] = aim(); map.easeTo({ center: [c.lon, c.lat], zoom: Math.max(map.getZoom(), c.spot === 1 ? 12 : 10), offset: [x, y + (popup ? 150 : 0)], duration: 900 }); } else keepInSight(c); // a card at its dot opens above it
+    if (how.fly) {
+      const zoom = Math.max(map.getZoom(), c.spot === 1 ? 12 : 10), w = box.clientWidth / 2, h = box.clientHeight / 2;
+      let [x, y] = aim();
+      if (popup) { const to = seat(c, { x: w + x, y: h + y + popup.getElement().offsetHeight / 2 }, zoom); x = to.x - w; y = to.y - h; } // the card and its dot together in the middle
+      map.easeTo({ center: [c.lon, c.lat], zoom, offset: [x, y], duration: 900 });
+    } else keepInSight(c);
     showPeeks(); // the card takes the place of this cam's own small picture
     if (how.focus) el.querySelector('.btn').focus({ preventScroll: true });
     if (!how.quiet) save(fresh ? 'card' : '');
@@ -677,6 +728,7 @@ ${c.spot === 2 ? '<p class="mv-soft">We do not know the exact spot, only the are
     card = null; ringAt(null);
     if (popup) { popup.remove(); popup = null; }
     if (panel.classList.contains('is-card')) emptyPanel();
+    forget('card');
     if (quiet) return;
     showPeeks();
     if (inside) map.getCanvas().focus({ preventScroll: true }); // the keyboard goes back to the map
@@ -691,15 +743,16 @@ ${c.spot === 2 ? '<p class="mv-soft">We do not know the exact spot, only the are
   function openList(l, how = {}) {
     const fresh = !list;
     if (inPanel()) closeCard(true);
-    list = l; l.many = 40; panel.replaceChildren(); showList();
+    list = l; l.many = 40; panel.replaceChildren(); showList(); forget('list');
     $('mv-inview').setAttribute('aria-expanded', 'true'); box.classList.add('has-list');
+    if (popup) keepInSight(card); // out from under the list
     if (!how.quiet) save(fresh ? 'list' : '');
   }
 
   function showList() {
     const l = list, some = l.find(), low = !!l.low && phone.matches;
     const old = panel.querySelector('.mv-rows'), down = old ? old.scrollTop : 0, held = panel.contains(document.activeElement) ? document.activeElement.dataset.cam : '';
-    const row = c => `<li><a class="mv-row" href="${esc(camPage(c))}" data-cam="${c.i}">${picture(c)}<span class="mv-row-text"><b>${esc(c.name)}</b><span>${esc(l.from ? away(km(l.from, c)) : c.place || c.kindName)}</span></span></a></li>`;
+    const row = c => `<li><a class="mv-row" href="${esc(camPage(c))}" data-cam="${c.i}">${picture(c)}<span class="mv-row-text"><b>${esc(c.name)}</b><span>${esc(l.from ? howFar(l.from, c) : c.place || c.kindName)}</span></span></a></li>`;
     panel.className = 'mv-panel is-list' + (low ? ' is-low' : ''); panel.setAttribute('aria-label', l.title);
     panel.innerHTML = `<div class="mv-panel-top"><div><h2>${esc(l.title)}</h2><p>${esc(l.line ? l.line(some.length) : camsWord(some.length))}</p></div>`
       + `${low ? '<button type="button" class="btn ghost" data-do="see">See the list</button>' : ''}<button type="button" class="mv-x" data-do="close" aria-label="Close the list">${CROSS}</button></div>`
@@ -713,7 +766,7 @@ ${c.spot === 2 ? '<p class="mv-soft">We do not know the exact spot, only the are
   function closeList(quiet) {
     if (!list) return;
     const inside = panel.contains(document.activeElement);
-    list = null; emptyPanel(); ringAt(card);
+    list = null; emptyPanel(); ringAt(card); forget('list');
     box.classList.remove('has-list'); $('mv-inview').setAttribute('aria-expanded', 'false');
     if (me) { me.remove(); me = null; }
     if (inside && !quiet) $('mv-inview').focus({ preventScroll: true });
@@ -753,7 +806,8 @@ ${c.spot === 2 ? '<p class="mv-soft">We do not know the exact spot, only the are
     openList({ title, find: () => shown.filter(c => ids.has(c.i)), line: area ? n => camsWord(n) + ', exact spots not known' : null });
     if (!card) keepInSight(some[0]);
   }
-  const closestTo = (at, n) => shown.map(c => [km(at, c), c]).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1]);
+  // The closest cams to a point. One whose exact spot is known goes before one that is only somewhere in a town just as far away.
+  const closestTo = (at, n) => shown.map(c => [km(at, c) + (c.spot === 1 ? 0 : 3), c]).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1]);
   // The cams closest to a cam or a town.
   function openNearby(at, line, address, how = {}) {
     openList({ title: 'Close to ' + at.name, from: at, address, find: () => closestTo(at, 25).filter(c => c !== at).slice(0, 24), line: () => line }, how);
@@ -763,14 +817,17 @@ ${c.spot === 2 ? '<p class="mv-soft">We do not know the exact spot, only the are
   // A country, state or town: zoom to its cams and list them.
   function openPlace(type, name, how = {}) {
     const all = camsOf(type, name), some = all.filter(c => c.spot), page = `/${type === 'country' ? 'place' : type}/${encodeURIComponent(name)}`;
+    closeCard(true);
     const bare = type === 'city' && !all.length && bareTowns.find(t => slug(t.name) === name);
     // Say only what we can know: many cams have no known spot, so one of them may well be in this town.
     if (bare) return openNearby(bare, cams.some(c => c.spot && km(bare, c) < 40) ? 'The closest cams first' : 'No cam on the map there yet. These are the closest.', 'city=' + name, how);
-    if (!all.length) { closeList(true); note('We have no cams called that yet.'); return; }
-    const parts = all[0].place.split(', '), title = type === 'country' ? parts[parts.length - 1] : type === 'state' ? parts[parts.length - 2] : parts[0];
+    const known = all.length ? all : camsOf(type, name, resting), one = known.length === 1;
+    if (!known.length) { closeList(true); note('We have no cams called that yet.'); return; }
+    const parts = known[0].place.split(', '), title = type === 'country' ? parts[parts.length - 1] : type === 'state' ? parts[parts.length - 2] : parts[0];
     if (!some.length) {
       closeList(true);
-      note(`We do not know where the ${all.length === 1 ? 'cam' : 'cams'} in ${title} ${all.length === 1 ? 'is' : 'are'} exactly, so the map cannot show ${all.length === 1 ? 'it' : 'them'} yet.`, `See ${title}`, () => { location.href = page; });
+      note(!all.length ? `The ${one ? 'cam' : 'cams'} in ${title} ${one ? 'is' : 'are'} resting at the moment, so the map does not show ${one ? 'it' : 'them'}.`
+        : `We do not know where the ${one ? 'cam' : 'cams'} in ${title} ${one ? 'is' : 'are'} exactly, so the map cannot show ${one ? 'it' : 'them'} yet.`, `See ${title}`, () => { location.href = page; });
       return;
     }
     note('');
@@ -778,7 +835,7 @@ ${c.spot === 2 ? '<p class="mv-soft">We do not know the exact spot, only the are
     openList({
       title, low: phone.matches, address: type + '=' + encodeURIComponent(name), find: () => shown.filter(c => ids.has(c.i)),
       line: n => n === some.length ? camsWord(n) + ' on the map' : num(n) + ' of ' + camsWord(some.length) + ' match your filters',
-      after: `${missing ? `<p>${num(missing)} more ${missing === 1 ? 'cam' : 'cams'} here ${missing === 1 ? 'has' : 'have'} no known spot yet.</p>` : ''}<p><a href="${esc(page)}">See the ${esc(title)} page</a></p>`,
+      after: `${missing ? `<p>${num(missing)} more ${missing === 1 ? 'cam' : 'cams'} here ${missing === 1 ? 'has' : 'have'} no known spot yet.</p>` : ''}<a class="btn ghost" href="${esc(page)}">See the ${esc(title)} page</a>`,
     }, { quiet: true });
     if (!how.stay) map.fitBounds(boxOf(mainPart(some)), { padding: room(), maxZoom: closest(type, some), duration: how.quiet ? 0 : 900 });
     if (!how.quiet) save('jump');
@@ -787,12 +844,22 @@ ${c.spot === 2 ? '<p class="mv-soft">We do not know the exact spot, only the are
   // A short message over the map, with at most one thing to do about it. An empty text takes it away.
   let noteAbout = '';
   function note(text, button, action, about) {
+    const inside = noteBox.contains(document.activeElement);
     noteAbout = text ? about || '' : ''; noteBox.hidden = !text;
     noteBox.innerHTML = text ? `<p>${esc(text)}</p>${button ? `<button type="button" class="btn">${esc(button)}</button>` : ''}<button type="button" class="mv-x" aria-label="Close this message">${CROSS}</button>` : '';
-    if (!text) return;
+    if (!text) { if (inside && map) map.getCanvas().focus({ preventScroll: true }); return; } // the keyboard goes back to the map
     if (button) noteBox.querySelector('.btn').onclick = () => { note(''); action(); };
     noteBox.querySelector('.mv-x').onclick = () => note('');
   }
+
+  // Do it now, or as soon as the map and the list of cams are here.
+  let later = null;
+  function whenReady(act) {
+    if (dots && cams.length) return act();
+    if (failed) return noList();
+    later = act; note(WAIT, '', null, 'loading');
+  }
+  const noList = () => note('The list of cams did not load.', 'Try again', () => location.reload());
 
   // ------------------------------------------------------------------------------------------------------------------------------- near me
 
@@ -801,13 +868,13 @@ ${c.spot === 2 ? '<p class="mv-soft">We do not know the exact spot, only the are
   let me = null;
   function nearMe() {
     const no = () => note('Your browser did not tell us where you are. Type your town in the search box instead.');
-    if (!cams.length) return note('The cams are still loading. Try again in a moment.');
+    say('');
     if (!shown.length) return applyFilters(); // says that no cam matches
     if (!navigator.geolocation) return no();
     note('Waiting for your browser to say where you are.');
     navigator.geolocation.getCurrentPosition(p => {
       note(''); closeCard(true);
-      const at = { lat: p.coords.latitude, lon: p.coords.longitude }, el = document.createElement('div');
+      const at = { lat: p.coords.latitude, lon: p.coords.longitude, spot: 1 }, el = document.createElement('div');
       openList({ title: 'Closest to you', from: at, find: () => closestTo(at, 24), line: () => 'Your exact spot stays in this browser' });
       if (me) me.remove();
       el.className = 'mv-me'; el.title = 'You are here';
@@ -818,65 +885,89 @@ ${c.spot === 2 ? '<p class="mv-soft">We do not know the exact spot, only the are
 
   // ------------------------------------------------------------------------------------------------------------------------------ the search
 
-  const plain = s => ' ' + s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' '; // " sao paulo ", so accents and commas do not matter
-  const SHORT = { nyc: 'new york', sf: 'san francisco' };
+  // Names, and what somebody types, are compared without capitals, accents, commas, apostrophes and the dots of "U.S.": " sao paulo ", " marthas vineyard ".
+  const LETTERS = { ø: 'o', ł: 'l', đ: 'd', ð: 'd', þ: 'th', ß: 'ss', æ: 'ae', œ: 'oe', ı: 'i', ħ: 'h' };
+  const plain = s => ' ' + s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’‘ʼ´`]/g, '').normalize('NFC').replace(/\b([a-z])\.(?=[a-z]\b)/g, '$1').replace(/[øłđðþßæœıħ]/g, x => LETTERS[x]).replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' ';
+  // Two ways to write one word: short and in full, American and British, and big towns in their own language. Either finds the other.
+  const SAME = new Map(Object.entries({
+    nyc: 'new york', sf: 'san francisco', mt: 'mount', st: 'saint', harbor: 'harbour', center: 'centre', wien: 'vienna', praha: 'prague', munchen: 'munich', koln: 'cologne', nurnberg: 'nuremberg',
+    majorca: 'mallorca', lisboa: 'lisbon', sevilla: 'seville', roma: 'rome', venezia: 'venice', firenze: 'florence', napoli: 'naples', milano: 'milan', torino: 'turin', genova: 'genoa', geneve: 'geneva', bruxelles: 'brussels',
+    kobenhavn: 'copenhagen', goteborg: 'gothenburg', warszawa: 'warsaw', bucuresti: 'bucharest', beograd: 'belgrade', moskva: 'moscow', athina: 'athens',
+  }));
+  const full = s => s.replace(/[^ ]+/g, w => SAME.get(w) || w); // " mt fuji " becomes " mount fuji "
+  const both = s => { const a = plain(s), b = full(a); return a === b ? a : a + b; };
   const TYPE = { Country: { key: 'country', word: 'Country', rank: 3 }, State: { key: 'state', word: 'State in the USA', rank: 2 }, Place: { key: 'city', word: 'Place', rank: 2 }, 'Kind of cam': { key: 'kind', word: 'Show only this kind', rank: 1 } };
   let places = null, found = [], active = -1;
 
-  // How well a text fits: every word must be in it, whole words count most, then the start of a word. 0 = no.
-  function score(text, words) {
+  // Everything that is searched has a text, with first its name, then its place and then its kind. nameEnd and placeEnd say where those stop.
+  const searchable = (name, place, kind) => { const a = both(name), b = both(place || ''); return { text: a + b + both(kind || ''), nameEnd: a.length, placeEnd: a.length + b.length }; };
+  // How well it fits what was typed. Every word has to be in it somewhere. In the name counts most, then in the place, then in the kind; and a whole word
+  // counts more than the start of one, and that more than a bit from the middle. 0 = no.
+  function score(t, words) {
     let sum = 0;
-    for (const w of words) {
-      const s = text.includes(' ' + w + ' ') ? 3 : text.includes(' ' + w) ? 2 : w.length > 3 && text.includes(w) ? 1 : 0;
-      if (!s) return 0;
-      sum += s;
+    for (const word of words) {
+      let best = 0;
+      for (const w of SAME.has(word) ? [word, SAME.get(word)] : [word]) {
+        let n = 3, at = t.text.indexOf(` ${w} `);
+        if (at < 0) { n = 2; at = t.text.indexOf(' ' + w); }
+        if (at < 0 && w.length > 3) { n = 1; at = t.text.indexOf(w); }
+        if (at >= 0) best = Math.max(best, n + (at < t.nameEnd ? 8 : at < t.placeEnd ? 4 : 0));
+      }
+      if (!best) return 0;
+      sum += best;
     }
     return sum;
   }
 
   // The first time someone goes to the search box: get the list of places, and make one plain line of text for every cam, a bit at a time.
-  async function getReady() {
-    if (places) return;
-    places = [];
-    try { await script('/places.js'); } catch (e) { places = null; return; } // the next press in the box tries again
-    places = (window.WTC_PLACES || []).filter(p => TYPE[p[3]]).map(p => ({ title: p[0], type: TYPE[p[3]], key: p[1].split('/').pop(), name: plain(p[0]), text: plain(p[0] + ' ' + p[4]) }))
-      .concat(bareTowns.map(t => ({ title: t.name, type: TYPE.Place, key: slug(t.name), name: plain(t.name), text: plain(t.name), bare: true })));
+  let asked = null;
+  const getReady = () => asked || (asked = script('/places.js').then(() => {
+    const rows = new Map((window.WTC_PLACES || []).filter(p => TYPE[p[3]]).map(p => [p[1], p])); // by address, so that a place that is in the file twice is offered once
+    places = [...rows.values()].map(p => ({ title: p[0], type: TYPE[p[3]], key: p[1].split('/').pop(), name: full(plain(p[0])), ...searchable(p[0], p[4]) }))
+      .concat(bareTowns.map(t => ({ title: t.name, type: TYPE.Place, key: slug(t.name), name: full(plain(t.name)), ...searchable(t.name), bare: true })));
     suggest();
-  }
+  }, () => { asked = null; })); // the next press in the box tries again
   async function readCams() {
     for (let i = 0; i < cams.length; i++) {
-      if (!cams[i].text) cams[i].text = plain(cams[i].name + ' ' + cams[i].place + ' ' + cams[i].kindName);
+      const c = cams[i];
+      if (!c.text) Object.assign(c, searchable(c.name, c.place, c.kindName));
       if (i % 500 === 499) await new Promise(r => setTimeout(r));
     }
     suggest();
   }
 
-  function suggest() {
-    const typed = plain(SHORT[field.value.trim().toLowerCase()] || field.value).trim(), words = typed.split(' ').filter(Boolean);
-    $('mv-clear').hidden = !field.value; active = -1; found = [];
-    if (!words.length || document.activeElement !== field) return hideSuggest();
-    const hits = [];
+  // Fill "found" with what fits the words in the box: first places, then cams.
+  function look() {
+    const typed = plain(field.value), words = typed.trim().split(' ').filter(Boolean), whole = full(typed), start = whole.trimEnd(), hits = [], near = [];
+    found = []; active = -1;
+    if (!words.length) return;
     for (const p of places || []) {
-      const s = score(p.text, words);
-      if (s) hits.push([s * 4 + p.type.rank + (p.name === ` ${typed} ` ? 30 : p.name.startsWith(' ' + typed) ? 12 : 0), p]);
+      const s = score(p, words);
+      if (s) hits.push([s * 2 + p.type.rank + (p.name === whole ? 30 : p.name.startsWith(start) ? 12 : 0), p]);
     }
     for (const [, p] of hits.sort((a, b) => b[0] - a[0]).slice(0, 5)) found.push(placeOption(p));
-    const near = [];
-    for (const c of cams) { const s = c.text ? score(c.text, words) : 0; if (s) near.push([s + (c.spot ? 0.5 : 0), c]); }
+    for (const c of cams) { const s = c.text ? score(c, words) : 0; if (s) near.push([s + (c.spot ? 0.5 : 0) + (c.text.startsWith(typed.trimEnd()) ? 1 : 0), c]); }
     for (const [, c] of near.sort((a, b) => b[0] - a[0]).slice(0, 7)) found.push(camOption(c));
+  }
+  const waiting = () => !failed && (!cams.length || (asked && !places)); // one of the two lists is still on its way
+  const NOTHING = 'Nothing found. Try a country, or a bigger town close by.', WAIT = 'Still loading. One moment.';
+  function suggest() {
+    look();
+    $('mv-clear').hidden = !field.value;
+    if (!plain(field.value).trim() || document.activeElement !== field) return hideSuggest();
     sug.innerHTML = found.length ? found.map((f, i) => `<div class="mv-opt${f.cam ? ' is-cam' : ''}" role="option" id="mv-opt-${i}" data-n="${i}" aria-selected="false">${f.html}</div>`).join('')
-      : '<p class="mv-none">Nothing found. Try a country, or a bigger town close by.</p>';
+      : `<p class="mv-none">${waiting() ? WAIT : failed ? 'The list of cams did not load.' : NOTHING}</p>`;
     sug.hidden = false; field.setAttribute('aria-expanded', 'true'); field.removeAttribute('aria-activedescendant');
   }
   function placeOption(p) {
-    if (p.type.key === 'kind') return { html: `<b>${esc(p.title)}</b><span>${p.type.word}</span>`, act: () => change({ kind: p.key }) };
-    const n = camsOf(p.type.key, p.key).filter(c => c.spot).length;
-    const line = p.bare ? 'Place, shows the closest cams' : p.type.word + (!cams.length ? '' : n ? ', ' + camsWord(n) + ' on the map' : ', not on the map yet');
-    return { html: `<b>${esc(p.title)}</b><span>${line}</span>`, act: () => openPlace(p.type.key, p.key) };
+    if (p.type.key === 'kind') return { title: '', html: `<b>${esc(p.title)}</b><span>${p.type.word}</span>`, act: () => change({ kind: p.key }) };
+    const all = camsOf(p.type.key, p.key), n = all.filter(c => c.spot).length, asleep = !all.length && camsOf(p.type.key, p.key, resting).length;
+    const line = p.bare ? 'Place, shows the closest cams' : p.type.word + (!cams.length ? '' : n ? ', ' + camsWord(n) + ' on the map' : asleep ? ', resting at the moment' : ', not on the map yet');
+    return { title: p.title, html: `<b>${esc(p.title)}</b><span>${line}</span>`, act: () => openPlace(p.type.key, p.key) };
   }
   function camOption(c) {
     return {
-      cam: c, html: `${picture(c)}<span class="mv-row-text"><b>${esc(c.name)}</b><span>${esc(c.place || c.kindName)}${c.spot ? '' : ' (not on the map, opens its page)'}</span></span>`,
+      cam: c, title: c.name, html: `${picture(c)}<span class="mv-row-text"><b>${esc(c.name)}</b><span>${esc(c.place || c.kindName)}${c.spot ? '' : ' (not on the map, opens its page)'}</span></span>`,
       act: () => { if (c.spot) openCard(c, { fly: true, focus: true }); else location.href = camPage(c); },
     };
   }
@@ -888,29 +979,46 @@ ${c.spot === 2 ? '<p class="mv-soft">We do not know the exact spot, only the are
     field.setAttribute('aria-activedescendant', 'mv-opt-' + active);
     $('mv-opt-' + active).scrollIntoView({ block: 'nearest' });
   }
-  function choose(n) {
-    const f = found[n];
-    if (!f || !map) return;
+  // The box says what you chose for as long as you are looking at that, so an old name never stands beside something else. About: the open 'card' or
+  // 'list' that the words belong to, or nothing.
+  let about = '';
+  const say = (text, what = '') => { field.value = text; about = what; $('mv-clear').hidden = !text; };
+  const forget = what => { if ((!about || about === what) && document.activeElement !== field) say(''); }; // nobody's typing is wiped out
+  function choose(f) {
+    if (!f) return;
     hideSuggest(); field.blur(); // on a phone this puts the keyboard away, so that the map can be seen
-    f.act();
-    if (!card) (list ? panel : map.getCanvas()).focus({ preventScroll: true }); // and with real keys you go on where the answer is
+    say(f.title);
+    whenReady(() => {
+      f.act(); say(f.title, f.cam ? 'card' : list ? 'list' : '');
+      if (!card) (list ? panel : map.getCanvas()).focus({ preventScroll: true }); // and with real keys you go on where the answer is
+    });
   }
 
-  field.addEventListener('focus', () => { getReady(); readCams(); });
-  field.addEventListener('input', suggest);
+  let justCame = false; // to the box: what is in it is selected, so that typing starts a new search
+  field.addEventListener('focus', () => { justCame = true; field.select(); getReady(); readCams(); });
+  field.addEventListener('click', () => { if (justCame && field.selectionStart === field.selectionEnd) field.select(); justCame = false; }); // Safari lets go of it when the button comes up
+  field.addEventListener('input', () => { justCame = false; later = null; about = ''; suggest(); });
   field.addEventListener('blur', () => setTimeout(hideSuggest, 150));
   field.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (sug.hidden) suggest(); highlight(e.key === 'ArrowDown' ? active + 1 : active < 0 ? -1 : active - 1); }
     if (e.key === 'Escape' && !sug.hidden) { e.stopPropagation(); hideSuggest(); }
   });
   sug.addEventListener('mousedown', e => e.preventDefault()); // or the field loses the keyboard before the click lands
-  sug.addEventListener('click', e => { const o = e.target.closest('.mv-opt'); if (o) choose(+o.dataset.n); });
-  $('mv-bar').addEventListener('submit', e => { e.preventDefault(); choose(Math.max(0, active)); });
-  $('mv-clear').addEventListener('click', () => { field.value = ''; suggest(); field.focus(); });
+  sug.addEventListener('click', e => { const o = e.target.closest('.mv-opt'); if (o) choose(found[o.dataset.n]); });
+  $('mv-bar').addEventListener('submit', e => {
+    e.preventDefault();
+    if (active >= 0 || !waiting() || (places && found.length)) return choose(found[Math.max(0, active)]);
+    if (!field.value.trim()) return;
+    hideSuggest(); field.blur();
+    whenReady(async () => { await getReady(); await readCams(); if (found.length) choose(found[0]); else note(NOTHING); }); // both lists look again when they are here
+  });
+  $('mv-clear').addEventListener('click', () => { say(''); suggest(); field.focus(); });
+  const fitHint = () => { field.placeholder = phone.matches ? 'Place or cam' : 'Find a place or cam'; }; // the long one is cut on a phone
+  fitHint(); phone.addEventListener('change', fitHint);
 
   // ------------------------------------------------------------------------------------------------------------------- the buttons and the keys
 
-  const change = what => { Object.assign(state, what); applyFilters(); save(); };
+  const change = what => { Object.assign(state, what); applyFilters(); if (card && !shown.includes(card)) closeCard(); save(); };
   // "Daylight now" brings the night shade with it, so that you see why one side of the world is empty, and takes it away again.
   let shadeBefore = false;
   function setDay(on) {
@@ -924,15 +1032,16 @@ ${c.spot === 2 ? '<p class="mv-soft">We do not know the exact spot, only the are
   $('mv-day').onclick = () => { setDay(!state.day); change({}); };
   $('mv-kind').onchange = () => change({ kind: $('mv-kind').value });
   $('mv-night').onclick = () => { state.night = shadeBefore = !state.night; drawNight(); save(); };
-  $('mv-in').onclick = () => map.zoomIn();
-  $('mv-out').onclick = () => map.zoomOut();
-  $('mv-near').onclick = nearMe;
+  const around = () => (popup && map.getBounds().contains(popup.getLngLat()) ? { around: popup.getLngLat() } : {}); // an open card stays where it is
+  $('mv-in').onclick = () => map.zoomIn(around());
+  $('mv-out').onclick = () => map.zoomOut(around());
+  $('mv-near').onclick = () => whenReady(nearMe);
   $('mv-inview').onclick = () => { openView({}); panel.focus({ preventScroll: true }); };
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || e.defaultPrevented || (e.target.closest && e.target.closest('.top'))) return; // the site's header has its own Escape
     if (card) closeCard(); else if (list) closeList(); else note('');
   });
-  for (const q of [phone, flat]) q.addEventListener('change', () => { // the phone was turned, or the window made smaller
+  for (const q of [phone, flat, low]) q.addEventListener('change', () => { // the phone was turned, or the window made smaller
     const c = card;
     if (c) closeCard(true);
     if (list) showList();
@@ -955,7 +1064,8 @@ ${c.spot === 2 ? '<p class="mv-soft">We do not know the exact spot, only the are
   async function start() {
     const header = document.querySelector('.top'), fitHeader = () => { if (header) $('mv-app').style.setProperty('--mv-top', header.offsetHeight + 'px'); };
     fitHeader(); addEventListener('resize', fitHeader);
-    const a = readAddress(), coming = loadCams(), atMost = ms => new Promise(r => setTimeout(r, ms));
+    const a = readAddress(), coming = loadCams().catch(() => false), atMost = ms => new Promise(r => setTimeout(r, ms));
+    readFilters(a); applyFilters(); drawNight(); // the buttons are right from the start, and work while the rest is on its way
     setTimeout(() => { $('mv-load').innerHTML = '<span>Still loading the map. You can also <a href="#mv-lands">pick a country</a>.</span>'; }, 9000);
     // Our numbers are drawn in the site's own letters, but it is not worth waiting long for those.
     const letters = document.fonts ? Promise.race([document.fonts.load('700 16px Inter', '0123456789'), atMost(1500)]).catch(() => {}) : null;
@@ -971,9 +1081,11 @@ ${c.spot === 2 ? '<p class="mv-soft">We do not know the exact spot, only the are
     if (!map) return; // the plan B took over while we waited
     if (came) {
       if (!dots) await map.once('style.load');
+      if (noteAbout === 'loading') note('');
       go(a); save();
       if (document.activeElement === field) readCams(); // someone was quicker than the list
-    } else { $('mv-inview').hidden = true; note('The list of cams did not load.', 'Try again', () => location.reload()); }
+      if (later) { later(); later = null; }
+    } else { failed = true; countView(); noList(); if (document.activeElement === field) suggest(); }
     // Keep the clocks and the light right while the page stays open.
     setInterval(() => document.querySelectorAll('.mv-time').forEach(el => { el.lastElementChild.textContent = timeThere(cams[el.dataset.cam]).text; }), 20000);
     setInterval(() => { if (!map || document.hidden) return; if (state.night) drawNight(); applyFilters(); }, 3e5);
