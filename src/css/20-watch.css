@@ -71,3 +71,16 @@ footer, .credit, .licence, .nowcredit, .netcredit { font-size: 16px; line-height
   .cotd-text { padding: 2px 14px 14px; }
 }
 @media (max-width: 400px) { .player.fw { padding-top: calc(56.25% + 145px); } }
+
+/* Small maps in their own bright colours (they used to be darkened to match the old dark look) */
+.leaflet-tile-pane { filter: none !important; }
+.nowstrip span { font-size: 16px; text-transform: none; letter-spacing: 0; }
+.nowstrip b { font-size: 20px; }
+.nowstrip i { font-size: 16px; }
+.iconbtn, .iconbtn.sm { font-size: 16px; min-height: 44px; }
+.kbd-hint kbd { font-size: 15px; }
+.nowstripe b, .nowstripe em, .nowstripe span { font-size: 16px; }
+.tripbox, .tripbox a, .tripbox p { font-size: 16px; }
+.guidecard b { font-size: 18px; }
+.guidecard span { font-size: 16px; }
+@media (max-width: 720px) { .nowstrip { grid-template-columns: 1fr 1fr; } .nowstrip > div:nth-child(3) { border-left: 0; padding-left: 0; } }
