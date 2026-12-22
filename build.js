@@ -169,6 +169,11 @@ function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s
 // research/enrich-geo.js output: exact coords + IANA time zone (+ US state) for direct-feed cams.
 const GEOX = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'geo.json'))); } catch (e) { return {}; } })();
 for (const c of cams) { const g = c.imageUrl && GEOX[c.imageUrl]; if (g) { if (c.lat == null || c.lon == null) { c.lat = g.lat; c.lon = g.lon; } c.tz = g.tz; if (g.st) c.state = g.st; } }
+// research/places.json: where a cam is when its operator gives no position, looked up from its name: [latitude, longitude, town, time zone].
+// It is the town or the named beach or square, not the camera itself, so these pins count as "town level" everywhere.
+const PLACED = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'places.json'))); } catch (e) { return {}; } })();
+for (const c of cams) { const p = PLACED[c.id]; if (p && c.lat == null) { c.lat = p[0]; c.lon = p[1]; c.byName = true; if (!c.area) c.area = p[2]; if (!c.tz && p[3]) c.tz = p[3]; } }
+const townOf = c => (c.city && c.city.name) || c.area || c.countryLabel || '';
 // Curated city hubs — the biggest webcam-search queries. [display, country, match terms, lat, lon, time zone, US state]
 const CITIES = [
   ['Tokyo','JP',['tokyo','shibuya','shinjuku','odaiba'],35.68,139.69,'Asia/Tokyo'],['Kyoto','JP',['kyoto'],35.01,135.77,'Asia/Tokyo'],['Osaka','JP',['osaka'],34.69,135.5,'Asia/Tokyo'],
@@ -300,7 +305,7 @@ const BEACH_AT = { 'broad-haven-beach-pembrokeshire': [51.782, -5.106] };
 const OWN_PAGE = { 'broad-haven-beach-pembrokeshire': 'https://www.havensports.co.uk/broad-haven-webcam/' };
 for (const c of cams) {
   const d = c.city = cityOf(c);
-  if (c.lat != null && c.lon != null) c.exact = true;                       // real camera coordinates
+  if (c.lat != null && c.lon != null) c.exact = !c.byName;                       // real camera coordinates
   else if (BEACH_AT[c.id]) [c.lat, c.lon] = BEACH_AT[c.id];
   else if (d) { const h = hash(c.id); c.lat = +(d.lat + ((h % 100) / 100 - 0.5) * 0.05).toFixed(4); c.lon = +(d.lon + ((Math.floor(h / 100) % 100) / 100 - 0.5) * 0.05).toFixed(4); }   // city-level only
   if (c.country === 'US' && !c.state) c.state = (d && d.st) || stateFromName(c.name || '') || (/caltrans/i.test(c.channel || '') ? 'California' : '');
@@ -912,6 +917,7 @@ function nearbyOf(c, exclude) {
     for (const o of exactCams) { if (o === c || exclude.has(o)) continue; const d = kmBetween(c.lat, c.lon, o.lat, o.lon); if (d <= 150) out.push({ c: o, km: d }); }
     return out.sort((a, b) => a.km - b.km).slice(0, 5);
   }
+  if (c.byName && !(c.city && (cityCams[c.city.slug] || []).length > 2)) return cams.filter(o => o !== c && (o.loc === 'exact' || o.loc === 'city') && awake(o) && !exclude.has(o) && Math.abs(o.lat - c.lat) < 0.5).map(o => ({ c: o, d: kmBetween(c.lat, c.lon, o.lat, o.lon) })).filter(x => x.d <= 50).sort((a, b) => a.d - b.d).slice(0, 5).map(x => ({ c: x.c }));
   if (c.city && cityCams[c.city.slug]) return cityCams[c.city.slug].filter(o => o !== c && awake(o) && !exclude.has(o)).sort((a, b) => (isPhoto(a) ? 1 : 0) - (isPhoto(b) ? 1 : 0)).slice(0, 5).map(o => ({ c: o }));
   return [];
 }
@@ -948,7 +954,7 @@ cams.forEach((c, i) => {
   const ld = camJsonLd(c).concat([{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }]);
   const hasNow = c.loc === 'exact' || c.loc === 'city';
   const D = { id: c.id, n: c.name }; if (c.mla != null) { D.la = c.mla; D.ln = c.mln; D.loc = c.loc; } if (c.tz) D.tz = c.tz;
-  const cityLink = c.city && hubCitySet.has(c.city) ? `<a href="/city/${c.city.slug}.html">${esc(c.city.name)}</a>` : '';
+  const cityLink = c.city && hubCitySet.has(c.city) ? `<a href="/city/${c.city.slug}.html">${esc(c.city.name)}</a>` : c.area ? esc(c.area) : '';
   const stateLink = c.state && hubStateSet.has(c.state) && !(c.city && c.city.name === c.state) ? `<a href="/state/${slugify(c.state)}.html">${esc(c.state)}</a>` : '';
   const countryLink = (c.country && c.country !== 'XX' && countrySlug[c.country]) ? `<a href="/place/${countrySlug[c.country]}.html">${esc(c.countryLabel)}</a>` : (c.countryLabel ? esc(c.countryLabel) : '');
   const themeLinks = c.themes.filter(t => hubThemeSet.has(t)).map(t => `<a href="/theme/${t}.html">${esc(themeBySlug[t].name)}</a>`);
@@ -1002,11 +1008,11 @@ ${noEmbed(c) ? '' : `<div class="embedbox" id="embedbox" hidden>
 <p class="about">${esc(c.blurb)}</p>${NOTES[c.id] ? `\n<p class="about placenote">${esc(NOTES[c.id])}</p>` : ''}
 ${hasNow ? `<div class="nowstrip" id="now">
 <div><span>Local time</span><b id="nowtime">&nbsp;</b></div>
-<div><span>Weather ${c.loc === 'exact' ? 'at the camera' : 'in ' + esc(c.city.name)}</span><b id="nowwx">&nbsp;</b><i id="nowwx2"></i></div>
+<div><span>Weather ${c.loc === 'exact' ? 'at the camera' : 'in ' + esc(townOf(c))}</span><b id="nowwx">&nbsp;</b><i id="nowwx2"></i></div>
 <div><span>Sunrise</span><b id="nowrise">&nbsp;</b></div>
 <div><span>Sunset</span><b id="nowset">&nbsp;</b></div>
 </div>
-<p class="nowcredit">Weather from <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>. Sun times are worked out for ${c.loc === 'exact' ? 'the camera’s position' : esc(c.city.name)}.</p>` : ''}
+<p class="nowcredit">Weather from <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>. Sun times are worked out for ${c.loc === 'exact' ? 'the camera’s position' : esc(townOf(c))}.</p>` : ''}
 ${RESTING[c.id] ? `<p class="resting"><b>${OWN_PAGE[c.id] ? `This one plays on YouTube, not here.` : ONYT(c) ? `This one only plays on YouTube now.` : `This cam is having a rest.`}</b> ${ONYT(c) ? `Its owner has turned off showing it on other websites. <a href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener">Watch it on YouTube</a>${OWN_PAGE[c.id] ? ` or see <a href="${OWN_PAGE[c.id]}" target="_blank" rel="noopener">${esc(c.channel)}’s own webcam page</a>` : ''}.` : RESTING[c.id].last ? `Its last new picture was on ${new Date(RESTING[c.id].last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'It was not sending anything when we last checked.'} We keep its page in case it comes back. <a href="/random.html">Try another cam</a></p>` : ''}
 ${tideBox(c)}
 <section class="faq"><h2>Questions about this cam</h2>
@@ -1037,7 +1043,7 @@ ${(() => { const t = tideFor(c); return t ? `<dt>Tides</dt><dd><a href="https://
 ${licenceLine(c)}
 </div>
 ${c.mla != null ? `<div class="box"><h3>Where in the world</h3><div id="minimap"></div>${c.loc === 'exact' ? '' : `<p class="credit" style="margin:8px 0 0">Roughly: the pin is placed in its ${c.loc === 'city' ? 'city' : 'country'}, not on the camera.</p>`}</div>` : ''}
-${near.length ? `<div class="box"><h3>${c.loc === 'exact' ? 'Nearby cams' : 'More in ' + esc(c.city.name)}</h3>${near.map(x => `<a class="mini" href="/cam/${x.c.id}.html"><img loading="lazy" ${HIDEMINI} src="${thumb(x.c)}" alt=""><span>${esc(x.c.name)}${x.km != null ? `<em>${kmLabel(x.km)} away</em>` : ''}</span></a>`).join('')}</div>` : ''}
+${near.length ? `<div class="box"><h3>${c.loc === 'exact' || !c.city ? 'Nearby cams' : 'More in ' + esc(c.city.name)}</h3>${near.map(x => `<a class="mini" href="/cam/${x.c.id}.html"><img loading="lazy" ${HIDEMINI} src="${thumb(x.c)}" alt=""><span>${esc(x.c.name)}${x.km != null ? `<em>${kmLabel(x.km)} away</em>` : ''}</span></a>`).join('')}</div>` : ''}
 ${trip ? `<div class="box tripbox"><h3>Plan a trip</h3>${trip}</div>` : ''}
 ${related.length ? `<div class="box"><h3>More like this</h3>${related.map(r => `<a class="mini" href="/cam/${r.id}.html"><img loading="lazy" ${HIDEMINI} src="${thumb(r)}" alt=""><span>${esc(r.name)}</span></a>`).join('')}</div>` : ''}
 </aside>
@@ -2493,10 +2499,12 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
 // ORDER is "best first, well mixed": awake cams, live video, a card that shows the real view, scenic kinds, and never the same operator,
 // country or kind several times in a row. Pages that want "good to watch now" take the ones in daylight, in this order.
 const THUMBKIND = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'thumbkind.json'))); } catch (e) { return {}; } })();
+// How good a cam's picture looks, 1 to 5, judged by eye (research/looks.json, 22 Dec 2026). Not judged yet = no opinion.
+const LOOKS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'looks.json'))); } catch (e) { return {}; } })();
 const realFrame = c => c.type === 'image' || (isPlayer(c) ? !!c.thumbUrl : THUMBKIND[c.videoId] === 1);
 const SCENIC = { beach: 3, harbour: 3, city: 3, mountain: 3, volcano: 3, wildlife: 3, landmark: 3, nature: 3, surf: 3, ski: 2.5, transport: 1.5, space: 1, bar: 1, weather: 0.5, other: 0.5, traffic: -1 };
 const ORDER = (() => {
-  const score = c => (awake(c) ? 0 : -50) + (isPhoto(c) ? 0 : 1.5) + (realFrame(c) ? 1.5 : 0) + (SCENIC[c.category] || 0) + (c.loc === 'exact' ? 0.6 : c.loc === 'city' ? 0.3 : 0)
+  const score = c => (awake(c) ? 0 : -50) + (isPhoto(c) ? 0 : 1.5) + (realFrame(c) ? 1.5 : 0) + (SCENIC[c.category] || 0) + (LOOKS[c.id] ? (LOOKS[c.id] - 3) * 2 : 0) + (c.loc === 'exact' ? 0.6 : c.loc === 'city' ? 0.3 : 0)
     + Math.min(1.5, Math.log10(1 + watchers(c)) / 2) + ((c.themes || []).includes('churches') || (c.themes || []).includes('indoors') ? -2 : 0) + (hash(c.id) % 100) / 125;
   const left = cams.map(c => [score(c), c]).sort((a, b) => b[0] - a[0]), out = [], chans = [], cos = [], cats = [];
   while (left.length) {
@@ -2531,7 +2539,7 @@ const ORDER = (() => {
   // The home page: the best scenic cams whose card shows the real view, enough for some to be in daylight, at sunrise or at sunset at any hour.
   // [id, name, place, 0 / 1 / 2 as above, card picture, latitude, longitude, kind of place]
   const HOME_NOT = /\b(inside|indoor|studio|nest|feeder|kitten|pupp|office|church|chapel|cathedral|shrine|mass)\b/i;
-  fs.writeFileSync(path.join(DIST, 'home.json'), JSON.stringify(ORDER.filter(c => awake(c) && realFrame(c) && !isFW(c) && !c.strip && c.loc !== 'country' && c.mla != null && SCENIC[c.category] >= 2.5 && !HOME_NOT.test(c.name)).slice(0, 520)
+  fs.writeFileSync(path.join(DIST, 'home.json'), JSON.stringify(ORDER.filter(c => awake(c) && realFrame(c) && !isFW(c) && !c.strip && (LOOKS[c.id] || 3) >= 3 && c.loc !== 'country' && c.mla != null && SCENIC[c.category] >= 2.5 && !HOME_NOT.test(c.name)).slice(0, 520)
     .map(c => [c.id, seoName(c), c.place, isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), rnd(c.mla, 1), rnd(c.mln, 1), c.catLabel])));
   // The newest cams on the home page: the best of the latest day or days on which cams were added.
   { const f = path.join(DIST, 'index.html'), when = c => awake(c) && ADDED[c.id] > ADDED_START ? ADDED[c.id] : '', days = uniq(cams.map(when).filter(Boolean)).reverse(), pick = [];
