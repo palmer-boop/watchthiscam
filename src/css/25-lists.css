@@ -54,6 +54,7 @@
 .sunnote { margin: 0 0 14px; font-size: 17px; color: var(--muted); }
 .sunnote[hidden] { display: none; }
 .inone { white-space: nowrap; }   /* "96 of 1,636 cams" */
+#tidecredit, .tidebox .nowcredit { overflow-wrap: anywhere; }   /* tides.js names who made the tides, with a long web address in it: that made the page wider than a phone */
 /* Browse: "4,706 cams", and smaller beside it "and 178 resting" */
 .br-rest { font-size: 18px; color: var(--muted); }
 .br-rest:empty { display: none; }
