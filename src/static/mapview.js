@@ -162,7 +162,7 @@
         video: r[4] !== 2, youtube: r[4] === 0, pic: r[5], lat: r[6], lon: r[7], spot: r[8], town: -1, tz: all.tzs[r[9]] || '', ownDay: r[10] & 8, regions: r.in || [], // spot: 1 the camera's own, 2 only its town or area, 0 unknown
       };
     };
-    cams = all.cams.filter(r => !(r[10] & 1)).map(cam);
+    cams = all.cams.filter(r => !(r[10] & 1)).map((r, i) => Object.assign(cam(r, i), { surf: !!(r[10] & 16) })); // surf: a beach or another kind that is a surf spot too, as on the page of the surf cams
     resting = all.cams.filter(r => r[10] & 1).map(cam);
     // Where we only know the town, the build scatters its cams a little. Put them back on one point: they then open together as one list
     // instead of pretending to be street corners.
@@ -197,11 +197,11 @@
     shown = [];
     for (const c of cams) {
       if (!c.spot) continue;
-      const day = sunHeight(c, sun) > RISE, kindOk = !state.kind || c.kind === state.kind, videoOk = !state.video || c.video, dayOk = !state.day || day;
+      const day = sunHeight(c, sun) > RISE, kindOk = !state.kind || c.kind === state.kind || (state.kind === 'surf' && c.surf), videoOk = !state.video || c.video, dayOk = !state.day || day;
       if (kindOk) count.all++;
       if (kindOk && dayOk && c.video) count.video++;
       if (kindOk && videoOk && day) count.day++;
-      if (videoOk && dayOk) kinds[c.kind] = (kinds[c.kind] || 0) + 1;
+      if (videoOk && dayOk) for (const k of c.surf ? [c.kind, 'surf'] : [c.kind]) kinds[k] = (kinds[k] || 0) + 1;
       if (videoOk && dayOk && kindOk) shown.push(c);
     }
     showFilters(count, kinds);
