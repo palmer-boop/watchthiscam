@@ -1216,38 +1216,62 @@ fs.writeFileSync(path.join(DIST, 'thrills.html'), head('Thrills | Watch This Cam
 <div class="grid">${thrills.map(card).join('\n')}</div>
 </main>` + footer);
 
-// ---- World map (Leaflet) ----
-fs.writeFileSync(path.join(DIST, 'map.html'), head('Map — Watch This Cam', 'Every live cam on Watch This Cam on one world map. Zoom in on a country or a coastline, pick a pin and watch what is happening there right now.', null, '/map.html') + header + `
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
-<main class="wrap">
-<div class="section-head"><h1>Cams around the world</h1><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a></div>
-<div id="map"></div>
-<p style="color:var(--muted);font-size:13px;margin-top:10px">🌙 The shaded area is where it's night right now. Bright pins sit on the camera itself. Faded pins are only placed in the right city or country.</p>
+// ---- World map (MapLibre with OpenFreeMap: src/static/mapview.js and src/css/30-map.css) ----
+// The page already makes sense before any script runs: the list of countries under the map is also what people get when the map cannot open.
+const ON_MAP = new Set(cams.filter(c => awake(c) && (c.loc === 'exact' || c.loc === 'city')));   // awake, and we know the spot or at least the town
+const NO_SPOT = cams.filter(c => awake(c) && !ON_MAP.has(c)).length;
+// The map button on a country, state or town page. Where we know no cam's spot yet there is nothing to zoom to, so it opens the whole map instead.
+const mapButton = (kind, slug, list) => list.some(c => ON_MAP.has(c)) ? `<a class="btn ghost" href="/map#${kind}=${slug}">See ${list.length === 1 ? 'it' : 'them'} on the map</a>` : '<a class="btn ghost" href="/map">World map of cams</a>';
+{
+  const num = n => n.toLocaleString('en'), kinds = hubCats.filter(k => cams.some(c => c.category === k && ON_MAP.has(c))), nations = new Set([...ON_MAP].map(c => c.countryLabel).filter(Boolean)).size;
+  const byCount = hubCountries.slice().sort((x, y) => nByCountry[y] - nByCountry[x]), row = (href, name, n) => `<li><a href="${href}"><span>${esc(name)}</span> <span class="n">${num(n)}</span></a></li>`, land = co => row('/place/' + countrySlug[co], countryName[co], nByCountry[co]);
+  // Well-known towns with no cam on the map yet. The map can still go there and show the closest cams.
+  const bareTowns = cityDefs.filter(d => !(cityCams[d.slug] || []).some(c => ON_MAP.has(c))).map(d => [d.name, d.lat, d.lon]);
+  const icon = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  fs.writeFileSync(path.join(DIST, 'map.html'), head('Live webcam map of the world | Watch This Cam', `Find live webcams on a world map: ${num(ON_MAP.size)} cams in ${nations} countries. Zoom in to a town or a coast, see where it is daylight now and press a dot to watch. Free.`, null, '/map.html') + header + `
+<main class="mv" id="mv">
+<section class="mv-app" id="mv-app" aria-label="Map of webcams" data-towns="${esc(JSON.stringify(bareTowns))}">
+<form class="mv-bar" id="mv-bar" action="/browse">
+<div class="mv-search">${icon('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>')}<input id="mv-q" name="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Find a place or cam" aria-label="Find a country, town or cam on the map" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="mv-sug"><button type="button" class="mv-x" id="mv-clear" aria-label="Clear the search" hidden>${icon('<path d="M6 6l12 12M18 6 6 18"/>')}</button><div class="mv-sug" id="mv-sug" role="listbox" aria-label="Places and cams" hidden></div></div>
+<div class="mv-chips" role="group" aria-label="Which cams to show"><button type="button" class="chip on" id="mv-all" aria-pressed="true">All <span class="n"></span></button><button type="button" class="chip" id="mv-video" aria-pressed="false">Live video <span class="n"></span></button><button type="button" class="chip" id="mv-day" aria-pressed="false">Daylight now <span class="n"></span></button></div>
+<select class="mv-kind" id="mv-kind" aria-label="Kind of place"><option value="">Any kind</option>${kinds.map(k => `<option value="${k}">${esc(CATS[k])}</option>`).join('')}</select>
+</form>
+<div class="mv-box" id="mv-box">
+<div id="mv-map"></div>
+<p class="mv-load" id="mv-load">Loading the map…</p>
+<div class="mv-tools" id="mv-tools" hidden>
+<button type="button" class="mv-tool" id="mv-near">${icon('<circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>')}<span>Near me</span></button>
+<button type="button" class="mv-tool" id="mv-night" aria-pressed="false">${icon('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>')}<span>Night shade</span></button>
+<div class="mv-zoom"><button type="button" class="mv-tool" id="mv-in" aria-label="Zoom in">${icon('<path d="M12 5v14M5 12h14"/>')}</button><button type="button" class="mv-tool" id="mv-out" aria-label="Zoom out">${icon('<path d="M5 12h14"/>')}</button></div>
+</div>
+<button type="button" class="mv-tool mv-inview" id="mv-inview" aria-expanded="false" hidden>${icon('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>')}<span></span></button>
+<div class="mv-note" id="mv-note" role="status" hidden></div>
+<section class="mv-panel" id="mv-panel" tabindex="-1" hidden></section>
+</div>
+<div class="mv-foot">
+<p class="mv-key"><span><i class="mv-dot live"></i>Live video</span> <span><i class="mv-dot photo"></i>Photo cam</span> <span class="mv-key-pale"><i class="mv-dot pale"></i>Paler: exact spot not known</span></p>
+<p class="mv-more">${num(NO_SPOT)} more cams have no known spot yet. <a href="/browse">Find them in Browse</a></p>
+<p class="mv-credit"><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></p>
+</div>
+</section>
+<noscript><style>.mv-app{display:none}</style><p class="wrap mv-off">The map needs JavaScript, which is switched off in this browser. Here are the cams by country instead.</p></noscript>
+<section class="wrap mv-words">
+<h1>A world map of live webcams</h1>
+<p>There are ${num(ON_MAP.size)} webcams on this map, in ${nations} countries. Press a dot to see its picture, the time there and whether it is day or night. Then press the button to watch.</p>
+<p>Red dots are live video. Amber dots are photo cams, which take a new picture every so often. A circle with a number is a group of cams: press it to get closer, and its ring shows how many are live video. When a dot is paler, we know the town or area but not the exact spot.</p>
+</section>
+<section class="wrap mv-lands" id="mv-lands">
+<h2>Cams by country</h2>
+<ul class="mv-list">${byCount.slice(0, 20).map(land).join('')}</ul>
+<details id="mv-rest"><summary>All ${hubCountries.length} countries, from A to Z</summary><ul class="mv-list">${hubCountries.map(land).join('')}</ul></details>
+</section>
+<section class="wrap mv-words">
+<h2>Cams by kind</h2>
+<ul class="mv-list">${hubCats.map(k => row('/kind/' + k, CATS[k], nByCat[k])).join('')}</ul>
+</section>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-<script src="/meta.js"></script>
-<script>
-var map=L.map('map',{worldCopyJump:true,scrollWheelZoom:true,preferCanvas:true}).setView([25,5],2);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',subdomains:'abc',maxZoom:13,minZoom:1}).addTo(map);
-// Night shading: the solar terminator, so you see where it's dark right now.
-function drawNight(){var d2r=Math.PI/180,now=new Date();
- var n=now/86400000+2440587.5-2451545.0;
- var g=(357.528+0.9856003*n)*d2r,L2=280.460+0.9856474*n;
- var lambda=(L2+1.915*Math.sin(g)+0.020*Math.sin(2*g))*d2r,eps=23.439*d2r;
- var decl=Math.asin(Math.sin(eps)*Math.sin(lambda))/d2r;
- var utc=now.getUTCHours()+now.getUTCMinutes()/60,sunLng=-(utc-12)*15;
- var pts=[];for(var lng=-180;lng<=180;lng+=2){pts.push([Math.atan(-Math.cos((lng-sunLng)*d2r)/Math.tan(decl*d2r))/d2r,lng]);}
- var pole=decl>0?-90:90;pts.push([pole,180]);pts.push([pole,-180]);
- if(window._night)map.removeLayer(window._night);
- window._night=L.polygon(pts,{stroke:true,color:'#7aa0ff',weight:2,opacity:.65,fillColor:'#0a1733',fillOpacity:.5,interactive:false}).addTo(map);}
-drawNight();setInterval(drawNight,120000);
-(window.CAMMETA||[]).forEach(function(m){
- var ex=m.x===1;var mk=L.circleMarker([m.la,m.ln],{radius:ex?6:5,weight:ex?2:1,color:'#2f80ed',opacity:ex?1:.55,fillColor:m.snap?'#f5b301':'#5aa2ff',fillOpacity:ex?.9:.4});
- mk.bindPopup('<a href="/cam/'+m.i+'.html" style="font:600 14px/1.3 system-ui;color:#0b6bcb;text-decoration:none">'+m.n+'</a><br><span style="color:#888;font:13px system-ui">'+m.co+' · '+m.catL+'</span>');
- mk.on('mouseover',function(){this.openPopup();});
- mk.addTo(map);
-});
-</script>` + footer);
+<script src="/mapview.js" defer></script>` + footer);
+}
 
 // ---- The Wall ----
 // The grids, full-screen mode, build-your-own walls with a shareable link, the swap timer and sunrise/sunset mode all live in
@@ -1375,7 +1399,7 @@ for (const co of hubCountries) {
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/browse.html">Browse</a> › ${esc(name)}</nav>
 <div class="hubhead"><h1>Live webcams in ${esc(name)}</h1>${LOCAL_HUB[co] ? `<p class="localname" lang="${LOCAL_HUB[co][0]}">${esc(LOCAL_HUB[co][1])}</p>` : ''}${gb.lede}<p>${esc(intro)}</p>
-<div class="actions"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a><a class="btn ghost" href="/map.html">See on the map</a></div></div>
+<div class="actions"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a>${mapButton('country', countrySlug[co], list)}</div></div>
 ${gb.top}<div class="grid">${shown.map(card).join('')}</div>
 ${list.length > shown.length ? `<p class="muted-h" style="margin:16px 0"><a href="/browse.html">See all ${list.length} cams →</a></p>` : ''}
 ${gb.bottom}${NO_TRIP.has(co) ? '' : hubTrip(name, 'country:' + co)}${hubFooter}
@@ -1449,7 +1473,7 @@ for (const d of hubCities) {
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › ${(country && countrySlug[d.cc]) ? `<a href="/place/${countrySlug[d.cc]}.html">${esc(country)}</a>` : `<a href="/browse.html">Browse</a>`} › ${esc(name)}</nav>
 <div class="hubhead"><h1>Live webcams in ${esc(name)}</h1>${gb.lede}<p>${esc(intro)}</p>
-<div class="actions"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a><a class="btn ghost" href="/map.html">See on the map</a></div></div>
+<div class="actions"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a>${mapButton('city', d.slug, list)}</div></div>
 ${gb.top}<div class="grid">${list.map(card).join('')}</div>
 ${gb.bottom}${NO_TRIP.has(d.cc) ? '' : hubTrip(name, 'city:' + d.slug, country && country !== name ? name + ', ' + country : name)}${hubFooter}
 </main>` + footer);
@@ -1468,7 +1492,7 @@ function writeHub({ dir, slug, title, desc, h1, intro, list, crumbsHtml, crumbLd
 <main class="wrap">
 <nav class="crumbs">${crumbsHtml}</nav>
 <div class="hubhead"><h1>${esc(h1)}</h1><p>${esc(intro)}</p>
-<div class="actions"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a><a class="btn ghost" href="/map.html">See on the map</a></div></div>
+<div class="actions"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a>${dir === 'state' ? mapButton('state', slug, list) : '<a class="btn ghost" href="/map.html">See on the map</a>'}</div></div>
 <div class="grid">${shown.map(card).join('')}</div>
 ${list.length > shown.length ? `<p class="muted-h" style="margin:16px 0"><a href="/browse.html">See all ${list.length} cams →</a></p>` : ''}
 ${after || ''}
