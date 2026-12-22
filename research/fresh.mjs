@@ -3,7 +3,8 @@
 // node research/fresh.mjs report   cams whose picture was the same in two looks 20 hours apart or more -> research/net/fresh/frozen.json
 import fs from 'fs'; import crypto from 'crypto';
 const F = 'research/net/fresh/seen.json'; fs.mkdirSync('research/net/fresh', { recursive: true }); let S = {}; try { S = JSON.parse(fs.readFileSync(F, 'utf8')); } catch (e) {}
-const all = JSON.parse(fs.readFileSync('research/all-cams.json', 'utf8')).filter(c => c.type === 'image' && c.imageUrl && !c.strip && !c.isMjpeg);
+const NO_ROBOTS = new Set(Object.entries(JSON.parse(fs.readFileSync('research/networks.json', 'utf8'))).filter(([, n]) => n.noRobots).map(([k]) => k));   // PhenoCam: pictures are for people's browsers, not for our scripts
+const all = JSON.parse(fs.readFileSync('research/all-cams.json', 'utf8')).filter(c => c.type === 'image' && c.imageUrl && !c.strip && !c.isMjpeg && !NO_ROBOTS.has(c.net));
 if (process.argv[2] === 'look') {
   const by = {}; for (const c of all) { let h = '?'; try { h = new URL(c.imageUrl).host; } catch (e) {} (by[h] = by[h] || []).push(c); }
   const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', t0 = Date.now(); let ok = 0, bad = 0, skip = 0;

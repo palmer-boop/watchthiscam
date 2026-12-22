@@ -1,0 +1,48 @@
+/* The list pages: a country, region, state, town, kind of cam or theme, and /places (build.js and hub.js) */
+.crumbs { font-size: 16px; line-height: 1.6; }
+.hubhead .citylede { font-size: 20px; line-height: 1.5; color: var(--ink); max-width: 40em; }
+.hubhead .localname { font-size: 17px; }
+.hubhead p.hubtime { min-height: 27px; margin-top: -8px; }
+.hubhead .actions .btn { min-height: 46px; }
+.starthere { margin: 0 0 30px; }
+.starthere h2 { font-size: 26px; line-height: 1.25; margin: 26px 0 14px; }
+.grid.three { grid-template-columns: repeat(3, 1fr); }
+.card .meta em { display: block; font-style: normal; font-size: 17px; line-height: 1.45; color: #3c4657; margin: 5px 0 7px; }
+.part { margin-top: 36px; }
+.hubchips + .part, .hubhead + .part { margin-top: 24px; }
+.part .section-head { margin: 0 0 14px; }
+.part .section-head h2 a { color: var(--ink); font-size: inherit; }
+.part .section-head > a { padding: 8px 0; white-space: nowrap; }
+.hubnav .section-head h2 { font-size: 22px; }
+.linkrow a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; font-size: 16px; color: #3c4657; }
+.linkrow a .n { font-size: 16px; font-weight: 500; color: var(--muted); margin-left: 7px; }
+@media (max-width: 1000px) { .wide-only { display: none; } }
+@media (max-width: 700px) {
+  .hubhead p.hubtime { min-height: 54px; }
+  .hubhead .roomy { display: none; }
+  .hubhead .actions + .hubchips { margin: 16px -16px 0; }
+  .hubhead .citylede { font-size: 19px; }
+  .starthere h2 { font-size: 23px; }
+  /* three cards side by side to swipe through, with a bit of the next one showing */
+  .grid.three { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 2px 16px; scrollbar-width: none; }
+  .grid.three::-webkit-scrollbar { display: none; }
+  .grid.three .card { flex: 0 0 82%; scroll-snap-align: center; }
+  .linkrow { gap: 8px; }
+  .linkrow a { padding: 0 13px; }
+}
+.allplaces section { margin-top: 34px; scroll-margin-top: 80px; }
+.allplaces h2 { font-size: 28px; margin: 34px 0 6px; }
+.landrow { border-top: 1px solid var(--line); padding: 14px 0 12px; }
+.landrow h3 { font-size: 20px; margin: 0 0 4px; }
+.landrow p { margin: 0; font-size: 17px; line-height: 1.5; }
+.landrow p a { display: inline-block; padding: 7px 0; margin-right: 20px; }
+.landrow .n { color: var(--muted); font-weight: 400; font-size: 16px; margin-left: 6px; }
+@media (min-width: 900px) { .landrow:not(.bare) { display: grid; grid-template-columns: 250px 1fr; gap: 0 24px; } .landrow:not(.bare) > p:only-child { grid-column: 1 / -1; } .landrow h3 { padding-top: 6px; } }
+.triplink { font-size: 17px; min-height: 46px; align-items: center; }
+.hubtrip .credit, .triplink ~ .credit { font-size: 16px; }
+/* a cam that its owner shows only on its own website: a drawing and the way there */
+.ownsite { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--ink); }
+.ownsite img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ownsite .goto { position: relative; background: var(--blue); color: #fff; font-weight: 700; font-size: 20px; padding: 14px 24px; border-radius: 12px; }
+.ownsite .why { position: relative; font-size: 17px; background: rgba(255, 255, 255, .85); padding: 4px 12px; border-radius: 8px; }
+.ownsite:hover { text-decoration: none; } .ownsite:hover .goto { background: var(--blue-2); }

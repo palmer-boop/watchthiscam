@@ -61,7 +61,7 @@
   "yt": true
  },
  "macquarie-island-station": {
-  "last": "2026-10-09"
+  "own": "https://www.antarctica.gov.au/antarctic-operations/webcams/macquarie-island/"
  },
  "kredarica-mt-triglav-e": {},
  "kredarica-mt-triglav-se": {},
@@ -304,6 +304,15 @@
  },
  "grand-rapids-christkindl-markt-michigan": {
   "last": "2026-12-22"
+ },
+ "casey-station": {
+  "own": "https://www.antarctica.gov.au/antarctic-operations/webcams/casey/"
+ },
+ "davis-station": {
+  "own": "https://www.antarctica.gov.au/antarctic-operations/webcams/davis/"
+ },
+ "mawson-station": {
+  "own": "https://www.antarctica.gov.au/antarctic-operations/webcams/mawson/"
  },
  "sr-20-at-sr-1-looking-east-c020": {},
  "us-101-s-of-sr-271-looking-south-c030": {},

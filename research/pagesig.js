@@ -7,7 +7,7 @@ module.exports = function pageSig(rel, html) {
   const g = re => ((html.match(re) || [])[1] || '').trim();
   const parts = [g(/<title>([^<]*)/), g(/name="description" content="([^"]*)/), g(/<h1[^>]*>([\s\S]*?)<\/h1>/)];
   if (/^cam\//.test(rel)) parts.push(g(/(window\.CAM=\{[^}]*\})/), g(/class="about placenote">([^<]*)/));
-  else if (/^(place|city|state|kind|theme|guide|news)\//.test(rel) || rel === 'new.html')
+  else if (/^(place|region|city|state|kind|theme|guide|news)\//.test(rel) || rel === 'new.html')
     parts.push([...new Set([...html.matchAll(/href="\/cam\/([^"#?]+?)(?:\.html)?"/g)].map(m => m[1]))].sort().join(','));
   // Hand-written guide text (src/city-guides.js) counts too. Only added when present, so pages without it keep their signature.
   const guide = [...html.matchAll(/<(?:p class="citylede"|section class="cityguide")>([\s\S]*?)<\/(?:p|section)>/g)].map(m => m[1]).join('\n');

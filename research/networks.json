@@ -55,7 +55,8 @@
   "licence": "Licence CC BY 4.0.",
   "licenceUrl": "https://phenocam.nau.edu/webcam/fairuse_statement/",
   "host": "phenocam.nau.edu",
-  "ownTerms": true
+  "ownTerms": true,
+  "noRobots": "Its robots.txt lets only people (and Google) open the pictures: our own scripts must not fetch them."
  },
  "irf": {
   "name": "Swedish Institute of Space Physics",
@@ -349,21 +350,10 @@
  "austin": {
   "name": "City of Austin",
   "home": "https://data.mobility.austin.gov/",
-  "credit": "Picture: City of Austin",
+  "credit": "Picture: City of Austin, Transportation and Public Works",
   "licence": "Public domain.",
   "licenceUrl": "https://data.austintexas.gov/Transportation-and-Mobility/Traffic-Cameras/b4k4-adkb",
   "host": "cctv.austinmobility.io"
- },
- "iowa-dot": {
-  "name": "Iowa Department of Transportation",
-  "home": "https://www.511ia.org/",
-  "credit": "Picture: Iowa Department of Transportation",
-  "licence": "Licence CC BY 4.0.",
-  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-  "host": [
-   "atmsqf.iowadot.gov",
-   "video.iowadot.gov"
-  ]
  },
  "oregon-dot": {
   "name": "Oregon Department of Transportation",
@@ -384,7 +374,7 @@
  },
  "montana-mesonet": {
   "name": "Montana Mesonet",
-  "home": "https://climate.umt.edu/mesonet/",
+  "home": "https://climate.umt.edu/mesonet/citation/",
   "credit": "Picture: Montana Mesonet, a service of the University of Montana",
   "licence": "Licence CC BY 4.0.",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -406,36 +396,12 @@
   "licenceUrl": "https://www.ontario.ca/page/open-government-licence-ontario",
   "host": "511on.ca"
  },
- "toronto": {
-  "name": "City of Toronto",
-  "home": "https://open.toronto.ca/",
-  "credit": "Contains information licensed under the Open Government Licence - Toronto",
-  "licence": "Open Government Licence.",
-  "licenceUrl": "https://open.toronto.ca/open-data-licence/",
-  "host": "opendata.toronto.ca"
- },
  "manitoba-511": {
   "name": "Manitoba 511",
   "home": "https://www.manitoba511.ca/",
-  "credit": "Contains information from the Manitoba government, licensed under the OpenMB Information and Data Use Licence",
+  "credit": "Contains information from the Government of Manitoba, licensed under the OpenMB Information and Data Use License (Manitoba.ca/OpenMB)",
   "licence": "OpenMB licence.",
   "licenceUrl": "https://www.gov.mb.ca/openmb/licence.html",
   "host": "www.manitoba511.ca"
- },
- "hakai": {
-  "name": "Hakai Institute",
-  "home": "https://hakai.org/",
-  "credit": "Picture: Hakai Institute",
-  "licence": "Licence CC BY 4.0.",
-  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-  "host": "hecate.hakai.org"
- },
- "smartatlantic": {
-  "name": "SmartAtlantic",
-  "home": "https://www.smartatlantic.ca/",
-  "credit": "Picture: SmartAtlantic, Marine Institute of Memorial University of Newfoundland",
-  "licence": "Licence CC BY 4.0.",
-  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-  "host": "www.smartatlantic.ca"
  }
 }
