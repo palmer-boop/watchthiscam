@@ -17,7 +17,11 @@
 .linkrow a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; font-size: 16px; color: #3c4657; }
 .linkrow a .n { font-size: 16px; font-weight: 500; color: var(--muted); margin-left: 7px; }
 @media (max-width: 1000px) { .wide-only { display: none; } }
+/* The big button has the name of the page in it ("Surprise me in Finnish Lapland"). On a phone it may take two lines, and the map button beside it only says "Map". */
+.hubhead .tight { display: none; }
 @media (max-width: 700px) {
+  .hubhead .tight { display: inline; }
+  .hubhead .actions #pickone { white-space: normal; text-align: center; line-height: 1.25; padding: 6px 10px; }
   .hubhead p.hubtime { min-height: 54px; }
   .hubhead .roomy { display: none; }
   .hubhead .actions + .hubchips { margin: 16px -16px 0; }
@@ -49,6 +53,11 @@
 
 .sunnote { margin: 0 0 14px; font-size: 17px; color: var(--muted); }
 .sunnote[hidden] { display: none; }
+.inone { white-space: nowrap; }   /* "96 of 1,636 cams" */
+#tidecredit, .tidebox .nowcredit { overflow-wrap: anywhere; }   /* tides.js names who made the tides, with a long web address in it: that made the page wider than a phone */
+/* Browse: "4,706 cams", and smaller beside it "and 178 resting" */
+.br-rest { font-size: 18px; color: var(--muted); }
+.br-rest:empty { display: none; }
 .grid:not(.three) .card .meta em { display: none; }   /* a card that moved down from "Where to start" */
 
 /* the road cams of a town, only as names */
