@@ -784,11 +784,11 @@ const card = c => cardWith(c, [c.countryLabel, c.catLabel].filter(Boolean).join(
 // A varied featured reel for the rotating hero: one strong cam per category, spread around the world.
 const featuredSet = [];
 const seenCat = new Set(), seenCo = new Set();
-const showable = c => awake(c) && !isFW(c) && !c.strip && !c.tour;
-// Cams of road agencies: some have a grand view, but there is a road in front of it. Not for the big picture, the kind tiles or the cam of the day.
+// Cams of road agencies: some have a grand view, but there is a road in front of it. Not for the pictures of the home page.
 const roadOwned = c => /caltrans|transportation|vegager|waka kotahi|transport (agency|for)|fintraffic|wsdot|drivebc|\b511\b|tripcheck|tr[àa]nsit|traffic/i.test(c.channel || '') && !/coast guard/i.test(c.channel);
+const showable = c => awake(c) && !isFW(c) && !c.strip && !c.tour && !roadOwned(c);
 for (const c of ORDER) {
-  if (seenCat.has(c.category) || !showable(c) || roadOwned(c)) continue;
+  if (seenCat.has(c.category) || !showable(c)) continue;
   featuredSet.push(c); seenCat.add(c.category); seenCo.add(c.country);
   if (featuredSet.length >= 14) break;
 }
@@ -799,7 +799,7 @@ const CAT_ICON = { city: '🏙️', beach: '🏖️', surf: '🌊', harbour: '�
 // The kinds people come for get a picture (the page swaps in one that is in daylight right now); the rest are plain tiles.
 const KIND_PICS = ['beach', 'city', 'mountain', 'wildlife', 'harbour', 'volcano', 'landmark', 'nature', 'ski', 'surf', 'transport', 'bar'].filter(k => cams.some(c => c.category === k));
 const KIND_USED = new Set(ORDER.filter(showable).slice(0, 8));
-const kindPics = KIND_PICS.map(k => { const c = ORDER.find(c => c.category === k && showable(c) && realFrame(c) && !KIND_USED.has(c) && !roadOwned(c)) || ORDER.find(c => c.category === k && showable(c)); return `<a class="kindpic" href="/kind/${k}.html" data-kind="${esc(CATS[k])}"><img loading="lazy" ${ONERR} src="${c ? thumb(c) : '/ph.svg'}" alt=""><b>${CATS[k]}</b><span>${cams.filter(c => c.category === k).length.toLocaleString('en')} cams</span></a>`; }).join('');
+const kindPics = KIND_PICS.map(k => { const c = ORDER.find(c => c.category === k && showable(c) && realFrame(c) && !KIND_USED.has(c)) || ORDER.find(c => c.category === k && showable(c)); return `<a class="kindpic" href="/kind/${k}.html" data-kind="${esc(CATS[k])}"><img loading="lazy" ${ONERR} src="${c ? thumb(c) : '/ph.svg'}" alt=""><b>${CATS[k]}</b><span>${cams.filter(c => c.category === k).length.toLocaleString('en')} cams</span></a>`; }).join('');
 const catTiles = Object.keys(CATS).filter(k => !KIND_PICS.includes(k) && cams.some(c => c.category === k))
   .map(k => `<a class="tile" href="/kind/${k}.html"><b>${CAT_ICON[k] || ''} ${CATS[k]}</b><span>${cams.filter(c => c.category === k).length}</span></a>`).join('');
 // ---- Hub (landing page) helpers: one page per country and per category (SEO) ----
@@ -880,7 +880,7 @@ const tripName = c => (c.city && c.city.name) || c.state || c.countryLabel || ''
 const THRILL = /volcano|nazar|aurora|fuji|matterhorn|jungfrau|times square|vegas|bourbon|nightlife|night|safari|africa|lion|storm|hurricane|falls|piccadilly|rocket|shibuya|big ?wave|pipeline|banzai/i;
 // "Closer to home" on the home page: the best cams of every time zone, in /near/<zone>.json. The visitor's own clock says which one to fetch, so nobody is asked where they are.
 const NEAR = {};
-for (const c of ORDER) if (c.tz && awake(c) && showable(c) && !isFW(c) && !c.strip && !c.tour && !['traffic', 'other', 'space'].includes(c.category) && (LOOKS[c.id] || 3) >= 3 && c.loc !== 'country' && c.mla != null) (NEAR[c.tz] = NEAR[c.tz] || []).push(c);
+for (const c of ORDER) if (c.tz && awake(c) && !isFW(c) && !c.strip && !c.tour && !['traffic', 'other', 'space'].includes(c.category) && (LOOKS[c.id] || 3) >= 3 && c.loc !== 'country' && c.mla != null) (NEAR[c.tz] = NEAR[c.tz] || []).push(c);
 for (const z in NEAR) {
   const pick = [], many = (k, v) => pick.filter(x => x[k] === v).length;
   for (const c of NEAR[z]) if (pick.length < 30 && many('place', c.place) < 2 && many('category', c.category) < 8) pick.push(c);
