@@ -34,7 +34,9 @@
   function roll() {
     var l = [].filter.call(document.querySelectorAll('.grid a.card, .grid .card a.meta'), function (a) { return a.offsetParent && !/RESTING/.test(a.closest('.card').textContent); });
     var s = document.querySelector('script[data-how]'), how = s ? s.dataset.how : 'light', now = Date.now(), best = l.filter(function (a) { return good(a, how, now); });
-    if (best.length > 2) l = best;
+    // Not where only a few cards say where their cam is (New Zealand: just the three big ones), or the button would open the same three cams for ever.
+    var told = l.filter(function (a) { return a.closest('.card').dataset.at; }).length;
+    if (best.length > 2 && told > l.length * 0.66) l = best;
     if (l.length) pick.href = l[Math.floor(Math.random() * l.length)].href;
   }
   if (pick) ['click', 'auxclick'].forEach(function (t) { pick.addEventListener(t, roll); });

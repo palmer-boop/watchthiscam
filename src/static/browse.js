@@ -265,7 +265,8 @@
   // Remember where we are in the history entry we are leaving.
   function keepPlace() { try { history.replaceState(Object.assign({}, history.state, { br: { n: cards, y: Math.round(window.scrollY), now } }), ''); } catch (e) { /* too many changes in a row: Safari stops after 100 */ } }
 
-  kinds.addEventListener('click', e => { const a = e.target.closest('[data-kind]'); if (!a || !A || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); if (a.dataset.kind !== S.kind || S.theme) change({ kind: a.dataset.kind, theme: '' }); });
+  // Pressing the chip that is on already changes nothing. The one of a theme is always on: there is only one when a theme is chosen.
+  kinds.addEventListener('click', e => { const a = e.target.closest('[data-kind], [data-theme]'); if (!a || !A || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); if (!a.dataset.theme && (a.dataset.kind !== S.kind || S.theme)) change({ kind: a.dataset.kind, theme: '' }); });
   country.addEventListener('change', () => { if (country.value !== S.area) change({ country: country.value, area: '' }); });
   show.addEventListener('change', () => change({ show: show.value }));
   sort.addEventListener('change', () => change({ sort: sort.value }));
