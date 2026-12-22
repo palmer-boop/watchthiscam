@@ -954,7 +954,7 @@ function findPages() {
   // Where a cam is, for its daylight: "south,west,north,east". When we do not know its spot, this is the box around the known cams of its country and time zone (the same rule as daylight() in find.js).
   const placed = c => (c.loc === 'exact' || c.loc === 'city') && c.mla != null, mates = c => cams.filter(x => placed(x) && c.tz && x.tz === c.tz && x.countryLabel === c.countryLabel);
   const spot = c => { const m = placed(c) ? [c] : mates(c), la = m.map(x => x.mla), ln = m.map(x => x.mln); return m.length ? [Math.min(...la), Math.min(...ln), Math.max(...la), Math.max(...ln)].map(n => n.toFixed(2)).join(',') : ''; };
-  const bcard = c => `<a class="card" href="/cam/${c.id}" data-p="${spot(c)}"><div class="thumb">${livePill(c)}<img loading="lazy" src="${esc(isYT(c) ? `https://i.ytimg.com/vi/${c.videoId}/mqdefault.jpg` : thumb(c))}" alt=""></div><div class="meta"><b>${esc(tidy(seoName(c)))}</b><span>${esc(where(c) || c.catLabel)}</span></div></a>`;
+  const bcard = c => isFW(c) ? `<div class="card" data-p="${spot(c)}"><a class="thumb" href="${esc(c.source)}" target="_blank" rel="noopener" title="Opens this camera on foto-webcam.eu">${livePill(c)}<span class="pill out">foto-webcam.eu ↗</span><img loading="lazy" src="${esc(realThumb(c))}" alt=""></a><a class="meta" href="/cam/${c.id}"><b>${esc(tidy(seoName(c)))}</b><span>${esc(where(c) || c.catLabel)}</span></a></div>` : `<a class="card" href="/cam/${c.id}" data-p="${spot(c)}"><div class="thumb">${livePill(c)}<img loading="lazy" src="${esc(isYT(c) ? `https://i.ytimg.com/vi/${c.videoId}/mqdefault.jpg` : thumb(c))}" alt=""></div><div class="meta"><b>${esc(tidy(seoName(c)))}</b><span>${esc(where(c) || c.catLabel)}</span></div></a>`;
   const option = co => { const l = countryName[co]; return `<option value="${countrySlug[co]}" data-name="${esc(l)}"${NEEDS_THE.has(l) ? ` data-in="the ${esc(l)}"` : ''}>${esc(l)} (${nByCountry[co].toLocaleString('en')})</option>`; };
   fs.writeFileSync(path.join(DIST, 'browse.html'), head('Browse all live cams | Watch This Cam', 'Browse every live camera on Watch This Cam by country, city, US state and type: beaches, cities, harbours, wildlife, mountains and more. All free to watch.', null, '/browse.html') + header + `
 <main class="wrap br">
@@ -2891,7 +2891,7 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   const rnd = (x, n) => +(+x).toFixed(n);
   // Every cam, in ORDER: [id, name, country, kind of place, 0 YouTube video / 1 other live video / 2 photo that refreshes, card picture (YouTube: the video id),
   // latitude, longitude, spot known 1 to the camera / 2 to the town / 0 not at all, time zone, 1 resting + 2 new this month + 4 the card shows the real view, place]
-  fs.writeFileSync(path.join(DIST, 'all.js'), 'window.WTC_ALL=' + JSON.stringify({ cats, cos, pls, tzs: TZS, cams: ORDER.map(c => {
+  fs.writeFileSync(path.join(DIST, 'all.js'), 'window.WTC_ALL=' + JSON.stringify({ cats, cos, pls, tzs: TZS, fw: Object.fromEntries(cams.filter(isFW).map(c => [c.id, (c.source.match(/\/webcam\/([^/]+)/) || [])[1]])), cams: ORDER.map(c => {
     const known = c.loc === 'exact' ? 1 : c.loc === 'city' ? 2 : 0;
     return [c.id, seoName(c), at(ci[c.countryLabel]), at(ki[c.category]), isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), known ? rnd(c.mla, known === 1 ? 3 : 2) : null, known ? rnd(c.mln, known === 1 ? 3 : 2) : null, known,
       c.tz ? tzIdx[c.tz] : -1, (awake(c) ? 0 : 1) + (fresh.has(c.id) ? 2 : 0) + (realFrame(c) ? 4 : 0), at(pi[c.place])];
@@ -2904,7 +2904,8 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   // [id, name, place, 0 / 1 / 2 as above, card picture, latitude, longitude, kind of place, time zone]
   const HOME_NOT = /\b(inside|indoor|studio|nest|feeder|kitten|pupp|office|church|chapel|cathedral|shrine|mass)\b/i;
   // The best 520, and for the picture tiles at least three of every kind from each side of the world, so that a tile always finds one in daylight.
-  const homeFit = ORDER.filter(c => awake(c) && realFrame(c) && !isFW(c) && !c.strip && !c.tour && (LOOKS[c.id] || 3) >= 3 && c.loc !== 'country' && c.mla != null && !HOME_NOT.test(c.name)), homeBest = homeFit.filter(c => SCENIC[c.category] >= 2.5).slice(0, 520);
+  const BARS = new Set((() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'bars.json'))); } catch (e) { return []; } })());   // pictures with black bars round them (research/net/home/bars.py)
+  const homeFit = ORDER.filter(c => awake(c) && !BARS.has(c.id) && realFrame(c) && !isFW(c) && !c.strip && !c.tour && (LOOKS[c.id] || 3) >= 3 && c.loc !== 'country' && c.mla != null && !HOME_NOT.test(c.name)), homeBest = homeFit.filter(c => SCENIC[c.category] >= 2.5).slice(0, 520);
   const homeMore = Object.keys(CATS).flatMap(k => [0, 1, 2].flatMap(z => homeFit.filter(c => c.category === k && side(c) === z).slice(0, 3))).filter(c => !homeBest.includes(c));
   fs.writeFileSync(path.join(DIST, 'home.json'), JSON.stringify([...homeBest, ...homeMore]
     .map(c => [c.id, seoName(c), c.place, isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), rnd(c.mla, 1), rnd(c.mln, 1), c.catLabel, c.tz || ''])));

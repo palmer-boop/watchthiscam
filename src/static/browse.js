@@ -159,8 +159,10 @@
   // The same card as in build.js (bcard), word for word. The cams close to a town also say how far away they are.
   const PILL = { live: '', photo: ' snap', rest: ' snap rest' };
   function card(it) {
-    const r = A.cams[it.i], s = F.stateOf(r);
-    return `<a class="card" href="/cam/${r[0]}"><div class="thumb"><span class="pill${PILL[s[0]]}"><span class="dot"></span>${s[1]}</span><img loading="lazy" src="${F.esc(F.picture(r))}"${F.byDay(r)} alt=""></div><div class="meta"><b>${F.esc(F.tidy(r[1]))}</b><span>${F.esc(F.placeOf(r) || F.kindOf(r))}</span>${it.km == null ? '' : `<span>${F.distance(it.km)}</span>`}</div></a>`;
+    const r = A.cams[it.i], s = F.stateOf(r), own = F.ownPage(r);
+    const pill = `<span class="pill${PILL[s[0]]}"><span class="dot"></span>${s[1]}</span>`, text = `<b>${F.esc(F.tidy(r[1]))}</b><span>${F.esc(F.placeOf(r) || F.kindOf(r))}</span>${it.km == null ? '' : `<span>${F.distance(it.km)}</span>`}`;
+    if (own) return `<div class="card"><a class="thumb" href="${own}" target="_blank" rel="noopener" title="Opens this camera on foto-webcam.eu">${pill}<span class="pill out">foto-webcam.eu ↗</span><img loading="lazy" src="${own}current/400.jpg" alt=""></a><a class="meta" href="/cam/${r[0]}">${text}</a></div>`;
+    return `<a class="card" href="/cam/${r[0]}"><div class="thumb">${pill}<img loading="lazy" src="${F.esc(F.picture(r))}"${F.byDay(r)} alt=""></div><div class="meta">${text}</div></a>`;
   }
   // Adds n more cards (and the titles that come before them).
   function add(n) {
@@ -184,7 +186,7 @@
     items = w.items; words(w);
     total = items.filter(it => !it.title).length; drawn = cards = missing = 0; left = BY_ITSELF;
     if (keep) {
-      const there = new Set(Array.from(grid.querySelectorAll('.card'), a => a.getAttribute('href').replace(/^.*\//, '').replace(/\.html$/, '')));
+      const there = new Set(Array.from(grid.querySelectorAll('a.card, .card .meta[href]'), a => a.getAttribute('href').replace(/^.*\//, '').replace(/\.html$/, '')));
       items = items.filter(it => it.title || !there.has(A.cams[it.i][0])); cards = there.size; add(n - cards);
     } else {
       grid.textContent = ''; add(n);

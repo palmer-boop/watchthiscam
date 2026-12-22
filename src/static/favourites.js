@@ -12,7 +12,9 @@
   const nothing = () => { $('fv-none').hidden = false; $('fv-more').hidden = say.hidden = wall.hidden = true; grid.textContent = ''; };
   function card(r) {
     const s = F.stateOf(r), name = F.esc(F.tidy(r[1]));
-    return `<div class="fv"><a class="card" href="/cam/${r[0]}"><div class="thumb"><span class="pill${{ live: '', photo: ' snap', rest: ' snap rest' }[s[0]]}"><span class="dot"></span>${s[1]}</span><img loading="lazy" src="${F.esc(F.picture(r))}"${F.byDay(r)} alt=""></div><div class="meta"><b>${name}</b><span>${F.esc(F.placeOf(r) || F.kindOf(r))}</span>${s[0] === 'rest' ? '<span class="fv-rest">This cam has stopped for now.</span>' : ''}</div></a><button type="button" class="fv-heart" data-id="${r[0]}" aria-pressed="true" aria-label="Saved: ${name}">${HEART}</button></div>`;
+    const own = F.ownPage(r), pill = `<span class="pill${{ live: '', photo: ' snap', rest: ' snap rest' }[s[0]]}"><span class="dot"></span>${s[1]}</span>`, text = `<b>${name}</b><span>${F.esc(F.placeOf(r) || F.kindOf(r))}</span>${s[0] === 'rest' ? '<span class="fv-rest">This cam has stopped for now.</span>' : ''}`;
+    return `<div class="fv">${own ? `<div class="card"><a class="thumb" href="${own}" target="_blank" rel="noopener" title="Opens this camera on foto-webcam.eu">${pill}<span class="pill out">foto-webcam.eu ↗</span><img loading="lazy" src="${own}current/400.jpg" alt=""></a><a class="meta" href="/cam/${r[0]}">${text}</a></div>`
+      : `<a class="card" href="/cam/${r[0]}"><div class="thumb">${pill}<img loading="lazy" src="${F.esc(F.picture(r))}"${F.byDay(r)} alt=""></div><div class="meta">${text}</div></a>`}<button type="button" class="fv-heart" data-id="${r[0]}" aria-pressed="true" aria-label="Saved: ${name}">${HEART}</button></div>`;
   }
   // The line under the heading, and the way to see them all together.
   function words() {

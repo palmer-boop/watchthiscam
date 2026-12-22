@@ -504,6 +504,8 @@
   // The same words for a cam everywhere: its picture, its place and what it is.
   const A = () => window.WTC_ALL;
   const picture = r => (r[4] === 0 ? 'https://i.ytimg.com/vi/' + r[5] + '/mqdefault.jpg' : r[5]);
+  // foto-webcam.eu lets its pictures be shown where a click on the picture opens its own page. Cards do that; everywhere else those cams get a drawing.
+  const ownPage = r => { const A = window.WTC_ALL, s = A && A.fw && A.fw[r[0]]; return s ? 'https://www.foto-webcam.eu/webcam/' + s + '/' : ''; };
   // Where windy.com also has the last picture by daylight: day.js shows that one while it is dark there.
   const byDay = r => (r[8] && String(r[5]).indexOf('/plain/current/') > 0 ? ` data-day="${r[6]},${r[7]}"` : '');
   const placeOf = r => String(A().pls[r[11]] || A().cos[r[2]] || '').replace(/^(.+, .+), USA$/, '$1');   // "Monterey, California", but "Texas, USA"
@@ -774,7 +776,7 @@
 
   // The small tools the browse, favourites and widget pages share with the search.
   const fill = (input, q) => { if (input) attach(input).fill(q); };   // puts words in a field without opening its list
-  Object.assign(W, { load, loadAll, open: q => openSearch(null, q), attach, fill, esc, tidy, many, picture, byDay, placeOf, kindOf, stateOf, typeOf: p => TYPE[p[3]] || '', distance, pictures, nothingHere, closeTo, isClose, browse });
+  Object.assign(W, { load, loadAll, open: q => openSearch(null, q), attach, fill, esc, tidy, many, picture, byDay, ownPage, placeOf, kindOf, stateOf, typeOf: p => TYPE[p[3]] || '', distance, pictures, nothingHere, closeTo, isClose, browse });
 
   // ---- The header: search, menu, heart ----
   function start() {
