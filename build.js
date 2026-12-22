@@ -799,7 +799,7 @@ const CAT_ICON = { city: '🏙️', beach: '🏖️', surf: '🌊', harbour: '�
 // The kinds people come for get a picture (the page swaps in one that is in daylight right now); the rest are plain tiles.
 const KIND_PICS = ['beach', 'city', 'mountain', 'wildlife', 'harbour', 'volcano', 'landmark', 'nature', 'ski', 'surf', 'transport', 'bar'].filter(k => cams.some(c => c.category === k));
 const KIND_USED = new Set(ORDER.filter(showable).slice(0, 8));
-const kindPics = KIND_PICS.map(k => { const c = ORDER.find(c => c.category === k && showable(c) && realFrame(c) && !KIND_USED.has(c)) || ORDER.find(c => c.category === k && showable(c)); return `<a class="kindpic" href="/kind/${k}.html" data-kind="${esc(CATS[k])}"><img loading="lazy" ${ONERR} src="${c ? thumb(c) : '/ph.svg'}" alt=""><b>${CATS[k]}</b><span>${cams.filter(c => c.category === k).length.toLocaleString('en')} cams</span></a>`; }).join('');
+const kindPics = KIND_PICS.map(k => { const c = ORDER.find(c => c.category === k && showable(c) && realFrame(c) && !KIND_USED.has(c) && !roadOwned(c)) || ORDER.find(c => c.category === k && showable(c)); return `<a class="kindpic" href="/kind/${k}.html" data-kind="${esc(CATS[k])}"><img loading="lazy" ${ONERR} src="${c ? thumb(c) : '/ph.svg'}" alt=""><b>${CATS[k]}</b><span>${cams.filter(c => c.category === k).length.toLocaleString('en')} cams</span></a>`; }).join('');
 const catTiles = Object.keys(CATS).filter(k => !KIND_PICS.includes(k) && cams.some(c => c.category === k))
   .map(k => `<a class="tile" href="/kind/${k}.html"><b>${CAT_ICON[k] || ''} ${CATS[k]}</b><span>${cams.filter(c => c.category === k).length}</span></a>`).join('');
 // ---- Hub (landing page) helpers: one page per country and per category (SEO) ----
