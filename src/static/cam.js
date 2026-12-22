@@ -55,7 +55,16 @@ function paintFav(){var on=favs().indexOf(fid)>=0;favBtn.classList.toggle('on',o
 favBtn.onclick=function(){var a=favs(),i=a.indexOf(fid);if(i<0)a.push(fid);else a.splice(i,1);try{localStorage.setItem('wtc_favs',JSON.stringify(a))}catch(e){}paintFav();};
 paintFav();
 var pl=$('player');
-$('fs').onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else if(pl.requestFullscreen)pl.requestFullscreen();};
+// Full screen. With a key (OK on a remote) also in browsers that cannot do it, as on some televisions: there the picture fills the window, and OK or Back takes that away again.
+function fillWin(on){pl.classList.toggle('fill',on);document.documentElement.classList.toggle('fill-on',on);}
+function full(key){var f=pl.requestFullscreen||pl.webkitRequestFullscreen,p;
+ function no(){if(!key)return;fillWin(true);try{history.pushState({fill:1},'');}catch(e){}}
+ if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+ else if(pl.classList.contains('fill')){fillWin(false);if(history.state&&history.state.fill)history.back();}
+ else if(!f)no();
+ else{try{p=f.call(pl);}catch(e){no();}if(p&&p.catch)p.catch(no);}}
+window.addEventListener('popstate',function(){if(!(history.state&&history.state.fill))fillWin(false);});
+$('fs').onclick=function(){full(false);};
 var shBtn=$('share');
 shBtn.onclick=function(){var u=location.href;if(navigator.share){navigator.share({title:CAM.n||document.title,url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){var t=shBtn.innerHTML;shBtn.innerHTML='✓ Copied';setTimeout(function(){shBtn.innerHTML=t;},1500);});}};
 
@@ -140,12 +149,23 @@ var snd=$('sound');
 if(snd){var yf=$('ytframe'),son=false;
  snd.onclick=function(){son=!son;yf.src=son?snd.dataset.unmute:snd.dataset.mute;snd.classList.toggle('on',son);snd.innerHTML=son?'🔊 Sound on':'🔇 Sound';};}
 
+// A remote has no space bar, so on a television Down goes to "Surprise me" first. A very wide window counts as one until a mouse moves in it. Everywhere else Down scrolls.
+var TV=/TV\b|Web0S|Tizen|BRAVIA|\bAFT/i.test(navigator.userAgent),wide=matchMedia('(min-width: 1700px), (min-width: 900px) and (min-height: 480px) and (max-height: 620px) and (min-resolution: 1.9dppx)').matches,mouse=false;
+document.addEventListener('mousemove',function(){mouse=true;});
+(function(){var h=document.querySelector('p.kbd-hint'),b=document.querySelector('.cam-actions'),s=TV||wide;if(!h)return;if(TV)h.className+=' tv';
+ h.insertAdjacentHTML(TV?'afterbegin':'beforeend',s?' With a TV remote: <kbd>OK</kbd> for the whole screen, <kbd>↓</kbd> for Surprise me. ':' <kbd>Enter</kbd> shows the cam on the whole screen.');
+ if(s&&b)b.parentNode.insertBefore(h,b.nextSibling);})();   // right under the picture, where it can be seen without scrolling
 document.addEventListener('keydown',function(e){
- if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
- if(e.code==='Space'||e.key==='r'){e.preventDefault();goRnd();}
- else if(e.key==='ArrowRight'){e.preventDefault();location.href=$('next').href;}
- else if(e.key==='ArrowLeft'){e.preventDefault();location.href=$('prev').href;}
- else if(e.key==='Escape'&&surfing){set(false);stop();}
+ if(e.ctrlKey||e.altKey||e.metaKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+ var k={13:'Enter',37:'ArrowLeft',38:'ArrowUp',39:'ArrowRight',40:'ArrowDown'}[e.keyCode]||e.key,at=document.activeElement,free=!at||at===document.body||at===document.documentElement,big=pl.classList.contains('fill')||document.fullscreenElement||document.webkitFullscreenElement;   // old TV browsers only know the number of a key
+ if(e.code==='Space'||k==='r'){e.preventDefault();goRnd();}
+ else if(k==='ArrowRight'){e.preventDefault();location.href=$('next').href;}
+ else if(k==='ArrowLeft'){e.preventDefault();location.href=$('prev').href;}
+ else if(k==='Enter'&&(free||big)){e.preventDefault();if(!e.repeat)full(true);}
+ else if(k==='ArrowDown'&&free&&!big&&!e.repeat&&(TV||wide&&!mouse&&window.pageYOffset<40)){e.preventDefault();$('surprise').focus();}
+ else if(k==='ArrowUp'&&(TV||wide)&&at===$('surprise')){e.preventDefault();at.blur();}
+ else if(k==='Escape'&&pl.classList.contains('fill'))full(true);
+ else if(k==='Escape'&&surfing){set(false);stop();}
 });
 
 // Photo cams: the next picture is fetched out of sight and takes the place of the old one when it has arrived, so nothing flashes or goes blank.
