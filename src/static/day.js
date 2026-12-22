@@ -41,7 +41,8 @@
     if (page === 'browse') {
       // The heading says how many fit: "170 beach cams in the USA". Those come first, and more of them while you scroll, so the list can be cut off (cut).
       // The cams close by that follow after the last one are only in the list when it was one of them.
-      say = 'in this search'; m = /^(?:All )?([\d,]+) (.+)/.exec(h);
+      // Without a number nothing was found, and the cams are the ones that are good to watch now.
+      m = /^(?:All )?([\d,]+) (.+)/.exec(h); say = m ? 'in this search' : 'in this list';
       if (m && ids.indexOf(cam(link)) < num(m[1])) { ids = ids.slice(0, num(m[1])); cut = ids.length < num(m[1]); n = num(m[1]); say = m[2]; }
     } else if (/favourites|guide|live|news/.test(page)) say = page === 'favourites' ? 'in your favourites' : page === 'guide' ? 'in this guide' : 'in this list';
     else if ((m = /^Live webcams? ((?:in|on|at|near|around) .+)/.exec(h)) && all('.hubhead p').some(function (p) { var x = /^([\d,]+) live camera/.exec(p.textContent); return x && num(x[1]) === n; })) say = m[1];

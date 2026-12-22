@@ -24,7 +24,12 @@ try{var _sn=seen();if(_sn.indexOf(cur)<0){_sn.push(cur);if(_sn.length>60)_sn=_sn
 try{var _rc=JSON.parse(localStorage.getItem('wtc_recent')||'[]').filter(function(x){return x!==cur;});_rc.unshift(cur);if(_rc.length>12)_rc=_rc.slice(0,12);localStorage.setItem('wtc_recent',JSON.stringify(_rc));}catch(e){}
 // Opened from one of our lists (day.js kept it for this tab): Prev and Next walk through that list, and a line says where you are in it.
 // Only straight from that list or from cam to cam. For everybody else, and for a cam that is not in the list, they stay as they are.
-(function(){var l=null,r=document.referrer,o=location.origin;try{l=JSON.parse(sessionStorage.getItem('wtc_list')||'null');if(l&&r!==o+l.at&&r.indexOf(o+'/cam/')!==0){sessionStorage.removeItem('wtc_list');l=null;}}catch(e){}
+// The page also keeps its list in its own step of the history. After Back it goes on with that one, even if another list was opened in between.
+(function(){var l=null,mine=history.state&&history.state.list,r=document.referrer,o=location.origin;
+ function keep(){try{if(l)sessionStorage.setItem('wtc_list',JSON.stringify(l));else sessionStorage.removeItem('wtc_list');}catch(e){}}
+ try{l=mine||JSON.parse(sessionStorage.getItem('wtc_list')||'null');}catch(e){}
+ if(l&&!mine){if(r!==o+l.at&&r.indexOf(o+'/cam/')!==0)l=null;else try{History.prototype.replaceState.call(history,Object.assign({},history.state,{list:l}),'');}catch(e){}}
+ keep();addEventListener('pageshow',function(e){if(e.persisted)keep();});
  var n=l&&l.ids?l.ids.length:0,i=n?l.ids.indexOf(cur):-1,w=document.querySelector('.cam .where');if(i<0||n<3||!w)return;
  if(i||!l.cut)$('prev').href='/cam/'+l.ids[(i+n-1)%n];if(i<n-1||!l.cut)$('next').href='/cam/'+l.ids[(i+1)%n];
  var p=document.createElement('p'),a=document.createElement('a');p.className='inlist';a.href=l.at;a.textContent=(i+1)+' of '+l.of;p.appendChild(a);w.parentNode.insertBefore(p,w);})();
@@ -53,6 +58,8 @@ btn.onclick=function(){if(surfing){set(false);stop();}else start();};
 // Somebody is searching: do not jump to the next cam under their fingers, and carry on when the search is closed.
 document.addEventListener('wtc:searching',function(e){if(!surfing)return;if(e.detail){clearTimeout(timer);fill.style.transition='none';fill.style.width='0%';}else start();});
 if(get())start();
+// After Back the browser may show this page just as it was left, under the noise. Take that away, and let Auto surf begin again or stay off.
+addEventListener('pageshow',function(e){if(!e.persisted)return;sc.style.display=chEl.style.display='none';if(get())start();else stop();});
 
 // Favourites (localStorage), fullscreen, share
 function favs(){try{var a=JSON.parse(localStorage.getItem('wtc_favs')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
