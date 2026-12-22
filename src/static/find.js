@@ -85,7 +85,7 @@
   // apart = take the names of places apart into single words (used when nothing has the whole name).
   function askedFor(question, apart) {
     const words = plain(question).split(' ').filter(Boolean).slice(0, 12), things = [];
-    const known = s => SAME.has(s) || (!apart && ((readyTowns() && T.names.has(spelt(s, LONG))) || (readyPages() && P.names.has(s))));
+    const known = s => SAME.has(s) || (C && C.things.has(s)) || (!apart && ((readyTowns() && T.names.has(spelt(s, LONG))) || (readyPages() && P.names.has(s))));
     for (let i = 0; i < words.length;) {
       let n = Math.min(PHRASE, words.length - i);
       while (n > 1 && !known(words.slice(i, i + n).join(' '))) n--;
@@ -155,8 +155,10 @@
       from: A, withPages: !!window.WTC_PLACES, rows: A.cams, names,
       places: A.pls.map(pad), countries: A.cos.map(pad), kinds: A.cats.map(k => (land(k) ? ' trains ' : pad(k[1]))).concat(' planes '), kindWords: A.cats.map(k => (land(k) ? ' train railway ' : kindWords[k[0]] || ' ')).concat(' airport plane '),
       kindOf: A.cams.map((r, i) => (r[3] === both && FLIES.test(names[i]) ? A.cats.length : r[3])),
-      looked: new Map(), vocabulary: null,
+      looked: new Map(), vocabulary: null, things: new Map(),
     };
+    // What is to be seen on a cam although its name does not say so, from the sentence on its page: "palm trees", "clock tower" (src/see-words.js).
+    (A.sees || []).forEach(s => { let at = 0; const rows = s[1].map(d => at += d); s[0].split('|').forEach(w => C.things.set(w, rows)); });
     regions();
     return C;
   }
@@ -235,6 +237,9 @@
       const r = C.rows[i], a = fit(C.names[i], t), p = Math.max(area && area[i] ? 3 : r[11] >= 0 ? place[r[11]] : 0, r[2] >= 0 ? country[r[2]] : 0), d = r[3] >= 0 ? kind[C.kindOf[i]] : 0;
       out.fits[i] = Math.max(a, p, d); out.points[i] = Math.min(most, Math.max(PTS.name[a], PTS.place[p], PTS.kind[d]));
     }
+    // The sentence about it says that this can be seen there: as good as a whole word, but after the cams that have it in their name.
+    const seen = !t.name && C.things.get(t.word);
+    if (seen) seen.forEach(i => { out.fits[i] = 3; if (out.points[i] < 7) out.points[i] = 7; });
     if (C.looked.size > 40) C.looked.clear();
     C.looked.set(t.word, out);
     return out;

@@ -929,7 +929,7 @@ fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam: live camer
 <div class="hero-text">
 <h1>Could someone be <em>watching</em> right now?</h1>
 <p>One button. A random live camera from somewhere in the world<span class="roomy">: a beach in Portugal, a train platform in Tokyo, an eagle's nest. You never know what you'll get</span>.</p>
-<form class="findbig" action="/browse" role="search"><input data-find name="q" type="search" placeholder="Search a place or a kind of cam" aria-label="Search for a live cam" autocomplete="off"><button class="btn" type="submit">Search</button></form>
+<form class="findbig" action="/browse" role="search"><input data-find name="q" type="search" placeholder="A place, or what you want to see" aria-label="Search for a live cam" autocomplete="off"><button class="btn" type="submit">Search</button></form>
 <div class="actions">
 <a class="btn big" href="/random.html"><span class="dice">🎲</span> Surprise me</a>
 <button class="btn big ghost" id="surfstart">Auto surf</button>
@@ -3082,7 +3082,9 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   // sts: Browse reads the state out of the place ("Malibu, California, USA"). Here are the few rows where that is not the state whose page has the cam ("Central Florida, USA").
   const rowOf = new Map(ORDER.map((c, i) => [c, i])), stateSaid = c => (/([^,]+), USA$/.exec(c.place || '') || ['', ''])[1].trim(), sts = {};
   ORDER.forEach((c, i) => { const own = c.state || '', said = stateSaid(c); if (own !== said && (hubStateSet.has(own) || hubStateSet.has(said))) sts[i] = own; });
-  fs.writeFileSync(path.join(DIST, 'all.js'), 'window.WTC_ALL=' + JSON.stringify({ cats, cos, pls, tzs: TZS, rgs: hubRegions.map(r => [r.slug, r.name, regionCams[r.slug].map(c => rowOf.get(c)).filter(i => i != null).sort((a, b) => a - b), ...(r.at === 'in ' + r.name ? [] : [r.at])]), sts, fw: Object.fromEntries(cams.filter(isFW).map(c => [c.id, (c.source.match(/\/webcam\/([^/]+)/) || [])[1]])), cams: ORDER.map(c => {
+  // sees: what is to be seen on a cam, as our sentence about it says (src/see-words.js): [its words, the rows of the cams, each as the distance to the one before].
+  const saidOf = ORDER.map(c => c.why ? ' ' + plainName(c.why).replace(/[^a-z0-9]+/g, ' ').trim() + ' ' : ''), sees = require('./src/see-words.js').map(words => { let last = 0; const rows = []; saidOf.forEach((t, i) => { if (t && words.some(w => t.includes(' ' + w.replace('-', '') + ' '))) { rows.push(i - last); last = i; } }); return [words.filter(w => w[0] !== '-').join('|'), rows]; }).filter(x => x[1].length);
+  fs.writeFileSync(path.join(DIST, 'all.js'), 'window.WTC_ALL=' + JSON.stringify({ cats, cos, pls, tzs: TZS, sees, rgs: hubRegions.map(r => [r.slug, r.name, regionCams[r.slug].map(c => rowOf.get(c)).filter(i => i != null).sort((a, b) => a - b), ...(r.at === 'in ' + r.name ? [] : [r.at])]), sts, fw: Object.fromEntries(cams.filter(isFW).map(c => [c.id, (c.source.match(/\/webcam\/([^/]+)/) || [])[1]])), cams: ORDER.map(c => {
     const known = c.loc === 'exact' ? 1 : c.loc === 'city' ? 2 : 0;
     return [c.id, seoName(c), at(ci[c.countryLabel]), at(ki[c.category]), isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), known ? rnd(c.mla, known === 1 ? 3 : 2) : null, known ? rnd(c.mln, known === 1 ? 3 : 2) : null, known,
       c.tz ? tzIdx[c.tz] : -1, (awake(c) ? 0 : 1) + (fresh.has(c.id) ? 2 : 0) + (realFrame(c) ? 4 : 0) + (ownDay(c) && awake(c) ? 8 : 0) + (c.category !== 'surf' && isKind(c, 'surf') ? 16 : 0), at(pi[c.place])];
