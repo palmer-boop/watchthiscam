@@ -17,6 +17,9 @@ div.card > a { display: block; color: inherit; text-decoration: none; }
 .card .thumb .pill.byday { left: auto; right: 8px; background: rgba(255, 246, 214, .94); color: #4a3500; font-weight: 600; }
 .card .thumb .pill.out { left: auto; right: 8px; top: auto; bottom: 8px; background: rgba(24, 33, 47, .82); color: #fff; font-weight: 600; }
 .card .thumb .pill.out, .br-grid .card .thumb .pill.out, .br-grid .card .thumb .pill.byday { white-space: nowrap; font-size: 14px; }
+/* Favourites: the top right corner of a card belongs to the heart */
+.fv .card .thumb .pill.byday { top: auto; bottom: 8px; }
+.fv-heart { z-index: 3; }
 @media (max-width: 600px) { .br-grid .card .thumb .pill.out, .br-grid .card .thumb .pill.byday { font-size: 13px; padding: 2px 8px; right: 6px; } .br-grid .card .thumb .pill.out { bottom: 6px; } .br-grid .card .thumb .pill.byday { top: auto; bottom: 6px; left: auto; } }
 
 /* Home */
@@ -88,7 +91,21 @@ div.card > a { display: block; color: inherit; text-decoration: none; }
 .mini em { font-size: 16px; }
 .faq summary, .faq p { font-size: 18px; line-height: 1.6; }
 .angles, .kbd-hint { font-size: 16px; }
-p.kbd-hint { margin: 10px 0 0; }
+p.kbd-hint { margin: 18px 0 0; }
+/* On a laptop the name and the place stand right above the picture, and in a low window everything moves together, so that buttons, name and the whole picture fit without scrolling.
+   Only when the window is lower still does the picture give way a little; the box on the right takes the room. */
+.cam .controls-top { margin: 0 0 16px; }   /* level with the box on the right */
+.cam > div:first-child > h1 { margin: 0 0 2px; }
+.cam > div:first-child > .where { margin: 0 0 12px; }
+.cam > div:first-child > .about { margin: 14px 0 0; }
+@media (min-width: 721px) and (max-height: 820px) {
+  .cam { padding-top: 13px; }
+  .cam .controls-top { margin: 0 0 9px; }
+  .cam > div:first-child > h1 { font-size: 27px; }
+  .cam > div:first-child > .where { margin-bottom: 9px; }
+  .cam-actions { margin-top: 10px; }
+}
+@media (min-width: 1000px) and (max-height: 820px) { .cam { grid-template-columns: minmax(0, min(100% - 344px, max(700px, (100vh - 226px) * 16 / 9))) minmax(320px, 1fr); } }
 .camrow { margin: 34px 0 0; }
 .camrow h2 { font-size: 22px; letter-spacing: -.01em; margin: 0 0 12px; }
 .camrow .grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -118,7 +135,7 @@ p.kbd-hint { margin: 10px 0 0; }
   .cam > div:first-child > h1 { order: 2; margin: 14px 0 4px; font-size: 26px; }
   .cam > div:first-child > .where { order: 3; }
   .cam > div:first-child > .controls-top { order: 4; margin: 4px 0 10px; }
-  .cam > div:first-child > .cam-actions { order: 5; }
+  .cam > div:first-child > .cam-actions, .cam > div:first-child > .turnhint { order: 5; }
   .cam > div:first-child > .embedbox { order: 6; }
   .cam > div:first-child > .angles { order: 7; }
   .cam > div:first-child > .about { order: 8; margin: 16px 0 0; }
@@ -172,7 +189,9 @@ p.kbd-hint { margin: 10px 0 0; }
 .nowstrip b { font-size: 20px; }
 .nowstrip i { font-size: 16px; }
 .iconbtn, .iconbtn.sm { font-size: 16px; min-height: 44px; }
-.kbd-hint kbd { font-size: 15px; }
+.kbd-hint kbd { font-size: 16px; }
+.guidelink, .surf-speed, .surf-speed button, .embedbox p, .embedbox textarea { font-size: 16px; }
+.surf-speed button { min-height: 44px; padding: 0 11px; }
 .nowstripe b, .nowstripe em, .nowstripe span { font-size: 16px; }
 .tripbox, .tripbox a, .tripbox p { font-size: 16px; }
 .guidecard b { font-size: 18px; }
@@ -206,3 +225,55 @@ p.kbd-hint { margin: 10px 0 0; }
 figure.byday { margin: 14px 0 4px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
 figure.byday img { width: 400px; max-width: 100%; height: auto; border-radius: 12px; display: block; }
 figure.byday figcaption { flex: 1 1 240px; font-size: 18px; line-height: 1.5; color: var(--muted); }
+
+/* The lists on the Right now pages, and the small lines in guides, news and the surf page */
+.note, .dateline, .factlist .src, .card .meta .cond, .kpdays span, .pick .pwhere { font-size: 16px; line-height: 1.5; }
+.kpdays span { text-transform: none; letter-spacing: 0; }
+.kpdays i { font-style: normal; }
+.pick .pwhen { font-size: 18px; line-height: 1.45; font-weight: 600; }
+.rankrow { grid-template-columns: 30px 128px minmax(0, 1fr) auto; gap: 14px; }
+.rankrow img { width: 128px; }
+.rankrow .nm b { font-size: 18px; }
+.rankrow .nm i, .rankrow .val small { font-size: 16px; line-height: 1.45; }
+.rankrow .val.by { font-size: 16px; font-weight: 600; }
+.rankhead { font-size: 22px; letter-spacing: -.01em; margin: 30px 0 8px; }
+.rank > .rankhead:first-child { margin-top: 18px; }
+.rankset { border-bottom: 1px solid var(--line); }
+.rankset .rankrow { border-bottom: 0; }
+.rankmore { margin: -4px 0 0; padding: 0 0 9px 186px; font-size: 16px; line-height: 1.45; color: var(--muted); }
+.rankmore a { display: inline-block; padding: 4px 0; margin-right: 14px; }
+.coasts .chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; font-size: 16px; font-weight: 600; color: #3c4657; }
+.coasts .chip .n { font-weight: 500; color: var(--muted); margin-left: 7px; }
+@media (max-width: 560px) {
+  .rankrow { grid-template-columns: 20px 92px minmax(0, 1fr) auto; gap: 10px; }
+  .rankrow img { width: 92px; }
+  .rankrow .nm b { font-size: 17px; }
+  /* long words on the right (snow, sunsets): on a phone they go under the name */
+  [data-live="snow"] .rankrow, [data-live="sunset"] .rankrow, [data-live="sunrise"] .rankrow { grid-template-columns: 20px 92px minmax(0, 1fr); row-gap: 2px; align-items: start; }
+  [data-live="snow"] .rankrow .val, [data-live="sunset"] .rankrow .val, [data-live="sunrise"] .rankrow .val { grid-column: 3; text-align: left; white-space: normal; font-size: 17px; }
+  [data-live="snow"] .rankrow .val small, [data-live="sunset"] .rankrow .val small, [data-live="sunrise"] .rankrow .val small { display: inline-block; margin: 0; }
+  .kpdays { grid-template-columns: 1fr 1fr; }
+  .kpdays div:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .kpdays div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .rankrow.nolink { grid-template-columns: minmax(0, 1fr) auto; }
+  .rankrow.nolink .rk { display: none; }
+  .rankmore { padding-left: 132px; }
+  .factlist .src { white-space: normal; }
+}
+
+/* The menu pages (Right now, Guides, Happening now): a picture for every page */
+.menugrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 18px; margin: 0 0 34px; }
+.menucard { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; color: var(--ink); }
+.menucard:hover { border-color: #c4d0e0; text-decoration: none; }
+.menucard img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e8edf4; }
+.menucard b { display: block; padding: 13px 16px 0; font-size: 20px; line-height: 1.3; letter-spacing: -.01em; }
+.menucard span { display: block; padding: 5px 16px 16px; font-size: 17px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 900px) { .menugrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) {
+  /* on a phone a list: the picture on the left, the words beside it */
+  .menugrid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .menucard { display: grid; grid-template-columns: 128px minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .menucard img { grid-row: 1 / 3; height: 100%; min-height: 96px; aspect-ratio: auto; }
+  .menucard b { grid-column: 2; padding: 11px 12px 0; font-size: 18px; }
+  .menucard span { grid-column: 2; padding: 3px 12px 12px; font-size: 16px; }
+}
