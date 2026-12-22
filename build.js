@@ -86,8 +86,11 @@ for (const c of cams) { const m = c.type === 'image' && (c.imageUrl || '').match
   Object.assign(c, { net: 'foto-webcam', thumbUrl: `https://www.foto-webcam.eu/webcam/${m[1]}/current/400.jpg`, playerUrl: `https://www.foto-webcam.eu/webcam/${m[1]}/?frame=1`, source: `https://www.foto-webcam.eu/webcam/${m[1]}/` }); }
 const isFW = c => c.net === 'foto-webcam' && !!c.playerUrl;
 // The picture on a card: the small one when the operator publishes one.
-const thumb = c => c.type === 'image' ? c.thumbUrl || c.imageUrl : isPlayer(c) ? (c.thumbUrl || '/live.svg') : `https://i.ytimg.com/vi/${c.videoId}/mqdefault.jpg`;
-const bigThumb = c => isYT(c) ? `https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg` : c.type === 'image' ? c.imageUrl : thumb(c);
+// foto-webcam.eu lets its pictures be shown where a click on the picture opens its own page. Only card() below does that, so lists made any
+// other way (search, map, share pictures, small lists) get a drawing instead of their picture.
+const thumb = c => isFW(c) ? '/mountain.svg' : realThumb(c);
+const realThumb = c => c.type === 'image' ? c.thumbUrl || c.imageUrl : isPlayer(c) ? (c.thumbUrl || '/live.svg') : `https://i.ytimg.com/vi/${c.videoId}/mqdefault.jpg`;
+const bigThumb = c => isFW(c) ? DEFAULT_OG : isYT(c) ? `https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg` : c.type === 'image' ? c.imageUrl : thumb(c);
 // Windy webcams expose an embeddable player (timelapse + near-live) keyed by the webcam id in the source URL.
 const windyId = c => { const m = (c.source || '').match(/windy\.com\/webcams\/(\d+)/); return m ? m[1] : null; };
 // Licence credit lines that open-data camera publishers ask for (shown on the cam page under the source credit).
@@ -170,10 +173,10 @@ function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s
 // research/enrich-geo.js output: exact coords + IANA time zone (+ US state) for direct-feed cams.
 const GEOX = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'geo.json'))); } catch (e) { return {}; } })();
 for (const c of cams) { const g = c.imageUrl && GEOX[c.imageUrl]; if (g) { if (c.lat == null || c.lon == null) { c.lat = g.lat; c.lon = g.lon; } c.tz = g.tz; if (g.st) c.state = g.st; } }
-// research/places.json: where a cam is when its operator gives no position, looked up from its name: [latitude, longitude, town, time zone].
+// research/places.json: where a cam is when its operator gives no position, looked up from its name: [latitude, longitude, town, time zone, US state].
 // It is the town or the named beach or square, not the camera itself, so these pins count as "town level" everywhere.
 const PLACED = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'places.json'))); } catch (e) { return {}; } })();
-for (const c of cams) { const p = PLACED[c.id]; if (p && c.lat == null) { c.lat = p[0]; c.lon = p[1]; c.byName = true; if (!c.area) c.area = p[2]; if (!c.tz && p[3]) c.tz = p[3]; } }
+for (const c of cams) { const p = PLACED[c.id]; if (p && c.lat == null) { c.lat = p[0]; c.lon = p[1]; c.byName = true; if (!c.area) c.area = p[2]; if (!c.tz && p[3]) c.tz = p[3]; if (!c.state && p[4] && c.country === 'US') c.state = p[4]; } }
 const townOf = c => (c.city && c.city.name) || c.area || c.countryLabel || '';
 // Curated city hubs — the biggest webcam-search queries. [display, country, match terms, lat, lon, time zone, US state]
 const CITIES = [
@@ -367,6 +370,34 @@ const healed = v => { for (let n = 0; HEAL[v] && n < 8; n++) v = HEAL[v]; return
 // Hand-picked members of a themed page, by YouTube video id (research/theme-picks.json): the name alone does not say "this is indoors".
 { let TP = {}; try { TP = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'theme-picks.json'))); } catch (e) {}
   for (const t of THEMES) { const ids = new Set((Array.isArray(TP[t.slug]) ? TP[t.slug] : []).map(healed)); if (ids.size) for (const c of cams) if (c.videoId && ids.has(c.videoId) && !c.themes.includes(t.slug)) c.themes.push(t.slug); } }
+// Live viewer counts (YouTube only).
+const watchers = c => { const m = (c.watching || '').match(/([\d,]+)\s*watching/i); return m ? parseInt(m[1].replace(/,/g, ''), 10) || 0 : 0; };
+// ORDER is "best first, well mixed": awake cams, live video, a card that shows the real view, scenic kinds, and never the same operator,
+// country or kind several times in a row. Pages that want "good to watch now" take the ones in daylight, in this order.
+const THUMBKIND = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'thumbkind.json'))); } catch (e) { return {}; } })();
+// How good a cam's picture looks, 1 to 5, judged by eye (research/looks.json, 22 Dec 2026). Not judged yet = no opinion.
+const LOOKS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'looks.json'))); } catch (e) { return {}; } })();
+const realFrame = c => c.type === 'image' || (isPlayer(c) ? !!c.thumbUrl : THUMBKIND[c.videoId] === 1);
+const SCENIC = { beach: 3, harbour: 3, city: 3, mountain: 3, volcano: 3, wildlife: 3, landmark: 3, nature: 3, surf: 3, ski: 2.5, transport: 1.5, space: 1, bar: 1, weather: 0.5, other: 0.5, traffic: -1 };
+const ORDER = (() => {
+  const score = c => (awake(c) ? 0 : -50) + (isPhoto(c) ? 0 : 1.5) + (realFrame(c) ? 1.5 : 0) + (SCENIC[c.category] || 0) - (c.tour ? 3 : 0) + (LOOKS[c.id] ? (LOOKS[c.id] - 3) * 2 : 0) + (c.loc === 'exact' ? 0.6 : c.loc === 'city' ? 0.3 : 0)
+    + Math.min(1.5, Math.log10(1 + watchers(c)) / 2) + ((c.themes || []).includes('churches') || (c.themes || []).includes('indoors') ? -2 : 0) + (hash(c.id) % 100) / 125;
+  const left = cams.map(c => [score(c), c]).sort((a, b) => b[0] - a[0]), out = [], chans = [], cos = [], cats = [];
+  while (left.length) {
+    let bi = 0, bs = -1e9;
+    for (let i = 0; i < Math.min(left.length, 260); i++) {
+      const [s, c] = left[i]; if (s < bs) break;                       // sorted, so nothing further down can win
+      const v = s - (chans.includes(c.channel) ? 2.5 : 0) - (cos.includes(c.country) ? 1.2 : 0) - (cats.includes(c.category) ? 0.8 : 0);
+      if (v > bs) { bs = v; bi = i; }
+    }
+    const c = left.splice(bi, 1)[0][1]; out.push(c);
+    chans.push(c.channel); if (chans.length > 12) chans.shift(); cos.push(c.country); if (cos.length > 5) cos.shift(); cats.push(c.category); if (cats.length > 2) cats.shift();
+  }
+  return out;
+})();
+// A list with the best cams first (the same order everywhere). Picks made by name still look through `cams` itself.
+const RANK = {}; ORDER.forEach((c, i) => RANK[c.id] = i);
+const bestFirst = l => l.slice().sort((a, b) => RANK[a.id] - RANK[b.id]);
 for (const c of cams) if (!awake(c)) c.blurb = `This camera${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''} ${OWN_PAGE[c.id] ? 'cannot be played here at the moment, but you can watch it on YouTube' : RESTING[c.id].yt ? 'can only be watched on YouTube at the moment' : 'is having a rest: it had stopped when we last checked'}. We keep its page in case it comes back.`;
 for (const c of cams) if (awake(c) && c.themes.includes('churches') && isYT(c)) c.blurb = `A live view of a place of worship${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''}. A service, a wedding or a funeral may be on camera, so please be respectful.`;
 // Road pages: four or more cameras on the same highway (drivers search for "US-395 webcams"). Built like a themed page,
@@ -417,7 +448,7 @@ function camJsonLd(c) {
         contentUrl: `https://www.youtube.com/watch?v=${c.videoId}`, url,
         ...(awake(c) ? { publication: { '@type': 'BroadcastEvent', isLiveBroadcast: true, startDate: BUILD_DATE } } : {}),
       }
-    : {
+    : isFW(c) ? null : {
         '@context': 'https://schema.org', '@type': 'ImageObject',
         name: `${c.name} — live cam`, description: c.blurb,
         contentUrl: c.imageUrl, thumbnailUrl: c.imageUrl, url,
@@ -515,6 +546,8 @@ for (const d of BULK) fs.mkdirSync(path.join(DIST, d), { recursive: true });
 fs.writeFileSync(path.join(DIST, 'styles.css'), [path.join(ROOT, 'src', 'styles.css'), ...fs.readdirSync(path.join(ROOT, 'src', 'css')).filter(f => f.endsWith('.css')).sort().map(f => path.join(ROOT, 'src', 'css', f))].map(f => fs.readFileSync(f, 'utf8')).join('\n'));
 // Favicons as real files (Google ignores data: URIs and wants 48px multiples); rendered from the SVGs and committed in src/static.
 fs.cpSync(path.join(ROOT, 'src', 'static'), DIST, { recursive: true });
+// Card picture for a mountain cam whose own picture may only be shown on its maker's terms (see thumb()).
+fs.writeFileSync(path.join(DIST, 'mountain.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="640" height="360" fill="#dfeaf6"/><circle cx="500" cy="92" r="34" fill="#f7dc94"/><path d="M0 250 90 170 170 226 268 118 360 214 452 146 560 232 640 178V360H0z" fill="#b4c8df"/><path d="M268 118 302 154 284 160 268 148 250 162 232 157z" fill="#fff"/><path d="M452 146 482 170 466 176 452 168 438 178 422 168z" fill="#fff"/><path d="M0 306 120 226 214 290 330 202 452 300 548 246 640 300V360H0z" fill="#7f9cbf"/><path d="M330 202 372 236 350 244 330 230 308 246 286 236z" fill="#fff"/><path d="M0 336 160 300 330 334 480 306 640 338V360H0z" fill="#4f7093"/></svg>`);
 // Card picture for a live-video cam we have no thumbnail of.
 fs.writeFileSync(path.join(DIST, 'live.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="640" height="360" fill="#e8edf4"/><circle cx="320" cy="165" r="44" fill="none" stroke="#34446a" stroke-width="5"/><path d="M306 142v46l40-23z" fill="#5aa2ff"/><text x="320" y="250" font-family="Arial" font-size="20" fill="#5d6879" text-anchor="middle">Live video</text></svg>`);
 // Shown when an external feed is down (these are 180+ live cams; some drop out).
@@ -586,14 +619,15 @@ el.addEventListener('click',function(){el.play().catch(function(){});});
 })();</script></body></html>`);
 // The Wall: enough per-cam info to embed many at once.
 fs.writeFileSync(path.join(DIST, 'wall.js'), 'window.WALL=' + JSON.stringify(cams.filter(c => awake(c) && !isFW(c) && !c.strip).map(c => ({
-  id: c.id, n: c.name, co: c.countryLabel, type: c.type, ...(c.mla != null ? { g: [Math.round(c.mla), Math.round(c.mln)] } : {}),
+  id: c.id, n: c.name, co: c.countryLabel, type: c.type, ...(RANK[c.id] < 900 && SCENIC[c.category] >= 2.5 ? { b: 1 } : {}), ...(c.mla != null ? { g: [Math.round(c.mla), Math.round(c.mln)] } : {}),
   src: c.type === 'image' ? c.imageUrl : isPlayer(c) ? c.embedUrl : `https://www.youtube-nocookie.com/embed/${c.videoId}?autoplay=1&mute=1&playsinline=1&controls=0&rel=0`,
 }))) + ';');
 
 const livePill = c => RESTING[c.id] ? `<span class="pill snap">RESTING</span>` : c.type === 'image' && !c.isMjpeg
   ? `<span class="pill snap"><span class="dot"></span>PHOTO</span>`
   : `<span class="pill"><span class="dot"></span>LIVE</span>`;
-const card = c => `<a class="card" href="/cam/${c.id}.html">
+const card = c => isFW(c) ? `<div class="card"><a class="thumb" href="${esc(c.source)}" target="_blank" rel="noopener" title="Opens this camera on foto-webcam.eu">${livePill(c)}<span class="pill out">foto-webcam.eu ↗</span><img loading="lazy" ${HIDECARD} src="${esc(realThumb(c))}" alt="${esc(c.name)}"></a>
+<a class="meta" href="/cam/${c.id}.html"><b>${flag(c.country) ? flag(c.country) + ' ' : ''}${esc(c.name)}</b><span>${esc([c.countryLabel, c.catLabel].filter(Boolean).join(' · '))}</span></a></div>` : `<a class="card" href="/cam/${c.id}.html">
 <div class="thumb">${livePill(c)}<img loading="lazy" ${HIDECARD} src="${thumb(c)}" alt="${esc(c.name)}"></div>
 <div class="meta"><b>${flag(c.country) ? flag(c.country) + ' ' : ''}${esc(c.name)}</b><span>${esc([c.countryLabel, c.catLabel].filter(Boolean).join(' · '))}</span></div></a>`;
 
@@ -601,21 +635,22 @@ const card = c => `<a class="card" href="/cam/${c.id}.html">
 // A varied featured reel for the rotating hero: one strong cam per category, spread around the world.
 const featuredSet = [];
 const seenCat = new Set(), seenCo = new Set();
-for (const c of cams) {
-  if (seenCat.has(c.category)) continue;
+const showable = c => awake(c) && !isFW(c) && !c.strip && !c.tour;
+for (const c of ORDER) {
+  if (seenCat.has(c.category) || !showable(c)) continue;
   featuredSet.push(c); seenCat.add(c.category); seenCo.add(c.country);
   if (featuredSet.length >= 14) break;
 }
-while (featuredSet.length < 14 && featuredSet.length < cams.length) {
-  const c = cams[Math.floor(Math.random() * cams.length)];
-  if (!featuredSet.includes(c)) featuredSet.push(c);
-}
 const featured = featuredSet[0];
-const strip = cams.slice(0, 8).map(card).join('\n');
+const strip = ORDER.filter(showable).slice(0, 8).map(card).join('\n');
 const CAT_ICON = { city: '🏙️', beach: '🏖️', surf: '🌊', harbour: '⚓', transport: '✈️', traffic: '🚦',
   wildlife: '🦉', nature: '🌲', mountain: '⛰️', ski: '🏔️', volcano: '🌋', weather: '🌤️', landmark: '🗼', bar: '🍸', space: '🛰️', other: '📷' };
-const catTiles = Object.keys(CATS).filter(k => cams.some(c => c.category === k))
-  .map(k => `<a class="tile" href="/browse.html#${k}"><b>${CAT_ICON[k] || ''} ${CATS[k]}</b><span>${cams.filter(c => c.category === k).length}</span></a>`).join('');
+// The kinds people come for get a picture (the page swaps in one that is in daylight right now); the rest are plain tiles.
+const KIND_PICS = ['beach', 'city', 'mountain', 'wildlife', 'harbour', 'volcano', 'landmark', 'nature', 'ski', 'surf', 'transport', 'bar'].filter(k => cams.some(c => c.category === k));
+const KIND_USED = new Set(ORDER.filter(showable).slice(0, 8));
+const kindPics = KIND_PICS.map(k => { const c = ORDER.find(c => c.category === k && showable(c) && realFrame(c) && !KIND_USED.has(c)) || ORDER.find(c => c.category === k && showable(c)); return `<a class="kindpic" href="/kind/${k}.html" data-kind="${esc(CATS[k])}"><img loading="lazy" ${ONERR} src="${c ? thumb(c) : '/ph.svg'}" alt=""><b>${CATS[k]}</b><span>${cams.filter(c => c.category === k).length.toLocaleString('en')} cams</span></a>`; }).join('');
+const catTiles = Object.keys(CATS).filter(k => !KIND_PICS.includes(k) && cams.some(c => c.category === k))
+  .map(k => `<a class="tile" href="/kind/${k}.html"><b>${CAT_ICON[k] || ''} ${CATS[k]}</b><span>${cams.filter(c => c.category === k).length}</span></a>`).join('');
 // ---- Hub (landing page) helpers: one page per country and per category (SEO) ----
 const nByCountry = {}, nByCat = {};
 cams.forEach(c => { nByCountry[c.country] = (nByCountry[c.country] || 0) + 1; nByCat[c.category] = (nByCat[c.category] || 0) + 1; });
@@ -625,10 +660,10 @@ const hubCountries = Object.keys(countryName).sort((a, b) => countryName[a].loca
 const countrySlug = {}; hubCountries.forEach(co => countrySlug[co] = slugify(countryName[co]));
 const hubCats = Object.keys(CATS).filter(k => cams.some(c => c.category === k));
 const topCountries = hubCountries.slice().sort((a, b) => nByCountry[b] - nByCountry[a]).slice(0, 18);
-const placeTiles = topCountries.map(co => `<a class="tile" href="/place/${countrySlug[co]}.html"><b>${esc(countryName[co])}</b><span>${nByCountry[co]}</span></a>`).join('');
+const placeTiles = topCountries.map(co => `<a class="tile" href="/place/${countrySlug[co]}.html"><b>${esc(countryName[co])}</b><span>${nByCountry[co].toLocaleString('en')}</span></a>`).join('');
 const cityCams = {}; cams.forEach(c => { const d = c.city; if (d) (cityCams[d.slug] = cityCams[d.slug] || []).push(c); });
 const hubCities = cityDefs.filter(d => (cityCams[d.slug] || []).length >= 2);
-const topCities = hubCities.slice().sort((a, b) => cityCams[b.slug].length - cityCams[a.slug].length).slice(0, 18);
+const topCities = hubCities.slice().sort((a, b) => cityCams[b.slug].length - cityCams[a.slug].length).slice(0, 20);
 const cityTiles = topCities.map(d => `<a class="tile" href="/city/${d.slug}.html"><b>${esc(d.name)}</b><span>${cityCams[d.slug].length}</span></a>`).join('');
 const hubCitySet = new Set(hubCities);
 // US state hubs + theme hubs (a page only exists once there is enough on it).
@@ -639,7 +674,7 @@ const themeCams = {}; THEMES.forEach(t => themeCams[t.slug] = cams.filter(c => c
 const hubThemes = THEMES.filter(t => themeCams[t.slug].length >= 4);
 const hubThemeSet = new Set(hubThemes.map(t => t.slug));
 const themeBySlug = {}; THEMES.forEach(t => themeBySlug[t.slug] = t);
-const themeTiles = hubThemes.map(t => `<a class="tile" href="/theme/${t.slug}.html"><b>${t.icon} ${esc(t.name)}</b><span>${themeCams[t.slug].length}</span></a>`).join('');
+const themeTiles = hubThemes.filter(t => !ROAD_COPY[t.slug]).sort((a, b) => themeCams[b.slug].length - themeCams[a.slug].length).slice(0, 20).map(t => `<a class="tile" href="/theme/${t.slug}.html"><b>${esc(t.name)}</b><span>${themeCams[t.slug].length.toLocaleString('en')}</span></a>`).join('');
 // "Plan a trip" links. Booking landing pages are checked ones only (research/booking-pages.json); GetYourGuide search links never go stale.
 const AFF = { on: true, booking: '2321831', gyg: 'KWHAG0B' };
 const BOOKING_PAGES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'booking-pages.json'))); } catch (e) { return {}; } })();
@@ -669,17 +704,15 @@ const tripKeys = c => [c.city && 'city:' + c.city.slug, c.state && 'state:' + sl
 const tripName = c => (c.city && c.city.name) || c.state || c.countryLabel || '';
 // Thrills: the dramatic ones.
 const THRILL = /volcano|nazar|aurora|fuji|matterhorn|jungfrau|times square|vegas|bourbon|nightlife|night|safari|africa|lion|storm|hurricane|falls|piccadilly|rocket|shibuya|big ?wave|pipeline|banzai/i;
-const thrills = cams.filter(c => ['volcano', 'surf', 'bar'].includes(c.category) || THRILL.test(c.name + ' ' + c.catLabel));
-// Live viewer counts (YouTube only) for "Busiest right now".
-const watchers = c => { const m = (c.watching || '').match(/([\d,]+)\s*watching/i); return m ? parseInt(m[1].replace(/,/g, ''), 10) || 0 : 0; };
-const busiest = cams.filter(c => watchers(c) > 0).sort((a, b) => watchers(b) - watchers(a)).slice(0, 8);
+const thrills = bestFirst(cams.filter(c => ['volcano', 'surf', 'bar'].includes(c.category) || THRILL.test(c.name + ' ' + c.catLabel)));
+
 fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam: live cameras from around the world',
   'Thousands of free live cameras from around the world: beaches, cities, harbours, mountains, wildlife and the downright odd. Search for a place, or hit the button for a random one.', null, '/', SITE_JSONLD) + header + `
-<main class="wrap">
+<main class="wrap home">
 <section class="hero">
-<div>
+<div class="hero-text">
 <h1>Could someone be <em>watching</em> right now?</h1>
-<p>One button. A random live camera from somewhere in the world. A beach in Portugal, a train platform in Tokyo, an eagle's nest, a bar in Key West. You never know what you'll get.</p>
+<p>One button. A random live camera from somewhere in the world<span class="roomy">: a beach in Portugal, a train platform in Tokyo, an eagle's nest. You never know what you'll get</span>.</p>
 <form class="findbig" action="/browse" role="search"><input data-find name="q" type="search" placeholder="Search a place or a kind of cam" aria-label="Search for a live cam" autocomplete="off"><button class="btn" type="submit">Search</button></form>
 <div class="actions">
 <a class="btn big" href="/random.html"><span class="dice">🎲</span> Surprise me</a>
@@ -689,24 +722,33 @@ fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam: live camer
 </div>
 <div class="stats"><div><b>${cams.filter(awake).length.toLocaleString('en')}</b> live cams</div><div><b>${new Set(cams.map(c=>c.countryLabel).filter(Boolean)).size}</b> countries</div><div><b>${Object.keys(CATS).filter(k=>cams.some(c=>c.category===k)).length}</b> kinds</div></div>
 </div>
+<div class="hero-side">
 <a class="player hero-player" href="/cam/${featured.id}.html" id="heroLink" title="${esc(featured.name)}">
 <span class="pill" id="heroPill"><span class="dot"></span>LIVE</span>
 <img id="heroImg" ${ONERR} src="${bigThumb(featured)}" alt="${esc(featured.name)}">
 <span class="hero-cap" id="heroCap"><b>${esc(featured.name)}</b></span>
 </a>
+<div class="film-row" id="filmrow">${featuredSet.filter(realFrame).slice(1, 5).map(c => `<a href="/cam/${c.id}.html" title="${esc(c.name)}"><img ${ONERR} src="${thumb(c)}" alt="${esc(c.name)}"></a>`).join('')}</div>
+</div>
 </section>
 <!--HAPPENING-->${NY_ON ? `<a class="nowstripe" id="nye" href="/wall#mode=newyear&amp;n=6&amp;zoom=60"><b>🎆 Follow midnight</b><span>New Year’s Eve live, city by city, from New Zealand to Hawaii</span><em>Watch →</em></a>
 <script>if(Date.now()>Date.UTC(2027,0,1,10,15))document.getElementById('nye').style.display='none';</script>
 ` : ''}${XMAS_ON ? `<a class="nowstripe" id="xmas" href="/guide/christmas-live-cams.html"><b>🎄 Christmas markets</b><span>Market squares, Santa’s village and the lights, live</span><em>Watch →</em></a>
 <script>(function(){var d=new Date();if(d.getMonth()===0&&d.getDate()>6)document.getElementById('xmas').style.display='none';})();</script>` : ''}
-<div class="section-head"><h2>Good to watch now <span class="muted-h">it is daytime there</span></h2><a href="/browse.html">Browse all ${cams.length.toLocaleString('en')} →</a></div>
+<div class="section-head"><h2>Good to watch now <span class="muted-h">it is daytime there</span></h2><a href="/browse.html">Browse all <span class="roomy">${cams.filter(awake).length.toLocaleString('en')} </span>→</a></div>
 <div class="grid" id="goodgrid">${strip}</div>
+<div class="section-head" id="recenthead" hidden><h2>Recently watched</h2></div>
+<div class="grid" id="recentgrid"></div>
 <a class="cotd" id="cotd" hidden href="#"></a>
-<div class="section-head" id="goldenhead" hidden><h2>Golden hour <span class="muted-h">sunrise and sunset, live right now</span></h2><a href="/live/sunset.html">Sunsets happening now →</a></div>
+<div class="section-head"><h2>What do you feel like watching?</h2></div>
+<div class="kindpics" id="kindpics">${kindPics}</div>
+<div class="tiles more">${catTiles}</div>
+<div class="section-head" id="goldenhead" hidden><h2>Golden hour <span class="muted-h">sunrise and sunset, live right now</span></h2><a href="/live/sunset.html">Sunsets <span class="roomy">happening now </span>→</a></div>
 <div class="grid" id="goldengrid"></div>
 <!--NEWROW-->
+<a class="wallad" href="/wall.html"><span class="wallad-pics" id="wallpics" aria-hidden="true">${ORDER.filter(c => showable(c) && realFrame(c)).slice(20, 26).map(c => `<img loading="lazy" ${ONERR} src="${thumb(c)}" alt="">`).join('')}</span><span class="wallad-text"><b>Put the world on your TV</b><span>A wall of live cams, from 1 to 24 at once. Choose beaches, animals, snow or your own favourites, and it runs by itself.</span><em class="btn">Open the wall</em></span></a>
 <section class="globe-sec" id="globesec">
-<div class="section-head"><h2>Spin the globe <span class="muted-h">every dot is a live cam</span></h2><a href="/map.html">Open the big map →</a></div>
+<div class="section-head"><h2>Spin the globe <span class="muted-h">every dot is a live cam</span></h2><a href="/map.html"><span class="roomy">Open the </span>big map →</a></div>
 <div class="globe-box" id="globebox">
 <div id="globe" role="img" aria-label="A spinning globe with a dot for the live cams on Watch This Cam"></div>
 <button class="btn globe-tap" id="globetap" hidden>👆 Spin it yourself</button>
@@ -718,22 +760,18 @@ fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam: live camer
 </section>
 <div class="section-head" id="nighthead" hidden><h2>Night owl <span class="muted-h">lit up in the dark right now</span></h2></div>
 <div class="grid" id="nightgrid"></div>
-<div class="section-head" id="recenthead" hidden><h2>Recently watched</h2></div>
-<div class="grid" id="recentgrid"></div>
 <div class="section-head"><h2>Thrills <span class="muted-h">the dramatic ones</span></h2><a href="/thrills.html">See all →</a></div>
-<div class="grid">${thrills.slice(0, 8).map(card).join('')}</div>
-<div class="section-head"><h2>Browse by kind</h2></div>
-<div class="tiles">${catTiles}</div>
-<div class="section-head"><h2>Browse by place</h2><a href="/place/${countrySlug[topCountries[0]]}.html">See all →</a></div>
+<div class="grid fewer">${thrills.slice(0, 8).map(card).join('')}</div>
+<div class="section-head"><h2>Browse by country</h2><a href="/map.html">All ${hubCountries.length} on the map →</a></div>
 <div class="tiles">${placeTiles}</div>
-<div class="section-head"><h2>Popular cities</h2><a href="/city/${topCities[0].slug}.html">See all →</a></div>
-<div class="tiles">${cityTiles}</div>
+<div class="section-head"><h2>Popular cities</h2></div>
+<div class="tiles five">${cityTiles}</div>
 ${themeTiles ? `<div class="section-head"><h2>Browse by theme</h2></div>
-<div class="tiles">${themeTiles}</div>` : ''}
+<div class="tiles five">${themeTiles}</div>` : ''}
 ${hubStates.length >= 4 ? `<div class="section-head"><h2>USA by state</h2></div>
-<div class="tiles">${hubStates.slice().sort((a, b) => stateCams[b].length - stateCams[a].length).slice(0, 18).map(st => `<a class="tile" href="/state/${slugify(st)}.html"><b>${esc(st)}</b><span>${stateCams[st].length}</span></a>`).join('')}</div>` : ''}
+<div class="tiles">${hubStates.slice().sort((a, b) => stateCams[b].length - stateCams[a].length).slice(0, 12).map(st => `<a class="tile" href="/state/${slugify(st)}.html"><b>${esc(st)}</b><span>${stateCams[st].length}</span></a>`).join('')}</div>` : ''}
 <div class="section-head"><h2>Right now</h2><a href="/live/">See all →</a></div>
-<div class="guidegrid">
+<div class="guidegrid three">
 <a class="guidecard" href="/live/sunset.html"><b>Watch a sunset right now</b><span>Live cams where the sun is going down</span></a>
 <a class="guidecard" href="/live/warmest.html"><b>The warmest cams in the world right now</b><span>Ranked by live temperature</span></a>
 <a class="guidecard" href="/live/coldest.html"><b>The coldest cams in the world right now</b><span>Ranked by live temperature</span></a>
@@ -952,6 +990,8 @@ function embedInner(c) {
 const embedCode = c => `<iframe src="${SITE_URL}/embed/${c.id}" style="width:100%;aspect-ratio:16/9.7;border:0" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)}"></iframe>
 <p style="font-size:13px"><a href="${SITE_URL}/cam/${c.id}">${esc(c.name)}</a> on <a href="${SITE_URL}/">Watch This Cam</a></p>`;
 fs.mkdirSync(path.join(DIST, 'embed'), { recursive: true });
+// What a site that embedded a cam sees once that cam is gone for good.
+put('embed/ended.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>This camera has stopped | Watch This Cam</title><meta name="robots" content="noindex,follow"><style>html,body{margin:0;height:100%;background:#fbfaf6;color:#18212f;font:18px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}body{display:flex;align-items:center;justify-content:center;text-align:center}div{padding:16px}a{color:#1f74e0}</style></head><body><div><b>This camera has stopped.</b><br><a href="${SITE_URL}/" target="_blank" rel="noopener">See thousands of others live on Watch This Cam</a></div></body></html>`);
 
 cams.forEach((c, i) => {
   if (SAMPLE && i % SAMPLE && !c.net) return;
@@ -1194,7 +1234,7 @@ ${NY_ON ? `<h2>Follow midnight on New Year’s Eve</h2>
 <p>On this page, tap the name under any cam to open it on its own page.</p>
 </section>
 </main>
-<script src="/wall.js"></script><script src="/wallsets.js?v=2"></script><script src="/wallscreen.js?v=5"></script>` + footer);
+<script src="/wall.js"></script><script src="/wallsets.js?v=2"></script><script src="/wallscreen.js?v=6"></script>` + footer);
 
 // ---- Location & category landing pages (SEO hubs) ----
 fs.mkdirSync(path.join(DIST, 'place'), { recursive: true });
@@ -1219,6 +1259,8 @@ ${themesNav ? `<div class="section-head"><h2>Live cams by theme</h2></div><nav c
 ${statesNav ? `<div class="section-head"><h2>Live cams by US state</h2></div><nav class="linkrow">${statesNav}</nav>` : ''}
 </section>`;
 const hubUrls = [];
+// The picture a shared list page shows: a YouTube still if the list has one, else the first picture we may show.
+const ogOf = l => { const c = l.find(c => awake(c) && isYT(c)) || l.find(c => awake(c) && !isFW(c)); return c ? bigThumb(c) : null; };
 const livecount = l => l.filter(c => awake(c) && !(c.type === 'image' && !c.isMjpeg)).length;
 // One description shape for every place page: long enough to say something, and true for 1 cam or 200.
 const hubDesc = (n, where, cats, local) => `Watch ${n} live ${n === 1 ? 'webcam' : 'webcams'} in ${where} right now${local ? ` (${local})` : ''}${cats.length ? `: ${cats.slice(0, 3).join(', ')}${cats.length >= 3 ? ' and more' : ''}` : ''}. Pick a camera and see what is happening there this very minute. Free to watch, no sign-up.`;
@@ -1244,7 +1286,7 @@ function guideBits(key, list) {
 }
 // Country pages
 for (const co of hubCountries) {
-  const list = cams.filter(c => c.country === co), name = countryName[co], p = `/place/${countrySlug[co]}.html`;
+  const list = bestFirst(cams.filter(c => c.country === co)), name = countryName[co], p = `/place/${countrySlug[co]}.html`;
   hubUrls.push(p);
   const byCat = {}; list.forEach(c => byCat[c.category] = (byCat[c.category] || 0) + 1);
   const topCats = Object.entries(byCat).filter(([k]) => k !== 'other').sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => CATS[k].toLowerCase());
@@ -1260,7 +1302,7 @@ for (const co of hubCountries) {
       { '@type': 'ListItem', position: 2, name: 'Browse', item: SITE_URL + '/browse' },
       { '@type': 'ListItem', position: 3, name }] },
   ].concat(gb.ld);
-  fs.writeFileSync(path.join(DIST, 'place', countrySlug[co] + '.html'), head(gb.title || title, gb.desc || desc, thumb(list[0]), p, ld) + header + `
+  fs.writeFileSync(path.join(DIST, 'place', countrySlug[co] + '.html'), head(gb.title || title, gb.desc || desc, ogOf(list), p, ld) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/browse.html">Browse</a> › ${esc(name)}</nav>
 <div class="hubhead"><h1>Live webcams in ${esc(name)}</h1>${LOCAL_HUB[co] ? `<p class="localname" lang="${LOCAL_HUB[co][0]}">${esc(LOCAL_HUB[co][1])}</p>` : ''}${gb.lede}<p>${esc(intro)}</p>
@@ -1286,7 +1328,7 @@ const coastSections = list => {
 
 // Category pages
 for (const k of hubCats) {
-  const surf = k === 'surf', list = cams.filter(c => c.category === k || (surf && SURF[c.id] && awake(c))), label = CAT_PAGE[k] || CATS[k], p = `/kind/${k}.html`;
+  const surf = k === 'surf', list = bestFirst(cams.filter(c => c.category === k || (surf && SURF[c.id] && awake(c)))), label = CAT_PAGE[k] || CATS[k], p = `/kind/${k}.html`;
   hubUrls.push(p);
   const countries = [...new Set(list.map(c => c.countryLabel).filter(Boolean))];
   const live = livecount(list), lc = label.toLowerCase();
@@ -1301,7 +1343,7 @@ for (const k of hubCats) {
       { '@type': 'ListItem', position: 2, name: 'Browse', item: SITE_URL + '/browse' },
       { '@type': 'ListItem', position: 3, name: label }] },
   ];
-  fs.writeFileSync(path.join(DIST, 'kind', k + '.html'), head(title, desc, thumb(list[0]), p, ld) + header + `
+  fs.writeFileSync(path.join(DIST, 'kind', k + '.html'), head(title, desc, ogOf(list), p, ld) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/browse.html">Browse</a> › ${esc(label)}</nav>
 <div class="hubhead"><h1>${surf ? 'Live surf cams, tides and surf report' : 'Live ' + esc(lc)}</h1><p>${esc(intro)}</p>${surf ? '<p>Pick your coast to see its cams side by side. Under each one: the next tide, and for the US, Ireland, the UK, Belgium and the Netherlands how big the waves are now and tomorrow.</p><p id="surftop"></p>' : ''}
@@ -1316,7 +1358,7 @@ ${hubFooter}
 // City pages (the biggest webcam-search queries)
 fs.mkdirSync(path.join(DIST, 'city'), { recursive: true });
 for (const d of hubCities) {
-  const list = cityCams[d.slug], name = d.name, p = `/city/${d.slug}.html`;
+  const list = bestFirst(cityCams[d.slug]), name = d.name, p = `/city/${d.slug}.html`;
   // a city that is also the whole country: same cams as the country page, so that page is the one search engines should keep
   const twin = (countryName[d.cc] || '') === name && countrySlug[d.cc] ? `/place/${countrySlug[d.cc]}.html` : '';
   if (!twin) hubUrls.push(p);
@@ -1334,7 +1376,7 @@ for (const d of hubCities) {
       { '@type': 'ListItem', position: 2, name: country || 'Browse', item: (country && countrySlug[d.cc]) ? SITE_URL + '/place/' + countrySlug[d.cc] : SITE_URL + '/browse' },
       { '@type': 'ListItem', position: 3, name }] },
   ].concat(gb.ld);
-  fs.writeFileSync(path.join(DIST, 'city', d.slug + '.html'), head(gb.title || title, gb.desc || desc, thumb(list[0]), twin || p, ld) + header + `
+  fs.writeFileSync(path.join(DIST, 'city', d.slug + '.html'), head(gb.title || title, gb.desc || desc, ogOf(list), twin || p, ld) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › ${(country && countrySlug[d.cc]) ? `<a href="/place/${countrySlug[d.cc]}.html">${esc(country)}</a>` : `<a href="/browse.html">Browse</a>`} › ${esc(name)}</nav>
 <div class="hubhead"><h1>Live webcams in ${esc(name)}</h1>${gb.lede}<p>${esc(intro)}</p>
@@ -1345,7 +1387,7 @@ ${gb.bottom}${NO_TRIP.has(d.cc) ? '' : hubTrip(name, 'city:' + d.slug, country &
 }
 
 // ---- US state pages + theme pages ----
-const videoFirst = l => l.slice().sort((a, b) => (isPhoto(a) ? 1 : 0) - (isPhoto(b) ? 1 : 0));
+const videoFirst = l => bestFirst(l).sort((a, b) => (isPhoto(a) ? 1 : 0) - (isPhoto(b) ? 1 : 0));
 function writeHub({ dir, slug, title, desc, h1, intro, list, crumbsHtml, crumbLd, after }) {
   const p = `/${dir}/${slug}.html`; hubUrls.push(p);
   const shown = list.slice(0, 160);
@@ -2366,7 +2408,7 @@ const EVENTS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 
 const camById = {}; cams.forEach(c => camById[c.id] = c);
 const TODAY = new Date().toISOString().slice(0, 10);
 const longDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const eventCard = (c, at) => { let h = card(c).replace('</span></div></a>', '</span><span class="cond"></span></div></a>'); const p = c.loc === 'exact' ? [c.mla, c.mln] : at || (c.loc === 'city' ? [c.mla, c.mln] : null); if (p) h = h.replace('<a class="card"', `<a class="card" data-la="${p[0]}" data-ln="${p[1]}"`); return h; };
+const eventCard = (c, at) => { let h = card(c).replace(/<\/span>(<\/div><\/a>|<\/a><\/div>)$/, '</span><span class="cond"></span>$1'); const p = c.loc === 'exact' ? [c.mla, c.mln] : at || (c.loc === 'city' ? [c.mla, c.mln] : null); if (p) h = h.replace(/^<(a|div) class="card"/, `<$1 class="card" data-la="${p[0]}" data-ln="${p[1]}"`); return h; };
 fs.mkdirSync(path.join(DIST, 'news'), { recursive: true });
 const newsUrls = [], liveEvents = [];
 for (const ev of EVENTS) {
@@ -2451,15 +2493,24 @@ const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-
   let removed = []; try { removed = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'removed.json'))).ids || []; } catch (e) {}
   for (const id of removed) if (!cams.some(c => c.id === id)) lines.unshift(`/cam/${id} /browse 301`, `/cam/${id}.html /browse 301`, `/embed/${id} /browse 301`, `/embed/${id}.html /browse 301`);
   // list pages that used to exist and no longer have enough cams: old address -> the next best page (only if it is really gone)
-  const GONE_HUBS = { '/city/jackson-hole': '/state/wyoming', '/place/south-korea': '/browse', '/city/seoul': '/browse', '/place/hong-kong': '/browse' };
-  for (const [from, to] of Object.entries(GONE_HUBS)) if (!fs.existsSync(path.join(DIST, from.slice(1) + '.html'))) lines.push(`${from} ${to} 301`, `${from}.html ${to} 301`);
+  // research/hubs-seen.json remembers every list page there ever was, so none can quietly turn into "not found".
+  const HUBS_FILE = path.join(ROOT, 'research', 'hubs-seen.json'), isPage = u => fs.existsSync(path.join(DIST, u.slice(1) + '.html'));
+  let seen = []; try { seen = JSON.parse(fs.readFileSync(HUBS_FILE)); } catch (e) {}
+  const hubsNow = ['city', 'state', 'place', 'theme', 'kind'].flatMap(d => fs.readdirSync(path.join(DIST, d)).filter(f => /\.html$/.test(f) && f !== 'index.html').map(f => '/' + d + '/' + f.slice(0, -5)));
+  const GONE_HUBS = { '/city/jackson-hole': '/state/wyoming', '/place/british-virgin-islands': '/place/caribbean' };
+  for (const from of new Set([...seen, ...Object.keys(GONE_HUBS)])) {
+    if (isPage(from)) continue;
+    const [, kind, slug] = from.split('/'), d = kind === 'city' && cityDefs.find(x => x.slug === slug), cands = [GONE_HUBS[from], d && d.st && '/state/' + slugify(d.st), d && countrySlug[d.cc] && '/place/' + countrySlug[d.cc], kind === 'state' && '/place/usa', '/browse'];
+    const to = cands.find(u => u && isPage(u)) || '/browse'; lines.push(`${from} ${to} 301`, `${from}.html ${to} 301`);
+  }
+  { const all = [...new Set([...seen, ...hubsNow])].sort(); if (!SAMPLE && all.length !== seen.length) fs.writeFileSync(HUBS_FILE, JSON.stringify(all, null, 0).replace(/","/g, '",\n"') + '\n'); }
   // the same camera twice, or a page that was not what it said (research/moved.json): old address -> the page that stays
   let moved = {}; try { moved = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'moved.json'))); } catch (e) {}
   for (const [id, [to]] of Object.entries(moved)) { if (cams.some(c => c.id === id)) continue; const t = cams.some(c => c.id === to) ? to : ''; for (const k of ['cam', 'embed']) lines.unshift(`/${k}/${id} ${t ? `/${k}/${t}` : '/browse'} 301`, `/${k}/${id}.html ${t ? `/${k}/${t}` : '/browse'} 301`); lines.unshift(`/wc/${id}.json ${t ? `/wc/${t}.json` : '/browse'} 301`); }
   // cams whose stream died (research/gone.json, kept by merge.js): send the old address to that country's page
   let gone = {}; try { gone = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'gone.json'))); } catch (e) {}
   const liveIds = new Set(cams.map(c => c.id)), handled = new Set(removed);
-  for (const [id, cc] of Object.entries(gone)) { if (liveIds.has(id) || handled.has(id)) continue; const to = countrySlug[cc] ? `/place/${countrySlug[cc]}` : '/browse'; lines.push(`/cam/${id} ${to} 301`, `/cam/${id}.html ${to} 301`); }
+  for (const [id, cc] of Object.entries(gone)) { if (liveIds.has(id) || handled.has(id)) continue; const to = countrySlug[cc] ? `/place/${countrySlug[cc]}` : '/browse'; lines.push(`/cam/${id} ${to} 301`, `/cam/${id}.html ${to} 301`, `/embed/${id} /embed/ended 302`); }
   // Cloudflare Pages only honours fixed addresses that come BEFORE the first wildcard line: after it, every line counts
   // against the limit of 100 wildcard rules (found 3 Dec 2026: /90/90.php and up were being ignored). Fixed ones go first.
   const fixed = lines.filter(l => !l.includes('*')), wild = lines.filter(l => l.includes('*'));
@@ -2508,29 +2559,6 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
 })) + ';\n');
 
 // ---- The light data files the pages share (22 Dec 2026). Nothing here is needed to open a page: each is fetched when it is first wanted. ----
-// ORDER is "best first, well mixed": awake cams, live video, a card that shows the real view, scenic kinds, and never the same operator,
-// country or kind several times in a row. Pages that want "good to watch now" take the ones in daylight, in this order.
-const THUMBKIND = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'thumbkind.json'))); } catch (e) { return {}; } })();
-// How good a cam's picture looks, 1 to 5, judged by eye (research/looks.json, 22 Dec 2026). Not judged yet = no opinion.
-const LOOKS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'looks.json'))); } catch (e) { return {}; } })();
-const realFrame = c => c.type === 'image' || (isPlayer(c) ? !!c.thumbUrl : THUMBKIND[c.videoId] === 1);
-const SCENIC = { beach: 3, harbour: 3, city: 3, mountain: 3, volcano: 3, wildlife: 3, landmark: 3, nature: 3, surf: 3, ski: 2.5, transport: 1.5, space: 1, bar: 1, weather: 0.5, other: 0.5, traffic: -1 };
-const ORDER = (() => {
-  const score = c => (awake(c) ? 0 : -50) + (isPhoto(c) ? 0 : 1.5) + (realFrame(c) ? 1.5 : 0) + (SCENIC[c.category] || 0) - (c.tour ? 3 : 0) + (LOOKS[c.id] ? (LOOKS[c.id] - 3) * 2 : 0) + (c.loc === 'exact' ? 0.6 : c.loc === 'city' ? 0.3 : 0)
-    + Math.min(1.5, Math.log10(1 + watchers(c)) / 2) + ((c.themes || []).includes('churches') || (c.themes || []).includes('indoors') ? -2 : 0) + (hash(c.id) % 100) / 125;
-  const left = cams.map(c => [score(c), c]).sort((a, b) => b[0] - a[0]), out = [], chans = [], cos = [], cats = [];
-  while (left.length) {
-    let bi = 0, bs = -1e9;
-    for (let i = 0; i < Math.min(left.length, 260); i++) {
-      const [s, c] = left[i]; if (s < bs) break;                       // sorted, so nothing further down can win
-      const v = s - (chans.includes(c.channel) ? 2.5 : 0) - (cos.includes(c.country) ? 1.2 : 0) - (cats.includes(c.category) ? 0.8 : 0);
-      if (v > bs) { bs = v; bi = i; }
-    }
-    const c = left.splice(bi, 1)[0][1]; out.push(c);
-    chans.push(c.channel); if (chans.length > 12) chans.shift(); cos.push(c.country); if (cos.length > 5) cos.shift(); cats.push(c.category); if (cats.length > 2) cats.shift();
-  }
-  return out;
-})();
 {
   const uniq = a => [...new Set(a)].sort(), idx = a => { const m = {}; a.forEach((x, i) => m[x] = i); return m; };
   const cos = uniq(cams.map(c => c.countryLabel).filter(Boolean)), pls = uniq(cams.map(c => c.place).filter(Boolean)), cats = Object.entries(CATS).filter(([k]) => cams.some(c => c.category === k));
@@ -2549,14 +2577,15 @@ const ORDER = (() => {
   const pool = ORDER.filter(awake);
   for (let n = 0; n < 8; n++) fs.writeFileSync(path.join(DIST, 'pool', n + '.json'), JSON.stringify(pool.filter((c, i) => i % 8 === n).map(c => [c.id, isPhoto(c) ? 0 : 1, c.mla == null ? null : Math.round(c.mla), c.mln == null ? null : Math.round(c.mln)])));
   // The home page: the best scenic cams whose card shows the real view, enough for some to be in daylight, at sunrise or at sunset at any hour.
-  // [id, name, place, 0 / 1 / 2 as above, card picture, latitude, longitude, kind of place]
+  // [id, name, place, 0 / 1 / 2 as above, card picture, latitude, longitude, kind of place, time zone]
   const HOME_NOT = /\b(inside|indoor|studio|nest|feeder|kitten|pupp|office|church|chapel|cathedral|shrine|mass)\b/i;
   fs.writeFileSync(path.join(DIST, 'home.json'), JSON.stringify(ORDER.filter(c => awake(c) && realFrame(c) && !isFW(c) && !c.strip && !c.tour && (LOOKS[c.id] || 3) >= 3 && c.loc !== 'country' && c.mla != null && SCENIC[c.category] >= 2.5 && !HOME_NOT.test(c.name)).slice(0, 520)
-    .map(c => [c.id, seoName(c), c.place, isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), rnd(c.mla, 1), rnd(c.mln, 1), c.catLabel])));
+    .map(c => [c.id, seoName(c), c.place, isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), rnd(c.mla, 1), rnd(c.mln, 1), c.catLabel, c.tz || ''])));
   // The newest cams on the home page: the best of the latest day or days on which cams were added.
   { const f = path.join(DIST, 'index.html'), when = c => awake(c) && ADDED[c.id] > ADDED_START ? ADDED[c.id] : '', days = uniq(cams.map(when).filter(Boolean)).reverse(), pick = [];
-    for (const d of days) { if (pick.length >= 8) break; pick.push(...ORDER.filter(c => when(c) === d && !isFW(c) && !c.strip).slice(0, 8 - pick.length)); }
-    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('<!--NEWROW-->', () => pick.length < 4 ? '' : `<div class="section-head"><h2>Newest cams <span class="muted-h">just added</span></h2><a href="/new.html">See all the new ones →</a></div>\n<div class="grid">${pick.map(card).join('')}</div>`)); }
+    const many = (k, v) => pick.filter(x => x[k] && x[k] === v).length;
+    for (const most of [2, 3, 8]) for (const d of days) for (const c of ORDER) { if (pick.length >= 8) break; if (when(c) === d && showable(c) && !pick.includes(c) && many('country', c.country) < most && many('category', c.category) < most && many('channel', c.channel) < most) pick.push(c); }
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('<!--NEWROW-->', () => pick.length < 4 ? '' : `<div class="section-head"><h2>Newest cams <span class="muted-h">just added</span></h2><a href="/new.html">See all <span class="roomy">the new ones </span>→</a></div>\n<div class="grid fewer">${pick.map(card).join('')}</div>`)); }
   // Search: every page that is about a place, a kind, a theme or a subject. [title, address, cams, type, other words people use for it]
   const ALSO = { US: 'united states america usa', GB: 'united kingdom great britain england scotland wales northern ireland', AE: 'united arab emirates dubai', NL: 'holland', CZ: 'czech republic', TR: 'turkiye', CD: 'congo', BL: 'saint barthelemy', KR: 'korea', AQ: 'south pole', CH: 'swiss alps', AT: 'austrian alps', IE: 'irish eire', DE: 'deutschland', ES: 'espana', IT: 'italia', NO: 'norge', SE: 'sverige', FI: 'suomi', PT: 'portuguese', FR: 'french', JP: 'nippon' };
   const KIND_ALSO = { city: 'town street people square downtown', beach: 'sea seaside coast sand', surf: 'waves surfing swell', harbour: 'harbor port boats ships marina', transport: 'airport plane train railway', traffic: 'road highway motorway cars', wildlife: 'animal animals birds zoo', nature: 'river lake forest view', mountain: 'mountains peak alps', ski: 'snow skiing slopes resort', volcano: 'volcanoes eruption lava', weather: 'sky clouds', landmark: 'famous monument', bar: 'pub nightlife', space: 'earth iss nasa' };

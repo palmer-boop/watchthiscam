@@ -2565,7 +2565,7 @@
  {
   "id": "newcastle-central-station-northeast-appr",
   "name": "Newcastle Central Station Northeast Approach, LUMO TRAINS",
-  "country": "AU",
+  "country": "GB",
   "category": "transport",
   "type": "youtube",
   "videoId": "oiLG19R9PmE",
@@ -5041,7 +5041,7 @@
  {
   "id": "j-ras-rg-i-durb",
   "name": "Jūras ērgļi Durbē",
-  "country": "XX",
+  "country": "LV",
   "category": "wildlife",
   "type": "youtube",
   "videoId": "fUkpeBciKkk",
@@ -6076,8 +6076,8 @@
  },
  {
   "id": "c-maras-ushuaia",
-  "name": "Cámaras Ushuaia",
-  "country": "GT",
+  "name": "Ushuaia, Tierra del Fuego",
+  "country": "AR",
   "category": "other",
   "type": "youtube",
   "videoId": "FKu3uOfk3qY",
@@ -9685,9 +9685,8 @@
  },
  {
   "id": "vancouver",
-  "name": "Vancouver",
-  "country": "US",
-  "state": "Alaska",
+  "name": "Vancouver: city views and Canada Place",
+  "country": "CA",
   "category": "harbour",
   "type": "youtube",
   "videoId": "rxyNjFKwzJA",
@@ -14166,7 +14165,7 @@
   "id": "mississippi-river-flyway-bird-migration-",
   "name": "Mississippi River Flyway : Bird Migration & Bald Eagles",
   "country": "US",
-  "state": "Mississippi",
+  "state": "Wisconsin",
   "category": "wildlife",
   "type": "youtube",
   "videoId": "feR0k8-nkWE",
@@ -16835,13 +16834,14 @@
  {
   "id": "downtown-park-rapids-mn-north-view",
   "name": "Downtown Park Rapids MN North View",
-  "country": "XX",
+  "country": "US",
   "category": "city",
   "type": "youtube",
   "videoId": "xgy1MJ87D0U",
   "channel": "Park Rapids Downtown Business Association",
   "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=xgy1MJ87D0U"
+  "source": "https://www.youtube.com/watch?v=xgy1MJ87D0U",
+  "state": "Minnesota"
  },
  {
   "id": "nuuk-fjord-aurora-cam",
@@ -17059,7 +17059,7 @@
   "id": "table-rock-lake",
   "name": "Table Rock Lake",
   "country": "US",
-  "state": "Arkansas",
+  "state": "Missouri",
   "category": "nature",
   "type": "youtube",
   "videoId": "lAhAHOFOqys",
@@ -18129,13 +18129,14 @@
  {
   "id": "shilshole-bay-from-the-ballard-elks-padd",
   "name": "Shilshole Bay from the Ballard Elks Paddling Club",
-  "country": "XX",
+  "country": "US",
   "category": "beach",
   "type": "youtube",
   "videoId": "sTnTqIEJRow",
   "channel": "Shilshole Bay from the Ballard Elks Paddling Club",
   "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=sTnTqIEJRow"
+  "source": "https://www.youtube.com/watch?v=sTnTqIEJRow",
+  "state": "Washington"
  },
  {
   "id": "burnham-on-sea-the-seafront",
@@ -18522,8 +18523,8 @@
  },
  {
   "id": "harbour-authority-of-portugal-cove-st-ph",
-  "name": "Harbour Authority of Portugal Cove - St Philip's",
-  "country": "PT",
+  "name": "Portugal Cove-St. Philip’s harbour, Newfoundland",
+  "country": "CA",
   "category": "harbour",
   "type": "youtube",
   "videoId": "XcSmRZ8xOZo",
@@ -21456,7 +21457,7 @@
  {
   "id": "casey-station",
   "name": "Casey station",
-  "country": "AU",
+  "country": "AQ",
   "category": "nature",
   "type": "image",
   "imageUrl": "https://images.antarctica.gov.au/webcams/casey/latest.jpg",
@@ -21469,7 +21470,7 @@
  {
   "id": "davis-station",
   "name": "Davis station",
-  "country": "AU",
+  "country": "AQ",
   "category": "nature",
   "type": "image",
   "imageUrl": "https://images.antarctica.gov.au/webcams/davis/latest.jpg",
@@ -21495,7 +21496,7 @@
  {
   "id": "mawson-station",
   "name": "Mawson station",
-  "country": "AU",
+  "country": "AQ",
   "category": "nature",
   "type": "image",
   "imageUrl": "https://images.antarctica.gov.au/webcams/mawson/latest.jpg",

@@ -13,6 +13,8 @@
   for (i = 0; i < W.length; i++) byId[W[i].id] = W[i];
   // The mix uses YouTube cams: on many TVs the other networks' players wait for a tap before they start.
   var VID = W.filter(function (c) { return c.type === 'youtube'; });
+  // b = one of the good-looking ones (the build marks them): the mix is made of those.
+  var BEST = VID.filter(function (c) { return c.b; });
   var S = { mode: 'mix', n: 6, rot: 0, zoom: 0, cams: [], screen: false };
   var order = [], ptr = 0, shown = [], rotTimer = null, ri = 0, sunReady = false, dead = 0, linkScreen = false, wl = null;
   function $(id) { return document.getElementById(id); }
@@ -172,7 +174,7 @@
     else if (S.mode === 'mine' && m.length) order = m;
     else if (SETS[S.mode]) order = dayFirstIf(S.mode, shuffle(SETS[S.mode].map(function (id) { return byId[id]; }).filter(Boolean)));
     else if (S.mode === 'sun' && sunReady) order = sunOrder();
-    else order = dayFirst(shuffle((VID.length >= 24 ? VID : W).slice()));
+    else order = dayFirst(shuffle((BEST.length >= 150 ? BEST : VID.length >= 24 ? VID : W).slice()));
     if (!order.length) order = shuffle(W.slice());
     ptr = 0;
   }

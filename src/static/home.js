@@ -1,5 +1,5 @@
 // The home page: picks the cams worth looking at this minute. /home.json holds about 500 scenic cams whose card shows the real view,
-// best first: [id, name, place, 0 YouTube / 1 other live video / 2 photo, card picture, latitude, longitude, kind of place].
+// best first: [id, name, place, 0 YouTube / 1 other live video / 2 photo, card picture, latitude, longitude, kind of place, time zone].
 (function () {
   function $(i) { return document.getElementById(i); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -14,9 +14,17 @@
   function pic(c) { return c[3] === 0 ? 'https://i.ytimg.com/vi/' + c[4] + '/mqdefault.jpg' : c[4]; }
   // A bigger picture for the top of the page. YouTube keeps a 640 wide copy of the live frame; foto-webcam.eu a 720 wide one.
   function big(c) { return c[3] === 0 ? 'https://i.ytimg.com/vi/' + c[4] + '/sddefault_live.jpg' : c[4].replace(/(foto-webcam\.eu\/webcam\/[^/]+\/current)\/400\.jpg/, '$1/720.jpg'); }
+  function timeAt(z) { try { return z ? new Intl.DateTimeFormat('en-GB', { timeZone: z, hour: '2-digit', minute: '2-digit' }).format(new Date()) : ''; } catch (e) { return ''; } }
+  // The place, without the part the name already says: "Calpe, Alicante" + "Spain".
+  function where(c) { var p = String(c[2] || '').split(', '); while (p.length && c[1].toLowerCase().indexOf(p[0].toLowerCase()) >= 0) p.shift(); return p.join(', '); }
   function pill(c) { return '<span class="pill' + (c[3] === 2 ? ' snap' : '') + '"><span class="dot"></span>' + (c[3] === 2 ? 'PHOTO' : 'LIVE') + '</span>'; }
   function card(c) {
     return '<a class="card" href="/cam/' + esc(c[0]) + '"><div class="thumb">' + pill(c) + '<img loading="lazy" alt="' + esc(c[1]) + '" src="' + esc(pic(c)) + '"></div><div class="meta"><b>' + esc(c[1]) + '</b><span>' + esc(c[2] || c[7]) + '</span></div></a>';
+  }
+  // At most `most` from one country, and never two from the same place, so a row never shows one operator's hillside eight times.
+  function mixed(list, most) {
+    var per = {}, at = {};
+    return list.filter(function (c) { var p = String(c[2] || ''), co = p.split(', ').pop(); if (p && at[p]) return false; if (co && (per[co] || 0) >= most) return false; at[p] = 1; per[co] = (per[co] || 0) + 1; return true; });
   }
   // A cam whose picture does not come is taken out, not left as a hole.
   document.addEventListener('error', function (e) { var k = e.target && e.target.tagName === 'IMG' && e.target.closest('.card'); if (k) k.remove(); }, true);
@@ -31,10 +39,13 @@
     var reel = day.slice(0, 60), at = Math.floor(Math.random() * Math.max(1, reel.length)), link = $('heroLink'), img = $('heroImg'), cap = $('heroCap'), pl = $('heroPill'), hold = false;
     function show(c) {
       var n = new Image(), srcs = [big(c), pic(c)];
-      n.onload = function () { if (n.naturalWidth < 200) { next(); return; } img.style.opacity = 0; setTimeout(function () { img.src = n.src; img.alt = c[1]; img.style.opacity = 1; cap.innerHTML = '<b>' + esc(c[1]) + '</b> ' + esc(c[2]); link.href = '/cam/' + c[0]; link.title = c[1]; pl.className = 'pill' + (c[3] === 2 ? ' snap' : ''); pl.lastChild.textContent = c[3] === 2 ? 'PHOTO' : 'LIVE'; }, still ? 0 : 220); };
+      n.onload = function () { if (n.naturalWidth < 200) { next(); return; } img.style.opacity = 0; setTimeout(function () { img.src = n.src; img.alt = c[1]; img.style.opacity = 1; var t = timeAt(c[8]); cap.innerHTML = '<b>' + esc(c[1]) + '</b> ' + esc(where(c)) + (t ? '<span class="hero-time">' + t + ' there</span>' : ''); link.href = '/cam/' + c[0]; link.title = c[1]; pl.className = 'pill' + (c[3] === 2 ? ' snap' : ''); pl.lastChild.textContent = c[3] === 2 ? 'PHOTO' : 'LIVE'; }, still ? 0 : 220); };
       n.onerror = function () { srcs.shift(); if (srcs[0]) n.src = srcs[0]; else next(); };
       n.src = srcs[0];
     }
+    // Four more under it: what is on in other parts of the world.
+    var row = document.querySelectorAll('#filmrow a'), more = mixed(reel.filter(function (c, i) { return i !== at; }).slice(at % 20), 1).slice(0, 4);
+    if (row.length === 4 && more.length === 4) more.forEach(function (c, i) { var n = new Image(); n.onload = function () { if (n.naturalWidth < 200) return; var a = row[i], im = a.querySelector('img'); used[c[0]] = 1; a.href = '/cam/' + c[0]; a.title = c[1]; im.src = n.src; im.alt = c[1]; }; used[c[0]] = 1; n.src = pic(c); });
     var tries = 0; function next() { if (tries++ > 6) return; at = (at + 1) % reel.length; show(reel[at]); }
     if (reel.length) {
       show(reel[at]);
@@ -45,17 +56,21 @@
 
     // Good to watch now: the best ones in daylight, changing a little every hour.
     var h = Math.floor(Date.now() / 3600000), start = day.length > 24 ? (h * 5) % Math.min(48, day.length - 8) : 0;
-    var good = take(day.slice(start).concat(day.slice(0, start)), 8); if (good.length >= 4) $('goodgrid').innerHTML = good.map(card).join('');
+    var good = take(mixed(day.slice(start).concat(day.slice(0, start)), 2), 8); if (good.length >= 4) $('goodgrid').innerHTML = good.map(card).join('');
     // Cam of the day: the same one for everybody, unless it is dark there while you look.
     if (all.length) {
       var d0 = Math.floor(Date.now() / 86400000) * 37 % all.length, pick = null;
       for (var i = 0; i < all.length && !pick; i++) { var c = all[(d0 + i) % all.length]; if (c.alt > 5 && !used[c[0]]) pick = c; }
-      if (pick) { used[pick[0]] = 1; var el = $('cotd'); el.href = '/cam/' + pick[0]; el.innerHTML = '<img alt="" src="' + esc(big(pick)) + '" onerror="this.onerror=null;this.src=\'' + esc(pic(pick)) + '\'"><div class="cotd-text"><span class="cotd-badge">Cam of the day</span><b>' + esc(pick[1]) + '</b><span>' + esc(pick[2]) + '</span></div>'; el.hidden = false; }
+      if (pick) { used[pick[0]] = 1; var el = $('cotd'); el.href = '/cam/' + pick[0]; var tm = timeAt(pick[8]); el.innerHTML = '<span class="cotd-pic">' + pill(pick) + '<img alt="" src="' + esc(big(pick)) + '" onerror="this.onerror=null;this.src=\'' + esc(pic(pick)) + '\'"></span><span class="cotd-text"><span class="cotd-badge">Cam of the day</span><b>' + esc(pick[1]) + '</b><span>' + esc(where(pick)) + (tm ? (where(pick) ? '. ' : '') + 'It is ' + tm + ' there now.' : '') + '</span><em class="btn">Watch it</em></span>'; el.hidden = false; }
     }
     // Golden hour: the sun is within a few degrees of the horizon.
-    fill('goldengrid', take(all.filter(function (c) { return c.alt > -3 && c.alt < 5; }).sort(function (a, b) { return Math.abs(a.alt - 1) - Math.abs(b.alt - 1); }), 8), 'goldenhead');
+    fill('goldengrid', take(mixed(all.filter(function (c) { return c.alt > -3 && c.alt < 5; }).sort(function (a, b) { return Math.abs(a.alt - 1) - Math.abs(b.alt - 1); }), 2), 8), 'goldenhead');
     // Night: towns, harbours and landmarks lit up in the dark.
-    fill('nightgrid', take(all.filter(function (c) { return c.alt < -8 && /streets|Harbours|Landmarks|Bars/.test(c[7]); }), 8), 'nighthead');
+    fill('nightgrid', take(mixed(all.filter(function (c) { return c.alt < -8 && /streets|Harbours|Landmarks|Bars/.test(c[7]); }), 2), 8), 'nighthead');
+    // The picture tiles and the wall picture: cams of each kind that are in daylight now, if there is one.
+    function swap(im, c) { if (!im || !c) return; var n = new Image(); n.onload = function () { if (n.naturalWidth > 200) im.src = n.src; }; n.src = pic(c); }
+    [].forEach.call(document.querySelectorAll('.kindpic'), function (a) { swap(a.querySelector('img'), take(day.filter(function (c) { return c[7] === a.getAttribute('data-kind'); }), 1)[0]); });
+    take(mixed(day, 1), 6).forEach(function (c, i) { swap(document.querySelectorAll('#wallpics img')[i], c); });
   }).catch(function () {});
 
   // Recently watched: the ids are kept on this device; each cam's name and picture come from its own small file.
