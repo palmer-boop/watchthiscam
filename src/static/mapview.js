@@ -157,7 +157,7 @@
       const place = places[r[11]] || nowhere, country = countries[r[2]] || nowhere, kind = all.cats[r[3]] || ['', ''];
       return {
         i, id: r[0], name: r[1], place: place.name || country.name, townSlugs: place.towns, state: place.state, country: country.slug, kind: kind[0], kindName: kind[1],
-        video: r[4] !== 2, youtube: r[4] === 0, pic: r[5], lat: r[6], lon: r[7], spot: r[8], town: -1, tz: all.tzs[r[9]] || '', // spot: 1 the camera's own, 2 only its town or area, 0 unknown
+        video: r[4] !== 2, youtube: r[4] === 0, pic: r[5], lat: r[6], lon: r[7], spot: r[8], town: -1, tz: all.tzs[r[9]] || '', ownDay: r[10] & 8, // spot: 1 the camera's own, 2 only its town or area, 0 unknown
       };
     };
     cams = all.cams.filter(r => !(r[10] & 1)).map(cam);
@@ -667,11 +667,16 @@
   const MOON = icon('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>');
 
   const camPage = c => '/cam/' + encodeURIComponent(c.id);
+  // A photo cam in the dark: its last picture by daylight instead of a black one (windy.com keeps those; for cams under a free licence we keep a small one ourselves).
+  function byDay(c) {
+    if (c.video || !c.spot || sunHeight(c, overhead(new Date())) > -4) return '';
+    return c.ownDay ? `/thumbs/${encodeURIComponent(c.id)}.jpg` : String(c.pic).includes('/plain/current/') ? c.pic.replace('/plain/current/', '/plain/daylight/') : '';
+  }
   // The picture with its LIVE or PHOTO label. One that does not load leaves its calm grey box behind, not a broken picture.
   function picture(c, large) {
-    const src = c.youtube ? `https://i.ytimg.com/vi/${c.pic}/${large ? 'hq' : 'mq'}default.jpg` : c.pic;
+    const day = byDay(c), src = day || (c.youtube ? `https://i.ytimg.com/vi/${c.pic}/${large ? 'hq' : 'mq'}default.jpg` : c.pic);
     return `<span class="mv-pic">${src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}`
-      + `<span class="mv-pill"><i class="mv-dot ${c.video ? 'live' : 'photo'}"></i>${c.video ? 'LIVE' : 'PHOTO'}</span></span>`;
+      + `<span class="mv-pill"><i class="mv-dot ${c.video ? 'live' : 'photo'}"></i>${c.video ? 'LIVE' : 'PHOTO'}</span>${day ? '<span class="mv-byday">By day</span>' : ''}</span>`;
   }
 
   let ring = null;

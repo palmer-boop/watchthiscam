@@ -78,6 +78,8 @@
 .mv-pic { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: #e2e9f2; }
 .mv-pic img { width: 100%; height: 100%; object-fit: cover; }
 .mv-pill { position: absolute; left: 6px; top: 6px; display: inline-flex; align-items: center; padding: 1px 9px 1px 8px; border-radius: 999px; background: rgba(0, 0, 0, .68); color: #fff; font-size: 16px; font-weight: 700; line-height: 1.5; letter-spacing: .02em; }
+.mv-byday { position: absolute; right: 6px; bottom: 6px; padding: 1px 9px; border-radius: 999px; background: rgba(255, 246, 214, .94); color: #4a3500; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.mv-opt.is-cam .mv-byday, .mv-peek .mv-byday { display: none; }
 .mv-pill .mv-dot { width: 10px; height: 10px; margin-right: 6px; }
 
 /* The card of one cam. It stands at its dot; where there is less height it lies down (is-lying), and on small screens it lies in the panel. */

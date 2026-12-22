@@ -146,6 +146,25 @@ document.addEventListener('keydown',function(e){
  else if(e.key==='Escape'&&surfing){set(false);stop();}
 });
 
+// Photo cams: the next picture is fetched out of sight and takes the place of the old one when it has arrived, so nothing flashes or goes blank.
+// A camera that does not answer keeps its last picture and is asked again after 4, 12 and 30 seconds, then at its usual pace. Nothing is fetched while the page is in the background.
+var snapim=$('camimg');
+if(snapim&&snapim.dataset.refresh&&!$('look')){(function(){
+ var i=snapim,t=$('campilltxt'),u=i.dataset.u||i.getAttribute('src'),s=(+i.dataset.refresh||10)*1000,ok=false,busy=false,tries=0,last=Date.now(),AGAIN=[4,12,30];
+ function say(x){if(t)t.textContent=x;}
+ function later(){if(tries<AGAIN.length)setTimeout(go,AGAIN[tries++]*1000);}
+ function go(){if(busy)return;busy=true;last=Date.now();if(ok)say('REFRESHING');var n=new Image();
+  n.onload=function(){busy=false;ok=true;tries=0;i.onerror=null;i.src=n.src;say('PHOTO');};
+  n.onerror=function(){busy=false;say('PHOTO');if(!ok)i.src='/ph.svg';later();};
+  n.src=u+(u.indexOf('?')<0?'?':'&')+'_t='+last;}
+ function miss(){i.onerror=null;i.src='/ph.svg';later();}
+ if(i.dataset.u)go();   // this operator's fixed address can hand out an old copy, so the time goes behind it from the first moment
+ else if(i.complete){if(i.naturalWidth)ok=true;else miss();}
+ else{i.onerror=miss;i.addEventListener('load',function(){if((''+i.src).indexOf('/ph.svg')<0)ok=true;});}
+ function due(){if(!document.hidden&&Date.now()-last>=s-300)go();}
+ setInterval(due,Math.min(s,15000));document.addEventListener('visibilitychange',due);
+})();}
+
 // Play the last 24 hours (USGS river cams): the film is only fetched when asked for.
 var rep=$('replay');
 if(rep){var film=null,pic=$('camimg'),repTxt=rep.innerHTML;rep.onclick=function(){
@@ -162,7 +181,8 @@ if(look){(function(){
  function size(){ring=im.naturalWidth?look.clientHeight*im.naturalWidth/im.naturalHeight:0;if(ring&&at){x=at*ring-look.clientWidth/2;at=0;}}
  function paint(){if(!ring)return;if(ends){var m=Math.max(0,ring-look.clientWidth);if(x<=0){x=0;way=1;}else if(x>=m){x=m;way=-1;}}look.style.backgroundPosition=(ends?-x:-(((x%ring)+ring)%ring)).toFixed(1)+'px 0';}
  function use(src){look.style.backgroundImage='url("'+src.replace(/"/g,'%22')+'")';look.classList.add('on');size();paint();}
- if(im.complete&&im.naturalWidth)use(u);else im.addEventListener('load',function(){use(u);});
+ var again=0;function lost(){if(!ring&&again<3)setTimeout(function(){im.src=u+(u.indexOf('?')<0?'?':'&')+'_t='+Date.now();},[4,12,30][again++]*1000);}
+ if(im.complete&&im.naturalWidth)use(u);else{im.addEventListener('load',function(){use(im.src);});im.addEventListener('error',lost);if(im.complete)lost();}
  addEventListener('resize',function(){size();paint();});document.addEventListener('fullscreenchange',function(){setTimeout(function(){size();paint();},200);});
  if('IntersectionObserver' in window)new IntersectionObserver(function(e){seenIt=e[0].isIntersecting;}).observe(look);
  look.addEventListener('pointerdown',function(e){auto=false;drag=[e.clientX,x];look.classList.add('held');try{look.setPointerCapture(e.pointerId);}catch(err){}});

@@ -1,5 +1,5 @@
 // The home page: picks the cams worth looking at this minute. /home.json holds about 500 scenic cams whose card shows the real view,
-// best first: [id, name, place, 0 YouTube / 1 other live video / 2 photo, card picture, latitude, longitude, kind of place, time zone].
+// best first: [id, name, place, 0 YouTube / 1 other live video / 2 photo, card picture, latitude, longitude, kind of place, time zone, 1 = just added + 2 = one of the thrills].
 (function () {
   function $(i) { return document.getElementById(i); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -64,7 +64,14 @@
       if (pick) { used[pick[0]] = 1; var el = $('cotd'); el.href = '/cam/' + pick[0]; var tm = timeAt(pick[8]); el.innerHTML = '<span class="cotd-pic">' + pill(pick) + '<img alt="" src="' + esc(big(pick)) + '" onerror="this.onerror=null;this.src=\'' + esc(pic(pick)) + '\'"></span><span class="cotd-text"><span class="cotd-badge">Cam of the day</span><b>' + esc(pick[1]) + '</b><span>' + esc(where(pick)) + (tm ? (where(pick) ? '. ' : '') + 'It is ' + tm + ' there now.' : '') + '</span><em class="btn">Watch it</em></span>'; el.hidden = false; }
     }
     // Golden hour: the sun is within a few degrees of the horizon.
-    fill('goldengrid', take(mixed(all.filter(function (c) { return c.alt > -3 && c.alt < 5; }).sort(function (a, b) { return Math.abs(a.alt - 1) - Math.abs(b.alt - 1); }), 2), 8), 'goldenhead');
+    function low(a, b) { return mixed(all.filter(function (c) { return !used[c[0]] && c.alt > a && c.alt < b; }).sort(function (x, y) { return Math.abs(x.alt - 1) - Math.abs(y.alt - 1); }), 2); }
+    var gold = low(-3, 5); if (gold.length < 4) gold = low(-5, 8); if (gold.length < 4) gold = low(-7, 10);
+    if (gold.length > 3) fill('goldengrid', take(gold, gold.length < 8 ? 4 : 8), 'goldenhead');
+    // Newest cams and thrills: the rows made when the site was built hold the best ones. Show those where it is light now instead, if there are enough of them.
+    [['newgrid', 1], ['thrillgrid', 2]].forEach(function (g) {
+      var el = $(g[0]), l = el ? mixed(day.filter(function (c) { return !used[c[0]] && c[9] & g[1]; }), 2) : [];
+      if (l.length >= 8) el.innerHTML = take(l, 8).map(card).join('');
+    });
     // Night: towns, harbours and landmarks lit up in the dark.
     fill('nightgrid', take(mixed(all.filter(function (c) { return c.alt < -8 && /streets|Harbours|Landmarks|Bars/.test(c[7]); }), 2), 8), 'nighthead');
     // The picture tiles and the wall picture: cams of each kind that are in daylight now, if there is one.
