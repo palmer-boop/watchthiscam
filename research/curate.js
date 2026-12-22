@@ -195,6 +195,7 @@ const seen = v.map(c => {
   if (o.country === 'US') o.state = stateOf(c);
   const fix = OVERRIDES[c.videoId];
   if (fix) { for (const k of ['country', 'state', 'category', 'area']) if (fix[k]) o[k] = fix[k]; if (fix.name && !PREV_NAME[c.videoId]) o.name = fix.name; }
+  if (o.country !== 'US' && !(fix && fix.state)) delete o.state;   // "Le Montana" in the French Alps is not in Montana
   return o;
 });
 

@@ -10,4 +10,11 @@ for (const c of cams) {
   else if (r.k === 'img' && (r.s === 'gone' || r.s === 'stale' && r.h == null || r.c === 404)) out[c.id] = {};
   else if (r.k === 'yt' && ['ended', 'gone', 'noembed'].includes(r.s)) out[c.id] = r.s === 'noembed' && r.ps === 'OK' ? { yt: true } : {};   // yt = still live, only on YouTube
 }
+// Put to rest by hand, because somebody looked: a frozen picture, a "temporarily unavailable" card. { id: { last: date of the last real picture, if known, seen: date we looked, why } }
+const H = JSON.parse(fs.readFileSync(path.join(R, 'resting-hand.json'))), ids = new Set(cams.map(c => c.id));
+for (const [id, h] of Object.entries(H)) if (ids.has(id) && !out[id]) out[id] = h.last ? { last: h.last } : {};
+// Pictures that are only a card, "Temporarily unavailable" and the like: research/cards.json has the pattern of each card, net/twins/look.py takes the pattern of every cam.
+const CARDS = JSON.parse(fs.readFileSync(path.join(R, 'cards.json'))); let L = {}; try { L = JSON.parse(fs.readFileSync(path.join(R, 'net/twins/looks.json'))); } catch (e) {}
+const off = (p, q) => { let n = BigInt('0x' + p) ^ BigInt('0x' + q), k = 0; while (n) { k += Number(n & 1n); n >>= 1n; } return k; };
+for (const c of cams) { const l = (L[c.id] || []).slice(-1)[0]; if (l && !out[c.id] && CARDS.some(k => Math.abs(k.light - l[2]) < 9 && off(k.pattern, l[1]) <= 8)) out[c.id] = {}; }
 fs.writeFileSync(path.join(R, 'resting.json'), JSON.stringify(out, null, 1) + '\n'); console.log('resting:', Object.keys(out).length, 'of', cams.length);

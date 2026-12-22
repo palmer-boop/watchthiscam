@@ -95,7 +95,7 @@ if(mode==='sunset'||mode==='sunrise'){(function(){
   if(!top){$('sunplay').innerHTML='';return;}
   var lnk='<a href="/cam/'+top.p[0]+'.html">'+esc(top.p[1])+'</a>';
   $('sunplay').innerHTML=top.p[6]?'<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/'+top.p[6]+'?autoplay=1&mute=1&playsinline=1&rel=0" title="'+esc(top.p[1])+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p class="note">Playing: '+lnk+'. '+when(top.m)+'.</p>'
-   :'<a class="player" href="/cam/'+top.p[0]+'.html"><img src="'+esc(top.p[3])+'" alt="'+esc(top.p[1])+'" onerror="this.style.visibility=\'hidden\'"></a><p class="note">Latest picture from '+lnk+'. '+when(top.m)+'.</p>';
+   :'<a class="player" style="display:block" href="/cam/'+top.p[0]+'.html"><img src="'+esc(top.p[3])+'" alt="'+esc(top.p[1])+'" onerror="this.style.visibility=\'hidden\'"></a><p class="note">Latest picture from '+lnk+'. '+when(top.m)+'.</p>';
  }
  draw(false);
  if(!list.length)return;

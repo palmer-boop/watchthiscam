@@ -50,6 +50,7 @@ const FLAGS = { IE: '🇮🇪', AU: '🇦🇺', PT: '🇵🇹', US: '🇺🇸', 
 const flag = co => '';
 // Rough per-country UTC offset + map position (centroid). For day/night in Smart surf and pins on the map.
 const GEO = {
+  IM: { off: 0, lat: 54.2, lng: -4.5 },
   JP: { off: 9, lat: 36, lng: 138 }, US: { off: -6, lat: 39, lng: -98 }, IT: { off: 1, lat: 42, lng: 12 },
   TH: { off: 7, lat: 15, lng: 101 }, ES: { off: 1, lat: 40, lng: -3 }, GB: { off: 0, lat: 54, lng: -2 },
   CB: { off: -4, lat: 15, lng: -69 }, NL: { off: 1, lat: 52, lng: 5 }, PT: { off: 0, lat: 39, lng: -8 },
@@ -156,7 +157,8 @@ ${live ? '' : `<script>(function(){var i=document.getElementById('camimg'),t=doc
 
 const REGION_NAMES = new Intl.DisplayNames(['en'], { type: 'region' });
 const regionName = cc => { try { const n = cc && cc !== 'XX' && cc !== 'CB' ? REGION_NAMES.of(cc) : ''; return n && n !== cc ? n.replace('Türkiye', 'Turkey').replace(' SAR China', '') : ''; } catch (e) { return ''; } };
-const NEEDS_THE = new Set(['U.S. Virgin Islands', 'Cayman Islands', 'Turks & Caicos Islands', 'USA', 'UK', 'Netherlands', 'Caribbean', 'Philippines', 'UAE', 'Maldives', 'Bahamas', 'Czech Republic', 'Faroe Islands', 'Cook Islands', 'Falkland Islands', 'British Virgin Islands', 'Dominican Republic', 'United States', 'United Kingdom']);
+const NEEDS_THE = new Set(['U.S. Virgin Islands', 'Cayman Islands', 'Turks & Caicos Islands', 'USA', 'UK', 'Netherlands', 'Caribbean', 'Philippines', 'UAE', 'Maldives', 'Bahamas', 'Czech Republic', 'Faroe Islands', 'Cook Islands', 'Falkland Islands', 'British Virgin Islands', 'Dominican Republic', 'United States', 'United Kingdom',
+  'Isle of Man', 'Allgäu', 'Chiemgau', 'Kitzbühel Alps', 'Arlberg', 'Zillertal', 'Dolomites', 'Westfjords', 'Outer Banks', 'Florida Keys', 'San Juan Islands', 'High Tatras', 'Isle of Wight', 'Belgian Coast', 'Masai Mara', 'Noto Peninsula', 'Cinque Terre']);
 function blurb(c) {
   if (c.tour) return 'This stream moves from one camera to the next, so the view keeps changing. Stay a few minutes and you see more of them.';   // research/fixes.json: a tour of several cams
   const where = c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : '';
@@ -191,7 +193,7 @@ for (const c of cams) { const g = c.imageUrl && GEOX[c.imageUrl]; if (g) { if (c
 // It is the town or the named beach or square, not the camera itself, so these pins count as "town level" everywhere.
 const PLACED = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'places.json'))); } catch (e) { return {}; } })();
 for (const c of cams) { const p = PLACED[c.id]; if (p && c.lat == null) { c.lat = p[0]; c.lon = p[1]; c.byName = true; if (!c.area) c.area = p[2]; if (!c.tz && p[3]) c.tz = p[3]; if (!c.state && p[4] && c.country === 'US') c.state = p[4]; } }
-const townOf = c => (c.city && c.city.name) || c.area || c.countryLabel || '';
+const townOf = c => (c.city && !c.city.region && c.city.name) || c.area || (c.city && c.city.name) || c.countryLabel || '';
 // Curated city hubs — the biggest webcam-search queries. [display, country, match terms, lat, lon, time zone, US state]
 const CITIES = [
   ['Tokyo','JP',['tokyo','shibuya','shinjuku','odaiba'],35.68,139.69,'Asia/Tokyo'],['Kyoto','JP',['kyoto'],35.01,135.77,'Asia/Tokyo'],['Osaka','JP',['osaka'],34.69,135.5,'Asia/Tokyo'],
@@ -283,21 +285,58 @@ const CITIES = [
   ['Sea Isle City','US',['sea isle city'],39.15,-74.69,'America/New_York','New Jersey'],['Perdido Key','US',['perdido key'],30.29,-87.47,'America/Chicago','Florida'],
   ['St Maarten','CB',['sint maarten','st maarten','st. maarten','saint martin','st martin','philipsburg','maho beach'],18.03,-63.05,'America/Lower_Princes'],
   ['St. John, USVI','CB',['st. john','st john','cruz bay','coral bay'],18.33,-64.79,'America/St_Thomas'],['Curacao','CB',['curaçao','curacao'],12.17,-68.98,'America/Curacao'],
-  ['Cozumel','MX',['cozumel'],20.42,-86.92,'America/Cancun'],['Balneario Camboriu','BR',['balneário cambori','balneario cambori'],-26.99,-48.63,'America/Sao_Paulo'],
+  ['Cozumel','MX',['cozumel'],20.42,-86.92,'America/Cancun'],['Balneario Camboriu','BR',['balneário camboriú','balneario camboriu'],-26.99,-48.63,'America/Sao_Paulo'],
   // 14 Dec 2026 overnight, batch 5
   ['Amakusa','JP',['amakusa'],32.46,130.19,'Asia/Tokyo'],['Port Lincoln','AU',['port lincoln'],-34.72,135.86,'Australia/Adelaide'],['June Mountain','US',['june mountain'],37.77,-119.08,'America/Los_Angeles','California'],
   // 14 Dec 2026 overnight, batch 5b
   ['Fukuoka','JP',['fukuoka','hakata','nakasu'],33.59,130.40,'Asia/Tokyo'],['Nagoya','JP',['nagoya','centrair'],35.17,136.91,'Asia/Tokyo'],['Zushi','JP',['zushi'],35.29,139.58,'Asia/Tokyo'],['Nikko','JP',['nikko'],36.75,139.60,'Asia/Tokyo'],['Mount Fuji','JP',['fuji','kawaguchiko','yamanakako'],35.36,138.73,'Asia/Tokyo'],
   ['Mount Buller','AU',['mt buller','mount buller'],-37.15,146.44,'Australia/Melbourne'],['Busselton','AU',['busselton'],-33.65,115.35,'Australia/Perth'],['Broome','AU',['broome'],-17.96,122.24,'Australia/Perth'],
+  // 22 Dec 2026: towns and regions with five or more good cams (the number at the end marks a region with many places in it.
+  // 1: a cam's place reads "Sexten, Dolomites". 2: only the cam's own place is shown, "Zell am See")
+  ['Garmisch-Partenkirchen','DE',['garmisch','zugspitze','eibsee','kreuzeck','meilerhütte','grainau','alpspitze','mittenwald','wank'],47.49,11.1,'Europe/Berlin','',1],
+  ['Berchtesgaden','DE',['berchtesgaden','königssee','watzmann','obersalzberg','jenner','funtensee','untersberg','ramsau bei','hintersee'],47.63,13,'Europe/Berlin','',1],
+  ['Allgäu','DE',['allgäu','oberstdorf','nebelhorn','fellhorn','füssen','neuschwanstein','hohenschwangau','pfronten','nesselwang','balderschwang','sonthofen','oberstaufen','oy-mittelberg','schwangau'],47.5,10.3,'Europe/Berlin','',1],
+  ['Chiemgau','DE',['chiemsee','chiemgau','marquartstein','schleching','gstadt','prien','reit im winkl','ruhpolding','herrenchiemsee','kampenwand','aschau'],47.8,12.45,'Europe/Berlin','',1],
+  ['Zell am See and Grossglockner','AT',['großglockner','grossglockner','glockner','kaprun','heiligenblut','mooserboden','kals','pasterze','zell am see','kitzsteinhorn','oberwalderhütte','glocknerwinkel'],47.15,12.75,'Europe/Vienna','',2],
+  ['Arlberg','AT',['arlberg','zürs','stuben am','rüfikopf','st. anton','galzig'],47.17,10.18,'Europe/Vienna','',1],
+  ['East Tyrol','AT',['east tyrol','osttirol','matrei in ost','virgen','defereggen','lienz','huben','kals valley','sillian','obertilliach'],46.95,12.5,'Europe/Vienna','',1],
+  ['Zillertal','AT',['zillertal','ginzling','mayrhofen','hintertux','schlegeis','tristner','berliner hütte','gerlos','tux valley'],47.1,11.8,'Europe/Vienna','',1],
+  ['Kitzbühel Alps','AT',['kitzbühel','kitzbuehel','kitzbüheler','hahnenkamm','st. johann in tirol','pass thurn','wilder kaiser','westendorf','kirchberg in tirol','hopfgarten','ellmau','fieberbrunn'],47.45,12.39,'Europe/Vienna','',1],
+  ['Salzburger Land','AT',['salzburg','gaisberg'],47.8,13.04,'Europe/Vienna','',1],
+  ['Dolomites','IT',['dolomit','dolomites','tre cime','sexten','sesto','toblach','cortina','alta badia','val gardena','monguelfo','taisten','seiser alm','marmolada','lagazuoi','faloria','drei zinnen','rosengarten','latemar','pordoi','sella','alpe di siusi','gröden','ortisei','corvara','arabba','carezza','karersee','kronplatz','prags','braies'],46.55,12.05,'Europe/Rome','',1],
+ 
+  ['Šumava','CZ',['šumava','nicov','poledník','prášily','kvilda','filipova huť','lipno','železná ruda','churáňov','špičák','zadov','modrava','boubín'],49.05,13.55,'Europe/Prague','',1],
+  ['Krkonoše','CZ',['krkonoš','krkonoše','špindlerův mlýn','špindlerův','pec pod sněžkou','sněžka','harrachov','labská','vrchlabí','benecko','rokytnice','janské lázně','černá hora','luční bouda','žaly','žacléř','giant mountains'],50.7,15.62,'Europe/Prague','',1],
+  ['Vigo','ES',['vigo','cíes'],42.24,-8.72,'Europe/Madrid','',2],
+  ['Mallorca','ES',['mallorca','majorca','paguera','palmanova','calvià','sant elm','port de sóller','sóller','alcúdia','alcudia','pollença','magaluf','santa ponsa','son maties','cala fornells','cala millor','cala major','cala ratjada','cala bona'],39.6,2.9,'Europe/Madrid','',1],
+  ['Torrevieja','ES',['torrevieja'],37.98,-0.68,'Europe/Madrid'], ['Carlow','IE',['carlow','bagenalstown','leighlin','leighlinbridge','bennekerry','graiguecullen','ballinabranna','tullow','borris'],52.84,-6.93,'Europe/Dublin','',1],
+  ['Triglav National Park','SI',['triglav','bohinj','vogel','kranjska gora','pokljuka','bovec','kanin','kredarica','predel','planica','rudno polje','vršič','julian alps','jezerce','bled','soča'],46.35,13.75,'Europe/Ljubljana','',1],
+  ['Budapest','HU',['budapest'],47.5,19.04,'Europe/Budapest'], ['Milwaukee','US',['milwaukee','wauwatosa'],43.04,-87.91,'America/Chicago','Wisconsin',2],
+  ['Los Angeles','US',['los angeles','lax','santa monica','manhattan beach','hermosa beach','malibu'],34.05,-118.24,'America/Los_Angeles','California',2],
+  ['Long Beach','US',['long beach','aquarium of the pacific','seal beach'],33.77,-118.19,'America/Los_Angeles','California',2],
+  ['Lake Tahoe','US',['tahoe','echo summit','truckee','donner summit','donner lake','kirkwood mountain','sugar bowl resort'],39.09,-120.04,'America/Los_Angeles','California',1],
+  ['Winter Park, Colorado','US',['winter park','fraser','tabernash','berthoud pass'],39.89,-105.76,'America/Denver','Colorado',2],
+  ['Park City','US',['park city','deer valley','brighton','solitude','snowbird','alta'],40.64,-111.5,'America/Denver','Utah',2],
+  ['Seattle','US',['seattle','ballard','alki','space needle','elliott bay'],47.61,-122.33,'America/Los_Angeles','Washington'], ['Utila','HN',['utila','utopia village'],16.1,-86.93,'America/Tegucigalpa'],
+  ['Davao City','PH',['davao'],7.07,125.61,'Asia/Manila'],
+  ['Southampton and the Solent','GB',['southampton','gosport','lee-on-the-solent','portsmouth','spinnaker','calshot','hamble','hms warrior','solent','lymington','hayling'],50.87,-1.35,'Europe/London','',2],
+  ['Devon','GB',['devon','plymouth','torquay','exmouth','dawlish','teignmouth','salcombe','dartmouth','ilfracombe','woolacombe','croyde','saunton','brixham','paignton','bigbury','lynmouth','clovelly','westward ho','lundy'],50.72,-3.7,'Europe/London','',1],
+  ['Levi','FI',['levi','levin huipulta','kittilä'],67.8,24.81,'Europe/Helsinki'], ['Ylläs','FI',['ylläs','äkäslompolo'],67.56,24.24,'Europe/Helsinki'],
+  ['Enontekiö','FI',['enontek','enontekiö','enontekio','ropinsalmi','kelottijärvi','kilpisjärvi','kilpisjarvi','hetta'],68.5,22,'Europe/Helsinki','',1],
+  ['Westfjords','IS',['westfjords','klettsháls','gemlufallsheiði','ísafjörður'],65.7,-22.8,'Atlantic/Reykjavik','',1],
+  ['North Iceland','IS',['north iceland','akureyri','dalvík','húsavík','husavik','mývatn','siglufjörður','grenivík'],65.8,-18.1,'Atlantic/Reykjavik','',1],
+  ['South Iceland','IS',['south iceland','vík','selfoss','hveragerði','skógafoss','reynisfjara','eyjafjallajökull','katla','hekla','jökulsárlón','höfn','vestmannaeyjar','westman islands','þingvellir','thingvellir','geysir','gullfoss'],63.9,-20,'Atlantic/Reykjavik','',1],
+  ['East Iceland','IS',['east iceland','egilsstaðir','seyðisfjörður','eastfjords'],65.2,-14.6,'Atlantic/Reykjavik','',1],
 ];
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const cityDefs = CITIES.map(([name, cc, terms, lat, lon, tz, st]) => ({ name, cc, lat, lon, tz, st, slug: slugify(name), re: new RegExp('\\b(' + terms.map(reEsc).join('|') + ')\\b', 'i') }));
+const cityDefs = CITIES.map(([name, cc, terms, lat, lon, tz, st, region]) => ({ name, cc, lat, lon, tz, st, region: region || 0, slug: slugify(plainName(name)), re: new RegExp('(?<![\\p{L}\\p{N}_])(' + terms.map(reEsc).join('|') + ')(?![\\p{L}\\p{N}_])', 'iu') }));
 // Names that contain a city word but are somewhere else (Porto Moniz is Madeira, Piazza Venezia is Rome).
-const CITY_NOT = { miami: /little miami/i, split: /unije/i, chattanooga: /nashville to chattanooga/i, tokyo: /kiso observatory/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning/i };
-const cityOf = c => cityDefs.find(d => d.cc === c.country && (d.re.test(c.was) || d.re.test(c.name || '')) && !(CITY_NOT[d.slug] && (CITY_NOT[d.slug].test(c.was) || CITY_NOT[d.slug].test(c.name || '')))) || null;
+const CITY_NOT = { miami: /little miami/i, split: /unije/i, chattanooga: /nashville to chattanooga/i, tokyo: /kiso observatory/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia|venezia giulia/i, yellowstone: /old faithful inn|miles city/i, dolomites: /sompdogna|sella nevea|friuli|monte cavallo/i, 'long-beach': /new york|washington|mississippi|island|carolina|\bN\.?Y\b|\bWA\b/i, vigo: /cangas de/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning/i };
+// A cam belongs to a town when its title, its name here or its area says so (and, in the USA, its state agrees).
+const cityOf = c => { const said = [c.was, c.name, c.area].filter(Boolean), at = c.state || (c.country === 'US' && stateFromName(c.name || '')) || ''; return cityDefs.find(d => d.cc === c.country && !(d.st && at && d.st !== at) && said.some(x => d.re.test(x)) && !(CITY_NOT[d.slug] && said.some(x => CITY_NOT[d.slug].test(x)))) || null; };
 // Countries with a single time zone: lets a cam with no coordinates still show the right local time.
 const COUNTRY_TZ = { IE: 'Europe/Dublin', PT: 'Europe/Lisbon', GB: 'Europe/London', JP: 'Asia/Tokyo', IT: 'Europe/Rome', NL: 'Europe/Amsterdam', ES: 'Europe/Madrid', CH: 'Europe/Zurich', TH: 'Asia/Bangkok', NZ: 'Pacific/Auckland', FI: 'Europe/Helsinki', NO: 'Europe/Oslo', SE: 'Europe/Stockholm', IS: 'Atlantic/Reykjavik', AT: 'Europe/Vienna', DE: 'Europe/Berlin', FR: 'Europe/Paris', KR: 'Asia/Seoul', HK: 'Asia/Hong_Kong', TW: 'Asia/Taipei', SG: 'Asia/Singapore', IN: 'Asia/Kolkata', AE: 'Asia/Dubai', VN: 'Asia/Ho_Chi_Minh', PH: 'Asia/Manila', MY: 'Asia/Kuala_Lumpur', GR: 'Europe/Athens', TR: 'Europe/Istanbul', CZ: 'Europe/Prague', HU: 'Europe/Budapest', PL: 'Europe/Warsaw', DK: 'Europe/Copenhagen', BE: 'Europe/Brussels', IL: 'Asia/Jerusalem', ZA: 'Africa/Johannesburg', KE: 'Africa/Nairobi', EG: 'Africa/Cairo', MA: 'Africa/Casablanca', SI: 'Europe/Ljubljana', GT: 'America/Guatemala', NA: 'Africa/Windhoek', NI: 'America/Managua', CR: 'America/Costa_Rica', BG: 'Europe/Sofia', LI: 'Europe/Vaduz', AZ: 'Asia/Baku', LU: 'Europe/Luxembourg', BA: 'Europe/Sarajevo', CN: 'Asia/Shanghai', CO: 'America/Bogota', PE: 'America/Lima', CL: 'America/Santiago',
-  FO: 'Atlantic/Faroe', CV: 'Atlantic/Cape_Verde', BM: 'Atlantic/Bermuda', DO: 'America/Santo_Domingo', BW: 'Africa/Gaborone', HR: 'Europe/Zagreb', LV: 'Europe/Riga', CY: 'Asia/Nicosia', ME: 'Europe/Podgorica', EE: 'Europe/Tallinn', GE: 'Asia/Tbilisi', RS: 'Europe/Belgrade', LT: 'Europe/Vilnius', SK: 'Europe/Bratislava', RO: 'Europe/Bucharest', MT: 'Europe/Malta', HN: 'America/Tegucigalpa', PA: 'America/Panama', JO: 'Asia/Amman', NP: 'Asia/Kathmandu', SA: 'Asia/Riyadh', ZW: 'Africa/Harare', BS: 'America/Nassau', PF: 'Pacific/Tahiti', UA: 'Europe/Kyiv', AR: 'America/Argentina/Buenos_Aires', UY: 'America/Montevideo', MK: 'Europe/Skopje', AL: 'Europe/Tirane', MV: 'Indian/Maldives', TN: 'Africa/Tunis', GI: 'Europe/Gibraltar', MC: 'Europe/Monaco', AD: 'Europe/Andorra', VI: 'America/St_Thomas', SX: 'America/Lower_Princes', TZ: 'Africa/Dar_es_Salaam', UG: 'Africa/Kampala', QA: 'Asia/Qatar', LK: 'Asia/Colombo', KH: 'Asia/Phnom_Penh', EC: 'America/Guayaquil', CU: 'America/Havana', FJ: 'Pacific/Fiji', MU: 'Indian/Mauritius' };
+  IM: 'Europe/London', FO: 'Atlantic/Faroe', CV: 'Atlantic/Cape_Verde', BM: 'Atlantic/Bermuda', DO: 'America/Santo_Domingo', BW: 'Africa/Gaborone', HR: 'Europe/Zagreb', LV: 'Europe/Riga', CY: 'Asia/Nicosia', ME: 'Europe/Podgorica', EE: 'Europe/Tallinn', GE: 'Asia/Tbilisi', RS: 'Europe/Belgrade', LT: 'Europe/Vilnius', SK: 'Europe/Bratislava', RO: 'Europe/Bucharest', MT: 'Europe/Malta', HN: 'America/Tegucigalpa', PA: 'America/Panama', JO: 'Asia/Amman', NP: 'Asia/Kathmandu', SA: 'Asia/Riyadh', ZW: 'Africa/Harare', BS: 'America/Nassau', PF: 'Pacific/Tahiti', UA: 'Europe/Kyiv', AR: 'America/Argentina/Buenos_Aires', UY: 'America/Montevideo', MK: 'Europe/Skopje', AL: 'Europe/Tirane', MV: 'Indian/Maldives', TN: 'Africa/Tunis', GI: 'Europe/Gibraltar', MC: 'Europe/Monaco', AD: 'Europe/Andorra', VI: 'America/St_Thomas', SX: 'America/Lower_Princes', TZ: 'Africa/Dar_es_Salaam', UG: 'Africa/Kampala', QA: 'Asia/Qatar', LK: 'Asia/Colombo', KH: 'Asia/Phnom_Penh', EC: 'America/Guayaquil', CU: 'America/Havana', FJ: 'Pacific/Fiji', MU: 'Indian/Mauritius' };
 // US states that sit in a single time zone (states split across two zones are left out rather than guessed).
 const STATE_TZ = (() => { const z = {}; const put = (tz, l) => l.split('|').forEach(s => z[s] = tz);
   put('America/New_York', 'Connecticut|Delaware|Georgia|Maine|Maryland|Massachusetts|New Hampshire|New Jersey|New York|North Carolina|Ohio|Pennsylvania|Rhode Island|South Carolina|Vermont|Virginia|West Virginia');
@@ -321,6 +360,18 @@ function stateFromName(n) {
 const BEACH_AT = { 'broad-haven-beach-pembrokeshire': [51.782, -5.106] };
 // Cams whose owner has turned off showing the YouTube stream elsewhere, with the owner's own webcam page: no embed offered.
 const OWN_PAGE = { 'broad-haven-beach-pembrokeshire': 'https://www.havensports.co.uk/broad-haven-webcam/' };
+// The place of a cam in words, most exact first: "Tokyo, Japan", "Sexten, Dolomites, Italy", "near Vík, South Iceland".
+function placeOf(c, d) {
+  let own = c.area || '';
+  if (d && d.region) {
+    if (!own) { const m = String(c.name || '').match(d.re); if (m && !plainName(d.name).includes(plainName(m[1])) && !plainName(m[1]).includes(plainName(d.name))) own = m[1]; }   // the village is in the cam's name
+    const parts = own.split(', '), last = plainName(d.name).trim().split(' ').pop();
+    if (!own) own = d.name;
+    else if (d.region === 1 && !parts.some(x => d.name.includes(x) || plainName(x).includes(' ' + last + ' '))) own = [parts[0], d.name, ...parts.slice(1)].join(', ');
+  } else if (d && !/^near /.test(own)) own = d.name;
+  const bits = [...new Set([own, c.state, c.countryLabel].filter(Boolean).join(', ').split(', '))];
+  return bits.filter((x, i) => !(i && i === bits.length - 1 && bits[i - 1].endsWith(' ' + x))).join(', ');   // "North Iceland" says the country already
+}
 for (const c of cams) {
   const d = c.city = cityOf(c);
   if (c.lat != null && c.lon != null) c.exact = !c.byName;                       // real camera coordinates
@@ -333,7 +384,7 @@ for (const c of cams) {
   if (c.lat != null && c.lon != null) { c.mla = +(+c.lat).toFixed(3); c.mln = +(+c.lon).toFixed(3); c.loc = c.exact ? 'exact' : 'city'; }
   else if (g && !c.tour) { c.mla = +(g.lat + ((h % 1000) / 1000 - 0.5) * 9).toFixed(3); c.mln = +(g.lng + ((Math.floor(h / 1000) % 1000) / 1000 - 0.5) * 14).toFixed(3); c.loc = 'country'; }
   // Plain-words place, most specific first: "Tokyo, Japan" / "California, USA" / "Portugal".
-  c.place = [...new Set([(d && d.name) || c.area, c.state, c.countryLabel].filter(Boolean))].join(', ');
+  c.place = placeOf(c, d);
 }
 // Themes cut across the main category: a cam can be a harbour AND a lighthouse AND in a national park.
 const THEMES = [
@@ -418,6 +469,9 @@ const varied = l => { const left = bestFirst(l), out = [];
     for (let i = 0; i < Math.min(left.length, 40) && i < bs; i++) { const c = left[i], v = i + (two.some(o => o.category === c.category) ? 7 : 0) + (last.some(o => o.channel === c.channel) ? 9 : 0) + (last.some(o => o.loc === 'exact' && c.loc === 'exact' && Math.abs(o.lat - c.lat) < 0.05 && Math.abs(o.lon - c.lon) < 0.07) ? 14 : 0); if (v < bs) { bs = v; bi = i; } }
     out.push(left.splice(bi, 1)[0]); }
   return out; };
+// at Lake Tahoe, on Sanibel Island, in Dublin
+const AT_PLACE = /^(Lake|Mount) |^(June Mountain|Mammoth Mountain|Kilauea|Sakurajima|Morskie Oko|Cape Canaveral|Starbase|Mobile Bay)$/, ON_PLACE = / Island$|^Isle of |^(Martha.s Vineyard|Cape Cod|Outer Banks)$/;
+const inWord = name => AT_PLACE.test(name) ? 'at' : ON_PLACE.test(name) ? 'on' : 'in';
 const inThe = name => (NEEDS_THE.has(name) ? 'the ' : '') + name, many = n => n.toLocaleString('en-US');
 for (const c of cams) if (!awake(c)) c.blurb = `This camera${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''} ${OWN_PAGE[c.id] ? 'cannot be played here at the moment, but you can watch it on YouTube' : RESTING[c.id].yt ? 'can only be watched on YouTube at the moment' : 'is having a rest: it had stopped when we last checked'}. We keep its page in case it comes back.`;
 for (const c of cams) if (awake(c) && c.themes.includes('churches') && isYT(c)) c.blurb = `A live view of a place of worship${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''}. A service, a wedding or a funeral may be on camera, so please be respectful.`;
@@ -1015,7 +1069,7 @@ function camFaq(c) {
     : c.isMjpeg ? `Yes. It is a live motion stream straight from the camera, published by ${op}.`
     : `It is a live photo cam, not moving video. ${op} publishes a fresh still from the camera, updated ${every(c.refreshSeconds)}, and this page reloads it for you.${c.replayUrl ? ' You can also play a short film of about the last 24 hours.' : ''}` });
   if (c.tour) qa.push({ q: 'Where is this camera?', a: 'There is more than one. The stream moves from one camera to the next, so the view keeps changing.' });
-  else if (c.place) qa.push({ q: 'Where is this camera?', a: `It is in ${NEEDS_THE.has(c.place) ? 'the ' : ''}${c.place.replace(/, (USA|UK|Netherlands|Philippines|UAE|Maldives|Bahamas|Faroe Islands|Dominican Republic)$/, ', the $1')}.${c.loc === 'exact' ? ` The camera sits at about ${fmtCoord(c.lat, c.lon)}, and the map on this page shows the spot.` : ''}` });
+  else if (c.place) qa.push({ q: 'Where is this camera?', a: `It is ${/^near /.test(c.place) ? '' : 'in '}${NEEDS_THE.has(c.place.split(', ')[0]) ? 'the ' : ''}${c.place.replace(/, (USA|UK|Netherlands|Philippines|UAE|Maldives|Bahamas|Faroe Islands|Dominican Republic)$/, ', the $1')}.${c.loc === 'exact' ? ` The camera sits at about ${fmtCoord(c.lat, c.lon)}, and the map on this page shows the spot.` : ''}` });
   if (c.tz) qa.push({ q: 'What time is it there?', a: `The camera is in the ${c.tz.replace(/_/g, ' ')} time zone. The local time is shown under the player${c.loc === 'exact' || c.loc === 'city' ? ', along with the weather, sunrise and sunset' : ''}.` });
   qa.push({ q: 'Who runs this camera?', a: c.direct
     ? `${op} runs it and publishes the live video. Watch This Cam plays it and links back to the source.`
@@ -1146,7 +1200,7 @@ ${noEmbed(c) ? '' : `<div class="embedbox" id="embedbox" hidden>
 <p class="about">${esc(c.blurb)}</p>${NOTES[c.id] ? `\n<p class="about placenote">${esc(NOTES[c.id])}</p>` : ''}
 ${hasNow ? `<div class="nowstrip" id="now">
 <div><span>Local time</span><b id="nowtime">&nbsp;</b></div>
-<div><span>Weather ${c.loc === 'exact' ? 'at the camera' : 'in ' + esc(townOf(c))}</span><b id="nowwx">&nbsp;</b><i id="nowwx2"></i></div>
+<div><span>Weather ${c.loc === 'exact' ? 'at the camera' : (/^near /.test(townOf(c)) ? '' : 'in ') + esc(townOf(c))}</span><b id="nowwx">&nbsp;</b><i id="nowwx2"></i></div>
 <div><span>Sunrise</span><b id="nowrise">&nbsp;</b></div>
 <div><span>Sunset</span><b id="nowset">&nbsp;</b></div>
 </div>
@@ -1469,10 +1523,12 @@ ${hubFooter}
 </main>` + footer);
 }
 
+// The town and region pages close to a town, nearest first (a region reaches further).
+const nearTowns = d => { const l = hubCities.filter(o => o !== d).map(o => [o, kmBetween(d.lat, d.lon, o.lat, o.lon)]).filter(x => x[1] <= (d.region || x[0].region ? 110 : 80)).sort((a, b) => a[1] - b[1]).slice(0, 6); return l.length ? `<nav class="hubchips" aria-label="Places near ${esc(inThe(d.name))}"><span class="chipword">Near here</span>${l.map(([o]) => chip('/city/' + o.slug, o.name, cityCams[o.slug].length)).join('')}</nav>` : ''; };
 // City pages (the biggest webcam-search queries)
 fs.mkdirSync(path.join(DIST, 'city'), { recursive: true });
 for (const d of hubCities) {
-  const list = varied(cityCams[d.slug]), name = d.name, p = `/city/${d.slug}.html`;
+  const list = varied(cityCams[d.slug]), name = d.name, p = `/city/${d.slug}.html`, inName = inThe(name);
   // a city that is also the whole country: same cams as the country page, so that page is the one search engines should keep
   const twin = (countryName[d.cc] || '') === name && countrySlug[d.cc] ? `/place/${countrySlug[d.cc]}.html` : '';
   if (!twin) hubUrls.push(p);
@@ -1480,11 +1536,12 @@ for (const d of hubCities) {
   const topCats = Object.entries(byCat).filter(([k]) => k !== 'other').sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => CATS[k].toLowerCase());
   const live = livecount(list), country = countryName[d.cc] || '';
   const title = `${name} Live Webcams: watch ${list.length} ${list.length === 1 ? 'camera' : 'cameras'} now`;
-  const desc = hubDesc(list.length, name + (country ? ', ' + country : ''), topCats);
-  const intro = `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${name}${country ? ', ' + country : ''} right now${topCats.length ? `: ${topCats.join(', ')}` : ''}.${live ? (list.length === 1 ? ' It is live video.' : ` ${live} of them ${live === 1 ? 'is' : 'are'} live video.`) : ''} Pick one, or hit Surprise me to shuffle.`;
+  const inLand = inName + (country && !name.includes(country) ? ', ' + country : '');   // "North Iceland", not "North Iceland, Iceland"
+  const desc = hubDesc(list.length, inLand, topCats);
+  const intro = `${list.length} live ${list.length === 1 ? 'camera' : 'cameras'} streaming from ${inLand} right now${topCats.length ? `: ${topCats.join(', ')}` : ''}.${live ? (list.length === 1 ? ' It is live video.' : live === list.length ? ' All of them are live video.' : ` ${live} of them ${live === 1 ? 'is' : 'are'} live video.`) : ''} Pick one, or hit Surprise me to shuffle.`;
   const gb = guideBits('city:' + d.slug, list);
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Live webcams in ${name}`, description: gb.desc || desc, url: SITE_URL + cleanPath(p), isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Live webcams ${inWord(name)} ${inName}`, description: gb.desc || desc, url: SITE_URL + cleanPath(p), isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' },
       { '@type': 'ListItem', position: 2, name: country || 'Browse', item: (country && countrySlug[d.cc]) ? SITE_URL + '/place/' + countrySlug[d.cc] : SITE_URL + '/browse' },
@@ -1493,10 +1550,10 @@ for (const d of hubCities) {
   fs.writeFileSync(path.join(DIST, 'city', d.slug + '.html'), head(gb.title || title, gb.desc || desc, ogOf(list), twin || p, ld) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › ${(country && countrySlug[d.cc]) ? `<a href="/place/${countrySlug[d.cc]}.html">${esc(country)}</a>` : `<a href="/browse.html">Browse</a>`} › ${esc(name)}</nav>
-<div class="hubhead"><h1>Live webcams in ${esc(name)}</h1>${gb.lede}<p>${esc(intro)}</p>
-<div class="actions"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a>${mapButton('city', d.slug, list)}</div></div>
+<div class="hubhead"><h1>Live webcams ${inWord(name)} ${esc(inName)}</h1>${gb.lede}<p>${esc(intro)}</p>
+<div class="actions"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a>${mapButton('city', d.slug, list)}</div>${nearTowns(d)}</div>
 ${gb.top}<div class="grid">${list.map(card).join('')}</div>
-${gb.bottom}${NO_TRIP.has(d.cc) ? '' : hubTrip(name, 'city:' + d.slug, country && country !== name ? name + ', ' + country : name)}${hubFooter}
+${gb.bottom}${NO_TRIP.has(d.cc) ? '' : hubTrip(name, 'city:' + d.slug, (d.region ? name.split(' and ')[0] : name) + (country && country !== name ? ', ' + country : ''))}${hubFooter}
 </main>` + footer);
 }
 

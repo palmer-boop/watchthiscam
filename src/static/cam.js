@@ -44,10 +44,12 @@ function start(){surfing=true;set(true);bar.classList.add('on');btn.classList.ad
  timer=setTimeout(function(){goRnd();},DUR);}
 sp.onclick=function(e){var b=e.target.closest('button');if(!b)return;try{localStorage.setItem('wtc_surf_ms',b.dataset.ms)}catch(err){}markSpeed();if(surfing)start();};
 btn.onclick=function(){if(surfing){set(false);stop();}else start();};
+// Somebody is searching: do not jump to the next cam under their fingers, and carry on when the search is closed.
+document.addEventListener('wtc:searching',function(e){if(!surfing)return;if(e.detail){clearTimeout(timer);fill.style.transition='none';fill.style.width='0%';}else start();});
 if(get())start();
 
 // Favourites (localStorage), fullscreen, share
-function favs(){try{return JSON.parse(localStorage.getItem('wtc_favs')||'[]')}catch(e){return[]}}
+function favs(){try{var a=JSON.parse(localStorage.getItem('wtc_favs')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 var favBtn=$('fav'),fid=favBtn.dataset.id;
 function paintFav(){var on=favs().indexOf(fid)>=0;favBtn.classList.toggle('on',on);favBtn.innerHTML=on?'♥ Saved':'♡ Save';}
 favBtn.onclick=function(){var a=favs(),i=a.indexOf(fid);if(i<0)a.push(fid);else a.splice(i,1);try{localStorage.setItem('wtc_favs',JSON.stringify(a))}catch(e){}paintFav();};

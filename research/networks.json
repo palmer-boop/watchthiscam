@@ -255,5 +255,13 @@
   "licenceUrl": "https://opendata.readi.de/dataset/ac67a1e6-ccac-4d6b-9f97-253fb3e092a0",
   "host": "www.bretten.de",
   "skip": "two different statements about the terms"
+ },
+ "isle-of-man": {
+  "name": "Isle of Man Government",
+  "home": "https://www.gov.im/webcams",
+  "credit": "Contains public sector information licensed under the Isle of Man Open Government Licence",
+  "licence": "Isle of Man Open Government Licence.",
+  "licenceUrl": "https://www.gov.im/about-this-site/open-government-licence",
+  "host": "images.gov.im"
  }
 }

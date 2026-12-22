@@ -1,0 +1,20 @@
+[
+ {
+  "who": "Caltrans",
+  "says": "Temporarily Unavailable",
+  "light": 229,
+  "pattern": "0000000000000000603060f0764866b875206d48000000000000000125432f4b"
+ },
+ {
+  "who": "Caltrans",
+  "says": "Temporarily Unavailable, narrow",
+  "light": 231,
+  "pattern": "0000000000000000304032403e604660d660f4900000000000000001214b2f4b"
+ },
+ {
+  "who": "NZTA",
+  "says": "Temporarily unavailable",
+  "light": 4,
+  "pattern": "0000000000000000042604a60227023a00100000000000000000000000000000"
+ }
+]

@@ -181,6 +181,8 @@ p.kbd-hint { margin: 10px 0 0; }
 .hubchips .chip:hover { border-color: #a9b6c8; }
 .hubchips .chip i { font-style: normal; font-weight: 500; color: var(--muted); margin-left: 7px; }
 .hubchips + .grid, .hubchips + .cityguide { margin-top: 22px; }
+.hubchips .chipword { align-self: center; font-size: 17px; font-weight: 600; color: var(--muted); margin-right: 4px; white-space: nowrap; }
+.hubhead .actions + .hubchips { margin: 16px 0 0; }
 .seeall { margin: 22px 0 6px; }
 .sources { padding-left: 22px; }
 .sources li { margin: 8px 0; }
