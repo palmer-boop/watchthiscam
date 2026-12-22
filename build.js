@@ -2971,8 +2971,10 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   // latitude, longitude, spot known 1 to the camera / 2 to the town / 0 not at all, time zone, 1 resting + 2 new this month + 4 the card shows the real view
   // + 8 has a day picture of its own + 16 on a surf spot but of another kind, place]
   // rgs: the regions with a page, [address, name, which rows of cams are in it, how to say it when that is not "in <name>"].
-  const rowOf = new Map(ORDER.map((c, i) => [c, i]));
-  fs.writeFileSync(path.join(DIST, 'all.js'), 'window.WTC_ALL=' + JSON.stringify({ cats, cos, pls, tzs: TZS, rgs: hubRegions.map(r => [r.slug, r.name, regionCams[r.slug].map(c => rowOf.get(c)).filter(i => i != null).sort((a, b) => a - b), ...(r.at === 'in ' + r.name ? [] : [r.at])]), fw: Object.fromEntries(cams.filter(isFW).map(c => [c.id, (c.source.match(/\/webcam\/([^/]+)/) || [])[1]])), cams: ORDER.map(c => {
+  // sts: Browse reads the state out of the place ("Malibu, California, USA"). Here are the few rows where that is not the state whose page has the cam ("Central Florida, USA").
+  const rowOf = new Map(ORDER.map((c, i) => [c, i])), stateSaid = c => (/([^,]+), USA$/.exec(c.place || '') || ['', ''])[1].trim(), sts = {};
+  ORDER.forEach((c, i) => { const own = c.state || '', said = stateSaid(c); if (own !== said && (hubStateSet.has(own) || hubStateSet.has(said))) sts[i] = own; });
+  fs.writeFileSync(path.join(DIST, 'all.js'), 'window.WTC_ALL=' + JSON.stringify({ cats, cos, pls, tzs: TZS, rgs: hubRegions.map(r => [r.slug, r.name, regionCams[r.slug].map(c => rowOf.get(c)).filter(i => i != null).sort((a, b) => a - b), ...(r.at === 'in ' + r.name ? [] : [r.at])]), sts, fw: Object.fromEntries(cams.filter(isFW).map(c => [c.id, (c.source.match(/\/webcam\/([^/]+)/) || [])[1]])), cams: ORDER.map(c => {
     const known = c.loc === 'exact' ? 1 : c.loc === 'city' ? 2 : 0;
     return [c.id, seoName(c), at(ci[c.countryLabel]), at(ki[c.category]), isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), known ? rnd(c.mla, known === 1 ? 3 : 2) : null, known ? rnd(c.mln, known === 1 ? 3 : 2) : null, known,
       c.tz ? tzIdx[c.tz] : -1, (awake(c) ? 0 : 1) + (fresh.has(c.id) ? 2 : 0) + (realFrame(c) ? 4 : 0) + (ownDay(c) && awake(c) ? 8 : 0) + (c.category !== 'surf' && isKind(c, 'surf') ? 16 : 0), at(pi[c.place])];
