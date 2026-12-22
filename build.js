@@ -8,6 +8,7 @@ const RESTING = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT,
 const awake = c => !RESTING[c.id];
 // A number beside a link counts the cams that are awake, and so does the page it opens. The resting ones are named apart there ("8 more are resting").
 const awakeIn = l => l.filter(awake).length, nTag = n => n ? `<span class="n">${many(n)}</span>` : '';
+const restLast = l => [...l.filter(awake), ...l.filter(c => !awake(c))];   // and on every list page they come after all the others
 // Asleep for more than three weeks, or only shown on its owner's site: the page stays for people who have the address, but Google is not sent there.
 const quiet = c => { const r = RESTING[c.id]; return !!r && (!!r.own || Date.now() - Date.parse(r.since || new Date()) > 21 * 864e5); };
 // California road cams come with the agency's own codes in the name ("TVD32 -- I-80 : ...") and a kind guessed from it (a "Beach Blvd"
@@ -1606,7 +1607,7 @@ const pickButton = (list, say) => awakeIn(list) < 2 ? '' : `<a class="btn" id="p
 const hubButtons = (list, say, extra) => `<div class="actions">${pickButton(list, say)}${extra || ''}${wallOf(list)}</div>`;
 const HUBJS = `<script src="/hub.js?v=${versionOf('hub.js')}" defer></script>`;
 const hubUrls = [];
-// The cams of a list that have stopped for now come last in it, and are named apart from its number.
+// The cams of a list that have stopped for now are named apart from its number.
 const restLine = list => { const r = list.length - awakeIn(list); return !r || r === list.length ? '' : r === 1 ? ' One more is resting: it has stopped for now.' : ` ${many(r)} more are resting: they have stopped for now.`; };
 // The line under the headline of a place: how many cams, how many of them live video, what the others do, and how many are resting.
 const countLine = (list, where, kinds) => { const n = awakeIn(list), live = livecount(list); return !n ? `${list.length === 1 ? 'Our only camera' : 'All our cameras'} from ${where} ${list.length === 1 ? 'is resting: it has' : 'are resting: they have'} stopped for now.` : `${many(n)} live ${n === 1 ? 'camera' : 'cameras'} from ${where}${kinds.length ? `: ${kinds.join(', ')}` : ''}. ${n === 1 ? (live ? 'It is live video.' : 'It is a photo cam, which regularly sends a new picture.') : live === n ? 'All of them are live video.' : !live ? 'They are photo cams, which regularly send a new picture.' : live === 1 ? `One is live video, the ${n === 2 ? 'other one regularly sends' : 'others regularly send'} a new picture.` : n - live === 1 ? 'All but one are live video.' : `${many(live)} are live video, the others regularly send a new picture.`}` + restLine(list); };
@@ -1657,7 +1658,7 @@ const LONG = 50, partChips = (list, query, parks) => {
 };
 // Country pages
 for (const co of hubCountries) {
-  const list = varied(cams.filter(c => c.country === co)), name = countryName[co], p = `/place/${countrySlug[co]}.html`;
+  const list = restLast(varied(cams.filter(c => c.country === co))), name = countryName[co], p = `/place/${countrySlug[co]}.html`;
   hubUrls.push(p);
   const n = awakeIn(list), topCats = topKinds(list, 4), say = `Surprise me in ${inThe(name)}`;
   const title = name + ' Live Webcams' + watchNow(n);
@@ -1731,7 +1732,7 @@ const nearTowns = d => { const l = hubCities.filter(o => o !== d).map(o => [o, k
 // City pages (the biggest webcam-search queries)
 fs.mkdirSync(path.join(DIST, 'city'), { recursive: true });
 for (const d of hubCities) {
-  const list = [...varied(cityCams[d.slug].filter(c => c.category !== 'traffic')), ...cityCams[d.slug].filter(c => c.category === 'traffic')], name = d.name, p = `/city/${d.slug}.html`, inName = inThe(name);
+  const list = restLast([...varied(cityCams[d.slug].filter(c => c.category !== 'traffic')), ...cityCams[d.slug].filter(c => c.category === 'traffic')]), name = d.name, p = `/city/${d.slug}.html`, inName = inThe(name);
   // a city that is also the whole country: same cams as the country page, so that page is the one search engines should keep
   const twin = (countryName[d.cc] || '') === name && countrySlug[d.cc] ? `/place/${countrySlug[d.cc]}.html` : '';
   if (!twin) hubUrls.push(p);
@@ -1766,7 +1767,7 @@ ${roads.length ? `<details class="roads"${roads.length < 9 ? ' open' : ''}><summ
 }
 
 // ---- US state pages + theme pages ----
-const videoFirst = l => bestFirst(l).sort((a, b) => (isPhoto(a) ? 1 : 0) - (isPhoto(b) ? 1 : 0));
+const videoFirst = l => restLast(bestFirst(l).sort((a, b) => (isPhoto(a) ? 1 : 0) - (isPhoto(b) ? 1 : 0)));
 function writeHub({ dir, slug, title, desc, h1, intro, list, say, chips, crumbsHtml, crumbLd, after, lede, clock, buttons, sub, partOf, restName, links, all }) {
   const p = `/${dir}/${slug}.html`; hubUrls.push(p);
   const how = partOf ? null : sunHow(dir + '/' + slug, list), [start, first] = startHere(list, sub, how), others = list.filter(c => !first.includes(c));
@@ -1859,7 +1860,7 @@ for (const t of hubThemes) {
 // ---- Region pages (Bavaria, the Canary Islands, British Columbia...) ----
 fs.mkdirSync(path.join(DIST, 'region'), { recursive: true });
 for (const r of hubRegions) {
-  const list = [...varied(regionCams[r.slug].filter(c => c.category !== 'traffic')), ...regionCams[r.slug].filter(c => c.category === 'traffic')], n = awakeIn(list), live = livecount(list), land = countryName[r.cc], [prep, ...rest] = r.at.split(' ');
+  const list = restLast([...varied(regionCams[r.slug].filter(c => c.category !== 'traffic')), ...regionCams[r.slug].filter(c => c.category === 'traffic')]), n = awakeIn(list), live = livecount(list), land = countryName[r.cc], [prep, ...rest] = r.at.split(' ');
   const topCats = topKinds(list, 3), say = 'Surprise me ' + r.at, id = 'region=' + r.slug, where = r.at + (r.full.includes(land) || r.name.includes(land) ? '' : ', ' + land);
   const towns = byNumber(hubCities.filter(d => cityRegion[d.slug] === r).map(goCity));
   writeHub({ dir: 'region', slug: r.slug, list, say, lede: r.lede, chips: n > LONG ? hubChips(r.at, id, list, towns, 'Towns and places') : '',
