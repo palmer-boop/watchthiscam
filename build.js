@@ -949,7 +949,7 @@ fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam: live camer
 <div class="grid" id="nightgrid"></div>
 <div class="section-head"><h2>Thrills <span class="muted-h">the dramatic ones</span></h2><a href="/thrills.html">See all →</a></div>
 <div class="grid fewer" id="thrillgrid">${thrills.slice(0, 8).map(card).join('')}</div>
-<div class="section-head"><h2>Browse by country</h2><a href="/map.html">All ${hubCountries.length} on the map →</a></div>
+<div class="section-head"><h2>Browse by country</h2><a href="/map.html">See them on the map →</a></div>
 <div class="tiles">${placeTiles}</div>
 <div class="section-head"><h2>Popular cities</h2></div>
 <div class="tiles five">${cityTiles}</div>
@@ -1009,7 +1009,7 @@ function findPages() {
 <select id="br-show" aria-label="Video or photo"><option value="">Video or photo</option><option value="video">Live video</option><option value="photo">Photos</option></select>
 <select id="br-sort" aria-label="Order"><option value="">Good to watch now</option><option value="new">Newest first</option><option value="az">A to Z</option></select>
 </div>
-<noscript><style>.br-bar{display:none}</style></noscript>
+<noscript><style>.br-bar{display:none}noscript .sunnote{margin-top:16px}</style><p class="sunnote">These are 48 of our cams. Choosing from all of them needs JavaScript, which is switched off in this browser. But each kind of cam and each country has a page of its own: <a href="/places.html">all places and kinds of cam</a>.</p></noscript>
 <div class="br-note" id="br-note"></div>
 <p class="fd-say" id="br-say" role="status"></p>
 <div class="grid br-grid" id="br-grid">
@@ -1570,7 +1570,7 @@ const startWith = (picks, list, sub) => { if (!picks.length) return [...startHer
 // 'light' for most kinds, 'evening' for city streets (the lights are part of it until about half past ten), 'dark' for the northern lights. Not for indoor, underwater and kitten cams.
 const SUNSORT = { 'kind/city': 'evening', 'kind/bar': '', 'kind/space': '', 'kind/other': '', 'theme/indoors': '', 'theme/underwater': '', 'theme/cat-cams': '', 'theme/dog-cams': '', 'theme/churches': '', 'theme/observatories': '', 'theme/squares-and-markets': 'evening', 'theme/northern-lights': 'dark' };
 const SUNWORD = { light: 'Cams where it is light now come first.', evening: 'Cams where it is daytime or evening now come first.', dark: 'Cams where it is dark now come first.' };
-const sunHow = (at, list) => list.filter(sunAt).length < 16 ? '' : at in SUNSORT ? SUNSORT[at] : 'light', sunAt = c => awake(c) && c.mla != null && (c.loc === 'exact' || c.loc === 'city') ? ` data-at="${c.mla.toFixed(1)},${c.mln.toFixed(1)}"` : '';
+const sunHow = (at, list) => list.filter(sunAt).length < 16 ? '' : at in SUNSORT ? SUNSORT[at] : 'light', sunAt = c => awake(c) && c.mla != null && (c.loc === 'exact' || c.loc === 'city') && !/\.svg$/.test(realThumb(c)) ? ` data-at="${c.mla.toFixed(1)},${c.mln.toFixed(1)}"` : '';
 // A card that says where its cam is, for the order by daylight and for the button at the top (hub.js). Also on the pages of places so wide that it can be day at one end and night at the other: the USA, Spain with the Canary Islands.
 const cardAt = (c, sub, say) => cardWith(c, sub, say).replace('class="card"', `class="card"${sunAt(c)}`), wide = list => { const l = list.filter(sunAt).map(c => c.mln); return l.length > 3 && Math.max(...l) - Math.min(...l) > 12; };
 const sunGrid = (how, list, sub, quiet) => {
@@ -1599,7 +1599,7 @@ const ONE = { city: 'city', beach: 'beach', surf: 'surf', harbour: 'harbour', tr
   waterfalls: 'waterfall', 'national-parks': 'national park', universities: 'university', 'river-cams': 'river', 'ocean-buoys': 'ocean buoy', observatories: 'observatory', 'mountain-huts': 'mountain hut', glaciers: 'glacier', 'squares-and-markets': 'square or market', 'piers-and-boardwalks': 'pier or boardwalk',
   castles: 'castle', churches: 'church', indoors: 'indoor', 'eagle-cams': 'eagle', 'osprey-cams': 'osprey', 'stork-cams': 'stork', 'falcon-cams': 'falcon', 'owl-cams': 'owl', 'penguin-cams': 'penguin', 'manatee-cams': 'manatee', 'safari-cams': 'safari', 'cat-cams': 'cat', 'dog-cams': 'dog', 'farm-cams': 'farm animal', 'seal-and-otter-cams': 'seal or otter' };
 const oneOf = k => ROAD_COPY[k] ? '' : ONE[k] || (themeBySlug[k] ? themeBySlug[k].name.toLowerCase().replace(/ cams$/, '') : k), manyOf = k => oneOf(k).replace(' or ', ' and '), onRoad = k => ROAD_COPY[k] ? 'on ' + themeBySlug[k].name : '';
-const oneCam = k => [oneOf(k), 'cam', onRoad(k)].filter(Boolean).join(' '), manyCams = k => [manyOf(k), 'cams', onRoad(k)].filter(Boolean).join(' ');
+const oneCam = k => k === 'other' ? 'cam from this page' : [oneOf(k), 'cam', onRoad(k)].filter(Boolean).join(' ');
 // The big button at the top of a list page says what it opens: one of the cams of this page. hub.js picks it, in daylight if it can; without scripts it is always the first one.
 const pickLine = (list, say, first) => awakeIn(list) < 2 ? '' : ` ${first || 'Pick one'}, or press “${say}”.`;
 const wallOf = list => { const l = list.filter(c => isView(c) && !isFW(c) && !c.strip), v = l.filter(c => !isPhoto(c)).concat(l.filter(isPhoto)).slice(0, 9), n = v.length >= 9 ? 9 : v.length >= 6 ? 6 : v.length >= 4 ? 4 : 0; return n ? `<a class="btn ghost wide-only" href="/wall#cams=${v.slice(0, n).map(c => c.id).join(',')}&amp;n=${n}&amp;screen=1">Watch ${n} at once</a>` : ''; };
@@ -1647,6 +1647,8 @@ function hubChips(where, query, list, parts, partWord) {
   return (kinds.length > 1 ? `<nav class="hubchips" aria-label="Kinds of cam ${esc(where)}">${kinds.map(([x, n]) => chip(`/browse?kind=${x}&amp;${query}`, CATS[x], n, ' rel="nofollow"')).join('')}</nav>` : '')
     + (parts.length ? `<nav class="hubchips" aria-label="${partWord}">${byNumber(parts).slice(0, max).map(([t, h, n]) => chip(h.replace(/\.html$/, ''), t, n)).join('')}</nav>` : '');
 }
+// Where the page starts with big pictures, the second row (its states, regions or towns) stands under them: with both rows above, a small laptop showed no picture of Italy or Spain on the first screen.
+const startIn = (chips, start) => start && chips ? chips.replace('</nav>', () => '</nav>' + start) : chips + start;
 // Short cuts at the top of a long page of one kind or theme: the countries where most of it is, the states when nearly all of it is in the USA, and for the national parks the places with a page.
 const LONG = 50, partChips = (list, query, parks) => {
   const up = list.filter(awake), by = f => { const n = {}; up.forEach(c => { const x = f(c); if (x) n[x] = (n[x] || 0) + 1; }); return Object.entries(n).filter(x => x[1] > 2).sort((a, b) => b[1] - a[1]).slice(0, 9); };
@@ -1679,7 +1681,7 @@ for (const co of hubCountries) {
 <nav class="crumbs"><a href="/">Home</a> › <a href="/browse.html">Browse</a> › ${esc(name)}</nav>
 <div class="hubhead"><h1>Live webcams in ${esc(inThe(name))}</h1>${LOCAL_HUB[co] ? `<p class="localname" lang="${LOCAL_HUB[co][0]}">${esc(LOCAL_HUB[co][1])}</p>` : ''}${gb.lede}<p>${introHtml(intro)}</p>${clockLine(inThe(name), list)}
 ${hubButtons(list, say, mapButton('country', countrySlug[co], list))}</div>
-${hubChips('in ' + inThe(name), 'country=' + countrySlug[co], list, placesIn(co), co === 'US' ? 'States' : 'Regions and towns')}${start}${grid}
+${startIn(hubChips('in ' + inThe(name), 'country=' + countrySlug[co], list, placesIn(co), co === 'US' ? 'States' : 'Regions and towns'), start)}${grid}
 ${left ? `<p class="seeall"><a class="btn ghost" href="/browse?country=${countrySlug[co]}">See all ${many(n)} cams in ${esc(inThe(name))}</a></p>` : ''}
 ${gb.bottom}${NO_TRIP.has(co) ? '' : hubTrip(name, 'country:' + co)}${moreLinks([co === 'US' ? 'Cams by state' : 'Regions and towns', placesIn(co).length > 14 ? placesIn(co) : []], ['Countries nearby', nearest(co, hubCountries, x => x, 10).map(goCountry)], ['The same kinds of cam around the world', kindsIn(list)])}
 </main>${HUBJS}` + footer);
@@ -1705,7 +1707,7 @@ for (const k of hubCats) {
   const countries = [...new Set(list.filter(awake).map(c => c.countryLabel).filter(Boolean))];
   const live = livecount(list), lc = label.toLowerCase();
   const title = surf ? `Live surf cams with tides and a surf report | Watch This Cam` : `Live ${label}: watch ${many(n)} now | Watch This Cam`;
-  const desc = surf ? `Watch ${many(n)} live surf cams, grouped by coast, with tides and a wave forecast. California, Hawaii, Florida, Ireland, Cornwall, Portugal, South Africa and more. Free, no sign-up.` : `Watch ${many(n)} live ${lc} from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'} right now${live ? `, ${live} of them live video` : ''}. Pick one, or shuffle through them with Surprise me. Free to watch, no sign-up.`;
+  const desc = surf ? `Watch ${many(n)} live surf cams, grouped by coast, with tides and a wave forecast. California, Hawaii, Florida, Ireland, Cornwall, Portugal, South Africa and more. Free, no sign-up.` : `Watch ${many(n)} live ${lc} from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'} right now${live ? `, ${live} of them live video` : ''}.${pickLine(list, say)} Free to watch, no sign-up.`;
   const intro = `${many(n)} live ${lc} from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'} around the world${live ? `, ${live} of them live video` : ''}.${restLine(list)}${pickLine(list, say, 'Watching is free: pick one')}`;
   const how = sunHow('kind/' + k, list), [start, first] = surf ? ['', []] : startHere(list, subWhere, how), shown = list.filter(c => !first.includes(c)).slice(0, 160);
   const ld = [
@@ -1781,7 +1783,7 @@ function writeHub({ dir, slug, title, desc, h1, intro, list, say, chips, crumbsH
 <nav class="crumbs">${crumbsHtml}</nav>
 <div class="hubhead"><h1>${esc(h1)}</h1>${lede ? `<p class="citylede">${esc(lede)}</p>` : ''}<p>${introHtml(intro)}</p>${clock || ''}
 ${hubButtons(list, say, buttons)}${dir === 'theme' ? chips : ''}</div>
-${dir === 'theme' ? '' : chips}${start}${grid}
+${dir === 'theme' ? start : startIn(chips, start)}${grid}
 ${left ? `<p class="seeall"><a class="btn ghost" href="${all}">See all ${many(awakeIn(list))} cams</a></p>` : ''}
 ${after || ''}
 ${links}
@@ -1849,7 +1851,7 @@ for (const t of hubThemes) {
   const countries = [...new Set(list.filter(awake).map(c => c.countryLabel).filter(Boolean))], from = countries.length ? ` from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'}` : '';
   writeHub({ dir: 'theme', slug: t.slug, list, say, chips: partChips(list, 'theme=' + t.slug, t.slug === 'national-parks'),
     title: `${pageName}: watch ${many(n)} now | Watch This Cam`,
-    desc: `${what}: ${many(n)} live cameras${from}, free to watch right now on Watch This Cam. Pick one, or shuffle through them with Surprise me.`,
+    desc: `${what}: ${many(n)} live cameras${from}, free to watch right now on Watch This Cam.${pickLine(list, say)}`,
     h1: pageName,
     intro: `${what}. ${many(n)} live cameras${from}${live ? `, ${live} of them live video` : ''}.${restLine(list)}${pickLine(list, say)}`,
     crumbsHtml: `<a href="/">Home</a> › <a href="/browse.html">Browse</a> › ${esc(t.name)}`,
