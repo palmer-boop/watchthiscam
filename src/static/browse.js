@@ -57,11 +57,11 @@
     const k = 'theme=' + t;
     return !t || k in SETS ? Promise.resolve() : fetch('/theme/' + t + '.json').then(r => (r.ok ? r.json() : r.status === 404 ? null : Promise.reject(new Error(r.status)))).then(x => { SETS[k] = x && { name: x.name, said: x.said, at: x.at, has: new Set(x.ids) }; });
   }
-  // The regions are in the list of cams; the state is the last word but one of an address in the USA ("Malibu, California, USA").
+  // The regions are in the list of cams; the state is the last word but one of an address in the USA ("Malibu, California, USA"), or it is in the short list of exceptions.
   function getArea(k) {
     if (!k || k in SETS) return;
-    const id = k.split('=')[1], g = /^region/.test(k) && (A.rgs || []).find(x => x[0] === id), stateOf = r => (/([^,]+), USA$/.exec(A.pls[r[11]] || '') || ['', ''])[1].trim();
-    const l = g ? g[2].map(i => A.cams[i]) : /^state/.test(k) ? A.cams.filter(r => slug(stateOf(r)) === id) : [], name = g ? g[1] : l.length ? stateOf(l[0]) : '';
+    const id = k.split('=')[1], g = /^region/.test(k) && (A.rgs || []).find(x => x[0] === id), stateOf = (r, i) => A.sts && i in A.sts ? A.sts[i] : (/([^,]+), USA$/.exec(A.pls[r[11]] || '') || ['', ''])[1].trim();
+    const l = g ? g[2].map(i => A.cams[i]) : /^state/.test(k) ? A.cams.filter((r, i) => slug(stateOf(r, i)) === id) : [], name = g ? g[1] : l.length ? stateOf(l[0], A.cams.indexOf(l[0])) : '';
     SETS[k] = l.length ? { name, at: g && g[3] || 'in ' + name, has: new Set(l.map(r => r[0])) } : null;
   }
   // A theme, region or state that we do not have is left out, like any other filter with a wrong word in it.
