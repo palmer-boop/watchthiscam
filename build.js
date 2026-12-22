@@ -1883,6 +1883,19 @@ const nowPts = (() => {
   }
 })();
 fs.writeFileSync(path.join(DIST, 'nowpts.js'), 'window.NOWPTS=' + JSON.stringify(nowPts) + ';');
+// The snow page asks about 240 other spots, where it is likely to snow at this time of year: every ski area, then mountains, then towns in the cold parts of the
+// world, spread out. One spot stands for a whole resort; the other cams right there (7th field: [id, name]) share its answer, so they cost the weather service nothing.
+const SNOW_NOT = new Set(['indoors', 'churches', 'underwater', 'zoos-and-aquariums', 'cat-cams', 'dog-cams']);
+const snowPts = (() => {
+  const month = new Date().getMonth(), up = c => month > 4 && month < 9 ? -c.mla : c.mla;   // from June to September the winter is in the south
+  const fit = cams.filter(c => awake(c) && (c.loc === 'exact' || c.loc === 'city') && !['space', 'bar', 'other', 'traffic'].includes(c.category) && !c.themes.some(t => SNOW_NOT.has(t)) && !/\binside\b|indoor|\broom\b|studio|barn|stable|office/i.test(c.name));
+  const face = c => (isFW(c) ? 2e4 : 0) + (isPhoto(c) ? 1e4 : 0) + RANK[c.id], list = fit.slice().sort((a, b) => face(a) - face(b)), out = [], hill = c => /^(ski|mountain|volcano)$/.test(c.category);
+  const take = (ok, km, most) => { for (const c of list) if (most > 0 && out.length < 240 && ok(c) && !out.some(o => Math.abs(o.mla - c.mla) < km / 100 && kmBetween(o.mla, o.mln, c.mla, c.mln) < km)) { out.push(c); most--; } };
+  take(c => c.category === 'ski' && up(c) > 25, 12, 240); take(c => hill(c) && up(c) > 27, 45, 60); take(c => up(c) > 42, 220, 240); take(c => up(c) > 35, 120, 240); take(hill, 60, 240);
+  const beside = (c, o) => o !== c && hill(o) === hill(c) && (LOOKS[o.id] || 3) >= 3 && !out.includes(o) && (c.loc === 'exact' && o.loc === 'exact' ? Math.abs(o.mla - c.mla) < .05 && kmBetween(o.mla, o.mln, c.mla, c.mln) < 4 : c.loc === o.loc && c.place === o.place);
+  return out.map(c => { const by = bestFirst(fit.filter(o => beside(c, o))).slice(0, 3).map(o => [o.id, o.name]); return [c.id, c.name, c.place, thumb(c), +c.mla.toFixed(3), +c.mln.toFixed(3), ...(by.length ? [by] : [])]; });
+})();
+fs.writeFileSync(path.join(DIST, 'snowpts.js'), 'window.SNOWPTS=' + JSON.stringify(snowPts) + ';');
 // Sun pages: every outdoor cam whose spot is known, one per quarter-degree square, a YouTube cam first so the page can play it.
 const SUN_KINDS = new Set(['beach', 'surf', 'harbour', 'city', 'mountain', 'ski', 'nature', 'landmark', 'volcano', 'weather', 'other']);
 const SUN_NOT = /(nest|feeder|kitten|pupp|\bdogs?\b|\bcats?\b|inside|indoor|\broom\b|studio|\bbar\b|\bpub\b|saloon|aquarium|\bzoo\b|barn|church|chapel|cathedral|shrine|\bmass\b|altar|office|museum|warehouse|stable|hive|tank)/i;
@@ -1940,7 +1953,7 @@ const LIVE_PAGES = [
     intro: 'Where is it properly cold right now? We check the temperature at our camera locations around the world and rank them, coldest first. Click any one to watch it live.' },
   { slug: 'snowing', mode: 'snow', nav: 'Where it is snowing now', sub: 'Live snow, heaviest first', title: 'Is it snowing right now? Live cams where snow is falling', metaTitle: 'Where is it snowing right now? Live snow webcams | Watch This Cam',
     desc: 'Live webcams where snow is falling right now, heaviest first. We check the current weather at our camera locations around the world every time you load the page.',
-    intro: 'Want to watch it snow? We check the current weather at our camera locations around the world and list every one where snow is falling right now, heaviest first. Click any one to watch it live.' },
+    intro: 'Want to watch it snow? We check the weather at our ski and mountain cams and in the colder towns, and list the ones where snow is falling right now. The ones in daylight come first, with the heaviest snow on top. Click any one to watch it live.' },
 ];
 const liveNav = cur => `<nav class="linkrow" style="margin:0 0 18px">${[...LIVE_PAGES.map(l => [l.slug, l.nav]), ['northern-lights', 'Northern lights tonight'], ['earthquakes', 'Earthquakes this week']].filter(x => x[0] !== cur).map(x => `<a href="/live/${x[0]}.html">${x[1]}</a>`).join('')}<a href="/new.html">Newest cams</a></nav>`;
 const liveLd = (title, desc, p) => [
@@ -1955,12 +1968,12 @@ for (const l of LIVE_PAGES) {
 <main class="wrap article">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/live/">Right now</a> › ${esc(l.nav)}</nav>
 <div class="hubhead"><h1>${esc(l.title)}</h1><p class="lede">${esc(l.intro)}</p></div>
-<div class="bignum"><b id="big">…</b><span id="bigtxt">${l.sun ? `Working out where the sun is at ${sunPts.length} camera locations…` : `Checking the ${l.mode === 'snow' ? 'weather' : 'temperature'} at ${nowPts.length} camera locations…`}</span></div>
+<div class="bignum"><b id="big">…</b><span id="bigtxt">${l.sun ? `Working out where the sun is at ${sunPts.length} camera locations…` : l.mode === 'snow' ? `Checking the weather at ${snowPts.length} places…` : `Checking the temperature at ${nowPts.length} camera locations…`}</span></div>
 ${l.sun ? '<div id="sunplay"></div>\n' : ''}<div class="rank" id="rank"></div>
-${l.sun ? `<p class="note"><span id="stamp"></span> We work out the sun's position at ${sunPts.length} outdoor camera locations as the page loads. Cloud cover is from the nearest forecast point, so the picture on a cam can differ a little, and not every camera faces the sun. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>.</p>` : `<p class="note"><span id="stamp"></span> We check one camera location in each part of the world we cover (${nowPts.length} in all), so this ${l.mode === 'snow' ? 'covers our cams, not every place on earth. The weather is from the nearest forecast point, so the picture on a cam can differ a little' : 'is the ' + (l.mode === 'warm' ? 'warmest' : 'coldest') + ' of our cams, not of every place on earth'}. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>.</p>`}
+${l.sun ? `<p class="note"><span id="stamp"></span> We work out the sun's position at ${sunPts.length} outdoor camera locations as the page loads. Cloud cover is from the nearest forecast point, so the picture on a cam can differ a little, and not every camera faces the sun. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>.</p>` : `<p class="note"><span id="stamp"></span> ${l.mode === 'snow' ? `We check ${snowPts.length} places each time: ski areas first, then mountains, then towns in the cold parts of the world. It can snow at our other cams too. The weather is from the nearest forecast point, so the picture on a cam can differ a little` : `We check one camera location in each part of the world we cover (${nowPts.length} in all), so this is the ${l.mode === 'warm' ? 'warmest' : 'coldest'} of our cams, not of every place on earth`}. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>.</p>`}
 ${liveNav(l.slug)}
 </main>
-<script src="/${l.sun ? 'sunpts' : 'nowpts'}.js"></script><script src="/live.js"></script>` + footer);
+<script src="/${l.sun ? 'sunpts' : l.mode === 'snow' ? 'snowpts' : 'nowpts'}.js"></script><script src="/live.js?v=${versionOf('live.js')}"></script>` + footer);
 }
 // Northern lights: NOAA's Kp index + the cams far enough north to see them.
 {
@@ -1983,7 +1996,7 @@ ${liveNav(l.slug)}
 <p class="note">NOAA's 30-minute aurora forecast for the northern half of the world. Kp index, forecast and map: <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA Space Weather Prediction Center</a>. See also our guide to <a href="/guide/northern-lights-live-cams.html">watching the northern lights live</a>.</p>
 ${liveNav('northern-lights')}
 </main>
-<script src="/live.js"></script>` + footer);
+<script src="/live.js?v=${versionOf('live.js')}"></script>` + footer);
 }
 // Earthquakes: USGS feed on a map, each with its nearest cam.
 {
@@ -2001,7 +2014,7 @@ ${liveNav('northern-lights')}
 ${liveNav('earthquakes')}
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-<script src="/all.js"></script><script src="/live.js"></script>` + footer);
+<script src="/all.js"></script><script src="/live.js?v=${versionOf('live.js')}"></script>` + footer);
 }
 // Newest cams: by the day each first appeared on the site (research/added.json, kept by merge.js).
 const ADDED = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'added.json'))); } catch (e) { return {}; } })();
@@ -2817,7 +2830,7 @@ ${ev.safety ? `<p class="note">${esc(ev.safety)}</p>` : ''}
 </main>
 ${ev.map !== false ? '<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>' : ''}
 <script>window.EVT=${inlineJson({ alerts: ev.alerts || null, volcano: ev.volcano || null })};</script>
-<script src="/event.js"></script>` + footer);
+<script src="/event.js?v=${versionOf('event.js')}"></script>` + footer);
 }
 // Index of event pages (live first, then past)
 {

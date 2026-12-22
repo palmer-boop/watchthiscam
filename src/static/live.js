@@ -1,13 +1,13 @@
 // Watch This Cam: the "right now" pages (sunsets / sunrises, warmest / coldest cams, snow, northern lights, earthquakes).
-// The page says which one it is with <body data-live="warm|cold|aurora|quakes">.
+// The page says which one it is with <body data-live="warm|cold|snow|sunset|sunrise|aurora|quakes">, or "menu" for the page with a box for each of them.
 (function(){
 var mode=document.body.getAttribute('data-live');
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function row(rk,href,img,name,sub,val,small){
- return '<a class="rankrow" href="'+href+'"><span class="rk">'+rk+'</span><img loading="lazy" src="'+esc(img)+'" alt="" onerror="this.style.visibility=\'hidden\'"><span class="nm"><b>'+esc(name)+'</b><i>'+esc(sub)+'</i></span><span class="val">'+val+(small?'<small>'+small+'</small>':'')+'</span></a>';}
+ return '<a class="rankrow" href="'+href+'"><span class="rk">'+rk+'</span><img loading="lazy" src="'+esc(img)+'" alt="" onerror="this.style.visibility=\'hidden\'"><span class="nm"><b>'+esc(name)+'</b><i>'+esc(sub)+'</i></span><span class="val">'+val+(small?' <small>'+small+'</small>':'')+'</span></a>';}
 function clock(d){return d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});}
-function ago(ms){var m=Math.round((Date.now()-ms)/60000);if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' hours ago';return Math.round(h/24)+' days ago';}
+function ago(ms){var m=Math.round((Date.now()-ms)/60000);if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+(h===1?' hour ago':' hours ago');return Math.round(h/24)+' days ago';}
 function km(a,b,c,d){var R=6371,t=Math.PI/180,x=(c-a)*t,y=(d-b)*t,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*t)*Math.cos(c*t)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h));}
 // Height of the sun above the horizon, in degrees (negative = below).
 function sunAlt(lat,lon,ms){var r=Math.PI/180,n=ms/86400000-10957.5,L=(280.46+0.9856474*n)%360,g=(357.528+0.9856003*n)*r,
@@ -20,12 +20,13 @@ if(mode==='warm'||mode==='cold'){(function(){
  var P=window.NOWPTS||[],key='wtc_temps2',c=null;
  function paint(){
   var a=[];for(var i=0;i<P.length;i++)if(c.t[i]!=null)a.push({p:P[i],t:c.t[i]});
-  if(!a.length){$('rank').innerHTML='<p class="note">The weather service did not answer just now. Try again in a minute.</p>';return;}
+  if(!a.length){$('big').textContent='';$('bigtxt').textContent='';$('rank').innerHTML='<p class="note">The weather service did not answer just now. Try again in a minute.</p>';return;}
   a.sort(function(x,y){return mode==='warm'?y.t-x.t:x.t-y.t;});
   $('rank').innerHTML=a.slice(0,25).map(function(o,i){return row(i+1,'/cam/'+o.p[0]+'.html',o.p[3],o.p[1],o.p[2],Math.round(o.t)+'°C',Math.round(o.t*9/5+32)+'°F');}).join('');
   var b=a[0];$('big').textContent=Math.round(b.t)+'°C';
   $('bigtxt').innerHTML=(mode==='warm'?'The warmest':'The coldest')+' of the '+a.length+' cam locations we checked: <a href="/cam/'+b.p[0]+'.html">'+esc(b.p[1])+'</a>'+(b.p[2]&&b.p[1].indexOf(b.p[2])<0?', '+esc(b.p[2]):'')+'. That is '+Math.round(b.t*9/5+32)+'°F.';
   $('stamp').textContent='Checked at '+clock(new Date(c.at))+' your time. Reload for the latest.';
+  try{sessionStorage.setItem('wtc_fact_'+mode,JSON.stringify({at:c.at,s:Math.round(b.t)+'°C ('+Math.round(b.t*9/5+32)+'°F) in '+(b.p[2]||b.p[1]),i:b.p[3]}))}catch(e){}
  }
  try{c=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
  if(c&&c.n===P.length&&Date.now()-c.at<900000){paint();return;}
@@ -39,33 +40,65 @@ if(mode==='warm'||mode==='cold'){(function(){
 })();}
 
 // ---- Where it is snowing right now (WMO weather codes 71-77 snow, 85-86 snow showers) ----
+var SNOW={71:[1,'Light snow'],73:[2,'Snowing'],75:[3,'Heavy snow'],77:[1,'Snow grains'],85:[1,'Snow showers'],86:[3,'Heavy snow showers']};
+// Asks about the first `most` places of the list, 80 to a question. The answers are kept for a quarter of an hour, and what is known already is not asked again.
+function snowAt(P,most,done){
+ var key='wtc_snow2',id=(P[0]||[])[0]+P.length,c=null,jobs=[],sz=80;
+ try{c=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
+ if(!c||c.id!==id||Date.now()-c.at>=900000)c={id:id,at:Date.now(),w:[],t:[],got:{}};
+ for(var s=0;s<Math.min(most,P.length);s+=sz)if(!c.got[s])(function(s){var part=P.slice(s,s+sz);
+  jobs.push(fetch('https://api.open-meteo.com/v1/forecast?latitude='+part.map(function(p){return p[4];}).join(',')+'&longitude='+part.map(function(p){return p[5];}).join(',')+'&current=temperature_2m,weather_code')
+   .then(function(r){return r.json();}).then(function(j){var arr=Array.isArray(j)?j:[j];arr.forEach(function(o,i){if(o&&o.current){c.w[s+i]=o.current.weather_code;c.t[s+i]=o.current.temperature_2m;c.got[s]=1;}});}).catch(function(){}));})(s);
+ Promise.all(jobs).then(function(){if(jobs.length)try{sessionStorage.setItem(key,JSON.stringify(c))}catch(e){}done(c);});
+}
+// snowpts.js holds the places: ski areas first, then mountains, then cold towns. On top what you can really see: snow in daylight, the heaviest first.
 if(mode==='snow'){(function(){
- var P=window.NOWPTS||[],key='wtc_snow1',c=null;
- var W={71:[1,'Light snow'],73:[2,'Snowing'],75:[3,'Heavy snow'],77:[1,'Snow grains'],85:[1,'Snow showers'],86:[3,'Heavy snow showers']};
+ var P=window.SNOWPTS||[],W=SNOW,c=null;
+ // The other cams at the same resort share its weather, so they are named under it.
+ function item(o,i){var r=row(i,'/cam/'+o.p[0]+'.html',o.p[3],o.p[1],o.p[2],o.w[1],o.t!=null?Math.round(o.t)+'°C / '+Math.round(o.t*9/5+32)+'°F':'');
+  return o.p[6]?'<div class="rankset">'+r+'<p class="rankmore">Also there: '+o.p[6].map(function(m){return '<a href="/cam/'+m[0]+'.html">'+esc(m[1])+'</a>';}).join(' ')+'</p></div>':r;}
  function paint(){
-  var a=[],cold=[];for(var i=0;i<P.length;i++){if(c.w[i]!=null&&W[c.w[i]])a.push({p:P[i],w:W[c.w[i]],t:c.t[i]});else if(c.t[i]!=null)cold.push({p:P[i],t:c.t[i]});}
-  if(!a.length&&!cold.length){$('rank').innerHTML='<p class="note">The weather service did not answer just now. Try again in a minute.</p>';return;}
-  a.sort(function(x,y){return y.w[0]-x.w[0]||x.t-y.t;});
+  var a=[],cold=[];for(var i=0;i<P.length;i++){if(c.w[i]!=null&&W[c.w[i]])a.push({p:P[i],i:i,w:W[c.w[i]],t:c.t[i],d:sunAlt(P[i][4],P[i][5],Date.now())>-3?1:0});else if(c.t[i]!=null)cold.push({p:P[i],t:c.t[i]});}
+  var n=a.length+cold.length,day=0,html='';
+  if(!n){$('big').textContent='';$('bigtxt').textContent='';$('rank').innerHTML='<p class="note">The weather service did not answer just now. Try again in a minute.</p>';return;}
+  a.sort(function(x,y){return y.d-x.d||y.w[0]-x.w[0]||x.i-y.i;});a.forEach(function(o){day+=o.d;});
   if(a.length){
-   $('rank').innerHTML=a.slice(0,40).map(function(o,i){return row(i+1,'/cam/'+o.p[0]+'.html',o.p[3],o.p[1],o.p[2],o.w[1],o.t!=null?Math.round(o.t)+'°C / '+Math.round(o.t*9/5+32)+'°F':'');}).join('');
+   a.forEach(function(o,i){if(day&&day<a.length&&(i===0||i===day))html+='<h2 class="rankhead">'+(i?'Snowing too, but dark there now':'Snowing in daylight')+'</h2>';html+=item(o,i+1);});
+   $('rank').innerHTML=html;
    $('big').textContent=a.length;
-   $('bigtxt').innerHTML='of the '+P.length+' cam locations we checked '+(a.length===1?'has':'have')+' snow falling right now. Heaviest first: <a href="/cam/'+a[0].p[0]+'.html">'+esc(a[0].p[1])+'</a>.';
+   $('bigtxt').innerHTML='of the '+n+' places we checked '+(a.length===1?'has':'have')+' snow falling right now'+(day&&day<a.length?', '+day+' of them in daylight':day?'':(a.length===1?', but it is dark there':', but it is dark at all of them'))+'. Top of the list: <a href="/cam/'+a[0].p[0]+'.html">'+esc(a[0].p[1])+'</a>.';
   }else{
    cold.sort(function(x,y){return x.t-y.t;});
-   $('rank').innerHTML='<p class="note">No snow is falling at any of our camera locations right now. These are the coldest instead:</p>'+cold.slice(0,15).map(function(o,i){return row(i+1,'/cam/'+o.p[0]+'.html',o.p[3],o.p[1],o.p[2],Math.round(o.t)+'°C',Math.round(o.t*9/5+32)+'°F');}).join('');
-   $('big').textContent='0';$('bigtxt').textContent='of our camera locations have snow falling right now.';
+   $('rank').innerHTML='<p class="note">No snow is falling at any of the places we checked just now. These are the coldest instead:</p>'+cold.slice(0,15).map(function(o,i){return row(i+1,'/cam/'+o.p[0]+'.html',o.p[3],o.p[1],o.p[2],Math.round(o.t)+'°C',Math.round(o.t*9/5+32)+'°F');}).join('');
+   $('big').textContent='0';$('bigtxt').textContent='of the '+n+' places we checked have snow falling right now.';
   }
   $('stamp').textContent='Checked at '+clock(new Date(c.at))+' your time. Reload for the latest.';
  }
- try{c=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
- if(c&&c.n===P.length&&Date.now()-c.at<900000){paint();return;}
- var w=new Array(P.length),t=new Array(P.length),jobs=[],sz=80;
- for(var s=0;s<P.length;s+=sz)(function(s){var part=P.slice(s,s+sz);
-  jobs.push(fetch('https://api.open-meteo.com/v1/forecast?latitude='+part.map(function(p){return p[4];}).join(',')+'&longitude='+part.map(function(p){return p[5];}).join(',')+'&current=temperature_2m,weather_code')
-   .then(function(r){return r.json();}).then(function(j){var arr=Array.isArray(j)?j:[j];arr.forEach(function(o,i){if(o&&o.current){w[s+i]=o.current.weather_code;t[s+i]=o.current.temperature_2m;}});}).catch(function(){}));})(s);
- Promise.all(jobs).then(function(){c={at:Date.now(),n:P.length,w:w,t:t};
-  if(t.some(function(x){return x!=null;})){try{sessionStorage.setItem(key,JSON.stringify(c))}catch(e){}}
-  paint();});
+ snowAt(P,P.length,function(r){c=r;paint();});
+})();}
+
+// ---- The menu page: the boxes that can say something about this minute without much asking do so. Without an answer a box keeps its own line and picture. ----
+if(mode==='menu'){(function(){
+ function tell(k,text,src){var b=document.querySelector('[data-fact="'+k+'"]');if(!b)return;b.querySelector('span').textContent=text;var i=b.querySelector('img');
+  if(!i||!src||/\.svg$/.test(src))return;var n=new Image();n.onload=function(){if(n.naturalWidth>200){i.src=n.src;i.style.visibility='';}};n.src=src;}
+ var now=Date.now();
+ // Sunsets and sunrises: worked out here, from the positions of the best cams (the same small file the home page uses).
+ fetch('/home.json').then(function(r){return r.json();}).then(function(all){var hit={};
+  all.forEach(function(c){var a=sunAlt(c[5],c[6],now);if(a<-1||a>3.5||/aurora|northern lights/i.test(c[1])||/Animals|Planes/.test(c[7]))return;var k=sunAlt(c[5],c[6],now+600000)<a?'sunset':'sunrise';if(!hit[k])hit[k]=c;});
+  for(var k in hit)tell(k,(k==='sunset'?'Going down right now: ':'Coming up right now: ')+(hit[k][2]||hit[k][1]),hit[k][3]===0?'https://i.ytimg.com/vi/'+hit[k][4]+'/mqdefault.jpg':hit[k][4]);
+ }).catch(function(){});
+ // The warmest and the coldest: only if that page was open in the last quarter of an hour.
+ ['warm','cold'].forEach(function(k){try{var f=JSON.parse(sessionStorage.getItem('wtc_fact_'+k)||'null');if(f&&now-f.at<900000)tell(k,'Right now: '+f.s,f.i);}catch(e){}});
+ // Snow: the first 80 places, in one question. The snow page asks only for the rest.
+ var P=window.SNOWPTS||[];
+ if(P.length)snowAt(P,80,function(c){var a=[],n=0;for(var i=0;i<P.length;i++){if(c.t[i]!=null)n++;if(SNOW[c.w[i]])a.push({p:P[i],i:i,w:SNOW[c.w[i]][0],d:sunAlt(P[i][4],P[i][5],now)>-3?1:0});}
+  a.sort(function(x,y){return y.d-x.d||y.w-x.w||x.i-y.i;});
+  if(a.length)tell('snow',n===P.length?'Snow is falling at '+a.length+' of the '+n+' places we checked':'Falling right now: '+(a[0].p[2]||a[0].p[1]),a[0].d?a[0].p[3]:'');});
+ fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json').then(function(r){return r.json();}).then(function(j){
+  var l=j.filter(function(x){return x&&x.Kp!=null;}).pop(),k=l?parseFloat(l.Kp):NaN;if(!isNaN(k))tell('aurora','Right now: '+kpWord(k)[1].toLowerCase().replace(/ g(\d)/,' G$1')+' (Kp '+Math.round(k*10)/10+')');}).catch(function(){});
+ fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson').then(function(r){return r.json();}).then(function(j){
+  var q=(j.features||[]).filter(function(x){return x&&x.properties&&x.properties.mag!=null;}).sort(function(a,b){return b.properties.mag-a.properties.mag;})[0];
+  if(q)tell('quakes','Strongest in the last 24 hours: M '+q.properties.mag.toFixed(1)+', '+q.properties.place);}).catch(function(){});
 })();}
 
 // ---- Sunsets / sunrises happening now (worked out in the browser from each cam's spot; clouds from Open-Meteo) ----
@@ -108,11 +141,12 @@ if(mode==='sunset'||mode==='sunrise'){(function(){
 })();}
 
 // ---- Northern lights tonight ----
-if(mode==='aurora'){(function(){
- var KP=[[0,'Quiet','The aurora is faint and stays in the far north.'],[3,'Unsettled','A decent night in the far north if the sky is clear.'],[4,'Active','Good odds across the aurora zone tonight.'],
+var KP=[[0,'Quiet','The aurora is faint and stays in the far north.'],[3,'Unsettled','A decent night in the far north if the sky is clear.'],[4,'Active','Good odds across the aurora zone tonight.'],
   [5,'Storm, G1','A geomagnetic storm. The lights can reach further south than usual.'],[6,'Storm, G2','A moderate storm. The lights can reach well beyond the Arctic.'],
   [7,'Storm, G3','A strong storm. The aurora can be seen far from the poles.'],[8,'Storm, G4','A severe storm. A rare, widespread display is possible.'],[9,'Storm, G5','An extreme storm, the top of the scale.']];
- function word(k){var w=KP[0];for(var i=0;i<KP.length;i++)if(k>=KP[i][0])w=KP[i];return w;}
+function kpWord(k){var w=KP[0];for(var i=0;i<KP.length;i++)if(k>=KP[i][0])w=KP[i];return w;}
+if(mode==='aurora'){(function(){
+ var word=kpWord;
  fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json').then(function(r){return r.json();}).then(function(j){
   var rows=j.filter(function(x){return x&&x.time_tag&&x.Kp!=null;});if(!rows.length)throw 0;
   var last=rows[rows.length-1],k=parseFloat(last.Kp),w=word(k);
@@ -149,7 +183,7 @@ if(mode==='quakes'){(function(){
   $('bigtxt').textContent='The strongest of '+f.length+' earthquakes of magnitude 4.5 or more in the past 7 days: '+big.properties.place+', '+ago(big.properties.time)+'. Data from the US Geological Survey.';
   f.forEach(function(q){var c=q.geometry.coordinates,p=q.properties,n=nearest(c[1],c[0]);q._n=n;
    if(map){var mk=L.circleMarker([c[1],c[0]],{radius:3+(p.mag-4.5)*4,weight:1,color:'#ff3b4e',fillColor:'#ff3b4e',fillOpacity:.35});
-    mk.bindPopup('<b style="font:700 14px system-ui">M '+p.mag.toFixed(1)+'</b><br><span style="font:13px system-ui">'+esc(p.place)+'<br>'+ago(p.time)+(n?'<br>Nearest cam: <a href="/cam/'+n.c.i+'.html">'+esc(n.c.n)+'</a> ('+Math.round(n.km)+' km)':'')+'</span>');mk.addTo(map);}});
+    mk.bindPopup('<b style="font:700 18px system-ui">M '+p.mag.toFixed(1)+'</b><br><span style="font:16px/1.45 system-ui">'+esc(p.place)+'<br>'+ago(p.time)+(n?'<br>Nearest cam: <a href="/cam/'+n.c.i+'.html">'+esc(n.c.n)+'</a> ('+Math.round(n.km)+' km)':'')+'</span>');mk.addTo(map);}});
   $('rank').innerHTML=f.slice(0,40).map(function(q){var p=q.properties,c=q.geometry.coordinates,n=q._n;
    return '<div class="rankrow nolink"><span class="rk"></span><span class="nm"><b>'+esc(p.place)+'</b><i>'+ago(p.time)+', '+Math.round(c[2])+' km deep'+(n?'. Nearest cam: <a href="/cam/'+n.c.i+'.html">'+esc(n.c.n)+'</a>, '+Math.round(n.km)+' km away':'')+'</i></span><span class="val">'+p.mag.toFixed(1)+'</span></div>';}).join('');
  }).catch(function(){$('bigtxt').textContent='The US Geological Survey feed did not answer just now. Try again in a minute.';});

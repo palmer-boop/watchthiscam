@@ -21,7 +21,7 @@ if(box&&EVT.alerts&&window.fetch){(function(){
   var now=Date.now();rows=rows.filter(function(p){var e=Date.parse(p.ends||p.expires||'');return !e||e>now;});
   if(!rows.length){box.innerHTML='<p class="note">No warnings of this kind are in force right now. The storm may have passed, or not have reached the area yet.</p>';}
   else box.innerHTML=rows.slice(0,30).map(function(p){var area=String(p.areaDesc||'').split(';').slice(0,4).join(';')+(String(p.areaDesc||'').split(';').length>4?' and more':'');
-   return '<div class="rankrow nolink"><span class="rk"></span><span class="nm"><b>'+esc(p.event)+'</b><i>'+esc(area)+'. Until '+esc(when(p.ends||p.expires))+' your time.</i></span><span class="val" style="font-size:13px;font-weight:600">'+esc(String(p.senderName||'').replace(/^NWS /,''))+'</span></div>';}).join('');
+   return '<div class="rankrow nolink"><span class="rk"></span><span class="nm"><b>'+esc(p.event)+'</b><i>'+esc(area)+'. Until '+esc(when(p.ends||p.expires))+' your time.</i></span><span class="val by">'+esc(String(p.senderName||'').replace(/^NWS /,''))+'</span></div>';}).join('');
   var st=$('alertstamp');if(st)st.textContent='Checked at '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' your time'+(rows.length?', '+rows.length+' in force':'')+'.';
  }
  EVT.alerts.areas.forEach(function(a){
@@ -66,6 +66,6 @@ if(window.L&&$('bigmap')&&cards.length){try{
  var map=L.map('bigmap',{scrollWheelZoom:false,preferCanvas:true}),b=[];
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',subdomains:'abc',maxZoom:12,minZoom:2}).addTo(map);
  cards.forEach(function(c){var la=+c.dataset.la,ln=+c.dataset.ln,nm=(c.querySelector('.meta b')||{}).textContent||'';b.push([la,ln]);
-  L.circleMarker([la,ln],{radius:6,weight:2,color:'#2f80ed',fillColor:c.querySelector('.pill.snap')?'#f5b301':'#5aa2ff',fillOpacity:.9}).bindPopup('<a href="'+c.getAttribute('href')+'" style="font:600 14px system-ui;color:#0b6bcb;text-decoration:none">'+esc(nm)+'</a>').addTo(map);});
+  L.circleMarker([la,ln],{radius:6,weight:2,color:'#2f80ed',fillColor:c.querySelector('.pill.snap')?'#f5b301':'#5aa2ff',fillOpacity:.9}).bindPopup('<a href="'+c.getAttribute('href')+'" style="font:600 16px system-ui;color:#0b6bcb;text-decoration:none">'+esc(nm)+'</a>').addTo(map);});
  map.fitBounds(b,{padding:[24,24],maxZoom:9});}catch(e){}}
 })();
