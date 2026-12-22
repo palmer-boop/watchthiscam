@@ -46,3 +46,7 @@
 .ownsite .goto { position: relative; background: var(--blue); color: #fff; font-weight: 700; font-size: 20px; padding: 14px 24px; border-radius: 12px; }
 .ownsite .why { position: relative; font-size: 17px; background: rgba(255, 255, 255, .85); padding: 4px 12px; border-radius: 8px; }
 .ownsite:hover { text-decoration: none; } .ownsite:hover .goto { background: var(--blue-2); }
+
+.sunnote { margin: 0 0 14px; font-size: 17px; color: var(--muted); }
+.sunnote[hidden] { display: none; }
+.grid:not(.three) .card .meta em { display: none; }   /* a card that moved down from "Where to start" */

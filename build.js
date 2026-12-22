@@ -104,6 +104,12 @@ const pano = c => c.type === 'image' && PANOS[c.id] || null;
 const panoPic = c => c.imageUrl.replace(/\/(default|half|original|full|thumbnail)$/, '') + '/quarter';   // Roundshot's 512 pixels high version
 const panoAt = c => { const p = pano(c), k = p.r * 9 / 16; return Math.round(Math.max(0, Math.min(1, (p.c * k - .5) / (k - 1))) * 100); };   // so that a card shows the best part
 const realThumb = c => pano(c) ? panoPic(c) : c.type === 'image' ? c.thumbUrl || c.imageUrl : isPlayer(c) ? (c.thumbUrl || '/live.svg') : `https://i.ytimg.com/vi/${c.videoId}/mqdefault.jpg`;
+// windy.com also keeps the last picture each camera took by daylight: used in link previews (never a black square), and by day.js where it is dark at the moment.
+const WINDYNOW = '/_/preview/plain/current/';
+const hasDay = c => c.type === 'image' && !c.thumbUrl && (c.imageUrl || '').includes(WINDYNOW) && !RESTING[c.id];
+const dayPic = c => c.imageUrl.replace(WINDYNOW, WINDYNOW.replace('current', 'daylight'));
+const dayAt = c => hasDay(c) && c.mla != null && (c.loc === 'exact' || c.loc === 'city') ? ` data-day="${c.mla.toFixed(1)},${c.mln.toFixed(1)}"` : '';
+const sharePic = c => hasDay(c) ? dayPic(c) : bigThumb(c);
 const bigThumb = c => isFW(c) ? DEFAULT_OG : isYT(c) ? `https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg` : c.type === 'image' ? c.imageUrl : thumb(c);
 // Windy webcams expose an embeddable player (timelapse + near-live) keyed by the webcam id in the source URL.
 const windyId = c => { const m = (c.source || '').match(/windy\.com\/webcams\/(\d+)/); return m ? m[1] : null; };
@@ -636,7 +642,8 @@ const header = `<header class="top"><div class="wrap">
 <details class="hd-menu"><summary aria-label="Menu">${ICON('<path d="M4 7h16M4 12h16M4 17h16"/>')}<span class="hd-word">Menu</span></summary>
 <nav class="hd-list" aria-label="Menu">${MENU.map(m => `<a href="${m[0]}"><b>${m[1]}</b>${m[0] === '/favourites' ? '<i data-saved></i>' : m[2] ? `<i>${m[2]}</i>` : ''}</a>`).join('')}</nav></details>
 </div></header>
-<script src="/find.js?v=${versionOf('find.js')}" defer></script>`;
+<script src="/find.js?v=${versionOf('find.js')}" defer></script>
+<script src="/day.js?v=${versionOf('day.js')}" defer></script>`;
 const footer = `<footer><div class="wrap">
 <span>Watch This Cam: a window onto the world. Cameras belong to their operators and link back to the source; some provided via windy.com and YouTube. <a href="/about#sources">Where the pictures come from</a></span>
 <span><a href="/about.html">About</a> &nbsp; <a href="/places.html">All places</a> &nbsp; <a href="/live/">Right now</a> &nbsp; <a href="/news/">Happening now</a> &nbsp; <a href="/new.html">Newest cams</a> &nbsp; <a href="/widget.html">Embed a cam</a> &nbsp; <a href="/random.html">Random cam</a></span>
@@ -741,7 +748,7 @@ const livePill = c => RESTING[c.id] ? `<span class="pill snap">RESTING</span>` :
   : `<span class="pill"><span class="dot"></span>LIVE</span>`;
 const cardWith = (c, sub, say) => isFW(c) ? `<div class="card"><a class="thumb" href="${esc(c.source)}" target="_blank" rel="noopener" title="Opens this camera on foto-webcam.eu">${livePill(c)}<span class="pill out">foto-webcam.eu ↗</span><img loading="lazy" ${HIDECARD} src="${esc(realThumb(c))}" alt="${esc(c.name)}"></a>
 <a class="meta" href="/cam/${c.id}.html"><b>${flag(c.country) ? flag(c.country) + ' ' : ''}${esc(c.name)}</b>${say ? `<em>${esc(say)}</em>` : ''}<span>${esc(sub)}</span></a></div>` : `<a class="card" href="/cam/${c.id}.html">
-<div class="thumb">${livePill(c)}<img loading="lazy"${(netOf(c) || {}).bust && c.type === 'image' ? ` onload="if(!this.dataset.k){this.dataset.k=1;this.src+='?t='+Math.floor(Date.now()/6e5)}"` : ''}${c.strip ? ' style="object-position:39.8% 0"' : pano(c) ? ` style="object-position:${panoAt(c)}% 50%"` : ''} ${HIDECARD} src="${esc(thumb(c))}" alt="${esc(c.name)}"></div>
+<div class="thumb">${livePill(c)}<img loading="lazy"${(netOf(c) || {}).bust && c.type === 'image' ? ` onload="if(!this.dataset.k){this.dataset.k=1;this.src+='?t='+Math.floor(Date.now()/6e5)}"` : ''}${c.strip ? ' style="object-position:39.8% 0"' : pano(c) ? ` style="object-position:${panoAt(c)}% 50%"` : ''} ${HIDECARD}${dayAt(c)} src="${esc(thumb(c))}" alt="${esc(c.name)}"></div>
 <div class="meta"><b>${flag(c.country) ? flag(c.country) + ' ' : ''}${esc(c.name)}</b>${say ? `<em>${esc(say)}</em>` : ''}<span>${esc(sub)}</span></div></a>`;
 const card = c => cardWith(c, [c.countryLabel, c.catLabel].filter(Boolean).join(' · '));
 
@@ -1234,7 +1241,7 @@ cams.forEach((c, i) => {
 <div class="p">${embedInner(c)}</div>
 <div class="b"><a class="n" href="${SITE_URL}/cam/${c.id}" target="_blank" rel="noopener">${esc(c.name)}</a><span>${c.channel ? esc(c.channel) + ' · ' : ''}via <a href="${SITE_URL}/" target="_blank" rel="noopener">Watch This Cam</a></span></div>
 </body></html>`);
-  put(`cam/${c.id}.html`, (h => quiet(c) ? h.replace('content="index,follow"', 'content="noindex,follow"') : h)(head(camTitle(c), camDesc(c), bigThumb(c), `/cam/${c.id}.html`, ld)) + header + `
+  put(`cam/${c.id}.html`, (h => quiet(c) ? h.replace('content="index,follow"', 'content="noindex,follow"') : h)(head(camTitle(c), camDesc(c), sharePic(c), `/cam/${c.id}.html`, ld)) + header + `
 <main class="wrap">
 <div class="cam">
 <div>
@@ -1271,7 +1278,7 @@ ${noEmbed(c) ? '' : `<div class="embedbox" id="embedbox" hidden>
 </div>`}
 <h1>${esc(seoName(c))}</h1>
 <p class="where">${[cityLink, regionLink, stateLink, countryLink, c.catLabel ? `<a href="/kind/${c.category}.html">${esc(c.catLabel)}</a>` : ''].filter(Boolean).join(' · ')}${hasNow ? '' : '<span id="localtime" class="localtime"></span>'}</p>
-<p class="about">${esc(c.blurb)}</p>${NOTES[c.id] ? `\n<p class="about placenote">${esc(NOTES[c.id])}</p>` : ''}
+<p class="about">${esc(c.blurb)}</p>${NOTES[c.id] ? `\n<p class="about placenote">${esc(NOTES[c.id])}</p>` : ''}${dayAt(c) ? `\n<figure class="byday"${dayAt(c)} hidden><img data-src="${esc(dayPic(c))}" alt="${esc(c.name)} by daylight" width="400" height="224"><figcaption>It is dark there now. This is the last picture this camera took by daylight.</figcaption></figure>` : ''}
 ${hasNow ? `<div class="nowstrip" id="now">
 <div><span>Local time</span><b id="nowtime">&nbsp;</b></div>
 <div><span>Weather ${c.loc === 'exact' ? 'at the camera' : (/^near /.test(townOf(c)) ? '' : 'in ') + esc(townOf(c))}</span><b id="nowwx">&nbsp;</b><i id="nowwx2"></i></div>
@@ -1502,7 +1509,19 @@ const spotOf = (c, not) => { const said = plainText(c.name); for (const n of [c.
 const subIn = (...not) => (c, part) => [spotOf(c, [...not, part]), c.catLabel].filter(Boolean).join(' · ');
 const subWhere = c => { const land = c.state || c.countryLabel, spot = spotOf(c, [land]); return [spot, land].filter(Boolean).join(', ') || (c.channel && !/windy/i.test(c.channel) ? c.channel : c.catLabel); };
 // Three good ones to start with, each with its own sentence about what you can see there.
-const startHere = (list, sub) => { const l = list.length >= 8 ? list.filter(c => c.why && isView(c) && (LOOKS[c.id] || 0) >= 4).slice(0, 3) : []; return l.length < 3 ? ['', []] : [`<section class="starthere"><h2>Where to start</h2><div class="grid three">${l.map(c => cardWith(c, sub(c), c.why)).join('')}</div></section>`, l]; };
+const side = c => c.mln == null ? 1 : c.mln < -30 ? 0 : c.mln < 60 ? 1 : 2;   // the Americas, Europe and Africa, Asia and the Pacific
+const startHere = (list, sub, world) => { const n = [0, 0, 0], fit = list.length >= 8 ? list.filter(c => c.why && isView(c) && (LOOKS[c.id] || 0) >= 4) : [], l = world ? fit.filter(c => sunAt(c) && n[side(c)]++ < 3) : fit.slice(0, 3); return l.length < 3 ? ['', []] : [`<section class="starthere"><h2>Where to start</h2><div class="grid three">${l.map(c => { const h = cardWith(c, sub(c), c.why); return world ? h.replace('class="card"', `class="card"${sunAt(c)}`) : h; }).join('')}</div></section>`, l]; };
+// One kind of cam from all over the world: the ones where it is light now come first. The browser puts them in order while it reads the page, before the first picture is drawn.
+// 'light' for most kinds, 'evening' for city streets (the lights are part of it until about half past ten), 'dark' for the northern lights. Not for indoor, underwater and kitten cams.
+const SUNSORT = { 'kind/city': 'evening', 'kind/bar': '', 'kind/space': '', 'kind/other': '', 'theme/indoors': '', 'theme/underwater': '', 'theme/cat-cams': '', 'theme/dog-cams': '', 'theme/churches': '', 'theme/observatories': '', 'theme/squares-and-markets': 'evening', 'theme/northern-lights': 'dark' };
+const SUNWORD = { light: 'Cams where it is light now come first.', evening: 'Cams where it is daytime or evening now come first.', dark: 'Cams where it is dark now come first.' };
+const sunHow = (at, list) => list.filter(sunAt).length < 16 ? '' : at in SUNSORT ? SUNSORT[at] : 'light', sunAt = c => awake(c) && c.mla != null && (c.loc === 'exact' || c.loc === 'city') ? ` data-at="${c.mla.toFixed(1)},${c.mln.toFixed(1)}"` : '';
+const sunGrid = (how, list, sub) => {
+  const cards = list.map(c => { const h = cardWith(c, sub(c)); return how ? h.replace('class="card"', `class="card"${sunAt(c)}`) : h; });
+  if (!how) return `<div class="grid">${cards.join('')}</div>`;
+  return `<p class="sunnote" hidden>${SUNWORD[how]}</p><div class="grid">${cards.join('')}</div>
+<script data-how="${how}">(function(s){try{var g=s.previousElementSibling,R=Math.PI/180,d=Date.now()/864e5-10957.5,m=(357.529+.98560028*d)*R,L=(280.459+.98564736*d+1.915*Math.sin(m)+.02*Math.sin(2*m))*R,e=23.438*R,r=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),x=Math.asin(Math.sin(e)*Math.sin(L)),t=(18.697374558+24.06570982441908*d)%24*15,w=s.dataset.how,q=document.querySelector('.starthere .grid'),k=[],l=[],a=[],b=[];[].concat([].slice.call(q?q.children:[]),[].slice.call(g.children)).forEach(function(c){var p=(c.dataset.at||'').split(','),h=(t+ +p[1])*R-r,u=Math.asin(Math.sin(p[0]*R)*Math.sin(x)+Math.cos(p[0]*R)*Math.cos(x)*Math.cos(h))/R,o=((h/R/15+12)%24+24)%24;var f=p.length>1&&(w==='dark'?u<-8:u>-2||w==='evening'&&o>15&&o<22.5);if(c.parentNode===q)(f?k:l).push(c);else(f?a:b).push(c)});if(q){while(k.length<3&&a.length)k.push(a.shift());while(k.length<3&&l.length)k.push(l.shift());a=k.slice(3).concat(a);b=l.concat(b);k.slice(0,3).forEach(function(c){q.appendChild(c)})}a.concat(b).forEach(function(c){g.appendChild(c)});g.previousElementSibling.hidden=!a.length||!b.length}catch(e){}})(document.currentScript)</script>`;
+};
 // A long list in parts: a few cams of each region, state or town with a link to the rest, then everything that is in none of them.
 function inParts(list, sub, partOf, restName) {
   const flat = l => `<div class="grid">${l.slice(0, 160).map(c => cardWith(c, sub(c))).join('')}</div>`; if (list.length < 36) return flat(list);
@@ -1523,7 +1542,7 @@ const hubButtons = (list, extra) => `<div class="actions"><a class="btn" id="pic
 const HUBJS = '<script src="/hub.js?v=1" defer></script>';
 const hubUrls = [];
 // The picture a shared list page shows: a YouTube still if the list has one, else the first picture we may show.
-const ogOf = l => { const c = l.find(c => awake(c) && isYT(c)) || l.find(c => awake(c) && !isFW(c)); return c ? bigThumb(c) : null; };
+const ogOf = l => { const c = l.find(c => awake(c) && isYT(c)) || l.find(c => awake(c) && !isFW(c)); return c ? sharePic(c) : null; };
 const livecount = l => l.filter(c => awake(c) && !(c.type === 'image' && !c.isMjpeg)).length;
 // One description shape for every place page: long enough to say something, and true for 1 cam or 200.
 const hubDesc = (n, where, cats, local, prep = 'in') => `Watch ${n} live ${+n === 1 ? 'webcam' : 'webcams'} ${prep} ${where} right now${local ? ` (${local})` : ''}${cats.length ? `: ${cats.slice(0, 3).join(', ')}${cats.length >= 3 ? ' and more' : ''}` : ''}. Pick a camera and see what is happening there this very minute. Free to watch, no sign-up.`;
@@ -1610,7 +1629,7 @@ for (const k of hubCats) {
   const title = surf ? `Live surf cams with tides and a surf report | Watch This Cam` : `Live ${label}: watch ${list.length} now | Watch This Cam`;
   const desc = surf ? `Watch ${list.length} live surf cams, grouped by coast, with tides and a wave forecast. California, Hawaii, Florida, Ireland, Cornwall, Portugal, South Africa and more. Free, no sign-up.` : `Watch ${list.length} live ${lc} from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'} right now${live ? `, ${live} of them live video` : ''}. Pick one, or shuffle through them with Surprise me. Free to watch, no sign-up.`;
   const intro = `${list.length} live ${lc} from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'} around the world${live ? `, ${live} of them live video` : ''}. Watching is free: pick one, or hit Surprise me to shuffle.`;
-  const shown = list.slice(0, 160);
+  const how = sunHow('kind/' + k, list), [start, first] = surf ? ['', []] : startHere(list, subWhere, how), shown = list.filter(c => !first.includes(c)).slice(0, 160);
   const ld = [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Live ${lc}`, description: desc, url: SITE_URL + cleanPath(p), isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -1623,9 +1642,9 @@ for (const k of hubCats) {
 <nav class="crumbs"><a href="/">Home</a> › <a href="/browse.html">Browse</a> › ${esc(label)}</nav>
 <div class="hubhead"><h1>${surf ? 'Live surf cams, tides and surf report' : 'Live ' + esc(lc)}</h1><p>${esc(intro)}</p>${surf ? '<p>Pick your coast to see its cams side by side. Under each one: the next tide, and for the US, Ireland, the UK, Belgium and the Netherlands how big the waves are now and tomorrow.</p><p id="surftop"></p>' : ''}
 <div class="actions"><a class="btn" id="pickone" href="/random.html"><span class="dice">🎲</span> Surprise me</a><a class="btn ghost" href="/browse.html#${k}">Filter in Browse</a>${['beach', 'surf', 'ski', 'wildlife', 'city'].includes(k) ? `<a class="btn ghost" href="/wall#mode=${k === 'wildlife' ? 'animals' : k}&n=6">📺 Watch them on a wall</a>` : ''}</div></div>
-${surf ? coastSections(list) : `<div class="grid">${shown.map(c => cardWith(c, subWhere(c))).join('')}</div>`}
+${surf ? coastSections(list) : start + sunGrid(how, shown, subWhere)}
 ${surf ? `<p class="note" id="tidecredit">Tides come from <a href="https://tides.watch/">tides.watch</a>, our own tide site. Waves come from the US National Weather Service and, for Ireland, the UK, Belgium and the Netherlands, <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0). They are forecasts for the sea near each beach, so the waves on the cam can look bigger or smaller. Not for navigation, and not a safety check: ask locally before you paddle out.</p><script src="/tides.js" defer></script>` : ''}
-${list.length > shown.length ? `<p class="seeall"><a class="btn ghost" href="/browse?kind=${k}">See all ${list.length}</a></p>` : ''}
+${list.length > shown.length + first.length ? `<p class="seeall"><a class="btn ghost" href="/browse?kind=${k}">See all ${many(list.length)}</a></p>` : ''}
 ${moreLinks(['Other kinds of cam', allKinds(k)], [`Where most of these are`, byNumber(Object.entries(list.reduce((n, c) => { if (countrySlug[c.country]) n[c.country] = (n[c.country] || 0) + 1; return n; }, {})).map(([co, n]) => [countryName[co], `/place/${countrySlug[co]}.html`, n])).slice(0, 14)])}
 </main>${HUBJS}` + footer);
 }
@@ -1673,13 +1692,13 @@ ${gb.bottom}${NO_TRIP.has(d.cc) ? '' : hubTrip(name, 'city:' + d.slug, (d.region
 const videoFirst = l => bestFirst(l).sort((a, b) => (isPhoto(a) ? 1 : 0) - (isPhoto(b) ? 1 : 0));
 function writeHub({ dir, slug, title, desc, h1, intro, list, crumbsHtml, crumbLd, after, lede, clock, buttons, sub, partOf, restName, links, all }) {
   const p = `/${dir}/${slug}.html`; hubUrls.push(p);
-  const [start, first] = startHere(list, sub), others = list.filter(c => !first.includes(c));
-  const grid = partOf ? inParts(others, sub, partOf, restName) : `<div class="grid">${others.slice(0, 160).map(c => cardWith(c, sub(c))).join('')}</div>`, left = others.filter(c => !grid.includes(`/cam/${c.id}.html`)).length;
+  const how = partOf || dir !== 'theme' ? '' : sunHow(dir + '/' + slug, list), [start, first] = startHere(list, sub, how), others = list.filter(c => !first.includes(c));
+  const grid = partOf ? inParts(others, sub, partOf, restName) : sunGrid(how, others.slice(0, 160), sub), left = others.filter(c => !grid.includes(`/cam/${c.id}.html`)).length;
   const ld = [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: h1, description: desc, url: SITE_URL + cleanPath(p), isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbLd.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], ...(x[1] ? { item: SITE_URL + x[1] } : {}) })) },
   ];
-  fs.writeFileSync(path.join(DIST, dir, slug + '.html'), head(title, desc, bigThumb(list.find(c => isYT(c)) || list[0]), p, ld) + header + `
+  fs.writeFileSync(path.join(DIST, dir, slug + '.html'), head(title, desc, sharePic(list.find(c => isYT(c)) || list[0]), p, ld) + header + `
 <main class="wrap">
 <nav class="crumbs">${crumbsHtml}</nav>
 <div class="hubhead"><h1>${esc(h1)}</h1>${lede ? `<p class="citylede">${esc(lede)}</p>` : ''}<p>${introHtml(intro)}</p>${clock || ''}
@@ -1942,7 +1961,7 @@ const newest = cams.filter(c => ADDED[c.id] && ADDED[c.id] > ADDED_START).sort((
   const byDay = {}; newest.slice(0, 240).forEach(c => (byDay[ADDED[c.id]] = byDay[ADDED[c.id]] || []).push(c));
   const fmtDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const desc = newest.length ? `The newest live webcams on Watch This Cam: ${newest.length} cameras added since launch, latest first. See what has just been switched on, from beaches and harbours to barns and bars.` : 'The newest live webcams added to Watch This Cam.';
-  fs.writeFileSync(path.join(DIST, 'new.html'), head('Newest live cams: just added | Watch This Cam', desc, newest[0] ? bigThumb(newest.find(c => isYT(c)) || newest[0]) : null, '/new.html', liveLd('Newest live cams', desc, '/new.html')) + header + `
+  fs.writeFileSync(path.join(DIST, 'new.html'), head('Newest live cams: just added | Watch This Cam', desc, newest[0] ? sharePic(newest.find(c => isYT(c)) || newest[0]) : null, '/new.html', liveLd('Newest live cams', desc, '/new.html')) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › Newest cams</nav>
 <div class="hubhead"><h1>Newest live cams</h1><p>${newest.length ? `${newest.length} cameras added since we relaunched, latest first.` : 'Nothing new since launch yet. Check back soon.'}</p></div>
