@@ -1,5 +1,5 @@
 {
- "note": "Permanently excluded cams (dead/ended streams found by sweep.js + re-confirmed, or manually removed). videoIds for YouTube, imageUrls for raw. NZTA/roundshot/ipcamlive-redirect/observatory feeds flagged by sweep on 29 Oct were re-checked and found ALIVE (transient 0-byte or redirect) - do NOT blocklist those. | 13 Dec 2026: yHH8EWIR01Y Leavenworth Rhein Haus stream made private by Visit Leavenworth (gone from their channel). | 14 Dec 2026: 3 dead streams removed: G8RIAgPxaMc ABC7 San Francisco Camera (made private 13 Dec, no replacement), AiUwJwGAXn4 Hakuba Goryu Alps-daira (ended 7 Dec), a6v5zNvcIzQ Middelkerke Zeedijk Hotel Excelsior (ended 6 Dec). | 14 Dec 2026: 2 Los Angeles Skid Row cams removed on the site owner's call (they point at homeless tents): 3aRsjJylNM8 Skid Row Cam1 (Spotlight Rescue), 8ucy5a4oQ2g Skid Row - Los Angeles (Mexico Live).",
+ "note": "Permanently excluded cams (dead/ended streams found by sweep.js + re-confirmed, or manually removed). videoIds for YouTube, imageUrls for raw. NZTA/roundshot/ipcamlive-redirect/observatory feeds flagged by sweep on 29 Oct were re-checked and found ALIVE (transient 0-byte or redirect) - do NOT blocklist those. | 13 Dec 2026: yHH8EWIR01Y Leavenworth Rhein Haus stream made private by Visit Leavenworth (gone from their channel). | 14 Dec 2026: 3 dead streams removed: G8RIAgPxaMc ABC7 San Francisco Camera (made private 13 Dec, no replacement), AiUwJwGAXn4 Hakuba Goryu Alps-daira (ended 7 Dec), a6v5zNvcIzQ Middelkerke Zeedijk Hotel Excelsior (ended 6 Dec). | 14 Dec 2026: 2 Los Angeles Skid Row cams removed on the site owner's call (they point at homeless tents): 3aRsjJylNM8 Skid Row Cam1 (Spotlight Rescue), 8ucy5a4oQ2g Skid Row - Los Angeles (Mexico Live). | 22 Dec 2026: fn_ZWTr0Tb8 and e2gC37ILQmk (war news streams, not cams); SXMC-MzSncI Sunset Grille and NqWd_-hB5ZA Alfagar Aparthotels (a hotel or bar swimming pool is the main view; pools stay out).",
  "videoIds": [
   "MD6hfzL8zQI",
   "c1g-xaAOWnA",
@@ -185,7 +185,9 @@
   "8ucy5a4oQ2g",
   "CjG8iZY4JK4",
   "fn_ZWTr0Tb8",
-  "e2gC37ILQmk"
+  "e2gC37ILQmk",
+  "SXMC-MzSncI",
+  "NqWd_-hB5ZA"
  ],
  "imageUrls": [
   "https://ipcamlive.com/player/snapshot.php?alias=67619ece93982",

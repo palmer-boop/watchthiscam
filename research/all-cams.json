@@ -1764,17 +1764,6 @@
   "source": "https://www.youtube.com/watch?v=Azbdr5jbN6o"
  },
  {
-  "id": "middle-east-camera-feeds-from-israel-ira",
-  "name": "Middle east Camera Feeds from Israel, Iran and more",
-  "country": "IL",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "fn_ZWTr0Tb8",
-  "channel": "InquizeX",
-  "watching": "12 watching",
-  "source": "https://www.youtube.com/watch?v=fn_ZWTr0Tb8"
- },
- {
   "id": "cape-porpoise-kennebunkport-inner-harbor",
   "name": "Cape Porpoise, Kennebunkport: inner harbor",
   "country": "US",
@@ -2678,7 +2667,6 @@
   "id": "uw-lake-washington",
   "name": "UW Lake Washington",
   "country": "US",
-  "state": "Washington",
   "category": "nature",
   "type": "youtube",
   "videoId": "qt9yDUc9AVA",
@@ -3027,17 +3015,6 @@
   "channel": "Coast Cams",
   "watching": "35 watching",
   "source": "https://www.youtube.com/watch?v=succ1fhHm7I"
- },
- {
-  "id": "ukraine-from-kyiv-odessa-kharkiv-kramato",
-  "name": "Ukraine from Kyiv, Odessa, Kharkiv, Kramatorsk, Sloviansk, D",
-  "country": "UA",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "e2gC37ILQmk",
-  "channel": "TVL Trzcianka",
-  "watching": "44 watching",
-  "source": "https://www.youtube.com/watch?v=e2gC37ILQmk"
  },
  {
   "id": "kanazawa-station-the-hokuriku-shinkansen",
@@ -5064,7 +5041,7 @@
  {
   "id": "j-ras-rg-i-durb",
   "name": "Jūras ērgļi Durbē",
-  "country": "LV",
+  "country": "XX",
   "category": "wildlife",
   "type": "youtube",
   "videoId": "fUkpeBciKkk",
@@ -8400,18 +8377,6 @@
   "source": "https://www.youtube.com/watch?v=w7rzgn6WXs8"
  },
  {
-  "id": "sunset-grille",
-  "name": "Sunset Grille",
-  "country": "US",
-  "state": "Florida",
-  "category": "bar",
-  "type": "youtube",
-  "videoId": "SXMC-MzSncI",
-  "channel": "Seek Florida Keys",
-  "watching": "8 watching",
-  "source": "https://www.youtube.com/watch?v=SXMC-MzSncI"
- },
- {
   "id": "ski-arena-kranjska-gora",
   "name": "Ski Arena - Kranjska Gora",
   "country": "SI",
@@ -9915,17 +9880,6 @@
   "channel": "飛騨・高山観光コンベンション協会",
   "watching": "7 watching",
   "source": "https://www.youtube.com/watch?v=rRJo8uVlAGo"
- },
- {
-  "id": "alfagar-aparthotels-algarve-portugal",
-  "name": "Alfagar Aparthotels - Algarve, Portugal",
-  "country": "PT",
-  "category": "other",
-  "type": "youtube",
-  "videoId": "NqWd_-hB5ZA",
-  "channel": "World Cams",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=NqWd_-hB5ZA"
  },
  {
   "id": "kobe-akashi-kaikyo-bridge-from-maiko-vil",
@@ -16881,8 +16835,7 @@
  {
   "id": "downtown-park-rapids-mn-north-view",
   "name": "Downtown Park Rapids MN North View",
-  "country": "US",
-  "state": "Minnesota",
+  "country": "XX",
   "category": "city",
   "type": "youtube",
   "videoId": "xgy1MJ87D0U",
@@ -18003,14 +17956,16 @@
  },
  {
   "id": "camp-idlewood",
-  "name": "Camp Idlewood",
+  "name": "Camp Idlewood, Rainy Lake",
   "country": "US",
-  "category": "nature",
+  "category": "other",
   "type": "youtube",
   "videoId": "RjVZXgl_PdE",
   "channel": "Camp Idlewood Live Cam",
   "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=RjVZXgl_PdE"
+  "source": "https://www.youtube.com/watch?v=RjVZXgl_PdE",
+  "state": "Minnesota",
+  "area": "Rainy Lake"
  },
  {
   "id": "west-branch-susquehanna-river-at-lock-ha",
@@ -18174,8 +18129,7 @@
  {
   "id": "shilshole-bay-from-the-ballard-elks-padd",
   "name": "Shilshole Bay from the Ballard Elks Paddling Club",
-  "country": "US",
-  "state": "Washington",
+  "country": "XX",
   "category": "beach",
   "type": "youtube",
   "videoId": "sTnTqIEJRow",
@@ -18569,7 +18523,7 @@
  {
   "id": "harbour-authority-of-portugal-cove-st-ph",
   "name": "Harbour Authority of Portugal Cove - St Philip's",
-  "country": "CA",
+  "country": "PT",
   "category": "harbour",
   "type": "youtube",
   "videoId": "XcSmRZ8xOZo",
@@ -47308,7 +47262,7 @@
    "bridge",
    "mountain"
   ],
-  "why": "A long bridge and forested mountains mirrored in the river, on the Idaho side of the state line by Newport, Washington."
+  "why": "A long bridge and forested mountains mirrored in the river, with an old wooden box and cables in front. On the Idaho side of the state line, by Newport, Washington."
  },
  {
   "id": "st-croix-river-lift-bridge-at-prescott",

@@ -141,6 +141,7 @@ const REGION_NAMES = new Intl.DisplayNames(['en'], { type: 'region' });
 const regionName = cc => { try { const n = cc && cc !== 'XX' && cc !== 'CB' ? REGION_NAMES.of(cc) : ''; return n && n !== cc ? n.replace('Türkiye', 'Turkey').replace(' SAR China', '') : ''; } catch (e) { return ''; } };
 const NEEDS_THE = new Set(['U.S. Virgin Islands', 'Cayman Islands', 'Turks & Caicos Islands', 'USA', 'UK', 'Netherlands', 'Caribbean', 'Philippines', 'UAE', 'Maldives', 'Bahamas', 'Czech Republic', 'Faroe Islands', 'Cook Islands', 'Falkland Islands', 'British Virgin Islands', 'Dominican Republic', 'United States', 'United Kingdom']);
 function blurb(c) {
+  if (c.tour) return 'This stream moves from one camera to the next, so the view keeps changing. Stay a few minutes and you see more of them.';   // research/fixes.json: a tour of several cams
   const where = c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : '';
   const t = {
     city: `A live look at the streets${where}. Who knows what's walking past right now.`,
@@ -313,7 +314,7 @@ for (const c of cams) {
   // Map position + how sure we are of it: 'exact' (the camera), 'city' (somewhere in its city), 'country' (centroid, nudged apart).
   const g = GEO[c.country], h = hash(c.id);
   if (c.lat != null && c.lon != null) { c.mla = +(+c.lat).toFixed(3); c.mln = +(+c.lon).toFixed(3); c.loc = c.exact ? 'exact' : 'city'; }
-  else if (g) { c.mla = +(g.lat + ((h % 1000) / 1000 - 0.5) * 9).toFixed(3); c.mln = +(g.lng + ((Math.floor(h / 1000) % 1000) / 1000 - 0.5) * 14).toFixed(3); c.loc = 'country'; }
+  else if (g && !c.tour) { c.mla = +(g.lat + ((h % 1000) / 1000 - 0.5) * 9).toFixed(3); c.mln = +(g.lng + ((Math.floor(h / 1000) % 1000) / 1000 - 0.5) * 14).toFixed(3); c.loc = 'country'; }
   // Plain-words place, most specific first: "Tokyo, Japan" / "California, USA" / "Portugal".
   c.place = [...new Set([(d && d.name) || c.area, c.state, c.countryLabel].filter(Boolean))].join(', ');
 }
@@ -869,6 +870,7 @@ const camDesc = c => {
   const what = k === 'video' ? 'live video from the camera' : k === 'fw' ? 'a sharp new picture about every 10 minutes, and you can look back through the day' : c.strip ? 'the latest picture from a ring of six cameras out at sea' : k === 'windy' ? 'the latest picture from the camera and a timelapse of the day' : `a live photo from the camera, updated ${every(c.refreshSeconds)}`;
   const extras = c.loc === 'exact' || c.loc === 'city' ? ' Plus the weather there now, sunrise and sunset, and the local time.' : c.tz ? ' Plus the local time there.' : '';
   const spot = `${n}${c.place && !n.toLowerCase().includes(c.place.toLowerCase()) ? ', ' + c.place : ''}`;
+  if (c.tour) return `${n}: a live stream that moves from one camera to the next, so the view keeps changing. Watch it on Watch This Cam. Free, no sign-up.`;
   const long = c.why ? `${spot}: ${c.why} See ${what}.` : '';
   if (long) return long + (long.length + extras.length < 200 ? extras : '') + ' Free, no sign-up.';
   const base = `See ${spot} right now${local ? ' (' + local + ')' : ''}: ${what}.${extras}`;
@@ -889,7 +891,8 @@ function camFaq(c) {
     : k === 'windy' ? `It is a near-live view. The picture comes from the windy.com webcam player, which shows the camera's latest image and a timelapse of the day.`
     : c.isMjpeg ? `Yes. It is a live motion stream straight from the camera, published by ${op}.`
     : `It is a live photo cam, not moving video. ${op} publishes a fresh still from the camera, updated ${every(c.refreshSeconds)}, and this page reloads it for you.${c.replayUrl ? ' You can also play a short film of about the last 24 hours.' : ''}` });
-  if (c.place) qa.push({ q: 'Where is this camera?', a: `It is in ${NEEDS_THE.has(c.place) ? 'the ' : ''}${c.place.replace(/, (USA|UK|Netherlands|Philippines|UAE|Maldives|Bahamas|Faroe Islands|Dominican Republic)$/, ', the $1')}.${c.loc === 'exact' ? ` The camera sits at about ${fmtCoord(c.lat, c.lon)}, and the map on this page shows the spot.` : ''}` });
+  if (c.tour) qa.push({ q: 'Where is this camera?', a: 'There is more than one. The stream moves from one camera to the next, so the view keeps changing.' });
+  else if (c.place) qa.push({ q: 'Where is this camera?', a: `It is in ${NEEDS_THE.has(c.place) ? 'the ' : ''}${c.place.replace(/, (USA|UK|Netherlands|Philippines|UAE|Maldives|Bahamas|Faroe Islands|Dominican Republic)$/, ', the $1')}.${c.loc === 'exact' ? ` The camera sits at about ${fmtCoord(c.lat, c.lon)}, and the map on this page shows the spot.` : ''}` });
   if (c.tz) qa.push({ q: 'What time is it there?', a: `The camera is in the ${c.tz.replace(/_/g, ' ')} time zone. The local time is shown under the player${c.loc === 'exact' || c.loc === 'city' ? ', along with the weather, sunrise and sunset' : ''}.` });
   qa.push({ q: 'Who runs this camera?', a: c.direct
     ? `${op} runs it and publishes the live video. Watch This Cam plays it and links back to the source.`
@@ -2513,7 +2516,7 @@ const LOOKS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, '
 const realFrame = c => c.type === 'image' || (isPlayer(c) ? !!c.thumbUrl : THUMBKIND[c.videoId] === 1);
 const SCENIC = { beach: 3, harbour: 3, city: 3, mountain: 3, volcano: 3, wildlife: 3, landmark: 3, nature: 3, surf: 3, ski: 2.5, transport: 1.5, space: 1, bar: 1, weather: 0.5, other: 0.5, traffic: -1 };
 const ORDER = (() => {
-  const score = c => (awake(c) ? 0 : -50) + (isPhoto(c) ? 0 : 1.5) + (realFrame(c) ? 1.5 : 0) + (SCENIC[c.category] || 0) + (LOOKS[c.id] ? (LOOKS[c.id] - 3) * 2 : 0) + (c.loc === 'exact' ? 0.6 : c.loc === 'city' ? 0.3 : 0)
+  const score = c => (awake(c) ? 0 : -50) + (isPhoto(c) ? 0 : 1.5) + (realFrame(c) ? 1.5 : 0) + (SCENIC[c.category] || 0) - (c.tour ? 3 : 0) + (LOOKS[c.id] ? (LOOKS[c.id] - 3) * 2 : 0) + (c.loc === 'exact' ? 0.6 : c.loc === 'city' ? 0.3 : 0)
     + Math.min(1.5, Math.log10(1 + watchers(c)) / 2) + ((c.themes || []).includes('churches') || (c.themes || []).includes('indoors') ? -2 : 0) + (hash(c.id) % 100) / 125;
   const left = cams.map(c => [score(c), c]).sort((a, b) => b[0] - a[0]), out = [], chans = [], cos = [], cats = [];
   while (left.length) {
@@ -2548,7 +2551,7 @@ const ORDER = (() => {
   // The home page: the best scenic cams whose card shows the real view, enough for some to be in daylight, at sunrise or at sunset at any hour.
   // [id, name, place, 0 / 1 / 2 as above, card picture, latitude, longitude, kind of place]
   const HOME_NOT = /\b(inside|indoor|studio|nest|feeder|kitten|pupp|office|church|chapel|cathedral|shrine|mass)\b/i;
-  fs.writeFileSync(path.join(DIST, 'home.json'), JSON.stringify(ORDER.filter(c => awake(c) && realFrame(c) && !isFW(c) && !c.strip && (LOOKS[c.id] || 3) >= 3 && c.loc !== 'country' && c.mla != null && SCENIC[c.category] >= 2.5 && !HOME_NOT.test(c.name)).slice(0, 520)
+  fs.writeFileSync(path.join(DIST, 'home.json'), JSON.stringify(ORDER.filter(c => awake(c) && realFrame(c) && !isFW(c) && !c.strip && !c.tour && (LOOKS[c.id] || 3) >= 3 && c.loc !== 'country' && c.mla != null && SCENIC[c.category] >= 2.5 && !HOME_NOT.test(c.name)).slice(0, 520)
     .map(c => [c.id, seoName(c), c.place, isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), rnd(c.mla, 1), rnd(c.mln, 1), c.catLabel])));
   // The newest cams on the home page: the best of the latest day or days on which cams were added.
   { const f = path.join(DIST, 'index.html'), when = c => awake(c) && ADDED[c.id] > ADDED_START ? ADDED[c.id] : '', days = uniq(cams.map(when).filter(Boolean)).reverse(), pick = [];
