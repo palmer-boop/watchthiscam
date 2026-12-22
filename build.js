@@ -1297,7 +1297,14 @@ function embedInner(c) {
   return `${isFW(c) ? `<a href="${esc(c.source)}" target="_blank" rel="noopener">${pic}</a>` : pic}${c.isMjpeg ? '' : `<script>(function(){var i=document.getElementById('i'),u=${inlineJson(c.imageUrl)},bad=0;function go(){var n=new Image();n.onload=function(){bad=0;i.onerror=null;i.src=n.src;};n.onerror=function(){if(bad++<3)setTimeout(go,bad*8000);};n.src=u+(u.indexOf('?')<0?'?':'&')+'_t='+Date.now();}i.onerror=function(){i.onerror=null;setTimeout(go,3000);};if(i.complete&&!i.naturalWidth)i.onerror();setInterval(function(){if(!document.hidden)go();},${(c.refreshSeconds || 10) * 1000});})();</script>`}`;
 }
 const embedCode = c => `<iframe src="${SITE_URL}/embed/${c.id}" style="width:100%;aspect-ratio:16/9.7;border:0" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)}"></iframe>
-<p style="font-size:13px"><a href="${SITE_URL}/cam/${c.id}">${esc(c.name)}</a> on <a href="${SITE_URL}/">Watch This Cam</a></p>`;
+<p style="font-size:16px"><a href="${SITE_URL}/cam/${c.id}">${esc(c.name)}</a> on <a href="${SITE_URL}/">Watch This Cam</a></p>`;
+// The strip under an embedded cam: its name, who runs it, and us. In a narrow frame the operator gets a short name ("WSDOT", not "WSDOT (Washington State Department
+// of Transportation)") and is the first to go when that does not fit either; the cam's name gives way after that, our link never. Where a licence asks for the operator's
+// name, it stays. (foto-webcam.eu has its name in the picture, and a click on the picture opens its page.)
+const shortOp = o => { const m = /^(.+?) \(([^()]+)\)$/.exec(o); return !m || o.length < 27 ? o : /^[A-Z-]+$/.test(m[2]) || (m[1].length > 25 && /^\S+$/.test(m[2]) && !m[1].includes(',')) ? m[2] : m[1]; };
+const embedOp = c => { const o = c.channel || '', s = shortOp(o), stay = licenceLine(c) && !isFW(c) ? s.length < 13 ? 'k' : 'm' : 'g';   // k: all of it stays, m: the start of it, g: it may go
+  return !o ? '' : (s === o ? '' : `<span class="o l">${esc(o)} ·</span>`) + `<span class="o ${s === o ? '' : 's '}${stay}" title="${esc(o)}">${esc(s)} ·</span>`; };
+const embedRoom = c => Math.round(180 + 7.5 * (c.name.length + Math.min(12, shortOp(c.channel || '').length)));   // about how wide a frame has to be for all three
 fs.mkdirSync(path.join(DIST, 'embed'), { recursive: true });
 // What a site that embedded a cam sees once that cam is gone for good.
 put('embed/ended.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>This camera has stopped | Watch This Cam</title><meta name="robots" content="noindex,follow"><style>html,body{margin:0;height:100%;background:#fbfaf6;color:#18212f;font:18px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}body{display:flex;align-items:center;justify-content:center;text-align:center}div{padding:16px}a{color:#1f74e0}</style></head><body><div><b>This camera has stopped.</b><br><a href="${SITE_URL}/" target="_blank" rel="noopener">See thousands of others live on Watch This Cam</a></div></body></html>`);
@@ -1321,12 +1328,13 @@ cams.forEach((c, i) => {
   const trip = TRIP_CATS.has(c.category) && c.country && c.country !== 'XX' ? tripLinks(tripName(c), tripKeys(c)) : '';
   put(`embed/${c.id}.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(c.name)} | Watch This Cam</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${SITE_URL}/cam/${c.id}">
-<style>html,body{margin:0;height:100%;background:#000;font:13px/1.2 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-.p{position:absolute;inset:0 0 28px 0}.p iframe,.p img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
-.b{position:absolute;left:0;right:0;bottom:0;height:28px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 10px;background:#0b0f17;color:#8d9ab3;white-space:nowrap;overflow:hidden}
-.b a{color:#e8edf6;text-decoration:none}.b a:hover{text-decoration:underline}.b .n{overflow:hidden;text-overflow:ellipsis}.b span{flex:none}</style></head><body>
+<style>html,body{margin:0;height:100%;background:#000;font:16px/28px system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.p{position:absolute;top:0;right:0;bottom:28px;left:0}.p iframe,.p img{position:absolute;top:0;left:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
+.b{position:absolute;left:0;right:0;bottom:0;height:28px;display:flex;padding:0 10px;background:#0b0f17;color:#8d9ab3;white-space:nowrap;overflow:hidden}
+.b a{color:#e8edf6;text-decoration:none}.b a:hover{text-decoration:underline}.n,.o{overflow:hidden;text-overflow:ellipsis}.n{margin-right:auto;padding-right:8px}
+.o{flex:0 999 auto}.k{flex-shrink:0}.m{min-width:5.5em}.v{flex:none;margin-left:.3em}@media(max-width:900px){.l{display:none}}@media(min-width:901px){.s{display:none}}@media(max-width:${embedRoom(c)}px){.g{display:none}}</style></head><body>
 <div class="p">${embedInner(c)}</div>
-<div class="b"><a class="n" href="${SITE_URL}/cam/${c.id}" target="_blank" rel="noopener">${esc(c.name)}</a><span>${c.channel ? esc(c.channel) + ' · ' : ''}via <a href="${SITE_URL}/" target="_blank" rel="noopener">Watch This Cam</a></span></div>
+<div class="b"><a class="n" href="${SITE_URL}/cam/${c.id}" target="_blank" rel="noopener">${esc(c.name)}</a>${embedOp(c)}<span class="v">via <a href="${SITE_URL}/" target="_blank" rel="noopener">Watch This Cam</a></span></div>
 </body></html>`);
   put(`cam/${c.id}.html`, (h => quiet(c) ? h.replace('content="index,follow"', 'content="noindex,follow"') : h)(head(camTitle(c), camDesc(c), sharePic(c), `/cam/${c.id}.html`, ld)) + header + `
 <main class="wrap">
