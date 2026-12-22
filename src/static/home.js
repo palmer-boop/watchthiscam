@@ -101,9 +101,12 @@
     });
     // Night: towns, harbours and landmarks lit up in the dark.
     fill('nightgrid', take(mixed(all.filter(function (c) { return c.alt < -8 && /streets|Harbours|Landmarks|Bars/.test(c[7]); }), 2), 8), 'nighthead');
-    // The picture tiles and the wall picture: cams of each kind that are in daylight now, if there is one.
+    // The picture tiles and the wall picture: cams of each kind that are in daylight now, if there is one. One that is in a row above already is still better than a dark tile.
     function swap(im, c) { if (!im || !c) return; var n = new Image(); n.onload = function () { if (n.naturalWidth > 200) im.src = n.src; }; n.src = pic(c); }
-    [].forEach.call(document.querySelectorAll('.kindpic'), function (a) { swap(a.querySelector('img'), take(day.filter(function (c) { return c[7] === a.getAttribute('data-kind') && !(c[9] & 4); }), 1)[0]); });
+    [].forEach.call(document.querySelectorAll('.kindpic'), function (a) {
+      var l = all.filter(function (c) { return c.alt > 0 && c[7] === a.getAttribute('data-kind') && !(c[9] & 4); }), up = l.filter(function (c) { return c.alt > 7; });
+      swap(a.querySelector('img'), take(up, 1)[0] || up[0] || l[0]);
+    });
     take(mixed(day, 1), 6).forEach(function (c, i) { swap(document.querySelectorAll('#wallpics img')[i], c); });
   }).catch(function () {});
 
