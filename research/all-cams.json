@@ -22338,7 +22338,9 @@
   "refreshSeconds": 60,
   "channel": "Port of Oslo",
   "source": "https://www.oslohavn.no/no/meny/webkamera/",
-  "terms": ""
+  "terms": "",
+  "lat": 59.91175,
+  "lon": 10.73342
  },
  {
   "id": "cerro-catedral-diente-de-caballo",
@@ -27761,22 +27763,6 @@
   "countryName": "Montenegro"
  },
  {
-  "id": "mossbank-lunna-vidlin-shetland",
-  "name": "Mossbank: Lunna, Vidlin, Shetland",
-  "country": "GB",
-  "category": "nature",
-  "type": "image",
-  "imageUrl": "https://imgproxy.windy.com/_/preview/plain/current/1327243488/original.jpg",
-  "isMjpeg": false,
-  "refreshSeconds": 600,
-  "channel": "windy.com",
-  "source": "https://windy.com/webcams/1327243488",
-  "terms": "Webcam via windy.com; links to the Windy webcam page.",
-  "lat": 60.40392,
-  "lon": -1.11754,
-  "countryName": "United Kingdom"
- },
- {
   "id": "kintai",
   "name": "Kintai",
   "country": "LT",
@@ -29919,22 +29905,6 @@
   "lat": 36.89983,
   "lon": 27.28575,
   "countryName": "Greece"
- },
- {
-  "id": "oslo-south-west-pipervika-kavringen-hove",
-  "name": "Oslo · South-west: Pipervika - Kavringen - Hovedøya - Lindøy",
-  "country": "NO",
-  "category": "harbour",
-  "type": "image",
-  "imageUrl": "https://imgproxy.windy.com/_/preview/plain/current/1337867816/original.jpg",
-  "isMjpeg": false,
-  "refreshSeconds": 600,
-  "channel": "windy.com",
-  "source": "https://windy.com/webcams/1337867816",
-  "terms": "Webcam via windy.com; links to the Windy webcam page.",
-  "lat": 59.91175,
-  "lon": 10.73342,
-  "countryName": "Norway"
  },
  {
   "id": "lampedusa-e-linosa-west",
@@ -36375,22 +36345,6 @@
   "lat": 50.76211,
   "lon": 15.63517,
   "countryName": "Czechia"
- },
- {
-  "id": "south-2",
-  "name": "Δήμος Αγίου Αθανασίου · South",
-  "country": "CY",
-  "category": "nature",
-  "type": "image",
-  "imageUrl": "https://imgproxy.windy.com/_/preview/plain/current/1793900308/original.jpg",
-  "isMjpeg": false,
-  "refreshSeconds": 600,
-  "channel": "windy.com",
-  "source": "https://windy.com/webcams/1793900308",
-  "terms": "Webcam via windy.com; links to the Windy webcam page.",
-  "lat": 34.76222,
-  "lon": 33.02667,
-  "countryName": "Cyprus"
  },
  {
   "id": "susak-webcam-island",
