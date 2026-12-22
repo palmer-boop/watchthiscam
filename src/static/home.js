@@ -1,5 +1,5 @@
 // The home page: picks the cams worth looking at this minute. /home.json holds about 500 scenic cams whose card shows the real view,
-// best first: [id, name, place, 0 YouTube / 1 other live video / 2 photo, card picture, latitude, longitude, kind of place, time zone, 1 = just added + 2 = one of the thrills].
+// best first: [id, name, place, 0 YouTube / 1 other live video / 2 photo, card picture, latitude, longitude, kind of place, time zone, 1 = just added + 2 = one of the thrills + 4 = belongs to a road agency].
 (function () {
   function $(i) { return document.getElementById(i); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -36,7 +36,7 @@
     function take(list, n) { var out = []; for (var i = 0; i < list.length && out.length < n; i++) if (!used[list[i][0]]) { used[list[i][0]] = 1; out.push(list[i]); } return out; }
 
     // The big picture: a slow slideshow of cams in daylight right now.
-    var reel = day.slice(0, 60), at = Math.floor(Math.random() * Math.max(1, reel.length)), link = $('heroLink'), img = $('heroImg'), cap = $('heroCap'), pl = $('heroPill'), hold = false;
+    var reel = day.filter(function (c) { return !(c[9] & 4); }).slice(0, 60), at = Math.floor(Math.random() * Math.max(1, reel.length)), link = $('heroLink'), img = $('heroImg'), cap = $('heroCap'), pl = $('heroPill'), hold = false;
     function show(c) {
       var n = new Image(), srcs = [big(c), pic(c)];
       n.onload = function () { if (n.naturalWidth < 200) { next(); return; } img.style.opacity = 0; setTimeout(function () { img.src = n.src; img.alt = c[1]; img.style.opacity = 1; var t = timeAt(c[8]); cap.innerHTML = '<b>' + esc(c[1]) + '</b> ' + esc(where(c)) + (t ? '<span class="hero-time">' + t + ' there</span>' : ''); link.href = '/cam/' + c[0]; link.title = c[1]; pl.className = 'pill' + (c[3] === 2 ? ' snap' : ''); pl.lastChild.textContent = c[3] === 2 ? 'PHOTO' : 'LIVE'; }, still ? 0 : 220); };
@@ -69,26 +69,41 @@
         fill('neargrid', take(l, l.length < 8 ? 4 : 8), 'nearhead');
       }).catch(function () {});
     })();
-    // Cam of the day: the same one for everybody, unless it is dark there while you look.
-    if (all.length) {
-      var d0 = Math.floor(Date.now() / 86400000) * 37 % all.length, pick = null;
-      for (var i = 0; i < all.length && !pick; i++) { var c = all[(d0 + i) % all.length]; if (c.alt > 5 && !used[c[0]]) pick = c; }
-      if (pick) { used[pick[0]] = 1; var el = $('cotd'); el.href = '/cam/' + pick[0]; var tm = timeAt(pick[8]); el.innerHTML = '<span class="cotd-pic">' + pill(pick) + '<img alt="" src="' + esc(big(pick)) + '" onerror="this.onerror=null;this.src=\'' + esc(pic(pick)) + '\'"></span><span class="cotd-text"><span class="cotd-badge">Cam of the day</span><b>' + esc(pick[1]) + '</b><span>' + esc(where(pick)) + (tm ? (where(pick) ? '. ' : '') + 'It is ' + tm + ' there now.' : '') + '</span><em class="btn">Watch it</em></span>'; el.hidden = false; }
-    }
+    // Cam of the day: one of the best live videos, the same one for everybody unless it is dark there while you look.
+    // On Christmas Eve and a few other days (data-dates, from build.js) it is one that suits the day, for as long as it is still that day there.
+    (function () {
+      var el = $('cotd'), vids = all.filter(function (c) { return c[3] !== 2 && !(c[9] & 4); }).slice(0, 240), n = vids.length, d0 = Math.floor(Date.now() / 864e5) * 37, line = [], own = [], days = {}; if (!el) return;
+      function date(back, z) { try { return new Date(Date.now() - back).toLocaleDateString('sv-SE', z ? { timeZone: z } : {}).slice(5); } catch (e) { return ''; } }
+      try { days = JSON.parse(el.getAttribute('data-dates') || '{}'); } catch (e) {}
+      var today = date(0), special = days[today] || [''];
+      own = special.slice(1).map(function (id) { return all.filter(function (c) { return c[0] === id; })[0]; }).filter(Boolean);
+      line = own.filter(function (c) { return date(36e5, c[8]) === today && (today !== '01-01' || c.alt > 2); });
+      line = line.concat(own.filter(function (c) { return line.indexOf(c) < 0; }));
+      for (var i = 0; i < n; i++) { var v = vids[(d0 + i) % n]; if (v.alt > 5 && !used[v[0]] && own.indexOf(v) < 0) line.push(v); }
+      // A picture that does not come means the camera is off just now: then it is the next one's turn.
+      function put(k) {
+        var c = line[k]; if (!c || k > 5) { el.hidden = true; return; }
+        var tm = timeAt(c[8]), w = where(c); used[c[0]] = 1; el.href = '/cam/' + c[0];
+        el.innerHTML = '<span class="cotd-pic">' + pill(c) + '<img alt=""></span><span class="cotd-text"><span class="cotd-badge">Cam of the day' + (own.indexOf(c) >= 0 ? ' · ' + esc(special[0]) : '') + '</span><b>' + esc(c[1]) + '</b><span>' + esc(w) + (tm ? (w ? '. ' : '') + 'It is ' + tm + ' there now.' : '') + '</span><em class="btn">Watch it</em></span>';
+        var im = el.querySelector('img'), more = [pic(c)]; function no() { if (more.length) im.src = more.pop(); else put(k + 1); }
+        im.onerror = no; im.onload = function () { if (im.naturalWidth < 200) no(); }; im.src = big(c); el.hidden = false;
+      }
+      put(0);
+    })();
     // Golden hour: the sun is within a few degrees of the horizon.
     function low(a, b) { return mixed(all.filter(function (c) { return !used[c[0]] && c.alt > a && c.alt < b; }).sort(function (x, y) { return Math.abs(x.alt - 1) - Math.abs(y.alt - 1); }), 2); }
     var gold = low(-3, 5); if (gold.length < 4) gold = low(-5, 8); if (gold.length < 4) gold = low(-7, 10);
     if (gold.length > 3) fill('goldengrid', take(gold, gold.length < 8 ? 4 : 8), 'goldenhead');
-    // Newest cams and thrills: the rows made when the site was built hold the best ones. Show those where it is light now instead, if there are enough of them.
+    // Newest cams and thrills: the rows made when the site was built hold the best ones. Show those where it is light now instead: two lines of them, or one when there are only a few.
     [['newgrid', 1], ['thrillgrid', 2]].forEach(function (g) {
       var el = $(g[0]), l = el ? mixed(day.filter(function (c) { return !used[c[0]] && c[9] & g[1]; }), 2) : [];
-      if (l.length >= 8) el.innerHTML = take(l, 8).map(card).join('');
+      if (l.length >= 4) el.innerHTML = take(l, l.length < 8 ? 4 : 8).map(card).join('');
     });
     // Night: towns, harbours and landmarks lit up in the dark.
     fill('nightgrid', take(mixed(all.filter(function (c) { return c.alt < -8 && /streets|Harbours|Landmarks|Bars/.test(c[7]); }), 2), 8), 'nighthead');
     // The picture tiles and the wall picture: cams of each kind that are in daylight now, if there is one.
     function swap(im, c) { if (!im || !c) return; var n = new Image(); n.onload = function () { if (n.naturalWidth > 200) im.src = n.src; }; n.src = pic(c); }
-    [].forEach.call(document.querySelectorAll('.kindpic'), function (a) { swap(a.querySelector('img'), take(day.filter(function (c) { return c[7] === a.getAttribute('data-kind'); }), 1)[0]); });
+    [].forEach.call(document.querySelectorAll('.kindpic'), function (a) { swap(a.querySelector('img'), take(day.filter(function (c) { return c[7] === a.getAttribute('data-kind') && !(c[9] & 4); }), 1)[0]); });
     take(mixed(day, 1), 6).forEach(function (c, i) { swap(document.querySelectorAll('#wallpics img')[i], c); });
   }).catch(function () {});
 

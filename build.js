@@ -785,8 +785,10 @@ const card = c => cardWith(c, [c.countryLabel, c.catLabel].filter(Boolean).join(
 const featuredSet = [];
 const seenCat = new Set(), seenCo = new Set();
 const showable = c => awake(c) && !isFW(c) && !c.strip && !c.tour;
+// Cams of road agencies: some have a grand view, but there is a road in front of it. Not for the big picture, the kind tiles or the cam of the day.
+const roadOwned = c => /caltrans|transportation|vegager|waka kotahi|transport (agency|for)|fintraffic|wsdot|drivebc|\b511\b|tripcheck|tr[àa]nsit|traffic/i.test(c.channel || '') && !/coast guard/i.test(c.channel);
 for (const c of ORDER) {
-  if (seenCat.has(c.category) || !showable(c)) continue;
+  if (seenCat.has(c.category) || !showable(c) || roadOwned(c)) continue;
   featuredSet.push(c); seenCat.add(c.category); seenCo.add(c.country);
   if (featuredSet.length >= 14) break;
 }
@@ -797,7 +799,7 @@ const CAT_ICON = { city: '🏙️', beach: '🏖️', surf: '🌊', harbour: '�
 // The kinds people come for get a picture (the page swaps in one that is in daylight right now); the rest are plain tiles.
 const KIND_PICS = ['beach', 'city', 'mountain', 'wildlife', 'harbour', 'volcano', 'landmark', 'nature', 'ski', 'surf', 'transport', 'bar'].filter(k => cams.some(c => c.category === k));
 const KIND_USED = new Set(ORDER.filter(showable).slice(0, 8));
-const kindPics = KIND_PICS.map(k => { const c = ORDER.find(c => c.category === k && showable(c) && realFrame(c) && !KIND_USED.has(c)) || ORDER.find(c => c.category === k && showable(c)); return `<a class="kindpic" href="/kind/${k}.html" data-kind="${esc(CATS[k])}"><img loading="lazy" ${ONERR} src="${c ? thumb(c) : '/ph.svg'}" alt=""><b>${CATS[k]}</b><span>${cams.filter(c => c.category === k).length.toLocaleString('en')} cams</span></a>`; }).join('');
+const kindPics = KIND_PICS.map(k => { const c = ORDER.find(c => c.category === k && showable(c) && realFrame(c) && !KIND_USED.has(c) && !roadOwned(c)) || ORDER.find(c => c.category === k && showable(c)); return `<a class="kindpic" href="/kind/${k}.html" data-kind="${esc(CATS[k])}"><img loading="lazy" ${ONERR} src="${c ? thumb(c) : '/ph.svg'}" alt=""><b>${CATS[k]}</b><span>${cams.filter(c => c.category === k).length.toLocaleString('en')} cams</span></a>`; }).join('');
 const catTiles = Object.keys(CATS).filter(k => !KIND_PICS.includes(k) && cams.some(c => c.category === k))
   .map(k => `<a class="tile" href="/kind/${k}.html"><b>${CAT_ICON[k] || ''} ${CATS[k]}</b><span>${cams.filter(c => c.category === k).length}</span></a>`).join('');
 // ---- Hub (landing page) helpers: one page per country and per category (SEO) ----
@@ -885,6 +887,13 @@ for (const z in NEAR) {
   if (pick.length < 8) delete NEAR[z]; else NEAR[z] = pick;
 }
 const thrills = bestFirst(cams.filter(c => ['volcano', 'surf', 'bar'].includes(c.category) || THRILL.test(c.was + ' ' + c.catLabel)));
+// Cam of the day on the dates when everybody has the same thing in mind: its name, then the cams that suit it, the best first (home.js takes the first that suits the hour).
+const SPECIAL_DAYS = {
+  '12-24': ['Christmas Eve', 'santa-claus-village', 'leavenworth-washington-from-downtown'],
+  '12-25': ['Christmas Day', 'santa-claus-village', 'leavenworth-washington-from-downtown'],
+  '12-31': ['New Year’s Eve', 'webcamsydney-1-of-harbour', 'times-square-new-york-duffy-square', 'waikiki-from-a-lanai'],
+  '01-01': ['New Year’s Day', 'mount-fuji-from-oshino-village', 'webcamsydney-1-of-harbour', 'bombinhas-small-beach-and-a-pirate-ship-at-the-pier', 'waikiki-from-a-lanai'],
+};
 
 fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam: live cameras from around the world',
   'Thousands of free live cameras from around the world: beaches, cities, harbours, mountains, wildlife and the downright odd. Search for a place, or hit the button for a random one.', null, '/', SITE_JSONLD) + header + `
@@ -966,7 +975,7 @@ ${hubStates.length >= 4 ? `<div class="section-head"><h2>USA by state</h2></div>
 <!--HOME_GUIDES-->
 </div>
 </main>
-<script src="/home.js" defer></script>
+<script src="/home.js?v=${versionOf('home.js')}" defer></script>
 <script src="/globe.js?v=3" defer></script>` + footer);
 
 // ---- Browse, favourites, the widget page, and the towns the search knows. They need ORDER and seoName, so this runs further down, right after /places.js is written. ----
@@ -1397,14 +1406,6 @@ fs.writeFileSync(path.join(DIST, '404.html'), head('Page not found | Watch This 
 <p>We couldn't find that page. It may have moved, or the camera was taken offline.</p>
 <p><a href="/random.html">Hit the button for a random cam →</a> or <a href="/browse.html">browse them all</a>.</p>
 </div></main>` + footer);
-
-// ---- Thrills ----
-fs.writeFileSync(path.join(DIST, 'thrills.html'), head('Thrills | Watch This Cam', 'The most dramatic live cams on Watch This Cam: erupting volcanoes, big surf, city nightlife, safari waterholes and more. Free to watch, right now.', null, '/thrills.html') + header + `
-<main class="wrap">
-<div class="section-head"><h1>⚡ Thrills</h1><a href="/browse.html">Browse all →</a></div>
-<p style="color:var(--muted);margin:-6px 0 16px">Volcanoes, big surf, buzzing nightlife, safari waterholes: the cams with a bit of drama. ${thrills.length} of them.</p>
-<div class="grid">${thrills.map(card).join('\n')}</div>
-</main>` + footer);
 
 // ---- World map (MapLibre with OpenFreeMap: src/static/mapview.js and src/css/30-map.css) ----
 // The page already makes sense before any script runs: the list of countries under the map is also what people get when the map cannot open.
@@ -1869,6 +1870,29 @@ ${parts.map(([t, l]) => `<section id="${slugify(t)}"><h2>${esc(t)}</h2>${lands(l
 <section id="kinds"><h2>Kinds of cam</h2><div class="landrow"><p>${allKinds().map(link).join(' ')}</p></div><h2>Themes</h2><div class="landrow"><p>${hubThemes.filter(t => !/^road-/.test(t.slug)).map(goTheme).map(link).join(' ')}</p></div>${hubThemes.some(t => /^road-/.test(t.slug)) ? `<h2>Highways</h2><div class="landrow"><p>${hubThemes.filter(t => /^road-/.test(t.slug)).map(goTheme).map(link).join(' ')}</p></div>` : ''}</section>
 </main>` + footer);
 }
+
+// ---- Thrills (with the cams where it is light now first, like the kind pages) ----
+fs.writeFileSync(path.join(DIST, 'thrills.html'), head('Thrills | Watch This Cam', 'The most dramatic live cams on Watch This Cam: erupting volcanoes, big surf, city nightlife, safari waterholes and more. Free to watch, right now.', null, '/thrills.html') + header + `
+<main class="wrap">
+<div class="section-head"><h1>⚡ Thrills</h1><a href="/browse.html">Browse all →</a></div>
+<p style="color:var(--muted);margin:-6px 0 16px">Volcanoes, big surf, buzzing nightlife, safari waterholes: the cams with a bit of drama. ${thrills.length} of them.</p>
+${sunGrid('light', thrills, c => [c.countryLabel, c.catLabel].filter(Boolean).join(' · '))}
+</main>` + footer);
+
+// ---- The menu pages (Right now, Guides, Happening now): a box with a picture for every page ----
+// The picture is the first cam of that page that looks good and is in daylight while the visitor looks: up to three from different sides of the world, then one that is by daylight at any hour
+// (our own picture, windy.com's last one by daylight, or a YouTube cover). MENUPICK chooses while the browser reads the page, before a picture is fetched. foto-webcam.eu pictures are left out, they may only open their own page.
+// Northern lights are the exception: a cover that shows them, the picture of this minute is nearly always a dark or a grey sky.
+const menuImg = (list, used = new Set()) => {
+  const fit = list.filter(c => awake(c) && !used.has(c.id) && !isFW(c) && !c.strip && !pano(c) && !/\.svg$/.test(thumb(c))), good = [...fit.filter(c => (LOOKS[c.id] || 0) >= 4), ...fit.filter(c => (LOOKS[c.id] || 3) === 3)], pics = [];
+  const cover = c => isYT(c) && !realFrame(c), aurora = c => c.themes.includes('northern-lights'), lights = list.filter(aurora).length * 2 > list.length && good.find(c => aurora(c) && cover(c)), any = lights || good.find(ownDay) || good.find(hasDay) || good.find(cover);
+  if (!lights) for (const c of good) if (pics.length < 3 && sunAt(c) && realFrame(c) && !pics.some(p => side(p) === side(c))) pics.push(c);
+  const l = [...pics.map(c => [thumb(c), +c.mla.toFixed(1), +c.mln.toFixed(1)]), ...(any ? [[hasDay(any) ? dayPic(any) : thumb(any)]] : [])]; if (!l.length) return '';
+  [...pics, any].forEach(c => c && used.add(c.id));
+  return `<img loading="lazy" onerror="this.style.visibility='hidden'" src="${esc(l[0][0])}"${l.length > 1 ? ` data-pics="${esc(JSON.stringify(l))}"` : ''} alt="">`;
+};
+const menuBox = (href, title, line, img, fact) => `<a class="menucard" href="${href}"${fact ? ` data-fact="${fact}"` : ''}>${img}<b>${esc(title)}</b><span>${line}</span></a>`;
+const MENUPICK = `<script>(function(){try{var R=Math.PI/180,d=Date.now()/864e5-10957.5,m=(357.529+.98560028*d)*R,L=(280.459+.98564736*d+1.915*Math.sin(m)+.02*Math.sin(2*m))*R,e=23.438*R,r=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),x=Math.asin(Math.sin(e)*Math.sin(L)),t=(18.697374558+24.06570982441908*d)%24*15;function up(p,low){return p.length>1&&Math.asin(Math.sin(p[1]*R)*Math.sin(x)+Math.cos(p[1]*R)*Math.cos(x)*Math.cos((t+p[2])*R-r))/R>low}[].forEach.call(document.querySelectorAll('img[data-pics]'),function(i){var l=JSON.parse(i.getAttribute('data-pics')),k=l.filter(function(p){return up(p,4)})[0]||l.filter(function(p){return p.length<2})[0]||l.filter(function(p){return up(p,-4)})[0];if(k&&k!==l[0])i.src=k[0]})}catch(e){}})()</script>`;
 
 // ---- "Right now" pages: live data laid over the cams ----
 fs.mkdirSync(path.join(DIST, 'live'), { recursive: true });
@@ -2959,17 +2983,22 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   const pool = ORDER.filter(awake);
   for (let n = 0; n < 8; n++) fs.writeFileSync(path.join(DIST, 'pool', n + '.json'), JSON.stringify(pool.filter((c, i) => i % 8 === n).map(c => [c.id, isPhoto(c) ? 0 : 1, c.mla == null ? null : Math.round(c.mla), c.mln == null ? null : Math.round(c.mln)])));
   // The home page: the best scenic cams whose card shows the real view, enough for some to be in daylight, at sunrise or at sunset at any hour.
-  // [id, name, place, 0 / 1 / 2 as above, card picture, latitude, longitude, kind of place, time zone, 1 = just added + 2 = one of the thrills]
+  // [id, name, place, 0 / 1 / 2 as above, card picture, latitude, longitude, kind of place, time zone, 1 = just added + 2 = one of the thrills + 4 = belongs to a road agency]
   const HOME_NOT = /\b(inside|indoor|studio|nest|feeder|kitten|pupp|office|church|chapel|cathedral|shrine|mass)\b/i;
   // The best 520, and for the picture tiles at least three of every kind from each side of the world, so that a tile always finds one in daylight.
   const BARS = new Set((() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'bars.json'))); } catch (e) { return []; } })());   // pictures with black bars round them (research/net/home/bars.py)
-  const homeFit = ORDER.filter(c => awake(c) && !BARS.has(c.id) && realFrame(c) && !isFW(c) && !c.strip && !c.tour && (LOOKS[c.id] || 3) >= 3 && c.loc !== 'country' && c.mla != null && !HOME_NOT.test(c.name)), homeBest = homeFit.filter(c => SCENIC[c.category] >= 2.5).slice(0, 520);
-  // (and a dozen thrills from each side, for the row of thrills)
-  const homeMore = uniq([...Object.keys(CATS).flatMap(k => [0, 1, 2].flatMap(z => homeFit.filter(c => c.category === k && side(c) === z).slice(0, 3))), ...[0, 1, 2].flatMap(z => homeFit.filter(c => thrills.includes(c) && side(c) === z).slice(0, 14))].map(c => c.id)).map(id => homeFit.find(c => c.id === id)).filter(c => !homeBest.includes(c));
+  const homeFit = ORDER.filter(c => awake(c) && !BARS.has(c.id) && realFrame(c) && !isFW(c) && !c.strip && !c.tour && (LOOKS[c.id] || 3) >= 3 && (LOOKS[c.id] === 5 || !roadOwned(c)) && c.loc !== 'country' && c.mla != null && !HOME_NOT.test(c.name)), homeBest = homeFit.filter(c => SCENIC[c.category] >= 2.5).slice(0, 520);
+  // (and two dozen thrills from each side, for the row of thrills, and the cams for the special dates)
+  const dated = uniq(Object.values(SPECIAL_DAYS).flatMap(x => x.slice(1))), datedOk = dated.filter(id => homeFit.some(c => c.id === id && !isPhoto(c)));
+  if (datedOk.length < dated.length) console.log('SPECIAL DAYS: not there any more, please choose others: ' + dated.filter(id => !datedOk.includes(id)).join(', '));
+  const homeMore = uniq([...homeFit.filter(c => datedOk.includes(c.id)), ...KIND_PICS.flatMap(k => [0, 1, 2].flatMap(z => homeFit.filter(c => c.category === k && side(c) === z && !roadOwned(c)).slice(0, 3))), ...[0, 1, 2].flatMap(z => homeFit.filter(c => thrills.includes(c) && side(c) === z && !roadOwned(c)).slice(0, 24))].map(c => c.id)).map(id => homeFit.find(c => c.id === id)).filter(c => !homeBest.includes(c));
   const homeRows = [...homeBest, ...homeMore], justIn = new Set(), dayOf = c => ADDED[c.id] > ADDED_START ? ADDED[c.id] : '', THR = new Set(thrills);
   for (const d of uniq(homeRows.map(dayOf).filter(Boolean)).sort().reverse()) if (justIn.size < 60) homeRows.forEach(c => dayOf(c) === d && justIn.add(c));
+  const marks = c => (justIn.has(c) ? 1 : 0) + (THR.has(c) ? 2 : 0) + (roadOwned(c) ? 4 : 0);
   fs.writeFileSync(path.join(DIST, 'home.json'), JSON.stringify(homeRows
-    .map(c => [c.id, seoName(c), c.place, isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), rnd(c.mla, 1), rnd(c.mln, 1), c.catLabel, c.tz || '', ...((justIn.has(c) ? 1 : 0) + (THR.has(c) ? 2 : 0) ? [(justIn.has(c) ? 1 : 0) + (THR.has(c) ? 2 : 0)] : [])])));
+    .map(c => [c.id, seoName(c), c.place, isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), rnd(c.mla, 1), rnd(c.mln, 1), c.catLabel, c.tz || '', ...(marks(c) ? [marks(c)] : [])])));
+  { const f = path.join(DIST, 'index.html'), days = Object.fromEntries(Object.entries(SPECIAL_DAYS).map(([d, [name, ...ids]]) => [d, [name, ...ids.filter(id => datedOk.includes(id))]]).filter(x => x[1].length > 1));
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('id="cotd" hidden', () => `id="cotd" data-dates="${esc(JSON.stringify(days))}" hidden`)); }
   fs.mkdirSync(path.join(DIST, 'near'), { recursive: true });
   for (const z in NEAR) {
     const n = {}; NEAR[z].forEach(c => n[c.country] = (n[c.country] || 0) + 1); const [co, most] = Object.entries(n).sort((a, b) => b[1] - a[1])[0], own = most >= NEAR[z].length * 0.8 && co !== 'US' && countrySlug[co];
