@@ -15,7 +15,7 @@
     const name = F.esc(F.tidy(r[1])), url = SITE + '/cam/' + r[0];
     code.value = `<iframe src="${SITE}/embed/${r[0]}" style="width:100%;aspect-ratio:16/9.7;border:0" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${name}"></iframe>
 <p style="font-size:16px"><a href="${url}">${name}</a> on <a href="${SITE}/">Watch This Cam</a></p>`;
-    $('wg-name').textContent = F.tidy(r[1]);
+    $('wg-name').textContent = F.tidy(r[1]); $('wg-rest').hidden = !(r[10] & 1);
     $('wg-prev').innerHTML = `<iframe src="/embed/${r[0]}" title="${name}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
     out.hidden = false; list.innerHTML = ''; q.value = F.tidy(r[1]); x.hidden = false; say.textContent = ''; looking = false;
     history.replaceState(history.state, '', '#' + r[0]);
@@ -28,7 +28,10 @@
     if (!window.WTC_ALL) return wait(search);
     const f = F.find(text, true), use = i => !(window.WTC_ALL.cams[i][10] & 1);
     const best = f ? F.top(f, 24).filter(use).slice(0, 8) : [], close = f && best.length < 8 ? f.near.map(x => x[0]).filter(use).slice(0, 8 - best.length) : [];
-    say.textContent = f && f.fixed ? `Nothing for “${text}”. Showing “${f.fixed}”.` : best.length ? '' : close.length ? F.nothingHere(text, f).join('. ') : 'No cam fits that. Try a place, or a kind of cam like “beach”.';
+    const lines = [];
+    if (f && f.fixed && !f.missing) lines.push(`Nothing for “${text}”. Showing “${f.fixed}”.`);
+    if (f && (f.missing || !best.length) && best.length + close.length) lines.push(F.nothingHere(f.fixed || text, f).join('. '));
+    say.textContent = best.length + close.length ? lines.join(' ') : 'No cam fits that. Try a place, or a kind of cam like “beach”.';
     list.innerHTML = best.concat(close).map(i => row(window.WTC_ALL.cams[i])).join('');
   }
   // Gets the lists the first time they are needed, and says so when that takes long or fails.

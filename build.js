@@ -936,9 +936,12 @@ function findPages() {
   // /towns.js: where well-known towns and regions are, so that the search can offer the closest cams. The rows are explained in src/towns.js.
   const { TOWNS, AREAS, PARTS } = require('./src/towns.js');
   const land = cc => (cams.find(c => c.country === cc) || {}).countryLabel || COUNTRIES[cc] || regionName(cc), has = new Set(cams.map(c => c.countryLabel));
-  const known = new Set(), towns = [];
-  // Our own city pages first (one row for each name), then the towns that are only in src/towns.js.
-  for (const [name, cc, terms, lat, lon] of CITIES) if (!known.has(name)) { known.add(name); towns.push([name, land(cc), lat, lon, [...new Set(terms.map(t => t.replace(/[:·].*$/, '').trim()).filter(t => t && t !== name.toLowerCase()))].map(t => '>' + t).join('|')]); }
+  const known = new Set(), towns = [], listed = new Map(TOWNS.map(t => [t[0], t]));
+  // Our own city pages first (one row for each name, with the other names and the reach that src/towns.js has for it), then the towns that are only in src/towns.js.
+  for (const [name, cc, terms, lat, lon] of CITIES) if (!known.has(name)) {
+    const [, , , , also, reach] = listed.get(name) || [];
+    known.add(name); towns.push([name, land(cc), lat, lon, [...new Set(terms.map(t => t.replace(/[:·].*$/, '').trim()).filter(t => t && t !== name.toLowerCase()).map(t => '>' + t).concat(also ? also.split('|') : []))].join('|'), ...(reach ? [reach] : [])]);
+  }
   for (const [name, cc, lat, lon, also, reach] of TOWNS) if (!known.has(name)) towns.push([name, land(cc), lat, lon, ...(also || reach ? [also || ''] : []), ...(reach ? [reach] : [])]);
   const areas = AREAS.map(([name, also, ccs, shape, not]) => [name, also, ccs.split('|').map(land), shape || 0, ...(not ? [not] : [])])
     .concat(PARTS.map(([name, also, ccs]) => [name, also, [...new Set(ccs.split(' ').map(land))].filter(l => has.has(l)), 0])).filter(a => a[2].length);
@@ -948,7 +951,9 @@ function findPages() {
   // These cards read word for word like the ones that browse.js makes from /all.js, so nothing changes under your eyes when it takes over.
   const tidy = s => String(s || '').replace(/\s+[–—]\s+/, ': ').replace(/\s+[–—]\s+/g, ', ').replace(/[–—]/g, '-');   // the same as in find.js
   const where = c => (c.place || c.countryLabel || '').replace(/^(.+, .+), USA$/, '$1');
-  const spot = c => (c.loc === 'exact' || c.loc === 'city') && c.mla != null ? c.mla.toFixed(2) + ',' + c.mln.toFixed(2) : c.tz ? '@' + c.tz : '';
+  // Where a cam is, for its daylight: "south,west,north,east". When we do not know its spot, this is the box around the known cams of its country and time zone (the same rule as daylight() in find.js).
+  const placed = c => (c.loc === 'exact' || c.loc === 'city') && c.mla != null, mates = c => cams.filter(x => placed(x) && c.tz && x.tz === c.tz && x.countryLabel === c.countryLabel);
+  const spot = c => { const m = placed(c) ? [c] : mates(c), la = m.map(x => x.mla), ln = m.map(x => x.mln); return m.length ? [Math.min(...la), Math.min(...ln), Math.max(...la), Math.max(...ln)].map(n => n.toFixed(2)).join(',') : ''; };
   const bcard = c => `<a class="card" href="/cam/${c.id}" data-p="${spot(c)}"><div class="thumb">${livePill(c)}<img loading="lazy" src="${esc(isYT(c) ? `https://i.ytimg.com/vi/${c.videoId}/mqdefault.jpg` : thumb(c))}" alt=""></div><div class="meta"><b>${esc(tidy(seoName(c)))}</b><span>${esc(where(c) || c.catLabel)}</span></div></a>`;
   const option = co => { const l = countryName[co]; return `<option value="${countrySlug[co]}" data-name="${esc(l)}"${NEEDS_THE.has(l) ? ` data-in="the ${esc(l)}"` : ''}>${esc(l)} (${nByCountry[co].toLocaleString('en')})</option>`; };
   fs.writeFileSync(path.join(DIST, 'browse.html'), head('Browse all live cams | Watch This Cam', 'Browse every live camera on Watch This Cam by country, city, US state and type: beaches, cities, harbours, wildlife, mountains and more. All free to watch.', null, '/browse.html') + header + `
@@ -980,10 +985,9 @@ if(/[?&](q|kind|country|show|day|sort)=[^&]/.test(location.search)||location.has
 var a=2*Math.PI/365*(now-Date.UTC(d.getUTCFullYear(),0,1))/864e5,C=Math.cos,N=Math.sin;
 var sl=0.006918-0.399912*C(a)+0.070257*N(a)-0.006758*C(2*a)+0.000907*N(2*a)-0.002697*C(3*a)+0.00148*N(3*a);
 var so=-(d.getUTCHours()*60+d.getUTCMinutes()+229.18*(0.000075+0.001868*C(a)-0.032077*N(a)-0.014615*C(2*a)-0.040849*N(2*a))-720)/4*R;
-g.querySelectorAll('.card').forEach(function(c){var p=c.getAttribute('data-p'),day=false;
- if(p.charAt(0)==='@'){try{var h=+new Intl.DateTimeFormat('en-GB',{timeZone:p.slice(1),hour:'2-digit',hourCycle:'h23'}).format(now);day=h>=7&&h<18;}catch(e){}}
- else if(p){p=p.split(',');day=N(p[0]*R)*N(sl)+C(p[0]*R)*C(sl)*C(p[1]*R-so)>0;}
- if(!day){c.setAttribute('data-dark','');g.appendChild(c);}});
+function up(la,lo){return N(la*R)*N(sl)+C(la*R)*C(sl)*C(lo*R-so)>0;}
+g.querySelectorAll('.card').forEach(function(c){var p=c.getAttribute('data-p').split(',');   // day = the sun is up at all four corners
+ if(!(up(p[0],p[1])&&up(p[0],p[3])&&up(p[2],p[1])&&up(p[2],p[3]))){c.setAttribute('data-dark','');g.appendChild(c);}});
 })();
 </script>
 <div class="br-foot"><button type="button" class="btn ghost" id="br-more" hidden>Show more</button><p id="br-count" hidden></p></div>
@@ -1021,6 +1025,7 @@ g.querySelectorAll('.card').forEach(function(c){var p=c.getAttribute('data-p'),d
 <div id="wg-out" hidden>
 <h2 id="wg-two" tabindex="-1">2. Copy the code</h2>
 <p>This shows <b id="wg-name"></b>. Paste it into your page, in the place where you want the cam.</p>
+<p class="resting" id="wg-rest" hidden><b>This cam has stopped for now.</b> You can copy the code, but it only shows the cam again if it comes back.</p>
 <textarea class="codebox" id="wg-code" readonly rows="7" spellcheck="false" aria-label="The code for your page"></textarea>
 <button type="button" class="btn" id="wg-copy" aria-live="polite">Copy the code</button>
 <h2>What your visitors will see</h2>

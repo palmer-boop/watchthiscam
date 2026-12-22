@@ -64,27 +64,28 @@
     return [['In daylight now', awake.filter(i => light(A.cams[i]) === true)], ['Dark there now, or we cannot tell', awake.filter(i => light(A.cams[i]) !== true)], rest];
   }
 
-  // The list for the filters s. Gives { n, items, found }: n = how many cams fit.
+  // Every cam that has to do with the question: all of them when nothing was asked, none when it is only signs or an emoji.
+  const about = (s, found) => (found ? found.main : s.q ? [] : A.cams.map((r, i) => i));
+  // The list for the filters s. Gives { n, near, also, items, found }: n = how many cams fit, near = the ones close to a town, also = how many may fit too.
   function work(s) {
     const found = s.q ? F.find(s.q) : null, out = [], fits = i => passes(A.cams[i], s);
-    const main = (found ? found.main : A.cams.map((r, i) => i)).filter(fits);
+    const main = about(s, found).filter(fits);
     const parts = ordered(main, s).filter(p => p[1].length), titled = parts.length > 1 && main.length > 16;
     // The first title would only repeat what the page already says, so it is left out unless it says something new.
     parts.forEach(([title, rows], k) => { if (titled && title && (k || s.sort === 'new')) out.push({ title }); rows.forEach(i => out.push({ i })); });
-    if (found) {
-      const near = found.near.filter(x => fits(x[0])), also = found.more.filter(fits);
-      if (near.length) { if (main.length) out.push({ title: 'Close to ' + found.town.name }); near.slice(0, 96).forEach(x => out.push({ i: x[0], km: x[1] })); }
-      if (also.length) { if (main.length || near.length) out.push({ title: 'These may fit too' }); ordered(also, s).forEach(p => p[1].forEach(i => out.push({ i }))); }
-      return { n: main.length, near: near.length, also: also.length, items: out, found };
-    }
-    return { n: main.length, near: 0, also: 0, items: out, found: null };
+    const near = found ? found.near.filter(x => fits(x[0])).slice(0, 96) : [], close = near.filter(x => F.isClose(found, x)), also = found ? found.more.filter(fits) : [];
+    const put = (title, rows) => { if (title && rows.length) out.push({ title }); rows.forEach(x => out.push({ i: x[0], km: x[1] })); };
+    put(found && found.main.length ? F.closeTo(found) : '', close);   // for a town without cams of its own the heading of the page says it
+    put(close.length ? 'Further away' : '', near.slice(close.length));
+    if (also.length) { if (main.length || near.length) out.push({ title: 'These may fit too' }); ordered(also, s).forEach(p => p[1].forEach(i => out.push({ i }))); }
+    return { n: main.length, near, also: also.length, items: out, found };
   }
 
   // ---- Words ----
   const the = () => { const o = country.querySelector('option[value="' + S.country + '"]'); return o ? o.dataset.in || o.dataset.name : S.country; };
   function sentence(n, q) {
     const kind = S.kind ? (SAID[S.kind] || S.kind) + ' ' : '';
-    return (S.q || S.kind || S.country || S.show || S.day ? '' : 'All ') + n.toLocaleString('en') + ' ' + kind + (n === 1 ? 'cam' : 'cams') + (S.country ? ' in ' + the() : '')
+    return (S.q || S.kind || S.country || S.show || S.day ? '' : 'All ') + (n ? n.toLocaleString('en') : 'No') + ' ' + kind + (n === 1 ? 'cam' : 'cams') + (S.country ? ' in ' + the() : '')
       + (S.show === 'video' ? ' with live video' : S.show === 'photo' ? ' with photos that refresh' : '') + (S.day ? (S.country || S.show ? ',' : '') + ' in daylight now' : '') + (q ? ' for “' + q + '”' : '');
   }
   // Two pages can have one name (New York is a state and a city, Georgia a country and a state): then it says which is which.
@@ -93,31 +94,45 @@
   // Heading, messages, filters and counts for the result w.
   function words(w) {
     const f = w.found, said = f && f.fixed || S.q, pg = S.q ? F.pages(said, 5) : [], any = w.items.length, lines = [], on = [S.q, S.kind, S.country, S.show, S.day].filter(Boolean).length;
-    if (w.n) h1.textContent = sentence(w.n, said);
-    else if (w.near) h1.textContent = F.nothingHere(S.q, f)[0];
-    else h1.textContent = any ? 'Nothing is called “' + S.q + '”' : on > 1 ? 'Nothing fits all your filters' : 'Nothing found' + (S.q ? ' for “' + S.q + '”' : '');
-    if (f && f.fixed) lines.push(`Nothing for “${F.esc(S.q)}”, so this is “${F.esc(said)}”.`);
-    if (!w.n && w.near) lines.push(F.nothingHere(S.q, f)[1]); else if (!w.n && any) lines.push('This may be what you are looking for.');
-    if (!any && S.q && !pg.length && on === 1) lines.push('Check the spelling, or try a country, a town or a kind of place, like “beach” or “Norway”.');
+    const filtered = on > (S.q ? 1 : 0), town = f && f.town && (f.missing || w.near.length) ? F.nothingHere(said, f) : null;
+    if (f && f.fixed && !f.missing) lines.push(`Nothing for “${F.esc(S.q)}”, so this is “${F.esc(said)}”.`);
+    if (f && f.missing) { h1.textContent = town[0]; lines.push(F.esc(filtered ? sentence(w.n, f.asked) + '.' : town[1])); }
+    else if (w.n) h1.textContent = sentence(w.n, said);
+    else if (filtered && f && f.main.length + f.near.length) {   // there are cams for this, but the filters leave them out
+      h1.textContent = sentence(0, said);
+      if (w.near.length && !f.main.length) lines.push('These are the closest ones that fit your filters.');
+    } else if (town) { h1.textContent = town[0]; lines.push(F.esc(town[1])); }
+    else {
+      h1.textContent = any ? 'Nothing is called “' + S.q + '”' : on > 1 ? 'Nothing fits all your filters' : 'Nothing found' + (S.q ? ' for “' + S.q + '”' : '');
+      if (any) lines.push('This may be what you are looking for.');
+      else if (f && f.guess) lines.push(`Did you mean <button type="button" class="br-link" data-q="${F.esc(f.guess)}">${F.esc(f.guess)}</button>?`);
+      else if (S.q && !pg.length && on === 1) lines.push('Check the spelling, or try a country, a town or a kind of place, like “beach” or “Norway”.');
+    }
+    const unsure = S.day && !w.n ? about(S, f).filter(i => passes(A.cams[i], S, 'day') && light(A.cams[i]) === null).length : 0;
+    if (unsure) lines.push(`For ${F.many(unsure, 'cam')} we cannot tell if it is light there now.`);
     let html = lines.length ? '<p>' + lines.join(' ') + '</p>' : '';
-    if (!any) html += without();
+    if (!w.n && filtered) html += without();
     if (pg.length) html += `<p class="br-links"><span>${any ? 'See also:' : 'Try:'}</span> ${pg.map(pageLink).join(' ')}</p>`;
     note.innerHTML = html;
     document.title = plainPage() ? title : h1.textContent + ' | Watch This Cam';
     clear.hidden = !on; clear.textContent = on > 1 ? 'Clear all filters' : S.q ? 'Clear the search' : 'Show all cams';
 
     // The filters show what is chosen, and how many cams each choice would give. Kinds that would give nothing are left out.
-    const pool = S.q && f ? f.main : A.cams.map((r, i) => i), byLand = new Map(), byKind = {};
+    const pool = about(S, f), byLand = new Map(), byKind = {};
     pool.forEach(i => { const r = A.cams[i]; if (passes(r, S, 'country')) byLand.set(landOf(r), (byLand.get(landOf(r)) || 0) + 1); if (r[3] >= 0 && passes(r, S, 'kind')) { const k = A.cats[r[3]][0]; byKind[k] = (byKind[k] || 0) + 1; } });
     kinds.querySelectorAll('[data-kind]').forEach(a => {
-      const k = a.dataset.kind, on = k === S.kind;
-      a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-      a.hidden = !!k && !on && !byKind[k];
+      const k = a.dataset.kind;
+      a.hidden = !!k && k !== S.kind && !byKind[k];
     });
     kinds.hidden = !S.kind && Object.keys(byKind).length < 2;
-    const chosen = kinds.querySelector('.on');
-    if (chosen && kinds.scrollWidth > kinds.clientWidth) kinds.scrollLeft = chosen.offsetLeft - (kinds.clientWidth - chosen.offsetWidth) / 2;
     country.querySelectorAll('option').forEach(o => { if (o.value) { const n = byLand.get(o.value) || 0; o.textContent = o.dataset.name + (n ? ' (' + n.toLocaleString('en') + ')' : ''); o.disabled = !n && o.value !== S.country; } });
+    chosen();
+  }
+  // The filters show what the address asks for. Also while the list is still on its way.
+  function chosen() {
+    kinds.querySelectorAll('[data-kind]').forEach(a => { const on = a.dataset.kind === S.kind; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    const chip = kinds.querySelector('.on');
+    if (chip && kinds.scrollWidth > kinds.clientWidth) kinds.scrollLeft = chip.offsetLeft - (kinds.clientWidth - chip.offsetWidth) / 2;
     country.value = S.country; show.value = S.show; sort.value = S.sort; day.setAttribute('aria-checked', String(S.day));
     [country, show, sort].forEach(snug);
   }
@@ -131,12 +146,12 @@
     e.style.width = Math.ceil(pen.measureText(e.options[e.selectedIndex].text).width + parseFloat(c.paddingLeft) + parseFloat(c.paddingRight) + 6) + 'px';
   }
   if (document.fonts) document.fonts.ready.then(() => [country, show, sort].forEach(snug));
-  // Nothing fits all the filters together. What would be there without one of them?
+  // Nothing fits the question and the filters together. What would be there without one of them?
   function without() {
     const names = { kind: S.kind && '“' + KIND[S.kind] + '”', country: S.country && the(), show: S.show && (S.show === 'video' ? '“Live video”' : '“Photos”'), day: S.day && '“Daylight now”', q: S.q && '“' + S.q + '”' };
     const on = Object.keys(names).filter(k => names[k]);
     if (on.length < 2) return '';
-    const list = on.map(k => { const s = Object.assign({}, S, { [k]: k === 'day' ? false : '' }), w = work(s); return [k, w.n || (k === 'q' ? 0 : w.items.length)]; }).filter(x => x[1]);
+    const list = on.map(k => { const s = Object.assign({}, S, { [k]: k === 'day' ? false : '' }), w = work(s); return [k, w.n || (k === 'q' ? 0 : w.near.length + w.also)]; }).filter(x => x[1]);
     return list.length ? '<p class="br-links">' + list.map(([k, n]) => `<button type="button" class="br-link" data-drop="${k}">Without ${F.esc(names[k])} <span>${F.many(n, 'cam')}</span></button>`).join(' ') + '</p>' : '';
   }
 
@@ -150,7 +165,7 @@
   // Adds n more cards (and the titles that come before them).
   function add(n) {
     let html = '';
-    while (n > 0 && drawn < items.length) { const it = items[drawn++]; if (it.title) html += `<h2 class="br-t">${it.title}</h2>`; else { html += card(it); n--; cards++; } }
+    while (n > 0 && drawn < items.length) { const it = items[drawn++]; if (it.title) html += `<h2 class="br-t">${F.esc(it.title)}</h2>`; else { html += card(it); n--; cards++; } }
     grid.insertAdjacentHTML('beforeend', html);
     foot();
   }
@@ -183,11 +198,12 @@
 
   // ---- Changing the filters ----
   function change(to, over) {
+    const same = address(Object.assign({}, S, to)) === address(S);   // asking the same thing again is no new step for the Back button
     S = Object.assign({}, S, to);
     keepPlace(); kept = null;
-    history[over ? 'replaceState' : 'pushState']({}, '', address(S));
-    field();
-    if (!A) { day.setAttribute('aria-checked', String(S.day)); if (busy) waiting(); else begin(); return; }   // it is drawn with these filters when the list comes
+    history[over || same ? 'replaceState' : 'pushState']({}, '', address(S));
+    field(); chosen();
+    if (!A) { if (busy) waiting(); else begin(); return; }   // it is drawn with these filters when the list comes
     if (Date.now() - now > 18e5) { now = Date.now(); light = F.daylight(now); }   // the page has been open for more than half an hour: the sun has moved
     draw(PAGE); say.textContent = h1.textContent;
     const top = h1.getBoundingClientRect().top + window.scrollY - 90;
@@ -205,11 +221,19 @@
   clear.addEventListener('click', () => { change({ q: '', kind: '', country: '', show: '', day: false }); h1.focus({ preventScroll: true }); });
   note.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.drop) change({ [b.dataset.drop]: b.dataset.drop === 'day' ? false : '' }); else begin();   // "Without Norway", or "Try again"
+    if (b.dataset.q) change({ q: b.dataset.q });   // "Did you mean docks?"
+    else if (b.dataset.drop) change({ [b.dataset.drop]: b.dataset.drop === 'day' ? false : '' }); else begin();   // "Without Norway", or "Try again"
     h1.focus({ preventScroll: true });
   });
   // Enter in the search field of the header: answer here, without loading a page.
-  document.addEventListener('wtc:search', e => { if (!A) return; e.preventDefault(); change({ q: e.detail.q, kind: '', country: '', show: '', day: false, sort: '' }, e.detail.over); h1.focus({ preventScroll: true }); });   // a new question is about all the cams
+  document.addEventListener('wtc:search', e => {
+    if (!A) return;
+    e.preventDefault();
+    const to = { q: e.detail.q, kind: '', country: '', show: '', day: false, sort: '' };   // a new question is about all the cams
+    // The search on phones is a step in the history. With the same question again we go back to the page under it, instead of having that page twice.
+    if (e.detail.over && address(to) === address(S)) history.back(); else change(to, e.detail.over);
+    h1.focus({ preventScroll: true });
+  });
   document.addEventListener('wtc:searching', e => { if (e.detail) keepPlace(); });   // the search on phones is a step in the history of its own, so remember our place before it opens
   more.addEventListener('click', () => {
     const at = cards; left = BY_ITSELF; add(PAGE);
@@ -223,10 +247,14 @@
   // ---- Start, and coming back ----
   const plainPage = () => !S.q && !S.kind && !S.country && !S.show && !S.day && !S.sort;
   // While we wait for the list, the 48 cards in the page are not what was asked for, so they are empty boxes. (The small script in the page, which also makes BR_BACK, does this first.)
-  function waiting() { if (!plainPage()) { grid.setAttribute('aria-busy', 'true'); grid.classList.add('br-wait'); } }
+  function waiting() {
+    if (plainPage()) return;
+    grid.setAttribute('aria-busy', 'true'); grid.classList.add('br-wait');
+    h1.textContent = S.q ? 'Looking for “' + S.q + '”' : 'Finding the cams';
+  }
   const wait = ms => new Promise(r => setTimeout(r, ms));
   function begin() {
-    field(); waiting(); busy = true;
+    field(); chosen(); waiting(); busy = true;
     const slow = setTimeout(() => { if (!plainPage()) note.innerHTML = '<p>Getting the list of cams. This takes a little longer on a slow connection.</p>'; }, 1200);
     // The two small lists make the answer to a question better, but we do not wait long for them.
     const small = Promise.all(['places', 'towns'].map(x => F.load(x).catch(() => {})));
@@ -250,7 +278,7 @@
   window.addEventListener('popstate', () => {
     const s = read(), same = address(s) === address(S), st = history.state && history.state.br;
     if (same) return;   // only the search on the phone was closed
-    S = s; field();
+    S = s; field(); chosen();
     if (!A) { kept = st; if (busy) waiting(); else begin(); return; }
     draw(st ? Math.max(PAGE, st.n) : PAGE); say.textContent = h1.textContent;
     if (st) requestAnimationFrame(() => window.scrollTo(0, st.y));
