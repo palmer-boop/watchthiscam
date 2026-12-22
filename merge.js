@@ -74,7 +74,10 @@ for (const f of rawFiles) {
   }
 }
 
-const all = [...yt, ...players, ...direct.filter(c => c.type === 'player'), ...raw, ...direct.filter(c => c.type === 'image')];
+// open-cams.json: cams from open-licence and operator-approved networks (22 Dec 2026), in their final form with fixed ids; research/networks.json holds each network's credit line.
+const open = read('open-cams.json').filter(c => !blockedUrl.has(c.imageUrl) && !blockedUrl.has(c.videoUrl));
+{ const taken = new Set(open.map(c => c.id)); for (const c of [...yt, ...players, ...direct, ...raw]) if (taken.has(c.id)) throw new Error('open-cams id already used: ' + c.id); }
+const all = [...yt, ...players, ...direct.filter(c => c.type === 'player'), ...open.filter(c => c.type === 'player'), ...raw, ...direct.filter(c => c.type === 'image'), ...open.filter(c => c.type === 'image')];
 const ids = new Set(); for (const c of all) { if (ids.has(c.id)) throw new Error('duplicate id: ' + c.id); ids.add(c.id); }
 const moved = PREV.filter(c => (c.imageUrl || c.embedUrl) && ids.has(c.id) === false).length;
 fs.writeFileSync(path.join(R, 'all-cams.json'), JSON.stringify(all, null, 1));
@@ -93,5 +96,5 @@ fs.writeFileSync(ADDED_FILE, JSON.stringify(added));
   for (const id of Object.keys(gone)) if (ids.has(id)) delete gone[id];
   fs.writeFileSync(GONE_FILE, JSON.stringify(gone, null, 1) + '\n'); }
 
-console.log(`merged: ${yt.length} youtube + ${players.length} player + ${raw.length} raw image = ${all.length} total`);
+console.log(`merged: ${yt.length} youtube + ${players.length} player + ${raw.length} raw image + ${open.length} open network = ${all.length} total`);
 console.log(`new today: ${fresh} | gone since last merge: ${PREV.length ? PREV.filter(c => !ids.has(c.id)).length : 0}`);

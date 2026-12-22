@@ -78,8 +78,12 @@ const XMAS_ON = (d => (d.getMonth() === 10 && d.getDate() >= 15) || d.getMonth()
 const NY_ON = (d => (d.getMonth() === 11 && d.getDate() >= 15) || (d.getMonth() === 0 && d.getDate() === 1))(new Date());
 const isPlayer = c => c.type === 'player';
 const isPhoto = c => c.type === 'image' && !c.isMjpeg;
-const thumb = c => c.type === 'image' ? c.imageUrl : isPlayer(c) ? (c.thumbUrl || '/live.svg') : `https://i.ytimg.com/vi/${c.videoId}/mqdefault.jpg`;
-const bigThumb = c => isYT(c) ? `https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg` : thumb(c);
+// Networks we show under an open licence or with their operator's permission (research/networks.json): the credit line each one asks for.
+const NETS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'networks.json'))); } catch (e) { return {}; } })();
+const netOf = c => (c.net && NETS[c.net]) || null;
+// The picture on a card: the small one when the operator publishes one.
+const thumb = c => c.type === 'image' ? c.thumbUrl || c.imageUrl : isPlayer(c) ? (c.thumbUrl || '/live.svg') : `https://i.ytimg.com/vi/${c.videoId}/mqdefault.jpg`;
+const bigThumb = c => isYT(c) ? `https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg` : c.type === 'image' ? c.imageUrl : thumb(c);
 // Windy webcams expose an embeddable player (timelapse + near-live) keyed by the webcam id in the source URL.
 const windyId = c => { const m = (c.source || '').match(/windy\.com\/webcams\/(\d+)/); return m ? m[1] : null; };
 // Licence credit lines that open-data camera publishers ask for (shown on the cam page under the source credit).
@@ -91,7 +95,7 @@ const LICENCE_LINES = [
   [/tripcheck\.com\/.*USCG|Coast Guard/i, 'Camera courtesy of the United States Coast Guard, shown via ODOT TripCheck.', 'https://www.tripcheck.com/'],
   [/tripcheck\.com/, 'Camera courtesy of ODOT (Oregon Department of Transportation), via TripCheck.', 'https://www.tripcheck.com/Pages/Frequently-Asked-Questions'],
 ];
-const licenceLine = c => { if (c.type !== 'image') return ''; const key = (c.imageUrl || '') + ' ' + (c.channel || ''); const m = LICENCE_LINES.find(([re]) => re.test(key)); return m ? `<p class="licence">${esc(m[1])} <a href="${esc(m[2])}" target="_blank" rel="noopener">Licence and terms</a></p>` : ''; };
+const licenceLine = c => { const N = netOf(c); if (N) return `<p class="licence">${esc(N.credit)}. ${esc(N.licence)} <a href="${esc(N.licenceUrl)}" target="_blank" rel="noopener">More</a></p>`; if (c.type !== 'image') return ''; const key = (c.imageUrl || '') + ' ' + (c.channel || ''); const m = LICENCE_LINES.find(([re]) => re.test(key)); return m ? `<p class="licence">${esc(m[1])} <a href="${esc(m[2])}" target="_blank" rel="noopener">Licence and terms</a></p>` : ''; };
 // Tide-times cross-link to tides.watch: match a coastal cam to the nearest tide spot (contextual, not sitewide).
 const TIDES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'tides-spots.json'))); } catch (e) { return []; } })();
 const kmBetween = (a, b, c, d) => { const R = 6371, t = x => x * Math.PI / 180, dla = t(c - a), dlo = t(d - b); const h = Math.sin(dla / 2) ** 2 + Math.cos(t(a)) * Math.cos(t(c)) * Math.sin(dlo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
@@ -150,7 +154,7 @@ function blurb(c) {
   }[c.category] || `A live camera${where}, streaming right now.`;
   return t;
 }
-for (const c of cams) { c.catLabel = CATS[c.category] || 'Other'; c.countryLabel = COUNTRIES[c.country] || (c.countryName && !/^unknown$/i.test(c.countryName) ? c.countryName : '') || regionName(c.country); c.blurb = blurb(c); }
+for (const c of cams) { c.catLabel = CATS[c.category] || 'Other'; c.countryLabel = COUNTRIES[c.country] || (c.countryName && !/^unknown$/i.test(c.countryName) ? c.countryName : '') || regionName(c.country); c.blurb = c.why || blurb(c); }
 
 // ---- Location model: coordinates, real time zones, cities, US states, themes ----
 const slugify = s => String(s).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -299,7 +303,7 @@ for (const c of cams) {
   if (c.lat != null && c.lon != null) { c.mla = +(+c.lat).toFixed(3); c.mln = +(+c.lon).toFixed(3); c.loc = c.exact ? 'exact' : 'city'; }
   else if (g) { c.mla = +(g.lat + ((h % 1000) / 1000 - 0.5) * 9).toFixed(3); c.mln = +(g.lng + ((Math.floor(h / 1000) % 1000) / 1000 - 0.5) * 14).toFixed(3); c.loc = 'country'; }
   // Plain-words place, most specific first: "Tokyo, Japan" / "California, USA" / "Portugal".
-  c.place = [...new Set([d && d.name, c.state, c.countryLabel].filter(Boolean))].join(', ');
+  c.place = [...new Set([(d && d.name) || c.area, c.state, c.countryLabel].filter(Boolean))].join(', ');
 }
 // Themes cut across the main category: a cam can be a harbour AND a lighthouse AND in a national park.
 const THEMES = [
@@ -465,9 +469,23 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
 </script>
 </body></html>`;
 
-fs.rmSync(DIST, { recursive: true, force: true });
-fs.mkdirSync(path.join(DIST, 'cam'), { recursive: true });
-fs.copyFileSync(path.join(ROOT, 'src', 'styles.css'), path.join(DIST, 'styles.css'));
+// ---- Writing files. The three big folders (a cam page, an embed page and a small data file per cam) are written with put(): links are
+// cleaned on the way, the sitemap signature is kept, and a file that is already the same on disk is left alone, so a second build is quick.
+// WTC_SAMPLE=40 node build.js writes only every 40th cam (and every cam from the new networks): for trying out a change, never for publishing.
+const BULK = ['cam', 'embed', 'wc'], PUT = new Set(), SIGS = {}, SAMPLE = +process.env.WTC_SAMPLE || 0;
+const pageSig = require('./research/pagesig.js');
+const cleanLinksIn = s => s.replace(/(["'`=])(\/(?!\/)[^"'`\s<>?#]*)\.html(?=["'`\s<>?#\\])/g, '$1$2').replace(/(["'`])\.html(?=["'`>\s#?\\])/g, '$1');
+function put(rel, text) {
+  const html = /\.html$/.test(rel), t = html ? cleanLinksIn(text) : text, f = path.join(DIST, rel);
+  PUT.add(rel); if (/^cam\//.test(rel)) SIGS[rel] = pageSig(rel, t);
+  let was = null; try { was = fs.readFileSync(f, 'utf8'); } catch (e) {}
+  if (was !== t) fs.writeFileSync(f, t);
+}
+fs.mkdirSync(DIST, { recursive: true });
+for (const f of fs.readdirSync(DIST)) if (!BULK.includes(f)) fs.rmSync(path.join(DIST, f), { recursive: true, force: true });
+for (const d of BULK) fs.mkdirSync(path.join(DIST, d), { recursive: true });
+// One stylesheet for the whole site: src/styles.css, then every file in src/css in name order.
+fs.writeFileSync(path.join(DIST, 'styles.css'), [path.join(ROOT, 'src', 'styles.css'), ...fs.readdirSync(path.join(ROOT, 'src', 'css')).filter(f => f.endsWith('.css')).sort().map(f => path.join(ROOT, 'src', 'css', f))].map(f => fs.readFileSync(f, 'utf8')).join('\n'));
 // Favicons as real files (Google ignores data: URIs and wants 48px multiples); rendered from the SVGs and committed in src/static.
 fs.cpSync(path.join(ROOT, 'src', 'static'), DIST, { recursive: true });
 // Card picture for a live-video cam we have no thumbnail of.
@@ -949,6 +967,7 @@ const embedCode = c => `<iframe src="${SITE_URL}/embed/${c.id}" style="width:100
 fs.mkdirSync(path.join(DIST, 'embed'), { recursive: true });
 
 cams.forEach((c, i) => {
+  if (SAMPLE && i % SAMPLE && !c.net) return;
   const angles = anglesOf(c), excl = new Set(angles);
   const near = nearbyOf(c, excl); near.forEach(x => excl.add(x.c));
   const related = relatedOf(c, excl);
@@ -962,7 +981,7 @@ cams.forEach((c, i) => {
   const countryLink = (c.country && c.country !== 'XX' && countrySlug[c.country]) ? `<a href="/place/${countrySlug[c.country]}.html">${esc(c.countryLabel)}</a>` : (c.countryLabel ? esc(c.countryLabel) : '');
   const themeLinks = c.themes.filter(t => hubThemeSet.has(t)).map(t => `<a href="/theme/${t}.html">${esc(themeBySlug[t].name)}</a>`);
   const trip = TRIP_CATS.has(c.category) && c.country && c.country !== 'XX' ? tripLinks(tripName(c), tripKeys(c)) : '';
-  fs.writeFileSync(path.join(DIST, 'embed', c.id + '.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  put(`embed/${c.id}.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(c.name)} | Watch This Cam</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${SITE_URL}/cam/${c.id}">
 <style>html,body{margin:0;height:100%;background:#000;font:13px/1.2 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 .p{position:absolute;inset:0 0 28px 0}.p iframe,.p img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
@@ -971,7 +990,7 @@ cams.forEach((c, i) => {
 <div class="p">${embedInner(c)}</div>
 <div class="b"><a class="n" href="${SITE_URL}/cam/${c.id}" target="_blank" rel="noopener">${esc(c.name)}</a><span>${c.channel ? esc(c.channel) + ' · ' : ''}via <a href="${SITE_URL}/" target="_blank" rel="noopener">Watch This Cam</a></span></div>
 </body></html>`);
-  fs.writeFileSync(path.join(DIST, 'cam', c.id + '.html'), head(camTitle(c), camDesc(c), bigThumb(c), `/cam/${c.id}.html`, ld) + header + `
+  put(`cam/${c.id}.html`, head(camTitle(c), camDesc(c), bigThumb(c), `/cam/${c.id}.html`, ld) + header + `
 <main class="wrap">
 <div class="cam">
 <div>
@@ -1452,7 +1471,7 @@ fs.writeFileSync(path.join(DIST, 'sunpts.js'), 'window.SUNPTS=' + JSON.stringify
 if (cams.some(c => c.id === 'wall')) throw new Error('a cam has the id "wall", which the /embed/wall page needs');
 fs.writeFileSync(path.join(DIST, 'wallpool.json'), JSON.stringify(sunPts.filter(p => p[6]).map(p => [p[0], p[1], p[2], p[4], p[5], p[6]])));
 fs.mkdirSync(path.join(DIST, 'wc'), { recursive: true });
-for (const c of cams) fs.writeFileSync(path.join(DIST, 'wc', c.id + '.json'), JSON.stringify({ n: c.name, p: c.place || c.countryLabel || '',
+for (const c of cams) put(`wc/${c.id}.json`, JSON.stringify({ n: c.name, p: c.place || c.countryLabel || '',
   t: c.type === 'image' ? 'i' : isPlayer(c) ? 'p' : 'y', s: c.type === 'image' ? c.imageUrl : isPlayer(c) ? c.embedUrl : c.videoId }));
 fs.writeFileSync(path.join(DIST, 'embed', 'wall.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live webcam wall | Watch This Cam</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${SITE_URL}/wall">
@@ -2341,7 +2360,7 @@ for (const [id, gs] of Object.entries(FEATURED)) {
   const f = path.join(DIST, 'cam', id + '.html'); if (!fs.existsSync(f)) continue;
   const box = `<div class="box"><h3>Featured in</h3>${gs.slice(0, 4).map(g => `<a class="guidelink" href="${cleanPath(g.p)}">${esc(g.title)} →</a>`).join('')}</div>\n`;
   const html = fs.readFileSync(f, 'utf8'), at = html.includes('<div class="box"><h3>More like this</h3>') ? '<div class="box"><h3>More like this</h3>' : '</aside>';
-  if (html.includes(at)) fs.writeFileSync(f, html.replace(at, () => box + at));
+  if (html.includes(at) && !html.includes('<h3>Featured in</h3>')) put(`cam/${id}.html`, html.replace(at, () => box + at));
 }
 // Guides index
 const guideCards = articleUrls.map(a => `<a class="guidecard" href="${cleanPath(a.p)}"><b>${esc(a.title)}</b><span>${a.n} cams</span></a>`).join('');
@@ -2499,6 +2518,65 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
     known ? +c.mla.toFixed(3) : 0, known ? +c.mln.toFixed(3) : 0, known, c.channel || '', NOTES[c.id] || GUIDE_WHY[c.id] || ''];
 })) + ';\n');
 
+// ---- The light data files the pages share (22 Dec 2026). Nothing here is needed to open a page: each is fetched when it is first wanted. ----
+// ORDER is "best first, well mixed": awake cams, live video, a card that shows the real view, scenic kinds, and never the same operator,
+// country or kind several times in a row. Pages that want "good to watch now" take the ones in daylight, in this order.
+const THUMBKIND = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'thumbkind.json'))); } catch (e) { return {}; } })();
+const realFrame = c => c.type === 'image' || (isPlayer(c) ? !!c.thumbUrl : THUMBKIND[c.videoId] === 1);
+const SCENIC = { beach: 3, harbour: 3, city: 3, mountain: 3, volcano: 3, wildlife: 3, landmark: 3, nature: 3, surf: 3, ski: 2.5, transport: 1.5, space: 1, bar: 1, weather: 0.5, other: 0.5, traffic: -1 };
+const ORDER = (() => {
+  const score = c => (awake(c) ? 0 : -50) + (isPhoto(c) ? 0 : 1.5) + (realFrame(c) ? 1.5 : 0) + (SCENIC[c.category] || 0) + (c.loc === 'exact' ? 0.6 : c.loc === 'city' ? 0.3 : 0)
+    + Math.min(1.5, Math.log10(1 + watchers(c)) / 2) + ((c.themes || []).includes('churches') || (c.themes || []).includes('indoors') ? -2 : 0) + (hash(c.id) % 100) / 125;
+  const left = cams.map(c => [score(c), c]).sort((a, b) => b[0] - a[0]), out = [], chans = [], cos = [], cats = [];
+  while (left.length) {
+    let bi = 0, bs = -1e9;
+    for (let i = 0; i < Math.min(left.length, 260); i++) {
+      const [s, c] = left[i]; if (s < bs) break;                       // sorted, so nothing further down can win
+      const v = s - (chans.includes(c.channel) ? 2.5 : 0) - (cos.includes(c.country) ? 1.2 : 0) - (cats.includes(c.category) ? 0.8 : 0);
+      if (v > bs) { bs = v; bi = i; }
+    }
+    const c = left.splice(bi, 1)[0][1]; out.push(c);
+    chans.push(c.channel); if (chans.length > 12) chans.shift(); cos.push(c.country); if (cos.length > 5) cos.shift(); cats.push(c.category); if (cats.length > 2) cats.shift();
+  }
+  return out;
+})();
+{
+  const uniq = a => [...new Set(a)].sort(), idx = a => { const m = {}; a.forEach((x, i) => m[x] = i); return m; };
+  const cos = uniq(cams.map(c => c.countryLabel).filter(Boolean)), pls = uniq(cams.map(c => c.place).filter(Boolean)), cats = Object.entries(CATS).filter(([k]) => cams.some(c => c.category === k));
+  const ci = idx(cos), pi = idx(pls), ki = idx(cats.map(x => x[0])), at = x => x == null ? -1 : x;
+  const fresh = new Set(cams.filter(c => ADDED[c.id] && ADDED[c.id] >= new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)).map(c => c.id));
+  const rnd = (x, n) => +(+x).toFixed(n);
+  // Every cam, in ORDER: [id, name, country, kind of place, 0 YouTube video / 1 other live video / 2 photo that refreshes, card picture (YouTube: the video id),
+  // latitude, longitude, spot known 1 to the camera / 2 to the town / 0 not at all, time zone, 1 resting + 2 new this month + 4 the card shows the real view, place]
+  fs.writeFileSync(path.join(DIST, 'all.js'), 'window.WTC_ALL=' + JSON.stringify({ cats, cos, pls, tzs: TZS, cams: ORDER.map(c => {
+    const known = c.loc === 'exact' ? 1 : c.loc === 'city' ? 2 : 0;
+    return [c.id, seoName(c), at(ci[c.countryLabel]), at(ki[c.category]), isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), known ? rnd(c.mla, known === 1 ? 3 : 2) : null, known ? rnd(c.mln, known === 1 ? 3 : 2) : null, known,
+      c.tz ? tzIdx[c.tz] : -1, (awake(c) ? 0 : 1) + (fresh.has(c.id) ? 2 : 0) + (realFrame(c) ? 4 : 0), at(pi[c.place])];
+  }) }) + ';');
+  // "Surprise me": eight small files that together hold every awake cam, one picked at random when the button is pressed. [id, live video 1 / photo 0, latitude, longitude]
+  fs.mkdirSync(path.join(DIST, 'pool'), { recursive: true });
+  const pool = ORDER.filter(awake);
+  for (let n = 0; n < 8; n++) fs.writeFileSync(path.join(DIST, 'pool', n + '.json'), JSON.stringify(pool.filter((c, i) => i % 8 === n).map(c => [c.id, isPhoto(c) ? 0 : 1, c.mla == null ? null : Math.round(c.mla), c.mln == null ? null : Math.round(c.mln)])));
+  // The home page: the best scenic cams whose card shows the real view, enough for some to be in daylight, at sunrise or at sunset at any hour.
+  // [id, name, place, 0 / 1 / 2 as above, card picture, latitude, longitude, kind of place]
+  const HOME_NOT = /\b(inside|indoor|studio|nest|feeder|kitten|pupp|office|church|chapel|cathedral|shrine|mass)\b/i;
+  fs.writeFileSync(path.join(DIST, 'home.json'), JSON.stringify(ORDER.filter(c => awake(c) && realFrame(c) && c.loc !== 'country' && c.mla != null && SCENIC[c.category] >= 2.5 && !HOME_NOT.test(c.name)).slice(0, 520)
+    .map(c => [c.id, seoName(c), c.place, isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), rnd(c.mla, 1), rnd(c.mln, 1), c.catLabel])));
+  // Search: every page that is about a place, a kind, a theme or a subject. [title, address, cams, type, other words people use for it]
+  const ALSO = { US: 'united states america usa', GB: 'united kingdom great britain england scotland wales northern ireland', AE: 'united arab emirates dubai', NL: 'holland', CZ: 'czech republic', TR: 'turkiye', CD: 'congo', BL: 'saint barthelemy', KR: 'korea', AQ: 'south pole', CH: 'swiss alps', AT: 'austrian alps', IE: 'irish eire', DE: 'deutschland', ES: 'espana', IT: 'italia', NO: 'norge', SE: 'sverige', FI: 'suomi', PT: 'portuguese', FR: 'french', JP: 'nippon' };
+  const KIND_ALSO = { city: 'town street people square downtown', beach: 'sea seaside coast sand', surf: 'waves surfing swell', harbour: 'harbor port boats ships marina', transport: 'airport plane train railway', traffic: 'road highway motorway cars', wildlife: 'animal animals birds zoo', nature: 'river lake forest view', mountain: 'mountains peak alps', ski: 'snow skiing slopes resort', volcano: 'volcanoes eruption lava', weather: 'sky clouds', landmark: 'famous monument', bar: 'pub nightlife', space: 'earth iss nasa' };
+  const P = [];
+  for (const co of hubCountries) P.push([countryName[co], '/place/' + countrySlug[co], nByCountry[co], 'Country', ALSO[co] || '']);
+  for (const st of hubStates) P.push([st, '/state/' + slugify(st), stateCams[st].length, 'State', 'usa']);
+  for (const d of hubCities) P.push([d.name, '/city/' + d.slug, cityCams[d.slug].length, 'Place', COUNTRIES[d.cc] || '']);
+  for (const k of hubCats) P.push([CATS[k], '/kind/' + k, cams.filter(c => c.category === k).length, 'Kind of cam', KIND_ALSO[k] || '']);
+  for (const t of hubThemes) P.push([t.name, '/theme/' + t.slug, themeCams[t.slug].length, 'Theme', '']);
+  for (const a of ARTICLES) if (articleUrls.some(u => u.p === `/guide/${a.slug}.html`)) P.push([a.title, '/guide/' + a.slug, 0, 'Guide', '']);
+  for (const l of LIVE_PAGES) P.push([l.title, '/live/' + l.slug, 0, 'Right now', '']);
+  P.push(['Northern lights tonight', '/live/northern-lights', 0, 'Right now', 'aurora'], ['Earthquakes this week', '/live/earthquakes', 0, 'Right now', 'quake'], ['Newest cams', '/new', 0, 'Page', 'latest just added'], ['The cam wall', '/wall', 0, 'Page', 'tv screen many cams'], ['Map of every cam', '/map', 0, 'Page', 'world map near me']);
+  fs.writeFileSync(path.join(DIST, 'places.js'), 'window.WTC_PLACES=' + JSON.stringify(P) + ';');
+}
+
 // ---- Guide for AI assistants: /llms.txt (where such tools look for one) and the same text as a page at /ai ----
 // It says what the site is and where things are. It holds no list of cameras on purpose, and must never point at the data files.
 {
@@ -2588,9 +2666,9 @@ console.log('built', cams.length, 'cam pages +', hubUrls.length, 'hub pages (', 
   for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, f.name);
     if (f.isDirectory()) { cleanLinks(p); continue; }
-    if (!/\.(html|js)$/.test(f.name)) continue;
+    if (!/\.(html|js)$/.test(f.name) || PUT.has(path.relative(DIST, p).replace(/\\/g, '/'))) continue;
     const s = fs.readFileSync(p, 'utf8');
-    const t = s.replace(/(["'`=])(\/(?!\/)[^"'`\s<>?#]*)\.html(?=["'`\s<>?#\\])/g, '$1$2').replace(/(["'`])\.html(?=["'`>\s#?\\])/g, '$1');
+    const t = cleanLinksIn(s);
     if (t !== s) fs.writeFileSync(p, t);
   }
 })(DIST);
@@ -2608,12 +2686,12 @@ if (process.env.WTC_STATS) {
 // ---- Sitemap with <lastmod>: the day each page's words or list of cams last changed (research/lastmod.json, see pagesig.js).
 // Search engines use it to tell what is new; research/indexnow.js uses it to send only the pages that changed.
 {
-  const pageSig = require('./research/pagesig.js'), LM_FILE = path.join(ROOT, 'research', 'lastmod.json'), today = new Date().toISOString().slice(0, 10);
+  const LM_FILE = path.join(ROOT, 'research', 'lastmod.json'), today = new Date().toISOString().slice(0, 10);
   let old = {}; try { old = JSON.parse(fs.readFileSync(LM_FILE, 'utf8')); } catch (e) {}
   const now = {}; let changed = 0;
   for (const u0 of sitemapUrls) {
     const u = cleanPath(u0), rel = u === '/' ? 'index.html' : u.endsWith('/') ? u.slice(1) + 'index.html' : u.slice(1) + '.html';
-    let sig = ''; try { sig = pageSig(rel, fs.readFileSync(path.join(DIST, rel), 'utf8')); } catch (e) {}
+    let sig = SIGS[rel] || ''; if (!sig) try { sig = pageSig(rel, fs.readFileSync(path.join(DIST, rel), 'utf8')); } catch (e) {}
     const was = old[u];
     if (was && was[0] === sig) now[u] = was; else { now[u] = [sig, today]; changed++; }
   }
@@ -2624,4 +2702,14 @@ if (process.env.WTC_STATS) {
   let prev = ''; try { prev = fs.readFileSync(LM_FILE, 'utf8'); } catch (e) {}
   if (out !== prev) fs.writeFileSync(LM_FILE, out);
   console.log('sitemap lastmod:', changed, 'of', Object.keys(now).length, 'pages changed since the last build');
+}
+
+// ---- Tidy up and count. Pages of cams that have left the site go; and the host (Cloudflare Pages, free plan) refuses a site of more than
+// 20,000 files, so stop well before that with a clear message instead of finding out from a failed publish.
+{
+  let gone = 0, files = 0;
+  if (!SAMPLE) for (const d of BULK) for (const f of fs.readdirSync(path.join(DIST, d))) { const rel = d + '/' + f; if (!PUT.has(rel) && rel !== 'embed/wall.html') { fs.rmSync(path.join(DIST, rel), { recursive: true }); gone++; } }
+  (function count(dir) { for (const f of fs.readdirSync(dir, { withFileTypes: true })) if (f.isDirectory()) count(path.join(dir, f.name)); else files++; })(DIST);
+  console.log('files in dist:', files, 'of 20,000 allowed' + (gone ? '; removed ' + gone + ' old ones' : ''));
+  if (files > 19000) { console.error('TOO MANY FILES: ' + files + '. Cloudflare Pages refuses more than 20,000 on the free plan. Drop some cams or put the wc files together before publishing.'); process.exit(1); }
 }

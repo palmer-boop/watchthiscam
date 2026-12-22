@@ -42542,5 +42542,122 @@
   "source": "https://windy.com/webcams/1387484923",
   "terms": "Webcam via windy.com; links to the Windy webcam page.",
   "tz": "America/Toronto"
+ },
+ {
+  "id": "fw-malcesine",
+  "name": "Malcesine, Lake Garda",
+  "country": "IT",
+  "category": "nature",
+  "type": "image",
+  "net": "foto-webcam",
+  "imageUrl": "https://www.foto-webcam.eu/webcam/malcesine/current/720.jpg",
+  "thumbUrl": "https://www.foto-webcam.eu/webcam/malcesine/current/400.jpg",
+  "playerUrl": "https://www.foto-webcam.eu/webcam/malcesine/?frame=1",
+  "refreshSeconds": 600,
+  "channel": "foto-webcam.eu",
+  "source": "https://www.foto-webcam.eu/webcam/malcesine/",
+  "lat": 45.764,
+  "lon": 10.809,
+  "tags": [
+   "lake"
+  ],
+  "why": "Lake Garda from the shore at Malcesine, with the cliffs of Campione across the water."
+ },
+ {
+  "id": "fw-zugspitze",
+  "name": "Zugspitze summit, over the Wetterstein ridge",
+  "country": "DE",
+  "category": "mountain",
+  "type": "image",
+  "net": "foto-webcam",
+  "imageUrl": "https://www.foto-webcam.eu/webcam/zugspitze/current/720.jpg",
+  "thumbUrl": "https://www.foto-webcam.eu/webcam/zugspitze/current/400.jpg",
+  "playerUrl": "https://www.foto-webcam.eu/webcam/zugspitze/?frame=1",
+  "refreshSeconds": 600,
+  "channel": "foto-webcam.eu",
+  "source": "https://www.foto-webcam.eu/webcam/zugspitze/",
+  "lat": 47.4209,
+  "lon": 10.9847,
+  "tags": [],
+  "why": "The summit terrace and golden cross on the Zugspitze, Germany’s highest mountain."
+ },
+ {
+  "id": "fw-bardolino",
+  "name": "Bardolino, Lake Garda",
+  "country": "IT",
+  "category": "nature",
+  "type": "image",
+  "net": "foto-webcam",
+  "imageUrl": "https://www.foto-webcam.eu/webcam/bardolino/current/720.jpg",
+  "thumbUrl": "https://www.foto-webcam.eu/webcam/bardolino/current/400.jpg",
+  "playerUrl": "https://www.foto-webcam.eu/webcam/bardolino/?frame=1",
+  "refreshSeconds": 600,
+  "channel": "foto-webcam.eu",
+  "source": "https://www.foto-webcam.eu/webcam/bardolino/",
+  "lat": 45.543,
+  "lon": 10.7257,
+  "tags": [
+   "lake"
+  ],
+  "why": "Olive trees and open water on the east shore of Lake Garda."
+ },
+ {
+  "id": "usgs-il-lick-creek-near-woodside",
+  "name": "Lick Creek near Woodside",
+  "country": "US",
+  "state": "Illinois",
+  "category": "nature",
+  "type": "image",
+  "net": "usgs",
+  "imageUrl": "https://usgs-nims-images.s3.amazonaws.com/720/IL_Lick_Creek_near_Woodside/IL_Lick_Creek_near_Woodside_newest.jpg",
+  "thumbUrl": "https://usgs-nims-images.s3.amazonaws.com/thumbnail/IL_Lick_Creek_near_Woodside/IL_Lick_Creek_near_Woodside_newest.jpg",
+  "replayUrl": "https://usgs-nims-images.s3.amazonaws.com/timelapse/IL_Lick_Creek_near_Woodside/IL_Lick_Creek_near_Woodside_720.mp4",
+  "refreshSeconds": 900,
+  "channel": "U.S. Geological Survey",
+  "source": "https://apps.usgs.gov/hivis/camera/IL_Lick_Creek_near_Woodside",
+  "lat": 39.7155,
+  "lon": -89.7024,
+  "tags": [
+   "river"
+  ],
+  "why": "A small creek in farm country."
+ },
+ {
+  "id": "ocean-buoy-41009",
+  "name": "Ocean buoy, 20 nautical miles off Cape Canaveral",
+  "country": "XX",
+  "category": "weather",
+  "type": "image",
+  "net": "noaa-buoy",
+  "strip": 6,
+  "imageUrl": "https://www.ndbc.noaa.gov/buoycam.php?station=41009",
+  "refreshSeconds": 600,
+  "channel": "NOAA National Data Buoy Center",
+  "source": "https://www.ndbc.noaa.gov/station_page.php?station=41009",
+  "lat": 28.508,
+  "lon": -80.185,
+  "tags": [
+   "buoy"
+  ],
+  "why": "Six cameras on a weather buoy, looking all the way round at the open sea."
+ },
+ {
+  "id": "ocean-buoy-41004",
+  "name": "Ocean buoy, 41 nautical miles off Charleston",
+  "country": "XX",
+  "category": "weather",
+  "type": "image",
+  "net": "noaa-buoy",
+  "strip": 6,
+  "imageUrl": "https://www.ndbc.noaa.gov/buoycam.php?station=41004",
+  "refreshSeconds": 600,
+  "channel": "NOAA National Data Buoy Center",
+  "source": "https://www.ndbc.noaa.gov/station_page.php?station=41004",
+  "lat": 32.502,
+  "lon": -79.099,
+  "tags": [
+   "buoy"
+  ],
+  "why": "Six cameras on a weather buoy, looking all the way round at the open sea."
  }
 ]

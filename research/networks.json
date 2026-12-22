@@ -1,0 +1,26 @@
+{
+ "foto-webcam": {
+  "name": "foto-webcam.eu",
+  "home": "https://www.foto-webcam.eu/",
+  "credit": "Picture and player: www.foto-webcam.eu",
+  "licence": "Shown in the operator’s own player with a link back, as its rules allow.",
+  "licenceUrl": "https://www.foto-webcam.eu/",
+  "host": "foto-webcam.eu"
+ },
+ "usgs": {
+  "name": "U.S. Geological Survey",
+  "home": "https://apps.usgs.gov/hivis/",
+  "credit": "Picture: U.S. Geological Survey",
+  "licence": "US public domain.",
+  "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "host": "usgs-nims-images.s3.amazonaws.com"
+ },
+ "noaa-buoy": {
+  "name": "NOAA National Data Buoy Center",
+  "home": "https://www.ndbc.noaa.gov/buoycams.shtml",
+  "credit": "Picture: NOAA National Data Buoy Center",
+  "licence": "US public domain.",
+  "licenceUrl": "https://www.ndbc.noaa.gov/",
+  "host": "www.ndbc.noaa.gov"
+ }
+}
