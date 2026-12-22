@@ -96,10 +96,10 @@ module.exports = {
     lede: 'Amsterdam live: the railway into Centraal Station, the IJ harbour behind it, and the city from the water side.',
     picks: [
       { id: 'amsterdam-de-vijf-bruggen-camera-1', why: 'ProRail’s own camera at De Vijf Bruggen, the rail bridges on the way into Centraal. A train every minute or two at busy times.' },
-      { id: 'station-amsterdam-centraal-de-vijf-brugg', why: 'a second ProRail angle on the same bridges, looking towards the station.' },
-      { id: 'amsterdam-oosterdoksdoorgang-rail-cam', why: 'another ProRail camera, at the Oosterdok side of Centraal.' },
       { id: 'amsterdam-stationseiland-centraal-statio', why: 'Stationseiland, the island Centraal Station is built on.' },
       { id: 'movenpick-hotel-panoramic-rooftop-view-i', why: 'a rooftop panorama over the IJ, with ferries and river cruise ships.' },
+      { id: 'station-amsterdam-centraal-de-vijf-brugg', why: 'a second ProRail angle on the same bridges, looking towards the station.' },
+      { id: 'amsterdam-oosterdoksdoorgang-rail-cam', why: 'another ProRail camera, at the Oosterdok side of Centraal.' },
     ],
     sections: [
       { h: 'When to watch', p: [
