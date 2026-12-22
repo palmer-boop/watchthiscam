@@ -88,6 +88,8 @@ main a, main button, main select, main summary { scroll-margin-top: 74px; }
 @media (max-width: 339px) { .top .logo .wm { display: none; } }
 
 /* ---- The list under a search field ---- */
+/* Very long words in a question or a name are broken, so that nothing gets wider than the screen. */
+.fd-list, .br, .wg { overflow-wrap: break-word; overflow-wrap: anywhere; }
 /* Every field that find.js looks after may shrink with its column (without this, a field and its button are wider than a phone). */
 input[data-find] { width: 100%; min-width: 0; text-overflow: ellipsis; }
 .fd-host { position: relative; }
@@ -101,7 +103,7 @@ input[data-find] { width: 100%; min-width: 0; text-overflow: ellipsis; }
 .fd-list .fd-row:hover, .fd-list .fd-row.on { background: var(--panel-2); text-decoration: none; }
 .fd-list .fd-row.on { box-shadow: inset 0 0 0 2px var(--blue); }
 .fd-list .fd-txt { flex: 1 1 auto; min-width: 0; line-height: 1.35; }
-.fd-list .fd-txt b { font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+.fd-list .fd-txt b { font-size: 17px; font-weight: 600; }
 .fd-list .fd-txt i { font-style: normal; font-size: 16px; color: var(--muted); margin-left: 5px; }
 .fd-list .fd-cam .fd-txt b, .fd-list .fd-cam .fd-txt i { display: block; margin: 0; }
 .fd-list .fd-ic { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none; border-radius: 10px; background: var(--panel-2); color: var(--blue-2); }
@@ -140,7 +142,7 @@ html.fs-on, html.fs-on body { overflow: hidden; }
 /* ---- Browse ---- */
 .br { padding-top: 26px; }
 .br-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; min-height: 44px; margin: 0 0 14px; }
-.br h1 { margin: 0; font-size: 32px; line-height: 1.2; letter-spacing: -.02em; outline: none; overflow-wrap: anywhere; }
+.br h1 { margin: 0; font-size: 32px; line-height: 1.2; letter-spacing: -.02em; outline: none; }
 .br-kinds { display: flex; flex-wrap: wrap; gap: 8px; }
 .br-kinds .chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; font-size: 16px; font-weight: 600; color: #3c4657; white-space: nowrap; }
 .br-kinds .chip:hover { border-color: #a9b6c8; }
@@ -173,7 +175,7 @@ html.fs-on, html.fs-on body { overflow: hidden; }
 
 .br-grid { margin-top: 20px; }
 .br-grid .card .meta { padding: 11px 13px 14px; }
-.br-grid .card .meta b { font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; }
+.br-grid .card .meta b { font-size: 17px; line-height: 1.35; }
 .br-grid .card .meta span { display: block; margin-top: 2px; font-size: 16px; line-height: 1.4; }
 .br-grid .card .thumb .pill { font-size: 16px; line-height: 1.2; letter-spacing: .02em; font-weight: 700; padding: 4px 10px; }
 .card .pill.rest .dot { display: none; }   /* a dot means that something is on */
@@ -232,7 +234,7 @@ html.fs-on, html.fs-on body { overflow: hidden; }
 .fv-page { min-height: 60vh; }
 .fv-say { margin: 0; font-size: 18px; line-height: 1.5; color: #3c4657; }
 .fv-say[hidden], .fv-none[hidden] { display: none; }
-.fv { position: relative; display: flex; }
+.fv { position: relative; display: flex; min-width: 0; }
 .fv .card { flex: 1 1 auto; min-width: 0; }
 .br-grid .card .meta .fv-rest { color: #8a5a00; }
 /* The heart sits on the picture, next to the card's link and not inside it: a button in a link is not allowed and confuses screen readers. */

@@ -1,5 +1,5 @@
 // Where well-known places are, so that the search can answer for a place that has few cams of its own or none at all
-// ("No cams in Lisbon yet, these are the closest"). build.js adds the towns of its own CITIES list and writes it all to /towns.js,
+// ("We have not found a cam for Lisbon yet. These are the closest ones on our map"). build.js adds the towns of its own CITIES list and writes it all to /towns.js,
 // which src/static/find.js reads. Nothing here is shown as a fact about a cam: it only decides which cams are close to a place.
 // Country codes are the same as in build.js. Positions are the middle of the town, good to about 2 km.
 
@@ -9,6 +9,8 @@ const TOWNS = [
   // Ireland and Britain
   ['Cork', 'IE', 51.90, -8.47], ['Limerick', 'IE', 52.66, -8.63], ['Waterford', 'IE', 52.26, -7.11], ['Killarney', 'IE', 52.06, -9.51], ['Dingle', 'IE', 52.14, -10.27],
   ['Cobh', 'IE', 51.85, -8.30], ['Donegal', 'IE', 54.65, -8.11, '', 70], ['Sligo', 'IE', 54.27, -8.47], ['Kilkenny', 'IE', 52.65, -7.25], ['Cliffs of Moher', 'IE', 52.97, -9.43],
+  ['Mayo', 'IE', 53.90, -9.30, 'county mayo', 50], ['Kerry', 'IE', 52.15, -9.60, 'county kerry', 50], ['Clare', 'IE', 52.85, -9.00, 'county clare', 40], ['Wicklow', 'IE', 52.98, -6.35, 'county wicklow', 30],
+  ['Wexford', 'IE', 52.45, -6.55, 'county wexford', 40], ['Connemara', 'IE', 53.50, -9.85, '', 35],
   ['Belfast', 'GB', 54.60, -5.93], ['Derry', 'GB', 55.00, -7.32], ["Giant's Causeway", 'GB', 55.24, -6.51], ['Cardiff', 'GB', 51.48, -3.18], ['Swansea', 'GB', 51.62, -3.94],
   ['Glasgow', 'GB', 55.86, -4.25], ['Inverness', 'GB', 57.48, -4.22], ['Aberdeen', 'GB', 57.15, -2.09], ['Isle of Skye', 'GB', 57.30, -6.25, 'skye', 45],
   ['Manchester', 'GB', 53.48, -2.24], ['Liverpool', 'GB', 53.41, -2.98], ['Birmingham', 'GB', 52.48, -1.90], ['Bristol', 'GB', 51.45, -2.59], ['Leeds', 'GB', 53.80, -1.55],
@@ -124,6 +126,7 @@ const AREAS = [
   ['Wales', 'cymru', 'GB', [53.50, -4.90, 53.45, -3.35, 53.27, -3.07, 53.10, -2.95, 52.97, -2.75, 52.90, -3.10, 52.75, -3.15, 52.55, -3.10, 52.35, -3.00, 52.20, -3.10, 51.97, -3.00, 51.83, -2.67, 51.60, -2.65, 51.50, -2.85, 51.35, -3.20, 51.30, -5.50, 52.00, -5.60]],
   ['Northern Ireland', '', 'GB', [53.95, -8.30, 55.35, -8.30, 55.35, -6.00, 54.95, -5.50, 54.30, -5.30, 53.95, -5.80]],
   ['England', '', 'GB', null, 'Scotland|Wales|Northern Ireland'],
+  ['New York City', 'nyc', 'US', [40.48, -74.27, 40.64, -74.21, 40.65, -74.06, 40.70, -74.05, 40.72, -74.02, 40.77, -74.00, 40.85, -73.95, 40.92, -73.91, 40.90, -73.77, 40.75, -73.69, 40.58, -73.73, 40.53, -73.95, 40.55, -74.04, 40.48, -74.18]],   // "New York" alone is the state too
   ['Canary Islands', 'canaries|canarias|islas canarias', 'ES', [27.4, -18.3, 29.6, -13.2]], ['Balearic Islands', 'balearics|baleares', 'ES', [38.5, 1.0, 40.3, 4.5]],
   ['Algarve', '', 'PT', [36.90, -9.10, 37.45, -7.35]], ['Azores', 'acores', 'PT', [36.5, -31.5, 40.0, -24.5]],
   ['Sicily', 'sicilia', 'IT', [35.40, 11.80, 38.90, 15.62]], ['Sardinia', 'sardegna', 'IT', [38.8, 8.0, 41.35, 9.9]], ['Corsica', 'corse', 'FR', [41.3, 8.5, 43.1, 9.65]],
