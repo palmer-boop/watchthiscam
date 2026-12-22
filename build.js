@@ -454,20 +454,18 @@ for (const c of cams) {
   c.place = placeOf(c, d);
 }
 // Themes cut across the main category: a cam can be a harbour AND a lighthouse AND in a national park.
-// WTC_DUMP=<file> node build.js: only writes the list of cams with their places, for the tools in research/, and builds nothing.
-if (process.env.WTC_DUMP) { fs.writeFileSync(process.env.WTC_DUMP, JSON.stringify(cams.map(c => ({ id: c.id, name: c.name, was: c.was, area: c.area, state: c.state, country: c.country, label: c.countryLabel, lat: c.lat, lon: c.lon, exact: c.exact, tz: c.tz, city: c.city && c.city.name, place: c.place, cat: c.category, loc: c.loc })))); process.exit(0); }
 const THEMES = [
   ['airports', 'Airports', '✈️', /airport|runway|plane ?spott|\bLAX\b|\bJFK\b|heathrow|aeropuerto|aeroporto|flughafen/i],
   ['lighthouses', 'Lighthouses', '🗼', /lighthouse|leuchtturm|\bfaro\b|phare\b/i],
   ['ports-and-ships', 'Ports & ships', '🚢', /cruise|\bport\b|\bporto? d[eoi]\b|harbou?r|\bferry|\bships?\b|\bmarina\b|\bdocks?\b|wharf|\bcanal\b|bridge cam$/i],
   ['cruise-ship-cams', 'Cruise ship cams', '🛳️', /bridge cam$|cruise ship, view from on board/i],
-  ['railways', 'Railways', '🚂', /rail|\btrains?\b|train station|centraal station|bahnhof|\btram\b|\bsubway\b|\bmetro station/i],
+  ['railways', 'Railways', '🚂', /\brail|monorail|prorail|\btrains?\b|train station|centraal station|bahnhof|\btram\b|\bsubway\b|\bmetro station/i],
   ['lakes-and-rivers', 'Lakes & rivers', '🏞️', /\blake\b|\blago\b|\bam see\b|\b(?!tennessee\b)[a-zäöü]{4,}see\b|\briver\b|\bloch\b|fjord(en|s)?\b|reservoir/i],
   ['zoos-and-aquariums', 'Zoos & aquariums', '🐼', /\bzoo\b|aquarium|sanctuary|wildlife park/i],
   ['birds', 'Bird cams', '🦅', /\beagles?\b(?! beach)|\bospreys?\b|\bowls?\b|\bfalcons?\b|\bbirds?\b|\bnest\b|feeder|\bstorks?\b|puffin|hummingbird|\bherons?\b|kestrel|\bcondor|albatross/i],
   ['underwater', 'Underwater', '🐠', /underwater|\breef\b|aquarium|shark|manatee|octopus|kelp|jellyfish|open sea|deep ocean/i],
   ['northern-lights', 'Northern lights', '🌌', /aurora|northern lights|polarlicht|nordlys/i],
-  ['bridges', 'Bridges', '🌉', /bridge(?! cam)|brücke|\bponte\b|viaduct/i],
+  ['bridges', 'Bridges', '🌉', /\bbridges?\b(?! cam)|(?:foot|draw|swing)bridge|brücke|\bponte\b|viaduct/i],
   ['waterfalls', 'Waterfalls', '💦', /\bfalls\b|waterfall|wasserfall|\bcascata\b/i],
   ['national-parks', 'National parks', '🏕️', /national park|yellowstone|yosemite|grand canyon|glacier np|denali|mount rainier|grand teton|great smoky|katmai|acadia|zion\b|crater lake/i],
   ['universities', 'Universities', '🎓', /universit|\bcampus\b|college\b/i],
@@ -501,11 +499,11 @@ const THEME_TAG = { 'river-cams': 'river', 'ocean-buoys': 'buoy', 'observatories
 for (const c of cams) c.themes = THEMES.filter(t => (THEME_TAG[t.slug] && (c.tags || []).includes(THEME_TAG[t.slug])) || ((t.re.test(c.was) || t.re.test(c.name || '')) && !(c.category === 'traffic' && NOT_FOR_ROADS.has(t.slug))) || (t.slug === 'national-parks' && /nps\.gov/.test(c.imageUrl || ''))).map(t => t.slug);
 // A word in a name is not always the thing itself: Lourdes is a sanctuary but no zoo, Ponte di Legno is a village, Goat's Eye is a ski lift. Found by reading every theme page on 22 December 2026.
 const THEME_NOT = {
-  'airports': /Ferris wheel/, 'birds': /bee nest|Crow.s Nest|Heron Point/i, 'bridges': /Ponte di Legno|Brückenau|Bridgehampton|Bembridge|Twin Bridges|St Bridget|Groombridge|Cambridge|Spences Bridge|near Fishing Bridge|beach and pier/i,
+  'airports': /Ferris wheel/, 'birds': /bee nest|Crow.s Nest|Heron Point/i, 'bridges': /Ponte di Legno|Ponte de Sor|Brückenau|Twin Bridges|Spences Bridge|near Fishing Bridge|Southwark Bridge Road|beach and pier/i,
   'castles': /Castle Peak|Castle Beach|^Lenk:|^Krk:/, 'cat-cams': /Cat Tien|Cat Eye/, 'churches': /nest box|falcon nest/i, 'dog-cams': /Dog Canyon|prairie dog/i, 'farm-cams': /Goat.s Eye|Sheep Rock|Cow Canyon/,
-  'glaciers': /Glacier (NP|National Park|Bay|Basin)|West Glacier/, 'indoors': /the road outside/, 'lakes-and-rivers': /^Nashville: the saloons/, 'lighthouses': /Kalapaki Beach/, 'mountain-huts': /wildlife refuge/i,
-  'national-parks': /Grand Canyon Express|Charlestown|^Boston|Rendezvous Ski|Miles City/, 'observatories': /underwater|bird observatory/i, 'ports-and-ships': /^Bar Harbor|Bay Harbor|Blue Harbor Resort|Porto de Galinhas|underwater|osprey nest|Harwich Port|^Sag Harbor|City Airport|^Albissola/i,
-  'squares-and-markets': /Market Street Bridge|Boardwalk Plaza|plaza and the slopes/, 'underwater': /above (the )?water|Sharky|Reef Resorts|REEF Surf|Green Reef|Shark River|Aquarium Resort|the beach (by|at)|Bay from the aquarium|Spring Bayou|African penguins|and open sea/i,
+  'glaciers': /Glacier (NP|National Park|Bay|Basin)|West Glacier/, 'indoors': /the road outside/, 'lakes-and-rivers': /^Nashville: the saloons|trains at|Santo Stefano church|River City|fish tank|Duffey Lake Road|Diamond Lake junction/, 'lighthouses': /Kalapaki Beach/, 'mountain-huts': /wildlife refuge/i,
+  'national-parks': /Grand Canyon Express|Charlestown|^Boston|Rendezvous Ski|Miles City/, 'observatories': /underwater|bird observatory/i, 'ports-and-ships': /^Bar Harbor|Bay Harbor|Blue Harbor Resort|Porto de Galinhas|underwater|osprey nest|Harwich Port|Sag Harbor$|^Sag Harbor|City Airport|^Albissola|Key West: Schooner Wharf Bar|golf course|Harbor Freeway|Harbor Boulevard|Harbour Motorway|Upper Harbour Bridge|Highway \d|^Ferry Lane|open Baltic|on the Seine|on the Danube|canal beside|Via Marina|Monfalcone beach|^Port Ainé|Lees Ferry|^Port Orford|airfield|Port Jervis/i,
+  'railways': /near a railway overpass|^Romanshorn/, 'squares-and-markets': /Market Street Bridge|Boardwalk Plaza|plaza and the slopes/, 'underwater': /above (the )?water|Sharky|Reef Resorts|REEF Surf|Green Reef|Shark River|Aquarium Resort|the beach (by|at)|Bay from the aquarium|Spring Bayou|African penguins|and open sea/i,
   'universities': /Lourdes Hill|hospital|airport|nest|construction site/i, 'waterfalls': /Little Falls|Wasserfallboden|Turners Falls|Red Lake Falls|Franklin Falls|Ribbon Falls|Cooks Falls/,
   'zoos-and-aquariums': /^Lourdes|F[áa]tima|cat sanctuary|kitten|bird sanctuary|Rowe Sanctuary|whale sanctuary|condor sanctuary|farm sanctuary|the beach (by|at)|Bay from the aquarium/i,
 };
@@ -516,6 +514,8 @@ const healed = v => { for (let n = 0; HEAL[v] && n < 8; n++) v = HEAL[v]; return
 // Hand-picked members of a themed page, by YouTube video id (research/theme-picks.json): the name alone does not say "this is indoors".
 { let TP = {}; try { TP = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'theme-picks.json'))); } catch (e) {}
   for (const t of THEMES) { const ids = new Set((Array.isArray(TP[t.slug]) ? TP[t.slug] : []).map(healed)); if (ids.size) for (const c of cams) if (c.videoId && ids.has(c.videoId) && !c.themes.includes(t.slug)) c.themes.push(t.slug); } }
+// WTC_DUMP=<file> node build.js: only writes the list of cams with their places, for the tools in research/, and builds nothing.
+if (process.env.WTC_DUMP) { fs.writeFileSync(process.env.WTC_DUMP, JSON.stringify(cams.map(c => ({ id: c.id, name: c.name, was: c.was, area: c.area, state: c.state, country: c.country, label: c.countryLabel, lat: c.lat, lon: c.lon, exact: c.exact, tz: c.tz, city: c.city && c.city.name, place: c.place, cat: c.category, loc: c.loc, themes: c.themes })))); process.exit(0); }
 // Live viewer counts (YouTube only).
 const watchers = c => { const m = (c.watching || '').match(/([\d,]+)\s*watching/i); return m ? parseInt(m[1].replace(/,/g, ''), 10) || 0 : 0; };
 // ORDER is "best first, well mixed": awake cams, live video, a card that shows the real view, scenic kinds, and never the same operator,
