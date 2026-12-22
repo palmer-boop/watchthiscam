@@ -301,7 +301,7 @@ const CITIES = [
   ['Port Angeles','US',['port angeles'],48.12,-123.43,'America/Los_Angeles','Washington'],['Chattanooga','US',['chattanooga'],35.05,-85.31,'America/New_York','Tennessee'],
   ['Sea Isle City','US',['sea isle city'],39.15,-74.69,'America/New_York','New Jersey'],['Perdido Key','US',['perdido key'],30.29,-87.47,'America/Chicago','Florida'],
   ['St Maarten','CB',['sint maarten','st maarten','st. maarten','saint martin','st martin','philipsburg','maho beach'],18.03,-63.05,'America/Lower_Princes'],
-  ['St. John, USVI','CB',['st. john','st john','cruz bay','coral bay'],18.33,-64.79,'America/St_Thomas'],['Curacao','CB',['curaçao','curacao'],12.17,-68.98,'America/Curacao'],
+  ['St. John, USVI','CB',['st. john','st john','cruz bay','coral bay'],18.33,-64.79,'America/St_Thomas'],['Curaçao','CB',['curaçao','curacao'],12.17,-68.98,'America/Curacao'],
   ['Cozumel','MX',['cozumel'],20.42,-86.92,'America/Cancun'],['Balneario Camboriu','BR',['balneário camboriú','balneario camboriu'],-26.99,-48.63,'America/Sao_Paulo'],
   // 14 Dec 2026 overnight, batch 5
   ['Amakusa','JP',['amakusa'],32.46,130.19,'Asia/Tokyo'],['Port Lincoln','AU',['port lincoln'],-34.72,135.86,'Australia/Adelaide'],['June Mountain','US',['june mountain'],37.77,-119.08,'America/Los_Angeles','California'],
@@ -384,6 +384,8 @@ const CITIES = [
   ['Tongariro National Park','NZ',['tongariro','ruapehu','ngauruhoe','desert rd','desert road','whakapapa','ohakune'],-39.2,175.65,'Pacific/Auckland','',2],
   ['Great Smoky Mountains','US',['great smoky','smoky mountains','gatlinburg','newfound gap','pigeon forge'],35.62,-83.5,'America/New_York','',2],
   ['Patagonia','AR|CL',['patagonia','el chaltén','ushuaia','bariloche','cerro catedral','isla tova','isla tovita','puerto madryn','calafate','perito moreno','torres del paine','puerto williams','punta arenas','puerto natales','chubut','fitz roy','villa la angostura','san martín de los andes',"villa o'higgins",'alto palena'],-46,-69.5,'America/Argentina/Buenos_Aires','',1],
+  ['Jamaica','CB',['jamaica','montego bay','negril','ocho rios'],18.11,-77.3,'America/Jamaica','',2],['Santiago','CL',['santiago'],-33.45,-70.66,'America/Santiago'],
+  ['Florianópolis','BR',['florianópolis','florianopolis'],-27.6,-48.5,'America/Sao_Paulo'],['Querétaro','MX',['querétaro','queretaro'],20.59,-100.39,'America/Mexico_City','',2],
 ];
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityDefs = CITIES.map(([name, ccs, terms, lat, lon, tz, st, region]) => ({ name, cc: ccs.split('|')[0], ccs: ccs.split('|'), lat, lon, tz, st, region: region || 0, slug: slugify(plainName(name)), re: new RegExp('(?<![\\p{L}\\p{N}_])(' + terms.map(reEsc).join('|') + ')(?![\\p{L}\\p{N}_])', 'iu') }));

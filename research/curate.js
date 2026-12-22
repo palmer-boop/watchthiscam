@@ -207,10 +207,11 @@ const notCam = /documentary|4k tv|8k ultra|mesmerizing|relaxation|not[ií]cias|v
 // Indoor cams the owner streams themselves (their own house, a parish church, a bar, a studio) ARE welcome (site owner's decision, 2 Dec 2026).
 // Never, whatever the place: unsecured or hacked feeds (Insecam, Shodan, search dorks).
 const notOk = /(primary|elementary|middle|high|secondary|grammar|pre)[ -]?school|school (gate|yard)|cổng trường|kindergarten|nursery|daycare|playground|classroom|bazén|swimming pool|piscina|piscine|schwimmbad|waterpark|water park|\bpool cam|landfill|convenience center|transfer station|recycling|\bjail\b|prison/i;
+const plantNursery = new Set(['Ser61JnI_Ds']);   // seen: a nursery for trees, the cam looks at the motorway
 const noChannel = /^use-ip|cctv|security camera/i;
 // A hand-checked pick (hand: 1, watched in the player) skips the notCam name guess only, e.g. a fixed city cam on a TV station channel whose name ends in ニュース.
 const blockedChannel = /earthcam/i;  // EarthCam reports embeddable but blocks playback via referrer
-let pool = seen.filter(c => c.title && (!bad.test(c.title) || !!(OVERRIDES[c.videoId] && OVERRIDES[c.videoId].hand)) && (!notCam.test(c.title + ' ' + c.channel) || !!(OVERRIDES[c.videoId] && OVERRIDES[c.videoId].hand)) && !notOk.test(c.title) && !noChannel.test(c.channel || '') && !blockedChannel.test(c.channel) && !blockedVid.has(c.videoId) && c.name.length >= 4 && !/surveillance/i.test(c.channel || '') &&
+let pool = seen.filter(c => c.title && (!bad.test(c.title) || !!(OVERRIDES[c.videoId] && OVERRIDES[c.videoId].hand)) && (!notCam.test(c.title + ' ' + c.channel) || !!(OVERRIDES[c.videoId] && OVERRIDES[c.videoId].hand)) && (!notOk.test(c.title) || plantNursery.has(c.videoId)) && !noChannel.test(c.channel || '') && !blockedChannel.test(c.channel) && !blockedVid.has(c.videoId) && c.name.length >= 4 && !/surveillance/i.test(c.channel || '') &&
   (PREV_IDS.has(c.videoId) || (!/^earth now$/i.test(c.channel || '') && (c.name.match(/[A-Za-z]/g) || []).length >= 5 && !GENERIC_NAME.test(c.name) && !/^(live ?camera|camera|livecamera)\b[, ]*\w{0,8}$/i.test(c.name) && !(c.name.toLowerCase() === String(c.channel).toLowerCase() && !/\s/.test(c.name)))));
 { const seenName = new Set(); pool = pool.filter(c => { const k = c.name.toLowerCase() + '|' + c.channel; if (seenName.has(k) && !PREV_IDS.has(c.videoId)) return false; seenName.add(k); return true; }); }
 
