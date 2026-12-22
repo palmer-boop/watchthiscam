@@ -277,7 +277,7 @@ const CITIES = [
   ['Cabo San Lucas','MX',['cabo san lucas'],22.89,-109.92,'America/Mazatlan'],['High Tatras','SK',['district of poprad','high tatras'],49.17,20.13,'Europe/Bratislava'],
   ['Split','HR',['split'],43.51,16.44,'Europe/Zagreb'],['Dubrovnik','HR',['dubrovnik'],42.65,18.09,'Europe/Zagreb'],['Marseille','FR',['marseille'],43.30,5.37,'Europe/Paris'],
   ['Les Arcs','FR',['les arcs'],45.57,6.80,'Europe/Paris'],['Tossa de Mar','ES',['tossa de mar'],41.72,2.93,'Europe/Madrid'],
-  ['Brighton','GB',['brighton'],50.82,-0.14,'Europe/London'],['Fort William','GB',['fort william'],56.82,-5.11,'Europe/London'],['Torshavn','FO',['tórshavn','torshavn'],62.01,-6.77,'Atlantic/Faroe'],
+  ['Brighton','GB',['brighton'],50.82,-0.14,'Europe/London'],['Fort William','GB',['fort william'],56.82,-5.11,'Europe/London'],['Tórshavn','FO',['tórshavn','torshavn'],62.01,-6.77,'Atlantic/Faroe'],
   ['Svalbard','NO',['longyearbyen','svalbard'],78.22,15.65,'Arctic/Longyearbyen'],['Jotunheimen','NO',['jotunheimen','galdhøpiggen','spiterstulen'],61.63,8.31,'Europe/Oslo'],
   ['Kiruna','SE',['kiruna','kebnekaise','nikkaluokta'],67.86,20.23,'Europe/Stockholm'],['Ruka','FI',['kuusamo','ruka','rukan'],66.17,29.15,'Europe/Helsinki'],
   ['Vilnius','LT',['vilnius'],54.69,25.28,'Europe/Vilnius'],['Palanga','LT',['palanga'],55.92,21.07,'Europe/Vilnius'],['Gdansk','PL',['gdansk','gdańsk'],54.35,18.65,'Europe/Warsaw'],
@@ -314,7 +314,7 @@ const CITIES = [
   ['Sea Isle City','US',['sea isle city'],39.15,-74.69,'America/New_York','New Jersey'],['Perdido Key','US',['perdido key'],30.29,-87.47,'America/Chicago','Florida'],
   ['St Maarten','CB',['sint maarten','st maarten','st. maarten','saint martin','st martin','philipsburg','maho beach'],18.03,-63.05,'America/Lower_Princes'],
   ['St. John, USVI','CB',['st. john','st john','cruz bay','coral bay'],18.33,-64.79,'America/St_Thomas'],['Curaçao','CB',['curaçao','curacao'],12.17,-68.98,'America/Curacao'],
-  ['Cozumel','MX',['cozumel'],20.42,-86.92,'America/Cancun'],['Balneario Camboriu','BR',['balneário camboriú','balneario camboriu'],-26.99,-48.63,'America/Sao_Paulo'],
+  ['Cozumel','MX',['cozumel'],20.42,-86.92,'America/Cancun'],['Balneário Camboriú','BR',['balneário camboriú','balneario camboriu'],-26.99,-48.63,'America/Sao_Paulo'],
   // 14 Dec 2026 overnight, batch 5
   ['Amakusa','JP',['amakusa'],32.46,130.19,'Asia/Tokyo'],['Port Lincoln','AU',['port lincoln'],-34.72,135.86,'Australia/Adelaide'],['June Mountain','US',['june mountain'],37.77,-119.08,'America/Los_Angeles','California'],
   // 14 Dec 2026 overnight, batch 5b
@@ -406,7 +406,7 @@ const CITIES = [
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityDefs = CITIES.map(([name, ccs, terms, lat, lon, tz, st, region]) => ({ name, cc: ccs.split('|')[0], ccs: ccs.split('|'), lat, lon, tz, st, region: region || 0, slug: slugify(plainName(name)), re: new RegExp('(?<![\\p{L}\\p{N}_])(' + terms.map(reEsc).join('|') + ')(?![\\p{L}\\p{N}_])', 'iu') }));
 // Names that contain a city word but are somewhere else (unless the camera's own position says it is right there after all) (Porto Moniz is Madeira, Piazza Venezia is Rome).
-const CITY_NOT = { miami: /little miami/i, 'mount-fuji': /hakone/i, taipei: /new taipei|jiufen|tamsui|wulai/i, 'new-taipei': /taoyuan/i, munich: /f[uü]rstenfeld/i, 'morskie-oko': /przedni staw/i, honolulu: /wahiawa/i, vancouver: /vancouver island/i, madrid: /sierra de madrid/i, nashville: /nashville to chattanooga/i, 'grand-canyon': /snowbowl/i, split: /unije/i, chattanooga: /nashville to chattanooga/i, tokyo: /kiso observatory/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia|venezia giulia/i, yellowstone: /old faithful inn|miles city/i, dolomites: /sompdogna|sella nevea|friuli|monte cavallo/i, 'santos-and-guaruja': /santos.dumont/i, 'valparaiso-and-vina-del-mar': /san antonio/i, 'long-beach': /new york|washington|mississippi|island|carolina|\bN\.?Y\b|\bWA\b/i, vigo: /cangas de/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning/i };
+const CITY_NOT = { miami: /little miami/i, 'mount-fuji': /hakone|kujukuri/i, taipei: /new taipei|jiufen|tamsui|wulai/i, 'new-taipei': /taoyuan/i, munich: /f[uü]rstenfeld/i, 'morskie-oko': /przedni staw/i, honolulu: /wahiawa/i, vancouver: /vancouver island/i, madrid: /sierra de madrid/i, nashville: /nashville to chattanooga/i, 'grand-canyon': /snowbowl/i, split: /unije/i, chattanooga: /nashville to chattanooga/i, tokyo: /kiso observatory/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia|venezia giulia/i, yellowstone: /old faithful inn|miles city/i, dolomites: /sompdogna|sella nevea|friuli|monte cavallo/i, 'santos-and-guaruja': /santos.dumont/i, 'valparaiso-and-vina-del-mar': /san antonio/i, 'long-beach': /new york|washington|mississippi|island|carolina|\bN\.?Y\b|\bWA\b/i, vigo: /cangas de/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning/i };
 // "Ithaca, New York: the hawks" means the state, not the city, unless the place named is a part of the city.
 const nyState = x => { const m = /^([^:]+), New York\b(?! City)/.exec(x) || /^([^:]+), N\.?Y\.?\b/.exec(x); return !!m && !/times square|brooklyn|manhattan|queens|bronx|staten|harlem|central park|coney|broadway|sixth avenue|fifth avenue|long island city|rockaway|nyc|new york/i.test(m[1]); };
 // A cam belongs to a town when its title, its name here or its area says so (and, in the USA, its state agrees).
@@ -449,7 +449,7 @@ function placeOf(c, d) {
     const parts = own.split(', '), last = plainName(d.name).trim().split(' ').pop();
     if (!own) own = d.name;
     else if (d.region === 1 && !parts.some(x => d.name.includes(x) || plainName(x).includes(' ' + last + ' '))) own = [parts[0], d.name, ...parts.slice(1)].join(', ');
-  } else if (d && !/^near /.test(own)) own = d.name;
+  } else if (d && !/^near /.test(own) && !(BYHAND[c.id] || {}).area) own = d.name;   // a neighbour town written down by hand keeps its own name (Ormond Beach on the Daytona Beach page)
   if (!own && !d && c.loc !== 'country' && c.lat != null) own = PROVINCE(c.country, PROVS[c.id], c.countryLabel);   // no town known: at least the province
   // In Canada people say the province, as they say the state in the USA: "Banff, Alberta, Canada".
   const from = c.country === 'CA' && c.loc !== 'country' && PROVS[c.id] ? OVER[PROVS[c.id][0]] || PROVS[c.id][0] : '';

@@ -2525,7 +2525,8 @@
   "videoId": "MnBqd6bB4Jw",
   "channel": "Boston and Maine Live",
   "watching": "9 watching",
-  "source": "https://www.youtube.com/watch?v=MnBqd6bB4Jw"
+  "source": "https://www.youtube.com/watch?v=MnBqd6bB4Jw",
+  "area": "Kennebunk"
  },
  {
   "id": "mcadam-railway-station-nb-canada",
@@ -5654,7 +5655,7 @@
   "name": "Fort Lauderdale Beach : Surf, Wind & Golden Hour",
   "country": "US",
   "state": "Florida",
-  "category": "surf",
+  "category": "beach",
   "type": "youtube",
   "videoId": "1j1lgppb0PY",
   "channel": "Elbo Room (Home of ElboTV)",
@@ -7861,7 +7862,7 @@
   "name": "Hamptons.com - ! Sag Harbor Bay, Sag Harbor, New York",
   "country": "US",
   "state": "New York",
-  "category": "beach",
+  "category": "harbour",
   "type": "youtube",
   "videoId": "WU2QHNNAN_M",
   "channel": "Hamptons. com",
@@ -9244,7 +9245,8 @@
   "videoId": "o1eTLR7Degs",
   "channel": "City of Dania Beach Pier Cam",
   "watching": "19 watching",
-  "source": "https://www.youtube.com/watch?v=o1eTLR7Degs"
+  "source": "https://www.youtube.com/watch?v=o1eTLR7Degs",
+  "area": "Dania Beach"
  },
  {
   "id": "marathon-florida-keys-sombrero-beach",
@@ -10041,7 +10043,7 @@
   "id": "st-barths-lorient-bay-from-above",
   "name": "St Barths: Lorient bay from above",
   "country": "BL",
-  "area": "St Barths",
+  "area": "Lorient",
   "category": "beach",
   "type": "youtube",
   "videoId": "IeeDy5VfSsg",
@@ -10053,7 +10055,7 @@
   "id": "st-barths-flamands-beach-from-above",
   "name": "St Barths: Flamands beach from above",
   "country": "BL",
-  "area": "St Barths",
+  "area": "Flamands",
   "category": "beach",
   "type": "youtube",
   "videoId": "DATTZ-F82Zk",
@@ -10163,7 +10165,8 @@
   "videoId": "ZCozdEGwkDI",
   "channel": "Volusia Beaches",
   "watching": "17 watching",
-  "source": "https://www.youtube.com/watch?v=ZCozdEGwkDI"
+  "source": "https://www.youtube.com/watch?v=ZCozdEGwkDI",
+  "area": "Ponce Inlet"
  },
  {
   "id": "ormond-beach",
@@ -10175,7 +10178,8 @@
   "videoId": "P3UsFFhbko0",
   "channel": "Volusia Beaches",
   "watching": "2 watching",
-  "source": "https://www.youtube.com/watch?v=P3UsFFhbko0"
+  "source": "https://www.youtube.com/watch?v=P3UsFFhbko0",
+  "area": "Ormond Beach"
  },
  {
   "id": "dublin-port-poolbeg-lighthouse-view",
@@ -10354,7 +10358,7 @@
   "name": "Martha's Vineyard: the ocean view cam",
   "country": "US",
   "state": "Massachusetts",
-  "category": "beach",
+  "category": "harbour",
   "type": "youtube",
   "videoId": "Y0BRntF3178",
   "channel": "Go Martha's Vineyard",
@@ -10383,7 +10387,8 @@
   "videoId": "5-ClAzUV2UA",
   "channel": "Go Martha's Vineyard",
   "watching": "4 watching",
-  "source": "https://www.youtube.com/watch?v=5-ClAzUV2UA"
+  "source": "https://www.youtube.com/watch?v=5-ClAzUV2UA",
+  "area": "Woods Hole"
  },
  {
   "id": "gomv-com-woods-hole-ferry-dock-harbor",
@@ -10395,7 +10400,8 @@
   "videoId": "TE6N2eDrsR0",
   "channel": "Go Martha's Vineyard",
   "watching": "4 watching",
-  "source": "https://www.youtube.com/watch?v=TE6N2eDrsR0"
+  "source": "https://www.youtube.com/watch?v=TE6N2eDrsR0",
+  "area": "Woods Hole"
  },
  {
   "id": "gomv-com-vineyard-haven-downtown",
@@ -10506,7 +10512,7 @@
   "id": "st-croix-usvi-the-beach-at-the-landing-beach-bar",
   "name": "St. Croix, USVI: the beach at The Landing Beach Bar",
   "country": "CB",
-  "area": "St. Croix, USVI",
+  "area": "St. Croix, US Virgin Islands",
   "category": "beach",
   "type": "youtube",
   "videoId": "YrMV447I-DA",
@@ -12023,7 +12029,7 @@
   "name": "Clearwater Beach: view from Jimmy's Crow's Nest",
   "country": "US",
   "state": "Florida",
-  "category": "beach",
+  "category": "harbour",
   "type": "youtube",
   "videoId": "6YNbfQllAKk",
   "channel": "Clearwater Beach Live Cams",
@@ -14693,7 +14699,7 @@
   "id": "kujukuri-beach-iioka-fishing-port-and-mount-fuji",
   "name": "Kujukuri Beach: Iioka fishing port and Mount Fuji",
   "country": "JP",
-  "area": "Kujukuri Beach, Chiba",
+  "area": "Asahi, Chiba",
   "category": "harbour",
   "type": "youtube",
   "videoId": "kuXzu7p5AUE",
@@ -14933,7 +14939,8 @@
   "videoId": "l2em7gqBj00",
   "channel": "The Beach Club Resort & Spa",
   "watching": "7 watching",
-  "source": "https://www.youtube.com/watch?v=l2em7gqBj00"
+  "source": "https://www.youtube.com/watch?v=l2em7gqBj00",
+  "area": "Gulf Shores"
  },
  {
   "id": "base-at-stratton-mountain-resort",
@@ -16593,7 +16600,7 @@
   "name": "Sandy Hook Bay",
   "country": "US",
   "state": "New Jersey",
-  "category": "beach",
+  "category": "harbour",
   "type": "youtube",
   "videoId": "xIxvTSVeHGk",
   "channel": "Above the Hook",
@@ -16965,7 +16972,7 @@
   "id": "regional-class-research-vessel-taani-1",
   "name": "Regional Class Research Vessel Taani - 1",
   "country": "US",
-  "state": "Oregon",
+  "state": "Louisiana",
   "category": "harbour",
   "type": "youtube",
   "videoId": "sETDoyKa628",
@@ -18783,7 +18790,8 @@
   "videoId": "NyLfXeGDYCY",
   "channel": "Webcams de México TV / Canal 8",
   "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=NyLfXeGDYCY"
+  "source": "https://www.youtube.com/watch?v=NyLfXeGDYCY",
+  "area": "La Cruz de Huanacaxtle, Nayarit"
  },
  {
   "id": "baby-turtle-at-echo-leahy-center-for-lak",
@@ -19578,7 +19586,8 @@
   "videoId": "Fp7l8XASb9Y",
   "channel": "Explore Big Surf, Beaches and Sunsets",
   "watching": "19 watching",
-  "source": "https://www.youtube.com/watch?v=Fp7l8XASb9Y"
+  "source": "https://www.youtube.com/watch?v=Fp7l8XASb9Y",
+  "area": "Pupukea, Oahu"
  },
  {
   "id": "sessom-comanche",
@@ -20546,17 +20555,6 @@
   "channel": "🔴 Webcam Saint-Malo - Les Thermes Marins",
   "watching": "13 watching",
   "source": "https://www.youtube.com/watch?v=VNOV8KgGR0c"
- },
- {
-  "id": "villa-del-palmar-at-the-islands-of-loret",
-  "name": "Villa del Palmar at the Islands of Loreto",
-  "country": "MX",
-  "category": "beach",
-  "type": "youtube",
-  "videoId": "0GwE1vu460k",
-  "channel": "VilladelPalmarLoreto",
-  "watching": "2 watching",
-  "source": "https://www.youtube.com/watch?v=0GwE1vu460k"
  },
  {
   "id": "port-everglades-traffic-03",
@@ -23584,13 +23582,14 @@
  {
   "id": "beach-birch-robbins",
   "name": "Beach, Birch Robbins",
-  "country": "XX",
+  "country": "US",
   "category": "beach",
   "type": "youtube",
   "videoId": "0xllXx9QMBk",
   "channel": "Birch Robbins",
   "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=0xllXx9QMBk"
+  "source": "https://www.youtube.com/watch?v=0xllXx9QMBk",
+  "state": "Alaska"
  },
  {
   "id": "downtown-morristown-tn-from-the-terry-la",
@@ -25357,7 +25356,7 @@
   "id": "east-coast-sanxiantai-camera-taiwan",
   "name": "East Coast Sanxiantai Camera Taiwan",
   "country": "TW",
-  "category": "beach",
+  "category": "landmark",
   "type": "youtube",
   "videoId": "X_fchztvqI0",
   "channel": "East Coast Scenic Area",
@@ -27087,18 +27086,6 @@
   "channel": "Telewizja Proart",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=f4aZa8CTOnA"
- },
- {
-  "id": "canical-madeira-the-harbour",
-  "name": "Caniçal, Madeira: the harbour",
-  "country": "PT",
-  "area": "Caniçal, Madeira",
-  "category": "harbour",
-  "type": "youtube",
-  "videoId": "5q991w6Ha3k",
-  "channel": "Madeira-Web Beaches",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=5q991w6Ha3k"
  },
  {
   "id": "machico-madeira-boats-in-the-harbour",
@@ -35012,7 +34999,7 @@
  {
   "id": "denizk-z-beach",
   "name": "Denizkızı Beach",
-  "country": "TR",
+  "country": "CY",
   "category": "beach",
   "type": "player",
   "embedUrl": "https://v.angelcam.com/iframe?v=51eyooz3y8&autoplay=1",
@@ -35259,7 +35246,7 @@
   "id": "whitby",
   "name": "Whitby",
   "country": "GB",
-  "category": "harbour",
+  "category": "landmark",
   "type": "player",
   "embedUrl": "https://rtsp.me/embed/7dFadBs4/",
   "thumbUrl": "/thumbs/whitby.jpg",
@@ -39412,22 +39399,6 @@
   "countryName": "France"
  },
  {
-  "id": "m-leme-north-mike-hotel-mike-hotel-apart",
-  "name": "Máleme · North: Mike Hotel - Mike Hotel & Apartments",
-  "country": "GR",
-  "category": "beach",
-  "type": "image",
-  "imageUrl": "https://imgproxy.windy.com/_/preview/plain/current/1793898492/original.jpg",
-  "isMjpeg": false,
-  "refreshSeconds": 600,
-  "channel": "windy.com",
-  "source": "https://windy.com/webcams/1793898492",
-  "terms": "Webcam via windy.com; links to the Windy webcam page.",
-  "lat": 35.5258,
-  "lon": 23.84467,
-  "countryName": "Greece"
- },
- {
   "id": "phuket-north-karon-beach",
   "name": "Phuket · North: Karon Beach",
   "country": "TH",
@@ -39538,22 +39509,6 @@
   "lat": 41.71918,
   "lon": 2.93232,
   "countryName": "Spain"
- },
- {
-  "id": "jesolo-east-spiaggia-di-jesolo",
-  "name": "Jesolo · East: Spiaggia di Jesolo",
-  "country": "IT",
-  "category": "beach",
-  "type": "image",
-  "imageUrl": "https://imgproxy.windy.com/_/preview/plain/current/1704710680/original.jpg",
-  "isMjpeg": false,
-  "refreshSeconds": 600,
-  "channel": "windy.com",
-  "source": "https://windy.com/webcams/1704710680",
-  "terms": "Webcam via windy.com; links to the Windy webcam page.",
-  "lat": 45.51448,
-  "lon": 12.67372,
-  "countryName": "Italy"
  },
  {
   "id": "lignano-sabbiadoro-east-beach-office-4-i",
@@ -39687,7 +39642,7 @@
   "id": "kadena-north-east",
   "name": "Kadena · North-east",
   "country": "JP",
-  "category": "beach",
+  "category": "nature",
   "type": "image",
   "imageUrl": "https://imgproxy.windy.com/_/preview/plain/current/1608162387/original.jpg",
   "isMjpeg": false,
@@ -39889,7 +39844,9 @@
   "terms": "Webcam via windy.com; links to the Windy webcam page.",
   "lat": 21.87591,
   "lon": -159.46157,
-  "countryName": "United States"
+  "countryName": "United States",
+  "area": "Poipu",
+  "state": "Hawaii"
  },
  {
   "id": "nazare",
@@ -40273,7 +40230,8 @@
   "terms": "Webcam via windy.com; links to the Windy webcam page.",
   "lat": 27.09153,
   "lon": 142.1893,
-  "countryName": "Japan"
+  "countryName": "Japan",
+  "area": "Ogasawara Islands"
  },
  {
   "id": "brighton-south-east-brighton-beach",
@@ -43450,7 +43408,8 @@
   "terms": "Webcam via windy.com; links to the Windy webcam page.",
   "lat": 27.10272,
   "lon": 142.19309,
-  "countryName": "Japan"
+  "countryName": "Japan",
+  "area": "Ogasawara Islands"
  },
  {
   "id": "fort-william-east",
@@ -44596,7 +44555,7 @@
   "id": "tromso-south-east-fakultet-for-naturvite",
   "name": "Tromso · South-east: Fakultet for naturvitenskap og teknolog",
   "country": "NO",
-  "category": "harbour",
+  "category": "nature",
   "type": "image",
   "imageUrl": "https://imgproxy.windy.com/_/preview/plain/current/1203788038/original.jpg",
   "isMjpeg": false,
@@ -45093,7 +45052,8 @@
   "terms": "Webcam via windy.com; links to the Windy webcam page.",
   "lat": 28.38071,
   "lon": 129.49603,
-  "countryName": "Japan"
+  "countryName": "Japan",
+  "area": "Amami, Kagoshima"
  },
  {
   "id": "warsash-warsash-sailing-club",
@@ -48421,7 +48381,7 @@
   "id": "alcudia-north",
   "name": "Alcudia · North",
   "country": "ES",
-  "category": "beach",
+  "category": "traffic",
   "type": "image",
   "imageUrl": "https://imgproxy.windy.com/_/preview/plain/current/1687877579/original.jpg",
   "isMjpeg": false,
@@ -49057,22 +49017,6 @@
   "lat": 50.8029,
   "lon": -1.20134,
   "countryName": "United Kingdom"
- },
- {
-  "id": "cam-2",
-  "name": "Голубицкое сельское поселение",
-  "country": "RU",
-  "category": "beach",
-  "type": "image",
-  "imageUrl": "https://imgproxy.windy.com/_/preview/plain/current/1793869111/original.jpg",
-  "isMjpeg": false,
-  "refreshSeconds": 600,
-  "channel": "windy.com",
-  "source": "https://windy.com/webcams/1793869111",
-  "terms": "Webcam via windy.com; links to the Windy webcam page.",
-  "lat": 45.32924,
-  "lon": 37.3148,
-  "countryName": "Russia"
  },
  {
   "id": "tramore-south",
@@ -56160,7 +56104,7 @@
   "id": "howe-sound-at-britannia-beach",
   "name": "Howe Sound at Britannia Beach",
   "country": "CA",
-  "category": "harbour",
+  "category": "traffic",
   "type": "image",
   "imageUrl": "https://www.drivebc.ca/images/520.jpg",
   "isMjpeg": false,
