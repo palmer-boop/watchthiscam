@@ -167,6 +167,7 @@ html.fs-on, html.fs-on body { overflow: hidden; }
 .br-note p { margin: 14px 0 0; }
 .br-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
 .br-note p.br-links { margin-top: 6px; }
+.br-story .br-link { font-size: 20px; }   /* a page that is the answer itself */
 .br-links > span { margin-right: -8px; }
 .br-link { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--blue-2); font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; }
 .br-link span { color: var(--muted); font-weight: 400; }
