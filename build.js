@@ -381,6 +381,7 @@ const CITIES = [
   ['Grand Canyon','US',['grand canyon','bright angel creek'],36.06,-112.14,'America/Phoenix','Arizona',2],
   ['Aleutian Islands','US',['aleutian islands','aleutians'],52.9,-169.3,'America/Adak','Alaska',2],
   ['Mauna Kea and Mauna Loa','US',['mauna kea','mauna loa'],19.65,-155.53,'Pacific/Honolulu','Hawaii',2],
+  ['Tongariro National Park','NZ',['tongariro','ruapehu','ngauruhoe','desert rd','desert road','whakapapa','ohakune'],-39.2,175.65,'Pacific/Auckland','',2],
   ['Great Smoky Mountains','US',['great smoky','smoky mountains','gatlinburg','newfound gap','pigeon forge'],35.62,-83.5,'America/New_York','',2],
   ['Patagonia','AR|CL',['patagonia','el chaltén','ushuaia','bariloche','cerro catedral','isla tova','isla tovita','puerto madryn','calafate','perito moreno','torres del paine','puerto williams','punta arenas','puerto natales','chubut','fitz roy','villa la angostura','san martín de los andes',"villa o'higgins",'alto palena'],-46,-69.5,'America/Argentina/Buenos_Aires','',1],
 ];

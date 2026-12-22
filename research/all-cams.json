@@ -34604,8 +34604,8 @@
   "imageUrl": "https://varitech.ar/cameras/cam008/latest.jpg",
   "isMjpeg": false,
   "refreshSeconds": 300,
-  "channel": "Catedral Alta Patagonia",
-  "source": "https://catedralaltapatagonia.com/webcams/",
+  "channel": "Varitech (varitech.ar)",
+  "source": "https://varitech.ar/",
   "terms": ""
  },
  {
@@ -34682,8 +34682,8 @@
   "imageUrl": "https://varitech.ar/cameras/cam032/latest.jpg",
   "isMjpeg": false,
   "refreshSeconds": 300,
-  "channel": "Centro de Actividades de Montaña La Hoya",
-  "source": "https://skilahoya.com/webcams/",
+  "channel": "Varitech (varitech.ar)",
+  "source": "https://varitech.ar/",
   "terms": ""
  },
  {
@@ -66808,5 +66808,176 @@
    "buoy"
   ],
   "why": "Open Pacific all the way round, about 215 nautical miles from Hilo."
+ },
+ {
+  "id": "raoul-island-green-lake-and-the-pacific-ocean",
+  "name": "Raoul Island, Green Lake and the Pacific Ocean",
+  "country": "NZ",
+  "category": "volcano",
+  "type": "image",
+  "net": "geonet",
+  "area": "Kermadec Islands",
+  "imageUrl": "https://images.geonet.org.nz/volcano/cameras/latest/raoulisland.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://images.geonet.org.nz/volcano/cameras/latest/m-raoulisland.jpg",
+  "channel": "GeoNet, Earth Sciences New Zealand",
+  "source": "https://www.geonet.org.nz/volcano/cameras/raoulisland",
+  "lat": -29.26733,
+  "lon": -177.90723,
+  "tags": [
+   "volcano",
+   "lake",
+   "island"
+  ],
+  "why": "Looking down on Green Lake in the forest of a remote volcanic island, with a green peak and the open ocean behind it."
+ },
+ {
+  "id": "mount-ruapehu-volcano-from-the-east",
+  "name": "Mount Ruapehu volcano from the east",
+  "country": "NZ",
+  "category": "volcano",
+  "type": "image",
+  "net": "geonet",
+  "area": "Tongariro National Park",
+  "imageUrl": "https://images.geonet.org.nz/volcano/cameras/latest/ruapehueast.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://images.geonet.org.nz/volcano/cameras/latest/m-ruapehueast.jpg",
+  "channel": "GeoNet, Earth Sciences New Zealand",
+  "source": "https://www.geonet.org.nz/volcano/cameras/ruapehueast",
+  "lat": -39.29642,
+  "lon": 175.7663,
+  "tags": [
+   "volcano",
+   "mountain"
+  ],
+  "why": "The whole wide volcano across open country from the east, often with snow on the summit ridge. Cloud can cover the top."
+ },
+ {
+  "id": "tongariro-ngauruhoe-and-ruapehu-from-the-north",
+  "name": "Tongariro, Ngauruhoe and Ruapehu from the north",
+  "country": "NZ",
+  "category": "volcano",
+  "type": "image",
+  "net": "geonet",
+  "area": "Tongariro National Park",
+  "imageUrl": "https://images.geonet.org.nz/volcano/cameras/latest/tongariro.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://images.geonet.org.nz/volcano/cameras/latest/m-tongariro.jpg",
+  "channel": "GeoNet, Earth Sciences New Zealand",
+  "source": "https://www.geonet.org.nz/volcano/cameras/tongariro",
+  "lat": -38.9749,
+  "lon": 175.69483,
+  "tags": [
+   "volcano",
+   "mountain"
+  ],
+  "why": "Three volcanoes in one picture: the ridges of Tongariro in front, the cone of Ngauruhoe behind and Ruapehu in the distance on the right."
+ },
+ {
+  "id": "tongariro-slopes-by-te-maari-crater",
+  "name": "Tongariro, slopes by Te Maari Crater",
+  "country": "NZ",
+  "category": "volcano",
+  "type": "image",
+  "net": "geonet",
+  "area": "Tongariro National Park",
+  "imageUrl": "https://images.geonet.org.nz/volcano/cameras/latest/tongarirotemaaricrater.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://images.geonet.org.nz/volcano/cameras/latest/m-tongarirotemaaricrater.jpg",
+  "channel": "GeoNet, Earth Sciences New Zealand",
+  "source": "https://www.geonet.org.nz/volcano/cameras/tongarirotemaaricrater",
+  "lat": -39.09444,
+  "lon": 175.6412,
+  "tags": [
+   "volcano",
+   "mountain"
+  ],
+  "why": "Rocks and golden-brown grass in front of the bare volcanic slopes of Tongariro around Te Maari Crater. Best in afternoon light."
+ },
+ {
+  "id": "mount-taranaki-from-new-plymouth",
+  "name": "Mount Taranaki from New Plymouth",
+  "country": "NZ",
+  "category": "volcano",
+  "type": "image",
+  "net": "geonet",
+  "area": "New Plymouth",
+  "imageUrl": "https://images.geonet.org.nz/volcano/cameras/latest/taranaki.jpg",
+  "refreshSeconds": 600,
+  "thumbUrl": "https://images.geonet.org.nz/volcano/cameras/latest/m-taranaki.jpg",
+  "channel": "GeoNet, Earth Sciences New Zealand",
+  "source": "https://www.geonet.org.nz/volcano/cameras/taranaki",
+  "lat": -39.06243,
+  "lon": 174.07338,
+  "tags": [
+   "volcano",
+   "mountain"
+  ],
+  "why": "The single cone of Taranaki beyond the trees, seen from New Plymouth. Cloud often comes and goes over the top."
+ },
+ {
+  "id": "mauna-kea-silver-telescope-dome-and-a-cinder-cone",
+  "name": "Mauna Kea, silver telescope dome and a cinder cone",
+  "country": "US",
+  "category": "space",
+  "type": "image",
+  "net": "noirlab",
+  "state": "Hawaii",
+  "area": "Mauna Kea, Big Island",
+  "imageUrl": "https://www.gemini.edu/sciops/schedules/obsStatus/currentstill_West.png",
+  "refreshSeconds": 300,
+  "channel": "International Gemini Observatory / NSF NOIRLab",
+  "source": "https://www.gemini.edu/observing/telescopes-and-sites/sites/cloud-cameras",
+  "lat": 19.8238,
+  "lon": -155.469,
+  "tags": [
+   "observatory",
+   "telescope",
+   "mountain"
+  ],
+  "why": "A silver telescope dome on the summit and a bare cinder cone across from it, with the ocean far below. On clear nights the sky behind is full of stars."
+ },
+ {
+  "id": "mauna-kea-two-observatory-domes-near-the-summit",
+  "name": "Mauna Kea, two observatory domes near the summit",
+  "country": "US",
+  "category": "space",
+  "type": "image",
+  "net": "noirlab",
+  "state": "Hawaii",
+  "area": "Mauna Kea, Big Island",
+  "imageUrl": "https://www.gemini.edu/sciops/schedules/obsStatus/currentstill_North.png",
+  "refreshSeconds": 300,
+  "channel": "International Gemini Observatory / NSF NOIRLab",
+  "source": "https://www.gemini.edu/observing/telescopes-and-sites/sites/cloud-cameras",
+  "lat": 19.8238,
+  "lon": -155.469,
+  "tags": [
+   "observatory",
+   "telescope",
+   "mountain"
+  ],
+  "why": "Two observatory domes on a dark ridge high above the ocean, with a sea of clouds far below them on the day it was checked."
+ },
+ {
+  "id": "effelsberg-100-metre-radio-telescope-in-the-eifel-hills",
+  "name": "Effelsberg, 100-metre radio telescope in the Eifel hills",
+  "country": "DE",
+  "category": "space",
+  "type": "image",
+  "net": "effelsberg",
+  "area": "Bad Münstereifel",
+  "imageUrl": "https://effwebcam.mpifr-bonn.mpg.de/EffObs/Main_files/effbgview2.jpg",
+  "refreshSeconds": 60,
+  "channel": "Max Planck Institute for Radio Astronomy",
+  "source": "https://www.mpifr-bonn.mpg.de/en/effelsberg/webcam",
+  "lat": 50.5247,
+  "lon": 6.8828,
+  "tags": [
+   "observatory",
+   "telescope",
+   "forest"
+  ],
+  "why": "An enormous white radio dish rising out of a wooded valley, floodlit at night."
  }
 ]

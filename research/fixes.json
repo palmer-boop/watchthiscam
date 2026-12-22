@@ -720,5 +720,7 @@
  "scheveningen-noord-boulevard-en-beach-ca": {"country":"NL","area":"Scheveningen"},
  "ter-heijde-beach-camera": {"country":"NL","area":"Ter Heijde"},
  "storkar-i-fulltofta-storkh-gn": {"country":"SE","area":"Fulltofta"},
- "yeung-uk-san-tsuen-wetland-park": {"country":"HK"}
+ "yeung-uk-san-tsuen-wetland-park": {"country":"HK"},
+ "cerro-catedral-diente-de-caballo": {"channel":"Varitech (varitech.ar)","source":"https://varitech.ar/"},
+ "la-hoya-plateau": {"channel":"Varitech (varitech.ar)","source":"https://varitech.ar/"}
 }

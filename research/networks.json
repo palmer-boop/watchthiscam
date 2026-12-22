@@ -440,7 +440,7 @@
  "geonet": {
   "name": "GeoNet New Zealand",
   "home": "https://www.geonet.org.nz/volcano/cameras",
-  "credit": "Image: GeoNet. We acknowledge the New Zealand GeoNet programme and its sponsors NHC, Earth Sciences NZ, LINZ, NEMA and MBIE",
+  "credit": "Image © Earth Sciences New Zealand (GeoNet). GeoNet is sponsored by NHC, Earth Sciences NZ, LINZ, NEMA and MBIE",
   "licence": "Licence CC BY 3.0 NZ.",
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0/nz/",
   "host": "images.geonet.org.nz"
