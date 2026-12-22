@@ -14,6 +14,10 @@ const roadName = n => n.replace(/^TV[A-Z]?\d+ -- /, '').replace(/^\(C ?\d+\) /, 
   .replace(/\bJSO\b/, 'Just South of').replace(/^LAK-175-[\d.]+:/, 'SR-175:').replace('Harbor_Blvd_Onr_YOL50_WB_1', 'Harbor Blvd').replace('Bass_Lake_ED50_WB', 'Hwy 50 at Bass Lake Rd').replace('BEFORE PAJARRO RIVER BR', 'before Pajaro River Bridge')
   .replace(' SAS Tower East', ' tower').replace(/ CMS$/, '').replace(/\bSmt$/, 'Summit').replace(/\bMtn\b/, 'Mountain').replace(/_/g, ' ').replace(/ : /, ': ').replace(/\b(West|East|South|North) Of\b/g, '$1 of').replace(/ (WB|EB)$/, '').trim();
 for (const c of cams) if (/dot\.ca\.gov/.test(c.imageUrl || '')) { c.name = roadName(c.name); c.category = /summit|mammoth mountain|cedar pass|hatchet|kingvale|soda springs|twin bridges/i.test(c.name.replace(/summit road/i, '')) ? 'mountain' : 'traffic'; }
+// Clean names for cams whose own name came messy from elsewhere (research/names.json, 22 Dec 2026). c.was keeps the old one: whatever picks a
+// cam by its name (guides, places, themes) still finds it.
+const NAMES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'names.json'))); } catch (e) { return {}; } })();
+for (const c of cams) { c.was = c.name || ''; if (NAMES[c.id]) c.name = NAMES[c.id]; }
 // Photo cams whose operator also publishes live video (research/video.json, id -> [Caltrans stream, latitude, longitude]): shown in our own small player, /play.
 const VIDEO = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'video.json'))); } catch (e) { return {}; } })();
 for (const c of cams) if (VIDEO[c.id] && c.type === 'image') {
@@ -114,7 +118,7 @@ const surfLine = (id, s) => `data-surf="${id}" data-coast="${coastSlug(s[4])}" d
 const coastMates = c => { const s = SURF[c.id], ids = Object.keys(SURF).filter(id => id !== c.id && SURF[id][4] === s[4] && cams.some(x => x.id === id && awake(x))); return ids.length ? `<h3>More surf cams: ${esc(s[4])}</h3><ul class="mates">${ids.map(id => `<li><a href="/cam/${id}.html">${esc(SURF[id][0])}</a> <span data-other="${id}"></span></li>`).join('')}</ul><p><a href="/kind/surf.html#${coastSlug(s[4])}">See them all together →</a></p>` : ''; };
 const tideBox = c => {
   const s = SURF[c.id], t = tideFor(s ? { ...c, lat: s[1], lon: s[2] } : c);
-  if (!s && (!t || !['beach', 'surf', 'harbour'].includes(c.category) || /\b(lake|lago|lac|loch|river|reservoir|pond|pool)\b/i.test(c.name))) return '';
+  if (!s && (!t || !['beach', 'surf', 'harbour'].includes(c.category) || /\b(lake|lago|lac|loch|river|reservoir|pond|pool)\b/i.test(c.was + ' ' + c.name))) return '';
   const [la, ln] = s ? [s[1], s[2]] : c.loc === 'exact' ? [c.mla, c.mln] : [t.lat, t.lon];
   return `<section class="tidebox" ${s ? surfLine(c.id, s) : `data-la="${la}" data-ln="${ln}"`}><h2>${s ? 'Surf and tides' : 'Tides'}</h2>${s ? '<p class="wavein" hidden></p>' : ''}<div class="tidein"></div><p><a href="https://tides.watch/${t ? 'spots/' + t.slug + '/' : ''}">${t ? 'All tide times for ' + esc(t.name) : 'Tide times'} on tides.watch →</a></p>${BEACH_AT[c.id] && t ? `<p>${esc(t.name)} is the nearest beach we have tide times for, about ${Math.round(kmBetween(c.lat, c.lon, t.lat, t.lon))} km away.</p>` : ''}${s ? coastMates(c) : ''}</section><script src="/tides.js" defer></script>`;
 };
@@ -280,7 +284,7 @@ const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityDefs = CITIES.map(([name, cc, terms, lat, lon, tz, st]) => ({ name, cc, lat, lon, tz, st, slug: slugify(name), re: new RegExp('\\b(' + terms.map(reEsc).join('|') + ')\\b', 'i') }));
 // Names that contain a city word but are somewhere else (Porto Moniz is Madeira, Piazza Venezia is Rome).
 const CITY_NOT = { miami: /little miami/i, split: /unije/i, chattanooga: /nashville to chattanooga/i, tokyo: /kiso observatory/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning/i };
-const cityOf = c => cityDefs.find(d => d.cc === c.country && d.re.test(c.name || '') && !(CITY_NOT[d.slug] && CITY_NOT[d.slug].test(c.name || ''))) || null;
+const cityOf = c => cityDefs.find(d => d.cc === c.country && (d.re.test(c.was) || d.re.test(c.name || '')) && !(CITY_NOT[d.slug] && (CITY_NOT[d.slug].test(c.was) || CITY_NOT[d.slug].test(c.name || '')))) || null;
 // Countries with a single time zone: lets a cam with no coordinates still show the right local time.
 const COUNTRY_TZ = { IE: 'Europe/Dublin', PT: 'Europe/Lisbon', GB: 'Europe/London', JP: 'Asia/Tokyo', IT: 'Europe/Rome', NL: 'Europe/Amsterdam', ES: 'Europe/Madrid', CH: 'Europe/Zurich', TH: 'Asia/Bangkok', NZ: 'Pacific/Auckland', FI: 'Europe/Helsinki', NO: 'Europe/Oslo', SE: 'Europe/Stockholm', IS: 'Atlantic/Reykjavik', AT: 'Europe/Vienna', DE: 'Europe/Berlin', FR: 'Europe/Paris', KR: 'Asia/Seoul', HK: 'Asia/Hong_Kong', TW: 'Asia/Taipei', SG: 'Asia/Singapore', IN: 'Asia/Kolkata', AE: 'Asia/Dubai', VN: 'Asia/Ho_Chi_Minh', PH: 'Asia/Manila', MY: 'Asia/Kuala_Lumpur', GR: 'Europe/Athens', TR: 'Europe/Istanbul', CZ: 'Europe/Prague', HU: 'Europe/Budapest', PL: 'Europe/Warsaw', DK: 'Europe/Copenhagen', BE: 'Europe/Brussels', IL: 'Asia/Jerusalem', ZA: 'Africa/Johannesburg', KE: 'Africa/Nairobi', EG: 'Africa/Cairo', MA: 'Africa/Casablanca', SI: 'Europe/Ljubljana', GT: 'America/Guatemala', NA: 'Africa/Windhoek', NI: 'America/Managua', CR: 'America/Costa_Rica', BG: 'Europe/Sofia', LI: 'Europe/Vaduz', AZ: 'Asia/Baku', LU: 'Europe/Luxembourg', BA: 'Europe/Sarajevo', CN: 'Asia/Shanghai', CO: 'America/Bogota', PE: 'America/Lima', CL: 'America/Santiago',
   FO: 'Atlantic/Faroe', CV: 'Atlantic/Cape_Verde', BM: 'Atlantic/Bermuda', DO: 'America/Santo_Domingo', BW: 'Africa/Gaborone', HR: 'Europe/Zagreb', LV: 'Europe/Riga', CY: 'Asia/Nicosia', ME: 'Europe/Podgorica', EE: 'Europe/Tallinn', GE: 'Asia/Tbilisi', RS: 'Europe/Belgrade', LT: 'Europe/Vilnius', SK: 'Europe/Bratislava', RO: 'Europe/Bucharest', MT: 'Europe/Malta', HN: 'America/Tegucigalpa', PA: 'America/Panama', JO: 'Asia/Amman', NP: 'Asia/Kathmandu', SA: 'Asia/Riyadh', ZW: 'Africa/Harare', BS: 'America/Nassau', PF: 'Pacific/Tahiti', UA: 'Europe/Kyiv', AR: 'America/Argentina/Buenos_Aires', UY: 'America/Montevideo', MK: 'Europe/Skopje', AL: 'Europe/Tirane', MV: 'Indian/Maldives', TN: 'Africa/Tunis', GI: 'Europe/Gibraltar', MC: 'Europe/Monaco', AD: 'Europe/Andorra', VI: 'America/St_Thomas', SX: 'America/Lower_Princes', TZ: 'Africa/Dar_es_Salaam', UG: 'Africa/Kampala', QA: 'Asia/Qatar', LK: 'Asia/Colombo', KH: 'Asia/Phnom_Penh', EC: 'America/Guayaquil', CU: 'America/Havana', FJ: 'Pacific/Fiji', MU: 'Indian/Mauritius' };
@@ -363,7 +367,7 @@ const THEMES = [
 const NOT_FOR_ROADS = new Set(['lakes-and-rivers', 'waterfalls', 'castles', 'squares-and-markets', 'national-parks', 'glaciers', 'lighthouses', 'churches', 'farm-cams', 'eagle-cams', 'owl-cams', 'cat-cams', 'dog-cams', 'falcon-cams']);
 // A cam from the open networks can also carry a theme as a tag (research/open-cams.json).
 const THEME_TAG = { 'river-cams': 'river', 'ocean-buoys': 'buoy', 'observatories': 'observatory', 'mountain-huts': 'hut', 'northern-lights': 'aurora', 'lighthouses': 'lighthouse', 'glaciers': 'glacier', 'waterfalls': 'waterfall', 'castles': 'castle', 'bridges': 'bridge' };
-for (const c of cams) c.themes = THEMES.filter(t => (THEME_TAG[t.slug] && (c.tags || []).includes(THEME_TAG[t.slug])) || (t.re.test(c.name || '') && !(c.category === 'traffic' && NOT_FOR_ROADS.has(t.slug))) || (t.slug === 'national-parks' && /nps\.gov/.test(c.imageUrl || ''))).map(t => t.slug);
+for (const c of cams) c.themes = THEMES.filter(t => (THEME_TAG[t.slug] && (c.tags || []).includes(THEME_TAG[t.slug])) || ((t.re.test(c.was) || t.re.test(c.name || '')) && !(c.category === 'traffic' && NOT_FOR_ROADS.has(t.slug))) || (t.slug === 'national-parks' && /nps\.gov/.test(c.imageUrl || ''))).map(t => t.slug);
 // A pick made by YouTube video id follows the cam when its stream restarts under a new id (research/heal.json: old id -> new id).
 const HEAL = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'heal.json'))); } catch (e) { return {}; } })();
 const healed = v => { for (let n = 0; HEAL[v] && n < 8; n++) v = HEAL[v]; return v; };
@@ -704,7 +708,7 @@ const tripKeys = c => [c.city && 'city:' + c.city.slug, c.state && 'state:' + sl
 const tripName = c => (c.city && c.city.name) || c.state || c.countryLabel || '';
 // Thrills: the dramatic ones.
 const THRILL = /volcano|nazar|aurora|fuji|matterhorn|jungfrau|times square|vegas|bourbon|nightlife|night|safari|africa|lion|storm|hurricane|falls|piccadilly|rocket|shibuya|big ?wave|pipeline|banzai/i;
-const thrills = bestFirst(cams.filter(c => ['volcano', 'surf', 'bar'].includes(c.category) || THRILL.test(c.name + ' ' + c.catLabel)));
+const thrills = bestFirst(cams.filter(c => ['volcano', 'surf', 'bar'].includes(c.category) || THRILL.test(c.was + ' ' + c.catLabel)));
 
 fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam: live cameras from around the world',
   'Thousands of free live cameras from around the world: beaches, cities, harbours, mountains, wildlife and the downright odd. Search for a place, or hit the button for a random one.', null, '/', SITE_JSONLD) + header + `
@@ -1485,7 +1489,7 @@ const SUN_KINDS = new Set(['beach', 'surf', 'harbour', 'city', 'mountain', 'ski'
 const SUN_NOT = /(nest|feeder|kitten|pupp|\bdogs?\b|\bcats?\b|inside|indoor|\broom\b|studio|\bbar\b|\bpub\b|saloon|aquarium|\bzoo\b|barn|church|chapel|cathedral|shrine|\bmass\b|altar|office|museum|warehouse|stable|hive|tank)/i;
 const sunPts = (() => {
   const rank = c => (c.type === 'youtube' ? 0 : isPhoto(c) ? 2 : 1);
-  const src = cams.filter(c => (c.loc === 'exact' || c.loc === 'city') && SUN_KINDS.has(c.category) && !SUN_NOT.test(c.name || '') && !c.themes.includes('indoors') && !c.themes.includes('churches')).sort((a, b) => rank(a) - rank(b));
+  const src = cams.filter(c => (c.loc === 'exact' || c.loc === 'city') && SUN_KINDS.has(c.category) && !SUN_NOT.test(c.was + ' ' + c.name) && !c.themes.includes('indoors') && !c.themes.includes('churches')).sort((a, b) => rank(a) - rank(b));
   const seen = new Set(), out = [];
   for (const c of src) { const k = Math.round(c.mla * 4) + ':' + Math.round(c.mln * 4); if (seen.has(k)) continue; seen.add(k); out.push([c.id, c.name, c.place, thumb(c), +c.mla.toFixed(2), +c.mln.toFixed(2), c.type === 'youtube' ? c.videoId : '', c.type === 'image' ? 1 : 0]); }
   return out;
@@ -1677,7 +1681,7 @@ function zonedInstant(local, tz) {
   return guess;
 }
 const utcStamp = ms => { const d = new Date(ms); return `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')} UTC on ${d.getUTCDate()} ${d.toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' })}`; };
-const pickCam = (m, cat, country) => { const ok = c => m.test(c.name || '') && (!cat || c.category === cat) && (!country || c.country === country); return cams.find(c => ok(c) && !isPhoto(c)) || cams.find(ok); };
+const pickCam = (m, cat, country) => { const ok = c => m.test(c.was) && (!cat || c.category === cat) && (!country || c.country === country); return cams.find(c => ok(c) && !isPhoto(c)) || cams.find(ok); };
 const ARTICLES = [
   {
     slug: 'christmas-live-cams', keepOrder: true, title: "Santa's village is live right now, and so are these Christmas markets",
@@ -2414,7 +2418,7 @@ const newsUrls = [], liveEvents = [];
 for (const ev of EVENTS) {
   const p = `/news/${ev.slug}.html`, isLive = ev.status === 'live' && (!ev.until || ev.until >= TODAY), standing = ev.status === 'standing';
   const secs = ev.sections.map(s => ({ ...s, cams: (s.ids || []).map(id => camById[id] || (console.log('  event', ev.slug, ': no cam with id', id), null)).filter(Boolean)
-    .concat(s.match ? cams.filter(c => new RegExp(s.match, 'i').test(c.name) && !(s.ids || []).includes(c.id)).sort((x, y) => (isPhoto(x) ? 1 : 0) - (isPhoto(y) ? 1 : 0)) : []) })).filter(s => s.cams.length);
+    .concat(s.match ? cams.filter(c => new RegExp(s.match, 'i').test(c.was) && !(s.ids || []).includes(c.id)).sort((x, y) => (isPhoto(x) ? 1 : 0) - (isPhoto(y) ? 1 : 0)) : []) })).filter(s => s.cams.length);
   const allCams = secs.flatMap(s => s.cams);
   if (allCams.length < 3) { console.log('  event', ev.slug, 'skipped: fewer than 3 of its cams exist'); continue; }
   newsUrls.push(p); if (isLive) liveEvents.push({ ...ev, p, n: allCams.length });
