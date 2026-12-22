@@ -6,6 +6,8 @@ const cams = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', dataFile)));
 // Cams that have stopped (research/make-resting.js): they keep their page, go last in lists, and are left out of anything that picks a cam.
 const RESTING = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'resting.json'))); } catch (e) { return {}; } })();
 const awake = c => !RESTING[c.id];
+// Asleep for more than three weeks, or only shown on its owner's site: the page stays for people who have the address, but Google is not sent there.
+const quiet = c => { const r = RESTING[c.id]; return !!r && (!!r.own || Date.now() - Date.parse(r.since || new Date()) > 21 * 864e5); };
 // California road cams come with the agency's own codes in the name ("TVD32 -- I-80 : ...") and a kind guessed from it (a "Beach Blvd"
 // slip road is not a beach). Plain names, and roads are roads unless they are up a mountain pass. The page address never changes.
 const INTERSTATE = new Set(['5', '8', '15', '805']);
@@ -158,7 +160,7 @@ ${live ? '' : `<script>(function(){var i=document.getElementById('camimg'),t=doc
 const REGION_NAMES = new Intl.DisplayNames(['en'], { type: 'region' });
 const regionName = cc => { try { const n = cc && cc !== 'XX' && cc !== 'CB' ? REGION_NAMES.of(cc) : ''; return n && n !== cc ? n.replace('Türkiye', 'Turkey').replace(' SAR China', '') : ''; } catch (e) { return ''; } };
 const NEEDS_THE = new Set(['U.S. Virgin Islands', 'Cayman Islands', 'Turks & Caicos Islands', 'USA', 'UK', 'Netherlands', 'Caribbean', 'Philippines', 'UAE', 'Maldives', 'Bahamas', 'Czech Republic', 'Faroe Islands', 'Cook Islands', 'Falkland Islands', 'British Virgin Islands', 'Dominican Republic', 'United States', 'United Kingdom',
-  'Isle of Man', 'Allgäu', 'Chiemgau', 'Kitzbühel Alps', 'Arlberg', 'Zillertal', 'Dolomites', 'Westfjords', 'Outer Banks', 'Florida Keys', 'San Juan Islands', 'High Tatras', 'Isle of Wight', 'Belgian Coast', 'Masai Mara', 'Noto Peninsula', 'Cinque Terre', 'Engadine', 'Italian Riviera', 'Slovenian Coast', 'Spanish Pyrenees', 'White Mountains']);
+  'Isle of Man', 'Allgäu', 'Chiemgau', 'Kitzbühel Alps', 'Arlberg', 'Zillertal', 'Dolomites', 'Westfjords', 'Outer Banks', 'Florida Keys', 'San Juan Islands', 'High Tatras', 'Isle of Wight', 'Belgian Coast', 'Masai Mara', 'Noto Peninsula', 'Cinque Terre', 'Engadine', 'Italian Riviera', 'Slovenian Coast', 'Spanish Pyrenees', 'White Mountains', 'Kootenays', 'Oregon Coast']);
 function blurb(c) {
   if (c.tour) return 'This stream moves from one camera to the next, so the view keeps changing. Stay a few minutes and you see more of them.';   // research/fixes.json: a tour of several cams
   const where = c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : '';
@@ -320,6 +322,9 @@ const CITIES = [
   ['Budapest','HU',['budapest'],47.5,19.04,'Europe/Budapest'], ['Milwaukee','US',['milwaukee','wauwatosa'],43.04,-87.91,'America/Chicago','Wisconsin',2],
   ['Los Angeles','US',['los angeles','lax','santa monica','manhattan beach','hermosa beach','malibu'],34.05,-118.24,'America/Los_Angeles','California',2],
   ['Long Beach','US',['long beach','aquarium of the pacific','seal beach'],33.77,-118.19,'America/Los_Angeles','California',2],
+  ['Oregon Coast','US',['seaside','newport','coos bay','depoe bay','winchester bay','gold beach','yaquina','astoria','cannon beach','brookings','garibaldi','tillamook','bandon','port orford','lincoln city'],44.6,-124.06,'America/Los_Angeles','Oregon',1],
+  ['Snoqualmie Pass','US',['snoqualmie','alpental','keechelus','price creek','denny creek'],47.42,-121.41,'America/Los_Angeles','Washington',1],
+  ['Kootenays','CA',['kootenay','kaslo','balfour','radium hot springs','invermere','cranbrook','st. eugene','rossland','fernie','shelter bay','galena bay','fauquier','creston','harrop','arrow lake'],49.6,-117.0,'America/Vancouver','',1],
   ['Lake Tahoe','US',['tahoe','echo summit','truckee','donner summit','donner lake','kirkwood mountain','sugar bowl resort'],39.09,-120.04,'America/Los_Angeles','California',1],
   ['Winter Park, Colorado','US',['winter park','fraser','tabernash','berthoud pass'],39.89,-105.76,'America/Denver','Colorado',2],
   ['Park City','US',['park city','deer valley','brighton','solitude','snowbird','alta'],40.64,-111.5,'America/Denver','Utah',2],
@@ -513,7 +518,7 @@ const varied = l => { const left = bestFirst(l), out = [];
     out.push(left.splice(bi, 1)[0]); }
   return out; };
 // at Lake Tahoe, on Sanibel Island, in Dublin
-const AT_PLACE = /^(Lake|Mount) |^(June Mountain|Mammoth Mountain|Kilauea|Sakurajima|Morskie Oko|Cape Canaveral|Starbase|Mobile Bay)$/, ON_PLACE = / Island$|^Isle of |^(Martha.s Vineyard|Cape Cod|Outer Banks)$/;
+const AT_PLACE = /^(Lake|Mount) |^(June Mountain|Mammoth Mountain|Kilauea|Sakurajima|Morskie Oko|Cape Canaveral|Starbase|Mobile Bay|Snoqualmie Pass)$/, ON_PLACE = / Island$|^Isle of |^(Oregon|Belgian|Slovenian) Coast$|^(Martha.s Vineyard|Cape Cod|Outer Banks|Italian Riviera)$/;
 const inWord = name => AT_PLACE.test(name) ? 'at' : ON_PLACE.test(name) ? 'on' : 'in';
 const inThe = name => (NEEDS_THE.has(name) ? 'the ' : '') + name, many = n => n.toLocaleString('en-US');
 for (const c of cams) if (!awake(c)) c.blurb = `This camera${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''} ${OWN_PAGE[c.id] ? 'cannot be played here at the moment, but you can watch it on YouTube' : OWNSITE(c) ? 'is shown by its owner on its own website only' : RESTING[c.id].yt ? 'can only be watched on YouTube at the moment' : 'is having a rest: it had stopped when we last checked'}. ${OWNSITE(c) ? 'We link to it there.' : 'We keep its page in case it comes back.'}`;
@@ -1229,7 +1234,7 @@ cams.forEach((c, i) => {
 <div class="p">${embedInner(c)}</div>
 <div class="b"><a class="n" href="${SITE_URL}/cam/${c.id}" target="_blank" rel="noopener">${esc(c.name)}</a><span>${c.channel ? esc(c.channel) + ' · ' : ''}via <a href="${SITE_URL}/" target="_blank" rel="noopener">Watch This Cam</a></span></div>
 </body></html>`);
-  put(`cam/${c.id}.html`, head(camTitle(c), camDesc(c), bigThumb(c), `/cam/${c.id}.html`, ld) + header + `
+  put(`cam/${c.id}.html`, (h => quiet(c) ? h.replace('content="index,follow"', 'content="noindex,follow"') : h)(head(camTitle(c), camDesc(c), bigThumb(c), `/cam/${c.id}.html`, ld)) + header + `
 <main class="wrap">
 <div class="cam">
 <div>
@@ -2971,7 +2976,7 @@ fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitema
 const sitemapUrls = ['/', '/browse.html', '/thrills.html', '/map.html', '/wall.html', '/favourites.html', '/about.html',
   '/guide/', ...articleUrls.map(a => a.p), '/live/', ...liveUrls, '/news/', ...newsUrls, '/new.html', '/widget.html', '/ai.html',
   ...hubUrls,
-  ...cams.map(c => `/cam/${c.id}.html`)];
+  ...cams.filter(c => !quiet(c)).map(c => `/cam/${c.id}.html`)];
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   sitemapUrls.map(u => `<url><loc>${SITE_URL}${cleanPath(u)}</loc></url>`).join('\n') + `\n</urlset>\n`);

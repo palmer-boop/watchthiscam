@@ -18,4 +18,6 @@ for (const [id, h] of Object.entries(H)) if (ids.has(id) && (!out[id] || h.own))
 const CARDS = JSON.parse(fs.readFileSync(path.join(R, 'cards.json'))); let L = {}; try { L = JSON.parse(fs.readFileSync(path.join(R, 'net/twins/looks.json'))); } catch (e) {}
 const off = (p, q) => { let n = BigInt('0x' + p) ^ BigInt('0x' + q), k = 0; while (n) { k += Number(n & 1n); n >>= 1n; } return k; };
 for (const c of cams) { const l = (L[c.id] || []).slice(-1)[0]; if (l && !out[c.id] && CARDS.some(k => Math.abs(k.light - l[2]) < 9 && off(k.pattern, l[1]) <= 8)) out[c.id] = {}; }
+// since = the day we first put it to rest. After three weeks its page is kept but no longer offered to Google (build.js).
+let was = {}; try { was = JSON.parse(fs.readFileSync(path.join(R, 'resting.json'))); } catch (e) {} for (const id in out) out[id].since = (was[id] || {}).since || iso(Date.now());
 fs.writeFileSync(path.join(R, 'resting.json'), JSON.stringify(out, null, 1) + '\n'); console.log('resting:', Object.keys(out).length, 'of', cams.length);

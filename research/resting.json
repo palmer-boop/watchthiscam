@@ -1,348 +1,577 @@
 {
- "lake-tahoe-nevada": {},
+ "lake-tahoe-nevada": {
+  "since": "2026-12-22"
+ },
  "town-square-northeast": {
-  "yt": true
+  "yt": true,
+  "since": "2026-12-22"
  },
  "jackson-town-square": {
-  "yt": true
+  "yt": true,
+  "since": "2026-12-22"
+ },
+ "snake-river-cabins": {
+  "since": "2026-12-22"
  },
  "grand-targhee-resort-plaza": {
-  "yt": true
+  "yt": true,
+  "since": "2026-12-22"
  },
- "giraffe": {},
- "reykjav-k-from-perlan": {},
- "balneario-camboriu-the-beach-from-the-fg": {},
- "barstow-ca": {},
- "cors-dyfi-nature-reserve-wales": {},
- "takapuna-boating-club": {},
- "hagerhof-thiersee": {},
+ "giraffe": {
+  "since": "2026-12-22"
+ },
+ "reykjav-k-from-perlan": {
+  "since": "2026-12-22"
+ },
+ "balneario-camboriu-the-beach-from-the-fg": {
+  "since": "2026-12-22"
+ },
+ "barstow-ca": {
+  "since": "2026-12-22"
+ },
+ "cors-dyfi-nature-reserve-wales": {
+  "since": "2026-12-22"
+ },
+ "takapuna-boating-club": {
+  "since": "2026-12-22"
+ },
+ "hagerhof-thiersee": {
+  "since": "2026-12-22"
+ },
  "bimini-bay-ami-florida": {
-  "yt": true
+  "yt": true,
+  "since": "2026-12-22"
  },
- "brodarica-croatia-panorama-view": {},
- "kanazawa-kenrokuen-garden": {},
- "lulworth-cove-dorset": {},
- "table-mountain": {},
- "warren-peak": {},
- "playa-de-muro-resort-playa-esperanza-mur": {},
+ "brodarica-croatia-panorama-view": {
+  "since": "2026-12-22"
+ },
+ "kanazawa-kenrokuen-garden": {
+  "since": "2026-12-22"
+ },
+ "lulworth-cove-dorset": {
+  "since": "2026-12-22"
+ },
+ "table-mountain": {
+  "since": "2026-12-22"
+ },
+ "warren-peak": {
+  "since": "2026-12-22"
+ },
+ "playa-de-muro-resort-playa-esperanza-mur": {
+  "since": "2026-12-22"
+ },
  "navarre-beach-pier": {
-  "yt": true
+  "yt": true,
+  "since": "2026-12-22"
  },
- "st-george-island-blue-parrot": {},
- "st-paul-curling-club-minnesota-sheet-1": {},
+ "st-george-island-blue-parrot": {
+  "since": "2026-12-22"
+ },
+ "st-paul-curling-club-minnesota-sheet-1": {
+  "since": "2026-12-22"
+ },
  "port-isaac": {
-  "yt": true
+  "yt": true,
+  "since": "2026-12-22"
  },
- "ok-u-k-y-canli-yayin-1": {},
- "puebla-popocat-petl-and-iztacc-huatl": {},
- "ashland-plaza": {},
+ "ok-u-k-y-canli-yayin-1": {
+  "since": "2026-12-22"
+ },
+ "puebla-popocat-petl-and-iztacc-huatl": {
+  "since": "2026-12-22"
+ },
+ "ashland-plaza": {
+  "since": "2026-12-22"
+ },
  "broad-haven-beach-pembrokeshire": {
-  "yt": true
+  "yt": true,
+  "since": "2026-12-22"
  },
- "kirchberg-am-wechsel": {},
- "hiroshima-route-2-over-the-kyobashi-rive": {},
- "port-angeles-the-marina": {},
- "ocean-city-nj-the-boardwalk": {},
- "eric-s-trains-model-railroad-layout": {},
- "city-of-nassau-bay": {},
- "san-george-corfu-greece": {},
- "schooner-wharf-bar-2": {},
- "kamloops-curling-club-bc-sheet-8": {},
- "highlands-new-jersey-bahrs-landing-marin": {},
- "goose-spit-comox": {},
- "beach-birch-robbins": {},
- "club-nautique-de-l-le-d-orl-ans": {},
- "harstad-kamera-brt": {},
- "maymont-otter": {},
- "mount-batur-from-arkaluna-resort-bali": {},
- "duval-street-key-west": {},
- "dauphin-island-alabama-west-end-beach": {},
+ "kirchberg-am-wechsel": {
+  "since": "2026-12-22"
+ },
+ "hiroshima-route-2-over-the-kyobashi-rive": {
+  "since": "2026-12-22"
+ },
+ "port-angeles-the-marina": {
+  "since": "2026-12-22"
+ },
+ "ocean-city-nj-the-boardwalk": {
+  "since": "2026-12-22"
+ },
+ "eric-s-trains-model-railroad-layout": {
+  "since": "2026-12-22"
+ },
+ "city-of-nassau-bay": {
+  "since": "2026-12-22"
+ },
+ "san-george-corfu-greece": {
+  "since": "2026-12-22"
+ },
+ "schooner-wharf-bar-2": {
+  "since": "2026-12-22"
+ },
+ "kamloops-curling-club-bc-sheet-8": {
+  "since": "2026-12-22"
+ },
+ "highlands-new-jersey-bahrs-landing-marin": {
+  "since": "2026-12-22"
+ },
+ "goose-spit-comox": {
+  "since": "2026-12-22"
+ },
+ "beach-birch-robbins": {
+  "since": "2026-12-22"
+ },
+ "club-nautique-de-l-le-d-orl-ans": {
+  "since": "2026-12-22"
+ },
+ "harstad-kamera-brt": {
+  "since": "2026-12-22"
+ },
+ "maymont-otter": {
+  "since": "2026-12-22"
+ },
+ "mount-batur-from-arkaluna-resort-bali": {
+  "since": "2026-12-22"
+ },
+ "duval-street-key-west": {
+  "since": "2026-12-22"
+ },
+ "dauphin-island-alabama-west-end-beach": {
+  "since": "2026-12-22"
+ },
  "broome-bird-observatory-banjo-s-bower": {
-  "yt": true
+  "yt": true,
+  "since": "2026-12-22"
  },
  "macquarie-island-station": {
-  "own": "https://www.antarctica.gov.au/antarctic-operations/webcams/macquarie-island/"
+  "own": "https://www.antarctica.gov.au/antarctic-operations/webcams/macquarie-island/",
+  "since": "2026-12-22"
  },
- "kredarica-mt-triglav-e": {},
- "kredarica-mt-triglav-se": {},
+ "kredarica-mt-triglav-e": {
+  "since": "2026-12-22"
+ },
+ "kredarica-mt-triglav-se": {
+  "since": "2026-12-22"
+ },
  "la-hoya-plateau": {
-  "last": "2026-12-07"
+  "last": "2026-12-07",
+  "since": "2026-12-22"
  },
  "esk-krumlov-historic-centre": {
-  "last": "2026-11-24"
+  "last": "2026-11-24",
+  "since": "2026-12-22"
  },
  "two-medicine-lake-sinopah-mountain": {
-  "last": "2026-11-18"
+  "last": "2026-11-18",
+  "since": "2026-12-22"
  },
  "gro-er-osser-panorama": {
-  "last": "2026-12-07"
+  "last": "2026-12-07",
+  "since": "2026-12-22"
  },
  "palma-de-mallorca-platja-de-palma": {
-  "last": "2026-11-04"
+  "last": "2026-11-04",
+  "since": "2026-12-22"
  },
  "kronstadt-west-neva-bay": {
-  "last": "2026-10-27"
+  "last": "2026-10-27",
+  "since": "2026-12-22"
  },
  "oludeniz-belcekiz-beach-club-l-deniz-pla": {
-  "last": "2026-12-13"
+  "last": "2026-12-13",
+  "since": "2026-12-22"
  },
  "batumi-north-west": {
-  "last": "2026-11-05"
+  "last": "2026-11-05",
+  "since": "2026-12-22"
  },
  "proletarskiy-gorodok-sout": {
-  "last": "2026-11-03"
+  "last": "2026-11-03",
+  "since": "2026-12-22"
  },
  "golubitskaya-north": {
-  "last": "2026-11-10"
+  "last": "2026-11-10",
+  "since": "2026-12-22"
  },
  "palmeira-kite-beach-sal-cape-verde-sal": {
-  "last": "2026-12-07"
+  "last": "2026-12-07",
+  "since": "2026-12-22"
  },
  "dziwnow": {
-  "last": "2026-11-19"
+  "last": "2026-11-19",
+  "since": "2026-12-22"
  },
  "constanta-savoy-hotel": {
-  "last": "2026-12-06"
+  "last": "2026-12-06",
+  "since": "2026-12-22"
  },
  "dahab-na-lagunu": {
-  "last": "2026-11-28"
+  "last": "2026-11-28",
+  "since": "2026-12-22"
  },
  "petropavlovsk-kamchatsky-north-east-avac": {
-  "last": "2026-12-06"
- },
- "la-fuente-de-san-esteban-fuente-de": {
-  "last": "2026-12-14"
+  "last": "2026-12-06",
+  "since": "2026-12-22"
  },
  "las-lenas-north-west-ts-venus": {
-  "last": "2026-12-06"
- },
- "suja-north-east-bir": {
-  "last": "2026-12-14"
+  "last": "2026-12-06",
+  "since": "2026-12-22"
  },
  "xingcun": {
-  "last": "2026-11-03"
+  "last": "2026-11-03",
+  "since": "2026-12-22"
  },
  "shishtavec": {
-  "last": "2026-11-21"
+  "last": "2026-11-21",
+  "since": "2026-12-22"
  },
  "santander-south-bah-a-de-santander": {
-  "last": "2026-10-26"
+  "last": "2026-10-26",
+  "since": "2026-12-22"
  },
  "susanj-south-miejska-beach-ukotrlica-bea": {
-  "last": "2026-11-15"
+  "last": "2026-11-14",
+  "since": "2026-12-22"
+ },
+ "kintai": {
+  "last": "2026-12-15",
+  "since": "2026-12-22"
  },
  "ny-alesund-north-east-kongsfjorden": {
-  "last": "2026-11-19"
+  "last": "2026-11-19",
+  "since": "2026-12-22"
  },
  "kaluga-north-west": {
-  "last": "2026-11-12"
+  "last": "2026-11-12",
+  "since": "2026-12-22"
  },
  "salazie-south-east": {
-  "last": "2026-12-02"
+  "last": "2026-12-02",
+  "since": "2026-12-22"
  },
  "oviedo-north-mirador-sendero-p-finlandes": {
-  "last": "2026-11-02"
- },
- "monte-south-east-observatory": {
-  "last": "2026-12-13"
+  "last": "2026-11-02",
+  "since": "2026-12-22"
  },
  "senqu-local-municipality-north-east-walk": {
-  "last": "2026-11-16"
+  "last": "2026-11-15",
+  "since": "2026-12-22"
+ },
+ "starigrad-zadarska-croatia": {
+  "last": "2026-12-14",
+  "since": "2026-12-22"
  },
  "frederikssund-north-j-gersprislejren": {
-  "last": "2026-11-27"
+  "last": "2026-11-27",
+  "since": "2026-12-22"
  },
  "anshangcun-mangrove-nature-reserve": {
-  "last": "2026-11-03"
+  "last": "2026-11-03",
+  "since": "2026-12-22"
  },
  "enkhuizen-east-oude-haven-paktuinen": {
-  "last": "2026-12-09"
+  "last": "2026-12-09",
+  "since": "2026-12-22"
  },
  "buhl-a-alpsee-gro-er-alpsee": {
-  "last": "2026-12-01"
+  "last": "2026-12-01",
+  "since": "2026-12-22"
  },
  "reykjavik-harbour-mi-bakki": {
-  "last": "2026-11-17"
+  "last": "2026-11-17",
+  "since": "2026-12-22"
  },
  "sanxenxo-club-n-utico-portonovo-playa-de": {
-  "last": "2026-12-09"
+  "last": "2026-12-09",
+  "since": "2026-12-22"
  },
  "pontevedra-south-east-puente-de-las-corr": {
-  "last": "2026-12-09"
+  "last": "2026-12-09",
+  "since": "2026-12-22"
  },
  "ustrzyki-gorne-south": {
-  "last": "2026-12-09"
+  "last": "2026-12-09",
+  "since": "2026-12-22"
  },
  "borgo-san-lorenzo-radiolanversilia-web-c": {
-  "last": "2026-11-14"
+  "last": "2026-11-14",
+  "since": "2026-12-22"
  },
  "saint-martin-vesubie": {
-  "last": "2026-12-09"
+  "last": "2026-12-09",
+  "since": "2026-12-22"
  },
  "vestfold-og-telemark-south-west-skirveda": {
-  "last": "2026-12-09"
+  "last": "2026-12-08",
+  "since": "2026-12-22"
  },
  "rovaniemi-north-west-maakuntakatu-koskik": {
-  "last": "2026-12-11"
- },
- "krk-frankopan-castle": {
-  "last": "2026-12-01"
+  "last": "2026-12-11",
+  "since": "2026-12-22"
  },
  "benasque-plaza-del-ayuntamiento-huesca-a": {
-  "last": "2026-10-29"
+  "last": "2026-10-29",
+  "since": "2026-12-22"
  },
  "city-of-brussels-grand-place": {
-  "last": "2026-12-09"
+  "last": "2026-12-09",
+  "since": "2026-12-22"
  },
- "krakow": {},
+ "krakow": {
+  "since": "2026-12-22"
+ },
  "athens-west": {
-  "last": "2026-12-14"
+  "last": "2026-12-14",
+  "since": "2026-12-22"
  },
  "andernos-les-bains-east-aerodrome-andern": {
-  "last": "2026-11-11"
+  "last": "2026-11-11",
+  "since": "2026-12-22"
  },
  "clinceni-south-bucharest-clinceni": {
-  "last": "2026-11-20"
+  "last": "2026-11-20",
+  "since": "2026-12-22"
  },
  "oban-north-west": {
-  "last": "2026-11-03"
+  "last": "2026-11-03",
+  "since": "2026-12-22"
  },
  "ianca-east-aerodromul-ianca": {
-  "last": "2026-11-20"
+  "last": "2026-11-20",
+  "since": "2026-12-22"
  },
  "cam-2": {
-  "last": "2026-11-10"
+  "last": "2026-11-10",
+  "since": "2026-12-22"
  },
  "constanta-east-zoom-beach": {
-  "last": "2026-11-13"
+  "last": "2026-11-13",
+  "since": "2026-12-22"
  },
- "chamonix-mont-blanc-south-aiguille-du-mi": {},
+ "chamonix-mont-blanc-south-aiguille-du-mi": {
+  "since": "2026-12-22"
+ },
  "cathedral-peak-hotel-north-west-cathedra": {
-  "last": "2026-12-01"
+  "last": "2026-12-01",
+  "since": "2026-12-22"
  },
  "kalofer": {
-  "last": "2026-10-29"
+  "last": "2026-10-29",
+  "since": "2026-12-22"
  },
  "jurline-crni-vrh-velika-paklenica": {
-  "last": "2026-11-13"
+  "last": "2026-11-13",
+  "since": "2026-12-22"
  },
  "gizycko": {
-  "last": "2026-12-01"
+  "last": "2026-12-01",
+  "since": "2026-12-22"
  },
  "ares": {
-  "last": "2026-12-09"
+  "last": "2026-12-09",
+  "since": "2026-12-22"
  },
  "seymchan-south-east": {
-  "last": "2026-12-01"
+  "last": "2026-12-01",
+  "since": "2026-12-22"
  },
  "mavro-oros-north-west-limenas-igoumenits": {
-  "last": "2026-11-23"
+  "last": "2026-11-23",
+  "since": "2026-12-22"
  },
  "vogar-m-vatn": {
-  "last": "2026-11-17"
+  "last": "2026-11-17",
+  "since": "2026-12-22"
  },
  "transtrand-north-west-kl-ppen-ski-resort": {
-  "last": "2026-11-25"
+  "last": "2026-11-25",
+  "since": "2026-12-22"
  },
  "chlum-u-trebone-north-west-rybn-k-hejtma": {
-  "last": "2026-11-27"
+  "last": "2026-11-27",
+  "since": "2026-12-22"
  },
  "nesebar-east-the-windmill-nessebar-port-": {
-  "last": "2026-11-26"
+  "last": "2026-11-25",
+  "since": "2026-12-22"
  },
- "hotar-west-sky-line": {},
+ "hotar-west-sky-line": {
+  "since": "2026-12-22"
+ },
  "sunny-beach-resort-west-sea-fort-club": {
-  "last": "2026-12-04"
+  "last": "2026-12-04",
+  "since": "2026-12-22"
  },
- "rzeszow-south-west-biuro-paszportowe-pod": {},
+ "rzeszow-south-west-biuro-paszportowe-pod": {
+  "since": "2026-12-22"
+ },
  "north-west": {
-  "last": "2026-11-19"
+  "last": "2026-11-19",
+  "since": "2026-12-22"
  },
  "brno-north-brno-abov-esky-brno-kr-lovo-p": {
-  "last": "2026-11-25"
+  "last": "2026-11-25",
+  "since": "2026-12-22"
  },
  "kathmandu": {
-  "last": "2026-12-06"
+  "last": "2026-12-06",
+  "since": "2026-12-22"
  },
  "tallinn-traffic-estonia": {
-  "last": "2026-12-09"
+  "last": "2026-12-09",
+  "since": "2026-12-22"
  },
- "rhodes-tourist-port": {},
- "caracol-state-park": {
-  "last": "2026-12-14"
+ "rhodes-tourist-port": {
+  "since": "2026-12-22"
  },
- "jahorina-termag": {},
+ "jahorina-termag": {
+  "since": "2026-12-22"
+ },
  "dun-laoghaire-east-pier-dublin-bay": {
-  "last": "2026-09-13"
+  "last": "2026-09-13",
+  "since": "2026-12-22"
  },
  "mt-hotham-snake-gully": {
-  "last": "2026-12-11"
+  "last": "2026-12-11",
+  "since": "2026-12-22"
  },
  "mt-hotham-big-d": {
-  "last": "2026-12-11"
+  "last": "2026-12-11",
+  "since": "2026-12-22"
  },
  "mt-hotham-golden-point": {
-  "last": "2026-12-11"
+  "last": "2026-12-11",
+  "since": "2026-12-22"
  },
  "mt-hotham-summit-trainer": {
-  "last": "2026-12-11"
- },
- "goro-sky-tower": {
-  "last": "2026-12-14"
+  "last": "2026-12-11",
+  "since": "2026-12-22"
  },
  "york-maine-long-sands-beach-and-nubble-l": {
-  "last": "2026-12-21"
+  "last": "2026-12-21",
+  "since": "2026-12-22"
  },
  "ben-lomond-tasmania-the-summit-and-front": {
-  "last": "2026-12-21"
+  "last": "2026-12-21",
+  "since": "2026-12-22"
  },
  "main-lodge": {
-  "last": "2026-12-22"
+  "last": "2026-12-22",
+  "since": "2026-12-22"
  },
  "mammoth-mountain-main-lodge": {
-  "last": "2026-12-22"
+  "last": "2026-12-22",
+  "since": "2026-12-22"
  },
  "grand-rapids-christkindl-markt-michigan": {
-  "last": "2026-12-22"
+  "last": "2026-12-22",
+  "since": "2026-12-22"
  },
  "casey-station": {
-  "own": "https://www.antarctica.gov.au/antarctic-operations/webcams/casey/"
+  "own": "https://www.antarctica.gov.au/antarctic-operations/webcams/casey/",
+  "since": "2026-12-22"
  },
  "davis-station": {
-  "own": "https://www.antarctica.gov.au/antarctic-operations/webcams/davis/"
+  "own": "https://www.antarctica.gov.au/antarctic-operations/webcams/davis/",
+  "since": "2026-12-22"
  },
  "mawson-station": {
-  "own": "https://www.antarctica.gov.au/antarctic-operations/webcams/mawson/"
+  "own": "https://www.antarctica.gov.au/antarctic-operations/webcams/mawson/",
+  "since": "2026-12-22"
  },
- "sr-20-at-sr-1-looking-east-c020": {},
- "us-101-s-of-sr-271-looking-south-c030": {},
- "hwy-51-at-watt": {},
- "hwy-80-at-whitmore-grade": {},
- "north-along-sh1-cambridge-rd": {},
- "west-across-both-rakaia-gorge-bridges": {},
- "us-101-s-of-sr-271-looking-north-c030": {},
- "lake-blvd": {},
- "hwy-70-at-feather-river": {},
- "tve03-sr-92-san-mateo-bridge-substation-": {},
- "tva53-sr-17-just-south-of-granite-creek-": {},
- "tv940-i-80-west-of-american-canyon": {},
- "tv167-us-101-cattle-pass": {},
- "sr-1-225-aviation-blvd": {},
- "sr-1-235-beach-house": {},
- "i-605-437-san-jose-creek": {},
- "i-210-453-sierra-madre": {},
- "sr-60-535-west-of-brea-canyon": {},
- "us-101-637-topanga-canyon-blvd": {},
- "us-101-711-lindero-canyon-road": {},
- "sr-1-202-malibu-canyon-rd": {},
- "i-5-946-magic-mtn-truck-scales": {},
- "us-6-matthieu-hill-summit": {},
- "sr-58-cameron-road": {},
- "c-101-i-5-cassidy-street": {},
- "c142-nb-805-jso-telegraph-canyon": {},
- "c220-i-8-lake-murray-b": {},
- "north-along-marshland-rd-from-lake-tce-r": {},
- "south-along-sh1-cambridge-rd": {},
- "south-along-sh3-ohaupo-rd": {},
- "east-along-sh26-morrinsville-rd": {}
+ "sr-20-at-sr-1-looking-east-c020": {
+  "since": "2026-12-22"
+ },
+ "us-101-s-of-sr-271-looking-south-c030": {
+  "since": "2026-12-22"
+ },
+ "hwy-51-at-watt": {
+  "since": "2026-12-22"
+ },
+ "hwy-80-at-whitmore-grade": {
+  "since": "2026-12-22"
+ },
+ "north-along-sh1-cambridge-rd": {
+  "since": "2026-12-22"
+ },
+ "west-across-both-rakaia-gorge-bridges": {
+  "since": "2026-12-22"
+ },
+ "us-101-s-of-sr-271-looking-north-c030": {
+  "since": "2026-12-22"
+ },
+ "lake-blvd": {
+  "since": "2026-12-22"
+ },
+ "hwy-70-at-feather-river": {
+  "since": "2026-12-22"
+ },
+ "tve03-sr-92-san-mateo-bridge-substation-": {
+  "since": "2026-12-22"
+ },
+ "tva53-sr-17-just-south-of-granite-creek-": {
+  "since": "2026-12-22"
+ },
+ "tv940-i-80-west-of-american-canyon": {
+  "since": "2026-12-22"
+ },
+ "tv167-us-101-cattle-pass": {
+  "since": "2026-12-22"
+ },
+ "sr-1-225-aviation-blvd": {
+  "since": "2026-12-22"
+ },
+ "sr-1-235-beach-house": {
+  "since": "2026-12-22"
+ },
+ "i-605-437-san-jose-creek": {
+  "since": "2026-12-22"
+ },
+ "i-210-453-sierra-madre": {
+  "since": "2026-12-22"
+ },
+ "sr-60-535-west-of-brea-canyon": {
+  "since": "2026-12-22"
+ },
+ "us-101-637-topanga-canyon-blvd": {
+  "since": "2026-12-22"
+ },
+ "us-101-711-lindero-canyon-road": {
+  "since": "2026-12-22"
+ },
+ "sr-1-202-malibu-canyon-rd": {
+  "since": "2026-12-22"
+ },
+ "i-5-946-magic-mtn-truck-scales": {
+  "since": "2026-12-22"
+ },
+ "us-6-matthieu-hill-summit": {
+  "since": "2026-12-22"
+ },
+ "sr-58-cameron-road": {
+  "since": "2026-12-22"
+ },
+ "c-101-i-5-cassidy-street": {
+  "since": "2026-12-22"
+ },
+ "c142-nb-805-jso-telegraph-canyon": {
+  "since": "2026-12-22"
+ },
+ "c220-i-8-lake-murray-b": {
+  "since": "2026-12-22"
+ },
+ "north-along-marshland-rd-from-lake-tce-r": {
+  "since": "2026-12-22"
+ },
+ "south-along-sh1-cambridge-rd": {
+  "since": "2026-12-22"
+ },
+ "south-along-sh3-ohaupo-rd": {
+  "since": "2026-12-22"
+ },
+ "east-along-sh26-morrinsville-rd": {
+  "since": "2026-12-22"
+ }
 }
