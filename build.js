@@ -227,7 +227,7 @@ const CITIES = [
   ['Singapore','SG',['singapore'],1.35,103.82,'Asia/Singapore'],['Hong Kong','HK',['hong kong'],22.32,114.17,'Asia/Hong_Kong'],['Bangkok','TH',['bangkok'],13.76,100.5,'Asia/Bangkok'],['Seoul','KR',['seoul'],37.57,126.98,'Asia/Seoul'],
   ['Taipei','TW',['taipei'],25.03,121.57,'Asia/Taipei'],['Reykjavik','IS',['reykjavik'],64.15,-21.94,'Atlantic/Reykjavik'],['Rio de Janeiro','BR',['rio de janeiro'],-22.91,-43.17,'America/Sao_Paulo'],['Cape Town','ZA',['cape town','table mountain','bloubergstrand'],-33.92,18.42,'Africa/Johannesburg'],
   ['Auckland','NZ',['auckland'],-36.85,174.76,'Pacific/Auckland'],['Queenstown','NZ',['queenstown'],-45.03,168.66,'Pacific/Auckland'],['Toronto','CA',['toronto'],43.65,-79.38,'America/Toronto'],['Vancouver','CA',['vancouver'],49.28,-123.12,'America/Vancouver'],
-  ['Edinburgh','GB',['edinburgh'],55.95,-3.19,'Europe/London'],['Nazare','PT',['nazar'],39.6,-9.07,'Europe/Lisbon'],['Madeira','PT',['madeira','funchal','machico'],32.65,-16.91,'Atlantic/Madeira'],['Tenerife','ES',['tenerife'],28.29,-16.63,'Atlantic/Canary'],
+  ['Edinburgh','GB',['edinburgh'],55.95,-3.19,'Europe/London'],['Nazare','PT',['nazare','nazaré','nazar'],39.6,-9.07,'Europe/Lisbon'],['Madeira','PT',['madeira','funchal','machico'],32.65,-16.91,'Atlantic/Madeira'],['Tenerife','ES',['tenerife'],28.29,-16.63,'Atlantic/Canary'],
   ['Corfu','GR',['corfu'],39.62,19.92,'Europe/Athens'],['Santorini','GR',['santorini'],36.39,25.46,'Europe/Athens'],['Jackson Hole','US',['jackson hole'],43.48,-110.76,'America/Denver','Wyoming'],['Niagara Falls','CA',['niagara'],43.09,-79.07,'America/Toronto'],
   ['Zakopane','PL',['zakopane','kuznice','kasprowy'],49.3,19.95,'Europe/Warsaw'],['Palma de Mallorca','ES',['palma de mallorca'],39.57,2.65,'Europe/Madrid'],['Rhodes','GR',['rhodes','lindos'],36.43,28.22,'Europe/Athens'],
   ['Constanta','RO',['constanta','constanța'],44.18,28.63,'Europe/Bucharest'],['Tromso','NO',['tromso','tromsø','troms'],69.65,18.96,'Europe/Oslo'],
@@ -819,7 +819,9 @@ const inRegion = (c, cc, sel) => { if (c.country !== cc || (sel.not || []).inclu
 for (const [slug, [cc, sel]] of Object.entries(WIDER)) { const d = cityDefs.find(x => x.slug === slug), l = cityCams[slug] = cityCams[slug] || []; for (const c of cams) if (inRegion(c, cc, sel) && !l.includes(c)) { l.push(c); if (!c.city) c.city = d; } }
 // A town page is for views of the town: of its road cams only the ones worth a look, and those last. (London has 45 junctions.)
 const viewsFirst = l => { const views = l.filter(c => c.category !== 'traffic'), roads = bestFirst(l.filter(c => c.category === 'traffic')), good = roads.filter(c => (LOOKS[c.id] || 0) >= 3).slice(0, 12); return [...views, ...(views.length + good.length >= 2 ? good : roads.slice(0, 4))]; };
-for (const k in cityCams) cityCams[k] = viewsFirst(cityCams[k]);
+// The road cams that are left out of the grid are named in a list at the end of the page.
+const cityRoads = {};
+for (const k in cityCams) { const all = cityCams[k]; cityCams[k] = viewsFirst(all); cityRoads[k] = all.filter(c => !cityCams[k].includes(c) && awake(c)).sort((a, b) => a.name.localeCompare(b.name)); }
 const hubCities = cityDefs.filter(d => (cityCams[d.slug] || []).length >= 2);
 // Region pages: only where there are enough cams worth a look (5, or 4 out of 6 or more). A page that has been live once stays while it has cams, so that its address does not come and go.
 const isView = c => awake(c) && c.category !== 'traffic' && (LOOKS[c.id] || 3) >= 3, regionCams = {}, hubRegions = [];
@@ -1708,10 +1710,11 @@ for (const d of hubCities) {
   // a lake or a coast can lie in more than one country: name each country that has a cam on this page
   const lands = d.ccs.filter(cc => cc === d.cc || list.some(c => c.country === cc)).filter((cc, i, l) => cc !== 'CB' || l.length === 1).map(cc => [countryName[cc] || COUNTRIES[cc] || '', countrySlug[cc]]).filter(x => x[0]), cross = lands.length > 1;
   const live = livecount(list), country = cross ? lands[0][0] : countryName[d.cc] || '', landWords = cross ? lands.slice(0, -1).map(x => x[0]).join(', ') + ' and ' + lands[lands.length - 1][0] : country;
-  const title = `${name} Live Webcams: watch ${list.length} ${list.length === 1 ? 'camera' : 'cameras'} now`;
+  const roads = cityRoads[d.slug] || [], total = list.length + roads.length;
+  const title = `${name} Live Webcams: watch ${total} ${total === 1 ? 'camera' : 'cameras'} now`;
   const inLand = inName + (cross ? ' in ' + landWords : country && !name.includes(country) ? ', ' + country : '');   // "North Iceland", not "North Iceland, Iceland"
-  const desc = hubDesc(list.length, inLand, topCats, '', inWord(name));
-  const intro = countLine(list.length, live, inLand, topCats) + ' Pick one, or hit Surprise me to shuffle.';
+  const desc = hubDesc(total, inLand, topCats, '', inWord(name));
+  const intro = countLine(list.length, live, inLand, topCats) + (roads.length ? ` ${roads.length === 1 ? 'One more road cam is' : roads.length + ' more road cams are'} listed at the end.` : '') + ' Pick one, or hit Surprise me to shuffle.';
   const gb = guideBits('city:' + d.slug, list), sub = subIn(name, country), [start, first] = gb.top ? ['', []] : startHere(list, sub), region = !cross && cityRegion[d.slug], others = list.filter(c => !first.includes(c));
   // in a big region page (the Dolomites, North Iceland) or a town: what else there is close by, in the same state, region or country
   const home = d.st && hubStateSet.has(d.st) ? [goState(d.st)] : region ? [goRegion(region)] : [], kin = hubCities.filter(o => o !== d && (d.st ? o.st === d.st : o.ccs.some(x => d.ccs.includes(x)))).map(o => [o, kmBetween(d.lat, d.lon, o.lat, o.lon)]).sort((a, b) => a[1] - b[1]).slice(0, 14).map(x => goCity(x[0]));
@@ -1729,7 +1732,7 @@ for (const d of hubCities) {
 <div class="hubhead"><h1>Live webcams ${inWord(name)} ${esc(inName)}</h1>${gb.lede}<p>${introHtml(intro)}</p>${clockLine(inName, list, [d.lat, d.lon])}
 ${hubButtons(list, mapButton('city', d.slug, list))}${nearTowns(d)}</div>
 ${gb.top}${start}<div class="grid">${others.map(c => cardWith(c, sub(c))).join('')}</div>
-${gb.bottom}${NO_TRIP.has(d.cc) ? '' : hubTrip(name, 'city:' + d.slug, (d.region ? name.split(' and ')[0] : name) + (country && country !== name ? ', ' + country : ''))}${moreLinks([`More ${home.length ? inWord(home[0][0]) + ' ' + inThe(home[0][0]) + ' and close by' : country ? 'of ' + inThe(country) : 'places'}`, [...home, ...kin]], ['The same kinds of cam around the world', kindsIn(list)])}
+${roads.length ? `<details class="roads"${roads.length < 9 ? ' open' : ''}><summary>${roads.length === 1 ? 'One more road cam' : roads.length + ' more road cams'} ${inWord(name)} ${esc(inName)}</summary><ul>${roads.map(c => `<li><a href="/cam/${c.id}.html">${esc(c.name)}</a></li>`).join('')}</ul></details>\n` : ''}${gb.bottom}${NO_TRIP.has(d.cc) ? '' : hubTrip(name, 'city:' + d.slug, (d.region ? name.split(' and ')[0] : name) + (country && country !== name ? ', ' + country : ''))}${moreLinks([`More ${home.length ? inWord(home[0][0]) + ' ' + inThe(home[0][0]) + ' and close by' : country ? 'of ' + inThe(country) : 'places'}`, [...home, ...kin]], ['The same kinds of cam around the world', kindsIn(list)])}
 </main>${HUBJS}` + footer);
 }
 
