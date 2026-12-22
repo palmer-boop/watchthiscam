@@ -447,18 +447,24 @@ ${GA_TAG}
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">${jsonld ? `
 <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')}</script>` : ''}</head><body>`;
+// The header: logo, links, search, heart, Surprise me. Everything in it works as plain links and a plain form; src/static/find.js adds the
+// suggestions and closes the menu. Its look is in src/css/10-find.css.
+const versionOf = f => hash(fs.readFileSync(path.join(ROOT, 'src', 'static', f), 'utf8')).toString(36);   // for ?v= behind the name of a script: it changes with the script, so nobody keeps an old one
+const ICON = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const ICON_SEARCH = ICON('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>');
+const MENU = [['/browse', 'Browse', 'Every cam'], ['/map', 'Map', 'Cams on a world map'], ['/wall', 'Wall', 'Many cams at once'], ['/live/', 'Right now', 'Sunsets, snow, northern lights'], ['/guide/', 'Guides', 'Our best finds'],
+  ['/thrills', 'Thrills', 'Volcanoes, surf, nightlife'], ['/new', 'Newest cams', 'Just added'], ['/favourites', 'Favourites', ''], ['/widget', 'Put a cam on your site', 'Free'], ['/about', 'About', '']];
 const header = `<header class="top"><div class="wrap">
 <a class="logo" href="/" aria-label="Watch This Cam home"><img class="mark" src="/logo-icon.png" width="33" height="36" alt=""><img class="wm" src="/logo-word.png" width="203" height="22" alt="Watch This Cam"></a>
-<nav class="nav">
-<a href="/wall.html">📺 Wall</a>
-<a href="/thrills.html">⚡ Thrills</a>
-<a class="hide-sm" href="/browse.html">Browse</a>
-<a class="hide-sm" href="/guide/">Guides</a>
-<a href="/favourites.html">Favourites</a>
-<a class="hide-sm" href="/map.html">Map</a>
-<a class="hide-sm" href="/live/">Right now</a>
-<a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a>
-</nav></div></header>`;
+<nav class="hd-nav" aria-label="Main">${MENU.slice(0, 5).map(m => `<a href="${m[0]}">${m[1]}</a>`).join('')}</nav>
+<form class="hd-find" action="/browse" role="search">${ICON_SEARCH}<input name="q" type="search" enterkeyhint="search" placeholder="Search the cams" aria-label="Search the cams by place or kind" autocomplete="off" data-find></form>
+<a class="hd-ic hd-open" href="/browse" data-search aria-label="Search the cams">${ICON_SEARCH}</a>
+<a class="hd-ic hd-fav" href="/favourites" aria-label="Favourites" title="Favourites">${ICON('<path d="M12 20.3S4.2 15.7 2.9 10.9C1.9 7.3 4.2 4.5 7.3 4.5c2 0 3.7 1.1 4.7 2.8 1-1.7 2.7-2.8 4.7-2.8 3.1 0 5.4 2.8 4.4 6.4C19.8 15.7 12 20.3 12 20.3Z"/>')}<b data-saved></b></a>
+<a class="btn hd-dice" href="/random" aria-label="Surprise me: a random cam" title="A random cam"><span class="dice">🎲</span><span class="hd-word">Surprise<span class="hd-me"> me</span></span></a>
+<details class="hd-menu"><summary aria-label="Menu">${ICON('<path d="M4 7h16M4 12h16M4 17h16"/>')}<span class="hd-word">Menu</span></summary>
+<nav class="hd-list" aria-label="Menu">${MENU.map(m => `<a href="${m[0]}"><b>${m[1]}</b>${m[0] === '/favourites' ? '<i data-saved></i>' : m[2] ? `<i>${m[2]}</i>` : ''}</a>`).join('')}</nav></details>
+</div></header>
+<script src="/find.js?v=${versionOf('find.js')}" defer></script>`;
 const footer = `<footer><div class="wrap">
 <span>Watch This Cam — a window onto the world. Cameras belong to their operators and link back to the source; some provided via windy.com and YouTube.</span>
 <span><a href="/about.html">About</a> &nbsp; <a href="/live/">Right now</a> &nbsp; <a href="/news/">Happening now</a> &nbsp; <a href="/new.html">Newest cams</a> &nbsp; <a href="/widget.html">Embed a cam</a> &nbsp; <a href="/random.html">Random cam</a></span>
@@ -767,34 +773,105 @@ setInterval(function(){i=(i+1)%reel.length;img.style.opacity=.25;setTimeout(func
 </script>
 <script src="/globe.js?v=2" defer></script>` + footer);
 
-// ---- Browse (search + filter, client side) ----
-const chips = ['all', ...Object.keys(CATS).filter(k => cams.some(c => c.category === k))]
-  .map(k => `<button class="chip${k==='all'?' on':''}" data-cat="${k}">${k==='all'?'All':CATS[k]}</button>`).join('');
-const countryOpts = [...new Set(cams.map(c => c.countryLabel).filter(Boolean))].sort()
-  .map(co => `<option value="${esc(co)}">${esc(co)}</option>`).join('');
-fs.writeFileSync(path.join(DIST, 'browse.html'), head('Browse all cams — Watch This Cam', 'Browse every live camera on Watch This Cam by country, city, US state and type: beaches, cities, harbours, wildlife, mountains and more. All free to watch.', null, '/browse.html') + header + `
-<main class="wrap">
-<div class="section-head"><h1>All cameras</h1>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<select class="search" id="country" style="max-width:180px;flex:0 1 auto"><option value="">All countries</option>${countryOpts}</select>
-<select class="search" id="type" style="max-width:150px;flex:0 1 auto"><option value="">Video + photo</option><option value="v">📹 Live video</option><option value="p">📷 Photo</option></select>
-<input class="search" id="q" type="search" placeholder="Search a place or type…"></div></div>
-<div class="chips" id="chips">${chips}</div>
-<div class="grid" id="grid" style="margin-top:16px"></div>
-<p class="empty" id="empty" hidden>No cams match that. <a href="/random.html">Try a random one →</a></p>
-</main>
-<script src="/cams.js"></script>
+// ---- Browse, favourites, the widget page, and the towns the search knows. They need ORDER and seoName, so this runs further down, right after /places.js is written. ----
+function findPages() {
+  // /towns.js: where well-known towns and regions are, so that the search can offer the closest cams. The rows are explained in src/towns.js.
+  const { TOWNS, AREAS, PARTS } = require('./src/towns.js');
+  const land = cc => (cams.find(c => c.country === cc) || {}).countryLabel || COUNTRIES[cc] || regionName(cc), has = new Set(cams.map(c => c.countryLabel));
+  const known = new Set(), towns = [];
+  // Our own city pages first (one row for each name), then the towns that are only in src/towns.js.
+  for (const [name, cc, terms, lat, lon] of CITIES) if (!known.has(name)) { known.add(name); towns.push([name, land(cc), lat, lon, [...new Set(terms.map(t => t.replace(/[:·].*$/, '').trim()).filter(t => t && t !== name.toLowerCase()))].map(t => '>' + t).join('|')]); }
+  for (const [name, cc, lat, lon, also, reach] of TOWNS) if (!known.has(name)) towns.push([name, land(cc), lat, lon, ...(also || reach ? [also || ''] : []), ...(reach ? [reach] : [])]);
+  const areas = AREAS.map(([name, also, ccs, shape, not]) => [name, also, ccs.split('|').map(land), shape || 0, ...(not ? [not] : [])])
+    .concat(PARTS.map(([name, also, ccs]) => [name, also, [...new Set(ccs.split(' ').map(land))].filter(l => has.has(l)), 0])).filter(a => a[2].length);
+  fs.writeFileSync(path.join(DIST, 'towns.js'), 'window.WTC_TOWNS=' + JSON.stringify({ towns, areas }) + ';');
+
+  // /browse: 48 real cards in the page itself, so there is something to see (and to follow, for search engines) before any script runs. src/static/browse.js does the rest.
+  // These cards read word for word like the ones that browse.js makes from /all.js, so nothing changes under your eyes when it takes over.
+  const tidy = s => String(s || '').replace(/\s+[–—]\s+/, ': ').replace(/\s+[–—]\s+/g, ', ').replace(/[–—]/g, '-');   // the same as in find.js
+  const where = c => (c.place || c.countryLabel || '').replace(/^(.+, .+), USA$/, '$1');
+  const spot = c => (c.loc === 'exact' || c.loc === 'city') && c.mla != null ? c.mla.toFixed(2) + ',' + c.mln.toFixed(2) : c.tz ? '@' + c.tz : '';
+  const bcard = c => `<a class="card" href="/cam/${c.id}" data-p="${spot(c)}"><div class="thumb">${livePill(c)}<img loading="lazy" src="${esc(isYT(c) ? `https://i.ytimg.com/vi/${c.videoId}/mqdefault.jpg` : thumb(c))}" alt=""></div><div class="meta"><b>${esc(tidy(seoName(c)))}</b><span>${esc(where(c) || c.catLabel)}</span></div></a>`;
+  const option = co => { const l = countryName[co]; return `<option value="${countrySlug[co]}" data-name="${esc(l)}"${NEEDS_THE.has(l) ? ` data-in="the ${esc(l)}"` : ''}>${esc(l)} (${nByCountry[co].toLocaleString('en')})</option>`; };
+  fs.writeFileSync(path.join(DIST, 'browse.html'), head('Browse all live cams | Watch This Cam', 'Browse every live camera on Watch This Cam by country, city, US state and type: beaches, cities, harbours, wildlife, mountains and more. All free to watch.', null, '/browse.html') + header + `
+<main class="wrap br">
+<div class="br-head"><h1 id="br-h" tabindex="-1">All ${cams.length.toLocaleString('en')} cams</h1><button type="button" class="br-link" id="br-clear" hidden>Show all cams</button></div>
+<nav class="br-kinds" id="br-kinds" aria-label="Kinds of cam"><a class="chip on" href="/browse" data-kind="" aria-current="true">All</a>${hubCats.map(k => `<a class="chip" href="/kind/${k}" data-kind="${k}">${esc(CATS[k])}</a>`).join('')}</nav>
+<div class="br-bar">
+<button type="button" class="br-day" id="br-day" role="switch" aria-checked="false"><span class="br-knob"></span>Daylight now</button>
+<select id="br-country" aria-label="Country"><option value="">All countries</option><optgroup label="Most cams">${topCountries.slice(0, 8).map(option).join('')}</optgroup><optgroup label="A to Z">${hubCountries.filter(co => !topCountries.slice(0, 8).includes(co)).map(option).join('')}</optgroup></select>
+<select id="br-show" aria-label="Video or photo"><option value="">Video or photo</option><option value="video">Live video</option><option value="photo">Photos</option></select>
+<select id="br-sort" aria-label="Order"><option value="">Good to watch now</option><option value="new">Newest first</option><option value="az">A to Z</option></select>
+</div>
+<noscript><style>.br-bar{display:none}</style></noscript>
+<div class="br-note" id="br-note"></div>
+<p class="fd-say" id="br-say" role="status"></p>
+<div class="grid br-grid" id="br-grid">
+${ORDER.filter(awake).slice(0, 48).map(bcard).join('\n')}
+</div>
 <script>
-const grid=document.getElementById('grid'),q=document.getElementById('q'),empty=document.getElementById('empty'),country=document.getElementById('country'),type=document.getElementById('type');
-let cat='all';
-const card=c=>\`<a class="card" href="/cam/\${c.id}.html"><div class="thumb"><span class="pill\${c.snap?' snap':''}"><span class="dot"></span>\${c.snap?'PHOTO':'LIVE'}</span><img loading="lazy" onerror="var k=this.closest('.card');if(k)k.style.display='none'" src="\${c.t}" alt=""></div><div class="meta"><b>\${c.fl?c.fl+' ':''}\${c.n}</b><span>\${[c.co,c.catL].filter(Boolean).join(' · ')}</span></div></a>\`;
-function render(){const term=q.value.trim().toLowerCase(),co=country.value,ty=type.value;const list=CAMS.filter(c=>(cat==='all'||c.cat===cat)&&(!co||c.co===co)&&(!ty||(ty==='v'?!c.snap:c.snap))&&(!term||(c.n+' '+c.co+' '+c.catL).toLowerCase().includes(term)));grid.innerHTML=list.map(card).join('');empty.hidden=list.length>0;}
-document.getElementById('chips').onclick=e=>{if(!e.target.dataset.cat)return;cat=e.target.dataset.cat;[...chips.children].forEach(b=>b.classList.toggle('on',b.dataset.cat===cat));render();};
-q.oninput=render;country.onchange=render;type.onchange=render;
-function applyHash(){var h=decodeURIComponent(location.hash.slice(1));if(h&&[...chips.children].some(b=>b.dataset.cat===h)){cat=h;[...chips.children].forEach(b=>b.classList.toggle('on',b.dataset.cat===cat));render();}}
-window.addEventListener('hashchange',applyHash);
-applyHash();render();
-</script>` + footer);
+// Before anything is painted: the places that are in daylight come first (the sun sums are the ones in find.js). browse.js goes on with the same moment, BR_NOW.
+(function(){
+var st=history.state&&history.state.br,t=Date.now(),now=window.BR_NOW=st&&st.now>t-36e5?st.now:t,g=document.getElementById('br-grid'),h=document.getElementById('br-h'),d=new Date(now),R=Math.PI/180;
+// Shows the cards again when the waiting is over. Also when browse.js does not arrive (see its tag).
+window.BR_BACK=function(title){g.classList.remove('br-wait');g.setAttribute('aria-busy','false');if(title)h.textContent=title;g.querySelectorAll('img[data-src]').forEach(function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src');});};
+// Somebody asked for something: these 48 cards are not the answer, so they are empty boxes until the list is here.
+if(/[?&](q|kind|country|show|day|sort)=[^&]/.test(location.search)||location.hash.length>1){
+ g.classList.add('br-wait');g.setAttribute('aria-busy','true');g.querySelectorAll('img').forEach(function(i){i.setAttribute('data-src',i.src);i.removeAttribute('src');});
+ var q=(new URLSearchParams(location.search).get('q')||'').trim();h.textContent=q?'Looking for “'+q+'”':'Finding the cams';return;}
+var a=2*Math.PI/365*(now-Date.UTC(d.getUTCFullYear(),0,1))/864e5,C=Math.cos,N=Math.sin;
+var sl=0.006918-0.399912*C(a)+0.070257*N(a)-0.006758*C(2*a)+0.000907*N(2*a)-0.002697*C(3*a)+0.00148*N(3*a);
+var so=-(d.getUTCHours()*60+d.getUTCMinutes()+229.18*(0.000075+0.001868*C(a)-0.032077*N(a)-0.014615*C(2*a)-0.040849*N(2*a))-720)/4*R;
+g.querySelectorAll('.card').forEach(function(c){var p=c.getAttribute('data-p'),day=false;
+ if(p.charAt(0)==='@'){try{var h=+new Intl.DateTimeFormat('en-GB',{timeZone:p.slice(1),hour:'2-digit',hourCycle:'h23'}).format(now);day=h>=7&&h<18;}catch(e){}}
+ else if(p){p=p.split(',');day=N(p[0]*R)*N(sl)+C(p[0]*R)*C(sl)*C(p[1]*R-so)>0;}
+ if(!day){c.setAttribute('data-dark','');g.appendChild(c);}});
+})();
+</script>
+<div class="br-foot"><button type="button" class="btn ghost" id="br-more" hidden>Show more</button><p id="br-count" hidden></p></div>
+<div id="br-end"></div>
+<section class="br-all"><h2>Cams by country</h2><nav class="linkrow">${placesNav}</nav></section>
+</main>
+<script src="/browse.js?v=${versionOf('browse.js')}" defer onerror="BR_BACK('Some of our cams')"></script>` + footer);
+
+  // /favourites: the list is on the visitor's own device, so the page is filled in by src/static/favourites.js.
+  fs.writeFileSync(path.join(DIST, 'favourites.html'), head('Favourites | Watch This Cam', 'Your saved live cams in one place. Press Save on any camera on Watch This Cam and it shows up here, on this device, ready to watch again.', null, '/favourites.html') + header + `
+<main class="wrap br fv-page">
+<div class="br-head"><h1>Your favourites</h1><a class="br-link" id="fv-wall" href="/wall" hidden>Watch them together on the wall</a></div>
+<p class="fv-say" id="fv-say" role="status" hidden></p>
+<div class="grid br-grid" id="fv-grid"></div>
+<p class="fv-more" id="fv-more" hidden><a class="br-link" href="/browse">Find more cams to save</a></p>
+<div class="fv-none" id="fv-none" hidden>
+<p>Nothing saved yet. Open any cam and press <b>Save</b>, and it will wait for you here, on this device.</p>
+<p><a class="btn" href="/browse">Browse the cams</a> <a class="btn ghost" href="/random">Surprise me</a></p>
+</div>
+<noscript><p>This page needs JavaScript: your saved cams are kept in your own browser.</p></noscript>
+</main>
+<script src="/favourites.js?v=${versionOf('favourites.js')}" defer></script>` + footer);
+
+  // /widget: find a cam, copy the code. src/static/widget.js does the work; the four cams under the field are examples to start with.
+  const examples = ['beach', 'city', 'wildlife', 'harbour'].map(k => ORDER.find(c => c.category === k && awake(c) && isYT(c) && realFrame(c) && c.place && !/webcam|live/i.test(seoName(c)))).filter(Boolean);
+  const wrow = c => `<button type="button" class="fd-row fd-cam" data-id="${c.id}"><span class="fd-pic"><img loading="lazy" src="${esc(isYT(c) ? `https://i.ytimg.com/vi/${c.videoId}/mqdefault.jpg` : thumb(c))}" alt="" width="96" height="54"></span><span class="fd-txt"><b>${esc(tidy(seoName(c)))}</b><i><em class="${isPhoto(c) ? 'photo' : 'live'}">${isPhoto(c) ? 'PHOTO' : 'LIVE'}</em> ${esc(where(c) || c.catLabel)}</i></span><span class="wg-use">Use this</span></button>`;
+  fs.writeFileSync(path.join(DIST, 'widget.html'), head('Free live webcam for your website: embed any cam | Watch This Cam', `Add a live webcam to your website or blog for free. Pick any of ${cams.length.toLocaleString('en')} cams, copy one piece of code, done. No account needed.`, null, '/widget.html', liveLd('Free live webcam widget', 'Embed any Watch This Cam camera on your own site.', '/widget.html')) + header + `
+<main class="wrap"><div class="wg">
+<h1>A free live webcam for your website</h1>
+<p>Running a hotel, a surf school, a town website or a blog? You can put any camera from Watch This Cam on your own page. It is free, there is no account, and it keeps working as long as the camera does.</p>
+<h2>1. Find the cam</h2>
+<div class="wg-find">${ICON_SEARCH}<input id="wg-q" type="search" enterkeyhint="search" placeholder="Place or kind of cam" aria-label="Search the cams" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="fd-x" id="wg-x" aria-label="Clear the search" hidden>${ICON('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>
+<p class="wg-say" id="wg-say" role="status"></p>
+<div class="wg-list fd-list" id="wg-list">${examples.map(wrow).join('')}</div>
+<div id="wg-out" hidden>
+<h2 id="wg-two" tabindex="-1">2. Copy the code</h2>
+<p>This shows <b id="wg-name"></b>. Paste it into your page, in the place where you want the cam.</p>
+<textarea class="codebox" id="wg-code" readonly rows="7" spellcheck="false" aria-label="The code for your page"></textarea>
+<button type="button" class="btn" id="wg-copy" aria-live="polite">Copy the code</button>
+<h2>What your visitors will see</h2>
+<div class="wg-prev" id="wg-prev"></div>
+</div>
+<p class="wg-small">The code has a small link to the camera's page here. Please leave it in. The cameras belong to the people who run them, and that page links to them.</p>
+</div></main>
+<script src="/widget.js?v=${versionOf('widget.js')}" defer></script>` + footer);
+}
 
 // ---- Random ----
 fs.writeFileSync(path.join(DIST, 'random.html'), head('Random cam — Watch This Cam', 'A random live camera.').replace('content="index,follow"', 'content="noindex,follow"') + `
@@ -1096,23 +1173,6 @@ fs.writeFileSync(path.join(DIST, '404.html'), head('Page not found — Watch Thi
 <p>We couldn't find that page. It may have moved, or the camera was taken offline.</p>
 <p><a href="/random.html">Hit the button for a random cam →</a> or <a href="/browse.html">browse them all</a>.</p>
 </div></main>` + footer);
-
-// ---- Favourites (client-side, from localStorage) ----
-fs.writeFileSync(path.join(DIST, 'favourites.html'), head('Favourites — Watch This Cam', 'Your saved live cams in one place. Press Save on any camera on Watch This Cam and it shows up here, on this device, ready to watch again.', null, '/favourites.html') + header + `
-<main class="wrap">
-<div class="section-head"><h1>Your favourites</h1><a href="/browse.html">Browse all →</a></div>
-<div class="grid" id="grid"></div>
-<p class="empty" id="empty" hidden>No favourites yet. Open any cam and hit <b>♡ Save</b>, or <a href="/random.html">surf for a while →</a></p>
-</main>
-<script src="/cams.js"></script>
-<script>
-var favs=[];try{favs=JSON.parse(localStorage.getItem('wtc_favs')||'[]')}catch(e){}
-var byId={};CAMS.forEach(function(c){byId[c.id]=c;});
-var list=favs.map(function(id){return byId[id];}).filter(Boolean);
-var card=c=>\`<a class="card" href="/cam/\${c.id}.html"><div class="thumb"><span class="pill\${c.snap?' snap':''}"><span class="dot"></span>\${c.snap?'PHOTO':'LIVE'}</span><img loading="lazy" onerror="var k=this.closest('.card');if(k)k.style.display='none'" src="\${c.t}" alt=""></div><div class="meta"><b>\${c.n}</b><span>\${[c.co,c.catL].filter(Boolean).join(' · ')}</span></div></a>\`;
-document.getElementById('grid').innerHTML=list.map(card).join('');
-document.getElementById('empty').hidden=list.length>0;
-</script>` + footer);
 
 // ---- Thrills ----
 fs.writeFileSync(path.join(DIST, 'thrills.html'), head('Thrills — Watch This Cam', 'The most dramatic live cams on Watch This Cam: erupting volcanoes, big surf, city nightlife, safari waterholes and more. Free to watch, right now.', null, '/thrills.html') + header + `
@@ -1603,42 +1663,6 @@ ${LIVE_PAGES.map(l => `<a class="guidecard" href="/live/${l.slug}.html"><b>${esc
 <a class="guidecard" href="/new.html"><b>Newest cams</b><span>${newest.length ? newest.length + ' added since launch' : 'Just added'}</span></a>
 </div>
 </main>` + footer);
-
-// ---- Free embed widget: pick a cam, copy the code ----
-fs.writeFileSync(path.join(DIST, 'widget.html'), head('Free live webcam for your website — embed any cam | Watch This Cam', `Add a live webcam to your website or blog for free. Pick any of ${cams.length} cams, copy one line of code, done. No account needed.`, null, '/widget.html', liveLd('Free live webcam widget', 'Embed any Watch This Cam camera on your own site.', '/widget.html')) + header + `
-<main class="wrap"><div class="page" style="max-width:820px">
-<h1>A free live webcam for your website</h1>
-<p>Running a hotel, a surf school, a town website or a blog? You can put any camera from Watch This Cam on your own page. It is free, there is no account, and it keeps working as long as the camera does.</p>
-<p><b>1. Find the cam.</b> Type a place or a kind of camera.</p>
-<input class="search" id="wq" type="search" placeholder="Search ${cams.length} cams…" style="max-width:100%;width:100%">
-<div id="wres" class="rank" style="margin-top:10px"></div>
-<div id="wout" hidden>
-<p><b>2. Copy the code</b> and paste it into your page.</p>
-<textarea class="codebox" id="wcode" readonly rows="4" spellcheck="false"></textarea>
-<button class="btn" id="wcopy">Copy code</button>
-<p style="margin-top:22px"><b>Preview</b></p>
-<div id="wprev"></div>
-</div>
-<p class="credit" style="margin-top:26px">The code includes a small credit link back to the camera's page here. Please leave it in. The cameras belong to their operators, and every embed names the operator.</p>
-</div></main>
-<script src="/cams.js"></script>
-<script>
-(function(){var q=document.getElementById('wq'),res=document.getElementById('wres'),out=document.getElementById('wout'),code=document.getElementById('wcode'),prev=document.getElementById('wprev'),cp=document.getElementById('wcopy');
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function pick(c){var src='${SITE_URL}/embed/'+c.id;
- code.value='<iframe src="'+src+'" style="width:100%;aspect-ratio:16/9.7;border:0" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="'+esc(c.n)+'"></iframe>\\n<p style="font-size:13px"><a href="${SITE_URL}/cam/'+c.id+'">'+esc(c.n)+'</a> on <a href="${SITE_URL}/">Watch This Cam</a></p>';
- prev.innerHTML='<iframe src="/embed/'+c.id+'.html" style="width:100%;aspect-ratio:16/9.7;border:0" allow="autoplay; fullscreen" allowfullscreen></iframe>';
- out.hidden=false;res.innerHTML='';q.value=c.n;}
-function search(){var t=q.value.trim().toLowerCase();if(t.length<2){res.innerHTML='';return;}
- var l=CAMS.filter(function(c){return (c.n+' '+c.co+' '+c.catL).toLowerCase().indexOf(t)>=0;}).slice(0,8);
- res.innerHTML=l.map(function(c,i){return '<a class="rankrow" href="#" data-i="'+c.id+'"><span class="rk">'+(i+1)+'</span><img loading="lazy" src="'+esc(c.t)+'" alt="" onerror="this.style.visibility=\\'hidden\\'"><span class="nm"><b>'+esc(c.n)+'</b><i>'+esc([c.co,c.catL].filter(Boolean).join(' · '))+'</i></span><span class="val" style="font-size:14px;font-weight:600">Use this</span></a>';}).join('')||'<p class="note">No cams match that.</p>';}
-q.oninput=search;
-res.onclick=function(e){var a=e.target.closest('a[data-i]');if(!a)return;e.preventDefault();var c=CAMS.filter(function(x){return x.id===a.dataset.i;})[0];if(c)pick(c);};
-cp.onclick=function(){code.select();function ok(){cp.textContent='✓ Copied';setTimeout(function(){cp.textContent='Copy code';},1600);}
- if(navigator.clipboard)navigator.clipboard.writeText(code.value).then(ok,function(){document.execCommand('copy');ok();});else{document.execCommand('copy');ok();}};
-var h=decodeURIComponent(location.hash.slice(1));if(h){var c=CAMS.filter(function(x){return x.id===h;})[0];if(c)pick(c);}
-})();
-</script>` + footer);
 
 // ---- Guides / articles (editorial, every pick grounded in a real cam) ----
 fs.mkdirSync(path.join(DIST, 'guide'), { recursive: true });
@@ -2576,6 +2600,7 @@ const ORDER = (() => {
   P.push(['Northern lights tonight', '/live/northern-lights', 0, 'Right now', 'aurora'], ['Earthquakes this week', '/live/earthquakes', 0, 'Right now', 'quake'], ['Newest cams', '/new', 0, 'Page', 'latest just added'], ['The cam wall', '/wall', 0, 'Page', 'tv screen many cams'], ['Map of every cam', '/map', 0, 'Page', 'world map near me']);
   fs.writeFileSync(path.join(DIST, 'places.js'), 'window.WTC_PLACES=' + JSON.stringify(P) + ';');
 }
+findPages();
 
 // ---- Guide for AI assistants: /llms.txt (where such tools look for one) and the same text as a page at /ai ----
 // It says what the site is and where things are. It holds no list of cameras on purpose, and must never point at the data files.

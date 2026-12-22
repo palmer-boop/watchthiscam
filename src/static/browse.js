@@ -1,0 +1,261 @@
+// The browse page: every cam, with filters that live in the address, so a filtered page can be shared and the Back button works.
+//   /browse?q=harbour+ireland&kind=beach&country=ireland&show=video|photo&day=1&sort=new|az      (the old /browse#beach still works)
+// build.js puts 48 real cards in the page and sorts them by daylight, so there is something good to look at at once. This script takes over when
+// /all.js is there: it filters, sorts and adds cards while you scroll. Words, finding and daylight come from find.js (window.WTCFind).
+(function () {
+  'use strict';
+  const F = window.WTCFind, $ = id => document.getElementById(id), grid = $('br-grid');
+  if (!grid) return;
+  if (!F) return window.BR_BACK('Some of our cams');   // without the search there is only the page as it was built
+  const PAGE = 48;          // cards added at a time
+  const BY_ITSELF = 5;      // how many times more cards come by themselves; then the button asks, so that the bottom of the page can be reached
+  const h1 = $('br-h'), say = $('br-say'), title = document.title, clear = $('br-clear'), note = $('br-note'), more = $('br-more'), count = $('br-count'), end = $('br-end');
+  const kinds = $('br-kinds'), country = $('br-country'), show = $('br-show'), sort = $('br-sort'), day = $('br-day');
+  const slug = s => String(s).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');   // the same as in build.js
+  const KIND = {};          // kind of place -> its name on the chip
+  kinds.querySelectorAll('[data-kind]').forEach(a => { if (a.dataset.kind) KIND[a.dataset.kind] = a.textContent; });
+  // "417 beach cams": how each kind is said in the heading.
+  const SAID = { harbour: 'harbour', wildlife: 'animal', ski: 'snow', transport: 'plane and train', traffic: 'road', other: 'other' };
+
+  // ---- The filters and the address ----
+  function read() {
+    const p = new URLSearchParams(location.search);
+    let hash = '';
+    try { hash = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* a broken address */ }
+    const s = { q: (p.get('q') || '').trim().slice(0, 120), kind: p.get('kind') || hash, country: slug(p.get('country') || ''), show: p.get('show') || '', day: p.get('day') === '1', sort: p.get('sort') || '' };
+    if (!KIND[s.kind]) s.kind = '';
+    if (s.country && !country.querySelector('option[value="' + s.country + '"]')) s.country = '';
+    if (!/^(video|photo)$/.test(s.show)) s.show = '';
+    if (!/^(new|az)$/.test(s.sort)) s.sort = '';
+    return s;
+  }
+  function address(s) {
+    const p = new URLSearchParams();
+    if (s.q) p.set('q', s.q); if (s.kind) p.set('kind', s.kind); if (s.country) p.set('country', s.country);
+    if (s.show) p.set('show', s.show); if (s.day) p.set('day', '1'); if (s.sort) p.set('sort', s.sort);
+    return '/browse' + (p.toString() ? '?' + p : '');
+  }
+
+  let S = read();           // the filters as they are now
+  let A = null;             // window.WTC_ALL, when it is there
+  // Coming back to this page: how many cards there were, how far down, and the moment that was "now" (daylight must sort the same way again).
+  let kept = (history.state && history.state.br) || null;
+  let now = window.BR_NOW || Date.now();
+  let items = [];           // what the grid holds: { i: row, km } for a cam, { title } for a line of text between cams
+  let drawn = 0, cards = 0, total = 0, left = BY_ITSELF, missing = 0, busy = false;
+
+  // ---- What fits ----
+  const landOf = r => (r[2] >= 0 ? lands[r[2]] : '');
+  let lands = [];           // country number -> how it is written in the address
+  function passes(r, s, skip) {
+    return (skip === 'kind' || !s.kind || (r[3] >= 0 && A.cats[r[3]][0] === s.kind)) && (skip === 'country' || !s.country || landOf(r) === s.country)
+      && (skip === 'show' || !s.show || (r[4] === 2) === (s.show === 'photo')) && (skip === 'day' || !s.day || (light(r) === true && !(r[10] & 1)));
+  }
+  let light = () => null;
+  let abc = null;           // all rows by name, made once
+  function ordered(rows, s) {
+    if (s.sort === 'az') {
+      // Signs in front of a name do not count, and names that start with a number come after the letters.
+      if (!abc) { const c = new Intl.Collator('en', { numeric: true }), num = s => (/^\d/.test(s) ? 1 : 0); abc = new Map(A.cams.map((r, i) => [i, F.plain(r[1])]).sort((a, b) => num(a[1]) - num(b[1]) || c.compare(a[1], b[1])).map((x, n) => [x[0], n])); }
+      return [[null, rows.slice().sort((a, b) => abc.get(a) - abc.get(b))]];
+    }
+    const awake = rows.filter(i => !(A.cams[i][10] & 1)), rest = ['Resting: these cams have stopped for now', rows.filter(i => A.cams[i][10] & 1)];
+    if (s.sort === 'new') return [['New in the last 30 days', awake.filter(i => A.cams[i][10] & 2)], ['Here for longer', awake.filter(i => !(A.cams[i][10] & 2))], rest];
+    return [['In daylight now', awake.filter(i => light(A.cams[i]) === true)], ['Dark there now, or we cannot tell', awake.filter(i => light(A.cams[i]) !== true)], rest];
+  }
+
+  // The list for the filters s. Gives { n, items, found }: n = how many cams fit.
+  function work(s) {
+    const found = s.q ? F.find(s.q) : null, out = [], fits = i => passes(A.cams[i], s);
+    const main = (found ? found.main : A.cams.map((r, i) => i)).filter(fits);
+    const parts = ordered(main, s).filter(p => p[1].length), titled = parts.length > 1 && main.length > 16;
+    // The first title would only repeat what the page already says, so it is left out unless it says something new.
+    parts.forEach(([title, rows], k) => { if (titled && title && (k || s.sort === 'new')) out.push({ title }); rows.forEach(i => out.push({ i })); });
+    if (found) {
+      const near = found.near.filter(x => fits(x[0])), also = found.more.filter(fits);
+      if (near.length) { if (main.length) out.push({ title: 'Close to ' + found.town.name }); near.slice(0, 96).forEach(x => out.push({ i: x[0], km: x[1] })); }
+      if (also.length) { if (main.length || near.length) out.push({ title: 'These may fit too' }); ordered(also, s).forEach(p => p[1].forEach(i => out.push({ i }))); }
+      return { n: main.length, near: near.length, also: also.length, items: out, found };
+    }
+    return { n: main.length, near: 0, also: 0, items: out, found: null };
+  }
+
+  // ---- Words ----
+  const the = () => { const o = country.querySelector('option[value="' + S.country + '"]'); return o ? o.dataset.in || o.dataset.name : S.country; };
+  function sentence(n, q) {
+    const kind = S.kind ? (SAID[S.kind] || S.kind) + ' ' : '';
+    return (S.q || S.kind || S.country || S.show || S.day ? '' : 'All ') + n.toLocaleString('en') + ' ' + kind + (n === 1 ? 'cam' : 'cams') + (S.country ? ' in ' + the() : '')
+      + (S.show === 'video' ? ' with live video' : S.show === 'photo' ? ' with photos that refresh' : '') + (S.day ? (S.country || S.show ? ',' : '') + ' in daylight now' : '') + (q ? ' for “' + q + '”' : '');
+  }
+  // Two pages can have one name (New York is a state and a city, Georgia a country and a state): then it says which is which.
+  const pageLink = (p, i, all) => `<a class="br-link" href="${F.esc(p[1])}">${F.esc(F.tidy(p[0]))}${all.some(q => q !== p && q[0] === p[0]) ? ' (' + F.typeOf(p).replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase()) + ')' : ''}${p[2] ? ` <span>${F.many(p[2], 'cam')}</span>` : ''}</a>`;
+
+  // Heading, messages, filters and counts for the result w.
+  function words(w) {
+    const f = w.found, said = f && f.fixed || S.q, pg = S.q ? F.pages(said, 5) : [], any = w.items.length, lines = [], on = [S.q, S.kind, S.country, S.show, S.day].filter(Boolean).length;
+    if (w.n) h1.textContent = sentence(w.n, said);
+    else if (w.near) h1.textContent = F.nothingHere(S.q, f)[0];
+    else h1.textContent = any ? 'Nothing is called “' + S.q + '”' : on > 1 ? 'Nothing fits all your filters' : 'Nothing found' + (S.q ? ' for “' + S.q + '”' : '');
+    if (f && f.fixed) lines.push(`Nothing for “${F.esc(S.q)}”, so this is “${F.esc(said)}”.`);
+    if (!w.n && w.near) lines.push(F.nothingHere(S.q, f)[1]); else if (!w.n && any) lines.push('This may be what you are looking for.');
+    if (!any && S.q && !pg.length && on === 1) lines.push('Check the spelling, or try a country, a town or a kind of place, like “beach” or “Norway”.');
+    let html = lines.length ? '<p>' + lines.join(' ') + '</p>' : '';
+    if (!any) html += without();
+    if (pg.length) html += `<p class="br-links"><span>${any ? 'See also:' : 'Try:'}</span> ${pg.map(pageLink).join(' ')}</p>`;
+    note.innerHTML = html;
+    document.title = plainPage() ? title : h1.textContent + ' | Watch This Cam';
+    clear.hidden = !on; clear.textContent = on > 1 ? 'Clear all filters' : S.q ? 'Clear the search' : 'Show all cams';
+
+    // The filters show what is chosen, and how many cams each choice would give. Kinds that would give nothing are left out.
+    const pool = S.q && f ? f.main : A.cams.map((r, i) => i), byLand = new Map(), byKind = {};
+    pool.forEach(i => { const r = A.cams[i]; if (passes(r, S, 'country')) byLand.set(landOf(r), (byLand.get(landOf(r)) || 0) + 1); if (r[3] >= 0 && passes(r, S, 'kind')) { const k = A.cats[r[3]][0]; byKind[k] = (byKind[k] || 0) + 1; } });
+    kinds.querySelectorAll('[data-kind]').forEach(a => {
+      const k = a.dataset.kind, on = k === S.kind;
+      a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      a.hidden = !!k && !on && !byKind[k];
+    });
+    kinds.hidden = !S.kind && Object.keys(byKind).length < 2;
+    const chosen = kinds.querySelector('.on');
+    if (chosen && kinds.scrollWidth > kinds.clientWidth) kinds.scrollLeft = chosen.offsetLeft - (kinds.clientWidth - chosen.offsetWidth) / 2;
+    country.querySelectorAll('option').forEach(o => { if (o.value) { const n = byLand.get(o.value) || 0; o.textContent = o.dataset.name + (n ? ' (' + n.toLocaleString('en') + ')' : ''); o.disabled = !n && o.value !== S.country; } });
+    country.value = S.country; show.value = S.show; sort.value = S.sort; day.setAttribute('aria-checked', String(S.day));
+    [country, show, sort].forEach(snug);
+  }
+  // A closed list is as wide as its longest line. This makes it as wide as the line that is chosen.
+  const pen = document.createElement('canvas').getContext('2d');
+  function snug(e) {
+    e.classList.toggle('on', !!e.value); e.style.width = '';
+    if (!e.value) return;
+    const c = getComputedStyle(e);
+    pen.font = c.fontWeight + ' ' + c.fontSize + ' ' + c.fontFamily;
+    e.style.width = Math.ceil(pen.measureText(e.options[e.selectedIndex].text).width + parseFloat(c.paddingLeft) + parseFloat(c.paddingRight) + 6) + 'px';
+  }
+  if (document.fonts) document.fonts.ready.then(() => [country, show, sort].forEach(snug));
+  // Nothing fits all the filters together. What would be there without one of them?
+  function without() {
+    const names = { kind: S.kind && '“' + KIND[S.kind] + '”', country: S.country && the(), show: S.show && (S.show === 'video' ? '“Live video”' : '“Photos”'), day: S.day && '“Daylight now”', q: S.q && '“' + S.q + '”' };
+    const on = Object.keys(names).filter(k => names[k]);
+    if (on.length < 2) return '';
+    const list = on.map(k => { const s = Object.assign({}, S, { [k]: k === 'day' ? false : '' }), w = work(s); return [k, w.n || (k === 'q' ? 0 : w.items.length)]; }).filter(x => x[1]);
+    return list.length ? '<p class="br-links">' + list.map(([k, n]) => `<button type="button" class="br-link" data-drop="${k}">Without ${F.esc(names[k])} <span>${F.many(n, 'cam')}</span></button>`).join(' ') + '</p>' : '';
+  }
+
+  // ---- Cards ----
+  // The same card as in build.js (bcard), word for word. The cams close to a town also say how far away they are.
+  const PILL = { live: '', photo: ' snap', rest: ' snap rest' };
+  function card(it) {
+    const r = A.cams[it.i], s = F.stateOf(r);
+    return `<a class="card" href="/cam/${r[0]}"><div class="thumb"><span class="pill${PILL[s[0]]}"><span class="dot"></span>${s[1]}</span><img loading="lazy" src="${F.esc(F.picture(r))}" alt=""></div><div class="meta"><b>${F.esc(F.tidy(r[1]))}</b><span>${F.esc(F.placeOf(r) || F.kindOf(r))}</span>${it.km == null ? '' : `<span>${F.distance(it.km)}</span>`}</div></a>`;
+  }
+  // Adds n more cards (and the titles that come before them).
+  function add(n) {
+    let html = '';
+    while (n > 0 && drawn < items.length) { const it = items[drawn++]; if (it.title) html += `<h2 class="br-t">${it.title}</h2>`; else { html += card(it); n--; cards++; } }
+    grid.insertAdjacentHTML('beforeend', html);
+    foot();
+  }
+  function foot() {
+    const rest = total - cards;
+    more.hidden = !rest; count.hidden = !cards || total < PAGE;
+    more.textContent = 'Show ' + Math.min(PAGE, rest) + ' more';
+    count.textContent = rest ? cards.toLocaleString('en') + ' of ' + total.toLocaleString('en') + ' cams' : 'That is all ' + total.toLocaleString('en') + ' of them';
+    if (io) { io.unobserve(end); io.observe(end); }   // look again: the end of the page may still be in sight
+  }
+
+  // Shows the list for the filters in S, n cards long. keep = leave the cards that are already there, and put the rest after them.
+  function draw(n, keep) {
+    const w = work(S);
+    items = w.items; words(w);
+    total = items.filter(it => !it.title).length; drawn = cards = missing = 0; left = BY_ITSELF;
+    if (keep) {
+      const there = new Set(Array.from(grid.querySelectorAll('.card'), a => a.getAttribute('href').replace(/^.*\//, '').replace(/\.html$/, '')));
+      items = items.filter(it => it.title || !there.has(A.cams[it.i][0])); cards = there.size; add(n - cards);
+    } else {
+      grid.textContent = ''; add(n);
+      if (!items.length) good();
+    }
+  }
+  // An empty page is no use to anybody: some cams that are good to watch now.
+  function good() {
+    const list = A.cams.map((r, i) => i).filter(i => !(A.cams[i][10] & 1) && light(A.cams[i]) === true).slice(0, 8);
+    grid.insertAdjacentHTML('beforeend', '<h2 class="br-t">Good to watch now</h2>' + list.map(i => card({ i })).join(''));
+  }
+
+  // ---- Changing the filters ----
+  function change(to, over) {
+    S = Object.assign({}, S, to);
+    keepPlace(); kept = null;
+    history[over ? 'replaceState' : 'pushState']({}, '', address(S));
+    field();
+    if (!A) { day.setAttribute('aria-checked', String(S.day)); if (busy) waiting(); else begin(); return; }   // it is drawn with these filters when the list comes
+    if (Date.now() - now > 18e5) { now = Date.now(); light = F.daylight(now); }   // the page has been open for more than half an hour: the sun has moved
+    draw(PAGE); say.textContent = h1.textContent;
+    const top = h1.getBoundingClientRect().top + window.scrollY - 90;
+    if (window.scrollY > top) window.scrollTo(0, Math.max(0, top));
+  }
+  const field = () => F.fill(document.querySelector('.top input[name="q"]'), S.q);
+  // Remember where we are in the history entry we are leaving.
+  function keepPlace() { try { history.replaceState(Object.assign({}, history.state, { br: { n: cards, y: Math.round(window.scrollY), now } }), ''); } catch (e) { /* too many changes in a row: Safari stops after 100 */ } }
+
+  kinds.addEventListener('click', e => { const a = e.target.closest('[data-kind]'); if (!a || !A || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); if (a.dataset.kind !== S.kind) change({ kind: a.dataset.kind }); });
+  country.addEventListener('change', () => change({ country: country.value }));
+  show.addEventListener('change', () => change({ show: show.value }));
+  sort.addEventListener('change', () => change({ sort: sort.value }));
+  day.addEventListener('click', () => change({ day: !S.day }));
+  clear.addEventListener('click', () => { change({ q: '', kind: '', country: '', show: '', day: false }); h1.focus({ preventScroll: true }); });
+  note.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.drop) change({ [b.dataset.drop]: b.dataset.drop === 'day' ? false : '' }); else begin();   // "Without Norway", or "Try again"
+    h1.focus({ preventScroll: true });
+  });
+  // Enter in the search field of the header: answer here, without loading a page.
+  document.addEventListener('wtc:search', e => { if (!A) return; e.preventDefault(); change({ q: e.detail.q, kind: '', country: '', show: '', day: false, sort: '' }, e.detail.over); h1.focus({ preventScroll: true }); });   // a new question is about all the cams
+  document.addEventListener('wtc:searching', e => { if (e.detail) keepPlace(); });   // the search on phones is a step in the history of its own, so remember our place before it opens
+  more.addEventListener('click', () => {
+    const at = cards; left = BY_ITSELF; add(PAGE);
+    const next = grid.querySelectorAll('.card')[at]; if (next) next.focus({ preventScroll: true });   // the keyboard goes on from the first new card
+  });
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(e => { if (e[e.length - 1].isIntersecting && A && left > 0 && cards < total) { left--; add(PAGE); } }, { rootMargin: '900px' }) : null;
+  // A picture that does not come usually means that the cam is gone, so its card goes too. Not in the answer to a question (somebody may be looking for that very cam),
+  // and not when many pictures stay away: then it is the connection, not the cams.
+  F.pictures(grid, img => { const c = img.closest('.card'); if (c && !S.q && ++missing < 12) c.style.display = 'none'; else img.style.visibility = 'hidden'; });
+
+  // ---- Start, and coming back ----
+  const plainPage = () => !S.q && !S.kind && !S.country && !S.show && !S.day && !S.sort;
+  // While we wait for the list, the 48 cards in the page are not what was asked for, so they are empty boxes. (The small script in the page, which also makes BR_BACK, does this first.)
+  function waiting() { if (!plainPage()) { grid.setAttribute('aria-busy', 'true'); grid.classList.add('br-wait'); } }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  function begin() {
+    field(); waiting(); busy = true;
+    const slow = setTimeout(() => { if (!plainPage()) note.innerHTML = '<p>Getting the list of cams. This takes a little longer on a slow connection.</p>'; }, 1200);
+    // The two small lists make the answer to a question better, but we do not wait long for them.
+    const small = Promise.all(['places', 'towns'].map(x => F.load(x).catch(() => {})));
+    F.load('all').then(all => (S.q ? Promise.race([small, wait(1500)]).then(() => all) : all)).then(all => {
+      clearTimeout(slow); busy = false;
+      A = all; lands = A.cos.map(slug); light = F.daylight(now);
+      const back = kept && kept.n, fresh = plainPage() && !back, dark = fresh && grid.querySelector('.card[data-dark]');
+      // The cards in the page that are in daylight are the first ones of the list, so they stay as they are. The others make room for more daylight,
+      // unless somebody is looking at them already: then they stay too, and the rest of the list comes after them.
+      if (dark && !(window.scrollY > 0 && dark.getBoundingClientRect().top < window.innerHeight)) grid.querySelectorAll('.card[data-dark]').forEach(c => c.remove());
+      draw(back ? Math.max(PAGE, kept.n) : PAGE, fresh);
+      window.BR_BACK();
+      if (back) { history.scrollRestoration = 'manual'; window.scrollTo(0, kept.y); setTimeout(() => { history.scrollRestoration = 'auto'; }, 500); }
+    }, () => {
+      clearTimeout(slow); busy = false;
+      window.BR_BACK(plainPage() ? '' : 'The list of cams did not arrive');
+      note.innerHTML = '<p>' + (plainPage() ? 'The full list of cams did not arrive, so these are only a few of them. ' : 'Here are some good cams instead. ') + '<button type="button" class="br-link">Try again</button></p>';
+      more.hidden = count.hidden = true;
+    });
+  }
+  window.addEventListener('popstate', () => {
+    const s = read(), same = address(s) === address(S), st = history.state && history.state.br;
+    if (same) return;   // only the search on the phone was closed
+    S = s; field();
+    if (!A) { kept = st; if (busy) waiting(); else begin(); return; }
+    draw(st ? Math.max(PAGE, st.n) : PAGE); say.textContent = h1.textContent;
+    if (st) requestAnimationFrame(() => window.scrollTo(0, st.y));
+  });
+  window.addEventListener('hashchange', () => { const s = read(); if (A && s.kind !== S.kind) { S = s; field(); draw(PAGE); } });
+  grid.addEventListener('click', keepPlace); window.addEventListener('pagehide', keepPlace);
+  begin();
+})();
