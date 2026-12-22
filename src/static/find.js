@@ -393,7 +393,7 @@
   }
 
   // Pages that fit: those where every word fits first, then (for a question of several words) the best page for each single word.
-  const WEIGHT = { Country: 0.6, State: 0.5, Place: 0.5, 'Kind of cam': 0.7, Theme: 0.55, 'Right now': 0.9, Page: 0.4, Guide: 0 };
+  const WEIGHT = { Country: 0.6, State: 0.5, Region: 0.5, Place: 0.5, 'Kind of cam': 0.7, Theme: 0.55, 'Right now': 0.9, Page: 0.4, Guide: 0 };
   function pageHits(things, extra, typing) {
     let full = [];
     const part = things.map(() => null);
@@ -504,6 +504,8 @@
   // The same words for a cam everywhere: its picture, its place and what it is.
   const A = () => window.WTC_ALL;
   const picture = r => (r[4] === 0 ? 'https://i.ytimg.com/vi/' + r[5] + '/mqdefault.jpg' : r[5]);
+  // Where windy.com also has the last picture by daylight: day.js shows that one while it is dark there.
+  const byDay = r => (r[8] && String(r[5]).indexOf('/plain/current/') > 0 ? ` data-day="${r[6]},${r[7]}"` : '');
   const placeOf = r => String(A().pls[r[11]] || A().cos[r[2]] || '').replace(/^(.+, .+), USA$/, '$1');   // "Monterey, California", but "Texas, USA"
   const kindOf = r => (r[3] >= 0 ? A().cats[r[3]][1] : '');
   const stateOf = r => (r[10] & 1 ? ['rest', 'RESTING'] : r[4] === 2 ? ['photo', 'PHOTO'] : ['live', 'LIVE']);
@@ -519,7 +521,7 @@
   const icon = d => '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
   const PIN = icon('<path d="M12 21s7-6.2 7-11.6a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/>');
   const ICONS = {
-    Country: PIN, State: PIN, Place: PIN,
+    Country: PIN, State: PIN, Region: PIN, Place: PIN,
     'Kind of cam': icon('<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'),
     Guide: icon('<path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2Zm0 0v13"/>'),
     'Right now': icon('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
@@ -527,7 +529,7 @@
     see: icon('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>'),
   };
   ICONS.Theme = ICONS['Kind of cam'];
-  const TYPE = { State: 'US state', Place: 'Place', Country: 'Country', 'Kind of cam': 'Kind of cam', Theme: 'Theme', Guide: 'Guide', 'Right now': 'Right now', Page: 'Page' };
+  const TYPE = { State: 'US state', Region: 'Region', Place: 'Place', Country: 'Country', 'Kind of cam': 'Kind of cam', Theme: 'Theme', Guide: 'Guide', 'Right now': 'Right now', Page: 'Page' };
   // Good places to start when nothing has been typed yet.
   const START = [['Beaches', '/kind/beach', 'Kind of cam', 'Sun, sea and surf'], ['Northern lights tonight', '/live/northern-lights', 'Right now', 'Where they can be seen'],
     ['Newest cams', '/new', 'Right now', 'Just added'], ['Map', '/map', 'Page', 'Cams on a world map']];
@@ -555,7 +557,7 @@
     const startLine = p => line(p[1], 'fd-page fd-start', `<span class="fd-ic">${ICONS[p[2]]}</span><span class="fd-txt"><b>${p[0]}</b> <i>${p[3]}</i></span>`);
     const camLine = (i, km) => {
       const r = A().cams[i], s = stateOf(r);
-      return line('/cam/' + r[0], 'fd-cam' + (km == null ? '' : ' fd-near'), `<span class="fd-pic"><img src="${esc(picture(r))}" alt="" width="96" height="54"></span><span class="fd-txt"><b>${esc(tidy(r[1]))}</b><i><em class="${s[0]}">${s[1]}</em> ${esc(placeOf(r) || kindOf(r))}${km == null ? '' : ', ' + distance(km)}</i></span>`);
+      return line('/cam/' + r[0], 'fd-cam' + (km == null ? '' : ' fd-near'), `<span class="fd-pic"><img src="${esc(picture(r))}"${byDay(r)} alt="" width="96" height="54"></span><span class="fd-txt"><b>${esc(tidy(r[1]))}</b><i><em class="${s[0]}">${s[1]}</em> ${esc(placeOf(r) || kindOf(r))}${km == null ? '' : ', ' + distance(km)}</i></span>`);
     };
     const title = t => { const e = el('p', 'fd-t'); e.textContent = t; e.setAttribute('role', 'presentation'); return e; };
 
@@ -589,6 +591,7 @@
         } else if (late) { out.push(title('Getting the list of cams. This takes a little longer on a slow connection.')); }
       }
       list.replaceChildren(...out);
+      if (window.WTCDay) window.WTCDay(list);
       list.querySelectorAll('.fd-row').forEach((a, i) => { a.id = id + '-' + i; });
       point(-1);
       list.scrollTop = 0;
@@ -771,7 +774,7 @@
 
   // The small tools the browse, favourites and widget pages share with the search.
   const fill = (input, q) => { if (input) attach(input).fill(q); };   // puts words in a field without opening its list
-  Object.assign(W, { load, loadAll, open: q => openSearch(null, q), attach, fill, esc, tidy, many, picture, placeOf, kindOf, stateOf, typeOf: p => TYPE[p[3]] || '', distance, pictures, nothingHere, closeTo, isClose, browse });
+  Object.assign(W, { load, loadAll, open: q => openSearch(null, q), attach, fill, esc, tidy, many, picture, byDay, placeOf, kindOf, stateOf, typeOf: p => TYPE[p[3]] || '', distance, pictures, nothingHere, closeTo, isClose, browse });
 
   // ---- The header: search, menu, heart ----
   function start() {

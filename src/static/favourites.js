@@ -12,7 +12,7 @@
   const nothing = () => { $('fv-none').hidden = false; $('fv-more').hidden = say.hidden = wall.hidden = true; grid.textContent = ''; };
   function card(r) {
     const s = F.stateOf(r), name = F.esc(F.tidy(r[1]));
-    return `<div class="fv"><a class="card" href="/cam/${r[0]}"><div class="thumb"><span class="pill${{ live: '', photo: ' snap', rest: ' snap rest' }[s[0]]}"><span class="dot"></span>${s[1]}</span><img loading="lazy" src="${F.esc(F.picture(r))}" alt=""></div><div class="meta"><b>${name}</b><span>${F.esc(F.placeOf(r) || F.kindOf(r))}</span>${s[0] === 'rest' ? '<span class="fv-rest">This cam has stopped for now.</span>' : ''}</div></a><button type="button" class="fv-heart" data-id="${r[0]}" aria-pressed="true" aria-label="Saved: ${name}">${HEART}</button></div>`;
+    return `<div class="fv"><a class="card" href="/cam/${r[0]}"><div class="thumb"><span class="pill${{ live: '', photo: ' snap', rest: ' snap rest' }[s[0]]}"><span class="dot"></span>${s[1]}</span><img loading="lazy" src="${F.esc(F.picture(r))}"${F.byDay(r)} alt=""></div><div class="meta"><b>${name}</b><span>${F.esc(F.placeOf(r) || F.kindOf(r))}</span>${s[0] === 'rest' ? '<span class="fv-rest">This cam has stopped for now.</span>' : ''}</div></a><button type="button" class="fv-heart" data-id="${r[0]}" aria-pressed="true" aria-label="Saved: ${name}">${HEART}</button></div>`;
   }
   // The line under the heading, and the way to see them all together.
   function words() {
@@ -36,7 +36,7 @@
       try { if (gone.length) localStorage.setItem('wtc_gone', JSON.stringify(gone)); else localStorage.removeItem('wtc_gone'); } catch (e) { /* no storage */ }
       window.dispatchEvent(new Event('storage'));
       if (!list.length) return nothing();
-      grid.innerHTML = list.map(card).join(''); $('fv-more').hidden = false; words();
+      grid.innerHTML = list.map(card).join(''); if (window.WTCDay) window.WTCDay(grid); $('fv-more').hidden = false; words();
     }, () => {
       grid.textContent = '';
       say.innerHTML = (saved.length === 1 ? 'Your saved cam is' : 'Your ' + saved.length + ' saved cams are') + ' safe on this device, but the list of cams did not arrive. <button type="button" class="br-link">Try again</button>';

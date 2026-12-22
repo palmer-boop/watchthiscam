@@ -160,13 +160,14 @@
   const PILL = { live: '', photo: ' snap', rest: ' snap rest' };
   function card(it) {
     const r = A.cams[it.i], s = F.stateOf(r);
-    return `<a class="card" href="/cam/${r[0]}"><div class="thumb"><span class="pill${PILL[s[0]]}"><span class="dot"></span>${s[1]}</span><img loading="lazy" src="${F.esc(F.picture(r))}" alt=""></div><div class="meta"><b>${F.esc(F.tidy(r[1]))}</b><span>${F.esc(F.placeOf(r) || F.kindOf(r))}</span>${it.km == null ? '' : `<span>${F.distance(it.km)}</span>`}</div></a>`;
+    return `<a class="card" href="/cam/${r[0]}"><div class="thumb"><span class="pill${PILL[s[0]]}"><span class="dot"></span>${s[1]}</span><img loading="lazy" src="${F.esc(F.picture(r))}"${F.byDay(r)} alt=""></div><div class="meta"><b>${F.esc(F.tidy(r[1]))}</b><span>${F.esc(F.placeOf(r) || F.kindOf(r))}</span>${it.km == null ? '' : `<span>${F.distance(it.km)}</span>`}</div></a>`;
   }
   // Adds n more cards (and the titles that come before them).
   function add(n) {
     let html = '';
     while (n > 0 && drawn < items.length) { const it = items[drawn++]; if (it.title) html += `<h2 class="br-t">${F.esc(it.title)}</h2>`; else { html += card(it); n--; cards++; } }
     grid.insertAdjacentHTML('beforeend', html);
+    if (window.WTCDay) window.WTCDay(grid);
     foot();
   }
   function foot() {
