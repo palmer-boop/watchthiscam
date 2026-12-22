@@ -85,6 +85,12 @@ div.card > a { display: block; color: inherit; text-decoration: none; }
 .mini em { font-size: 16px; }
 .faq summary, .faq p { font-size: 18px; line-height: 1.6; }
 .angles, .kbd-hint { font-size: 16px; }
+p.kbd-hint { margin: 10px 0 0; }
+.camrow { margin: 34px 0 0; }
+.camrow h2 { font-size: 22px; letter-spacing: -.01em; margin: 0 0 12px; }
+.camrow .grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.camrow .card .meta b { font-size: 16px; }
+.cam .faq { margin-top: 34px; }
 /* foto-webcam.eu's own player: their page asks for the picture's height plus room for its time bar */
 .player.fw { aspect-ratio: auto; height: 0; padding-top: calc(56.25% + 95px); background: #fff; }
 .player.fw iframe { background: #fff; }
@@ -99,6 +105,24 @@ div.card > a { display: block; color: inherit; text-decoration: none; }
 .player:fullscreen .film { z-index: 3; }
 
 @media (max-width: 720px) {
+  /* a cam page on a phone: the picture first, then its name, then the buttons */
+  .cam { padding-top: 12px; }
+  .cam > div:first-child { display: flex; flex-direction: column; min-width: 0; }
+  .cam > div:first-child > * { order: 9; }
+  .cam > div:first-child > #surfbar { order: 0; }
+  .cam > div:first-child > .player { order: 1; }
+  .cam > div:first-child > h1 { order: 2; margin: 14px 0 4px; font-size: 26px; }
+  .cam > div:first-child > .where { order: 3; }
+  .cam > div:first-child > .controls-top { order: 4; margin: 4px 0 10px; }
+  .cam > div:first-child > .cam-actions { order: 5; }
+  .cam > div:first-child > .embedbox { order: 6; }
+  .cam > div:first-child > .angles { order: 7; }
+  .cam > div:first-child > .about { order: 8; margin: 16px 0 0; }
+  .controls-top .btn { flex: 1 1 40%; min-height: 48px; }
+  .controls-top .iconbtn { flex: 1 1 40%; justify-content: center; }
+  .cam-actions .iconbtn { flex: 1 1 auto; justify-content: center; white-space: nowrap; }
+  p.kbd-hint { display: none; }
+  .camrow .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .hero h1 { font-size: 34px; margin: 0; }
   .hero p, .cam .about { font-size: 18px; }
   .roomy { display: none; }

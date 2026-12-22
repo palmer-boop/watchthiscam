@@ -630,10 +630,11 @@ fs.writeFileSync(path.join(DIST, 'wall.js'), 'window.WALL=' + JSON.stringify(cam
 const livePill = c => RESTING[c.id] ? `<span class="pill snap">RESTING</span>` : c.type === 'image' && !c.isMjpeg
   ? `<span class="pill snap"><span class="dot"></span>PHOTO</span>`
   : `<span class="pill"><span class="dot"></span>LIVE</span>`;
-const card = c => isFW(c) ? `<div class="card"><a class="thumb" href="${esc(c.source)}" target="_blank" rel="noopener" title="Opens this camera on foto-webcam.eu">${livePill(c)}<span class="pill out">foto-webcam.eu ↗</span><img loading="lazy" ${HIDECARD} src="${esc(realThumb(c))}" alt="${esc(c.name)}"></a>
-<a class="meta" href="/cam/${c.id}.html"><b>${flag(c.country) ? flag(c.country) + ' ' : ''}${esc(c.name)}</b><span>${esc([c.countryLabel, c.catLabel].filter(Boolean).join(' · '))}</span></a></div>` : `<a class="card" href="/cam/${c.id}.html">
+const cardWith = (c, sub) => isFW(c) ? `<div class="card"><a class="thumb" href="${esc(c.source)}" target="_blank" rel="noopener" title="Opens this camera on foto-webcam.eu">${livePill(c)}<span class="pill out">foto-webcam.eu ↗</span><img loading="lazy" ${HIDECARD} src="${esc(realThumb(c))}" alt="${esc(c.name)}"></a>
+<a class="meta" href="/cam/${c.id}.html"><b>${flag(c.country) ? flag(c.country) + ' ' : ''}${esc(c.name)}</b><span>${esc(sub)}</span></a></div>` : `<a class="card" href="/cam/${c.id}.html">
 <div class="thumb">${livePill(c)}<img loading="lazy" ${HIDECARD} src="${thumb(c)}" alt="${esc(c.name)}"></div>
-<div class="meta"><b>${flag(c.country) ? flag(c.country) + ' ' : ''}${esc(c.name)}</b><span>${esc([c.countryLabel, c.catLabel].filter(Boolean).join(' · '))}</span></div></a>`;
+<div class="meta"><b>${flag(c.country) ? flag(c.country) + ' ' : ''}${esc(c.name)}</b><span>${esc(sub)}</span></div></a>`;
+const card = c => cardWith(c, [c.countryLabel, c.catLabel].filter(Boolean).join(' · '));
 
 // ---- Homepage ----
 // A varied featured reel for the rotating hero: one strong cam per category, spread around the world.
@@ -966,18 +967,22 @@ function nearbyOf(c, exclude) {
   if (c.loc === 'exact') {
     const out = [];
     for (const o of exactCams) { if (o === c || exclude.has(o)) continue; const d = kmBetween(c.lat, c.lon, o.lat, o.lon); if (d <= 150) out.push({ c: o, km: d }); }
-    return out.sort((a, b) => a.km - b.km).slice(0, 5);
+    return out.sort((a, b) => a.km - b.km).slice(0, 6);
   }
   if (c.byName && !(c.city && (cityCams[c.city.slug] || []).length > 2)) return cams.filter(o => o !== c && (o.loc === 'exact' || o.loc === 'city') && awake(o) && !exclude.has(o) && Math.abs(o.lat - c.lat) < 0.5).map(o => ({ c: o, d: kmBetween(c.lat, c.lon, o.lat, o.lon) })).filter(x => x.d <= 50).sort((a, b) => a.d - b.d).slice(0, 5).map(x => ({ c: x.c }));
-  if (c.city && cityCams[c.city.slug]) return cityCams[c.city.slug].filter(o => o !== c && awake(o) && !exclude.has(o)).sort((a, b) => (isPhoto(a) ? 1 : 0) - (isPhoto(b) ? 1 : 0)).slice(0, 5).map(o => ({ c: o }));
+  if (c.city && cityCams[c.city.slug]) return cityCams[c.city.slug].filter(o => o !== c && awake(o) && !exclude.has(o)).sort((a, b) => RANK[a.id] - RANK[b.id]).slice(0, 6).map(o => ({ c: o }));
   return [];
 }
-// "More like this": same kind, same country first, rotated per cam so every cam gets linked to (not just the first four).
+// "More like this": same kind, the same country and the same theme first, only good-looking ones, rotated per cam so the links spread.
 const byCat = {}; cams.forEach(c => (byCat[c.category] = byCat[c.category] || []).push(c));
 const rot = (a, k) => a.length ? a.slice(k % a.length).concat(a.slice(0, k % a.length)) : a;
 function relatedOf(c, exclude) {
-  const pool = byCat[c.category].filter(r => r !== c && awake(r) && !exclude.has(r)), h = hash(c.id);
-  return rot(pool.filter(r => r.country === c.country), h).slice(0, 2).concat(rot(pool.filter(r => r.country !== c.country), h)).slice(0, 4);
+  const all = byCat[c.category].filter(r => r !== c && awake(r) && !exclude.has(r)), h = hash(c.id);
+  const nice = all.filter(r => realFrame(r) && (LOOKS[r.id] || 3) >= 3 && (isFW(c) || !isFW(r))), pool = nice.length >= 12 ? nice : all;
+  const mine = new Set(c.themes.map(t => t.slug)), same = pool.filter(r => r.themes.some(t => mine.has(t.slug)));
+  const out = [], add = (list, n) => { for (const r of rot(list, h)) { if (out.length >= n) return; if (!out.includes(r)) out.push(r); } };
+  add(same.filter(r => r.country === c.country), 2); add(pool.filter(r => r.country === c.country), 3); add(same, 5); add(pool, 6);
+  return out;
 }
 const kmLabel = km => km < 1 ? 'under 1 km' : km < 10 ? km.toFixed(1) + ' km' : Math.round(km) + ' km';
 const inlineJson = o => JSON.stringify(o).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
@@ -1035,7 +1040,6 @@ cams.forEach((c, i) => {
 <button data-ms="5000">5s</button><button data-ms="10000">10s</button><button data-ms="20000">20s</button><button data-ms="30000">30s</button><button data-ms="60000">60s</button></span>
 <button class="iconbtn sm" id="skipnight" title="Skip cams where it's the middle of the night">☀ skip night</button>
 <button class="iconbtn sm" id="vidonly" title="Shuffle only to live video cams (skip photo cams)">📹 Video only</button>
-<span class="kbd-hint">Tip: <kbd>Space</kbd> shuffle · <kbd>←</kbd> <kbd>→</kbd> flick · <kbd>Esc</kbd> stop</span>
 </div>
 <div class="player${isFW(c) ? ' fw' : c.strip ? ' wide' : ''}" id="player">
 ${ONYT(c) ? `<style>.ytonly { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-decoration: none; color: #fff; } .ytonly img { filter: brightness(.55); } .ytonly .ytgo { position: relative; background: #e62117; color: #fff; font-weight: 700; font-size: 20px; padding: 14px 26px; border-radius: 999px; box-shadow: 0 4px 18px rgba(0, 0, 0, .4); } .ytonly:hover .ytgo, .ytonly:focus .ytgo { background: #c4170f; } .ytonly .ytwhy { position: relative; font-size: 16px; text-shadow: 0 1px 4px rgba(0, 0, 0, .8); padding: 0 16px; text-align: center; }</style><a class="ytonly" href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg" alt="${esc(c.name)}" onerror="this.style.visibility='hidden'"><span class="ytgo">▶ Watch it live on YouTube</span><span class="ytwhy">${esc(c.channel || 'Its owner')} only lets this stream play on YouTube</span></a>` : RESTING[c.id] ? playerInner(c).replace('<span class="pill"><span class="dot"></span>LIVE</span>', '<span class="pill snap">RESTING</span>') : playerInner(c)}
@@ -1049,6 +1053,7 @@ ${c.replayUrl && awake(c) ? `<button class="iconbtn" id="replay" data-src="${esc
 ${noEmbed(c) ? '' : `<button class="iconbtn" id="embedbtn" aria-expanded="false" aria-controls="embedbox">&lt;/&gt; Embed</button>`}
 <button class="iconbtn" id="report" title="Tell us this camera is offline or broken">⚑ Not working?</button>
 </div>
+<p class="kbd-hint">On a keyboard: <kbd>Space</kbd> for a random cam, <kbd>←</kbd> <kbd>→</kbd> to flick through, <kbd>Esc</kbd> to stop.</p>
 ${angles.length ? `<p class="angles"><span>${c.loc === 'exact' ? 'Other cameras right here' : 'More from this spot'}</span>${angles.map(a => `<a href="/cam/${a.id}.html">${esc(a.name)}</a>`).join('')}</p>` : ''}
 ${noEmbed(c) ? '' : `<div class="embedbox" id="embedbox" hidden>
 <h2>Put this cam on your site</h2>
@@ -1068,6 +1073,8 @@ ${hasNow ? `<div class="nowstrip" id="now">
 <p class="nowcredit">Weather from <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>. Sun times are worked out for ${c.loc === 'exact' ? 'the camera’s position' : esc(townOf(c))}.</p>` : ''}
 ${RESTING[c.id] ? `<p class="resting"><b>${OWN_PAGE[c.id] ? `This one plays on YouTube, not here.` : ONYT(c) ? `This one only plays on YouTube now.` : `This cam is having a rest.`}</b> ${ONYT(c) ? `Its owner has turned off showing it on other websites. <a href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener">Watch it on YouTube</a>${OWN_PAGE[c.id] ? ` or see <a href="${OWN_PAGE[c.id]}" target="_blank" rel="noopener">${esc(c.channel)}’s own webcam page</a>` : ''}.` : RESTING[c.id].last ? `Its last new picture was on ${new Date(RESTING[c.id].last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'It was not sending anything when we last checked.'} We keep its page in case it comes back. <a href="/random.html">Try another cam</a></p>` : ''}
 ${tideBox(c)}
+${near.length ? `<section class="camrow"><h2>${c.loc === 'exact' || !c.city ? 'Nearby cams' : 'More in ' + esc(c.city.name)}</h2><div class="grid">${near.map(x => cardWith(x.c, x.km != null ? kmLabel(x.km) + ' away' : x.c.catLabel)).join('')}</div></section>` : ''}
+${related.length ? `<section class="camrow"><h2>More like this</h2><div class="grid">${related.map(r => cardWith(r, r.countryLabel)).join('')}</div></section>` : ''}
 <section class="faq"><h2>Questions about this cam</h2>
 ${faq.map(x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('\n')}
 </section>
@@ -1096,9 +1103,7 @@ ${(() => { const t = tideFor(c); return t ? `<dt>Tides</dt><dd><a href="https://
 ${licenceLine(c)}
 </div>
 ${c.mla != null ? `<div class="box"><h3>Where in the world</h3><div id="minimap"></div>${c.loc === 'exact' ? '' : `<p class="credit" style="margin:8px 0 0">Roughly: the pin is placed in its ${c.loc === 'city' ? 'city' : 'country'}, not on the camera.</p>`}</div>` : ''}
-${near.length ? `<div class="box"><h3>${c.loc === 'exact' || !c.city ? 'Nearby cams' : 'More in ' + esc(c.city.name)}</h3>${near.map(x => `<a class="mini" href="/cam/${x.c.id}.html"><img loading="lazy" ${HIDEMINI} src="${thumb(x.c)}" alt=""><span>${esc(x.c.name)}${x.km != null ? `<em>${kmLabel(x.km)} away</em>` : ''}</span></a>`).join('')}</div>` : ''}
 ${trip ? `<div class="box tripbox"><h3>Plan a trip</h3>${trip}</div>` : ''}
-${related.length ? `<div class="box"><h3>More like this</h3>${related.map(r => `<a class="mini" href="/cam/${r.id}.html"><img loading="lazy" ${HIDEMINI} src="${thumb(r)}" alt=""><span>${esc(r.name)}</span></a>`).join('')}</div>` : ''}
 </aside>
 </div>
 </main>
@@ -1607,7 +1612,7 @@ ${liveNav('earthquakes')}
 // Newest cams: by the day each first appeared on the site (research/added.json, kept by merge.js).
 const ADDED = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'added.json'))); } catch (e) { return {}; } })();
 const ADDED_START = '2026-10-26';
-const newest = cams.filter(c => ADDED[c.id] && ADDED[c.id] > ADDED_START).sort((a, b) => ADDED[b.id].localeCompare(ADDED[a.id]) || (isPhoto(a) ? 1 : 0) - (isPhoto(b) ? 1 : 0));
+const newest = cams.filter(c => ADDED[c.id] && ADDED[c.id] > ADDED_START).sort((a, b) => ADDED[b.id].localeCompare(ADDED[a.id]) || RANK[a.id] - RANK[b.id]);
 {
   const byDay = {}; newest.slice(0, 240).forEach(c => (byDay[ADDED[c.id]] = byDay[ADDED[c.id]] || []).push(c));
   const fmtDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

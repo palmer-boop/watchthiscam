@@ -194,7 +194,7 @@ const seen = v.map(c => {
   if (o.country === 'XX' && stateOf(c)) o.country = 'US';
   if (o.country === 'US') o.state = stateOf(c);
   const fix = OVERRIDES[c.videoId];
-  if (fix) { for (const k of ['country', 'state', 'category']) if (fix[k]) o[k] = fix[k]; if (fix.name && !PREV_NAME[c.videoId]) o.name = fix.name; }
+  if (fix) { for (const k of ['country', 'state', 'category', 'area']) if (fix[k]) o[k] = fix[k]; if (fix.name && !PREV_NAME[c.videoId]) o.name = fix.name; }
   return o;
 });
 
@@ -245,7 +245,7 @@ const taken = new Set([...Object.values(prevId), ...ALLPREV.map(c => c.id)]);
 const out = picked.map(c => {
   let s = prevId[c.videoId];
   if (!s) { const base = slug(c); s = base; for (let n = 2; taken.has(s); n++) s = base + '-' + n; taken.add(s); }
-  return { id: s, name: c.name, country: c.country, ...(c.state ? { state: c.state } : {}), category: c.category, type: 'youtube',
+  return { id: s, name: c.name, country: c.country, ...(c.state ? { state: c.state } : {}), ...(c.area ? { area: c.area } : {}), category: c.category, type: 'youtube',
     videoId: c.videoId, channel: c.channel, watching: c.watching,
     source: `https://www.youtube.com/watch?v=${c.videoId}` };
 });

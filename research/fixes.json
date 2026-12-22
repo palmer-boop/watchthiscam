@@ -29,7 +29,7 @@
  "chiesetta-degli-alpini-croce-di-menaggio": {"category":"nature"},
  "trecastagni": {"category":"volcano"},
  "mariahilf-innsbruck-markthalle": {"category":"city"},
- "webcam-nl-2": {"category":"landmark"},
+ "webcam-nl-2": {"category":"landmark","area":"Zaandam"},
  "farallon-islands": {"category":"nature"},
  "kaprun-kitzsteinhorn-gipfel": {"category":"mountain"},
  "elves-village-levi-lapland": {"category":"landmark"},
@@ -41,7 +41,7 @@
  "porini-rhino-camp": {"category":"wildlife"},
  "earthtv-white-house": {"category":"landmark"},
  "rogoznica-croatia-panorama-view": {"category":"city"},
- "palheiro-golf-funchal-madeira-portal-net": {"category":"beach"},
+ "palheiro-golf-funchal-madeira-portal-net": {"category":"nature"},
  "flyforfun-gaisberg-startplatz-nord": {"category":"mountain"},
  "cape-south-wapusk-national-park": {"category":"wildlife"},
  "the-lower-keys": {"category":"wildlife"},
@@ -401,5 +401,10 @@
  "mawson-station": {"country":"AQ"},
  "casey-station": {"country":"AQ"},
  "davis-station": {"country":"AQ"},
- "table-rock-lake": {"state":"Missouri"}
+ "table-rock-lake": {"state":"Missouri"},
+ "boone-and-crockett-club-s-theodore-roose": {"category":"nature","state":"Montana"},
+ "beppu-bay-camera-limited-express-yufuin-": {"category":"transport"},
+ "la-linea-de-la-concepcion-west-small-boa": {"country":"GI"},
+ "shevron-place-channel2": {"area":"Awaji"},
+ "webcam-nl": {"area":"Amsterdam"}
 }

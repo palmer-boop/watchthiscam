@@ -8915,7 +8915,8 @@
   "videoId": "43qH0tDA6lM",
   "channel": "WebCam NL",
   "watching": "3 watching",
-  "source": "https://www.youtube.com/watch?v=43qH0tDA6lM"
+  "source": "https://www.youtube.com/watch?v=43qH0tDA6lM",
+  "area": "Amsterdam"
  },
  {
   "id": "webcam-nl-2",
@@ -8926,7 +8927,8 @@
   "videoId": "o9MIV7sep5k",
   "channel": "WebCam NL",
   "watching": "4 watching",
-  "source": "https://www.youtube.com/watch?v=o9MIV7sep5k"
+  "source": "https://www.youtube.com/watch?v=o9MIV7sep5k",
+  "area": "Zaandam"
  },
  {
   "id": "brodarica-croatia-panorama-view",
@@ -9025,7 +9027,7 @@
   "name": "Boone and Crockett Club's Theodore Roosevelt Memorial Ranch",
   "country": "US",
   "state": "Montana",
-  "category": "space",
+  "category": "nature",
   "type": "youtube",
   "videoId": "EVs4CG-eSto",
   "channel": "Boone and Crockett Club",
@@ -9234,7 +9236,7 @@
   "id": "palheiro-golf-funchal-madeira-portal-net",
   "name": "@ Palheiro Golf - Funchal - Madeira / Portal Netmadeira",
   "country": "PT",
-  "category": "beach",
+  "category": "nature",
   "type": "youtube",
   "videoId": "zKBfq980gTc",
   "channel": "Portal Netmadeira",
@@ -14083,7 +14085,7 @@
   "id": "beppu-bay-camera-limited-express-yufuin-",
   "name": "Beppu Bay Camera Limited Express \"Yufuin no Mori",
   "country": "JP",
-  "category": "beach",
+  "category": "transport",
   "type": "youtube",
   "videoId": "Em22Cuoe8Pk",
   "channel": "tyann sywei",
@@ -17087,7 +17089,8 @@
   "videoId": "lJ_pJCUeRyA",
   "channel": "SHEVRON PLACE",
   "watching": "1 watching",
-  "source": "https://www.youtube.com/watch?v=lJ_pJCUeRyA"
+  "source": "https://www.youtube.com/watch?v=lJ_pJCUeRyA",
+  "area": "Awaji"
  },
  {
   "id": "lake-bemidji",
@@ -29716,22 +29719,6 @@
   "countryName": "Latvia"
  },
  {
-  "id": "talgar-ugusha-children-s-center-ugusha-k",
-  "name": "Talgar: «Ugusha» Children's Center - Ugusha Kids Club",
-  "country": "KZ",
-  "category": "nature",
-  "type": "image",
-  "imageUrl": "https://imgproxy.windy.com/_/preview/plain/current/1710170370/original.jpg",
-  "isMjpeg": false,
-  "refreshSeconds": 600,
-  "channel": "windy.com",
-  "source": "https://windy.com/webcams/1710170370",
-  "terms": "Webcam via windy.com; links to the Windy webcam page.",
-  "lat": 43.23111,
-  "lon": 77.13524,
-  "countryName": "Kazakhstan"
- },
- {
   "id": "ala-archa-1-south-east-ala-ar-a-ala-too",
   "name": "Ala-Archa 1 · South-east: Ala Arča - Ala-Too",
   "country": "KG",
@@ -30230,7 +30217,7 @@
  {
   "id": "la-linea-de-la-concepcion-west-small-boa",
   "name": "La Linea de la Concepcion · West: Small Boat Harbour - Mid-H",
-  "country": "ES",
+  "country": "GI",
   "category": "harbour",
   "type": "image",
   "imageUrl": "https://imgproxy.windy.com/_/preview/plain/current/1669539934/original.jpg",
@@ -30240,8 +30227,7 @@
   "source": "https://windy.com/webcams/1669539934",
   "terms": "Webcam via windy.com; links to the Windy webcam page.",
   "lat": 36.13957,
-  "lon": -5.3572,
-  "countryName": "Spain"
+  "lon": -5.3572
  },
  {
   "id": "amsterdam-east-port-of-amsterdam-office-",
