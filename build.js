@@ -1301,6 +1301,8 @@ cams.forEach((c, i) => {
 <button class="iconbtn sm" id="skipnight" title="Skip cams where it's the middle of the night">☀ skip night</button>
 <button class="iconbtn sm" id="vidonly" title="Shuffle only to live video cams (skip photo cams)">📹 Video only</button>
 </div>
+<h1>${esc(seoName(c))}</h1>
+<p class="where">${[cityLink, regionLink, stateLink, countryLink, c.catLabel ? `<a href="/kind/${c.category}.html">${esc(c.catLabel)}</a>` : ''].filter(Boolean).join(' · ')}${hasNow ? '' : '<span id="localtime" class="localtime"></span>'}</p>
 <div class="player${isFW(c) ? ' fw' : c.strip ? ' wide' : ''}" id="player">
 ${ONYT(c) ? `<style>.ytonly { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-decoration: none; color: #fff; } .ytonly img { filter: brightness(.55); } .ytonly .ytgo { position: relative; background: #e62117; color: #fff; font-weight: 700; font-size: 20px; padding: 14px 26px; border-radius: 999px; box-shadow: 0 4px 18px rgba(0, 0, 0, .4); } .ytonly:hover .ytgo, .ytonly:focus .ytgo { background: #c4170f; } .ytonly .ytwhy { position: relative; font-size: 16px; text-shadow: 0 1px 4px rgba(0, 0, 0, .8); padding: 0 16px; text-align: center; }</style><a class="ytonly" href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg" alt="${esc(c.name)}" onerror="this.style.visibility='hidden'"><span class="ytgo">▶ Watch it live on YouTube</span><span class="ytwhy">${esc(c.channel || 'Its owner')} only lets this stream play on YouTube</span></a>` : OWNSITE(c) ? `<a class="ownsite" href="${OWNSITE(c)}" target="_blank" rel="noopener"><img src="/mountain.svg" alt=""><span class="goto">See it on its owner’s website ↗</span><span class="why">${esc(c.channel)} shows this camera only there</span></a>` : RESTING[c.id] ? playerInner(c).replace('<span class="pill"><span class="dot"></span>LIVE</span>', '<span class="pill snap">RESTING</span>') : playerInner(c)}
 </div>
@@ -1313,17 +1315,14 @@ ${c.replayUrl && awake(c) ? `<button class="iconbtn" id="replay" data-src="${esc
 ${noEmbed(c) ? '' : `<button class="iconbtn" id="embedbtn" aria-expanded="false" aria-controls="embedbox">&lt;/&gt; Embed</button>`}
 <button class="iconbtn" id="report" title="Tell us this camera is offline or broken">⚑ Not working?</button>
 </div>
-${c.strip || pano(c) ? '<p class="turnhint">This is a wide view. Drag the picture to look around.</p>\n' : ''}<p class="kbd-hint">On a keyboard: <kbd>Space</kbd> for a random cam, <kbd>←</kbd> <kbd>→</kbd> to flick through, <kbd>Esc</kbd> to stop.</p>
-${angles.length ? `<p class="angles"><span>${c.loc === 'exact' ? 'Other cameras right here' : 'More from this spot'}</span>${angles.map(a => `<a href="/cam/${a.id}.html">${esc(a.name)}</a>`).join('')}</p>` : ''}
-${noEmbed(c) ? '' : `<div class="embedbox" id="embedbox" hidden>
+${c.strip || pano(c) ? '<p class="turnhint">This is a wide view. Drag the picture to look around.</p>\n' : ''}${noEmbed(c) ? '' : `<div class="embedbox" id="embedbox" hidden>
 <h2>Put this cam on your site</h2>
 <p>Copy this code into any web page. It is free to use and it stays live.</p>
 <textarea id="embedcode" readonly rows="4" spellcheck="false">${esc(embedCode(c))}</textarea>
 <button class="iconbtn" id="copyembed">Copy code</button>
 </div>`}
-<h1>${esc(seoName(c))}</h1>
-<p class="where">${[cityLink, regionLink, stateLink, countryLink, c.catLabel ? `<a href="/kind/${c.category}.html">${esc(c.catLabel)}</a>` : ''].filter(Boolean).join(' · ')}${hasNow ? '' : '<span id="localtime" class="localtime"></span>'}</p>
 <p class="about">${esc(c.blurb)}</p>${NOTES[c.id] ? `\n<p class="about placenote">${esc(NOTES[c.id])}</p>` : ''}${dayAt(c) ? `\n<figure class="byday"${dayAt(c)} hidden><img data-src="${esc(dayPic(c))}" alt="${esc(c.name)} by daylight" width="400" height="224"><figcaption>It is dark there now. ${ownDay(c) ? `This is what it looks like by day: a picture from ${new Date(ownDay(c)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'This is the last picture this camera took by daylight.'}</figcaption></figure>` : ''}
+${angles.length ? `<p class="angles"><span>${c.loc === 'exact' ? 'Other cameras right here' : 'More from this spot'}</span>${angles.map(a => `<a href="/cam/${a.id}.html">${esc(a.name)}</a>`).join('')}</p>` : ''}
 ${hasNow ? `<div class="nowstrip" id="now">
 <div><span>Local time</span><b id="nowtime">&nbsp;</b></div>
 <div><span>Weather ${c.loc === 'exact' ? 'at the camera' : (/^near /.test(townOf(c)) ? '' : 'in ') + esc(townOf(c))}</span><b id="nowwx">&nbsp;</b><i id="nowwx2"></i></div>
@@ -1333,6 +1332,7 @@ ${hasNow ? `<div class="nowstrip" id="now">
 <p class="nowcredit">Weather from <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>. Sun times are worked out for ${c.loc === 'exact' ? 'the camera’s position' : esc(townOf(c))}.</p>` : ''}
 ${RESTING[c.id] ? `<p class="resting"><b>${OWNSITE(c) ? `This one is on its owner’s website, not here.` : OWN_PAGE[c.id] ? `This one plays on YouTube, not here.` : ONYT(c) ? `This one only plays on YouTube now.` : `This cam is having a rest.`}</b> ${OWNSITE(c) ? `${esc(c.channel)} does not want its pictures shown on other sites, so we only give you the way there: <a href="${OWNSITE(c)}" target="_blank" rel="noopener">open the camera page</a>.` : ONYT(c) ? `Its owner has turned off showing it on other websites. <a href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener">Watch it on YouTube</a>${OWN_PAGE[c.id] ? ` or see <a href="${OWN_PAGE[c.id]}" target="_blank" rel="noopener">${esc(c.channel)}’s own webcam page</a>` : ''}.` : RESTING[c.id].note ? esc(RESTING[c.id].note) : RESTING[c.id].last ? `Its last new picture was on ${new Date(RESTING[c.id].last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'It was not sending anything when we last checked.'}${OWNSITE(c) || RESTING[c.id].note ? '' : ' We keep its page in case it comes back.'} <a href="/random.html">Try another cam</a></p>` : ''}
 ${tideBox(c)}
+<p class="kbd-hint">On a keyboard: <kbd>Space</kbd> for a random cam, <kbd>←</kbd> <kbd>→</kbd> to flick through, <kbd>Esc</kbd> to stop.</p>
 ${near.length ? `<section class="camrow"><h2>${c.loc === 'exact' || !c.city ? 'Nearby cams' : 'More in ' + esc(c.city.name)}</h2><div class="grid">${near.map(x => cardWith(x.c, x.km != null ? kmLabel(x.km, c.country) + ' away' : x.c.catLabel)).join('')}</div></section>` : ''}
 ${related.length ? `<section class="camrow"><h2>More like this</h2><div class="grid">${related.map(r => cardWith(r, r.countryLabel)).join('')}</div></section>` : ''}
 <section class="faq"><h2>Questions about this cam</h2>
