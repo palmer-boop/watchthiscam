@@ -141,11 +141,13 @@ p.kbd-hint { margin: 18px 0 0; }
   .cam > div:first-child > .where { order: 3; }
   .cam > div:first-child > .inlist { order: 4; max-width: 100%; margin: -8px 0 4px; white-space: normal; }
   .inlist a { display: inline-block; padding: 9px 0; }
+  /* what there is to see, the four big buttons, the time and the weather there, and then the small buttons */
+  .cam > div:first-child > .about, .cam > div:first-child > .resting { order: 4; margin: 0 0 12px; }
   .cam > div:first-child > .controls-top { order: 5; margin: 4px 0 10px; }
-  .cam > div:first-child > .cam-actions, .cam > div:first-child > .turnhint { order: 6; }
-  .cam > div:first-child > .embedbox { order: 7; }
-  .cam > div:first-child > .angles { order: 8; }
-  .cam > div:first-child > .about { order: 9; margin: 16px 0 0; }
+  .cam > div:first-child > .byday, .cam > div:first-child > .nowstrip, .cam > div:first-child > .nowcredit { order: 6; }
+  .cam > div:first-child > .cam-actions, .cam > div:first-child > .turnhint { order: 7; }
+  .cam > div:first-child > .embedbox { order: 8; }
+  .cam > div:first-child > .angles { order: 9; }
   .controls-top .btn { flex: 1 1 40%; min-height: 48px; }
   .controls-top .iconbtn { flex: 1 1 40%; justify-content: center; }
   .cam-actions .iconbtn { flex: 1 1 auto; justify-content: center; white-space: nowrap; }
@@ -285,3 +287,9 @@ figure.byday figcaption { flex: 1 1 240px; font-size: 18px; line-height: 1.5; co
   .menucard b { grid-column: 2; padding: 11px 12px 0; font-size: 18px; }
   .menucard span { grid-column: 2; padding: 3px 12px 12px; font-size: 16px; }
 }
+
+/* the label on the big picture of a cam page: it can also say "Getting the newest picture" or "Picture of 22 December 2026" */
+.player > .pill { font-size: 16px; padding: 6px 12px; }
+/* the maps inside a page: on a phone one finger moves the page and two move the map */
+.mapnote { display: none; }
+@media (max-width: 720px) { .mapnote { display: block; margin: -8px 0 18px; font-size: 16px; color: var(--ink-2, #3b4658); } }

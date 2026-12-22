@@ -63,7 +63,7 @@ if(cards.length&&window.fetch){(function(){
 
 // ---- Map of the cameras on this page ----
 if(window.L&&$('bigmap')&&cards.length){try{
- var map=L.map('bigmap',{scrollWheelZoom:false,preferCanvas:true}),b=[];
+ var map=L.map('bigmap',{scrollWheelZoom:false,preferCanvas:true,dragging:!L.Browser.mobile}),b=[];
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',subdomains:'abc',maxZoom:12,minZoom:2}).addTo(map);
  cards.forEach(function(c){var la=+c.dataset.la,ln=+c.dataset.ln,nm=(c.querySelector('.meta b')||{}).textContent||'';b.push([la,ln]);
   L.circleMarker([la,ln],{radius:6,weight:2,color:'#2f80ed',fillColor:c.querySelector('.pill.snap')?'#f5b301':'#5aa2ff',fillOpacity:.9}).bindPopup('<a href="'+c.getAttribute('href')+'" style="font:600 16px system-ui;color:#0b6bcb;text-decoration:none">'+esc(nm)+'</a>').addTo(map);});

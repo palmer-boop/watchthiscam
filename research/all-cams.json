@@ -36660,7 +36660,7 @@
   "type": "image",
   "imageUrl": "https://trafficnz.info/camera/824.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 120,
   "channel": "NZ Transport Agency Waka Kotahi",
   "source": "https://www.journeys.nzta.govt.nz/traffic-and-travel-information/traffic-cameras",
   "terms": "Official NZTA Waka Kotahi traffic camera, published to the public; credit NZTA Waka Kotahi"
@@ -36673,7 +36673,7 @@
   "type": "image",
   "imageUrl": "https://trafficnz.info/camera/623.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 120,
   "channel": "NZ Transport Agency Waka Kotahi",
   "source": "https://www.journeys.nzta.govt.nz/traffic-and-travel-information/traffic-cameras",
   "terms": "Official NZTA Waka Kotahi traffic camera, published to the public; credit NZTA Waka Kotahi"
@@ -36686,7 +36686,7 @@
   "type": "image",
   "imageUrl": "https://trafficnz.info/camera/655.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 120,
   "channel": "NZ Transport Agency Waka Kotahi",
   "source": "https://www.journeys.nzta.govt.nz/traffic-and-travel-information/traffic-cameras",
   "terms": "Official NZTA Waka Kotahi traffic camera, published to the public; credit NZTA Waka Kotahi"
@@ -36699,7 +36699,7 @@
   "type": "image",
   "imageUrl": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.07450.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 120,
   "channel": "Transport for London (TfL)",
   "source": "https://tfl.gov.uk/info-for/open-data-users/our-open-data",
   "terms": "TfL Open Data (JamCams) - free to reuse with attribution 'Powered by TfL Open Data'"
@@ -36712,7 +36712,7 @@
   "type": "image",
   "imageUrl": "https://trafficnz.info/camera/628.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 120,
   "channel": "NZ Transport Agency Waka Kotahi",
   "source": "https://www.journeys.nzta.govt.nz/traffic-and-travel-information/traffic-cameras",
   "terms": "Official NZTA Waka Kotahi traffic camera, published to the public; credit NZTA Waka Kotahi"
@@ -36725,7 +36725,7 @@
   "type": "image",
   "imageUrl": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.06501.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 120,
   "channel": "Transport for London (TfL)",
   "source": "https://tfl.gov.uk/info-for/open-data-users/our-open-data",
   "terms": "TfL Open Data (JamCams) - free to reuse with attribution 'Powered by TfL Open Data'"
@@ -36738,7 +36738,7 @@
   "type": "image",
   "imageUrl": "https://trafficnz.info/camera/177.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 120,
   "channel": "NZ Transport Agency Waka Kotahi",
   "source": "https://www.journeys.nzta.govt.nz/traffic-and-travel-information/traffic-cameras",
   "terms": "Official NZTA Waka Kotahi traffic camera, published to the public; credit NZTA Waka Kotahi"
@@ -36751,7 +36751,7 @@
   "type": "image",
   "imageUrl": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.06590.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 120,
   "channel": "Transport for London (TfL)",
   "source": "https://tfl.gov.uk/info-for/open-data-users/our-open-data",
   "terms": "TfL Open Data (JamCams) - free to reuse with attribution 'Powered by TfL Open Data'"
@@ -36764,7 +36764,7 @@
   "type": "image",
   "imageUrl": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.07551.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 120,
   "channel": "Transport for London (TfL)",
   "source": "https://tfl.gov.uk/info-for/open-data-users/our-open-data",
   "terms": "TfL Open Data (JamCams) - free to reuse with attribution 'Powered by TfL Open Data'"
@@ -36777,7 +36777,7 @@
   "type": "image",
   "imageUrl": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.04256.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 120,
   "channel": "Transport for London (TfL)",
   "source": "https://tfl.gov.uk/info-for/open-data-users/our-open-data",
   "terms": "TfL Open Data (JamCams) - free to reuse with attribution 'Powered by TfL Open Data'"
@@ -36790,7 +36790,7 @@
   "type": "image",
   "imageUrl": "https://volcanoes.usgs.gov/observatories/hvo/cams/B1cam/images/M.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 600,
   "channel": "USGS Hawaiian Volcano Observatory",
   "source": "https://www.usgs.gov/volcanoes/kilauea/summit-webcams",
   "terms": "USGS webcam images are public domain; credit USGS/HVO"
@@ -36803,7 +36803,7 @@
   "type": "image",
   "imageUrl": "https://volcanoes.usgs.gov/cams/KPcam/images/M.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 600,
   "channel": "USGS Hawaiian Volcano Observatory",
   "source": "https://www.usgs.gov/volcanoes/kilauea/summit-webcams",
   "terms": "USGS webcam images are public domain; credit USGS/HVO"
@@ -36816,7 +36816,7 @@
   "type": "image",
   "imageUrl": "https://volcanoes.usgs.gov/observatories/hvo/cams/K2cam/images/M.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 600,
   "channel": "USGS Hawaiian Volcano Observatory",
   "source": "https://www.usgs.gov/volcanoes/kilauea/summit-webcams",
   "terms": "USGS webcam images are public domain; credit USGS/HVO"
@@ -36829,7 +36829,7 @@
   "type": "image",
   "imageUrl": "https://images.antarctica.gov.au/webcams/casey/latest.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "Australian Antarctic Division",
   "source": "https://www.antarctica.gov.au/antarctic-operations/webcams/",
   "terms": "AAD webcam; Commonwealth of Australia, website content CC BY 4.0; credit Australian Antarctic Division"
@@ -36842,7 +36842,7 @@
   "type": "image",
   "imageUrl": "https://images.antarctica.gov.au/webcams/davis/latest.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "Australian Antarctic Division",
   "source": "https://www.antarctica.gov.au/antarctic-operations/webcams/",
   "terms": "AAD webcam; Commonwealth of Australia, website content CC BY 4.0; credit Australian Antarctic Division"
@@ -36855,7 +36855,7 @@
   "type": "image",
   "imageUrl": "https://images.antarctica.gov.au/webcams/macca/latest.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "Australian Antarctic Division",
   "source": "https://www.antarctica.gov.au/antarctic-operations/webcams/",
   "terms": "AAD webcam; Commonwealth of Australia, website content CC BY 4.0; credit Australian Antarctic Division"
@@ -36868,7 +36868,7 @@
   "type": "image",
   "imageUrl": "https://images.antarctica.gov.au/webcams/mawson/latest.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "Australian Antarctic Division",
   "source": "https://www.antarctica.gov.au/antarctic-operations/webcams/",
   "terms": "AAD webcam; Commonwealth of Australia, website content CC BY 4.0; credit Australian Antarctic Division"
@@ -36881,7 +36881,7 @@
   "type": "image",
   "imageUrl": "https://volcanoes.usgs.gov/observatories/hvo/cams/V1cam/images/M.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 600,
   "channel": "USGS Hawaiian Volcano Observatory",
   "source": "https://www.usgs.gov/volcanoes/kilauea/summit-webcams",
   "terms": "USGS webcam images are public domain; credit USGS/HVO"
@@ -36894,7 +36894,7 @@
   "type": "image",
   "imageUrl": "https://www.drivebc.ca/images/734.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "DriveBC / BC Ministry of Transportation and Transit",
   "source": "https://www.drivebc.ca/",
   "terms": "DriveBC webcam, Province of British Columbia; credit 'DriveBC.ca' (Open Government Licence - British Columbia)"
@@ -36907,7 +36907,7 @@
   "type": "image",
   "imageUrl": "https://www.drivebc.ca/images/942.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "DriveBC / BC Ministry of Transportation and Transit",
   "source": "https://www.drivebc.ca/",
   "terms": "DriveBC webcam, Province of British Columbia; credit 'DriveBC.ca' (Open Government Licence - British Columbia)"
@@ -36920,7 +36920,7 @@
   "type": "image",
   "imageUrl": "https://www.drivebc.ca/images/53.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "DriveBC / BC Ministry of Transportation and Transit",
   "source": "https://www.drivebc.ca/",
   "terms": "DriveBC webcam, Province of British Columbia; credit 'DriveBC.ca' (Open Government Licence - British Columbia)"
@@ -36933,7 +36933,7 @@
   "type": "image",
   "imageUrl": "https://www.drivebc.ca/images/691.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "DriveBC / BC Ministry of Transportation and Transit",
   "source": "https://www.drivebc.ca/",
   "terms": "DriveBC webcam, Province of British Columbia; credit 'DriveBC.ca' (Open Government Licence - British Columbia)"
@@ -36946,7 +36946,7 @@
   "type": "image",
   "imageUrl": "https://www.drivebc.ca/images/182.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "DriveBC / BC Ministry of Transportation and Transit",
   "source": "https://www.drivebc.ca/",
   "terms": "DriveBC webcam, Province of British Columbia; credit 'DriveBC.ca' (Open Government Licence - British Columbia)"
@@ -36959,7 +36959,7 @@
   "type": "image",
   "imageUrl": "https://weathercam.digitraffic.fi/C1253101.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 600,
   "channel": "Fintraffic / Digitraffic (Finnish Transport Infrastructure Agency)",
   "source": "https://www.digitraffic.fi/en/road-traffic/",
   "terms": "Digitraffic open data, CC BY 4.0 - credit Fintraffic"
@@ -36972,7 +36972,7 @@
   "type": "image",
   "imageUrl": "https://weathercam.digitraffic.fi/C0256901.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 600,
   "channel": "Fintraffic / Digitraffic (Finnish Transport Infrastructure Agency)",
   "source": "https://www.digitraffic.fi/en/road-traffic/",
   "terms": "Digitraffic open data, CC BY 4.0 - credit Fintraffic"
@@ -36985,7 +36985,7 @@
   "type": "image",
   "imageUrl": "https://weathercam.digitraffic.fi/C0150301.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 600,
   "channel": "Fintraffic / Digitraffic (Finnish Transport Infrastructure Agency)",
   "source": "https://www.digitraffic.fi/en/road-traffic/",
   "terms": "Digitraffic open data, CC BY 4.0 - credit Fintraffic"
@@ -36998,7 +36998,7 @@
   "type": "image",
   "imageUrl": "https://volcanoes.usgs.gov/observatories/hvo/cams/F1cam/images/M.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 600,
   "channel": "USGS Hawaiian Volcano Observatory",
   "source": "https://www.usgs.gov/volcanoes/kilauea/summit-webcams",
   "terms": "USGS webcam images are public domain (thermal/false-colour image); credit USGS/HVO"
@@ -37011,7 +37011,7 @@
   "type": "image",
   "imageUrl": "https://volcanoes.usgs.gov/cams/V3cam/images/M.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 600,
   "channel": "USGS Hawaiian Volcano Observatory",
   "source": "https://www.usgs.gov/volcanoes/kilauea/summit-webcams",
   "terms": "USGS webcam images are public domain; credit USGS/HVO"
@@ -37024,7 +37024,7 @@
   "type": "image",
   "imageUrl": "https://volcanoes.usgs.gov/cams/V2cam/images/M.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 600,
   "channel": "USGS Hawaiian Volcano Observatory",
   "source": "https://www.usgs.gov/volcanoes/kilauea/summit-webcams",
   "terms": "USGS webcam images are public domain; credit USGS/HVO"
@@ -37037,7 +37037,7 @@
   "type": "image",
   "imageUrl": "https://trafficnz.info/camera/629.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 120,
   "channel": "NZ Transport Agency Waka Kotahi",
   "source": "https://www.journeys.nzta.govt.nz/traffic-and-travel-information/traffic-cameras",
   "terms": "Official NZTA Waka Kotahi traffic camera, published to the public; credit NZTA Waka Kotahi"
@@ -37050,7 +37050,7 @@
   "type": "image",
   "imageUrl": "https://trafficnz.info/camera/268.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 120,
   "channel": "NZ Transport Agency Waka Kotahi",
   "source": "https://www.journeys.nzta.govt.nz/traffic-and-travel-information/traffic-cameras",
   "terms": "Official NZTA Waka Kotahi traffic camera, published to the public; credit NZTA Waka Kotahi"
@@ -37063,7 +37063,7 @@
   "type": "image",
   "imageUrl": "https://www.drivebc.ca/images/569.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "DriveBC / BC Ministry of Transportation and Transit",
   "source": "https://www.drivebc.ca/",
   "terms": "DriveBC webcam, Province of British Columbia; credit 'DriveBC.ca' (Open Government Licence - British Columbia)"
@@ -37128,7 +37128,7 @@
   "type": "image",
   "imageUrl": "https://www.mthotham.com.au/Portals/0/webcams/SnakeGully.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "Mount Hotham Skiing Company (Vail Resorts)",
   "source": "https://www.mthotham.com.au/mountain/conditions/snow-cams",
   "terms": "Plain JPEG on operator's own domain - credit Mt Hotham."
@@ -37141,7 +37141,7 @@
   "type": "image",
   "imageUrl": "https://www.mthotham.com.au/Portals/0/webcams/Big_D.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "Mount Hotham Skiing Company (Vail Resorts)",
   "source": "https://www.mthotham.com.au/mountain/conditions/snow-cams",
   "terms": "Plain JPEG on operator's own domain; no explicit no-hotlink notice - credit Mt Hotham."
@@ -37154,7 +37154,7 @@
   "type": "image",
   "imageUrl": "https://www.mthotham.com.au/Portals/0/webcams/GoldenPoint.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "Mount Hotham Skiing Company (Vail Resorts)",
   "source": "https://www.mthotham.com.au/mountain/conditions/snow-cams",
   "terms": "Plain JPEG on operator's own domain - credit Mt Hotham."
@@ -37167,7 +37167,7 @@
   "type": "image",
   "imageUrl": "https://www.mthotham.com.au/Portals/0/webcams/SummitTrainer.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "Mount Hotham Skiing Company (Vail Resorts)",
   "source": "https://www.mthotham.com.au/mountain/conditions/snow-cams",
   "terms": "Plain JPEG on operator's own domain - credit Mt Hotham."
@@ -37297,7 +37297,7 @@
   "type": "image",
   "imageUrl": "https://zermatt.roundshot.com/cams/964/half",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "Zermatt Bergbahnen / Matterhorn Glacier Paradise (Roundshot)",
   "source": "https://zermatt.roundshot.com/glacierparadise/",
   "terms": "Public live panorama; 302-redirects to live frame (follow redirects). Credit operator + Roundshot. Size variants /original /half /medium /1024 /1600. Check operator terms for commercial reuse."
@@ -37310,7 +37310,7 @@
   "type": "image",
   "imageUrl": "https://jungfrau.roundshot.com/cams/740/half",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "Jungfraubahnen (Jungfraujoch) via Roundshot",
   "source": "https://jungfrau.roundshot.com/",
   "terms": "Public live panorama; 302-redirects to live frame (follow redirects). Credit operator + Roundshot. Size variants /original /half /medium /1024 /1600. Check operator terms for commercial reuse.",
@@ -37365,7 +37365,7 @@
   "type": "image",
   "imageUrl": "https://algol.palomar.caltech.edu/instruments/p200webcam/P200WestWebcam.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "Caltech - Palomar Observatory",
   "source": "https://sites.astro.caltech.edu/palomar/media/livecams.html",
   "terms": "No explicit reuse licence stated - credit Palomar Observatory/Caltech. Best in daylight (dome interior dark at night)."
@@ -37378,7 +37378,7 @@
   "type": "image",
   "imageUrl": "https://www.mtu.edu/mtu_resources/php/webcams/cache/ski-hill.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "Michigan Technological University",
   "source": "https://www.mtu.edu/webcams/ski-hill/still.html",
   "terms": "No explicit reuse terms stated - credit Michigan Technological University."
@@ -37391,7 +37391,7 @@
   "type": "image",
   "imageUrl": "https://www.mtu.edu/mtu_resources/php/webcams/cache/lift-bridge.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "Michigan Technological University",
   "source": "https://www.mtu.edu/webcams/bridge/still.html",
   "terms": "No explicit reuse terms stated - credit Michigan Technological University."
@@ -37417,7 +37417,7 @@
   "type": "image",
   "imageUrl": "https://weathercam.digitraffic.fi/C1452601.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 600,
   "channel": "Fintraffic / Digitraffic (road weather camera)",
   "source": "https://www.digitraffic.fi/en/road-traffic/",
   "terms": "Open data, CC BY 4.0 - credit 'Source: Fintraffic / digitraffic.fi'. Refreshes ~every 20 min."
@@ -37430,7 +37430,7 @@
   "type": "image",
   "imageUrl": "https://cam.fujigoko.tv/livecam18/s/cam.jpg",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "fujigoko.tv (Fuji Five Lakes live-cam operator)",
   "source": "https://live.fujigoko.tv/",
   "terms": "Regional operator's own cam network; no explicit reuse terms stated (not forbidden) - credit fujigoko.tv. Only the /s/ (small) image exists."
@@ -37443,7 +37443,7 @@
   "type": "image",
   "imageUrl": "https://allsky-dk154.asu.cas.cz/AllSkyCurrentImage.JPG",
   "isMjpeg": false,
-  "refreshSeconds": 10,
+  "refreshSeconds": 300,
   "channel": "ESO / Astronomical Institute CAS (Danish 1.54 m telescope)",
   "source": "https://www.eso.org/public/outreach/webcams/",
   "terms": "ESO webcams page explicitly allows embedding the image URL on other pages - credit ESO. Bright fisheye sky by day; dark at night."

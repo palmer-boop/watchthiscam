@@ -165,14 +165,16 @@ if(mode==='aurora'){(function(){
  var list=$('rank');if(list){var rows=[].slice.call(list.querySelectorAll('.rankrow')),now=Date.now();
   rows.forEach(function(el){var a=sunAlt(+el.dataset.la,+el.dataset.ln,now),v=el.querySelector('.val');el._a=a;
    v.innerHTML=a<-9?'Dark now':a<0?'Twilight':'Daylight';v.style.color=a<-9?'':'var(--muted)';});
-  rows.sort(function(x,y){return x._a-y._a;}).forEach(function(el,i){el.querySelector('.rk').textContent=i+1;list.appendChild(el);});}
+  // Dark ones first, and among those the cams that are there for the northern lights, then the ones furthest north.
+  function dark(e){return e._a<-9?0:e._a<0?1:2;}
+  rows.sort(function(x,y){return dark(x)-dark(y)||(y.dataset.nl?1:0)-(x.dataset.nl?1:0)||y.dataset.la-x.dataset.la;}).forEach(function(el,i){el.querySelector('.rk').textContent=i+1;list.appendChild(el);});}
 })();}
 
 // ---- Earthquakes this week, and the nearest cam to each ----
 if(mode==='quakes'){(function(){
  var cams=((window.WTC_ALL||{}).cams||[]).filter(function(c){return c[8]&&!(c[10]&1);}).map(function(c){return {i:c[0],n:c[1],la:c[6],ln:c[7]};});
  function nearest(la,ln){var b=null,bd=1e9;for(var i=0;i<cams.length;i++){var d=km(la,ln,cams[i].la,cams[i].ln);if(d<bd){bd=d;b=cams[i];}}return bd<=400?{c:b,km:bd}:null;}
- var map=null;try{map=L.map('bigmap',{worldCopyJump:true,preferCanvas:true}).setView([20,10],2);
+ var map=null;try{map=L.map('bigmap',{worldCopyJump:true,preferCanvas:true,scrollWheelZoom:false,dragging:!L.Browser.mobile}).setView([20,10],2);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',subdomains:'abc',maxZoom:9,minZoom:1}).addTo(map);}catch(e){}
  fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson').then(function(r){return r.json();}).then(function(j){
   var f=(j.features||[]).filter(function(x){return x&&x.properties&&x.geometry&&x.properties.mag!=null;});

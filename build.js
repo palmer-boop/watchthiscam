@@ -155,6 +155,7 @@ const tideFor = c => { if (c.lat == null || c.lon == null || !['beach', 'surf', 
 const embed = c => `https://www.youtube-nocookie.com/embed/${c.videoId}?autoplay=1&mute=1&playsinline=1&rel=0`;
 // Nothing may lie on top of somebody else's player (YouTube asks that of everybody), so LIVE or RESTING stands in the line under the name. Our own photo cams have their label in the picture.
 const liveTag = c => RESTING[c.id] ? '<span class="livetag rest">RESTING</span>' : c.type === 'image' && !c.isMjpeg ? '' : '<span class="livetag"><i></i>LIVE</span>';
+const dayWords = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });   // 22 December 2026
 // Player markup differs by source: YouTube iframe, MJPEG <img> stream, or a still image we refresh ourselves.
 function playerInner(c) {
   if (isPlayer(c)) return `<iframe id="netframe" src="${esc(c.embedUrl)}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)}"></iframe>`;
@@ -167,8 +168,8 @@ function playerInner(c) {
   const wid = windyId(c);
   if (wid) return `<iframe class="windyplayer" src="https://webcams.windy.com/webcams/public/embed/player/${wid}/day" allow="autoplay; fullscreen" allowfullscreen title="${esc(c.name)}"></iframe>`;
   const live = c.isMjpeg, now = !live && !!(netOf(c) || {}).bust;   // bust: this operator's fixed address can hand out an old copy, so the time goes behind it from the first moment
-  return `<span class="pill${live ? '' : ' snap'}"><span class="dot"></span><span id="campilltxt">${live ? 'LIVE' : 'PHOTO'}</span></span>
-<img class="contain" id="camimg"${live ? ` onerror="this.onerror=null;this.src='/ph.svg'"` : ''} ${now ? 'data-u' : 'src'}="${esc(c.imageUrl)}" alt="${esc(c.name)}"${live ? '' : ` data-refresh="${c.refreshSeconds || 10}"`}>`;   // src/static/cam.js fetches the next picture
+  const rest = RESTING[c.id], own = !live && ((OWNTHUMB[c.id] || {}).own || (OWNTHUMB[c.id] || {}).day), pill = rest ? (rest.last ? 'Picture of ' + dayWords(rest.last) : '') : live ? 'LIVE' : 'PHOTO';
+  return `${pill ? `<span class="pill${live ? '' : ' snap'}"><span class="dot"></span><span id="campilltxt">${pill}</span></span>\n` : ''}<img class="contain" id="camimg"${live || rest ? ` onerror="this.onerror=null;this.src='/ph.svg'"` : own ? ` data-own="${dayWords(own)}" style="background:#000 url(/thumbs/${c.id}.jpg) center/contain no-repeat"` : ''} ${now && !rest ? 'data-u' : 'src'}="${esc(c.imageUrl)}" alt="${esc(c.name)}"${live || rest ? '' : ` data-refresh="${c.refreshSeconds || 300}"`}>`;   // src/static/cam.js fetches the next picture
 }
 
 const REGION_NAMES = new Intl.DisplayNames(['en'], { type: 'region' });
@@ -602,8 +603,7 @@ const fmtName = c => c.name;
 // Canonical tags, the sitemap, share links and embed codes all use it. (The bare domain still serves the same pages.)
 const SITE_URL = 'https://www.watchthiscam.com';
 const absUrl = u => (u && u[0] === '/' ? SITE_URL + u : u);
-const ogYt = cams.find(isYT);
-const DEFAULT_OG = ogYt ? `https://i.ytimg.com/vi/${ogYt.videoId}/hqdefault.jpg` : '/icon-512.png';
+const DEFAULT_OG = '/share.jpg';   // our own picture, 1200x630, made by research/share-picture.py
 // Cloudflare Pages 308-redirects /x.html to /x, so canonicals and the sitemap use the clean form.
 const cleanPath = p => (p || '/').replace(/\.html$/, '');
 // Structured data (JSON-LD). VideoObject only for real embedded video (YouTube);
@@ -745,7 +745,7 @@ fs.writeFileSync(path.join(DIST, 'mountain.svg'), `<svg xmlns="http://www.w3.org
 // Card picture for a live-video cam we have no thumbnail of.
 fs.writeFileSync(path.join(DIST, 'live.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="640" height="360" fill="#e8edf4"/><circle cx="320" cy="165" r="44" fill="none" stroke="#34446a" stroke-width="5"/><path d="M306 142v46l40-23z" fill="#5aa2ff"/><text x="320" y="250" font-family="Arial" font-size="20" fill="#5d6879" text-anchor="middle">Live video</text></svg>`);
 // Shown when an external feed is down (these are 180+ live cams; some drop out).
-fs.writeFileSync(path.join(DIST, 'ph.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="640" height="360" fill="#e8edf4"/><circle cx="320" cy="150" r="30" fill="none" stroke="#3a4straight66" stroke-width="5"/><circle cx="320" cy="150" r="10" fill="#34446a"/><text x="320" y="225" font-family="Arial" font-size="20" fill="#5d6879" text-anchor="middle">Feed offline right now</text></svg>`.replace('3a4straight66','3a4466'));
+fs.writeFileSync(path.join(DIST, 'ph.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="640" height="360" fill="#e8edf4"/><circle cx="320" cy="150" r="30" fill="none" stroke="#3a4straight66" stroke-width="5"/><circle cx="320" cy="150" r="10" fill="#34446a"/><text x="320" y="225" font-family="Arial" font-size="34" fill="#4b5568" text-anchor="middle">No picture right now</text></svg>`.replace('3a4straight66','3a4466'));
 const ONERR = `onerror="this.onerror=null;this.src='/ph.svg'"`;
 
 // PWA: installable app (manifest + icon + service worker)
@@ -1309,12 +1309,13 @@ fs.mkdirSync(path.join(DIST, 'embed'), { recursive: true });
 // What a site that embedded a cam sees once that cam is gone for good.
 put('embed/ended.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>This camera has stopped | Watch This Cam</title><meta name="robots" content="noindex,follow"><style>html,body{margin:0;height:100%;background:#fbfaf6;color:#18212f;font:18px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}body{display:flex;align-items:center;justify-content:center;text-align:center}div{padding:16px}a{color:#1f74e0}</style></head><body><div><b>This camera has stopped.</b><br><a href="${SITE_URL}/" target="_blank" rel="noopener">See thousands of others live on Watch This Cam</a></div></body></html>`);
 
+const WALK = cams.filter(awake).map(c => [[c.country, c.city ? c.city.name : c.state || c.area || '~', c.id].join('|'), c.id, c.country]).sort((a, b) => a[0] < b[0] ? -1 : 1), WALK_AT = new Map(WALK.map((w, i) => [w[1], i]));   // the order of Prev and Next: town by town, country by country
 cams.forEach((c, i) => {
   if (SAMPLE && i % SAMPLE && !c.net) return;
   const angles = anglesOf(c), excl = new Set(angles);
   const near = nearbyOf(c, excl); near.forEach(x => excl.add(x.c));
   const related = relatedOf(c, excl);
-  const next = cams[(i + 1) % cams.length].id, prev = cams[(i - 1 + cams.length) % cams.length].id;
+  const step = WALK_AT.has(c.id) ? WALK_AT.get(c.id) : Math.max(0, WALK.findIndex(w => w[2] === c.country)), next = WALK[(step + 1) % WALK.length][1], prev = WALK[(step - 1 + WALK.length) % WALK.length][1];
   const faq = camFaq(c);
   const ld = camJsonLd(c).concat([{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }]);
   const hasNow = c.loc === 'exact' || c.loc === 'city';
@@ -1371,7 +1372,7 @@ ${c.strip || pano(c) ? '<p class="turnhint">This is a wide view. Drag the pictur
 <textarea id="embedcode" readonly rows="4" spellcheck="false">${esc(embedCode(c))}</textarea>
 <button class="iconbtn" id="copyembed">Copy code</button>
 </div>`}
-<p class="about">${esc(c.blurb)}</p>${NOTES[c.id] ? `\n<p class="about placenote">${esc(NOTES[c.id])}</p>` : ''}${dayAt(c) ? `\n<figure class="byday"${dayAt(c)} hidden><img data-src="${esc(dayPic(c))}" alt="${esc(c.name)} by daylight" width="400" height="224"><figcaption>It is dark there now. ${ownDay(c) ? `This is what it looks like by day: a picture from ${new Date(ownDay(c)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'This is the last picture this camera took by daylight.'}</figcaption></figure>` : ''}
+${awake(c) ? `<p class="about">${esc(c.blurb)}</p>` : ''}${NOTES[c.id] ? `\n<p class="about placenote">${esc(NOTES[c.id])}</p>` : ''}${dayAt(c) ? `\n<figure class="byday"${dayAt(c)} hidden><img data-src="${esc(dayPic(c))}" alt="${esc(c.name)} by daylight" width="400" height="224"><figcaption>It is dark there now. ${ownDay(c) ? `This is what it looks like by day: a picture from ${new Date(ownDay(c)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'This is the last picture this camera took by daylight.'}</figcaption></figure>` : ''}
 ${angles.length ? `<p class="angles"><span>${c.loc === 'exact' ? 'Other cameras right here' : 'More from this spot'}</span>${angles.map(a => `<a href="/cam/${a.id}.html">${esc(a.name)}</a>`).join('')}</p>` : ''}
 ${hasNow ? `<div class="nowstrip" id="now">
 <div><span>Local time</span><b id="nowtime">&nbsp;</b></div>
@@ -1380,11 +1381,11 @@ ${hasNow ? `<div class="nowstrip" id="now">
 <div><span>Sunset</span><b id="nowset">&nbsp;</b></div>
 </div>
 <p class="nowcredit">Weather from <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>. Sun times are worked out for ${c.loc === 'exact' ? 'the camera’s position' : esc(townOf(c))}.</p>` : ''}
-${RESTING[c.id] ? `<p class="resting"><b>${OWNSITE(c) ? `This one is on its owner’s website, not here.` : OWN_PAGE[c.id] ? `This one plays on YouTube, not here.` : ONYT(c) ? `This one only plays on YouTube now.` : `This cam is having a rest.`}</b> ${OWNSITE(c) ? `${esc(c.channel)} does not want its pictures shown on other sites, so we only give you the way there: <a href="${OWNSITE(c)}" target="_blank" rel="noopener">open the camera page</a>.` : ONYT(c) ? `Its owner has turned off showing it on other websites. <a href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener">Watch it on YouTube</a>${OWN_PAGE[c.id] ? ` or see <a href="${OWN_PAGE[c.id]}" target="_blank" rel="noopener">${esc(c.channel)}’s own webcam page</a>` : ''}.` : RESTING[c.id].note ? esc(RESTING[c.id].note) : RESTING[c.id].last ? `Its last new picture was on ${new Date(RESTING[c.id].last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'It was not sending anything when we last checked.'}${OWNSITE(c) || RESTING[c.id].note ? '' : ' We keep its page in case it comes back.'} <a href="/random.html">Try another cam</a></p>` : ''}
+${RESTING[c.id] ? `<p class="resting"><b>${OWNSITE(c) ? `This one is on its owner’s website, not here.` : OWN_PAGE[c.id] ? `This one plays on YouTube, not here.` : ONYT(c) ? `This one only plays on YouTube now.` : `This cam is having a rest.`}</b> ${OWNSITE(c) ? `${esc(c.channel)} does not want its pictures shown on other sites, so we only give you the way there: <a href="${OWNSITE(c)}" target="_blank" rel="noopener">open the camera page</a>.` : ONYT(c) ? `Its owner has turned off showing it on other websites. <a href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener">Watch it on YouTube</a>${OWN_PAGE[c.id] ? ` or see <a href="${OWN_PAGE[c.id]}" target="_blank" rel="noopener">${esc(c.channel)}’s own webcam page</a>` : ''}.` : RESTING[c.id].note ? esc(RESTING[c.id].note) : RESTING[c.id].last ? `Its last new picture was on ${new Date(RESTING[c.id].last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'It was not sending anything when we last checked.'}${OWNSITE(c) || RESTING[c.id].note ? '' : ' We keep its page in case it comes back.'} ${near.length || related.length ? `<a href="#others">${near.length ? 'See the cams nearby' : 'See more cams like this'}</a>` : '<a href="/random.html">Try another cam</a>'}</p>` : ''}
 ${tideBox(c)}
 <p class="kbd-hint">On a keyboard: <kbd>Space</kbd> for a random cam, <kbd>←</kbd> <kbd>→</kbd> to flick through, <kbd>Esc</kbd> to stop.</p>
-${near.length ? `<section class="camrow"><h2>${c.loc === 'exact' || !c.city ? 'Nearby cams' : 'More in ' + esc(c.city.name)}</h2><div class="grid">${near.map(x => cardWith(x.c, x.km != null ? kmLabel(x.km, c.country) + ' away' : x.c.catLabel)).join('')}</div></section>` : ''}
-${related.length ? `<section class="camrow"><h2>More like this</h2><div class="grid">${related.map(r => cardWith(r, r.countryLabel)).join('')}</div></section>` : ''}
+${near.length ? `<section class="camrow" id="others"><h2>${c.loc === 'exact' || !c.city ? 'Nearby cams' : 'More in ' + esc(c.city.name)}</h2><div class="grid">${near.map(x => cardWith(x.c, x.km != null ? kmLabel(x.km, c.country) + ' away' : x.c.catLabel)).join('')}</div></section>` : ''}
+${related.length ? `<section class="camrow"${near.length ? '' : ' id="others"'}><h2>More like this</h2><div class="grid">${related.map(r => cardWith(r, r.countryLabel)).join('')}</div></section>` : ''}
 <section class="faq"><h2>Questions about this cam</h2>
 ${faq.map(x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('\n')}
 </section>
@@ -1604,7 +1605,8 @@ const startCards = (l, sub, one) => `<section class="starthere"><h2>Where to sta
 const side = c => c.mln == null ? 1 : c.mln < -30 ? 0 : c.mln < 60 ? 1 : 2;   // the Americas, Europe and Africa, Asia and the Pacific
 // Where a country or town has fewer than three of the really fine ones, the good ones do, best kind of view first and no two of one kind (Ireland: a lake, a beach, a street and not three church altars).
 const goodOnes = list => { const l = list.filter(c => c.why && isView(c) && LOOKS[c.id] === 3 && !(c.themes || []).includes('churches')).sort((a, b) => (SCENIC[b.category] || 0) - (SCENIC[a.category] || 0)), seen = new Set(); return [...l.filter(c => !seen.has(c.category) && seen.add(c.category)), ...l].filter((c, i, a) => a.indexOf(c) === i); };
-const startHere = (list, sub, world) => { const n = [0, 0, 0]; let fit = list.length >= 8 ? list.filter(c => c.why && isView(c) && (LOOKS[c.id] || 0) >= 4) : []; if (!world && list.length >= 8 && fit.length < 3) fit = [...fit, ...goodOnes(list)]; const l = world ? fit.filter(c => sunAt(c) && n[side(c)]++ < 3) : fit.slice(0, 3); return l.length < 3 ? ['', []] : [startCards(l.map(c => [c, c.why]), sub, world || (world == null && wide(list)) ? cardAt : cardWith), l]; };   // world: '' = a page where daylight does not matter, nothing = a place
+const farApart = l => l.reduce((o, c) => c.loc !== 'country' && c.mla != null && o.some(x => x.loc !== 'country' && x.mla != null && kmBetween(x.mla, x.mln, c.mla, c.mln) < 15) ? o : [...o, c], []);   // no two within 15 km, where the list has others
+const startHere = (list, sub, world) => { const pick = f => { const n = [0, 0, 0]; return world ? f.filter(c => sunAt(c) && n[side(c)]++ < 3) : f.slice(0, 3); }; let fit = list.length >= 8 ? list.filter(c => c.why && isView(c) && (LOOKS[c.id] || 0) >= 4) : []; if (!world && list.length >= 8 && fit.length < 3) fit = [...fit, ...goodOnes(list)]; const apart = pick(farApart(fit)), l = apart.length < 3 ? pick(fit) : apart; return l.length < 3 ? ['', []] : [startCards(l.map(c => [c, c.why]), sub, world || (world == null && wide(list)) ? cardAt : cardWith), l]; };   // world: '' = a page where daylight does not matter, nothing = a place
 // A page with hand-picked cams (src/city-guides.js) starts with the first three of those, each with the sentence that was written for it. Gives [html, the cams in it, the other picks: they go first in the grid].
 const startWith = (picks, list, sub) => { if (!picks.length) return [...startHere(list, sub), []]; const own = new Set(picks.map(p => p[0]));
   const l = picks.slice(0, 3).map(([c, say]) => [c, say[0].toUpperCase() + say.slice(1)]).concat(list.filter(c => c.why && isView(c) && !own.has(c)).slice(0, Math.max(0, 3 - picks.length)).map(c => [c, c.why])); return [startCards(l, sub, cardWith), l.map(x => x[0]), picks.slice(3).map(p => p[0])]; };
@@ -2102,7 +2104,7 @@ ${liveNav(l.slug)}
 <div id="kpwrap" hidden><h2 class="subhead">The next few days</h2><div class="kpdays" id="kpdays"></div>
 <p class="note">The highest Kp that NOAA predicts for each day. Kp runs from 0 to 9. From Kp 5 it counts as a geomagnetic storm.</p></div>
 <h2 class="subhead">Live cams in the aurora zone</h2>
-<div class="rank" id="rank">${zone.map((c, i) => `<a class="rankrow" href="/cam/${c.id}.html" data-la="${c.loc === 'country' ? GEO[c.country].lat : c.mla}" data-ln="${c.loc === 'country' ? GEO[c.country].lng : c.mln}"><span class="rk">${i + 1}</span><img loading="lazy" src="${esc(thumb(c))}" alt="" onerror="this.style.visibility='hidden'"><span class="nm"><b>${esc(c.name)}</b><i>${esc(c.place)}</i></span><span class="val"></span></a>`).join('')}</div>
+<div class="rank" id="rank">${zone.map((c, i) => `<a class="rankrow" href="/cam/${c.id}.html"${c.themes.includes('northern-lights') ? ' data-nl="1"' : ''} data-la="${c.loc === 'country' ? GEO[c.country].lat : c.mla}" data-ln="${c.loc === 'country' ? GEO[c.country].lng : c.mln}"><span class="rk">${i + 1}</span><img loading="lazy" src="${esc(thumb(c))}" alt="" onerror="this.style.visibility='hidden'"><span class="nm"><b>${esc(c.name)}</b><i>${esc(c.place)}</i></span><span class="val"></span></a>`).join('')}</div>
 <p class="note">${zone.length} cams at 62° north or higher, or pointed at the aurora on purpose. The ones in the dark right now are listed first. A dark sky still needs to be a clear one.</p>
 <h2 class="subhead">Where the aurora is right now</h2>
 <img class="auroraimg" loading="lazy" src="https://services.swpc.noaa.gov/images/animations/ovation/north/latest.jpg" alt="NOAA map of where the northern lights are forecast in the next half hour">
@@ -2122,6 +2124,7 @@ ${liveNav('northern-lights')}
 <div class="hubhead"><h1>Earthquakes this week, live</h1><p class="lede">Every earthquake of magnitude 4.5 or more in the past seven days, straight from the US Geological Survey. Where one of our cameras is within 400 km, we link it, so you can look at the place itself.</p></div>
 <div class="bignum"><b id="big">…</b><span id="bigtxt">Loading the latest from the US Geological Survey…</span></div>
 <div id="bigmap"></div>
+<p class="mapnote">Use two fingers to move the map.</p>
 <div class="rank" id="rank"></div>
 <p class="note">Earthquake data: <a href="https://earthquake.usgs.gov/earthquakes/map/" target="_blank" rel="noopener">US Geological Survey</a>, updated every few minutes. The number on the right is the magnitude. A nearby cam is not a promise that it shows any damage, or that it is still online.</p>
 ${liveNav('earthquakes')}
@@ -2931,7 +2934,7 @@ ${secs.map(s => `<div class="section-head"><h2>${esc(s.h)}</h2><span class="mute
 ${s.p ? `<p class="secnote">${esc(s.p)}</p>` : ''}
 <div class="grid">${s.cams.map(c => eventCard(c, (ev.coords || {})[c.id])).join('')}</div>`).join('\n')}
 <p class="note" style="margin-top:14px">Temperature, snow and wind under each camera are for its location right now, from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>.</p>
-${ev.map !== false ? '<h2 class="subhead">Where the cameras are</h2><div id="bigmap"></div>' : ''}
+${ev.map !== false ? '<h2 class="subhead">Where the cameras are</h2><div id="bigmap"></div><p class="mapnote">Use two fingers to move the map.</p>' : ''}
 ${ev.links && ev.links.length ? `<h2 class="subhead">Official information</h2><ul class="factlist">${ev.links.map(l => `<li><a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a></li>`).join('')}</ul>` : ''}
 ${ev.safety ? `<p class="note">${esc(ev.safety)}</p>` : ''}
 <div style="margin:18px 0 40px"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a> <a class="btn ghost" href="/news/">More happening now</a></div>

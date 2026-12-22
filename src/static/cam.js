@@ -180,15 +180,18 @@ var snapim=$('camimg');
 if(snapim&&snapim.dataset.refresh&&!$('look')){(function(){
  var i=snapim,t=$('campilltxt'),u=i.dataset.u||i.getAttribute('src'),s=(+i.dataset.refresh||10)*1000,ok=false,busy=false,tries=0,last=Date.now(),AGAIN=[4,12,30];
  function say(x){if(t)t.textContent=x;}
+ // No answer from the camera: our own small picture by daylight, where we have one, and the date it is from.
+ function lost(){if(i.dataset.own){i.src='/thumbs/'+CAM.id+'.jpg';say('Picture of '+i.dataset.own);}else i.src='/ph.svg';}
  function later(){if(tries<AGAIN.length)setTimeout(go,AGAIN[tries++]*1000);}
  function go(){if(busy)return;busy=true;last=Date.now();if(ok)say('REFRESHING');var n=new Image();
   n.onload=function(){busy=false;ok=true;tries=0;i.onerror=null;i.src=n.src;say('PHOTO');};
-  n.onerror=function(){busy=false;say('PHOTO');if(!ok)i.src='/ph.svg';later();};
+  n.onerror=function(){busy=false;say('PHOTO');if(!ok)lost();later();};
   n.src=u+(u.indexOf('?')<0?'?':'&')+'_t='+last;}
- function miss(){i.onerror=null;i.src='/ph.svg';later();}
+ function miss(){i.onerror=null;lost();later();}
+ if(!(i.complete&&i.naturalWidth))say('Getting the newest picture');
  if(i.dataset.u)go();   // this operator's fixed address can hand out an old copy, so the time goes behind it from the first moment
  else if(i.complete){if(i.naturalWidth)ok=true;else miss();}
- else{i.onerror=miss;i.addEventListener('load',function(){if((''+i.src).indexOf('/ph.svg')<0)ok=true;});}
+ else{i.onerror=miss;i.addEventListener('load',function(){if(!/\/ph\.svg|\/thumbs\//.test(i.src)){ok=true;say('PHOTO');}});}
  function due(){if(!document.hidden&&Date.now()-last>=s-300)go();}
  setInterval(due,Math.min(s,15000));document.addEventListener('visibilitychange',due);
 })();}
@@ -227,7 +230,7 @@ function lib(done){if(window.L){done();return;}var c=document.createElement('lin
  var j=document.createElement('script');j.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';j.onload=done;document.head.appendChild(j);}
 function mini(){try{
  var z=CAM.loc==='exact'?10:CAM.loc==='city'?8:4;
- var mm=L.map('minimap',{zoomControl:false,attributionControl:false,scrollWheelZoom:false}).setView([la,ln],z);
+ var mm=L.map('minimap',{zoomControl:false,attributionControl:false,scrollWheelZoom:false,dragging:!L.Browser.mobile}).setView([la,ln],z);
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{subdomains:'abc',maxZoom:13,minZoom:2}).addTo(mm);
  L.circleMarker([la,ln],{radius:7,weight:2,color:'#2f80ed',fillColor:'#5aa2ff',fillOpacity:.95}).addTo(mm);}catch(e){}}
 var mmEl=$('minimap');

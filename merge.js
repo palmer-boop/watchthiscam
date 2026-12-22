@@ -69,7 +69,8 @@ for (const f of rawFiles) {
       type: 'image',
       imageUrl: c.imageUrl,
       isMjpeg: !!c.isMjpeg,
-      refreshSeconds: Number(c.refreshSeconds) || 10,
+      // Where a list does not say how often a picture changes: what the same operator says elsewhere, and five minutes for the rest. (It said ten seconds once, which was not true and loaded the same picture again and again.)
+      refreshSeconds: Number(c.refreshSeconds) || (/trafficnz|s3-eu-west-1/.test(c.imageUrl) ? 120 : /digitraffic|volcanoes\.usgs/.test(c.imageUrl) ? 600 : /ipcamlive/.test(c.imageUrl) ? 10 : 300),
       channel: c.operator || 'operator',
       source: c.sourcePage || c.imageUrl,
       terms: c.terms || '',
