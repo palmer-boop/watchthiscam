@@ -239,10 +239,10 @@
       items = items.filter(it => it.title || !there.has(A.cams[it.i][0])); cards = there.size; add(n - cards);
     } else {
       grid.textContent = ''; add(n);
-      if (!items.length) good();
+      if (total === asleep && cards === total) good();
     }
   }
-  // An empty page is no use to anybody: some cams that are good to watch now.
+  // An empty page is no use to anybody, nor one with only resting cams: some that are good to watch now.
   function good() {
     const list = A.cams.map((r, i) => i).filter(i => !(A.cams[i][10] & 1) && light(A.cams[i]) === true).slice(0, 8);
     grid.insertAdjacentHTML('beforeend', '<h2 class="br-t">Good to watch now</h2>' + list.map(i => card({ i })).join(''));
