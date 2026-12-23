@@ -145,7 +145,7 @@ const tideBox = c => {
   const s = SURF[c.id], t = tideFor(s ? { ...c, lat: s[1], lon: s[2] } : c);
   if (!s && (!t || !['beach', 'surf', 'harbour'].includes(c.category) || /\b(lake|lago|lac|loch|river|reservoir|pond|pool)\b/i.test(c.was + ' ' + c.name))) return '';
   const [la, ln] = s ? [s[1], s[2]] : c.loc === 'exact' ? [c.mla, c.mln] : [t.lat, t.lon];
-  return `<section class="tidebox" ${s ? surfLine(c.id, s) : `data-la="${la}" data-ln="${ln}"`}><h2>${s ? 'Surf and tides' : 'Tides'}</h2>${s ? '<p class="wavein" hidden></p>' : ''}<div class="tidein"></div><p><a href="https://tides.watch/${t ? 'spots/' + t.slug + '/' : ''}">${t ? 'All tide times for ' + esc(t.name) : 'Tide times'} on tides.watch →</a></p>${BEACH_AT[c.id] && t ? `<p>${esc(t.name)} is the nearest beach we have tide times for, about ${Math.round(kmBetween(c.lat, c.lon, t.lat, t.lon))} km away.</p>` : ''}${s ? coastMates(c) : ''}</section><script src="/tides.js" defer></script>`;
+  return `<section class="tidebox" ${s ? surfLine(c.id, s) : `data-la="${la}" data-ln="${ln}"`}><h2>${s ? 'Surf and tides' : 'Tides'}</h2>${s ? '<p class="wavein" hidden></p>' : ''}<div class="tidein"></div><p><a href="https://tides.watch/${t ? 'spots/' + t.slug + '/' : ''}">${t ? 'All tide times for ' + esc(t.name) : 'Tide times'} on tides.watch →</a></p>${BEACH_AT[c.id] && t ? `<p>${esc(t.name)} is the nearest beach we have tide times for, about ${Math.round(kmBetween(c.lat, c.lon, t.lat, t.lon))} km away.</p>` : ''}${s ? coastMates(c) : ''}</section><script src="/tides.js?v=${versionOf('tides.js')}" defer></script>`;
 };
 const ODD = { ø: 'o', ł: 'l', đ: 'd', ð: 'd', þ: 'th', ß: 'ss', æ: 'ae', œ: 'oe' };
 const plainName = s => ' ' + s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[øłđðþßæœ]/g, x => ODD[x]).replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
@@ -680,11 +680,17 @@ ${GA_TAG}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">${jsonld ? `
+<link rel="stylesheet" href="/styles.css?v=${CSSV}">${jsonld ? `
 <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')}</script>` : ''}</head><body>`;
 // The header: logo, links, search, heart, Surprise me. Everything in it works as plain links and a plain form; src/static/find.js adds the
 // suggestions and closes the menu. Its look is in src/css/10-find.css.
-const versionOf = f => hash(fs.readFileSync(path.join(ROOT, 'src', 'static', f), 'utf8')).toString(36);   // for ?v= behind the name of a script: it changes with the script, so nobody keeps an old one
+// Browsers keep scripts and styles for four hours (a setting of the whole domain), but fetch pages afresh every time. So every script, style and list
+// of cams has a ?v= behind its name that changes with what is in it. Without it, people who come back get a new page with yesterday's script.
+const textOf = (...p) => { try { return fs.readFileSync(path.join(ROOT, ...p), 'utf8').replace(/\r/g, ''); } catch (e) { return ''; } };
+const DATAV = hash([textOf('build.js'), ...['see-words.js', 'regions.js', 'provinces.js'].map(f => textOf('src', f)), ...['all-cams', 'resting', 'sees', 'names', 'looks', 'geo', 'places', 'regions', 'areas', 'video', 'thumbs', 'thumbkind', 'fixes', 'moved', 'surf-spots', 'events'].map(f => textOf('research', f + '.json'))].join('')).toString(36);
+const versionOf = f => hash(textOf('src', 'static', f) + DATAV).toString(36);
+// One stylesheet for the whole site: src/styles.css, then every file in src/css in name order.
+const CSS = [textOf('src', 'styles.css'), ...fs.readdirSync(path.join(ROOT, 'src', 'css')).filter(f => f.endsWith('.css')).sort().map(f => textOf('src', 'css', f))].join('\n'), CSSV = hash(CSS).toString(36);
 const ICON = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const ICON_SEARCH = ICON('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>');
 const MENU = [['/browse', 'Browse', 'Every cam'], ['/map', 'Map', 'Cams on a world map'], ['/wall', 'Wall', 'Many cams at once'], ['/live/', 'Right now', 'Sunsets, snow, northern lights'], ['/guide/', 'Guides', 'Our best finds'],
@@ -738,10 +744,14 @@ function settle() { while (Atomics.load(GATE, 0) > 0) Atomics.wait(GATE, 0, Atom
 fs.mkdirSync(DIST, { recursive: true });
 for (const f of fs.readdirSync(DIST)) if (!BULK.includes(f)) fs.rmSync(path.join(DIST, f), { recursive: true, force: true });
 for (const d of BULK) fs.mkdirSync(path.join(DIST, d), { recursive: true });
-// One stylesheet for the whole site: src/styles.css, then every file in src/css in name order.
-fs.writeFileSync(path.join(DIST, 'styles.css'), [path.join(ROOT, 'src', 'styles.css'), ...fs.readdirSync(path.join(ROOT, 'src', 'css')).filter(f => f.endsWith('.css')).sort().map(f => path.join(ROOT, 'src', 'css', f))].map(f => fs.readFileSync(f, 'utf8')).join('\n'));
+fs.writeFileSync(path.join(DIST, 'styles.css'), CSS);
 // Favicons as real files (Google ignores data: URIs and wants 48px multiples); rendered from the SVGs and committed in src/static.
 fs.cpSync(path.join(ROOT, 'src', 'static'), DIST, { recursive: true });
+// Some scripts fetch a list of cams themselves; there too the name gets its version (see DATAV).
+for (const f of fs.readdirSync(path.join(ROOT, 'src', 'static')).filter(f => f.endsWith('.js'))) {
+  const a = fs.readFileSync(path.join(DIST, f), 'utf8'), b = a.replace(/'\/(all|places|towns|sunpts)\.js'/g, m => m.slice(0, -1) + '?v=' + DATAV + "'");
+  if (b !== a) fs.writeFileSync(path.join(DIST, f), b);
+}
 // Card picture for a mountain cam whose own picture may only be shown on its maker's terms (see thumb()).
 fs.writeFileSync(path.join(DIST, 'mountain.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="640" height="360" fill="#dfeaf6"/><circle cx="500" cy="92" r="34" fill="#f7dc94"/><path d="M0 250 90 170 170 226 268 118 360 214 452 146 560 232 640 178V360H0z" fill="#b4c8df"/><path d="M268 118 302 154 284 160 268 148 250 162 232 157z" fill="#fff"/><path d="M452 146 482 170 466 176 452 168 438 178 422 168z" fill="#fff"/><path d="M0 306 120 226 214 290 330 202 452 300 548 246 640 300V360H0z" fill="#7f9cbf"/><path d="M330 202 372 236 350 244 330 230 308 246 286 236z" fill="#fff"/><path d="M0 336 160 300 330 334 480 306 640 338V360H0z" fill="#4f7093"/></svg>`);
 // Card picture for a live-video cam we have no thumbnail of.
@@ -762,8 +772,8 @@ fs.writeFileSync(path.join(DIST, 'manifest.webmanifest'), JSON.stringify({
     { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }],
 }, null, 1));
 fs.writeFileSync(path.join(DIST, 'sw.js'), `// Watch This Cam service worker: network-first for the app, so rebuilds show at once; cache is the offline fallback.
-var V='wtc-v5';
-var SHELL=['/','/styles.css','/browse.html','/thrills.html','/map.html','/wall.html','/favourites.html','/about.html','/cam.js','/pick.js','/find.js','/icon.svg'];
+var V='wtc-${hash(DATAV + CSSV).toString(36)}';
+var SHELL=['/','/styles.css?v=${CSSV}','/browse.html','/thrills.html','/map.html','/wall.html','/favourites.html','/about.html','/cam.js?v=${versionOf('cam.js')}','/pick.js?v=${versionOf('pick.js')}','/find.js?v=${versionOf('find.js')}','/icon.svg'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL).catch(function(){});}).then(function(){return self.skipWaiting();}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
 self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;if(new URL(r.url).origin!==location.origin)return;
@@ -1007,7 +1017,7 @@ ${hubStates.length >= 4 ? `<div class="section-head"><h2>USA by state</h2></div>
 </div>
 </main>
 <script src="/home.js?v=${versionOf('home.js')}" defer></script>
-<script src="/globe.js?v=3" defer></script>` + footer);
+<script src="/globe.js?v=${versionOf('globe.js')}" defer></script>` + footer);
 
 // ---- Browse, favourites, the widget page, and the towns the search knows. They need ORDER and seoName, so this runs further down, right after /places.js is written. ----
 function findPages() {
@@ -1124,7 +1134,7 @@ g.querySelectorAll('.card').forEach(function(c){var p=c.getAttribute('data-p').s
 fs.writeFileSync(path.join(DIST, 'random.html'), head('Random cam | Watch This Cam', 'A random live camera.').replace('content="index,follow"', 'content="noindex,follow"') + `
 <canvas id="s" style="position:fixed;inset:0;width:100%;height:100%;background:#000;image-rendering:pixelated"></canvas>
 <div style="position:fixed;right:22px;top:18px;font:800 22px/1 'Courier New',monospace;color:#9bff9b;text-shadow:0 0 8px rgba(100,255,120,.7);letter-spacing:3px" id="ch"></div>
-<script src="/pick.js"></script>
+<script src="/pick.js?v=${versionOf('pick.js')}"></script>
 <script>
 function smart(){try{return localStorage.getItem('wtc_smart')!=='0'}catch(e){return true}}
 function vidOnly(){try{return localStorage.getItem('wtc_vid')==='1'}catch(e){return false}}
@@ -1424,8 +1434,8 @@ ${trip ? `<div class="box tripbox"><h3>Plan a trip</h3>${trip}</div>` : ''}
 </main>
 <canvas id="tvstatic"></canvas><div id="tvch"></div>
 <script>window.CAM=${inlineJson(D)};${c.tz || c.mla == null ? '' : `CAM.off=${GEO[c.country] ? GEO[c.country].off : Math.round((c.mln || 0) / 15)};`}</script>
-<script src="/pick.js"></script>
-<script src="/cam.js"></script>` + footer);
+<script src="/pick.js?v=${versionOf('pick.js')}"></script>
+<script src="/cam.js?v=${versionOf('cam.js')}"></script>` + footer);
 });
 
 // ---- About ----
@@ -1508,7 +1518,7 @@ const mapButton = (kind, slug, list) => list.some(c => ON_MAP.has(c)) ? `<a clas
 <ul class="mv-list">${hubCats.map(k => row('/kind/' + k, CATS[k], nByCat[k])).join('')}</ul>
 </section>
 </main>
-<script src="/mapview.js" defer></script>` + footer);
+<script src="/mapview.js?v=${versionOf('mapview.js')}" defer></script>` + footer);
 }
 
 // ---- The Wall ----
@@ -1520,7 +1530,7 @@ const WALL_LD = { '@context': 'https://schema.org', '@type': 'WebApplication', n
   description: 'A free wall of live webcams for a TV, tablet or spare screen. Shows 1 to 24 cameras at once, with a slideshow, your own choice of cameras and a link to open the same wall on another screen.',
   featureList: ['Up to 24 live cams on one screen', 'Pick your own cams and share the wall as a link', 'Ready-made walls: beaches, surf, ski, animals, city streets, sunrise and sunset', 'Slideshow that opens each cam full size', 'Works with a TV remote', 'Embed code for other websites'] };
 fs.writeFileSync(path.join(DIST, 'wall.html'), head('Live webcam wall for your TV, tablet or spare screen | Watch This Cam', 'Make a free wall of live webcams for a TV, tablet or spare screen. Show up to 24 cams at once, pick your own and share the link, or follow the sunrise and sunset around the planet.', null, '/wall.html', [WALL_LD]) + header + `
-<link rel="stylesheet" href="/wallscreen.css?v=6">
+<link rel="stylesheet" href="/wallscreen.css?v=${versionOf('wallscreen.css')}">
 <main class="wrap">
 <div class="section-head cw-hide"><h1>📺 Cam wall <span class="muted-h">live cams for a TV, tablet or spare screen</span></h1></div>
 <div class="cw-ctl cw-hide">
@@ -1568,7 +1578,7 @@ ${NY_ON ? `<h2>Follow midnight on New Year’s Eve</h2>
 <p>On this page, tap the name under any cam to open it on its own page.</p>
 </section>
 </main>
-<script src="/wall.js"></script><script src="/wallsets.js?v=2"></script><script src="/wallscreen.js?v=7"></script>` + footer);
+<script src="/wall.js?v=${DATAV}"></script><script src="/wallsets.js?v=${DATAV}"></script><script src="/wallscreen.js?v=${versionOf('wallscreen.js')}"></script>` + footer);
 
 // ---- Location & category landing pages (SEO hubs) ----
 fs.mkdirSync(path.join(DIST, 'place'), { recursive: true });
@@ -1788,7 +1798,7 @@ for (const k of hubCats) {
 <div class="hubhead"><h1>${surf ? 'Live surf cams, tides and surf report' : 'Live ' + esc(lc)}</h1><p>${introHtml(intro)}</p>${surf ? '<p>Pick your coast to see its cams side by side. Under each one: the next tide, and for the US, Ireland, the UK, Belgium and the Netherlands how big the waves are now and tomorrow.</p><p id="surftop"></p>' : ''}
 <div class="actions">${pickButton(list, say)}<a class="btn ghost" href="/browse.html#${k}"><span class="roomy">Filter in Browse</span><span class="tight">Filter</span></a>${['beach', 'surf', 'ski', 'wildlife', 'city'].includes(k) ? `<a class="btn ghost" href="/wall#mode=${k === 'wildlife' ? 'animals' : k}&n=6&screen=1"><span class="roomy">📺 Watch them on a wall</span><span class="tight">Wall</span></a>` : ''}</div>${surf ? '' : partChips(list, 'kind=' + k)}</div>
 ${surf ? coastSections(list) : start + sunGrid(how, shown, subWhere)}
-${surf ? `<p class="note">Tides come from <a href="https://tides.watch/">tides.watch</a>, our own tide site. Waves come from the US National Weather Service and, for Ireland, the UK, Belgium and the Netherlands, <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0). They are forecasts for the sea near each beach, so the waves on the cam can look bigger or smaller. Not for navigation, and not a safety check: ask locally before you paddle out. <span id="tidecredit"></span></p><script src="/tides.js" defer></script>` : ''}
+${surf ? `<p class="note">Tides come from <a href="https://tides.watch/">tides.watch</a>, our own tide site. Waves come from the US National Weather Service and, for Ireland, the UK, Belgium and the Netherlands, <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0). They are forecasts for the sea near each beach, so the waves on the cam can look bigger or smaller. Not for navigation, and not a safety check: ask locally before you paddle out. <span id="tidecredit"></span></p><script src="/tides.js?v=${versionOf('tides.js')}" defer></script>` : ''}
 ${list.length > shown.length + first.length ? `<p class="seeall"><a class="btn ghost" href="/browse?kind=${k}">See all ${many(n)}</a></p>` : ''}
 ${moreLinks(['Other kinds of cam', allKinds(k)], [`Where most of these are`, byNumber(Object.entries(list.filter(awake).reduce((n, c) => { if (countrySlug[c.country]) n[c.country] = (n[c.country] || 0) + 1; return n; }, {})).map(([co, n]) => [countryName[co], `/browse?kind=${k}&amp;country=${countrySlug[co]}`, n])).slice(0, 14)])}
 </main>${HUBJS}` + footer);
@@ -2059,7 +2069,7 @@ fs.writeFileSync(path.join(DIST, 'embed', 'wall.html'), `<!doctype html><html la
 #ewb a{color:#fff;font-weight:600;text-decoration:none}#ewb a:hover{text-decoration:underline}</style></head><body>
 <div id="ew"></div>
 <div id="ewb">Live cams via <a href="${SITE_URL}/wall" target="_blank" rel="noopener">Watch This Cam</a></div>
-<script src="/wallembed.js?v=3"></script>
+<script src="/wallembed.js?v=${versionOf('wallembed.js')}"></script>
 </body></html>`);
 const LIVE_PAGES = [
   { slug: 'sunset', mode: 'sunset', sun: 1, nav: 'Sunsets happening now', sub: 'Where the sun is going down', title: 'Watch a sunset right now: live cams where the sun is going down', metaTitle: 'Live sunset cams: watch the sun go down right now | Watch This Cam',
@@ -2096,7 +2106,7 @@ ${l.sun ? '<div id="sunplay"></div>\n' : ''}<div class="rank" id="rank"></div>
 ${l.sun ? `<p class="note"><span id="stamp"></span> We work out the sun's position at ${sunPts.length} outdoor camera locations as the page loads. Cloud cover is from the nearest forecast point, so the picture on a cam can differ a little, and not every camera faces the sun. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>.</p>` : `<p class="note"><span id="stamp"></span> ${l.mode === 'snow' ? `We check ${snowPts.length} places each time: ski areas first, then mountains, then towns in the cold parts of the world. It can snow at our other cams too. The weather is from the nearest forecast point, so the picture on a cam can differ a little` : `We check one camera location in each part of the world we cover (${nowPts.length} in all), so this is the ${l.mode === 'warm' ? 'warmest' : 'coldest'} of our cams, not of every place on earth`}. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>.</p>`}
 ${liveNav(l.slug)}
 </main>
-<script src="/${l.sun ? 'sunpts' : l.mode === 'snow' ? 'snowpts' : 'nowpts'}.js"></script><script src="/live.js?v=${versionOf('live.js')}"></script>` + footer);
+<script src="/${l.sun ? 'sunpts' : l.mode === 'snow' ? 'snowpts' : 'nowpts'}.js?v=${DATAV}"></script><script src="/live.js?v=${versionOf('live.js')}"></script>` + footer);
 }
 // Northern lights: NOAA's Kp index + the cams far enough north to see them.
 {
@@ -2138,7 +2148,7 @@ ${liveNav('northern-lights')}
 ${liveNav('earthquakes')}
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-<script src="/all.js"></script><script src="/live.js?v=${versionOf('live.js')}"></script>` + footer);
+<script src="/all.js?v=${DATAV}"></script><script src="/live.js?v=${versionOf('live.js')}"></script>` + footer);
 }
 // Newest cams: by the day each first appeared on the site (research/added.json, kept by merge.js).
 const ADDED_START = '2026-10-26';
@@ -2979,7 +2989,7 @@ ${menuBox('/new.html', 'Newest cams', newest.length ? newest.length.toLocaleStri
 </div>
 ${MENUPICK}
 </main>
-<script src="/snowpts.js" defer></script><script src="/live.js?v=${versionOf('live.js')}" defer></script>` + footer); }
+<script src="/snowpts.js?v=${DATAV}" defer></script><script src="/live.js?v=${versionOf('live.js')}" defer></script>` + footer); }
 // Homepage strip for live events (the homepage is written earlier; it carries a marker). It hides itself after "until".
 { const f = path.join(DIST, 'index.html'), ev = liveEvents[0];
   const strip = ev ? `<a class="nowstripe" href="${ev.p}" data-until="${ev.until || ''}"><span class="livedot"></span><b>Happening now</b><span>${esc(ev.short || ev.title)}: ${ev.n} cams and the official warnings</span><em>Watch →</em></a>
