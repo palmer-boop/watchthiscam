@@ -14,7 +14,7 @@
 #cwres [data-del] .cw-add { color: #1c7440; }
 /* The frame of the remote control on the set-up page. */
 body.cw-keys:not(.cw-on) main button:focus, body.cw-keys:not(.cw-on) main a:focus, body.cw-keys:not(.cw-on) main input:focus, body.cw-keys:not(.cw-on) main textarea:focus { outline: 4px solid #ffc83d; outline-offset: 0; box-shadow: 0 0 0 7px #16202f; }
-body.cw-keys:not(.cw-on) main .cw-c:focus { outline: 0; box-shadow: none; }
+body.cw-keys:not(.cw-on) main .cw-t:focus-within .cw-c:focus { outline: 0; box-shadow: none; }   /* the whole tile has the frame; browsers that do not know :focus-within keep it at the name */
 body.cw-keys:not(.cw-on) .cw-t:focus-within { box-shadow: 0 0 0 4px #ffc83d, 0 0 0 7px #16202f; }
 #cwbuild { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 4px; }
 #cwq, #cwlinkurl { font: inherit; font-size: 17px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); width: min(100%, 520px); }
@@ -48,7 +48,11 @@ body.cw-on .top, body.cw-on footer, body.cw-on .cw-hide { display: none !importa
 body.cw-on main { max-width: none; margin: 0; padding: 0; }
 body.cw-on .cw { position: fixed; top: 0; left: 0; right: 0; bottom: var(--cwb); gap: 8px; align-content: center; justify-content: center; background: #05080e; z-index: 60; }
 body.cw-on .cw-t { position: relative; border: 0; border-radius: 8px; box-shadow: 0 0 0 0 #ffc83d; transition: box-shadow .4s; }
-body.cw-on .cw-next, body.cw-keys .cw-t:focus-within, body.cw-on .cw-t[data-id]:hover { box-shadow: 0 0 0 4px #ffc83d; z-index: 1; }
+body.cw-on .cw-next, body.cw-on .cw-t[data-id]:hover { box-shadow: 0 0 0 4px #ffc83d; z-index: 1; }
+body.cw-keys .cw-t:focus-within { box-shadow: 0 0 0 4px #ffc83d; z-index: 1; }
+/* TV browsers from before 2017 do not know :focus-within. There the name of the cam gets the frame. */
+body.cw-on.cw-keys .cw-c:focus { outline: 4px solid #ffc83d; outline-offset: -4px; }
+body.cw-on.cw-keys .cw-t:focus-within .cw-c:focus { outline: 0; }
 body.cw-on .cw-t.cw-big { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 5; border-radius: 0; box-shadow: none !important; opacity: .999; grid-area: auto !important; }
 body.cw-on .cw-big .cw-c { font-size: clamp(18px, 1.6vw, 61px); }
 body.cw-on .cw-big .cw-p img { object-fit: contain; }
