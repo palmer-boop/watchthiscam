@@ -200,7 +200,7 @@
       f.title = c.n; f.tabIndex = -1;
       if (c.type === 'youtube') {
         f.onload = function () { listen(f); setTimeout(function () { listen(f); }, 2500); };
-        f.src = c.src + '&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+        f._at = Date.now(); f.src = c.src + '&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
       } else { f.onload = function () { f._in = true; }; f.src = c.src; }
       p.appendChild(f);
     }
@@ -232,10 +232,24 @@
     for (var i = 0; i < fs.length; i++) if (fs[i].contentWindow === e.source) {
       if (d.event === 'onError') swapEl(fs[i].parentNode.parentNode);
       else if (d.info && d.info.playbackQuality) fs[i].parentNode.setAttribute('data-q', d.info.playbackQuality);
-      if (d.info && typeof d.info.playerState === 'number') fs[i]._st = d.info.playerState;
+      if (d.info && typeof d.info.playerState === 'number') { if (fs[i]._st !== d.info.playerState) fs[i]._at = Date.now(); fs[i]._st = d.info.playerState; }
       break;
     }
   });
+  // A stream whose owner's computer has stopped is often still called live by YouTube and only shows a turning wheel. After half a minute it gives its place to the next cam:
+  // one at a time, at most twice an hour in the same place, and only while most of the others play. A browser that will not start players by itself is not sent round in circles.
+  var hid = 0, moved = [];
+  setInterval(function () {
+    var n = Date.now(), fs = [].filter.call(wall.getElementsByTagName('iframe'), function (f) { return f._at; });
+    if (document.hidden) { hid = n; return; }
+    if (n - hid < 40000 || fs.filter(function (f) { return f._st === 1; }).length * 2 <= fs.length) return;
+    for (var k = 0; k < fs.length; k++) {
+      var el = fs[k].parentNode.parentNode, i = [].indexOf.call(wall.children, el);
+      if (fs[k]._st !== 3 && fs[k]._st !== -1 || n - fs[k]._at < 32000) continue;
+      moved[i] = (moved[i] || []).filter(function (t) { return n - t < 36e5; });
+      if (moved[i].length < 2) { moved[i].push(n); swapEl(el); return; }
+    }
+  }, 5000);
   // Photo cams: fetch a fresh picture every 15 seconds, and only show it once it has loaded.
   setInterval(function () {
     if (document.hidden) return;

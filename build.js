@@ -152,7 +152,8 @@ const plainName = s => ' ' + s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').
 TIDES.forEach(s => { s.k = plainName(s.name); });
 // The tides.watch beach for a cam: one named in the cam's own name (40 km at most), else the nearest (25 km at most).
 const tideFor = c => { if (c.lat == null || c.lon == null || !['beach', 'surf', 'harbour', 'nature'].includes(c.category)) return null; const k = plainName(c.name); let best = null, bd = 1e9, named = null, nd = 40; for (const s of TIDES) { const d = kmBetween(c.lat, c.lon, s.lat, s.lon); if (d < bd) { bd = d; best = s; } if (d < nd && s.k.length > 6 && k.includes(s.k)) { nd = d; named = s; } } return named || (bd <= 25 ? best : null); };
-const embed = c => `https://www.youtube-nocookie.com/embed/${c.videoId}?autoplay=1&mute=1&playsinline=1&rel=0`;
+const embed = c => `https://www.youtube-nocookie.com/embed/${c.videoId}?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1`;
+const YTNOW = () => `<script src="/ytnow.js?v=${versionOf('ytnow.js')}" defer></script>`;   // a live stream that starts hours behind is moved to now
 // Nothing may lie on top of somebody else's player (YouTube asks that of everybody), so LIVE or RESTING stands in the line under the name. Our own photo cams have their label in the picture.
 const liveTag = c => RESTING[c.id] ? RESTING[c.id].own ? '' : '<span class="livetag rest">RESTING</span>' : c.type === 'image' && !c.isMjpeg ? '' : '<span class="livetag"><i></i>LIVE</span>';
 const dayWords = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });   // 22 December 2026
@@ -1303,7 +1304,7 @@ const inlineJson = o => JSON.stringify(o).replace(/</g, '\\u003c').replace(/>/g,
 // Embeddable version of a cam for other people's sites: /embed/<id> (noindex; the credit link in the snippet points at the cam page).
 function embedInner(c) {
   const t = esc(c.name);
-  if (isYT(c)) return `<iframe src="${embed(c)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${t}"></iframe>`;
+  if (isYT(c)) return `<iframe src="${embed(c)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${t}"></iframe>${YTNOW()}`;
   if (isPlayer(c)) return `<iframe src="${esc(c.embedUrl)}" allow="autoplay; fullscreen" allowfullscreen title="${t}"></iframe>`;
   const wid = windyId(c);
   if (wid) return `<iframe src="https://webcams.windy.com/webcams/public/embed/player/${wid}/day" allow="autoplay; fullscreen" allowfullscreen title="${t}"></iframe>`;
@@ -1436,7 +1437,7 @@ ${trip ? `<div class="box tripbox"><h3>Plan a trip</h3>${trip}</div>` : ''}
 <canvas id="tvstatic"></canvas><div id="tvch"></div>
 <script>window.CAM=${inlineJson(D)};${c.tz || c.mla == null ? '' : `CAM.off=${GEO[c.country] ? GEO[c.country].off : Math.round((c.mln || 0) / 15)};`}</script>
 <script src="/pick.js?v=${versionOf('pick.js')}"></script>
-<script src="/cam.js?v=${versionOf('cam.js')}"></script>` + footer);
+<script src="/cam.js?v=${versionOf('cam.js')}"></script>${isYT(c) && !ONYT(c) ? '\n' + YTNOW() : ''}` + footer);
 });
 
 // ---- About ----
@@ -1579,7 +1580,7 @@ ${NY_ON ? `<h2>Follow midnight on New Year’s Eve</h2>
 <p>On this page, tap the name under any cam to open it on its own page.</p>
 </section>
 </main>
-<script src="/wall.js?v=${DATAV}"></script><script src="/wallsets.js?v=${DATAV}"></script><script src="/wallscreen.js?v=${versionOf('wallscreen.js')}"></script>` + footer);
+${YTNOW()}<script src="/wall.js?v=${DATAV}"></script><script src="/wallsets.js?v=${DATAV}"></script><script src="/wallscreen.js?v=${versionOf('wallscreen.js')}"></script>` + footer);
 
 // ---- Location & category landing pages (SEO hubs) ----
 fs.mkdirSync(path.join(DIST, 'place'), { recursive: true });
@@ -2070,7 +2071,7 @@ fs.writeFileSync(path.join(DIST, 'embed', 'wall.html'), `<!doctype html><html la
 #ewb a{color:#fff;font-weight:600;text-decoration:none}#ewb a:hover{text-decoration:underline}</style></head><body>
 <div id="ew"></div>
 <div id="ewb">Live cams via <a href="${SITE_URL}/wall" target="_blank" rel="noopener">Watch This Cam</a></div>
-<script src="/wallembed.js?v=${versionOf('wallembed.js')}"></script>
+${YTNOW()}<script src="/wallembed.js?v=${versionOf('wallembed.js')}"></script>
 </body></html>`);
 const LIVE_PAGES = [
   { slug: 'sunset', mode: 'sunset', sun: 1, nav: 'Sunsets happening now', sub: 'Where the sun is going down', title: 'Watch a sunset right now: live cams where the sun is going down', metaTitle: 'Live sunset cams: watch the sun go down right now | Watch This Cam',
@@ -2107,7 +2108,7 @@ ${l.sun ? '<div id="sunplay"></div>\n' : ''}<div class="rank" id="rank"></div>
 ${l.sun ? `<p class="note"><span id="stamp"></span> We work out the sun's position at ${sunPts.length} outdoor camera locations as the page loads. Cloud cover is from the nearest forecast point, so the picture on a cam can differ a little, and not every camera faces the sun. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>.</p>` : `<p class="note"><span id="stamp"></span> ${l.mode === 'snow' ? `We check ${snowPts.length} places each time: ski areas first, then mountains, then towns in the cold parts of the world. It can snow at our other cams too. The weather is from the nearest forecast point, so the picture on a cam can differ a little` : `We check one camera location in each part of the world we cover (${nowPts.length} in all), so this is the ${l.mode === 'warm' ? 'warmest' : 'coldest'} of our cams, not of every place on earth`}. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>.</p>`}
 ${liveNav(l.slug)}
 </main>
-<script src="/${l.sun ? 'sunpts' : l.mode === 'snow' ? 'snowpts' : 'nowpts'}.js?v=${DATAV}"></script><script src="/live.js?v=${versionOf('live.js')}"></script>` + footer);
+${l.sun ? YTNOW() : ''}<script src="/${l.sun ? 'sunpts' : l.mode === 'snow' ? 'snowpts' : 'nowpts'}.js?v=${DATAV}"></script><script src="/live.js?v=${versionOf('live.js')}"></script>` + footer);
 }
 // Northern lights: NOAA's Kp index + the cams far enough north to see them.
 {
