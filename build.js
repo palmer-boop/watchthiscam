@@ -2671,6 +2671,7 @@ const ARTICLES = [
     metaTitle: 'Live Canada webcams — Banff, Niagara Falls, Whistler and Tofino | Watch This Cam',
     desc: 'Live webcams from across Canada: Niagara Falls, the CN Tower, Banff and Canmore in the Rockies, Whistler, Tofino’s storm beaches, Quebec City and the polar bear coast at Churchill.',
     lede: 'Canada is big, so these cams cover a lot of ground: the Rockies, the Pacific surf, the Great Lakes and the edge of the Arctic. Most are run by the town, park, hotel or ski hill you are looking at.',
+    foot: 'Canada is wide: it can be breakfast time in Halifax and still pitch dark in Vancouver. If you are watching from Ireland, our sister site Irish Around Canada shows <a href="https://irisharoundcanada.com/time-difference-ireland-canada/">what time it is now in each Canadian city</a>.',
     picks: [
       { id: 'niagara-falls-3', why: 'Niagara Falls, on the border between Ontario and New York.' },
       { id: 'toronto-cn-tower-and-the-gardiner-expres', why: 'The CN Tower in Toronto, with the Gardiner Expressway below it.' },
@@ -2880,7 +2881,7 @@ for (const a of ARTICLES) {
 <main class="wrap article">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/guide/">Guides</a> › ${esc(a.title)}</nav>
 <div class="hubhead"><h1>${esc(a.title)}</h1><p class="lede">${esc(a.lede)}</p>${a.slug === 'christmas-live-cams' && XMAS_ON ? '<div class="actions"><a class="btn" href="/wall#mode=christmas&amp;n=6&amp;zoom=60">🎄 Watch the squares on your TV</a></div>' : ''}${a.slug === 'new-years-eve-live-cams' && NY_ON ? '<div class="actions"><a class="btn" href="/wall#mode=newyear&amp;n=6&amp;zoom=60">🎆 Follow midnight on your TV</a></div><p style="margin-top:12px">One wall that moves from city to city as midnight arrives. On a TV, type <b>watchthiscam.com/midnight</b>.</p>' : ''}</div>
-<div class="picklist">${picksHtml}</div>
+<div class="picklist">${picksHtml}</div>${a.foot ? `\n<p class="note">${a.foot}</p>` : ''}
 ${guideTrips(a.slug)}
 <div style="margin:8px 0 40px"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a> <a class="btn ghost" href="/guide/">More guides</a></div>
 </main>${a.moment ? `
