@@ -367,6 +367,8 @@ const CITIES = [
   ['Lake Constance','DE|CH|AT',['bodensee','lake constance','romanshorn','rorschach','rorschacherberg','altenrhein','friedrichshafen','langenargen','lindau','konstanz','constance','meersburg','überlingen','kreuzlingen','arbon','bregenz','hard','mainau','radolfzell','immenstaad','hagnau','kressbronn','reichenau'],47.6,9.4,'Europe/Berlin','',1],
   ['Vorarlberg','AT',['vorarlberg','dornbirn','andelsbuch','damüls','feldkirch','bludenz','gargellen','tschagguns','schröcken','montafon','bregenzerwald','gaschurn','schruns','mellau','warth','diedamskopf','sibratsgfäll'],47.25,9.9,'Europe/Vienna','',1],
   ['Semmering','AT',['semmering'],47.64,15.83,'Europe/Vienna'],
+  // 23 Dec 2026
+  ['Varberg','SE',['varberg','apelviken'],57.10,12.25,'Europe/Stockholm'],['Szeged Zoo','HU',['szeged zoo'],46.25,20.117,'Europe/Budapest'],
   ['Engadine','CH',['engadin','engadine','st. moritz','silvaplana','maloja','pontresina','morteratsch','zuoz','corvatsch','diavolezza','samedan'],46.5,9.85,'Europe/Zurich','',1],
   ['Scheveningen and The Hague','NL',['scheveningen','the hague','den haag','kijkduin','wassenaar','wassenaarse slag'],52.1,4.28,'Europe/Amsterdam','',2],
   ['Texel','NL',['texel','de koog','oudeschild'],53.06,4.8,'Europe/Amsterdam','',2],
@@ -539,7 +541,7 @@ const healed = v => { for (let n = 0; HEAL[v] && n < 8; n++) v = HEAL[v]; return
 // Hand-picked members of a themed page, by YouTube video id (research/theme-picks.json): the name alone does not say "this is indoors".
 { let TP = {}; try { TP = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'theme-picks.json'))); } catch (e) {}
   for (const t of THEMES) { const ids = new Set((Array.isArray(TP[t.slug]) ? TP[t.slug] : []).map(healed)); if (ids.size) for (const c of cams) if (c.videoId && ids.has(c.videoId) && !c.themes.includes(t.slug)) c.themes.push(t.slug); } }
-const AT_PLACE = /^(Lake|Mount) |^(June Mountain|Mammoth Mountain|Kilauea|Sakurajima|Morskie Oko|Cape Canaveral|Starbase|Mobile Bay|Snoqualmie Pass)$/, ON_PLACE = / Island$|^Isle of |^(Oregon|Belgian|Slovenian) Coast$|^(Martha.s Vineyard|Cape Cod|Outer Banks|Italian Riviera|Mauna Kea and Mauna Loa)$/;
+const AT_PLACE = /^(Lake|Mount) | Zoo$|^(June Mountain|Mammoth Mountain|Kilauea|Sakurajima|Morskie Oko|Cape Canaveral|Starbase|Mobile Bay|Snoqualmie Pass)$/, ON_PLACE = / Island$|^Isle of |^(Oregon|Belgian|Slovenian) Coast$|^(Martha.s Vineyard|Cape Cod|Outer Banks|Italian Riviera|Mauna Kea and Mauna Loa)$/;
 const inWord = name => AT_PLACE.test(name) ? 'at' : ON_PLACE.test(name) ? 'on' : 'in';
 const inThe = name => (NEEDS_THE.has(name) ? 'the ' : '') + name, many = n => n.toLocaleString('en-US');
 for (const c of cams) if (!awake(c)) c.blurb = `This camera${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''} ${OWN_PAGE[c.id] ? 'cannot be played here at the moment, but you can watch it on YouTube' : OWNSITE(c) ? 'is shown by its owner on its own website only' : RESTING[c.id].yt ? 'can only be watched on YouTube at the moment' : 'is having a rest: it had stopped when we last checked'}. ${OWNSITE(c) ? 'We link to it there.' : 'We keep its page in case it comes back.'}`;

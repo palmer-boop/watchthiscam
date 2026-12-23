@@ -16626,5 +16626,491 @@
   "category": "harbour",
   "area": "Rabac, Istria",
   "hand": 1
+ },
+ "OYVUBm7AB1Y": {
+  "note": "Weymouth: Bowleaze Cove",
+  "name": "Weymouth: Bowleaze Cove",
+  "country": "GB",
+  "category": "beach",
+  "area": "Weymouth, Dorset",
+  "hand": 1
+ },
+ "X7_o1eJmOLA": {
+  "note": "Fort William: a wide view of Loch Linnhe",
+  "name": "Fort William: a wide view of Loch Linnhe",
+  "country": "GB",
+  "category": "nature",
+  "area": "Fort William, Scotland",
+  "hand": 1
+ },
+ "CEw-hDAu0s4": {
+  "note": "Southampton: boats on the River Itchen",
+  "name": "Southampton: boats on the River Itchen",
+  "country": "GB",
+  "category": "harbour",
+  "area": "Southampton",
+  "hand": 1
+ },
+ "wYlAi6QhNSA": {
+  "note": "Southampton: masts and ships off Town Quay",
+  "name": "Southampton: masts and ships off Town Quay",
+  "country": "GB",
+  "category": "harbour",
+  "area": "Southampton",
+  "hand": 1
+ },
+ "SkUhHlRmrQw": {
+  "note": "Fawley: the refinery on Southampton Water",
+  "name": "Fawley: the refinery on Southampton Water",
+  "country": "GB",
+  "category": "other",
+  "area": "Fawley, Hampshire",
+  "hand": 1
+ },
+ "YzpJc0otTFs": {
+  "note": "York: fast trains on the East Coast Main Line",
+  "name": "York: fast trains on the East Coast Main Line",
+  "country": "GB",
+  "category": "transport",
+  "area": "Shipton by Beningbrough, York",
+  "hand": 1
+ },
+ "Crz-tlGuPZo": {
+  "note": "Crowcombe: a country station on the steam line",
+  "name": "Crowcombe: a country station on the steam line",
+  "country": "GB",
+  "category": "transport",
+  "area": "Crowcombe Heathfield, Somerset",
+  "hand": 1
+ },
+ "YHILlgN9cFs": {
+  "note": "Williton: the signal box and the station",
+  "name": "Williton: the signal box and the station",
+  "country": "GB",
+  "category": "transport",
+  "area": "Williton, Somerset",
+  "hand": 1
+ },
+ "cO1MFjvfKUE": {
+  "note": "Minehead: old wagons beside the railway",
+  "name": "Minehead: old wagons beside the railway",
+  "country": "GB",
+  "category": "transport",
+  "area": "Minehead, Somerset",
+  "hand": 1
+ },
+ "PUXldSyRCFU": {
+  "note": "Ingrow West: wagons beside the Worth Valley line",
+  "name": "Ingrow West: wagons beside the Worth Valley line",
+  "country": "GB",
+  "category": "transport",
+  "area": "Ingrow, West Yorkshire",
+  "hand": 1
+ },
+ "Dz-VQup0fCg": {
+  "note": "Bewdley North: the signal box and the junction",
+  "name": "Bewdley North: the signal box and the junction",
+  "country": "GB",
+  "category": "transport",
+  "area": "Bewdley, Worcestershire",
+  "hand": 1
+ },
+ "aS3PVRZzV50": {
+  "note": "Millport: the bay on the Isle of Cumbrae",
+  "name": "Millport: the bay on the Isle of Cumbrae",
+  "country": "GB",
+  "category": "harbour",
+  "area": "Millport, Isle of Cumbrae",
+  "hand": 1
+ },
+ "o8fTmQErIko": {
+  "note": "Sheffield: a wide view over the edge of the city",
+  "name": "Sheffield: a wide view over the edge of the city",
+  "country": "GB",
+  "category": "city",
+  "area": "Sheffield",
+  "hand": 1
+ },
+ "U3aOAKKTA60": {
+  "note": "Otrokovice: the green square at Baťov",
+  "name": "Otrokovice: the green square at Baťov",
+  "country": "CZ",
+  "category": "city",
+  "area": "Otrokovice, Zlín Region",
+  "hand": 1
+ },
+ "NoK5fO1Lx8o": {
+  "note": "Zlín: Náměstí Práce and the brick factory town",
+  "name": "Zlín: Náměstí Práce and the brick factory town",
+  "country": "CZ",
+  "category": "city",
+  "area": "Zlín",
+  "hand": 1
+ },
+ "0DSI1AnYb1c": {
+  "note": "Kroměříž: Hanácké náměstí",
+  "name": "Kroměříž: Hanácké náměstí",
+  "country": "CZ",
+  "category": "city",
+  "area": "Kroměříž",
+  "hand": 1
+ },
+ "vmNQjvCC3Ws": {
+  "note": "Amsterdam: trains at the Dijksgracht",
+  "name": "Amsterdam: trains at the Dijksgracht",
+  "country": "NL",
+  "category": "transport",
+  "area": "Amsterdam",
+  "hand": 1
+ },
+ "JACr5CpjS_Q": {
+  "note": "Groningen: traffic on the southern ring road",
+  "name": "Groningen: traffic on the southern ring road",
+  "country": "NL",
+  "category": "traffic",
+  "area": "Groningen",
+  "hand": 1
+ },
+ "wHhs_Ef8LSU": {
+  "note": "Rotterdam: the Hofplein fountain from high above",
+  "name": "Rotterdam: the Hofplein fountain from high above",
+  "country": "NL",
+  "category": "city",
+  "area": "Rotterdam",
+  "hand": 1
+ },
+ "Ud7I4jprFN0": {
+  "note": "Maasvlakte: the beach beside the port of Rotterdam",
+  "name": "Maasvlakte: the beach beside the port of Rotterdam",
+  "country": "NL",
+  "category": "beach",
+  "area": "Maasvlakte, Rotterdam",
+  "hand": 1
+ },
+ "L76VKII_Z7k": {
+  "note": "Noordwijk aan Zee: the lighthouse on the boulevard",
+  "name": "Noordwijk aan Zee: the lighthouse on the boulevard",
+  "country": "NL",
+  "category": "beach",
+  "area": "Noordwijk",
+  "hand": 1
+ },
+ "f_CtUNq1FR0": {
+  "note": "Texel: the beach pavilion at De Koog",
+  "name": "Texel: the beach pavilion at De Koog",
+  "country": "NL",
+  "category": "beach",
+  "area": "Texel",
+  "hand": 1
+ },
+ "0gh8j7k8WtM": {
+  "note": "Urk: the lifeboat and the sailing boats",
+  "name": "Urk: the lifeboat and the sailing boats",
+  "country": "NL",
+  "category": "harbour",
+  "area": "Urk",
+  "hand": 1
+ },
+ "wwLLFholWn4": {
+  "note": "Norway: a tour of lighthouses along the coast",
+  "name": "Norway: a tour of lighthouses along the coast",
+  "country": "NO",
+  "category": "landmark",
+  "hand": 1
+ },
+ "SY-Z3O9oYkU": {
+  "note": "Norway: a tour of views around the country",
+  "name": "Norway: a tour of views around the country",
+  "country": "NO",
+  "category": "nature",
+  "hand": 1
+ },
+ "m0dTtGEcPEg": {
+  "note": "Molde: the marina, the fjord and the mountains",
+  "name": "Molde: the marina, the fjord and the mountains",
+  "country": "NO",
+  "category": "harbour",
+  "area": "Molde",
+  "hand": 1
+ },
+ "jQrqWYe5Cn4": {
+  "note": "Levi, Lapland: the chairlift at Levi West",
+  "name": "Levi, Lapland: the chairlift at Levi West",
+  "country": "FI",
+  "category": "ski",
+  "area": "Levi, Kittilä",
+  "hand": 1
+ },
+ "JnJhFYhIjFs": {
+  "note": "Helsinki: the ferry terminal at West Harbour",
+  "name": "Helsinki: the ferry terminal at West Harbour",
+  "country": "FI",
+  "category": "harbour",
+  "area": "Helsinki",
+  "hand": 1
+ },
+ "3aZNOTRB6lU": {
+  "note": "Reposaari, Pori: the sea and the port",
+  "name": "Reposaari, Pori: the sea and the port",
+  "country": "FI",
+  "category": "harbour",
+  "area": "Reposaari, Pori",
+  "hand": 1
+ },
+ "1yAvOxWFjro": {
+  "note": "Padasjoki: the lake harbour on Päijänne",
+  "name": "Padasjoki: the lake harbour on Päijänne",
+  "country": "FI",
+  "category": "harbour",
+  "area": "Padasjoki",
+  "hand": 1
+ },
+ "jGBVykzdCZU": {
+  "note": "Raahe: the small boat harbour and the islands",
+  "name": "Raahe: the small boat harbour and the islands",
+  "country": "FI",
+  "category": "harbour",
+  "area": "Raahe",
+  "hand": 1
+ },
+ "I-fAu5oh7qM": {
+  "note": "Helsinki: the cathedral above the rooftops",
+  "name": "Helsinki: the cathedral above the rooftops",
+  "country": "FI",
+  "category": "landmark",
+  "area": "Helsinki",
+  "hand": 1
+ },
+ "yrtg9sNQPms": {
+  "note": "Semmering: the top of the Hirschenkogel",
+  "name": "Semmering: the top of the Hirschenkogel",
+  "country": "AT",
+  "category": "ski",
+  "area": "Semmering, Lower Austria",
+  "hand": 1
+ },
+ "Cvq4bK6iL2Q": {
+  "note": "Bușteni: the main street below the mountains",
+  "name": "Bușteni: the main street below the mountains",
+  "country": "RO",
+  "category": "mountain",
+  "area": "Bușteni",
+  "hand": 1
+ },
+ "MMHk1MFS4I8": {
+  "note": "Cluj-Napoca: Lucian Blaga Square",
+  "name": "Cluj-Napoca: Lucian Blaga Square",
+  "country": "RO",
+  "category": "city",
+  "area": "Cluj-Napoca",
+  "hand": 1
+ },
+ "Ztnj0fcbB_I": {
+  "note": "Codlea: the square by the museum",
+  "name": "Codlea: the square by the museum",
+  "country": "RO",
+  "category": "city",
+  "area": "Codlea, Brașov County",
+  "hand": 1
+ },
+ "nyrqDkiOyRw": {
+  "note": "Pitești: the lake beside the town",
+  "name": "Pitești: the lake beside the town",
+  "country": "RO",
+  "category": "nature",
+  "area": "Pitești, Argeș",
+  "hand": 1
+ },
+ "BhW0jfuCb7w": {
+  "note": "Hildesheim: Platz An der Lilie from above",
+  "name": "Hildesheim: Platz An der Lilie from above",
+  "country": "DE",
+  "category": "city",
+  "area": "Hildesheim",
+  "hand": 1
+ },
+ "pwC0sesDg0Q": {
+  "note": "Bad Wildungen: the street at the Kurschatten fountain",
+  "name": "Bad Wildungen: the street at the Kurschatten fountain",
+  "country": "DE",
+  "category": "city",
+  "area": "Bad Wildungen, Hesse",
+  "hand": 1
+ },
+ "7KXim_pTDD4": {
+  "note": "Nieuwpoort: the beach and the promenade",
+  "name": "Nieuwpoort: the beach and the promenade",
+  "country": "BE",
+  "category": "beach",
+  "area": "Nieuwpoort",
+  "hand": 1
+ },
+ "HQpfmh27VMs": {
+  "note": "Zeebrugge: the beach and the dunes",
+  "name": "Zeebrugge: the beach and the dunes",
+  "country": "BE",
+  "category": "beach",
+  "area": "Zeebrugge",
+  "hand": 1
+ },
+ "ThVtj7egCKY": {
+  "note": "Heist-aan-Zee: the wide beach",
+  "name": "Heist-aan-Zee: the wide beach",
+  "country": "BE",
+  "category": "beach",
+  "area": "Heist, Knokke-Heist",
+  "hand": 1
+ },
+ "t8yfSxNO73o": {
+  "note": "Oudenaarde: the view from St Walburga's tower",
+  "name": "Oudenaarde: the view from St Walburga's tower",
+  "country": "BE",
+  "category": "landmark",
+  "area": "Oudenaarde",
+  "hand": 1
+ },
+ "WATVYhD_13E": {
+  "note": "Bektaş Yaylası: a street in the mountains",
+  "name": "Bektaş Yaylası: a street in the mountains",
+  "country": "TR",
+  "category": "mountain",
+  "area": "Dereli, Giresun",
+  "hand": 1
+ },
+ "RVGMaH9x-bo": {
+  "note": "Paşakonağı Yaylası: a road in the highlands",
+  "name": "Paşakonağı Yaylası: a road in the highlands",
+  "country": "TR",
+  "category": "mountain",
+  "area": "Bulancak, Giresun",
+  "hand": 1
+ },
+ "WyeDROZZAsU": {
+  "note": "Kulakkaya Yaylası: houses below the forest",
+  "name": "Kulakkaya Yaylası: houses below the forest",
+  "country": "TR",
+  "category": "mountain",
+  "area": "Dereli, Giresun",
+  "hand": 1
+ },
+ "TFqty0DZz6c": {
+  "note": "Eğrianbar: a green valley near the Black Sea",
+  "name": "Eğrianbar: a green valley near the Black Sea",
+  "country": "TR",
+  "category": "mountain",
+  "area": "Dereli, Giresun",
+  "hand": 1
+ },
+ "6EUXe2Wn01A": {
+  "note": "Istanbul Airport: planes on the taxiways",
+  "name": "Istanbul Airport: planes on the taxiways",
+  "country": "TR",
+  "category": "transport",
+  "area": "Istanbul Airport",
+  "hand": 1
+ },
+ "fKgK_p9ruYM": {
+  "note": "Istanbul Airport: the runways and the grass",
+  "name": "Istanbul Airport: the runways and the grass",
+  "country": "TR",
+  "category": "transport",
+  "area": "Istanbul Airport",
+  "hand": 1
+ },
+ "7TVhopVz3Gg": {
+  "note": "Varberg: the open sea at Apelviken",
+  "name": "Varberg: the open sea at Apelviken",
+  "country": "SE",
+  "category": "beach",
+  "area": "Varberg",
+  "hand": 1
+ },
+ "3-KUsGr610k": {
+  "note": "Varberg: the little bay of Solviken",
+  "name": "Varberg: the little bay of Solviken",
+  "country": "SE",
+  "category": "nature",
+  "area": "Varberg",
+  "hand": 1
+ },
+ "asYoYsQu42k": {
+  "note": "Huddinge: the ski slope at Flottsbro",
+  "name": "Huddinge: the ski slope at Flottsbro",
+  "country": "SE",
+  "category": "ski",
+  "area": "Huddinge, Stockholm",
+  "hand": 1
+ },
+ "CTi4kBChC9g": {
+  "note": "Sebechleby: the meadow at Stará Hora",
+  "name": "Sebechleby: the meadow at Stará Hora",
+  "country": "SK",
+  "category": "nature",
+  "area": "Sebechleby",
+  "hand": 1
+ },
+ "wkfL5Dua6gc": {
+  "note": "Budapest Zoo: the savanna yard",
+  "name": "Budapest Zoo: the savanna yard",
+  "country": "HU",
+  "category": "wildlife",
+  "area": "Budapest",
+  "hand": 1
+ },
+ "9rgGCUKlSR4": {
+  "note": "Szeged Zoo: the giraffes",
+  "name": "Szeged Zoo: the giraffes",
+  "country": "HU",
+  "category": "wildlife",
+  "area": "Szeged",
+  "hand": 1
+ },
+ "Ysk-sWSKLVU": {
+  "note": "Szeged Zoo: the camels",
+  "name": "Szeged Zoo: the camels",
+  "country": "HU",
+  "category": "wildlife",
+  "area": "Szeged",
+  "hand": 1
+ },
+ "vqGYH3A7hgU": {
+  "note": "Sofia: Boyana and the top of Mount Vitosha",
+  "name": "Sofia: Boyana and the top of Mount Vitosha",
+  "country": "BG",
+  "category": "mountain",
+  "area": "Sofia",
+  "hand": 1
+ },
+ "Z80BrlmJ_2o": {
+  "note": "Nuuk Airport North",
+  "name": "Nuuk Airport North",
+  "country": "GL",
+  "category": "transport",
+  "area": "Nuuk",
+  "hand": 1
+ },
+ "He8Yln3J_N0": {
+  "note": "Qaarsut Airport West",
+  "name": "Qaarsut Airport West",
+  "country": "GL",
+  "category": "transport",
+  "area": "Qaarsut",
+  "hand": 1
+ },
+ "87ZUuR9E3-s": {
+  "note": "Kulusuk Airport West",
+  "name": "Kulusuk Airport West",
+  "country": "GL",
+  "category": "transport",
+  "area": "Kulusuk",
+  "hand": 1
+ },
+ "LeE4Nz-M2fA": {
+  "note": "Ilulissat, Greenland: the airport, looking north",
+  "name": "Ilulissat, Greenland: the airport, looking north",
+  "country": "GL",
+  "category": "transport",
+  "area": "Ilulissat",
+  "hand": 1
  }
 }

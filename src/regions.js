@@ -53,6 +53,7 @@ const REGIONS = [
   ['eastern-norway', 'Eastern Norway', 'NO', { p: ['Oppland', 'Hedmark', 'Buskerud', 'Telemark', 'Oslo', 'Akershus', 'Østfold', 'Vestfold'] }, 'Oslo and its fjord, and the ski slopes inland.'],
   ['swedish-lapland', 'Swedish Lapland', 'SE', { p: ['Norrbotten', 'Västerbotten'] }, 'Forests, mountains and small towns in Sweden’s far north, with cams that watch for the northern lights.', { also: 'norrbotten' }],
   ['swedish-west-coast', 'Swedish West Coast', 'SE', { p: ['Halland', 'Västra Götaland'] }, 'Gothenburg, and the beach towns to the south of it.', { the: 1, at: 'on the Swedish West Coast', also: 'halland bohuslan' }],
+  ['giresun', 'Giresun', 'TR', { p: ['Giresun'], add: ['pasakonagi-yaylasi-a-road-in-the-highlands'] }, 'Green mountains behind the Black Sea coast, with villages and high summer pastures.', { also: 'karadeniz yayla' }],
   ['dalarna-and-jamtland', 'Dalarna and Jämtland', 'SE', { p: ['Dalarna', 'Jämtland'] }, 'Ski slopes, forests and lakes in the middle of Sweden.'],
   ['finnish-lapland', 'Finnish Lapland', 'FI', { p: ['Lapland'] }, 'Fells, forests and Santa’s village at Rovaniemi, with cams that watch for the northern lights.', { also: 'lappi lapland' }],
   ['finnish-lakeland', 'Finnish Lakeland', 'FI', { p: ['Northern Savonia', 'Southern Savonia', 'Central Finland', 'Päijänne Tavastia', 'North Karelia', 'South Karelia'] }, 'Lakes beyond counting, wooded islands and market squares.', { also: 'savonia karelia' }],
