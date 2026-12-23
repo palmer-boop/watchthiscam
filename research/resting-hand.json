@@ -205,5 +205,23 @@
   "seen": "2026-12-23",
   "why": "YouTube still calls it live, but its picture stands still and the real player only shows a turning wheel (looked twice in the evening of 23 December)",
   "until": "2026-12-28"
+ },
+ "the-big-texan-steak-ranch-amarillo": {
+  "last": "2026-12-22",
+  "seen": "2026-12-23",
+  "why": "the player only says \"Connecting to camera\" (looked in the morning and in the evening of 23 December)",
+  "until": "2026-12-28"
+ },
+ "timmins-ontario": {
+  "last": "2026-12-22",
+  "seen": "2026-12-23",
+  "why": "the player only says \"Connecting\" and its picture is not there (404; looked in the morning and in the evening of 23 December)",
+  "until": "2026-12-28"
+ },
+ "diamond-lake-junction-cascades": {
+  "last": "2026-12-21",
+  "seen": "2026-12-23",
+  "why": "the road office shows \"This image is currently unavailable\" since 21 December (looked again in the evening of 23 December)",
+  "until": "2026-12-28"
  }
 }

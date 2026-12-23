@@ -462,7 +462,7 @@ function placeOf(c, d) {
   const from = c.country === 'CA' && c.loc !== 'country' && PROVS[c.id] ? OVER[PROVS[c.id][0]] || PROVS[c.id][0] : '';
   let prov = CANADA.test(from) ? from : ''; if (prov) { own = own.replace('Montréal', 'Montreal'); own = own.replace(/, (AB|BC|MB|NB|NL|NS|ON|PE|QC|SK|YT)\b/, ''); if (own.split(', ').some(x => CANADA.test(x))) prov = ''; }
   if (c.country === 'US' && c.state) own = own.replace(/, [A-Z]{2}(?=$|, )/, '');                                             // "Portsmouth, NH" is the page's name; the state follows in full
-  const bits = [...new Set([own, c.state, prov, c.countryLabel].filter(Boolean).join(', ').split(', '))];
+  const bits = [...new Set([own, c.state || c.prov, prov, c.countryLabel].filter(Boolean).join(', ').split(', '))];
   return bits.filter((x, i) => !(i && bits[i - 1].endsWith(' ' + x) && (i === bits.length - 1 || x === c.state))).join(', ');   // "North Iceland" says the country already, "Central Florida" the state
 }
 for (const c of cams) {
@@ -472,6 +472,7 @@ for (const c of cams) {
   else if (d) { const h = hash(c.id); c.lat = +(d.lat + ((h % 100) / 100 - 0.5) * 0.05).toFixed(4); c.lon = +(d.lon + ((Math.floor(h / 100) % 100) / 100 - 0.5) * 0.05).toFixed(4); }   // city-level only
   if (c.country === 'US' && !c.state) c.state = (d && d.st) || stateFromName(c.name || '') || (/caltrans/i.test(c.channel || '') ? 'California' : '');
   if (!c.tz) c.tz = (d && d.tz) || (c.country === 'US' ? STATE_TZ[c.state] : c.country === 'CA' ? CANADA_TZ[c.state] : COUNTRY_TZ[c.country]) || '';
+  if (c.country !== 'US' && c.state) { c.prov = c.state; c.state = ''; }   // a state is one of the USA here: the lists, the cards and the buttons count on that
   // Map position + how sure we are of it: 'exact' (the camera), 'city' (somewhere in its city), 'country' (centroid, nudged apart).
   const g = GEO[c.country], h = hash(c.id);
   if (c.lat != null && c.lon != null) { c.mla = +(+c.lat).toFixed(3); c.mln = +(+c.lon).toFixed(3); c.loc = c.exact ? 'exact' : 'city'; }
@@ -819,9 +820,9 @@ const livePill = c => RESTING[c.id] ? `<span class="pill snap">RESTING</span>` :
   ? `<span class="pill snap"><span class="dot"></span>PHOTO</span>`
   : `<span class="pill"><span class="dot"></span>LIVE</span>`;
 const cardWith = (c, sub, say) => isFW(c) ? `<div class="card"><a class="thumb" href="${esc(c.source)}" target="_blank" rel="noopener" title="Opens this camera on foto-webcam.eu">${livePill(c)}<span class="pill out">foto-webcam.eu ↗</span><img loading="lazy" ${HIDECARD} src="${esc(realThumb(c))}" alt="${esc(c.name)}"></a>
-<a class="meta" href="/cam/${c.id}.html"><b>${flag(c.country) ? flag(c.country) + ' ' : ''}${esc(c.name)}</b>${say ? `<em>${esc(say)}</em>` : ''}<span>${esc(sub)}</span></a></div>` : `<a class="card" href="/cam/${c.id}.html">
+<a class="meta" href="/cam/${c.id}.html"><b>${flag(c.country) ? flag(c.country) + ' ' : ''}${esc(c.name)}</b>${say ? `<em>${esc(say)}</em>` : ''}${sub ? `<span>${esc(sub)}</span>` : ''}</a></div>` : `<a class="card" href="/cam/${c.id}.html">
 <div class="thumb">${livePill(c)}<img loading="lazy"${(netOf(c) || {}).bust && c.type === 'image' ? ` onload="if(!this.dataset.k){this.dataset.k=1;this.src+='?t='+Math.floor(Date.now()/6e5)}"` : ''}${c.strip ? ' style="object-position:39.8% 0"' : pano(c) ? ` style="object-position:${panoAt(c)}% 50%"` : ''} ${HIDECARD}${dayAt(c)} src="${esc(thumb(c))}" alt="${esc(c.name)}"></div>
-<div class="meta"><b>${flag(c.country) ? flag(c.country) + ' ' : ''}${esc(c.name)}</b>${say ? `<em>${esc(say)}</em>` : ''}<span>${esc(sub)}</span></div></a>`;
+<div class="meta"><b>${flag(c.country) ? flag(c.country) + ' ' : ''}${esc(c.name)}</b>${say ? `<em>${esc(say)}</em>` : ''}${sub ? `<span>${esc(sub)}</span>` : ''}</div></a>`;
 const landKind = c => [c.countryLabel, c.catLabel].filter(Boolean).join(' · '), card = c => cardWith(c, landKind(c));
 
 // ---- Homepage ----
@@ -894,6 +895,12 @@ const themeCams = {}; THEMES.forEach(t => themeCams[t.slug] = cams.filter(c => c
 const hubThemes = THEMES.filter(t => themeCams[t.slug].length >= 4);
 const hubThemeSet = new Set(hubThemes.map(t => t.slug));
 const themeBySlug = {}; THEMES.forEach(t => themeBySlug[t.slug] = t);
+// Ski pages by area, /ski/colorado: the table is src/ski.js. An area needs ten cams that are awake.
+const SKI = require('./src/ski.js').map(a => ({ ...a, cams: restLast(bestFirst(cams.filter(c => c.category === 'ski' && a.has(c)))) })).filter(a => awakeIn(a.cams) >= 10);
+const skiOf = {}; SKI.forEach(a => a.cams.forEach(c => { skiOf[c.id] = a; }));
+// On the home page from November to April, while the northern slopes are open.
+const skiTiles = SKI.length > 4 && [10, 11, 0, 1, 2, 3].includes(new Date().getUTCMonth()) ? `<div class="section-head"><h2>Ski season <span class="muted-h">the slopes, resort by resort</span></h2><a href="/kind/ski.html">All ski cams →</a></div>
+<div class="tiles five">${SKI.slice().sort((a, b) => awakeIn(b.cams) - awakeIn(a.cams)).map(a => `<a class="tile" href="/ski/${a.slug}.html"><b>${esc(a.short)}</b><span>${awakeIn(a.cams)}</span></a>`).join('')}</div>\n` : '';
 const themeTiles = hubThemes.filter(t => !ROAD_COPY[t.slug]).sort((a, b) => awakeIn(themeCams[b.slug]) - awakeIn(themeCams[a.slug])).slice(0, 20).map(t => `<a class="tile" href="/theme/${t.slug}.html"><b>${esc(t.name)}</b><span>${awakeIn(themeCams[t.slug]).toLocaleString('en')}</span></a>`).join('');
 // "Plan a trip" links. Booking landing pages are checked ones only (research/booking-pages.json); GetYourGuide search links never go stale.
 const AFF = { on: true, booking: '2321831', gyg: 'KWHAG0B' };
@@ -999,7 +1006,7 @@ fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam: live camer
 <div class="grid" id="nightgrid"></div>
 <div class="section-head"><h2>Thrills <span class="muted-h">the dramatic ones</span></h2><a href="/thrills.html">See all →</a></div>
 <div class="grid fewer" id="thrillgrid">${thrills.slice(0, 8).map(card).join('')}</div>
-<div class="section-head"><h2>Browse by country</h2><a href="/map.html">See them on the map →</a></div>
+${skiTiles}<div class="section-head"><h2>Browse by country</h2><a href="/map.html">See them on the map →</a></div>
 <div class="tiles">${placeTiles}</div>
 <div class="section-head"><h2>Popular cities</h2></div>
 <div class="tiles five">${cityTiles}</div>
@@ -1344,7 +1351,7 @@ cams.forEach((c, i) => {
   const regionLink = c.region ? `<a href="${c.region.href}">${esc(c.region.name)}</a>` : '';
   const countryLink = (c.country && c.country !== 'XX' && countrySlug[c.country]) ? `<a href="/place/${countrySlug[c.country]}.html">${esc(c.countryLabel)}</a>` : (c.countryLabel ? esc(c.countryLabel) : '');
   const bare = h => h.replace(/<[^>]+>/g, ''), spots = [cityLink, regionLink, stateLink, countryLink].filter((h, i, l) => h && !l.slice(0, i).some(o => bare(o) === bare(h)));
-  const themeLinks = c.themes.filter(t => hubThemeSet.has(t)).map(t => `<a href="/theme/${t}.html">${esc(themeBySlug[t].name)}</a>`);
+  const themeLinks = (skiOf[c.id] ? [`<a href="/ski/${skiOf[c.id].slug}.html">Ski cams ${esc(skiOf[c.id].at)}</a>`] : []).concat(c.themes.filter(t => hubThemeSet.has(t)).map(t => `<a href="/theme/${t}.html">${esc(themeBySlug[t].name)}</a>`));
   const trip = TRIP_CATS.has(c.category) && c.country && c.country !== 'XX' ? tripLinks(tripName(c), tripKeys(c)) : '';
   put(`embed/${c.id}.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(c.name)} | Watch This Cam</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${SITE_URL}/cam/${c.id}">
@@ -1726,6 +1733,10 @@ const LONG = 50, partChips = (list, query, parks) => {
   const lands = by(c => countrySlug[c.country] && c.country), usa = lands[0] && lands[0][0] === 'US' && lands[0][1] > up.length * 0.7;
   return (usa && row('state', by(c => hubStateSet.has(c.state) && c.state).map(([st, n]) => browse('state=' + slugify(st), st, n)))) || row('country', lands.map(([co, n]) => browse('country=' + countrySlug[co], countryName[co], n)));
 };
+// The ski pages: as a row of buttons (Utah's ski cams are all on the page of Park City), and as links at the end of the pages of states, regions and countries.
+const goSki = a => ['Ski cams ' + a.at, `/ski/${a.slug}.html`, awakeIn(a.cams)];
+const skiChips = not => { const l = SKI.filter(a => a !== not).map(a => [a.short, '/ski/' + a.slug, awakeIn(a.cams)]); if (cityCams['park-city'] && hubCities.some(d => d.slug === 'park-city')) l.push(['Utah', '/city/park-city', awakeIn(cityCams['park-city'])]); return `<nav class="hubchips" aria-label="By area"><span class="chipword">By area</span>${byNumber(l).map(([t, h, n]) => chip(h, t, n)).join('')}</nav>`; };
+const skiHere = list => SKI.filter(a => list.filter(c => skiOf[c.id] === a).length > 2).map(goSki);
 // Country pages
 for (const co of hubCountries) {
   const list = restLast(varied(cams.filter(c => c.country === co))), name = countryName[co], p = `/place/${countrySlug[co]}.html`, n = awakeIn(list);
@@ -1751,7 +1762,7 @@ for (const co of hubCountries) {
 ${hubButtons(list, say, mapButton('country', countrySlug[co], list))}</div>
 ${startIn(hubChips('in ' + inThe(name), 'country=' + countrySlug[co], list, placesIn(co), co === 'US' ? 'States' : 'Regions and towns'), start)}${grid}
 ${left ? `<p class="seeall"><a class="btn ghost" href="/browse?country=${countrySlug[co]}">See all ${many(n)} cams in ${esc(inThe(name))}</a></p>` : ''}
-${gb.bottom}${NO_TRIP.has(co) ? '' : hubTrip(name, 'country:' + co)}${moreLinks([co === 'US' ? 'Cams by state' : 'Regions and towns', placesIn(co).length > 14 ? placesIn(co) : []], ['Countries nearby', nearest(co, hubCountries, x => x, 10).map(goCountry)], ['The same kinds of cam around the world', kindsIn(list)])}
+${gb.bottom}${NO_TRIP.has(co) ? '' : hubTrip(name, 'country:' + co)}${moreLinks([co === 'US' ? 'Cams by state' : 'Regions and towns', placesIn(co).length > 14 ? placesIn(co) : []], ['Ski cams, resort by resort', skiHere(list)], ['Countries nearby', nearest(co, hubCountries, x => x, 10).map(goCountry)], ['The same kinds of cam around the world', kindsIn(list)])}
 </main>${HUBJS}` + footer);
 }
 
@@ -1802,7 +1813,7 @@ for (const k of hubCats) {
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/browse.html">Browse</a> › ${esc(label)}</nav>
 <div class="hubhead"><h1>${surf ? 'Live surf cams, tides and surf report' : 'Live ' + esc(lc)}</h1><p>${introHtml(intro)}</p>${surf ? '<p>Pick your coast to see its cams side by side. Under each one: the next tide, and for the US, Ireland, the UK, Belgium and the Netherlands how big the waves are now and tomorrow.</p><p id="surftop"></p>' : ''}
-<div class="actions">${pickButton(list, say)}<a class="btn ghost" href="/browse.html#${k}"><span class="roomy">Filter in Browse</span><span class="tight">Filter</span></a>${['beach', 'surf', 'ski', 'wildlife', 'city'].includes(k) ? `<a class="btn ghost" href="/wall#mode=${k === 'wildlife' ? 'animals' : k}&n=6&screen=1"><span class="roomy">📺 Watch them on a wall</span><span class="tight">Wall</span></a>` : ''}</div>${surf ? '' : partChips(list, 'kind=' + k)}</div>
+<div class="actions">${pickButton(list, say)}<a class="btn ghost" href="/browse.html#${k}"><span class="roomy">Filter in Browse</span><span class="tight">Filter</span></a>${['beach', 'surf', 'ski', 'wildlife', 'city'].includes(k) ? `<a class="btn ghost" href="/wall#mode=${k === 'wildlife' ? 'animals' : k}&n=6&screen=1"><span class="roomy">📺 Watch them on a wall</span><span class="tight">Wall</span></a>` : ''}</div>${surf ? '' : k === 'ski' ? skiChips() : partChips(list, 'kind=' + k)}</div>
 ${surf ? coastSections(list) : start + sunGrid(how, shown, subWhere)}
 ${surf ? `<p class="note">Tides come from <a href="https://tides.watch/">tides.watch</a>, our own tide site. Waves come from the US National Weather Service and, for Ireland, the UK, Belgium and the Netherlands, <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0). They are forecasts for the sea near each beach, so the waves on the cam can look bigger or smaller. Not for navigation, and not a safety check: ask locally before you paddle out. <span id="tidecredit"></span></p><script src="/tides.js?v=${versionOf('tides.js')}" defer></script>` : ''}
 ${list.length > shown.length + first.length ? `<p class="seeall"><a class="btn ghost" href="/browse?kind=${k}">See all ${many(n)}</a></p>` : ''}
@@ -1851,10 +1862,10 @@ ${roads.length ? `<details class="roads"${roads.length < 9 ? ' open' : ''}><summ
 
 // ---- US state pages + theme pages ----
 const videoFirst = l => restLast(bestFirst(l).sort((a, b) => (isPhoto(a) ? 1 : 0) - (isPhoto(b) ? 1 : 0)));
-function writeHub({ dir, slug, title, desc, h1, intro, list, say, chips, crumbsHtml, crumbLd, after, lede, clock, buttons, sub, partOf, restName, links, all }) {
+function writeHub({ dir, slug, title, desc, h1, intro, list, say, chips, crumbsHtml, crumbLd, after, lede, clock, buttons, sub, partOf, restName, links, all, body }) {
   const p = `/${dir}/${slug}.html`; hubUrls.push(p);
-  const how = partOf ? null : sunHow(dir + '/' + slug, list), [start, first] = startHere(list, sub, how), others = list.filter(c => !first.includes(c));
-  const grid = partOf ? inParts(others, sub, partOf, restName) : sunGrid(how, others.slice(0, 160), sub), left = others.filter(c => !grid.includes(`/cam/${c.id}.html`)).length;
+  const how = partOf || body ? null : sunHow(dir + '/' + slug, list), [start, first] = body ? ['', []] : startHere(list, sub, how), others = list.filter(c => !first.includes(c));
+  const grid = body || (partOf ? inParts(others, sub, partOf, restName) : sunGrid(how, others.slice(0, 160), sub)), left = others.filter(c => !grid.includes(`/cam/${c.id}.html`)).length;
   const ld = [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: h1, description: desc, url: SITE_URL + cleanPath(p), isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbLd.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], ...(x[1] ? { item: SITE_URL + x[1] } : {}) })) },
@@ -1884,7 +1895,7 @@ for (const st of hubStates) {
     crumbLd: [['Home', '/'], ['USA', countrySlug.US ? '/place/' + countrySlug.US : '/browse'], [st]],
     clock: clockLine(st, list), buttons: mapButton('state', slugify(st), list), sub: subIn(st), all: '/browse?' + id,
     partOf: c => c.city && hubCitySet.has(c.city) && c.city.name !== st && goCity(c.city), restName: 'More of ' + st,
-    links: moreLinks([`Towns and places in ${st}`, towns], ['States nearby', nearest('state ' + st, hubStates, x => 'state ' + x, 8).map(goState)], ['The same kinds of cam around the world', kindsIn(list)]),
+    links: moreLinks([`Towns and places in ${st}`, towns], ['Ski cams, resort by resort', skiHere(list)], ['States nearby', nearest('state ' + st, hubStates, x => 'state ' + x, 8).map(goState)], ['The same kinds of cam around the world', kindsIn(list)]),
     after: trip ? `<div class="section-head"><h2>Plan a trip to ${esc(st)}</h2></div><div class="triprow">${trip}</div>` : '' });
 }
 const THEME_COPY = {
@@ -1933,7 +1944,7 @@ for (const t of hubThemes) {
   // What Browse needs for /browse?theme=<slug>: how to say it, and its cams (browse.js fetches this small file only then).
   fs.writeFileSync(path.join(DIST, 'theme', t.slug + '.json'), JSON.stringify({ name: t.name, said: manyOf(t.slug), at: onRoad(t.slug), ids: list.map(c => c.id) }));
   const countries = [...new Set(list.filter(awake).map(c => c.countryLabel).filter(Boolean))], from = countries.length ? ` from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'}` : '';
-  writeHub({ dir: 'theme', slug: t.slug, list, say, lede: tip, chips: partChips(list, 'theme=' + t.slug, t.slug === 'national-parks'),
+  writeHub({ dir: 'theme', slug: t.slug, list, say, lede: tip, chips: t.slug === 'snow-stake-cams' ? skiChips() : partChips(list, 'theme=' + t.slug, t.slug === 'national-parks'),
     title: `${pageName}: watch ${many(n)} now | Watch This Cam`,
     desc: `${what}: ${many(n)} live cameras${from}, free to watch right now on Watch This Cam.${pickLine(list, say)}`,
     h1: pageName,
@@ -1942,6 +1953,27 @@ for (const t of hubThemes) {
     crumbLd: [['Home', '/'], ['Browse', '/browse'], [t.name]],
     buttons: WORLDMAP, sub: subWhere, all: '/browse?theme=' + t.slug,
     links: moreLinks(['More themes', hubThemes.filter(o => o !== t && /^road-/.test(o.slug) === /^road-/.test(t.slug)).map(goTheme)], ['Kinds of cam', allKinds()]) });
+}
+// ---- Ski pages by area: the cams of one resort together, with a button to watch them side by side, as on the surf page ----
+fs.mkdirSync(path.join(DIST, 'ski'), { recursive: true });
+for (const a of SKI) {
+  const list = a.cams, n = awakeIn(list), live = livecount(list), say = 'Random ski cam', by = new Map();
+  for (const c of list) { const words = [c.name, c.was, c.place].join(' | '), r = a.resorts.find(x => x[1].test(words)); if (r) by.set(r[0], [...(by.get(r[0]) || []), c]); }
+  const groups = [...by].filter(g => awakeIn(g[1]) > 1).sort((x, y) => awakeIn(y[1]) - awakeIn(x[1])), rest = list.filter(c => !groups.some(g => g[1].includes(c)));
+  const wall = l => { const v = l.filter(c => awake(c) && !isFW(c) && !c.strip).sort((x, y) => (isPhoto(x) ? 1 : 0) - (isPhoto(y) ? 1 : 0)).slice(0, 9); return v.length < 2 ? '' : `<a class="btn ghost" href="/wall#cams=${v.map(c => c.id).join(',')}&amp;n=${v.length}&amp;screen=1">📺 Watch them together</a>`; };
+  const part = (name, l, sub, btn) => `<section class="coast" id="${coastSlug(name)}"><div class="section-head"><h2>${esc(name)}</h2>${btn}</div>${toldGrid(l, sub)}</section>`, more = 'More ski cams ' + a.at, land = a.at.slice(3), near = c => spotOf(c, []) || c.state || c.countryLabel;
+  const states = [...new Set(list.filter(awake).map(c => c.state).filter(st => hubStateSet.has(st)))].map(goState), regions = [...new Set(list.map(c => c.region).filter(r => r && r.cc === 'CA'))].map(goRegion), lands = [...new Set(list.map(c => c.country))].filter(co => countrySlug[co]).map(goCountry);
+  writeHub({ dir: 'ski', slug: a.slug, list, say, lede: a.text, all: '/browse?kind=ski',
+    title: a.title + (a.title.length > 42 ? '' : `: watch ${n} now`) + ' | Watch This Cam',
+    desc: `Live ski cams ${a.at}: ${groups.slice(0, 5).map(g => g[0].split(': ')[0]).join(', ')} and more. See the slopes, the lifts and the snow right now, resort by resort. ${n} cams, free, no sign-up.`,
+    h1: 'Live ski cams ' + a.at,
+    intro: `${many(n)} live ski cams${live ? `, ${live === n ? 'all' : live} of them live video` : ''}.${restLine(list)}${pickLine(list, say)}`,
+    crumbsHtml: `<a href="/">Home</a> › <a href="/kind/ski.html">${esc(CATS.ski)}</a> › ${esc(a.short)}`,
+    crumbLd: [['Home', '/'], [CATS.ski, '/kind/ski'], [a.short]],
+    clock: clockLine(land, list), buttons: '<a class="btn ghost" href="/live/snowing.html"><span class="roomy">Where is it snowing now?</span><span class="tight">Snowing now</span></a>',
+    chips: `<nav class="coasts" aria-label="Resorts">${groups.map(([name, l]) => `<a class="chip" href="#${coastSlug(name)}">${esc(name.split(': ')[0])} <span class="n">${awakeIn(l)}</span></a>`).join('')}${rest.length ? `<a class="chip" href="#${coastSlug(more)}">More <span class="n">${awakeIn(rest)}</span></a>` : ''}</nav>`,
+    body: groups.map(([name, l]) => part(name, l, () => '', wall(l))).join('\n') + (rest.length ? '\n' + part(more, rest, near, '') : ''),
+    links: moreLinks(['Ski cams in other places', SKI.filter(o => o !== a).map(goSki).concat(themeCams['snow-stake-cams'] ? [goTheme(themeBySlug['snow-stake-cams'])] : [])], ['Every kind of cam ' + a.at, states.length ? states : regions.length ? regions : lands]) });
 }
 // ---- Region pages (Bavaria, the Canary Islands, British Columbia...) ----
 fs.mkdirSync(path.join(DIST, 'region'), { recursive: true });
@@ -1981,7 +2013,7 @@ for (const r of hubRegions) {
 <nav class="hubchips" aria-label="Parts of the world">${parts.map(([t, l]) => `<a class="chip" href="#${slugify(t)}">${esc(t)}</a>`).join('')}<a class="chip" href="#us-states">US states</a><a class="chip" href="#kinds">Kinds of cam</a></nav>
 ${parts.map(([t, l]) => `<section id="${slugify(t)}"><h2>${esc(t)}</h2>${lands(l.filter(co => co !== 'US'), l.includes('US') ? `<div class="landrow"><h3>${link(goCountry('US'))}</h3><p>The states and their towns are <a href="#us-states">further down</a>.</p></div>` : '')}</section>`).join('\n')}
 <section id="us-states"><h2>US states</h2>${hubStates.map(st => `<div class="landrow"><h3>${link(goState(st))}</h3>${inUS(st).length ? `<p>${inUS(st).map(link).join(' ')}</p>` : ''}</div>`).join('')}</section>
-<section id="kinds"><h2>Kinds of cam</h2><div class="landrow"><p>${allKinds().map(link).join(' ')}</p></div><h2>Themes</h2><div class="landrow"><p>${hubThemes.filter(t => !/^road-/.test(t.slug)).map(goTheme).map(link).join(' ')}</p></div>${hubThemes.some(t => /^road-/.test(t.slug)) ? `<h2>Highways</h2><div class="landrow"><p>${hubThemes.filter(t => /^road-/.test(t.slug)).map(goTheme).map(link).join(' ')}</p></div>` : ''}</section>
+<section id="kinds"><h2>Kinds of cam</h2><div class="landrow"><p>${allKinds().map(link).join(' ')}</p></div><h2>Ski cams by area</h2><div class="landrow"><p>${SKI.map(goSki).map(link).join(' ')}</p></div><h2>Themes</h2><div class="landrow"><p>${hubThemes.filter(t => !/^road-/.test(t.slug)).map(goTheme).map(link).join(' ')}</p></div>${hubThemes.some(t => /^road-/.test(t.slug)) ? `<h2>Highways</h2><div class="landrow"><p>${hubThemes.filter(t => /^road-/.test(t.slug)).map(goTheme).map(link).join(' ')}</p></div>` : ''}</section>
 </main>` + footer);
 }
 
@@ -3020,7 +3052,7 @@ const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-
     '/tag/* /browse 301', '/category/* /browse 301', '/webcams/* /browse 301', '/uncategorized/* /browse 301',
     '/tv /wall#n=6&zoom=60&screen=1 302', '/tv/* /wall#n=6&zoom=60&screen=1 302', ...Object.entries(TV_WALLS).map(([a, m]) => `/tv/${a} /wall#mode=${m}&n=6&zoom=60&screen=1 302`),   // TV_WALLS; the part after # may stand in a redirect
     '/page/* / 301', '/feed/* / 301', '/comments/* / 301', '/author/* /about 301',
-    '/now /live/ 301', '/right-now /live/ 301',   // what people type for the Right now pages
+    '/now /live/ 301', '/right-now /live/ 301', '/ski /kind/ski 301', '/ski/ /kind/ski 301',   // what people type for the Right now pages
     ...[2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018].map(y => '/' + y + '/* /guide/ 301'),
     // the old numbered camera pages (/10/10.php ...): back to the button
     ...Array.from({ length: 400 }, (_, i) => '/' + (i + 1) + '/' + (i + 1) + '.php / 301'),
@@ -3032,11 +3064,11 @@ const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-
   // research/hubs-seen.json remembers every list page there ever was, so none can quietly turn into "not found".
   const HUBS_FILE = path.join(ROOT, 'research', 'hubs-seen.json'), isPage = u => fs.existsSync(path.join(DIST, u.slice(1) + '.html'));
   let seen = []; try { seen = JSON.parse(fs.readFileSync(HUBS_FILE)); } catch (e) {}
-  const hubsNow = ['city', 'region', 'state', 'place', 'theme', 'kind'].flatMap(d => fs.readdirSync(path.join(DIST, d)).filter(f => /\.html$/.test(f) && f !== 'index.html').map(f => '/' + d + '/' + f.slice(0, -5)));
+  const hubsNow = ['city', 'region', 'state', 'place', 'theme', 'kind', 'ski'].flatMap(d => fs.readdirSync(path.join(DIST, d)).filter(f => /\.html$/.test(f) && f !== 'index.html').map(f => '/' + d + '/' + f.slice(0, -5)));
   const GONE_HUBS = { '/city/jackson-hole': '/state/wyoming', '/place/british-virgin-islands': '/place/caribbean', '/place/u-s-virgin-islands': '/region/us-virgin-islands', '/place/sint-maarten': '/city/st-maarten' };
   for (const from of new Set([...seen, ...Object.keys(GONE_HUBS)])) {
     if (isPage(from)) continue;
-    const [, kind, slug] = from.split('/'), d = kind === 'city' && cityDefs.find(x => x.slug === slug), reg = kind === 'region' && REGIONS.find(r => r[0] === slug), cands = [GONE_HUBS[from], reg && countrySlug[reg[2]] && '/place/' + countrySlug[reg[2]], d && d.st && '/state/' + slugify(d.st), d && countrySlug[d.cc] && '/place/' + countrySlug[d.cc], kind === 'state' && '/place/usa', '/browse'];
+    const [, kind, slug] = from.split('/'), d = kind === 'city' && cityDefs.find(x => x.slug === slug), reg = kind === 'region' && REGIONS.find(r => r[0] === slug), cands = [GONE_HUBS[from], reg && countrySlug[reg[2]] && '/place/' + countrySlug[reg[2]], d && d.st && '/state/' + slugify(d.st), d && countrySlug[d.cc] && '/place/' + countrySlug[d.cc], kind === 'state' && '/place/usa', kind === 'ski' && '/kind/ski', '/browse'];
     const to = cands.find(u => u && isPage(u)) || '/browse'; lines.push(`${from} ${to} 301`, `${from}.html ${to} 301`);
   }
   { const all = [...new Set([...seen, ...hubsNow])].sort(); if (!SAMPLE && all.length !== seen.length) fs.writeFileSync(HUBS_FILE, JSON.stringify(all, null, 0).replace(/","/g, '",\n"') + '\n'); }
@@ -3158,6 +3190,7 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   for (const d of hubCities) P.push([d.name, '/city/' + d.slug, awakeIn(cityCams[d.slug]), 'Place', COUNTRIES[d.cc] || '']);
   for (const k of hubCats) P.push([CATS[k], '/kind/' + k, nByCat[k], 'Kind of cam', KIND_ALSO[k] || '']);
   for (const t of hubThemes) P.push([t.name, '/theme/' + t.slug, awakeIn(themeCams[t.slug]), 'Theme', '']);
+  for (const a of SKI) P.push(['Ski cams ' + a.at, '/ski/' + a.slug, awakeIn(a.cams), 'Theme', ['ski skiing snow slopes resort', a.also, ...a.resorts.map(r => r[0].toLowerCase())].join(' ')]);
   for (const a of ARTICLES) if (articleUrls.some(u => u.p === `/guide/${a.slug}.html`)) P.push([a.title, '/guide/' + a.slug, 0, 'Guide', GUIDE_ALSO[a.slug] || '']);
   for (const l of LIVE_PAGES) P.push([l.title, '/live/' + l.slug, 0, 'Right now', '']);
   P.push(['All places', '/places', 0, 'Page', 'every country region town list index'], ['Northern lights tonight', '/live/northern-lights', 0, 'Right now', 'aurora'], ['Earthquakes this week', '/live/earthquakes', 0, 'Right now', 'quake'], ['Newest cams', '/new', 0, 'Page', 'latest just added'], ['The cam wall', '/wall', 0, 'Page', 'tv screen many cams'], ['World map of cams', '/map', 0, 'Page', 'world map near me'],
@@ -3187,6 +3220,7 @@ findPages();
       `By town, city or area: ${SITE_URL}/city/<place>. Places: ${hubCities.map(d => d.slug).join(', ')}.`,
       `By kind of camera: ${SITE_URL}/kind/<kind>. Kinds: ${hubCats.map(k => `${k} (${CATS[k]})`).join(', ')}.`,
       `By theme: ${SITE_URL}/theme/<theme>. Themes: ${hubThemes.map(t => t.slug).join(', ')}.`,
+      `Ski cams, resort by resort: ${SITE_URL}/ski/<area>. Areas: ${SKI.map(a => a.slug).join(', ')}.`,
     ]],
     ['Find-a-cam tool', [
       `For AI assistants that can use tools (MCP): connect to ${SITE_URL}/mcp. It has two tools. find_cams looks up cameras: give it a place, a kind of camera or both, and it returns up to 5 cameras, each with its page, a player address, the local time and, where we know the spot, whether it is day or night there. No sign-in is needed. make_wall makes a link that opens several live cameras together on one screen.`,
