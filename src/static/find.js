@@ -103,12 +103,15 @@
     if (word.indexOf(' ') > 0) all.add(long).add(spelt(long, SHORT));
     if (towns) (towns.equal.get(long) || []).forEach(w => all.add(w));
     if (towns && towns.sights.has(long)) all.add(word + 's');   // Disneyland's
-    return { word, name, start: ' ' + word, whole: Array.from(all, w => ' ' + w + ' '), inside: word.length > 4 && word.indexOf(' ') < 0 ? word : '', area: towns ? towns.areas.get(long) : undefined };
+    // A sea lion is no lion, a sea cow no cow, and a prairie dog no dog.
+    const not = /^(?:lion|cow|horse|dog)s?$/.test(word) ? / (?:sea (?:lion|cow|horse)|prairie dog)s?(?= )/g : null;
+    return { word, name, not, start: ' ' + word, whole: Array.from(all, w => ' ' + w + ' '), inside: word.length > 4 && word.indexOf(' ') < 0 ? word : '', area: towns ? towns.areas.get(long) : undefined };
   }
 
   // How well one thing fits a text (plain words with a space at both ends).
   // 3 = the whole word, 2 = the start of a word, 1 = only inside a longer word, 0 = not there. For the name of a place the start of a word is worth only 1.
   function fit(text, t) {
+    if (t.not) text = text.replace(t.not, ' ');
     const at = text.indexOf(t.start);
     if (t.name) return t.whole.some(w => nameIn(text, w)) ? 3 : at >= 0 && nameIn(text, t.start) ? 1 : 0;
     if (at >= 0 && text.charCodeAt(at + t.start.length) === 32) return 3;
