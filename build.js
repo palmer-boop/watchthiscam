@@ -220,7 +220,7 @@ for (const c of cams) { const g = c.imageUrl && GEOX[c.imageUrl]; if (g && !/cru
 // research/places.json: where a cam is when its operator gives no position, looked up from its name: [latitude, longitude, town, time zone, US state].
 // It is the town or the named beach or square, not the camera itself, so these pins count as "town level" everywhere.
 const PLACED = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'places.json'))); } catch (e) { return {}; } })();
-for (const c of cams) { const p = PLACED[c.id]; if (p && c.lat == null) { c.lat = p[0]; c.lon = p[1]; c.byName = true; if (!c.area) c.area = p[2]; if (!c.tz && p[3]) c.tz = p[3]; if (!c.state && p[4] && c.country === 'US') c.state = p[4]; } }
+for (const c of cams) { const p = PLACED[c.id]; if (p && c.lat != null && !c.tz && p[3] && Math.abs(c.lat - p[0]) < 0.6 && Math.abs(c.lon - p[1]) < 0.6) c.tz = p[3]; if (p && c.lat == null) { c.lat = p[0]; c.lon = p[1]; c.byName = true; if (!c.area) c.area = p[2]; if (!c.tz && p[3]) c.tz = p[3]; if (!c.state && p[4] && c.country === 'US') c.state = p[4]; } }
 // research/areas.json: the town of a cam whose exact spot we know but whose operator only names the road.
 const AREAS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'areas.json'))); } catch (e) { return {}; } })();
 for (const c of cams) if (!c.area && AREAS[c.id]) c.area = AREAS[c.id];
