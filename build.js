@@ -860,6 +860,8 @@ const isView = c => awake(c) && c.category !== 'traffic' && (LOOKS[c.id] || 3) >
   for (const [slug, name, cc, sel, lede, more = {}] of REGIONS) {
     const all = cams.filter(c => inRegion(c, cc, sel)), l = viewsFirst(all), good = all.filter(isView).length;
     if (!(good >= 5 || (good >= 4 && l.length >= 6) || (l.length >= 2 && seen.includes('/region/' + slug)))) continue;
+    // Two pages with the same cams are one too many: a region that is hardly more than one of our town pages has none (Querétaro, Kruger).
+    if (!seen.includes('/region/' + slug) && hubCities.some(d => l.filter(c => cityCams[d.slug].includes(c)).length > l.length * 0.8)) continue;
     if (more.the) NEEDS_THE.add(name);
     const r = { slug, name, cc, lede, at: more.at || 'in ' + inThe(name), full: more.full || name, also: more.also || '', href: `/region/${slug}.html` };
     hubRegions.push(r); regionCams[slug] = l; for (const c of all) if (!c.region) c.region = r;
@@ -1931,7 +1933,7 @@ for (const r of hubRegions) {
   const topCats = topKinds(list, 3), say = 'Surprise me ' + r.at, id = 'region=' + r.slug, where = r.at + (r.full.includes(land) || r.name.includes(land) ? '' : ', ' + land);
   const towns = byNumber(hubCities.filter(d => cityRegion[d.slug] === r).map(goCity));
   writeHub({ dir: 'region', slug: r.slug, list, say, lede: r.lede, chips: n > LONG ? hubChips(r.at, id, list, towns, 'Towns and places') : '',
-    title: r.full + ' Live Webcams' + watchNow(n),
+    title: (t => t.length > 48 ? t : t + watchNow(n))(r.full + ' Live Webcams'),
     desc: `Watch ${many(n)} live webcams ${where} right now. ${r.lede} Free to watch, no sign-up.`,
     h1: `Live webcams ${r.full === r.name ? r.at : r.at.replace(r.name, r.full)}`,
     intro: `${many(n)} live ${n === 1 ? 'camera' : 'cameras'}${topCats.length ? `: ${topCats.join(', ')}` : ''}.${live ? ` ${live === n ? 'All' : live} of them ${live === 1 ? 'is' : 'are'} live video.` : ''}${restLine(list)}${pickLine(list, say)}`,
