@@ -164,8 +164,7 @@
   function regions() {
     if (C && T) (C.from.rgs || []).forEach(g => {
       const n = canon(g[1]); if (T.own.has(n)) return;   // the name of a town, or it is known already (Scotland)
-      const cams = new Uint8Array(C.rows.length); g[2].forEach(i => { cams[i] = 1; });
-      T.areas.set(n, { name: g[1], lands: new Set(g[2].map(i => C.from.cos[C.rows[i][2]])), cams, for: C.from }); T.names.add(n); T.own.add(n);
+      T.areas.set(n, { name: g[1], page: g[0], lands: new Set(g[2].map(i => C.from.cos[C.rows[i][2]])), cams: null }); T.names.add(n); T.own.add(n);
     });
   }
   function readyPages() {
@@ -217,23 +216,34 @@
   // An area with a shape only counts cams whose spot is known: we do not guess.
   function inArea(a) {
     if (a.cams && a.for === C.from) return a.cams;
+    if (a.page) {   // a region with a page: its cams are in the list
+      const g = (C.from.rgs || []).find(x => x[0] === a.page), its = new Set(g ? g[2] : []);
+      a.for = C.from;
+      return a.cams = Uint8Array.from(C.rows, (r, i) => (its.has(i) ? 1 : 0));
+    }
     const not = a.without.map(n => T.areas.get(plain(n))).filter(Boolean).map(inArea), lands = C.from.cos.map(c => a.lands.has(c));
     a.for = C.from;
     return a.cams = Uint8Array.from(C.rows, (r, i) => r[2] >= 0 && lands[r[2]] && (a.shape ? r[8] && inside(a.shape, r[6], r[7]) : !not.length || r[8]) && !not.some(n => n[i]) ? 1 : 0);
   }
 
-  // How well one thing fits every cam: { fits, points }. It is kept, because most letters somebody types only change the last word of the question.
+  // Who asks for one of these wants to see the animal: not the Lions Gate Bridge, Horse Creek Road or a ski lodge called Eagle.
+  const BEASTS = ' animal bird eagle osprey owl falcon stork puffin heron penguin hummingbird kestrel condor vulture macaw parrot swan crane bear panda lion tiger leopard elephant giraffe zebra rhino hippo monkey ape gorilla chimpanzee meerkat ' +
+    'kangaroo koala wolf fox deer elk moose bison buffalo cow horse pony donkey sheep goat pig cat kitten dog puppy rabbit squirrel beaver otter seal sea lion walrus manatee whale dolphin shark ray fish jellyfish turtle tortoise crocodile alligator snake bee ';
+  // How well one thing fits every cam: { fits, points, kin }. It is kept, because most letters somebody types only change the last word of the question.
+  // kin = the word is in the name of the cam, and it is that kind of cam too (2 = and it is an animal that is not just part of the name of the place).
   const PTS = { name: [0, 2, 6, 10], place: [0, 1, 5, 9], kind: [0, 1, 4, 8] };
   function look(t) {
     if (C.looked.has(t.word)) return C.looked.get(t.word);
-    const n = C.names.length, out = { fits: new Uint8Array(n), points: new Uint8Array(n) }, area = t.area ? inArea(t.area) : null;
+    const n = C.names.length, out = { fits: new Uint8Array(n), points: new Uint8Array(n), kin: new Uint8Array(n) }, area = t.area ? inArea(t.area) : null;
     // Places, countries and kinds are shared by many cams, so each is looked at once.
     const place = C.places.map(s => fit(s, t)), country = C.countries.map(s => fit(s, t)), kind = C.kinds.map((s, i) => { const v = fit(s, t); return v > 1 ? v : fit(C.kindWords[i], t) > 1 ? 1 : 0; });
     // For a whole country or state a cam is no better when it also has that in its name. (New York is a town as well.)
     const wide = !!t.area || C.countries.indexOf(t.start + ' ') >= 0 || !!(P && P.states.has(t.word) && !(T && T.rows.some(x => x.called[0] === t.word))), most = wide ? PTS.place[3] : 99;
+    const zoo = t.whole.some(w => BEASTS.indexOf(w) >= 0) ? C.from.cats.findIndex(k => k[0] === 'wildlife') : -2;
     for (let i = 0; i < n; i++) {
       const r = C.rows[i], a = fit(C.names[i], t), p = Math.max(area && area[i] ? 3 : r[11] >= 0 ? place[r[11]] : 0, r[2] >= 0 ? country[r[2]] : 0), d = r[3] >= 0 ? kind[C.kindOf[i]] : 0;
       out.fits[i] = Math.max(a, p, d); out.points[i] = Math.min(most, Math.max(PTS.name[a], PTS.place[p], PTS.kind[d]));
+      if (a === 3) out.kin[i] = r[3] === zoo && !p ? 2 : d || r[3] === zoo ? 1 : 0;   // (Big Bear Lake has no bears, but a nest of eagles)
     }
     if (C.looked.size > 40) C.looked.clear();
     C.looked.set(t.word, out);
@@ -257,7 +267,8 @@
       }
       if (!weakest) continue;
       low[i] = weakest; count++;
-      points[i] = Math.min(240, sum + (things.length > 1 && C.names[i].indexOf(all) >= 0 ? 3 : 0) + (C.names[i] === all ? 1 : 0));
+      // For "eagle" a nest comes before a ski lodge called Eagle, for "snow" a slope before a snow leopard. (With more words the whole question decides: "harbour bridge" is Sydney's.)
+      points[i] = Math.min(240, sum + (things.length > 1 ? C.names[i].indexOf(all) >= 0 ? 3 : 0 : by[0].kin[i]) + (C.names[i] === all ? 1 : 0));
       if (claus && C.names[i].indexOf(' santa claus ') >= 0) win(i);
     }
     return { n: count, low, points, first, win, has2, alike };
