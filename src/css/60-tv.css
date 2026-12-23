@@ -7,6 +7,8 @@
   .kbd-hint.tv, .kbd-hint.tv kbd { font-size: 20px; line-height: 1.7; }
 }
 @media (min-width: 1700px), (min-width: 900px) and (min-height: 480px) and (max-height: 620px) and (min-resolution: 1.9dppx) {
+  .cam a:focus, .cam button:focus { outline: 4px solid #ffc83d; outline-offset: 3px; }   /* for older TV browsers, which do not know :focus-visible */
+  .cam a:focus:not(:focus-visible), .cam button:focus:not(:focus-visible) { outline: none; }   /* no frame after a mouse click */
   .cam a:focus-visible, .cam button:focus-visible { outline: 4px solid #ffc83d; outline-offset: 3px; box-shadow: 0 0 0 3px #16202f; }
 }
 /* Where the browser cannot show the player full screen, it fills the window (cam.js). */
