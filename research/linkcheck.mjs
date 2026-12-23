@@ -6,6 +6,8 @@ const fns = fs.existsSync('functions') ? (function w(d, o = []) { for (const e o
 const good = u => { let p; try { p = decodeURIComponent(u.split(/[?#]/)[0]); } catch (e) { p = u.split(/[?#]/)[0]; } if (p === '' || p === '/') return true; const q = p.replace(/\/$/, ''); return files.has(p) || files.has(q + '.html') || files.has(q + '/index.html') || red.has(p) || red.has(q) || star.some(s => p.startsWith(s)) || fns.some(f => f === q || (f.includes('[') && p.startsWith(f.split('[')[0]))); };
 const seen = new Map(), ok = u => { let r = seen.get(u); if (r === undefined) seen.set(u, r = good(u)); return r; };   // the same links stand on thousands of pages
 const bad = {}; let n = 0, links = 0;
-for (const f of files) { if (!f.endsWith('.html')) continue; n++; const t = fs.readFileSync(D + f, 'utf8');
-  for (const m of t.matchAll(/\s(?:href|src|data-src|poster|action)="([^"]*)"/g)) { let u = m[1].replace(/&amp;/g, '&'); if (/^https?:\/\/(www\.)?watchthiscam\.com/.test(u)) u = u.replace(/^https?:\/\/[^/]+/, ''); if (!u.startsWith('/') || u.startsWith('//')) continue; links++; if (!ok(u)) (bad[u] = bad[u] || []).push(f); } }
+const look = t => { for (const m of t.matchAll(/\s(?:href|src|data-src|poster|action)="([^"]*)"/g)) { let u = m[1].replace(/&amp;/g, '&'); if (/^https?:\/\/(www\.)?watchthiscam\.com/.test(u)) u = u.replace(/^https?:\/\/[^/]+/, ''); if (!u.startsWith('/') || u.startsWith('//')) continue; links++; if (!ok(u)) (bad[u] = bad[u] || []).push(look.f); } };
+const pages = [...files].filter(f => f.endsWith('.html')); let at = 0;   // 24 pages are read at the same time: the disk is what takes the time here
+await Promise.all(Array.from({ length: 24 }, async () => { while (at < pages.length) { const f = pages[at++], t = await fs.promises.readFile(D + f, 'utf8'); n++; look.f = f; look(t); } }));
+for (const l of Object.values(bad)) l.sort();
 console.log(n, 'pages,', links, 'links to our own site;', Object.keys(bad).length, 'lead nowhere'); for (const [u, l] of Object.entries(bad).sort((a, b) => b[1].length - a[1].length).slice(0, 40)) console.log(' ', u, 'on', l.length, 'pages, e.g.', l.slice(0, 2).join(' '));
