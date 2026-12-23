@@ -16338,5 +16338,293 @@
   "category": "wildlife",
   "area": "Beppu, Oita",
   "hand": 1
+ },
+ "Yf1j1VRBUI0": {
+  "note": "Sappada: the main street below Monte Siera",
+  "name": "Sappada: the main street below Monte Siera",
+  "country": "IT",
+  "category": "mountain",
+  "area": "Sappada, Friuli",
+  "hand": 1
+ },
+ "4LXclnG5lng": {
+  "note": "Sappada: the church of Santa Margherita",
+  "name": "Sappada: the church of Santa Margherita",
+  "country": "IT",
+  "category": "mountain",
+  "area": "Sappada, Friuli",
+  "hand": 1
+ },
+ "4jmfkPHxWqM": {
+  "note": "Castiglione di Garfagnana: the old village",
+  "name": "Castiglione di Garfagnana: the old village",
+  "country": "IT",
+  "category": "city",
+  "area": "Garfagnana, Tuscany",
+  "hand": 1
+ },
+ "-A1QDYG5L-Q": {
+  "note": "Le Grazie, Portovenere: boats in the bay",
+  "name": "Le Grazie, Portovenere: boats in the bay",
+  "country": "IT",
+  "category": "harbour",
+  "area": "Portovenere, Liguria",
+  "hand": 1
+ },
+ "IZtH_58-jKI": {
+  "note": "Rome: rooftops in the Monte Mario quarter",
+  "name": "Rome: rooftops in the Monte Mario quarter",
+  "country": "IT",
+  "category": "city",
+  "area": "Rome",
+  "hand": 1
+ },
+ "f5gxcYb0XCg": {
+  "note": "Vigo: the horses of Plaza de España",
+  "name": "Vigo: the horses of Plaza de España",
+  "country": "ES",
+  "category": "city",
+  "area": "Vigo, Galicia",
+  "hand": 1
+ },
+ "rS2pZxu6AB8": {
+  "note": "Funchal: people on Avenida Arriaga",
+  "name": "Funchal: people on Avenida Arriaga",
+  "country": "PT",
+  "category": "city",
+  "area": "Funchal, Madeira",
+  "hand": 1
+ },
+ "q7rnZo_z-ro": {
+  "note": "Torrevieja: Playa de los Locos",
+  "name": "Torrevieja: Playa de los Locos",
+  "country": "ES",
+  "category": "beach",
+  "area": "Torrevieja",
+  "hand": 1
+ },
+ "q2yn4ISHMJk": {
+  "note": "Madrigal de las Altas Torres: stork nest above the town",
+  "name": "Madrigal de las Altas Torres: stork nest above the town",
+  "country": "ES",
+  "category": "wildlife",
+  "area": "Madrigal de las Altas Torres, Ávila",
+  "hand": 1
+ },
+ "OCKAG2bA-n4": {
+  "note": "Madrigal de las Altas Torres: storks on a brick tower",
+  "name": "Madrigal de las Altas Torres: storks on a brick tower",
+  "country": "ES",
+  "category": "wildlife",
+  "area": "Madrigal de las Altas Torres, Ávila",
+  "hand": 1
+ },
+ "xk-gPiLdmk0": {
+  "note": "Foios, Valencia: the town from the rooftops",
+  "name": "Foios, Valencia: the town from the rooftops",
+  "country": "ES",
+  "category": "city",
+  "area": "Foios, Valencia",
+  "hand": 1
+ },
+ "j_lbgp8Nv4Y": {
+  "note": "Piano Battaglia, Sicily: the mountain plain",
+  "name": "Piano Battaglia, Sicily: the mountain plain",
+  "country": "IT",
+  "category": "mountain",
+  "area": "Madonie, Sicily",
+  "hand": 1
+ },
+ "7KD-aMIUZGM": {
+  "note": "Pavullo nel Frignano: a town in the Apennines",
+  "name": "Pavullo nel Frignano: a town in the Apennines",
+  "country": "IT",
+  "category": "city",
+  "area": "Pavullo nel Frignano, Emilia-Romagna",
+  "hand": 1
+ },
+ "AEt5yURBdDU": {
+  "note": "Monte Livata: woods in the mountains near Rome",
+  "name": "Monte Livata: woods in the mountains near Rome",
+  "country": "IT",
+  "category": "nature",
+  "area": "Monte Livata, Lazio",
+  "hand": 1
+ },
+ "QDHX7xD0JKo": {
+  "note": "Monte Argegna: a meadow in the Garfagnana",
+  "name": "Monte Argegna: a meadow in the Garfagnana",
+  "country": "IT",
+  "category": "nature",
+  "area": "Garfagnana, Tuscany",
+  "hand": 1
+ },
+ "jH43yXDmclA": {
+  "note": "Hvar: the sea below the old harbour wall",
+  "name": "Hvar: the sea below the old harbour wall",
+  "country": "HR",
+  "category": "harbour",
+  "area": "Hvar",
+  "hand": 1
+ },
+ "Bc_bgHNApZ8": {
+  "note": "Gualdo Tadino: the main square",
+  "name": "Gualdo Tadino: the main square",
+  "country": "IT",
+  "category": "city",
+  "area": "Gualdo Tadino, Umbria",
+  "hand": 1
+ },
+ "AQ8NvRcz4oI": {
+  "note": "Foligno: Monte Subasio across the plain",
+  "name": "Foligno: Monte Subasio across the plain",
+  "country": "IT",
+  "category": "mountain",
+  "area": "Foligno, Umbria",
+  "hand": 1
+ },
+ "DiKoTB5us8M": {
+  "note": "Imperia: the breakwater and the headland",
+  "name": "Imperia: the breakwater and the headland",
+  "country": "IT",
+  "category": "harbour",
+  "area": "Imperia, Liguria",
+  "hand": 1
+ },
+ "FxCMM7fhw_E": {
+  "note": "Livigno: the street to San Rocco church",
+  "name": "Livigno: the street to San Rocco church",
+  "country": "IT",
+  "category": "mountain",
+  "area": "Livigno",
+  "hand": 1
+ },
+ "MMAvHrvjsH4": {
+  "note": "Le Conquet: the sea off Pointe Saint-Mathieu",
+  "name": "Le Conquet: the sea off Pointe Saint-Mathieu",
+  "country": "FR",
+  "category": "nature",
+  "area": "Le Conquet, Brittany",
+  "hand": 1
+ },
+ "OL7xrDcVZno": {
+  "note": "Langrune-sur-Mer: the beach in Normandy",
+  "name": "Langrune-sur-Mer: the beach in Normandy",
+  "country": "FR",
+  "category": "beach",
+  "area": "Langrune-sur-Mer, Normandy",
+  "hand": 1
+ },
+ "FAXbLsgvMNg": {
+  "note": "Saint-Valery-en-Caux: the beach from above",
+  "name": "Saint-Valery-en-Caux: the beach from above",
+  "country": "FR",
+  "category": "beach",
+  "area": "Saint-Valery-en-Caux, Normandy",
+  "hand": 1
+ },
+ "kKmYogBj_FU": {
+  "note": "Les Fourgs: a meadow in the Jura",
+  "name": "Les Fourgs: a meadow in the Jura",
+  "country": "FR",
+  "category": "nature",
+  "area": "Les Fourgs, Jura",
+  "hand": 1
+ },
+ "TSyxftQPWBE": {
+  "note": "Plateau de Retord: the biathlon ground",
+  "name": "Plateau de Retord: the biathlon ground",
+  "country": "FR",
+  "category": "ski",
+  "area": "Plateau de Retord, Ain",
+  "hand": 1
+ },
+ "8RFddwr4lKM": {
+  "note": "Gresse-en-Vercors: the drag lift",
+  "name": "Gresse-en-Vercors: the drag lift",
+  "country": "FR",
+  "category": "ski",
+  "area": "Gresse-en-Vercors",
+  "hand": 1
+ },
+ "s-J0yE5Tpu4": {
+  "note": "Lyon: the city from Mont Cindre",
+  "name": "Lyon: the city from Mont Cindre",
+  "country": "FR",
+  "category": "city",
+  "area": "Lyon",
+  "hand": 1
+ },
+ "EBhCrTPpdBI": {
+  "note": "Lyon: traffic on the northern ring road",
+  "name": "Lyon: traffic on the northern ring road",
+  "country": "FR",
+  "category": "traffic",
+  "area": "Lyon",
+  "hand": 1
+ },
+ "lJpnRAGWNIk": {
+  "note": "Marseille: the sea at Calanque de Samena",
+  "name": "Marseille: the sea at Calanque de Samena",
+  "country": "FR",
+  "category": "nature",
+  "area": "Marseille",
+  "hand": 1
+ },
+ "dW-wGCSZiDo": {
+  "note": "L'Aber Wrac'h: boats in the marina",
+  "name": "L'Aber Wrac'h: boats in the marina",
+  "country": "FR",
+  "category": "harbour",
+  "area": "L'Aber Wrac'h, Brittany",
+  "hand": 1
+ },
+ "78gORvBt_Ec": {
+  "note": "Saint-Jouin-Bruneval: the beach below the cliffs",
+  "name": "Saint-Jouin-Bruneval: the beach below the cliffs",
+  "country": "FR",
+  "category": "beach",
+  "area": "Saint-Jouin-Bruneval, Normandy",
+  "hand": 1
+ },
+ "effQzzJ6-1E": {
+  "note": "Ajaccio: the gulf between the trees",
+  "name": "Ajaccio: the gulf between the trees",
+  "country": "FR",
+  "category": "nature",
+  "area": "Ajaccio, Corsica",
+  "hand": 1
+ },
+ "3jdp3Hw3zic": {
+  "note": "Tinos: the Aegean from the hillside",
+  "name": "Tinos: the Aegean from the hillside",
+  "country": "GR",
+  "category": "nature",
+  "area": "Tinos",
+  "hand": 1
+ },
+ "1laPYL8_k9c": {
+  "note": "Dublin: the clock tower of Rathmines",
+  "name": "Dublin: the clock tower of Rathmines",
+  "country": "IE",
+  "category": "city",
+  "area": "Dublin",
+  "hand": 1
+ },
+ "9r_RnFZx02E": {
+  "note": "Drniš: the town square",
+  "name": "Drniš: the town square",
+  "country": "HR",
+  "category": "city",
+  "area": "Drniš, Dalmatia",
+  "hand": 1
+ },
+ "vwQyhU-5_7U": {
+  "note": "Rabac: boats in a wooded bay",
+  "name": "Rabac: boats in a wooded bay",
+  "country": "HR",
+  "category": "harbour",
+  "area": "Rabac, Istria",
+  "hand": 1
  }
 }
