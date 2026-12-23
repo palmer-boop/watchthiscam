@@ -162,6 +162,13 @@ var snd=$('sound');
 if(snd){var yf=$('ytframe'),son=false;
  snd.onclick=function(){son=!son;yf.src=son?snd.dataset.unmute:snd.dataset.mute;snd.classList.toggle('on',son);snd.innerHTML=son?'🔊 Sound on':'🔇 Sound';};}
 
+// A stream that has stopped often still counts as live at YouTube and only shows a turning wheel. After 25 seconds of that we say so and offer the next cam.
+if(snd)(function(){var f=$('ytframe'),st,at=Date.now(),p=null;if(!f)return;
+ addEventListener('message',function(e){if(e.source!==f.contentWindow||typeof e.data!=='string')return;var d;try{d=JSON.parse(e.data).info;}catch(x){return;}
+  if(d&&typeof d.playerState==='number'&&d.playerState!==st){st=d.playerState;at=Date.now();if(p&&st===1)p.hidden=true;}});
+ setInterval(function(){if(document.hidden){at=Date.now();return;}if(st!==3||Date.now()-at<25000)return;
+  if(!p){var n=$('next');p=document.createElement('p');p.className='note';p.id='nopic';p.setAttribute('role','status');p.innerHTML='No picture yet? This stream may have stopped for now.'+(n?' <a href="'+n.getAttribute('href')+'">Show me the next cam</a>':'');$('player').insertAdjacentElement('afterend',p);}p.hidden=false;},3000);})();
+
 // A remote has no space bar, so on a television Down goes to "Surprise me" first. A very wide window counts as one until a mouse moves in it. Everywhere else Down scrolls.
 var TV=/TV\b|Web0S|Tizen|BRAVIA|\bAFT/i.test(navigator.userAgent),wide=matchMedia('(min-width: 1700px), (min-width: 900px) and (min-height: 480px) and (max-height: 620px) and (min-resolution: 1.9dppx)').matches,mouse=false;
 document.addEventListener('mousemove',function(){mouse=true;});
