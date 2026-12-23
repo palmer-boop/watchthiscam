@@ -1299,9 +1299,9 @@ function embedInner(c) {
 const embedCode = c => `<iframe src="${SITE_URL}/embed/${c.id}" style="width:100%;aspect-ratio:16/9.7;border:0" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)}"></iframe>
 <p style="font-size:16px"><a href="${SITE_URL}/cam/${c.id}">${esc(c.name)}</a> on <a href="${SITE_URL}/">Watch This Cam</a></p>`;
 // The strip under an embedded cam: its name, who runs it, and us. In a narrow frame the operator gets a short name ("WSDOT", not "WSDOT (Washington State Department
-// of Transportation)") and is the first to go when that does not fit either; the cam's name gives way after that, our link never. Where a licence asks for the operator's
+// of Transportation)") and is the first to go when that does not fit either, and the word "via" with it; the cam's name gives way after that, our link never. Where a licence asks for the operator's
 // name, it stays. (foto-webcam.eu has its name in the picture, and a click on the picture opens its page.)
-const shortOp = o => { const m = /^(.+?) \(([^()]+)\)$/.exec(o); return !m || o.length < 27 ? o : /^[A-Z-]+$/.test(m[2]) || (m[1].length > 25 && /^\S+$/.test(m[2]) && !m[1].includes(',')) ? m[2] : m[1]; };
+const shortOp = o => { const m = /^(.+?) \(([^()]+)\)$/.exec(o); return !m || o.length < 27 ? o : /^[A-Z-]+$/.test(m[2]) || (m[1].length > 25 && /^\S+$/.test(m[2]) && !/[,/]/.test(m[1])) ? m[2] : m[1]; };
 const embedOp = c => { const o = c.channel || '', s = shortOp(o), stay = licenceLine(c) && !isFW(c) ? s.length < 13 ? 'k' : 'm' : 'g';   // k: all of it stays, m: the start of it, g: it may go
   return !o ? '' : (s === o ? '' : `<span class="o l">${esc(o)} ·</span>`) + `<span class="o ${s === o ? '' : 's '}${stay}" title="${esc(o)}">${esc(s)} ·</span>`; };
 const embedRoom = c => Math.round(180 + 7.5 * (c.name.length + Math.min(12, shortOp(c.channel || '').length)));   // about how wide a frame has to be for all three
@@ -1332,9 +1332,9 @@ cams.forEach((c, i) => {
 .p{position:absolute;top:0;right:0;bottom:28px;left:0}.p iframe,.p img{position:absolute;top:0;left:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
 .b{position:absolute;left:0;right:0;bottom:0;height:28px;display:flex;padding:0 10px;background:#0b0f17;color:#8d9ab3;white-space:nowrap;overflow:hidden}
 .b a{color:#e8edf6;text-decoration:none}.b a:hover{text-decoration:underline}.n,.o{overflow:hidden;text-overflow:ellipsis}.n{margin-right:auto;padding-right:8px}
-.o{flex:0 999 auto}.k{flex-shrink:0}.m{min-width:5.5em}.v{flex:none;margin-left:.3em}@media(max-width:900px){.l{display:none}}@media(min-width:901px){.s{display:none}}@media(max-width:${embedRoom(c)}px){.g{display:none}}</style></head><body>
+.o{flex:0 999 auto}.k{flex-shrink:0}.m{min-width:5.5em}.v{flex:none;margin-left:.3em}@media(max-width:900px){.l{display:none}}@media(min-width:901px){.s{display:none}}.b i{font-style:normal}@media(max-width:${embedRoom(c)}px){.g,.g~.v i{display:none}}</style></head><body>
 <div class="p">${embedInner(c)}</div>
-<div class="b"><a class="n" href="${SITE_URL}/cam/${c.id}" target="_blank" rel="noopener">${esc(c.name)}</a>${embedOp(c)}<span class="v">via <a href="${SITE_URL}/" target="_blank" rel="noopener">Watch This Cam</a></span></div>
+<div class="b"><a class="n" href="${SITE_URL}/cam/${c.id}" target="_blank" rel="noopener">${esc(c.name)}</a>${embedOp(c)}<span class="v"><i>via </i><a href="${SITE_URL}/" target="_blank" rel="noopener">Watch This Cam</a></span></div>
 </body></html>`);
   put(`cam/${c.id}.html`, (h => quiet(c) ? h.replace('content="index,follow"', 'content="noindex,follow"') : h)(head(camTitle(c), camDesc(c), sharePic(c), `/cam/${c.id}.html`, ld)) + header + `
 <main class="wrap">
