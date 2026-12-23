@@ -154,7 +154,7 @@ TIDES.forEach(s => { s.k = plainName(s.name); });
 const tideFor = c => { if (c.lat == null || c.lon == null || !['beach', 'surf', 'harbour', 'nature'].includes(c.category)) return null; const k = plainName(c.name); let best = null, bd = 1e9, named = null, nd = 40; for (const s of TIDES) { const d = kmBetween(c.lat, c.lon, s.lat, s.lon); if (d < bd) { bd = d; best = s; } if (d < nd && s.k.length > 6 && k.includes(s.k)) { nd = d; named = s; } } return named || (bd <= 25 ? best : null); };
 const embed = c => `https://www.youtube-nocookie.com/embed/${c.videoId}?autoplay=1&mute=1&playsinline=1&rel=0`;
 // Nothing may lie on top of somebody else's player (YouTube asks that of everybody), so LIVE or RESTING stands in the line under the name. Our own photo cams have their label in the picture.
-const liveTag = c => RESTING[c.id] ? '<span class="livetag rest">RESTING</span>' : c.type === 'image' && !c.isMjpeg ? '' : '<span class="livetag"><i></i>LIVE</span>';
+const liveTag = c => RESTING[c.id] ? RESTING[c.id].own ? '' : '<span class="livetag rest">RESTING</span>' : c.type === 'image' && !c.isMjpeg ? '' : '<span class="livetag"><i></i>LIVE</span>';
 const dayWords = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });   // 22 December 2026
 // Player markup differs by source: YouTube iframe, MJPEG <img> stream, or a still image we refresh ourselves.
 function playerInner(c) {
@@ -1222,7 +1222,7 @@ const feedKind = c => isYT(c) || isPlayer(c) || c.isMjpeg ? 'video' : windyId(c)
 const ONYT = c => isYT(c) && RESTING[c.id] && RESTING[c.id].yt;   // still live on YouTube, but its owner has turned off showing it on other sites
 const noEmbed = c => !!(OWN_PAGE[c.id] || ONYT(c) || OWNSITE(c));   // no embed offered: it would not play on another site
 const camDesc = c => {
-  if (!awake(c)) return `${withPlace(c)}: this camera is having a rest at the moment. See where it is, who runs it and other live cameras like it on Watch This Cam. Free, no sign-up.`;
+  if (!awake(c)) return `${withPlace(c)}: ${RESTING[c.id].own ? 'this camera can be seen on its owner’s website, one click away from here' : RESTING[c.id].yt ? 'this camera can be seen on YouTube, one click away from here' : 'this camera is having a rest at the moment'}. See where it is, who runs it and other live cameras like it on Watch This Cam. Free, no sign-up.`;
   const k = feedKind(c), n = seoName(c), local = LOCAL_WORD[c.country];
   const what = k === 'video' ? 'live video from the camera' : k === 'fw' ? 'a sharp new picture about every 10 minutes, and you can look back through the day' : c.strip ? 'the latest picture from a ring of six cameras out at sea' : pano(c) ? `a wide ${pano(c).full ? 'all-round ' : ''}photo you can drag, updated ${every(c)}` : k === 'windy' ? 'the latest picture from the camera and a timelapse of the day' : `a live photo from the camera, updated ${every(c)}`;
   const extras = c.loc === 'exact' || c.loc === 'city' ? ' Plus the weather there now, sunrise and sunset, and the local time.' : c.tz ? ' Plus the local time there.' : '';
@@ -1260,7 +1260,7 @@ function camFaq(c) {
     ? `${netOf(c).name} runs it and publishes the pictures. Watch This Cam shows them and links back to the source.`
     : k === 'windy'
     ? `It is listed in the public webcam directory on windy.com, which credits the original operator. Watch This Cam shows windy.com's own player and links back to it.`
-    : `${op} runs it and publishes it for anyone to watch. Watch This Cam does not host the feed. It shows the public stream and links back to the source.` });
+    : `${op} runs it and publishes it for anyone to watch. Watch This Cam does not host the feed. ${RESTING[c.id] && RESTING[c.id].own ? 'It only links to it.' : 'It shows the public stream and links back to the source.'}` });
   if (OWNSITE(c) || noEmbed(c)) qa.push({ q: 'Can I put this cam on my own website?', a: OWNSITE(c) ? `No. ${op} shows this camera only on its own website.` : noEmbed(c) ? `Not at the moment. ${op} has turned off showing its YouTube stream on other websites.` : '' });
   return qa;
 }
@@ -1419,7 +1419,8 @@ ${(() => { const t = tideFor(c); return t ? `<dt>Tides</dt><dd><a href="https://
 <p class="credit">${windyId(c)
   ? `A near-live view via windy.com's own webcam player (press play for the day's timelapse). Watch This Cam embeds it and links back to the source.`
   : c.type === 'image'
-  ? `Published by ${esc(c.channel || 'its operator')}. Watch This Cam ${isFW(c) ? 'shows their own player' : 'shows it refreshing'} and links back to the source.`
+  ? RESTING[c.id] && RESTING[c.id].own ? `${esc(c.channel || 'Its operator')} shows this camera only on its own website, so we just show you the way there.`
+  : `Published by ${esc(c.channel || 'its operator')}. Watch This Cam ${isFW(c) ? 'shows their own player' : 'shows it refreshing'} and links back to the source.`
   : c.direct
   ? `Live video published by ${esc(c.channel || 'its operator')}. Watch This Cam plays it straight from them and links back to the source.`
   : isPlayer(c)
