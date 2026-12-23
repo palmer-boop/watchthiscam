@@ -232,7 +232,7 @@
   const BEASTS = ' animal bird eagle osprey owl falcon stork puffin heron penguin hummingbird kestrel condor vulture macaw parrot swan crane bear panda lion tiger leopard elephant giraffe zebra rhino hippo monkey ape gorilla chimpanzee meerkat ' +
     'kangaroo koala wolf fox deer elk moose bison buffalo cow horse pony donkey sheep goat pig cat kitten dog puppy rabbit squirrel beaver otter seal sea lion walrus manatee whale dolphin shark ray fish jellyfish turtle tortoise crocodile alligator snake bee ';
   // How well one thing fits every cam: { fits, points, kin }. It is kept, because most letters somebody types only change the last word of the question.
-  // kin = the word is in the name of the cam, and it is that kind of cam too.
+  // kin = the word is in the name of the cam, and it is that kind of cam too (2 = and it is an animal that is not just part of the name of the place).
   const PTS = { name: [0, 2, 6, 10], place: [0, 1, 5, 9], kind: [0, 1, 4, 8] };
   function look(t) {
     if (C.looked.has(t.word)) return C.looked.get(t.word);
@@ -245,7 +245,7 @@
     for (let i = 0; i < n; i++) {
       const r = C.rows[i], a = fit(C.names[i], t), p = Math.max(area && area[i] ? 3 : r[11] >= 0 ? place[r[11]] : 0, r[2] >= 0 ? country[r[2]] : 0), d = r[3] >= 0 ? kind[C.kindOf[i]] : 0;
       out.fits[i] = Math.max(a, p, d); out.points[i] = Math.min(most, Math.max(PTS.name[a], PTS.place[p], PTS.kind[d]));
-      if (a === 3 && (d || (r[3] === zoo && !p))) out.kin[i] = 1;   // (Big Bear Lake has no bears, but a nest of eagles)
+      if (a === 3) out.kin[i] = r[3] === zoo && !p ? 2 : d || r[3] === zoo ? 1 : 0;   // (Big Bear Lake has no bears, but a nest of eagles)
     }
     // The sentence about it says that this can be seen there: as good as a whole word, but after the cams that have it in their name.
     const seen = !t.name && C.things.get(t.word);
