@@ -933,7 +933,7 @@ fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam: live camer
 <div class="hero-text">
 <h1>Could someone be <em>watching</em> right now?</h1>
 <p>One button. A random live camera from somewhere in the world<span class="roomy">: a beach in Portugal, a train platform in Tokyo, an eagle's nest. You never know what you'll get</span>.</p>
-<form class="findbig" action="/browse" role="search"><input data-find name="q" type="search" placeholder="A place, or what you want to see" aria-label="Search for a live cam" autocomplete="off"><button class="btn" type="submit">Search</button></form>
+<form class="findbig" action="/browse" role="search"><input data-find name="q" type="search" placeholder="Paris, snow, penguins…" aria-label="Search for a live cam" autocomplete="off"><button class="btn" type="submit">Search</button></form>
 <div class="actions">
 <a class="btn big" href="/random.html"><span class="dice">🎲</span> Surprise me</a>
 <button class="btn big ghost" id="surfstart">Auto surf</button>
