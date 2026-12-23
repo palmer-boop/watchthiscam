@@ -35036,18 +35036,6 @@
   "source": "https://www.youtube.com/watch?v=lJpnRAGWNIk"
  },
  {
-  "id": "laber-wrach-boats-in-the-marina",
-  "name": "L'Aber Wrac'h: boats in the marina",
-  "country": "FR",
-  "area": "L'Aber Wrac'h, Brittany",
-  "category": "harbour",
-  "type": "youtube",
-  "videoId": "dW-wGCSZiDo",
-  "channel": "🔴 Webcams Ports France",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=dW-wGCSZiDo"
- },
- {
   "id": "saint-jouin-bruneval-the-beach-below-the-cliffs",
   "name": "Saint-Jouin-Bruneval: the beach below the cliffs",
   "country": "FR",
@@ -35404,7 +35392,8 @@
   "videoId": "wwLLFholWn4",
   "channel": "Norway Live - Kanal 3",
   "watching": "",
-  "source": "https://www.youtube.com/watch?v=wwLLFholWn4"
+  "source": "https://www.youtube.com/watch?v=wwLLFholWn4",
+  "tour": 1
  },
  {
   "id": "norway-a-tour-of-views-around-the-country",
@@ -35415,7 +35404,8 @@
   "videoId": "SY-Z3O9oYkU",
   "channel": "Norway Live - Kanal 2",
   "watching": "",
-  "source": "https://www.youtube.com/watch?v=SY-Z3O9oYkU"
+  "source": "https://www.youtube.com/watch?v=SY-Z3O9oYkU",
+  "tour": 1
  },
  {
   "id": "molde-the-marina-the-fjord-and-the-mountains",
@@ -35799,7 +35789,8 @@
   "videoId": "vqGYH3A7hgU",
   "channel": "Hik System Live",
   "watching": "",
-  "source": "https://www.youtube.com/watch?v=vqGYH3A7hgU"
+  "source": "https://www.youtube.com/watch?v=vqGYH3A7hgU",
+  "tour": 1
  },
  {
   "id": "nuuk-airport-north",
