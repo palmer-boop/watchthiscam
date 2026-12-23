@@ -28,7 +28,8 @@
     if (!o) return null;
     if (o.cams && o.cams.length) r.cams = o.cams.filter(function (x) { return /^[a-z0-9-]{1,80}$/.test(x); }).slice(0, MAXMINE);
     if (/^(mix|sun|mine)$/.test(o.mode) || (o.mode === 'newyear' && NY.length) || (typeof o.mode === 'string' && SETS.hasOwnProperty(o.mode))) r.mode = o.mode;
-    if (NS.indexOf(+o.n) >= 0) r.n = +o.n;
+    // 7 or 8 cams ask for the wall of 9: the next size up, so none of the cams in the link is left out.
+    if (+o.n >= 1) r.n = NS.filter(function (x) { return x >= +o.n; })[0] || NS[NS.length - 1];
     if (o.rot != null && +o.rot >= 0) { r.rot = Math.min(3600, +o.rot | 0); if (r.rot && r.rot < 10) r.rot = 10; }
     if (o.zoom != null && +o.zoom >= 0) { r.zoom = Math.min(600, +o.zoom | 0); if (r.zoom && r.zoom < 10) r.zoom = 10; }
     if (o.screen) r.screen = true;

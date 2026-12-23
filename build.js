@@ -1675,6 +1675,7 @@ const oneOf = k => ROAD_COPY[k] ? '' : ONE[k] || (themeBySlug[k] ? themeBySlug[k
 const oneCam = k => k === 'other' ? 'cam from this page' : [oneOf(k), 'cam', onRoad(k)].filter(Boolean).join(' ');
 // The big button at the top of a list page says what it opens: one of the cams of this page. hub.js picks it, in daylight if it can; without scripts it is always the first one.
 const pickLine = (list, say, first) => awakeIn(list) < 2 ? '' : ` ${first || 'Pick one'}, or press “${say}”.`;
+const wallSize = k => [4, 6, 9].find(n => n >= k) || 9;   // the wall knows 1, 4, 6, 9, 12, 16 and 24 cams at once, and shows only as many as there are
 const wallOf = list => { const l = list.filter(c => isView(c) && !isFW(c) && !c.strip), v = l.filter(c => !isPhoto(c)).concat(l.filter(isPhoto)).slice(0, 9), n = v.length >= 9 ? 9 : v.length >= 6 ? 6 : v.length >= 4 ? 4 : 0; return n ? `<a class="btn ghost wide-only" href="/wall#cams=${v.slice(0, n).map(c => c.id).join(',')}&amp;n=${n}&amp;screen=1">Watch ${n} at once</a>` : ''; };
 const pickButton = (list, say) => awakeIn(list) < 2 ? '' : `<a class="btn" id="pickone" href="/cam/${list.find(awake).id}.html"><span class="dice">🎲</span> ${esc(say)}</a>`;
 const hubButtons = (list, say, extra) => `<div class="actions">${pickButton(list, say)}${extra || ''}${wallOf(list)}</div>`;
@@ -1771,7 +1772,7 @@ const coastSections = list => {
   const by = {}, coasts = [...new Set(Object.values(SURF).map(s => s[4]))], rest = list.filter(c => !SURF[c.id] || !awake(c));
   for (const id of Object.keys(SURF)) { const c = list.find(x => x.id === id); if (c && awake(c)) (by[SURF[id][4]] = by[SURF[id][4]] || []).push(c); }
   const got = coasts.filter(g => by[g]);
-  const wall = l => { const v = l.slice().sort((a, b) => (isPhoto(a) ? 1 : 0) - (isPhoto(b) ? 1 : 0)); return `/wall#cams=${v.map(c => c.id).join(',')}&n=${Math.min(9, v.length)}&screen=1`; };
+  const wall = l => { const v = l.slice().sort((a, b) => (isPhoto(a) ? 1 : 0) - (isPhoto(b) ? 1 : 0)); return `/wall#cams=${v.map(c => c.id).join(',')}&n=${wallSize(v.length)}&screen=1`; };
   return `<nav class="coasts" aria-label="Coasts">${got.map(g => `<a class="chip" href="#${coastSlug(g)}">${esc(g)} <span class="n">${by[g].length}</span></a>`).join('')}</nav>
 ` + got.map(g => `<section class="coast" id="${coastSlug(g)}"><div class="section-head"><h2>${esc(g)}</h2><a class="btn ghost" href="${esc(wall(by[g]))}">📺 Watch them together</a></div>
 <p class="secnote" id="top-${coastSlug(g)}"></p>
@@ -1960,7 +1961,7 @@ for (const a of SKI) {
   const list = a.cams, n = awakeIn(list), live = livecount(list), say = 'Random ski cam', by = new Map();
   for (const c of list) { const words = [c.name, c.was, c.place].join(' | '), r = a.resorts.find(x => x[1].test(words)); if (r) by.set(r[0], [...(by.get(r[0]) || []), c]); }
   const groups = [...by].filter(g => awakeIn(g[1]) > 1).sort((x, y) => awakeIn(y[1]) - awakeIn(x[1])), rest = list.filter(c => !groups.some(g => g[1].includes(c)));
-  const wall = l => { const v = l.filter(c => awake(c) && !isFW(c) && !c.strip).sort((x, y) => (isPhoto(x) ? 1 : 0) - (isPhoto(y) ? 1 : 0)).slice(0, 9); return v.length < 2 ? '' : `<a class="btn ghost" href="/wall#cams=${v.map(c => c.id).join(',')}&amp;n=${v.length}&amp;screen=1">📺 Watch them together</a>`; };
+  const wall = l => { const v = l.filter(c => awake(c) && !isFW(c) && !c.strip).sort((x, y) => (isPhoto(x) ? 1 : 0) - (isPhoto(y) ? 1 : 0)).slice(0, 9); return v.length < 2 ? '' : `<a class="btn ghost" href="/wall#cams=${v.map(c => c.id).join(',')}&amp;n=${wallSize(v.length)}&amp;screen=1">📺 Watch them together</a>`; };
   const part = (name, l, sub, btn) => `<section class="coast" id="${coastSlug(name)}"><div class="section-head"><h2>${esc(name)}</h2>${btn}</div>${toldGrid(l, sub)}</section>`, more = 'More ski cams ' + a.at, land = a.at.slice(3), near = c => spotOf(c, []) || c.state || c.countryLabel;
   const states = [...new Set(list.filter(awake).map(c => c.state).filter(st => hubStateSet.has(st)))].map(goState), regions = [...new Set(list.map(c => c.region).filter(r => r && r.cc === 'CA'))].map(goRegion), lands = [...new Set(list.map(c => c.country))].filter(co => countrySlug[co]).map(goCountry);
   writeHub({ dir: 'ski', slug: a.slug, list, say, lede: a.text, all: '/browse?kind=ski',
