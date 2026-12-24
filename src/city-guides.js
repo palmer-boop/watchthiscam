@@ -27,6 +27,72 @@ module.exports = {
     ],
   },
 
+  'place:taiwan': {
+    title: 'Taiwan live webcams: coast, mountains and cities',
+    desc: 'Watch Taiwan live: Taipei below its mountains, cruise ships in Keelung, the blue bays of Kenting, sheep at Cingjing Farm, the highest road pass and the Pacific coast.',
+    lede: 'Taiwan is a small island with a lot in it: surf beaches, mountain roads above 3,000 metres, tea hills, old temples and busy harbours. Most of these cameras belong to public offices such as national parks, scenic areas and the road, weather and water services, so you see the real thing, rain included.',
+    picks: [
+      { id: 'taipei-the-skyline-and-the-mountains-across-the-river', why: 'the capital from across the river, with the ridge of Yangmingshan behind it. Best around sunset, when the lights come on.' },
+      { id: 'keelung-cruise-ships-and-the-maritime-plaza', why: 'cruise ships, ferries and the evening crowd in the middle of the port of Keelung.' },
+      { id: 'qixingtan-the-blue-bay-and-its-pebble-beach', why: 'the deep blue Pacific and a long pebble beach near Hualien.' },
+      { id: 'kenting-fish-on-the-coral-reef-under-water', why: 'under water on the reef of South Bay. Go in daylight, Taiwan time.' },
+      { id: 'cingjing-farm-sheep-on-the-high-green-hillside', why: 'sheep on a steep mountain pasture with a little white windmill.' },
+      { id: 'wuling-the-top-of-taiwans-highest-road-pass', why: 'the car park at the top of the highest road pass in Taiwan, 3,275 metres up. In a cold spell there can be snow.' },
+      { id: 'sandiaojiao-the-white-lighthouse-on-the-eastern-cape', why: 'the white lighthouse on the easternmost cape of the main island.' },
+      { id: 'kenting-yachts-in-the-harbour-of-houbihu', why: 'yachts and dive boats at the warm southern end of the island.' },
+    ],
+    sections: [
+      { h: 'When to watch', p: [
+        'Taiwan is eight hours ahead of Ireland and the UK in winter and seven in summer. It is the same time all over the island and the clocks never change. For daylight, look in the late evening, at night or in the early morning from Europe, or in the evening from America.',
+        'The sun comes up over the Pacific on the east coast (Yilan, Hualien, Taitung) and goes down over the sea on the west coast (Tainan, Kaohsiung and the west side of Kenting), so you can catch both on one small island.',
+      ] },
+      { h: 'Rain in the north, sun in the south', p: [
+        'In winter the wind blows from the north-east. It often brings grey skies and drizzle to Taipei, Keelung and Yilan, while Tainan, Kaohsiung and Kenting stay dry and bright. If one end of the island is lost in cloud, try the other.',
+        'In summer it is hot everywhere and typhoons can pass, most of them between July and September. The harbour and coast cams show how big the waves get, and some may go off for a while when a storm hits.',
+      ] },
+    ],
+    faq: [
+      { q: 'What time is it in Taiwan?', a: 'Taiwan is on UTC+8 all year, with no summer time. That is eight hours ahead of Ireland and the UK in winter and seven hours ahead in summer.' },
+      { q: 'Who runs the cameras in Taiwan?', a: 'Mostly public bodies: national parks and scenic areas, the forestry service, the highway bureau, the weather service, the water agency, the ocean research academy and several cities and counties. Some come from temples, farms, dive shops and people who love their view. Each cam page says who it is.' },
+      { q: 'Are the Taiwan webcams free to watch?', a: 'Yes. They are public cameras and there is no sign-up.' },
+    ],
+  },
+
+  'city:taipei': {
+    lede: 'Taipei lies in a bowl of green mountains, and that is what these cameras show best: the skyline from across the river, a crossing full of scooters, and the meadows and forest of Yangmingshan National Park just above the city.',
+    picks: [
+      { id: 'taipei-the-skyline-and-the-mountains-across-the-river', why: 'the towers of the old city centre with the ridge of Yangmingshan behind them. Lovely at sunset and after dark.' },
+      { id: 'taipei-the-crossing-on-ruiguang-road-in-neihu', why: 'a city crossing seen from high above, in the office district of Neihu.' },
+      { id: 'yangmingshan-all-of-taipei-from-the-forest', why: 'the whole city and its river from the forest of the national park.' },
+      { id: 'yangmingshan-walkers-on-the-qingtiangang-meadow', why: 'the high meadow that people from Taipei walk to on days off.' },
+      { id: 'yangmingshan-the-wooden-deck-at-datun-nature-park', why: 'a quiet wooden deck among the hills, often half in the clouds.' },
+    ],
+    sections: [
+      { h: 'City below, clouds above', p: [
+        'Yangmingshan is a group of old volcanoes on the northern edge of Taipei. The highest is Mount Qixing, 1,120 metres. The park has its own weather: it can be thick fog on the meadow while the city below is in the sun. That is worth a look on the cameras before anyone drives up.',
+        'Taipei is on UTC+8 all year, eight hours ahead of Ireland and the UK in winter and seven in summer. When the lights come on over the skyline it is late morning in Europe, or midday in summer.',
+      ] },
+    ],
+  },
+
+  'city:kenting': {
+    lede: 'Kenting is the warm southern tip of Taiwan: coral reefs, sandy bays and a national park between three seas. These cameras go all the way round it, from the sunset side in the west to the surf in the east, and one of them is under water.',
+    picks: [
+      { id: 'kenting-south-bay-from-the-hillside', why: 'the whole curve of South Bay, one of the most popular beaches of Kenting.' },
+      { id: 'kenting-fish-on-the-coral-reef-under-water', why: 'four metres down on the reef. Fish swim right up to the glass by day.' },
+      { id: 'kenting-yachts-in-the-harbour-of-houbihu', why: 'yachts, dive boats and the green hills of the national park.' },
+      { id: 'kenting-the-little-bay-of-wanlitong', why: 'a small rocky bay where snorkellers go in.' },
+      { id: 'jialeshui-waves-on-taiwans-wild-south-east-corner', why: 'the wild side, where the open Pacific comes in and surfers wait for it.' },
+      { id: 'kenting-the-big-sky-and-the-sea-from-guanshan', why: 'the hill for sunsets over the sea.' },
+    ],
+    sections: [
+      { h: 'When to watch', p: [
+        'Kenting is on UTC+8 all year. The bays are at their bluest around the middle of the day there, which is early morning in Europe. The sun goes down over the sea at Guanshan, Wanlitong and Shanhai.',
+        'From about October to March a strong, dry wind falls from the hills here. People call it the luoshan wind. You can see it in the palms at Hejie and in the white caps on the water, while the sky stays blue.',
+      ] },
+    ],
+  },
+
   'city:tromso': {
     lede: 'Tromsø sits about 350 km north of the Arctic Circle. People watch it for the northern lights, for the polar night when the sun never rises, and for the midnight sun in summer.',
     picks: [

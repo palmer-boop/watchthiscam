@@ -633,7 +633,7 @@
   const byDay = r => (r[8] && (r[10] & 8 || String(r[5]).indexOf('/plain/current/') > 0) ? ` data-day="${r[6]},${r[7]}"${r[10] & 8 ? ` data-src="/thumbs/${r[0]}.jpg"` : ''}` : '');
   const placeOf = r => String(A().pls[r[11]] || A().cos[r[2]] || '').replace(/^(.+, .+), USA$/, '$1');   // "Monterey, California", but "Texas, USA"
   const kindOf = r => (r[3] >= 0 ? A().cats[r[3]][1] : '');
-  const stateOf = r => (r[10] & 1 ? ['rest', 'RESTING'] : r[4] === 2 ? ['photo', 'PHOTO'] : ['live', 'LIVE']);
+  const stateOf = r => (r[10] & 1 ? ['rest', r[10] & 32 ? 'ON YOUTUBE' : r[10] & 64 ? 'OWNER’S SITE' : 'RESTING'] : r[4] === 2 ? ['photo', 'PHOTO'] : ['live', 'LIVE']);
   const MILES = /^en-(?:us|gb)\b/i.test(navigator.language || '');
   function distance(d) {
     if (MILES) d *= 0.6214;

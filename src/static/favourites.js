@@ -12,7 +12,7 @@
   const nothing = () => { $('fv-none').hidden = false; $('fv-more').hidden = say.hidden = wall.hidden = true; grid.textContent = ''; };
   function card(r) {
     const s = F.stateOf(r), name = F.esc(F.tidy(r[1]));
-    const own = F.ownPage(r), pill = `<span class="pill${{ live: '', photo: ' snap', rest: ' snap rest' }[s[0]]}"><span class="dot"></span>${s[1]}</span>`, text = `<b>${name}</b><span>${F.esc(F.placeOf(r) || F.kindOf(r))}</span>${s[0] === 'rest' ? '<span class="fv-rest">This cam has stopped for now.</span>' : ''}`;
+    const own = F.ownPage(r), pill = `<span class="pill${{ live: '', photo: ' snap', rest: ' snap rest' }[s[0]]}"><span class="dot"></span>${s[1]}</span>`, text = `<b>${name}</b><span>${F.esc(F.placeOf(r) || F.kindOf(r))}</span>${s[0] === 'rest' ? `<span class="fv-rest">${r[10] & 32 ? 'This one only plays on YouTube.' : r[10] & 64 ? 'This one is only on its owner’s website.' : 'This cam has stopped for now.'}</span>` : ''}`;
     return `<div class="fv">${own ? `<div class="card"><a class="thumb" href="${own.page}" target="_blank" rel="noopener" title="Opens this camera on ${own.name}"><img loading="lazy" src="${own.pic}" alt=""></a><a class="meta" href="/cam/${r[0]}">${text}<span class="outl">${s[0] === 'rest' ? 'Resting' : 'Photo'} on ${own.name} ↗</span></a></div>`
       : `<a class="card" href="/cam/${r[0]}"><div class="thumb">${pill}<img loading="lazy" src="${F.esc(F.picture(r))}"${F.byDay(r)} alt=""></div><div class="meta">${text}</div></a>`}<button type="button" class="fv-heart" data-id="${r[0]}" aria-pressed="true" aria-label="Saved: ${name}">${HEART}</button></div>`;
   }

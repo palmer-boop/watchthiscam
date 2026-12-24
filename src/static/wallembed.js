@@ -72,7 +72,7 @@
     if (!left) return cb([]);
     ids.forEach(function (id, i) {
       getJSON('/wc/' + id + '.json', function (j) {
-        if (j && j.s && !j.o) out[i] = { id: id, n: j.n, p: j.p, t: j.t, s: j.s, r: j.r };
+        if (j && j.s && !j.o && !j.a) out[i] = { id: id, n: j.n, p: j.p, t: j.t, s: j.s, r: j.r };
         if (!--left) cb(out.filter(Boolean));
       });
     });

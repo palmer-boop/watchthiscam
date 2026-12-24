@@ -32,7 +32,7 @@
     return how === 'dark' ? !s.always && (!!s.never || now > s.down + 36e5 || now < s.up - 36e5) : up || (how === 'evening' && hour > 15 && hour < 22.5);
   }
   function roll() {
-    var l = [].filter.call(document.querySelectorAll('.grid a.card, .grid .card a.meta'), function (a) { return a.offsetParent && !/RESTING/.test(a.closest('.card').textContent); });
+    var l = [].filter.call(document.querySelectorAll('.grid a.card, .grid .card a.meta'), function (a) { return a.offsetParent && !a.closest('.card').querySelector('.pill.rest'); });
     var s = document.querySelector('script[data-how]'), how = s ? s.dataset.how : 'light', now = Date.now(), best = l.filter(function (a) { return good(a, how, now); });
     // Not where only a few cards say where their cam is (New Zealand: just the three big ones), or the button would open the same three cams for ever.
     var told = l.filter(function (a) { return a.closest('.card').dataset.at; }).length;

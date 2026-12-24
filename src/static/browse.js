@@ -84,7 +84,7 @@
       if (!abc) { const c = new Intl.Collator('en', { numeric: true }), num = s => (/^\d/.test(s) ? 1 : 0); abc = new Map(A.cams.map((r, i) => [i, F.plain(r[1])]).sort((a, b) => num(a[1]) - num(b[1]) || c.compare(a[1], b[1])).map((x, n) => [x[0], n])); }
       return [[null, rows.slice().sort((a, b) => abc.get(a) - abc.get(b))]];
     }
-    const awake = rows.filter(i => !(A.cams[i][10] & 1)), rest = ['Resting: these cams have stopped for now', rows.filter(i => A.cams[i][10] & 1)];
+    const awake = rows.filter(i => !(A.cams[i][10] & 1)), off = rows.filter(i => A.cams[i][10] & 1), rest = [off.some(i => A.cams[i][10] & 96) ? 'Not playing here: stopped for now, or only shown by their owner' : 'Resting: these cams have stopped for now', off];
     if (s.sort === 'new') return [['New in the last 30 days', awake.filter(i => A.cams[i][10] & 2)], ['Here for longer', awake.filter(i => !(A.cams[i][10] & 2))], rest];
     return [['In daylight now', awake.filter(i => light(A.cams[i]) === true)], ['Dark there now, or we cannot tell', awake.filter(i => light(A.cams[i]) !== true)], rest];
   }
@@ -153,7 +153,7 @@
     if (!w.n && filtered) html += without();
     if (pg.length) html += `<p class="br-links${story ? ' br-story' : ''}">${story ? '' : `<span>${any ? 'See also:' : 'Try:'}</span> `}${(story ? pg.slice(0, pg.fits) : pg).map(pageLink).join(' ')}</p>`;
     note.innerHTML = html;
-    resting.textContent = !w.n || w.up === w.n || f && f.missing ? '' : w.up ? 'and ' + (w.n - w.up).toLocaleString('en') + ' resting' : 'resting for now';
+    resting.textContent = !w.n || w.up === w.n || f && f.missing ? '' : w.up ? 'and ' + (w.n - w.up).toLocaleString('en') + ' not playing' : 'not playing for now';
     document.title = plainPage() ? title : h1.textContent + ' | Watch This Cam';
     clear.hidden = !on; clear.textContent = on > 1 ? 'Clear all filters' : S.q ? 'Clear the search' : 'Show all cams';
 
@@ -224,7 +224,7 @@
     const rest = total - cards, up = total - asleep;
     more.hidden = !rest; count.hidden = !cards || total < PAGE;
     more.textContent = 'Show ' + Math.min(PAGE, rest) + ' more';
-    count.textContent = cards < up ? cards.toLocaleString('en') + ' of ' + up.toLocaleString('en') + ' cams' : 'That is all ' + up.toLocaleString('en') + ' of them' + (asleep ? ', and ' + asleep.toLocaleString('en') + ' resting' : '');
+    count.textContent = cards < up ? cards.toLocaleString('en') + ' of ' + up.toLocaleString('en') + ' cams' : 'That is all ' + up.toLocaleString('en') + ' of them' + (asleep ? ', and ' + asleep.toLocaleString('en') + ' not playing' : '');
     if (io) { io.unobserve(end); io.observe(end); }   // look again: the end of the page may still be in sight
   }
 

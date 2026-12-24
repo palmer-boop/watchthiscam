@@ -36,7 +36,7 @@
   document.addEventListener('click', function (e) {
     var link = e.target.closest && e.target.closest('main a[href^="/cam/"], #pickone'), ids = [], had = Object.create(null), cut = false; if (!link) return;
     // No buttons and no resting cams.
-    all('a[href^="/cam/"]:not(.btn)').forEach(function (a) { var id = cam(a), card = a.closest('.card'); if (had[id] || card && /RESTING/.test(card.textContent)) return; had[id] = 1; ids.push(id); });
+    all('a[href^="/cam/"]:not(.btn)').forEach(function (a) { var id = cam(a), card = a.closest('.card'); if (had[id] || card && card.querySelector('.pill.rest')) return; had[id] = 1; ids.push(id); });
     var h = text('h1'), n = ids.length, say = 'on our ' + (text('.crumbs').split(' \u203a ').pop() || h.replace(/^[^A-Za-z]+/, '')) + ' page', m;
     if (page === 'browse') {
       // The heading says how many fit: "170 beach cams in the USA". Those come first, and more of them while you scroll, so the list can be cut off (cut).

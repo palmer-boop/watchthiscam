@@ -28,6 +28,15 @@ export const SOURCES = {
   sg: { key: /^\d{4}$/, page: () => 'https://api.data.gov.sg/v1/transport/traffic-images', ask: 120, old: 3 * 3600,
     find: (t, k) => sgCam(t, k).image, base: 'https://images.data.gov.sg/',
     ok: /^https:\/\/images\.data\.gov\.sg\/api\/traffic-images\/\d{4}\/\d\d\/[\w-]{30,40}\.jpg$/, time: (u, t, k) => Date.parse(sgCam(t, k).timestamp) || 0 },
+  // Ministry of Land, Infrastructure, Transport and Tourism of Japan, two river offices. A new picture every ten minutes, and a small file that names it.
+  // Shinjo office: the crater lake of Mount Zao. The names of the last three days, the newest first.
+  zao: { key: /^okama$/, page: () => 'https://www2.thr.mlit.go.jp/shinjyou/zaou_live/video/okama.xml', ask: 600, old: 6 * 3600,
+    find: t => (/<PictureFilenameHistorical>(\d{12}\.jpg)</.exec(t) || [])[1], base: 'https://www2.thr.mlit.go.jp/shinjyou/zaou_live/video/okama/',
+    ok: /^https:\/\/www2\.thr\.mlit\.go\.jp\/shinjyou\/zaou_live\/video\/okama\/\d{12}\.jpg$/, time: u => at(u.split('/').pop(), 9) },
+  // Yamagata office: rivers and mountain valleys, one file for each camera
+  yama: { key: /^\d{8}$/, page: k => 'https://www2.thr.mlit.go.jp/yamagata/river_dp2014/Data/Popover/' + k + '.xml', ask: 600, old: 6 * 3600,
+    find: t => { const c = /<CameraCode>(\d{5})</.exec(t), f = /<PictureFilename>(\d{12}\.jpg)</.exec(t); return c && f ? c[1] + '/' + f[1] : ''; }, base: 'https://www2.thr.mlit.go.jp/yamagata/river_dp2014/images/camera/',
+    ok: /^https:\/\/www2\.thr\.mlit\.go\.jp\/yamagata\/river_dp2014\/images\/camera\/\d{5}\/\d{12}\.jpg$/, time: u => at(u.split('/').pop(), 9) },
 };
 export const split = id => { const m = /^([a-z]+)-(\w+)$/.exec(id || ''), s = m && Object.hasOwn(SOURCES, m[1]) && SOURCES[m[1]]; return s && s.key.test(m[2]) ? { src: m[1], s, k: m[2] } : null; };
 
