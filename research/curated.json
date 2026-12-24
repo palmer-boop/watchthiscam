@@ -1292,6 +1292,19 @@
   "source": "https://www.youtube.com/watch?v=GXsEbZaj0bU"
  },
  {
+  "id": "anchorage-alaska-small-planes-at-lake-hood",
+  "name": "Anchorage, Alaska: small planes at Lake Hood",
+  "country": "US",
+  "state": "Alaska",
+  "area": "Anchorage",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "61pi8UjLOlo",
+  "channel": "StreamTime Live",
+  "watching": "20 watching",
+  "source": "https://www.youtube.com/watch?v=61pi8UjLOlo"
+ },
+ {
   "id": "earthtv-white-house",
   "name": "EarthTV® White House",
   "country": "US",
@@ -17192,12 +17205,13 @@
   "id": "digital-tallinn-citycam",
   "name": "Digital.Tallinn CityCam",
   "country": "EE",
-  "category": "other",
+  "area": "Tallinn",
+  "category": "city",
   "type": "youtube",
-  "videoId": "h30lAlNbm6M",
+  "videoId": "Sc4szDNcNI8",
   "channel": "360PANO",
   "watching": "8 watching",
-  "source": "https://www.youtube.com/watch?v=h30lAlNbm6M"
+  "source": "https://www.youtube.com/watch?v=Sc4szDNcNI8"
  },
  {
   "id": "kyoto-the-philosopher-s-path",
@@ -25966,10 +25980,10 @@
   "area": "Aparecida do Taboado",
   "category": "landmark",
   "type": "youtube",
-  "videoId": "Y05Gu085jXk",
+  "videoId": "b1HDXMTpGrU",
   "channel": "BRASIL TREM AO VIVO - BRAZIL TRAIN LIVE",
   "watching": "",
-  "source": "https://www.youtube.com/watch?v=Y05Gu085jXk"
+  "source": "https://www.youtube.com/watch?v=b1HDXMTpGrU"
  },
  {
   "id": "fernandopolis-trains-at-the-old-station",
@@ -37119,10 +37133,10 @@
   "area": "Lakes Region",
   "category": "nature",
   "type": "youtube",
-  "videoId": "QF_n7G1likY",
+  "videoId": "ykKY0rcxBvI",
   "channel": "TheHighCabin",
   "watching": "",
-  "source": "https://www.youtube.com/watch?v=QF_n7G1likY"
+  "source": "https://www.youtube.com/watch?v=ykKY0rcxBvI"
  },
  {
   "id": "breckenridge-colorado-main-street-and-the-ski-slopes",
@@ -38093,10 +38107,10 @@
   "area": "Montgomery",
   "category": "wildlife",
   "type": "youtube",
-  "videoId": "SIrxf7_6Sd0",
+  "videoId": "FvmgJKMz0yg",
   "channel": "New York Backyard Birds",
   "watching": "",
-  "source": "https://www.youtube.com/watch?v=SIrxf7_6Sd0"
+  "source": "https://www.youtube.com/watch?v=FvmgJKMz0yg"
  },
  {
   "id": "reading-massachusetts-trains-at-the-old-station",
@@ -43772,5 +43786,29 @@
   "channel": "Hatfield Marine Science Center",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=4GLOK7W52dE"
+ },
+ {
+  "id": "coombs-british-columbia-the-goats-grass-roof",
+  "name": "Coombs, British Columbia: the goats' grass roof",
+  "country": "CA",
+  "area": "Coombs, British Columbia",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "9YrNREHadTk",
+  "channel": "Goats on Roof",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=9YrNREHadTk"
+ },
+ {
+  "id": "cowes-isle-of-wight-the-harbour-entrance",
+  "name": "Cowes, Isle of Wight: the harbour entrance",
+  "country": "GB",
+  "area": "Cowes, Isle of Wight",
+  "category": "harbour",
+  "type": "youtube",
+  "videoId": "aot_bJ-c7vE",
+  "channel": "Isle of Wight",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=aot_bJ-c7vE"
  }
 ]

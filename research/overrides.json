@@ -6151,14 +6151,6 @@
   "area": "Santa Fé do Sul",
   "hand": 1
  },
- "Y05Gu085jXk": {
-  "note": "Aparecida do Taboado: the long road and rail bridge",
-  "name": "Aparecida do Taboado: the long road and rail bridge",
-  "country": "BR",
-  "category": "landmark",
-  "area": "Aparecida do Taboado",
-  "hand": 1
- },
  "hhQs5jpnLHk": {
   "note": "Santa Fé do Sul: blue and yellow macaws at the feeder",
   "name": "Santa Fé do Sul: blue and yellow macaws at the feeder",
@@ -17716,15 +17708,6 @@
   "area": "Crescent Lake",
   "hand": 1
  },
- "QF_n7G1likY": {
-  "note": "Lake Winnipesaukee: the islands from the hills",
-  "name": "Lake Winnipesaukee: the islands from the hills",
-  "country": "US",
-  "state": "New Hampshire",
-  "category": "nature",
-  "area": "Lakes Region",
-  "hand": 1
- },
  "M0B75QEesEU": {
   "note": "Breckenridge, Colorado: Main Street and the ski slopes",
   "name": "Breckenridge, Colorado: Main Street and the ski slopes",
@@ -20777,15 +20760,6 @@
   "country": "ES",
   "category": "landmark"
  },
- "SIrxf7_6Sd0": {
-  "note": "Hudson Valley, New York: birds at a garden feeder",
-  "name": "Hudson Valley, New York: birds at a garden feeder",
-  "country": "US",
-  "state": "New York",
-  "category": "wildlife",
-  "area": "Montgomery",
-  "hand": 1
- },
  "09PL2OcRqgY": {
   "note": "Rio de Janeiro: Copacabana beach at Posto 3",
   "name": "Rio de Janeiro: Copacabana beach at Posto 3",
@@ -22448,6 +22422,65 @@
   "state": "Oregon",
   "category": "landmark",
   "area": "Newport",
+  "hand": 1
+ },
+ "b1HDXMTpGrU": {
+  "note": "Aparecida do Taboado: the long road and rail bridge",
+  "name": "Aparecida do Taboado: the long road and rail bridge",
+  "country": "BR",
+  "category": "landmark",
+  "area": "Aparecida do Taboado",
+  "hand": 1
+ },
+ "ykKY0rcxBvI": {
+  "note": "Lake Winnipesaukee: the islands from the hills",
+  "name": "Lake Winnipesaukee: the islands from the hills",
+  "country": "US",
+  "state": "New Hampshire",
+  "category": "nature",
+  "area": "Lakes Region",
+  "hand": 1
+ },
+ "9YrNREHadTk": {
+  "note": "Coombs, British Columbia: the goats' grass roof",
+  "name": "Coombs, British Columbia: the goats' grass roof",
+  "country": "CA",
+  "category": "landmark",
+  "area": "Coombs, British Columbia",
+  "hand": 1
+ },
+ "aot_bJ-c7vE": {
+  "note": "Cowes, Isle of Wight: the harbour entrance",
+  "name": "Cowes, Isle of Wight: the harbour entrance",
+  "country": "GB",
+  "category": "harbour",
+  "area": "Cowes, Isle of Wight",
+  "hand": 1
+ },
+ "61pi8UjLOlo": {
+  "name": "Anchorage, Alaska: small planes at Lake Hood",
+  "country": "US",
+  "state": "Alaska",
+  "category": "transport",
+  "area": "Anchorage",
+  "note": "Anchorage, Alaska: small planes at Lake Hood",
+  "hand": 1
+ },
+ "Sc4szDNcNI8": {
+  "name": "Tallinn: the Old Town from the Viru Hotel",
+  "country": "EE",
+  "category": "city",
+  "area": "Tallinn",
+  "note": "Tallinn: the Old Town from the Viru Hotel",
+  "hand": 1
+ },
+ "FvmgJKMz0yg": {
+  "note": "Hudson Valley, New York: birds at a garden feeder",
+  "name": "Hudson Valley, New York: birds at a garden feeder",
+  "country": "US",
+  "state": "New York",
+  "category": "wildlife",
+  "area": "Montgomery",
   "hand": 1
  }
 }
