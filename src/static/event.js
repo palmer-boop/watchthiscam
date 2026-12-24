@@ -1,4 +1,4 @@
-// Watch This Cam: "happening now" pages. The page sets window.EVT = { alerts: { areas:[..], match:"regex" } }.
+// Watch This Cam: "happening now" pages. The page sets window.EVT = { alerts: { areas:[..], match:"regex", from:"Office A|Office B, optional: only these forecast offices, in this order" } }.
 // 1) official warnings in force right now (US National Weather Service)  2) live conditions under each camera
 (function(){
 var EVT=window.EVT||{};
@@ -11,22 +11,26 @@ var st8=$('evstate');if(st8&&st8.dataset.until&&new Date().toISOString().slice(0
 // ---- Warnings in force ----
 var box=$('alerts');
 if(box&&EVT.alerts&&window.fetch){(function(){
- var re=new RegExp(EVT.alerts.match,'i'),SEV={Extreme:0,Severe:1,Moderate:2,Minor:3,Unknown:4},all=[],left=EVT.alerts.areas.length,failed=0;
+ var re=new RegExp(EVT.alerts.match,'i'),from=EVT.alerts.from?new RegExp(EVT.alerts.from,'i'):null,FIRST=6,SEV={Extreme:0,Severe:1,Moderate:2,Minor:3,Unknown:4},all=[],left=EVT.alerts.areas.length,failed=0;
  function done(){
   if(--left>0)return;
   if(failed===EVT.alerts.areas.length){box.innerHTML='<p class="note">The National Weather Service did not answer just now. Reload to try again.</p>';return;}
   var seen={},rows=[];
-  all.sort(function(a,b){return (SEV[a.severity]-SEV[b.severity])||(a.event<b.event?-1:1);});
+  // the most serious first, then in the order the offices are named in 'from', so the list looks the same on every visit
+  var names=String(EVT.alerts.from||'').split('|'),place=function(p){for(var i=0;i<names.length;i++)if(names[i]&&String(p.senderName||'').indexOf(names[i])>=0)return i;return names.length;};
+  all.sort(function(a,b){return (SEV[a.severity]-SEV[b.severity])||(place(a)-place(b))||(a.event<b.event?-1:a.event>b.event?1:0)||(a.areaDesc<b.areaDesc?-1:1);});
   all.forEach(function(p){var k=p.event+'|'+p.senderName+'|'+p.areaDesc;if(seen[k])return;seen[k]=1;rows.push(p);});
   var now=Date.now();rows=rows.filter(function(p){var e=Date.parse(p.ends||p.expires||'');return !e||e>now;});
   if(!rows.length){box.innerHTML='<p class="note">No warnings of this kind are in force right now. The storm may have passed, or not have reached the area yet.</p>';}
-  else box.innerHTML=rows.slice(0,30).map(function(p){var area=String(p.areaDesc||'').split(';').slice(0,4).join(';')+(String(p.areaDesc||'').split(';').length>4?' and more':'');
-   return '<div class="rankrow nolink"><span class="rk"></span><span class="nm"><b>'+esc(p.event)+'</b><i>'+esc(area)+'. Until '+esc(when(p.ends||p.expires))+' your time.</i></span><span class="val by">'+esc(String(p.senderName||'').replace(/^NWS /,''))+'</span></div>';}).join('');
-  var st=$('alertstamp');if(st)st.textContent='Checked at '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' your time'+(rows.length?', '+rows.length+' in force':'')+'.';
+  else{var line=function(p){var area=String(p.areaDesc||'').split(';').slice(0,4).join(';')+(String(p.areaDesc||'').split(';').length>4?' and more':'');
+   return '<div class="rankrow nolink"><span class="rk"></span><span class="nm"><b>'+esc(p.event)+'</b><i>'+esc(area)+'. Until '+esc(when(p.ends||p.expires))+' your time.</i></span><span class="val by">'+esc(String(p.senderName||'').replace(/^NWS /,''))+'</span></div>';},rest=rows.slice(FIRST);
+   if(rest.length<3)rest=[];
+   box.innerHTML=rows.slice(0,rows.length-rest.length).map(line).join('')+(rest.length?'<details class="morewarn"><summary>Show the other '+rest.length+' warnings</summary>'+rest.map(line).join('')+'</details>':'');}
+  var st=$('alertstamp');if(st)st.textContent='Checked at '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' your time'+(rows.length?', '+rows.length+' in force'+(from?' around these cams':''):'')+'.';
  }
  EVT.alerts.areas.forEach(function(a){
   fetch('https://api.weather.gov/alerts/active?area='+a,{headers:{Accept:'application/geo+json'}}).then(function(r){return r.ok?r.json():Promise.reject();}).then(function(j){
-   (j.features||[]).forEach(function(f){var p=f.properties||{};if(re.test(p.event||''))all.push(p);});done();
+   (j.features||[]).forEach(function(f){var p=f.properties||{};if(re.test(p.event||'')&&(!from||from.test(p.senderName||'')))all.push(p);});done();
   }).catch(function(){failed++;done();});});
 })();}
 

@@ -8,16 +8,27 @@
   "short": "Christmas snow on the Great Lakes",
   "title": "Christmas snow on the Great Lakes, live: Buffalo, Michigan and Duluth, cam by cam",
   "metaTitle": "Christmas snow live cams: Buffalo, Michigan, Duluth | Watch This Cam",
-  "desc": "Watch the Christmas snow on the Great Lakes live: webcams in Buffalo, at the Peace Bridge, in Duluth, Petoskey and Grand Rapids and at the Mackinac Bridge, with the official warnings updated live.",
-  "lede": "Heavy lake effect snow is forecast for Buffalo from the evening of Christmas Eve until Saturday morning, and snow with whiteouts for northern and western Michigan into Christmas morning. The US National Weather Service has warnings out from Lake Superior to Lake Erie. These are the live cameras in and around those areas, with the warnings in force right now and the temperature, snow and wind at each camera.",
-  "asOf": "Thursday 24 December 2026, early morning, Eastern time",
+  "desc": "Watch the Christmas snow on the Great Lakes live: cams in Buffalo, at the Peace Bridge, in Watertown, Petoskey, Grand Rapids and Duluth, with the official warnings updated live.",
+  "lede": "Heavy lake effect snow is forecast for Buffalo from the evening of Christmas Eve until Saturday morning, and snow squalls are likely across the river in Fort Erie. Northern and western Michigan are due snow and whiteouts into Christmas morning. These are live cameras in and around those areas, with the US warnings in force right now and the temperature, snow and wind at each camera.",
   "facts": [
    {
-    "t": "Buffalo and the counties of Erie, Genesee and Wyoming: 8 to 14 inches (20 to 35 cm) of lake effect snow where it snows longest, and 15 to 20 inches (38 to 50 cm) in a few spots. Gusts up to 50 mph (80 km/h). The most is expected from central Buffalo to Pembroke. Lake Effect Snow Warning from 7 pm on Christmas Eve to 7 am on Saturday 26 December.",
+    "t": "Buffalo and the counties of Erie, Genesee and Wyoming: 8 to 14 inches (20 to 36 cm) of lake effect snow where it snows longest, and 15 to 20 inches (38 to 51 cm) in a few spots. Gusts up to 50 mph (80 km/h). The most is expected from central Buffalo to Pembroke. Lake Effect Snow Warning from 7 pm on Christmas Eve to 7 am on Saturday 26 December.",
     "src": "NWS Buffalo"
    },
    {
-    "t": "The Straits of Mackinac, Petoskey, Cheboygan and Sault Ste. Marie: 3 to 6 inches (8 to 15 cm), more in places, with gusts up to 45 mph (72 km/h) and periods of whiteout. Winter Storm Warning from 7 am on Christmas Eve to 10 am on Christmas Day.",
+    "t": "Fort Erie and the Canadian side of the Niagara River: snow squalls are likely, with 20 to 40 cm (8 to 16 inches) in places and gusts up to 80 km/h (50 mph). At its heaviest the snow could come down at more than 5 cm (2 inches) an hour. Snow squall watch from the night of Christmas Eve to the evening of Christmas Day.",
+    "src": "Environment Canada"
+   },
+   {
+    "t": "Oswego, Watertown and the Tug Hill, at the eastern end of Lake Ontario: 6 to 12 inches (15 to 30 cm) on the Tug Hill and 3 to 6 inches (8 to 15 cm) from Watertown to Fort Drum. Lake Effect Snow Warning from 10 pm on Christmas Eve to 7 am on Saturday 26 December.",
+    "src": "NWS Buffalo"
+   },
+   {
+    "t": "Northern Michigan, from Manistee, Cadillac and Traverse City up to Petoskey, Mackinac and Sault Ste. Marie: 3 to 6 inches (8 to 15 cm), more in places, with gusts up to 45 mph (72 km/h) and periods of whiteout. Winter Storm Warning until 10 am on Christmas Day.",
+    "src": "NWS Gaylord"
+   },
+   {
+    "t": "Charlevoix, Boyne Mountain and Beaver Island: 1 to 4 inches (3 to 10 cm), more in places, with gusts up to 45 mph (72 km/h) and short whiteouts. Winter Weather Advisory until 10 am on Christmas Day.",
     "src": "NWS Gaylord"
    },
    {
@@ -25,12 +36,16 @@
     "src": "NWS Grand Rapids"
    },
    {
-    "t": "Lake Superior: blizzard conditions in Bayfield County, Wisconsin, until noon Central time on Christmas Eve, with 3 to 5 more inches (8 to 13 cm) and gusts up to 40 mph (64 km/h). On the Minnesota shore a Winter Storm Warning runs until 6 pm on Christmas Eve.",
+    "t": "Houghton, on the Keweenaw Peninsula: 4 to 7 more inches (10 to 18 cm) around the Portage Canal, and 7 to 12 inches (18 to 30 cm) south and west of Painesdale. Winter Storm Warning until 7 am on Christmas Day.",
+    "src": "NWS Marquette"
+   },
+   {
+    "t": "Duluth: 2 to 4 more inches (5 to 10 cm) and gusts up to 45 mph (72 km/h). Winter Storm Warning until noon Central time on Christmas Eve.",
     "src": "NWS Duluth"
    },
    {
-    "t": "Houghton County in the Keweenaw: Winter Storm Warning until 7 am on Christmas Day.",
-    "src": "NWS Marquette"
+    "t": "The North Shore, from Two Harbors to Grand Marais: Blizzard Warning until 9 am Central time on Christmas Eve, then a Winter Storm Warning until 6 pm. 3 to 5 more inches (8 to 13 cm), less right beside the lake, and gusts up to 50 mph (80 km/h).",
+    "src": "NWS Duluth"
    }
   ],
   "alerts": {
@@ -40,12 +55,13 @@
     "MN",
     "WI"
    ],
-   "match": "Winter Storm|Blizzard|Lake Effect Snow|Winter Weather Advisory"
+   "match": "Winter Storm|Blizzard|Lake Effect Snow|Winter Weather Advisory",
+   "from": "Buffalo|Gaylord|Grand Rapids|Marquette|Duluth"
   },
   "sections": [
    {
-    "h": "Buffalo and the Niagara River",
-    "p": "The snow comes in off Lake Erie in a narrow band, so one street can be white and the next one clear. The Peace Bridge cams show both ends of the bridge to Canada.",
+    "h": "Buffalo, Fort Erie and the Niagara River",
+    "p": "Lake effect snow comes in off Lake Erie in narrow bands, so one street can be white and the next one clear. The Peace Bridge cams show both ends of the bridge between Buffalo and Fort Erie in Canada. Port Colborne is further along the Canadian shore.",
     "ids": [
      "buffalo-toronto-public-media-roof",
      "peace-bridge-canada-bound",
@@ -54,12 +70,26 @@
      "peace-bridge-the-motorway-from-ontario",
      "peace-bridge-lorries-at-the-canadian-customs",
      "buffalo-naval-park",
-     "niagara-falls-3"
-    ]
+     "niagara-falls-3",
+     "port-colborne-ontario-canada-welland-can"
+    ],
+    "nav": "Buffalo and Niagara"
    },
    {
-    "h": "Mackinac, Petoskey and Charlevoix",
-    "p": "The top of Michigan, where Lake Michigan and Lake Huron meet. The snow stake at Boyne Mountain shows how much has come down.",
+    "h": "Oswego and Watertown",
+    "p": "The same kind of snow, this time off Lake Ontario. Oswego is on the shore, and Watertown is a few miles inland.",
+    "ids": [
+     "campus-lake-ontario-weather",
+     "watertown-new-york-public-square-from-above",
+     "public-square-watertown-ny-jake-johnson-",
+     "watertown-new-york-dry-hill-ski-slopes",
+     "watertown-international-airport"
+    ],
+    "nav": "Oswego and Watertown"
+   },
+   {
+    "h": "Northern Michigan: Mackinac, Petoskey, Charlevoix and Leelanau",
+    "p": "From the bridge at the top of Lake Michigan down to the fishing sheds at Leland. The snow stake at Boyne Mountain shows how much has come down.",
     "ids": [
      "freighter-ships-under-the-mackinac-bridg",
      "mackinac-bridge-the-whole-bridge-from-mackinaw-city",
@@ -72,12 +102,15 @@
      "ferrycam",
      "charlevoix-michigan-round-lake",
      "beaver-island-michigan",
-     "soo-locks-sault-ste-marie-michigan-usa"
-    ]
+     "soo-locks-sault-ste-marie-michigan-usa",
+     "the-cove-leland-fishtown",
+     "lake-leelanau-michigan"
+    ],
+    "nav": "Northern Michigan"
    },
    {
     "h": "West Michigan",
-    "p": "Beaches on Lake Michigan and the towns behind them, from South Haven and Holland to Grand Rapids and White Cloud.",
+    "p": "Beaches on Lake Michigan and the towns behind them, from South Haven and Holland to Grand Rapids and White Cloud, plus the ski runs at Caberfae Peaks near Cadillac.",
     "ids": [
      "downtown-grand-rapids-michigan",
      "south-beach-south-haven",
@@ -87,11 +120,12 @@
      "observatory-towercam",
      "caberfae-peaks-east-peak-triple",
      "caberfae-peaks-ski-runs-and-lifts-on-the-north-peak"
-    ]
+    ],
+    "nav": "West Michigan"
    },
    {
-    "h": "Duluth and the North Shore of Lake Superior",
-    "p": "Duluth stands at the western tip of the lake. Two Harbors, Silver Bay and Grand Marais are up the shore in Minnesota.",
+    "h": "Lake Superior: Duluth, the North Shore and Houghton",
+    "p": "Duluth stands at the western tip of the lake. Two Harbors, Silver Bay and Grand Marais are up the shore in Minnesota, and Houghton is across the water in Michigan.",
     "ids": [
      "duluth-the-lighthouse-cam",
      "duluth-canal",
@@ -102,14 +136,21 @@
      "silver-bay-minnesota-marina-on-lake-superior",
      "split-rock-lighthouse",
      "grand-marais-minnesota-harbor",
-     "giants-ridge-minnesota-chairlift-on-sarajevo-hill"
-    ]
+     "giants-ridge-minnesota-chairlift-on-sarajevo-hill",
+     "portage-lake-lift-bridge-keweenaw-waterw",
+     "mont-ripley-ski-area"
+    ],
+    "nav": "Duluth and Lake Superior"
    }
   ],
   "links": [
    [
     "National Weather Service Buffalo",
     "https://www.weather.gov/buf/"
+   ],
+   [
+    "Environment Canada: Fort Erie forecast and warnings",
+    "https://weather.gc.ca/en/location/index.html?coords=42.902,-78.933"
    ],
    [
     "National Weather Service Gaylord (northern Michigan)",
@@ -120,12 +161,24 @@
     "https://www.weather.gov/grr/"
    ],
    [
+    "National Weather Service Marquette (Houghton)",
+    "https://www.weather.gov/mqt/"
+   ],
+   [
     "National Weather Service Duluth",
     "https://www.weather.gov/dlh/"
    ],
    [
     "New York roads: 511NY",
     "https://511ny.org/"
+   ],
+   [
+    "Ontario roads: 511 Ontario",
+    "https://511on.ca/"
+   ],
+   [
+    "Michigan roads: Mi Drive",
+    "https://mdotjboss.state.mi.us/MiDrive/map"
    ],
    [
     "Minnesota roads: 511MN",
@@ -285,6 +338,319 @@
    "giants-ridge-minnesota-chairlift-on-sarajevo-hill": [
     47.571,
     -92.314
+   ],
+   "port-colborne-ontario-canada-welland-can": [
+    42.886,
+    -79.251
+   ],
+   "campus-lake-ontario-weather": [
+    43.453,
+    -76.545
+   ],
+   "watertown-new-york-public-square-from-above": [
+    43.975,
+    -75.91
+   ],
+   "public-square-watertown-ny-jake-johnson-": [
+    43.975,
+    -75.91
+   ],
+   "watertown-new-york-dry-hill-ski-slopes": [
+    43.975,
+    -75.911
+   ],
+   "watertown-international-airport": [
+    43.99,
+    -76.022
+   ],
+   "the-cove-leland-fishtown": [
+    45.024,
+    -85.762
+   ],
+   "lake-leelanau-michigan": [
+    44.981,
+    -85.715
+   ],
+   "portage-lake-lift-bridge-keweenaw-waterw": [
+    47.124,
+    -88.574
+   ],
+   "mont-ripley-ski-area": [
+    47.13,
+    -88.56
+   ]
+  },
+  "factsNote": "Figures as issued by the US National Weather Service and Environment Canada early on Thursday 24 December 2026, Eastern time. Forecasts change, so for the American side the live box below is the one to trust."
+ },
+ {
+  "slug": "northeast-christmas-eve-storm-december-2026",
+  "status": "live",
+  "published": "2026-12-24",
+  "updated": "2026-12-24",
+  "until": "2026-12-25",
+  "short": "Northeast coast: Christmas Eve storm",
+  "title": "Christmas Eve storm, live: the Northeast coast cam by cam",
+  "metaTitle": "Christmas Eve storm live cams: New York to Maine, December 2026 | Watch This Cam",
+  "desc": "Watch the Christmas Eve storm live on the US Northeast coast: webcams at New York Harbor, the Hamptons, Montauk, Cape Cod, Martha’s Vineyard, Plum Island and Maine, with the official warnings updated live.",
+  "lede": "A storm is hitting the Northeast coast of the United States on Christmas Eve, with strong south winds, heavy rain and big waves arriving around the morning high tide. The US National Weather Service has Coastal Flood Warnings out for Brooklyn, Long Island and the Connecticut shore, and High Wind Warnings from eastern Long Island to Maine. These are the live cameras along that coast, with the warnings in force right now and the weather at each camera.",
+  "asOf": "Thursday 24 December 2026, 5 am Eastern time",
+  "facts": [
+   {
+    "t": "Long Island oceanfront: large breaking waves of 15 to 20 ft (5 to 6 m), with widespread beach flooding and considerable dune erosion expected around high tide. In Suffolk County, which includes the Hamptons and Montauk, 1 to 2 ft (30 to 60 cm) of water above ground level is expected in vulnerable areas near the shore. Coastal Flood Warning there from 5 am to 2 pm Thursday.",
+    "src": "NWS New York"
+   },
+   {
+    "t": "Brooklyn and southern Queens: 1 to 2 ft (30 to 60 cm) of water above ground level, and 2½ ft (76 cm) in places, is expected in vulnerable areas near the waterfront. Numerous road closures are expected. Coastal Flood Warning from 5 am to 10 am Thursday.",
+    "src": "NWS New York"
+   },
+   {
+    "t": "Suffolk County on Long Island and New London County in Connecticut: gusts up to 60 mph (97 km/h), with widespread power outages expected. High Wind Warning until midnight on Thursday night.",
+    "src": "NWS New York"
+   },
+   {
+    "t": "Cape Cod, Martha’s Vineyard, Nantucket, Rhode Island and parts of eastern Massachusetts: gusts up to 60 mph (97 km/h). High Wind Warning from 7 am Thursday to 1 am Friday.",
+    "src": "NWS Boston"
+   },
+   {
+    "t": "North of Boston, from Salem and Marblehead to Gloucester and Newburyport: flooding 1 to 2 ft (30 to 60 cm) deep on some roads around high tide, and rough surf that will wear away beaches. Coastal Flood Advisory from 8 am to 1 pm Thursday.",
+    "src": "NWS Boston"
+   },
+   {
+    "t": "Maine coast: gusts up to 60 mph (97 km/h) in York and Cumberland counties, and up to 65 mph (105 km/h) from Sagadahoc County to Waldo County. The wind is expected to peak on Thursday evening and overnight. High Wind Warning from 10 am Thursday to 7 am on Friday, Christmas Day.",
+    "src": "NWS Gray, Maine"
+   }
+  ],
+  "alerts": {
+   "areas": [
+    "NY",
+    "CT",
+    "RI",
+    "MA",
+    "ME"
+   ],
+   "match": "Coastal Flood Warning|Coastal Flood Advisory|High Wind Warning|High Surf|Storm Surge"
+  },
+  "sections": [
+   {
+    "h": "New York Harbor",
+    "p": "The Brooklyn waterfront is inside the Coastal Flood Warning. These cameras look over the harbor, not the open ocean, so watch the height of the water and the wind on it.",
+    "ids": [
+     "new-york-city-harbor-brooklyn-new-york",
+     "new-york-city-new-york-harbor-brooklyn-m",
+     "nyc-brooklyn-bridge-lower-manhattan-new-"
+    ]
+   },
+   {
+    "h": "Long Island: the Hamptons and Montauk",
+    "p": "Waves of 15 to 20 ft (5 to 6 m) are forecast on this oceanfront. Most of these cameras look straight at the ocean over the dunes, from Westhampton in the west to Amagansett. The Shinnecock dock is on the bay side, and Gin Beach is by the inlet at Montauk.",
+    "ids": [
+     "westhampton-pikes-beach",
+     "westhampton-rogers-beach",
+     "tiana-beach-hampton-bays-new-york",
+     "hamptons-com-surf-ponquogue-beach-pavili",
+     "hampton-bays-fishing-boats-at-the-shinnecock-dock",
+     "southampton-coopers-beach",
+     "water-mill-flying-point-beach",
+     "bridgehampton-w-scott-cameron-beach",
+     "sagaponack-sagg-main-beach",
+     "east-hampton-main-beach",
+     "east-hampton-main-beach-surf-and-weather",
+     "amagansett-atlantic-avenue-beach",
+     "montauk-gin-beach-and-the-inlet"
+    ]
+   },
+   {
+    "h": "Rhode Island, Martha’s Vineyard and Cape Cod",
+    "p": "All of these places are inside the High Wind Warning, for strong south winds. The ferry harbors at Woods Hole and Vineyard Haven are worth a look too.",
+    "ids": [
+     "hill-lighthouse",
+     "gomv-com-aquinnah-gay-head-beach-martha-",
+     "menemsha-the-harbor-and-fishing-dock",
+     "martha-s-vineyard-ferry-cam",
+     "woods-hole-the-harbor-and-the-martha-s-v",
+     "falmouth-heights-beach-cape-cod",
+     "harwich-port-cape-cod-winstead-inn-beach",
+     "chatham-cape-cod-fish-pier"
+    ]
+   },
+   {
+    "h": "North of Boston",
+    "p": "Beaches from Nahant up to the New Hampshire line, where flooding is forecast on some coastal roads around high tide.",
+    "ids": [
+     "nahant-massachusetts-waves-on-the-long-beach",
+     "plum-island-beach-newburyport",
+     "newburyport-the-mouth-of-the-merrimack",
+     "salisbury-beach-massachusetts-north"
+    ]
+   },
+   {
+    "h": "The coast of Maine",
+    "p": "The storm lasts longest here, with the strongest wind expected on Thursday evening and overnight into Christmas morning. Pemaquid Point looks over bare rocks where the waves break.",
+    "ids": [
+     "york-beach-maine-anchorage-inn-north-vie",
+     "seaside-inn-kennebunk-beach-maine-us",
+     "higgins-beach-scarborough-maine",
+     "pemaquid-point-maine-the-lighthouse-park-and-surf",
+     "rockport-maine-the-harbor",
+     "bar-harbor-maine-shore-path-east-view"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "National Weather Service New York",
+    "https://www.weather.gov/okx/"
+   ],
+   [
+    "National Weather Service Boston",
+    "https://www.weather.gov/box/"
+   ],
+   [
+    "National Weather Service Gray, Maine",
+    "https://www.weather.gov/gyx/"
+   ],
+   [
+    "National Weather Service Caribou (Bar Harbor)",
+    "https://www.weather.gov/car/"
+   ]
+  ],
+  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and your local officials, stay back from the water and never drive through a flooded road. Forecasters warn that the wind will blow down trees and power lines. Cameras can drop offline in a storm.",
+  "coords": {
+   "new-york-city-harbor-brooklyn-new-york": [
+    40.68,
+    -74.02
+   ],
+   "new-york-city-new-york-harbor-brooklyn-m": [
+    40.7,
+    -74
+   ],
+   "nyc-brooklyn-bridge-lower-manhattan-new-": [
+    40.704,
+    -73.99
+   ],
+   "westhampton-pikes-beach": [
+    40.785,
+    -72.69
+   ],
+   "westhampton-rogers-beach": [
+    40.796,
+    -72.64
+   ],
+   "tiana-beach-hampton-bays-new-york": [
+    40.833,
+    -72.535
+   ],
+   "hamptons-com-surf-ponquogue-beach-pavili": [
+    40.842,
+    -72.5
+   ],
+   "hampton-bays-fishing-boats-at-the-shinnecock-dock": [
+    40.845,
+    -72.49
+   ],
+   "southampton-coopers-beach": [
+    40.867,
+    -72.41
+   ],
+   "water-mill-flying-point-beach": [
+    40.881,
+    -72.355
+   ],
+   "bridgehampton-w-scott-cameron-beach": [
+    40.893,
+    -72.3
+   ],
+   "sagaponack-sagg-main-beach": [
+    40.898,
+    -72.28
+   ],
+   "east-hampton-main-beach": [
+    40.944,
+    -72.185
+   ],
+   "east-hampton-main-beach-surf-and-weather": [
+    40.944,
+    -72.185
+   ],
+   "amagansett-atlantic-avenue-beach": [
+    40.967,
+    -72.125
+   ],
+   "montauk-gin-beach-and-the-inlet": [
+    41.077,
+    -71.93
+   ],
+   "hill-lighthouse": [
+    41.304,
+    -71.859
+   ],
+   "gomv-com-aquinnah-gay-head-beach-martha-": [
+    41.345,
+    -70.835
+   ],
+   "menemsha-the-harbor-and-fishing-dock": [
+    41.352,
+    -70.767
+   ],
+   "martha-s-vineyard-ferry-cam": [
+    41.455,
+    -70.602
+   ],
+   "woods-hole-the-harbor-and-the-martha-s-v": [
+    41.523,
+    -70.669
+   ],
+   "falmouth-heights-beach-cape-cod": [
+    41.545,
+    -70.594
+   ],
+   "harwich-port-cape-cod-winstead-inn-beach": [
+    41.665,
+    -70.075
+   ],
+   "chatham-cape-cod-fish-pier": [
+    41.688,
+    -69.951
+   ],
+   "nahant-massachusetts-waves-on-the-long-beach": [
+    42.446,
+    -70.939
+   ],
+   "plum-island-beach-newburyport": [
+    42.8,
+    -70.81
+   ],
+   "newburyport-the-mouth-of-the-merrimack": [
+    42.818,
+    -70.82
+   ],
+   "salisbury-beach-massachusetts-north": [
+    42.84,
+    -70.815
+   ],
+   "york-beach-maine-anchorage-inn-north-vie": [
+    43.17,
+    -70.61
+   ],
+   "seaside-inn-kennebunk-beach-maine-us": [
+    43.348,
+    -70.476
+   ],
+   "higgins-beach-scarborough-maine": [
+    43.561,
+    -70.273
+   ],
+   "pemaquid-point-maine-the-lighthouse-park-and-surf": [
+    43.837,
+    -69.506
+   ],
+   "rockport-maine-the-harbor": [
+    44.186,
+    -69.074
+   ],
+   "bar-harbor-maine-shore-path-east-view": [
+    44.39,
+    -68.2
    ]
   }
  },

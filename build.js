@@ -3055,6 +3055,7 @@ ${ev.map !== false ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/
 <nav class="crumbs"><a href="/">Home</a> › <a href="/news/">Happening now</a> › ${esc(ev.short || ev.title)}</nav>
 <div class="hubhead"><p class="dateline"><span id="evstate" data-until="${isLive ? ev.until || '' : ''}">${standing ? 'Always on · ' : isLive ? '<span class="livedot"></span>Happening now · ' : 'This event has passed · '}</span>Published ${longDate(ev.published)}${ev.updated && ev.updated !== ev.published ? ' · updated ' + longDate(ev.updated) : ''}</p>
 <h1>${esc(ev.title)}</h1><p class="lede">${esc(ev.lede)}</p></div>
+${secs.length > 2 ? `<nav class="hubchips" aria-label="Jump to the cams of an area"><span class="chipword">Go to the cams</span>${secs.map((s, i) => chip('#area' + (i + 1), s.nav || s.h.split(':')[0], s.cams.length)).join('')}</nav>` : ''}
 ${ev.facts && ev.facts.length ? `<h2 class="subhead">${esc(ev.factsHead || 'What the forecasters say')}</h2>
 <ul class="factlist">${ev.facts.map(f => `<li>${esc(f.t)} <span class="src">Source: ${esc(f.src)}.</span></li>`).join('')}</ul>
 ${ev.factsNote ? `<p class="note">${esc(ev.factsNote)}</p>` : ev.asOf ? `<p class="note">Figures as issued by the US National Weather Service on ${esc(ev.asOf)}. Forecasts change, so the live box below is the one to trust.</p>` : ''}` : ''}
@@ -3063,7 +3064,7 @@ ${ev.volcano ? `<h2 class="subhead">Alert level right now</h2>
 ${ev.alerts ? `<h2 class="subhead">Warnings in force right now</h2>
 <div class="rank" id="alerts"><p class="note">Asking the National Weather Service…</p></div>
 <p class="note"><span id="alertstamp"></span> Live from the <a href="https://www.weather.gov/" target="_blank" rel="noopener">US National Weather Service</a>.</p>` : ''}
-${secs.map(s => `<div class="section-head"><h2>${esc(s.h)}</h2><span class="muted-h">${s.cams.length} cams, ${s.cams.filter(c => !isPhoto(c)).length} live video</span></div>
+${secs.map((s, i) => `<div class="section-head evarea" id="area${i + 1}"><h2>${esc(s.h)}</h2><span class="muted-h">${s.cams.length} cams, ${s.cams.filter(c => !isPhoto(c)).length} live video</span></div>
 ${s.p ? `<p class="secnote">${esc(s.p)}</p>` : ''}
 <div class="grid">${s.cams.map(c => eventCard(c, (ev.coords || {})[c.id])).join('')}</div>`).join('\n')}
 <p class="note" style="margin-top:14px">Temperature, snow and wind under each camera are for its location right now, from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>.</p>
@@ -3105,11 +3106,11 @@ ${menuBox('/new.html', 'Newest cams', newest.length ? newest.length.toLocaleStri
 ${MENUPICK}
 </main>
 <script src="/snowpts.js?v=${DATAV}" defer></script><script src="/live.js?v=${versionOf('live.js')}" defer></script>` + footer); }
-// Homepage strip for live events (the homepage is written earlier; it carries a marker). It hides itself after "until".
-{ const f = path.join(DIST, 'index.html'), ev = liveEvents[0];
-  const strip = ev ? `<a class="nowstripe" href="${ev.p}" data-until="${ev.until || ''}"><span class="livedot"></span><b>Happening now</b><span>${esc(ev.short || ev.title)}: ${ev.n} cams and the official warnings</span><em>Watch →</em></a>
-<script>(function(){var e=document.querySelector('.nowstripe[data-until]');if(e&&e.dataset.until&&new Date().toISOString().slice(0,10)>e.dataset.until)e.style.display='none';})();</script>` : '';
-  fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('<!--HAPPENING-->', strip)); }
+// Homepage strips for live events, the first two of the file (the homepage is written earlier; it carries a marker). Each one hides itself after its "until".
+{ const f = path.join(DIST, 'index.html');
+  const strip = liveEvents.length ? liveEvents.slice(0, 2).map(ev => `<a class="nowstripe" href="${ev.p}" data-until="${ev.until || ''}"><span class="livedot"></span><b>Happening now</b><span>${esc(ev.short || ev.title)}: ${ev.n} cams and the official warnings</span><em>Watch →</em></a>`).join('\n') + `
+<script>(function(){var d=new Date().toISOString().slice(0,10);[].forEach.call(document.querySelectorAll('.nowstripe[data-until]'),function(e){if(e.dataset.until&&d>e.dataset.until)e.style.display='none';});})();</script>` : '';
+  fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('<!--HAPPENING-->', () => strip)); }
 
 // Homepage guide cards (see the marker in the homepage template).
 const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-live-cams":"Bars, barns and cat rooms","christmas-live-cams":"Santa, markets and lights","new-years-eve-live-cams":"Follow midnight round the world","ireland-live-cams":"☘️ For the Irish abroad","wildest-live-cams":"The wild &amp; weird","best-live-cams":"Our pick of the lot","live-volcano-cams":"Active &amp; erupting","northern-lights-live-cams":"Aurora webcams","best-beach-cams":"Borrow some sun","live-ski-resort-cams":"Check the snow"};

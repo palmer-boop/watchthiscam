@@ -14,6 +14,10 @@
 .part { margin-top: 36px; }
 .hubchips + .part, .hubhead + .part { margin-top: 24px; }
 .grid + .hubchips { margin-top: 26px; }
+/* News pages: the areas you can jump to, and the warnings that are folded away. */
+.evarea { scroll-margin-top: 80px; }
+.morewarn summary { cursor: pointer; padding: 13px 0; font-size: 17px; font-weight: 600; color: var(--blue); border-bottom: 1px solid var(--line); }
+.morewarn[open] summary { color: var(--muted); }
 .part .section-head { margin: 0 0 14px; }
 .part .section-head h2 a { color: var(--ink); font-size: inherit; }
 .part .section-head > a { padding: 8px 0; white-space: nowrap; }
