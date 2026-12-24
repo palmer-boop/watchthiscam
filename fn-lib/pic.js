@@ -6,6 +6,7 @@
 //   ask = how long we trust the last answer before we look at the owner's page again
 //   old = a picture taken longer ago than this is not shown any more: the camera has stopped
 const at = (s, zone) => { const m = /(\d{4})(\d\d)(\d\d)_?(\d\d)(\d\d)(\d\d)?/.exec(s); return m ? Date.UTC(+m[1], m[2] - 1, +m[3], m[4] - zone, +m[5], +(m[6] || 0)) : 0; };
+const sgCam = (t, k) => { try { return JSON.parse(t).items[0].cameras.find(c => c.camera_id === k) || {}; } catch (e) { return {}; } };
 export const SOURCES = {
   // Japan Meteorological Agency, volcano cameras: a new picture every two minutes
   jma: { key: /^\d{5}$/, page: k => 'https://www.data.jma.go.jp/vois/data/obs/volcam/volcam.php?VC=' + k, ask: 240, old: 6 * 3600,
@@ -23,23 +24,27 @@ export const SOURCES = {
   imo: { key: /^(reykjavik|manarbakki|surtsey)$/, page: k => 'https://en.vedur.is/weather/observations/webcams/' + k + '/', ask: 600, old: 26 * 3600,
     find: (t, k) => (t.match(new RegExp('photos/' + { reykjavik: 'cam1_rvk', manarbakki: 'camManarbakki', surtsey: 'camN_surt' }[k] + '/\\d{8}_\\d{4}\\.jpg', 'g')) || []).sort().pop(), base: 'https://en.vedur.is/',
     ok: /^https:\/\/en\.vedur\.is\/photos\/cam\w+\/\d{8}_\d{4}\.jpg$/, time: u => at(u.split('/').pop(), 0) },
+  // Land Transport Authority, Singapore: about every five minutes. One open list (data.gov.sg) for all its cameras, with the time of each picture.
+  sg: { key: /^\d{4}$/, page: () => 'https://api.data.gov.sg/v1/transport/traffic-images', ask: 120, old: 3 * 3600,
+    find: (t, k) => sgCam(t, k).image, base: 'https://images.data.gov.sg/',
+    ok: /^https:\/\/images\.data\.gov\.sg\/api\/traffic-images\/\d{4}\/\d\d\/[\w-]{30,40}\.jpg$/, time: (u, t, k) => Date.parse(sgCam(t, k).timestamp) || 0 },
 };
 export const split = id => { const m = /^([a-z]+)-(\w+)$/.exec(id || ''), s = m && Object.hasOwn(SOURCES, m[1]) && SOURCES[m[1]]; return s && s.key.test(m[2]) ? { src: m[1], s, k: m[2] } : null; };
 
-// One look at an owner's page: { u: address, t: when it was taken }, or { u: '' } when the page names no picture, or { stop: 1 } when the owner turns us away.
+// One look at an owner's page: { u: address, t: when it was taken }, or { u: '' } when the page names no picture, or { stop: seconds } when the owner turns us away (an hour), or says that there were too many questions (five minutes).
 const pages = new Map();   // several cameras can share one page: its text is kept for a minute
 export async function look(id, now = Date.now(), get = fetch) {
   const w = split(id); if (!w) return { u: '' };
   const page = w.s.page(w.k), had = pages.get(page); let text = had && now - had.at < 60e3 ? had.text : null;
   if (text === null) {
     const r = await get(page, { headers: { 'User-Agent': 'webcam-picture-finder/1.0' }, signal: AbortSignal.timeout(9000) });
-    if (r.status === 403 || r.status === 429) return { stop: 1 };
+    if (r.status === 403 || r.status === 429) return { stop: r.status === 429 ? 300 : 3600 };
     if (!r.ok) throw new Error(page + ' ' + r.status);
     text = (await r.text()).slice(0, 4e5); pages.delete(page); pages.set(page, { at: now, text }); if (pages.size > 20) pages.delete(pages.keys().next().value);
   }
   const f = w.s.find(text, w.k), u = f ? new URL(f, w.s.base).href : '';
   if (!u || !w.s.ok.test(u)) return { u: '' };
-  const t = w.s.time(u); return t && t < now + 36e5 ? { u, t } : { u: '' };
+  const t = w.s.time(u, text, w.k); return t && t < now + 36e5 ? { u, t } : { u: '' };
 }
 
 // The newest picture of a camera, with a memory. `box` is a store shared by the visitors of one place: { get(name), put(name, value, seconds) }.
@@ -51,11 +56,11 @@ export async function newest(id, { now = Date.now(), box = null, later = null, g
   let last = mem.get(id); if (box && age(last) > w.s.ask * 1000) { const b = await box.get(id).catch(() => null); if (b && age(b) < age(last)) mem.set(id, last = b); }
   const wait = last ? (last.u ? w.s.ask : 120) * 1000 : 0;   // no picture named, or no answer: asked again after two minutes
   if (last && age(last) < wait) return good(last);
-  const halt = mem.get('stop-' + w.src) || (box && await box.get('stop-' + w.src).catch(() => null)); if (halt && now - halt.at < 36e5) return good(last);   // turned away: not again for an hour
+  const halt = mem.get('stop-' + w.src) || (box && await box.get('stop-' + w.src).catch(() => null)); if (halt && now - halt.at < (halt.for || 3600) * 1000) return good(last);   // turned away: not again for that long
   if (good(last) && now - (asked.get(id) || 0) < 10e3) return last;   // someone is asking right now
   asked.set(id, now); if (asked.size > 500) asked.delete(asked.keys().next().value);
   const job = look(id, now, get).catch(() => ({ u: '' })).then(async r => {
-      if (r.stop) { const x = { at: now }; mem.set('stop-' + w.src, x); if (box) await box.put('stop-' + w.src, x, 3600).catch(() => {}); return last || null; }
+      if (r.stop) { const x = { at: now, for: r.stop }; mem.set('stop-' + w.src, x); if (box) await box.put('stop-' + w.src, x, r.stop).catch(() => {}); return last || null; }
       const x = r.u ? { u: r.u, t: r.t, at: now } : last && last.u ? { ...last, at: now - w.s.ask * 1000 + 120e3 } : { u: '', at: now };   // no luck: the last one stays, and we look again in two minutes
       mem.set(id, x); if (mem.size > 500) mem.delete(mem.keys().next().value);
       if (box) await box.put(id, x, 86400).catch(() => {});

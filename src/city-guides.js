@@ -200,6 +200,60 @@ module.exports = {
       ] },
     ],
   },
+  // Asked for a lot in Singapore and Malaysia. Title and description say what the six cameras show; nothing here goes out of date.
+  'city:woodlands-and-tuas-checkpoints': {
+    title: 'Woodlands & Tuas Checkpoint Cameras: the traffic right now',
+    desc: 'See the traffic at the Woodlands and Tuas checkpoints right now: six official cameras on the Causeway, the Second Link and the roads that lead to them. Free.',
+    together: 1,
+    intro: 'These cameras send a new picture about every five minutes. Pick one, or see all of them together.',
+    lede: 'The two roads from Singapore to Johor in Malaysia, seen by the cameras of the Land Transport Authority: the Causeway at Woodlands and the Second Link at Tuas.',
+    picks: [
+      { id: 'woodlands-causeway-the-road-over-the-water-to-johor', why: 'the whole Causeway, with Johor at the top of the picture and Woodlands at the bottom.' },
+      { id: 'tuas-second-link-the-bridge-between-singapore-and-johor', why: 'the ramps and the start of the bridge at Tuas, where lorries and buses line up.' },
+      { id: 'woodlands-checkpoint-the-roads-by-the-border-building', why: 'the flyovers beside the checkpoint building, with the lanes to the Causeway on the right.' },
+    ],
+    sections: [
+      { h: 'Which way is which', p: [
+        'The yellow labels with little arrows are the Land Transport Authority’s own. They point to where each road leads: Johor is Malaysia, Woodlands, AYE and BKE are the Singapore side.',
+        'If only one side of the road is full, that is the way people are waiting to go. It can be quiet on one of the two crossings while the other is packed, so look at both before you set off.',
+      ] },
+      { h: 'How old are the pictures?', p: 'The cameras send single pictures, not video, and a new one comes about every five minutes. Open a camera and its page fetches the next picture by itself.' },
+      { h: 'When is it busy?', p: 'Singapore’s Immigration & Checkpoints Authority warns of heavy traffic at both checkpoints around long weekends, school holidays and festive days, and asks travellers to look at the traffic before they leave home.' },
+    ],
+    faq: [
+      { q: 'Is there a live camera on the Woodlands Causeway?', a: 'Yes. One camera looks along the Causeway to Johor, and two more show the roads by the Woodlands Checkpoint and the expressway up to it. A new picture comes about every five minutes.' },
+      { q: 'Is there a camera at the Tuas Second Link?', a: 'Yes, there are three: at the start of the bridge, on the ramps of the Tuas Checkpoint, and on the expressway before it.' },
+      { q: 'Do the cameras show the queue in Johor Bahru?', a: 'No. They belong to Singapore, so they show the Causeway, the start of the Second Link and the Singapore side of both crossings.' },
+      { q: 'Who runs these cameras?', a: 'The Land Transport Authority of Singapore. It gives the pictures away as open data on data.gov.sg, and Watch This Cam shows them straight from there.' },
+    ],
+  },
+  // "Puentes Juárez en vivo": the queues for the bridges to El Paso, all of them live video.
+  'city:ciudad-juarez': {
+    title: 'Ciudad Juárez Border Bridge Cams: the queues to El Paso',
+    desc: 'Live cameras at the bridges between Ciudad Juárez and El Paso: Zaragoza, Córdova-Américas, Paso del Norte and Lerdo. See the queues right now, free.',
+    local: ['es', 'Puentes internacionales de Ciudad Juárez en vivo'],
+    together: 1,
+    intro: 'These are live video cams, day and night. Pick one, or see them all together.',
+    lede: 'The queues for the bridges from Ciudad Juárez to El Paso, filmed by the border bridge trust of the state of Chihuahua.',
+    picks: [
+      { id: 'ciudad-juarez-lorries-waiting-at-the-zaragoza-bridge', why: 'the lorries climbing to the Zaragoza bridge, with the lanes for cars beside them.' },
+      { id: 'transmisi-n-en-vivo-puente-internacional', why: 'the queue for the Paso del Norte bridge, down a shopping street in the old centre.' },
+      { id: 'transmisi-n-en-vivo-puente-internacional-3', why: 'the rows of cars at the Córdova-Américas bridge, the one without a toll.' },
+      { id: 'transmisi-n-en-vivo-puente-internacional-4', why: 'the cars that wait at the Zaragoza bridge in the east of the city.' },
+    ],
+    sections: [
+      { h: 'Which bridge is which', p: [
+        'Zaragoza is in the east of the city and has lanes of its own for lorries. Córdova-Américas is the one people in El Paso call the Bridge of the Americas, or the free bridge.',
+        'Paso del Norte and Lerdo are the two bridges in the old centre. Cars go to El Paso over Paso del Norte, and most of the traffic on Lerdo comes the other way.',
+      ] },
+      { h: 'What time is it there?', p: 'Ciudad Juárez keeps the same time as El Paso, summer and winter. The time on each camera page is the local time at the bridge.' },
+    ],
+    faq: [
+      { q: 'Is there a live camera at the Zaragoza bridge?', a: 'Yes, there are three: one on the queue of cars, one on the lorries on their way up to the bridge, and one on the toll booths.' },
+      { q: 'Which bridge to El Paso has no toll?', a: 'Córdova-Américas, also called the Bridge of the Americas. You pay a toll on the others.' },
+      { q: 'Do the cameras show how long the wait is?', a: 'They show the line of cars, not a number of minutes. US Customs and Border Protection publishes the waiting times for every bridge on its own website.' },
+    ],
+  },
   'city:sydney': {
     lede: 'Sydney live: the Harbour Bridge and the Opera House from across the water, and Bondi Beach. The two views most people picture when they think of Sydney.',
     picks: [

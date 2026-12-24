@@ -179,7 +179,7 @@ function playerInner(c) {
 
 const REGION_NAMES = new Intl.DisplayNames(['en'], { type: 'region' });
 const regionName = cc => { try { const n = cc && cc !== 'XX' && cc !== 'CB' ? REGION_NAMES.of(cc) : ''; return n && n !== cc ? n.replace('Türkiye', 'Turkey').replace(' SAR China', '') : ''; } catch (e) { return ''; } };
-const NEEDS_THE = new Set(['Grand Canyon', 'Aleutian Islands', 'Great Smoky Mountains', 'U.S. Virgin Islands', 'Cayman Islands', 'Turks & Caicos Islands', 'USA', 'UK', 'Netherlands', 'Caribbean', 'Philippines', 'UAE', 'Maldives', 'Bahamas', 'Czech Republic', 'Faroe Islands', 'Cook Islands', 'Falkland Islands', 'British Virgin Islands', 'Dominican Republic', 'United States', 'United Kingdom',
+const NEEDS_THE = new Set(['Woodlands and Tuas Checkpoints', 'Grand Canyon', 'Aleutian Islands', 'Great Smoky Mountains', 'U.S. Virgin Islands', 'Cayman Islands', 'Turks & Caicos Islands', 'USA', 'UK', 'Netherlands', 'Caribbean', 'Philippines', 'UAE', 'Maldives', 'Bahamas', 'Czech Republic', 'Faroe Islands', 'Cook Islands', 'Falkland Islands', 'British Virgin Islands', 'Dominican Republic', 'United States', 'United Kingdom',
   'Isle of Man', 'Allgäu', 'Chiemgau', 'Kitzbühel Alps', 'Arlberg', 'Zillertal', 'Dolomites', 'Westfjords', 'Outer Banks', 'Florida Keys', 'San Juan Islands', 'High Tatras', 'Isle of Wight', 'Belgian Coast', 'Masai Mara', 'Noto Peninsula', 'Cinque Terre', 'Engadine', 'Italian Riviera', 'Slovenian Coast', 'Spanish Pyrenees', 'White Mountains', 'Kootenays', 'Oregon Coast']);
 // How often a photo cam changes, never more exactly than we know it. The road agencies in GUESS do not say it (London's cams took seven minutes when we watched them), and five minutes is only our own guess where an older list has no number.
 const GUESS = /dot\.ca\.gov|trafficnz\.info|s3-eu-west-1|ncl\.com|princess\.com/;
@@ -244,7 +244,7 @@ const CITIES = [
   ['Lisbon','PT',['lisbon','lisboa'],38.72,-9.14,'Europe/Lisbon'],['Porto','PT',['porto','matosinhos','gaia','ribeira do porto'],41.15,-8.61,'Europe/Lisbon'],['Prague','CZ',['prague','praha'],50.08,14.44,'Europe/Prague'],['Vienna','AT',['vienna','wien'],48.21,16.37,'Europe/Vienna'],
   ['Berlin','DE',['berlin'],52.52,13.4,'Europe/Berlin'],['Munich','DE',['munich','munchen','münchen'],48.14,11.58,'Europe/Berlin'],['Zurich','CH',['zurich'],47.38,8.54,'Europe/Zurich'],['Geneva','CH',['geneva'],46.2,6.14,'Europe/Zurich'],
   ['Zermatt','CH',['zermatt','matterhorn'],46.02,7.75,'Europe/Zurich'],['Athens','GR',['athens'],37.98,23.73,'Europe/Athens'],['Istanbul','TR',['istanbul'],41.01,28.98,'Europe/Istanbul'],['Dubai','AE',['dubai'],25.2,55.27,'Asia/Dubai'],
-  ['Singapore','SG',['singapore'],1.35,103.82,'Asia/Singapore'],['Hong Kong','HK',['hong kong'],22.32,114.17,'Asia/Hong_Kong'],['Bangkok','TH',['bangkok'],13.76,100.5,'Asia/Bangkok'],['Seoul','KR',['seoul'],37.57,126.98,'Asia/Seoul'],
+  ['Woodlands and Tuas Checkpoints','SG',['woodlands','tuas'],1.4,103.71,'Asia/Singapore'],['Ciudad Juárez','MX',['ciudad juárez','ciudad juarez'],31.74,-106.46,'America/Ciudad_Juarez'],['Singapore','SG',['singapore','sentosa'],1.35,103.82,'Asia/Singapore'],['Hong Kong','HK',['hong kong'],22.32,114.17,'Asia/Hong_Kong'],['Bangkok','TH',['bangkok'],13.76,100.5,'Asia/Bangkok'],['Seoul','KR',['seoul'],37.57,126.98,'Asia/Seoul'],
   ['Taipei','TW',['taipei'],25.03,121.57,'Asia/Taipei'],['New Taipei','TW',['new taipei','jiufen','tamsui','wulai','xinbei'],25.01,121.46,'Asia/Taipei','',1],['Reykjavik','IS',['reykjavik'],64.15,-21.94,'Atlantic/Reykjavik'],['Rio de Janeiro','BR',['rio de janeiro'],-22.91,-43.17,'America/Sao_Paulo'],['Cape Town','ZA',['cape town','table mountain','bloubergstrand'],-33.92,18.42,'Africa/Johannesburg'],
   ['Auckland','NZ',['auckland'],-36.85,174.76,'Pacific/Auckland'],['Queenstown','NZ',['queenstown'],-45.03,168.66,'Pacific/Auckland'],['Toronto','CA',['toronto'],43.65,-79.38,'America/Toronto'],['Vancouver','CA',['vancouver'],49.28,-123.12,'America/Vancouver'],
   ['Edinburgh','GB',['edinburgh'],55.95,-3.19,'Europe/London'],['Nazare','PT',['nazare','nazaré','nazar'],39.6,-9.07,'Europe/Lisbon'],['Madeira','PT',['madeira','funchal','machico'],32.65,-16.91,'Atlantic/Madeira'],['Tenerife','ES',['tenerife'],28.29,-16.63,'Atlantic/Canary'],
@@ -496,7 +496,7 @@ const THEMES = [
   ['birds', 'Bird cams', '🦅', /\beagles?\b(?! beach)|\bospreys?\b|\bowls?\b|\bfalcons?\b|\bbirds?\b|waterbird|\bswans\b|\bgeese\b|sandhill cranes|\bcranes in the\b|\bnest\b|feeder|\bstorks?\b|puffin|hummingbird|\bherons?\b|kestrel|\bcondor|albatross/i],
   ['underwater', 'Underwater', '🐠', /underwater|\breef\b|aquarium|shark|manatee|octopus|kelp|jellyfish|open sea|deep ocean/i],
   ['northern-lights', 'Northern lights', '🌌', /aurora|northern lights|polarlicht|nordlys/i],
-  ['border-crossings', 'Border crossings', '🛂', /border (?:bridge|crossing)|\bpeace bridge\b|international bridge/i],
+  ['border-crossings', 'Border crossings', '🛂', /border (?:bridge|crossing)|\bpeace bridge\b|international bridge|^woodlands\b.*(?:causeway|checkpoint)|^tuas\b/i],
   ['bridges', 'Bridges', '🌉', /\bbridges?\b(?! cam)|(?:foot|draw|swing)bridge|brücke|\bponte\b|viaduct/i],
   ['waterfalls', 'Waterfalls', '💦', /\bfalls\b|waterfall|wasserfall|\bcascata\b/i],
   ['national-parks', 'National parks', '🏕️', /national park|yellowstone|yosemite|grand canyon|glacier np|denali|mount rainier|grand teton|great smoky|katmai|acadia|zion\b|crater lake/i],
@@ -548,7 +548,7 @@ const healed = v => { for (let n = 0; HEAL[v] && n < 8; n++) v = HEAL[v]; return
 // Hand-picked members of a themed page, by YouTube video id (research/theme-picks.json): the name alone does not say "this is indoors".
 { let TP = {}; try { TP = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'theme-picks.json'))); } catch (e) {}
   for (const t of THEMES) { const ids = new Set((Array.isArray(TP[t.slug]) ? TP[t.slug] : []).map(healed)); if (ids.size) for (const c of cams) if (c.videoId && ids.has(c.videoId) && !c.themes.includes(t.slug)) c.themes.push(t.slug); } }
-const AT_PLACE = /^(Lake|Mount) | Zoo$|^(June Mountain|Mammoth Mountain|Kilauea|Sakurajima|Morskie Oko|Cape Canaveral|Starbase|Mobile Bay|Snoqualmie Pass)$/, ON_PLACE = / Island$|^Isle of |^(Oregon|Belgian|Slovenian) Coast$|^(Martha.s Vineyard|Cape Cod|Outer Banks|Italian Riviera|Mauna Kea and Mauna Loa)$/;
+const AT_PLACE = /^(Lake|Mount) | Zoo$|^(June Mountain|Mammoth Mountain|Kilauea|Sakurajima|Morskie Oko|Cape Canaveral|Starbase|Woodlands and Tuas Checkpoints|Mobile Bay|Snoqualmie Pass)$/, ON_PLACE = / Island$|^Isle of |^(Oregon|Belgian|Slovenian) Coast$|^(Martha.s Vineyard|Cape Cod|Outer Banks|Italian Riviera|Mauna Kea and Mauna Loa)$/;
 const inWord = name => AT_PLACE.test(name) ? 'at' : ON_PLACE.test(name) ? 'on' : 'in';
 const inThe = name => (NEEDS_THE.has(name) ? 'the ' : '') + name, many = n => n.toLocaleString('en-US');
 for (const c of cams) if (!awake(c)) c.blurb = `This camera${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''} ${OWN_PAGE[c.id] ? 'cannot be played here at the moment, but you can watch it on YouTube' : OWNSITE(c) ? 'is shown by its owner on its own website only' : RESTING[c.id].yt ? 'can only be watched on YouTube at the moment' : 'is having a rest: it had stopped when we last checked'}. ${OWNSITE(c) ? 'We link to it there.' : 'We keep its page in case it comes back.'}`;
@@ -1705,6 +1705,8 @@ const pickLine = (list, say, first) => awakeIn(list) < 2 ? '' : ` ${first || 'Pi
 const wallSize = k => [4, 6, 9].find(n => n >= k) || 9;   // the wall knows 1, 4, 6, 9, 12, 16 and 24 cams at once, and shows only as many as there are
 const wallOf = list => { const l = list.filter(c => isView(c) && !isFW(c) && !c.strip), v = l.filter(c => !isPhoto(c)).concat(l.filter(isPhoto)).slice(0, 9), n = v.length >= 9 ? 9 : v.length >= 6 ? 6 : v.length >= 4 ? 4 : 0; return n ? `<a class="btn ghost wide-only" href="/wall#cams=${v.slice(0, n).map(c => c.id).join(',')}&amp;n=${n}&amp;screen=1">Watch ${n} at once</a>` : ''; };
 const pickButton = (list, say) => awakeIn(list) < 2 ? '' : `<a class="btn" id="pickone" href="/cam/${list.find(awake).id}.html"><span class="dice">🎲</span> ${esc(say)}</a>`;
+// A page whose cams belong together (the two border crossings of Singapore): all of them side by side, on the wall.
+const togetherButton = list => { const l = list.filter(c => awake(c) && !isFW(c) && !c.strip).slice(0, 9); return `<a class="btn" href="/wall#cams=${l.map(c => c.id).join(',')}&amp;n=${wallSize(l.length)}&amp;screen=1">See all ${l.length} together</a>`; };
 const hubButtons = (list, say, extra) => `<div class="actions">${pickButton(list, say)}${extra || ''}${wallOf(list)}</div>`;
 const HUBJS = `<script src="/hub.js?v=${versionOf('hub.js')}" defer></script>`;
 const hubUrls = [];
@@ -1739,7 +1741,7 @@ function guideBits(key, list) {
   const bottom = (g.sections || []).map(x => `<section class="cityguide"><h2>${esc(x.h)}</h2>${para(x.p)}</section>`).join('')
     + ((g.faq || []).length ? `<section class="faq"><h2>Questions</h2>${g.faq.map(x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('\n')}</section>` : '');
   const ld = (g.faq || []).length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }] : [];
-  return { lede: g.lede ? `<p class="citylede">${esc(g.lede)}</p>` : '', picks, bottom, ld, title: g.title, desc: g.desc };
+  return { lede: g.lede ? `<p class="citylede">${esc(g.lede)}</p>` : '', picks, bottom, ld, title: g.title, desc: g.desc, together: g.together, intro: g.intro, local: g.local ? `<p class="localname" lang="${g.local[0]}">${esc(g.local[1])}</p>` : '' };
 }
 // Short cuts at the top of a country page, and of a long state or region page: its kinds of cam (which open in Browse, filtered), and its states, regions or towns with pages of their own.
 const chip = (href, text, n, extra) => `<a class="chip" href="${href}"${extra || ''}>${esc(text)}${n ? `<i>${many(n)}</i>` : ''}</a>`;
@@ -1881,8 +1883,8 @@ for (const d of hubCities) {
   fs.writeFileSync(path.join(DIST, 'city', d.slug + '.html'), asleep(list, head(gb.title || title, gb.desc || desc, ogOf(list), twin || p, ld)) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › ${cross ? lands.map(x => x[1] ? `<a href="/place/${x[1]}.html">${esc(x[0])}</a>` : esc(x[0])).join(', ') : (country && countrySlug[d.cc]) ? `<a href="/place/${countrySlug[d.cc]}.html">${esc(country)}</a>` : `<a href="/browse.html">Browse</a>`}${home.map(h => ` › <a href="${h[1]}">${esc(h[0])}</a>`).join('')} › ${esc(name)}</nav>
-<div class="hubhead"><h1>Live webcams ${inWord(name)} ${esc(inName)}</h1>${gb.lede}<p>${introHtml(intro)}</p>${clockLine(inWord(name) + ' ' + inName, list, [d.lat, d.lon])}
-${hubButtons(list, say, mapButton('city', d.slug, list))}${start ? '' : nearTowns(d)}</div>
+<div class="hubhead"><h1>Live webcams ${inWord(name)} ${esc(inName)}</h1>${gb.local || ''}${gb.lede}<p>${introHtml(gb.intro || intro)}</p>${clockLine(inWord(name) + ' ' + inName, list, [d.lat, d.lon])}
+${gb.together ? `<div class="actions">${togetherButton(list)}${mapButton('city', d.slug, list)}</div>` : hubButtons(list, say, mapButton('city', d.slug, list))}${start ? '' : nearTowns(d)}</div>
 ${start}${toldGrid(others, sub)}${start ? nearTowns(d) : ''}
 ${roads.length ? `<details class="roads"${roads.length < 9 ? ' open' : ''}><summary>${roads.length === 1 ? 'One more road cam' : roads.length + ' more road cams'} ${inWord(name)} ${esc(inName)}</summary><ul>${roads.map(c => `<li><a href="/cam/${c.id}.html">${esc(c.name)}</a></li>`).join('')}</ul></details>\n` : ''}${gb.bottom}${NO_TRIP.has(d.cc) ? '' : hubTrip(name, 'city:' + d.slug, (d.region ? name.split(' and ')[0] : name) + (country && country !== name ? ', ' + country : ''))}${moreLinks([`More ${home.length ? inWord(home[0][0]) + ' ' + inThe(home[0][0]) + ' and close by' : country ? 'of ' + inThe(country) : 'places'}`, [...home, ...kin]], ['The same kinds of cam around the world', kindsIn(list)])}
 </main>${HUBJS}` + footer);
@@ -1927,7 +1929,7 @@ for (const st of hubStates) {
     after: trip ? `<div class="section-head"><h2>Plan a trip to ${esc(st)}</h2></div><div class="triprow">${trip}</div>` : '' });
 }
 const THEME_COPY = {
-  'border-crossings': ['Live Border Crossing Webcams', 'The queues at border bridges between the USA, Mexico and Canada'],
+  'border-crossings': ['Live Border Crossing Webcams', 'The queues at border bridges between the USA, Mexico and Canada, and on the two roads from Singapore to Malaysia'],
   'mountain-huts': ['Live Mountain Hut Webcams', 'The view from mountain huts and refuges'],
   'observatories': ['Observatory & Telescope Webcams', 'Big telescopes and the sky above them'],
   'ocean-buoys': ['Live Ocean Buoy Cams', 'The open sea, seen from weather buoys far from land'],
@@ -3188,7 +3190,7 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   const pool = ORDER.filter(awake);
   for (let n = 0; n < 8; n++) fs.writeFileSync(path.join(DIST, 'pool', n + '.json'), JSON.stringify(pool.filter((c, i) => i % 8 === n).map(c => [c.id, isPhoto(c) ? 0 : 1, c.mla == null ? null : Math.round(c.mla), c.mln == null ? null : Math.round(c.mln)])));
   // The home page: the best scenic cams whose card shows the real view, enough for some to be in daylight, at sunrise or at sunset at any hour.
-  // [id, name, place, 0 / 1 / 2 as above, card picture, latitude, longitude, kind of place, time zone, 1 = just added + 2 = one of the thrills + 4 = belongs to a road agency]
+  // [id, name, place, 0 / 1 / 2 as above, card picture, latitude, longitude, kind of place, time zone, 1 = just added + 2 = one of the thrills + 4 = belongs to a road agency + 8 = marked 4 or 5 + 16 = marked 5]
   const HOME_NOT = /\b(inside|indoor|studio|nest|feeder|kitten|pupp|office|church|chapel|cathedral|shrine|mass)\b/i;
   // The best 520, and for the picture tiles at least three of every kind from each side of the world, so that a tile always finds one in daylight.
   const BARS = new Set((() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'bars.json'))); } catch (e) { return []; } })());   // pictures with black bars round them (research/net/home/bars.py)
@@ -3199,7 +3201,7 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   const homeMore = uniq([...homeFit.filter(c => datedOk.includes(c.id)), ...KIND_PICS.flatMap(k => [0, 1, 2].flatMap(z => homeFit.filter(c => c.category === k && side(c) === z && !roadOwned(c)).slice(0, 3))), ...[0, 1, 2].flatMap(z => homeFit.filter(c => thrills.includes(c) && side(c) === z && !roadOwned(c)).slice(0, 24))].map(c => c.id)).map(id => homeFit.find(c => c.id === id)).filter(c => !homeBest.includes(c));
   const homeRows = [...homeBest, ...homeMore], justIn = new Set(), dayOf = c => ADDED[c.id] > ADDED_START ? ADDED[c.id] : '', THR = new Set(thrills);
   for (const d of uniq(homeRows.map(dayOf).filter(Boolean)).sort().reverse()) if (justIn.size < 60) homeRows.forEach(c => dayOf(c) === d && justIn.add(c));
-  const marks = c => (justIn.has(c) ? 1 : 0) + (THR.has(c) ? 2 : 0) + (roadOwned(c) ? 4 : 0);
+  const marks = c => (justIn.has(c) ? 1 : 0) + (THR.has(c) ? 2 : 0) + (roadOwned(c) ? 4 : 0) + (LOOKS[c.id] >= 4 ? 8 : 0) + (LOOKS[c.id] === 5 ? 16 : 0);
   fs.writeFileSync(path.join(DIST, 'home.json'), JSON.stringify(homeRows
     .map(c => [c.id, seoName(c), c.place, isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), rnd(c.mla, 1), rnd(c.mln, 1), c.catLabel, c.tz || '', ...(marks(c) ? [marks(c)] : [])])));
   { const f = path.join(DIST, 'index.html'), days = Object.fromEntries(Object.entries(SPECIAL_DAYS).map(([d, [name, ...ids]]) => [d, [name, ...ids.filter(id => datedOk.includes(id))]]).filter(x => x[1].length > 1));
@@ -3207,7 +3209,7 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   fs.mkdirSync(path.join(DIST, 'near'), { recursive: true });
   for (const z in NEAR) {
     const n = {}; NEAR[z].forEach(c => n[c.country] = (n[c.country] || 0) + 1); const [co, most] = Object.entries(n).sort((a, b) => b[1] - a[1])[0], own = most >= NEAR[z].length * 0.8 && co !== 'US' && countrySlug[co];
-    fs.writeFileSync(path.join(DIST, 'near', z.replace(/\//g, '-') + '.json'), JSON.stringify({ land: own ? inThe(countryName[co]) : '', href: own ? '/place/' + countrySlug[co] : '', cams: NEAR[z].map(c => [c.id, seoName(c), c.place, isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), rnd(c.mla, 1), rnd(c.mln, 1), c.catLabel, c.tz]) }));
+    fs.writeFileSync(path.join(DIST, 'near', z.replace(/\//g, '-') + '.json'), JSON.stringify({ land: own ? inThe(countryName[co]) : '', href: own ? '/place/' + countrySlug[co] : '', cams: NEAR[z].map(c => [c.id, seoName(c), c.place, isYT(c) ? 0 : isPhoto(c) ? 2 : 1, isYT(c) ? c.videoId : thumb(c), rnd(c.mla, 1), rnd(c.mln, 1), c.catLabel, c.tz, ...(marks(c) ? [marks(c)] : [])]) }));
   }
   // The newest cams on the home page: the best of the latest day or days on which cams were added.
   { const f = path.join(DIST, 'index.html'), when = c => awake(c) && ADDED[c.id] > ADDED_START ? ADDED[c.id] : '', days = uniq(cams.map(when).filter(Boolean)).reverse(), pick = [];

@@ -599,5 +599,14 @@
   "licence": "The open data is made available to the public under the Open Government Data License, version 1.0.",
   "licenceUrl": "https://data.gov.tw/license",
   "host": "cctv.klcg.gov.tw"
+ },
+ "lta-sg": {
+  "name": "Land Transport Authority, Singapore",
+  "home": "https://data.gov.sg/datasets/d_6cdb6b405b25aaaacbaf7689bcc6fae0/view",
+  "credit": "Contains information from Traffic Images (Land Transport Authority), fetched from data.gov.sg when you open this page",
+  "licence": "Made available under the terms of the Singapore Open Data Licence version 1.0.",
+  "licenceUrl": "https://data.gov.sg/open-data-licence",
+  "host": "www.watchthiscam.com",
+  "match": "/pic/sg-"
  }
 }

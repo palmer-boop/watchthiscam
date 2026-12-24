@@ -29,12 +29,23 @@ const store = () => { const m = new Map(); return { m, get: async k => m.has(k) 
   w.status = 200; w.text = jma('100000'); is('another camera of theirs is not asked for', await P.newest('jma-50301', { now: T0 + min, get: w.get, box }), null); is('another worker neither', await Q.newest('jma-50301', { now: T0 + 2 * min, get: w.get, box }), null); is('still one question', w.asked.length, 1);
   is('after an hour it works again', (await Q.newest('jma-30601', { now: T0 + 62 * min, get: w.get, box })).u, pic('100000'));
 }
+{ // too many questions: five minutes, not an hour
+  const P = await fresh('c2'), w = web(), box = store(); w.status = 429; await P.newest('jma-30601', { now: T0, get: w.get, box });
+  w.status = 200; w.text = jma('095800'); is('too many: left alone', await P.newest('jma-50301', { now: T0 + 4 * min, get: w.get, box }), null); is('one question so far', w.asked.length, 1);
+  is('after five minutes it works again', (await P.newest('jma-30601', { now: T0 + 6 * min, get: w.get, box })).u, pic('095800'));
+}
 { // the memory is shared by the workers of one place
   const P = await fresh('e'), Q = await fresh('f'), w = web(), box = store(); w.text = jma('095800'); await P.newest('jma-30601', { now: T0, get: w.get, box }); is('the second worker knows it', (await Q.newest('jma-30601', { now: T0 + min, get: w.get, box })).u, pic('095800')); is('and did not ask', w.asked.length, 1);
 }
 { // names and addresses that are not theirs
   const P = await fresh('g'), w = web(); for (const id of ['', 'jma', 'jma-1', 'jma-306011', 'jma-30601/../x', 'xx-30601', 'moe-1', 'imo-akureyri', 'tw-84', 'constructor-12', 'JMA-30601']) is('no such name ' + id, await P.newest(id, { now: T0, get: w.get }), null); is('nothing asked', w.asked.length, 0);
   for (const t of ['file_array[0]="https://evil.example/20261224095800.jpg"', 'file_array[0]="../camera/../../../evil/20261224095800.jpg"', 'file_array[0]="//evil.example/camera/a/20261224095800.jpg"', 'file_array[0]="../camera/306/20261224095800.jpg?x=https://evil.example"']) { const v = web(); v.text = t; const X = await fresh('h' + t.length + t.slice(-9)); is('refused: ' + t, await X.newest('jma-30601', { now: T0, get: v.get }), null); }
+}
+{ // Singapore: a list with the time of each picture beside its address
+  const P = await fresh('j'), w = web(), a = 'https://images.data.gov.sg/api/traffic-images/2026/12/d3188dcb-568b-437e-990e-bf60f775fe98.jpg', cam = (id, image, h) => ({ timestamp: `2026-12-24T${h}+08:00`, image, camera_id: id });
+  w.text = JSON.stringify({ items: [{ cameras: [cam('2701', a, '08:56:12'), cam('2702', a.replace('d3188dcb', 'deffbd26'), '02:00:00'), cam('4703', 'https://evil.example/x.jpg', '08:56:12')] }] }); const one = k => P.newest('sg-' + k, { now: T0, get: w.get });
+  is('the Causeway', await one('2701'), { u: a, t: Date.UTC(2026, 11, 24, 0, 56, 12), at: T0 }); is('an old picture is not shown', await one('2702'), null); is('an address that is not theirs', await one('4703'), null); is('not in the list', await one('4712'), null); is('one question for all of them', w.asked.length, 1);
+  const Q = await fresh('k'), v = web(); v.text = '<html>busy</html>'; is('no list at all', await Q.newest('sg-2701', { now: T0, get: v.get }), null);
 }
 { // the other owners' pages
   const P = await fresh('i'), one = async (id, text) => { const w = web(); w.text = text; return P.newest(id, { now: T0, get: w.get }); };

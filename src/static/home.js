@@ -1,5 +1,6 @@
 // The home page: picks the cams worth looking at this minute. /home.json holds about 500 scenic cams whose card shows the real view,
-// best first: [id, name, place, 0 YouTube / 1 other live video / 2 photo, card picture, latitude, longitude, kind of place, time zone, 1 = just added + 2 = one of the thrills + 4 = belongs to a road agency].
+// best first: [id, name, place, 0 YouTube / 1 other live video / 2 photo, card picture, latitude, longitude, kind of place, time zone,
+// 1 = just added + 2 = one of the thrills + 4 = belongs to a road agency + 8 = a picture we like + 16 = one of the very best].
 (function () {
   function $(i) { return document.getElementById(i); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -26,6 +27,8 @@
     var per = {}, at = {};
     return list.filter(function (c) { var p = String(c[2] || ''), co = p.split(', ').pop(); if (p && at[p]) return false; if (co && (per[co] || 0) >= most) return false; at[p] = 1; per[co] = (per[co] || 0) + 1; return true; });
   }
+  // How much we like its picture: 0, 1 or 2.
+  function liked(c) { return c[9] & 16 ? 2 : c[9] & 8 ? 1 : 0; }
   // A cam whose picture does not come is taken out, not left as a hole.
   document.addEventListener('error', function (e) { var k = e.target && e.target.tagName === 'IMG' && e.target.closest('.card'); if (k) k.remove(); }, true);
   function fill(grid, list, head) { if (!list.length) return; if (head) $(head).hidden = false; $(grid).innerHTML = list.map(card).join(''); }
@@ -63,8 +66,10 @@
       try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
       z = OLD[z] || z; if (!el || !z || ('|' + el.getAttribute('data-zones') + '|').indexOf('|' + z + '|') < 0) return;
       fetch('/near/' + z.replace(/\//g, '-') + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (n) {
-        var l = n.cams.filter(function (c) { return !used[c[0]] && (sun(c[5], c[6]) > -3 || /streets|Harbours|Landmarks|Bars/.test(c[7])); }), turn = Math.floor(Date.now() / 86400000) % 3;
-        if (l.length > 11) l = l.slice(turn).concat(l.slice(0, turn)); if (l.length < 4) return;
+        var dark = function (c) { return sun(c[5], c[6]) <= -3; }, l = n.cams.filter(function (c) { return !used[c[0]] && (!dark(c) || /streets|Harbours|Landmarks|Bars/.test(c[7]) && (c[3] !== 2 || liked(c))); }), turn = Math.floor(Date.now() / 86400000) % 3;
+        if (l.filter(dark).length > l.length / 2) l = l.map(function (c, i) { return [liked(c) * 2 + (c[3] === 2 ? 0 : 1) - i / 100, c]; }).sort(function (a, b) { return b[0] - a[0]; }).map(function (x) { return x[1]; });   // most photo cams see little at night
+        else if (l.length > 11) l = l.slice(turn).concat(l.slice(0, turn));
+        if (l.length < 4) return;
         if (n.land) { $('nearsub').textContent = 'live from ' + n.land; $('nearlink').href = n.href; $('nearlink').textContent = 'See all →'; }
         fill('neargrid', take(l, l.length < 8 ? 4 : 8), 'nearhead');
       }).catch(function () {});
@@ -90,9 +95,9 @@
       }
       put(0);
     })();
-    // Golden hour: the sun is within a few degrees of the horizon.
-    function low(a, b) { return mixed(all.filter(function (c) { return !used[c[0]] && c.alt > a && c.alt < b; }).sort(function (x, y) { return Math.abs(x.alt - 1) - Math.abs(y.alt - 1); }), 2); }
-    var gold = low(-3, 5); if (gold.length < 4) gold = low(-5, 8); if (gold.length < 4) gold = low(-7, 10);
+    // Golden hour: the sun is within a few degrees of the horizon. The cams whose picture we like come first; the others only fill up the line.
+    function low(a, b, min) { return mixed(all.filter(function (c) { return !used[c[0]] && c.alt > a && c.alt < b && liked(c) >= min; }).sort(function (x, y) { return Math.abs(x.alt - 1) - Math.abs(y.alt - 1); }), 2); }
+    var gold = low(-3, 5, 1); if (gold.length < 4) gold = low(-5, 8, 1); if (gold.length < 4) gold = low(-7, 10, 0);
     if (gold.length > 3) fill('goldengrid', take(gold, gold.length < 8 ? 4 : 8), 'goldenhead');
     // Newest cams and thrills: the rows made when the site was built hold the best ones. Show those where it is light now instead: two lines of them, or one when there are only a few.
     [['newgrid', 1], ['thrillgrid', 2]].forEach(function (g) {
@@ -107,15 +112,22 @@
       var l = all.filter(function (c) { return c.alt > 0 && c[7] === a.getAttribute('data-kind') && !(c[9] & 4); }), up = l.filter(function (c) { return c.alt > 7; });
       swap(a.querySelector('img'), take(up, 1)[0] || up[0] || l[0]);
     });
-    take(mixed(day, 1), 6).forEach(function (c, i) { swap(document.querySelectorAll('#wallpics img')[i], c); });
+    // The wall picture: six cams in daylight, from as many countries as there are. One whose picture does not come gives its place to the next.
+    (function () {
+      var fresh = day.filter(function (c) { return !used[c[0]] && !(c[9] & 4); }), l = mixed(fresh, 1).slice(0, 14), k = 0;
+      if (l.length < 9) l = l.concat(mixed(fresh.filter(function (c) { return l.indexOf(c) < 0; }), 2)).slice(0, 14);
+      function put(im) { var c = l[k++]; if (!c) return; var n = new Image(); n.onload = function () { if (n.naturalWidth > 200) im.src = n.src; else put(im); }; n.onerror = function () { put(im); }; n.src = pic(c); }
+      [].forEach.call(document.querySelectorAll('#wallpics img'), put);
+    })();
   }).catch(function () {});
 
-  // Recently watched: the ids are kept on this device; each cam's name and picture come from its own small file.
+  // Recently watched: the ids are kept on this device; each cam's name and picture come from /wc/<id>.json. A picture that may only be shown
+  // with a link to its owner (o) is not used here: the drawing stands for it.
   (function () {
     var ids = []; try { ids = JSON.parse(localStorage.getItem('wtc_recent') || '[]'); } catch (e) {}
     if (!Array.isArray(ids) || !ids.length || !window.fetch) return;
     Promise.all(ids.filter(function (x) { return /^[a-z0-9-]+$/.test(x); }).slice(0, 8).map(function (id) {
-      return fetch('/wc/' + id + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (w) { return w && [id, w.n, w.p, w.t === 'y' ? 0 : w.t === 'p' ? 1 : 2, w.t === 'p' ? w.i || '/live.svg' : w.s]; }).catch(function () { return null; });
+      return fetch('/wc/' + id + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (w) { return w && [id, w.n, w.p, w.t === 'y' ? 0 : w.t === 'p' ? 1 : 2, w.o ? '/mountain.svg' : w.t === 'p' ? w.i || '/live.svg' : w.s]; }).catch(function () { return null; });
     })).then(function (l) { fill('recentgrid', l.filter(Boolean), 'recenthead'); });
   })();
   var ss = $('surfstart'); if (ss) ss.onclick = function () { try { sessionStorage.setItem('wtc_surf', '1'); } catch (e) {} location.href = '/random'; };
