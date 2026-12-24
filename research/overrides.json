@@ -19249,14 +19249,6 @@
   "area": "Southern Taiwan",
   "hand": 1
  },
- "AE1wiaqDZjw": {
-  "note": "Emei Lake: the giant sitting Buddha",
-  "name": "Emei Lake: the giant sitting Buddha",
-  "country": "TW",
-  "category": "landmark",
-  "area": "Emei, Hsinchu",
-  "hand": 1
- },
  "R_5jhoux3nY": {
   "note": "Sanxia Old Street: the red brick arches",
   "name": "Sanxia Old Street: the red brick arches",
@@ -19279,14 +19271,6 @@
   "country": "TW",
   "category": "nature",
   "area": "Donggang, Pingtung",
-  "hand": 1
- },
- "RaTbGYKMUtk": {
-  "note": "Baguashan: the Changhua plain from the hills",
-  "name": "Baguashan: the Changhua plain from the hills",
-  "country": "TW",
-  "category": "city",
-  "area": "Changhua",
   "hand": 1
  },
  "_LRkfObNP_U": {
@@ -19769,6 +19753,230 @@
   "country": "MX",
   "category": "traffic",
   "area": "Ciudad Juárez",
+  "hand": 1
+ },
+ "rvc1klNIgQc": {
+  "note": "Luye Highland: the green hilltop and the wide valley",
+  "name": "Luye Highland: the green hilltop and the wide valley",
+  "country": "TW",
+  "category": "mountain",
+  "area": "Luye, Taitung",
+  "hand": 1
+ },
+ "C03Itx8iSC0": {
+  "note": "Kaohsiung: the harbour and the towers from Shoushan",
+  "name": "Kaohsiung: the harbour and the towers from Shoushan",
+  "country": "TW",
+  "category": "city",
+  "area": "Kaohsiung",
+  "hand": 1
+ },
+ "zyeJK8ha4JY": {
+  "note": "Longdong Bay: the rocky coast from the lookout",
+  "name": "Longdong Bay: the rocky coast from the lookout",
+  "country": "TW",
+  "category": "nature",
+  "area": "Gongliao, New Taipei",
+  "hand": 1
+ },
+ "JLpsgbBqlo8": {
+  "note": "Magang: waves on the rocks at Taiwan's eastern tip",
+  "name": "Magang: waves on the rocks at Taiwan's eastern tip",
+  "country": "TW",
+  "category": "nature",
+  "area": "Gongliao, New Taipei",
+  "hand": 1
+ },
+ "9YH_otV9AhQ": {
+  "note": "Fulong Beach: the river, the footbridge and the sea",
+  "name": "Fulong Beach: the river, the footbridge and the sea",
+  "country": "TW",
+  "category": "beach",
+  "area": "Gongliao, New Taipei",
+  "hand": 1
+ },
+ "pGZ9b29W9eg": {
+  "note": "Yongzhen: the long beach and Turtle Island",
+  "name": "Yongzhen: the long beach and Turtle Island",
+  "country": "TW",
+  "category": "beach",
+  "area": "Zhuangwei, Yilan",
+  "hand": 1
+ },
+ "hGFmq4yJfXM": {
+  "note": "Old Caoling Tunnel: the garden above the sea",
+  "name": "Old Caoling Tunnel: the garden above the sea",
+  "country": "TW",
+  "category": "nature",
+  "area": "Toucheng, Yilan",
+  "hand": 1
+ },
+ "A7Dw6lC9Po4": {
+  "note": "Xiao Wulai, Taoyuan: the waterfall and the valley",
+  "name": "Xiao Wulai, Taoyuan: the waterfall and the valley",
+  "country": "TW",
+  "category": "nature",
+  "area": "Xiao Wulai, Taoyuan",
+  "hand": 1
+ },
+ "wb09WnVbSJs": {
+  "note": "Sun Moon Lake: tour boats at Ita Thao Pier",
+  "name": "Sun Moon Lake: tour boats at Ita Thao Pier",
+  "country": "TW",
+  "category": "harbour",
+  "area": "Sun Moon Lake, Nantou",
+  "hand": 1
+ },
+ "BGgpuoLGvMg": {
+  "note": "Sun Moon Lake: the cycle path over the water",
+  "name": "Sun Moon Lake: the cycle path over the water",
+  "country": "TW",
+  "category": "nature",
+  "area": "Sun Moon Lake, Nantou",
+  "hand": 1
+ },
+ "KiCMukzpICU": {
+  "note": "Budai Wetland: gulls and ducks up close",
+  "name": "Budai Wetland: gulls and ducks up close",
+  "country": "TW",
+  "category": "wildlife",
+  "area": "Budai, Chiayi",
+  "hand": 1
+ },
+ "CbRX1s7cskU": {
+  "note": "Budai Wetland: the water by the green bank",
+  "name": "Budai Wetland: the water by the green bank",
+  "country": "TW",
+  "category": "wildlife",
+  "area": "Budai, Chiayi",
+  "hand": 1
+ },
+ "xbojeDKjcaM": {
+  "note": "Erliao: the sunrise lookout over the white badlands",
+  "name": "Erliao: the sunrise lookout over the white badlands",
+  "country": "TW",
+  "category": "nature",
+  "area": "Zuozhen, Tainan",
+  "hand": 1
+ },
+ "EDRKQ5ddlr0": {
+  "note": "Beimen: the wide lagoon on the southwest coast",
+  "name": "Beimen: the wide lagoon on the southwest coast",
+  "country": "TW",
+  "category": "nature",
+  "area": "Beimen, Tainan",
+  "hand": 1
+ },
+ "zkX6X9p-6iA": {
+  "note": "Biyun Temple: the plain from the hillside garden",
+  "name": "Biyun Temple: the plain from the hillside garden",
+  "country": "TW",
+  "category": "landmark",
+  "area": "Baihe, Tainan",
+  "hand": 1
+ },
+ "Hr6OdfOmboI": {
+  "note": "Jingzaijiao: the old salt fields near Tainan",
+  "name": "Jingzaijiao: the old salt fields near Tainan",
+  "country": "TW",
+  "category": "landmark",
+  "area": "Beimen, Tainan",
+  "hand": 1
+ },
+ "a-Cc_VpHqdY": {
+  "note": "Liugui: the great Buddha below the green mountain",
+  "name": "Liugui: the great Buddha below the green mountain",
+  "country": "TW",
+  "category": "landmark",
+  "area": "Liugui, Kaohsiung",
+  "hand": 1
+ },
+ "1pEeAYM0C_w": {
+  "note": "Liugui: the avenue of mahogany trees",
+  "name": "Liugui: the avenue of mahogany trees",
+  "country": "TW",
+  "category": "nature",
+  "area": "Liugui, Kaohsiung",
+  "hand": 1
+ },
+ "WU2FYedF2k0": {
+  "note": "Saijia: the hill where paragliders take off",
+  "name": "Saijia: the hill where paragliders take off",
+  "country": "TW",
+  "category": "mountain",
+  "area": "Sandimen, Pingtung",
+  "hand": 1
+ },
+ "iW2P7TM9SaY": {
+  "note": "Sandimen: mountain ridges in the clouds",
+  "name": "Sandimen: mountain ridges in the clouds",
+  "country": "TW",
+  "category": "mountain",
+  "area": "Sandimen, Pingtung",
+  "hand": 1
+ },
+ "HPurNw8gu84": {
+  "note": "Xiaoliuqiu: the coral shore by Dafu harbour",
+  "name": "Xiaoliuqiu: the coral shore by Dafu harbour",
+  "country": "TW",
+  "category": "nature",
+  "area": "Xiaoliuqiu, Pingtung",
+  "hand": 1
+ },
+ "-KQE12zWVbc": {
+  "note": "Xiaoliuqiu: the reef below Wanghai Pavilion",
+  "name": "Xiaoliuqiu: the reef below Wanghai Pavilion",
+  "country": "TW",
+  "category": "nature",
+  "area": "Xiaoliuqiu, Pingtung",
+  "hand": 1
+ },
+ "5GTFLN9gZrc": {
+  "note": "Chike Mountain: green hills above the valley",
+  "name": "Chike Mountain: green hills above the valley",
+  "country": "TW",
+  "category": "nature",
+  "area": "Yuli, Hualien",
+  "hand": 1
+ },
+ "aaKOV4qkDHw": {
+  "note": "Liyu Lake: the quiet lake below the hills",
+  "name": "Liyu Lake: the quiet lake below the hills",
+  "country": "TW",
+  "category": "nature",
+  "area": "Shoufeng, Hualien",
+  "hand": 1
+ },
+ "JhQuR77AR7U": {
+  "note": "Torik: the lawn, the palms and the Pacific",
+  "name": "Torik: the lawn, the palms and the Pacific",
+  "country": "TW",
+  "category": "nature",
+  "area": "Chenggong, Taitung",
+  "hand": 1
+ },
+ "-bv8pG-vk1Y": {
+  "note": "Penghu: the beach at the Guoye sunrise lookout",
+  "name": "Penghu: the beach at the Guoye sunrise lookout",
+  "country": "TW",
+  "category": "beach",
+  "area": "Huxi, Penghu",
+  "hand": 1
+ },
+ "UOZdA4M4Lng": {
+  "note": "Qimei: the fishing harbour on Penghu's south island",
+  "name": "Qimei: the fishing harbour on Penghu's south island",
+  "country": "TW",
+  "category": "harbour",
+  "area": "Qimei, Penghu",
+  "hand": 1
+ },
+ "nrUk484kIxc": {
+  "note": "Penghu: the pale sand of Aimen Beach",
+  "name": "Penghu: the pale sand of Aimen Beach",
+  "country": "TW",
+  "category": "beach",
+  "area": "Huxi, Penghu",
   "hand": 1
  }
 }
