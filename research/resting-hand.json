@@ -479,5 +479,17 @@
   "seen": "2026-12-24",
   "why": "The stream has ended and the channel shows nothing live today.",
   "until": "2026-12-28"
+ },
+ "cheyenne-mountain-zoo-colorado-the-giraffes-yard": {
+  "own": "https://www.youtube.com/channel/UCjcb1QOtYHCQcbiY9V6zIew/streams",
+  "turn": 1,
+  "seen": "2026-12-24",
+  "why": "The zoo starts a new stream every day and has the next one waiting, so neither a fixed address nor the channel address plays."
+ },
+ "casa-sissy-an-italian-couple-at-home-24-": {
+  "own": "https://www.youtube.com/channel/UCZ6V2DJYoIabG4N77tO5R_A/streams",
+  "turn": 1,
+  "seen": "2026-12-24",
+  "why": "Three streams at once, each under a new address every twelve hours; YouTube’s own list of them sometimes plays an old recording first."
  }
 }

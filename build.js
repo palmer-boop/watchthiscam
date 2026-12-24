@@ -467,10 +467,10 @@ const ownYT = c => /^https:\/\/www\.youtube\.com\//.test(OWNSITE(c) || '');   //
 for (const c of cams) if (OWNSITE(c)) { c.type = 'image'; c.imageUrl = '/mountain.svg'; for (const k of ['videoId', 'thumbUrl', 'embedUrl', 'refreshSeconds']) delete c[k]; }
 // Some owners start a new stream every twelve hours, each under a new address. Where a channel shows only this one stream, YouTube's own address for "what this channel
 // is showing live" always finds the running one (research/channel-live.json: { "<cam id>": { ch: the channel, pic: a small picture from one of its recordings, seen: when we looked } }).
-// With list: 1 the channel has several streams of the same thing on at once; then its list of live streams is played, which begins with the newest.
+// (YouTube's list of a channel's live streams, videoseries?list=UULV…, is no help for channels with several at once: it often begins with an old recording.)
 const CHLIVE = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'channel-live.json'))); } catch (e) { return {}; } })();
 for (const c of cams) { const l = CHLIVE[c.id]; if (!l || !isYT(c)) continue; delete c.videoId;
-  Object.assign(c, { type: 'player', ytch: l.ch, network: 'YouTube', thumbUrl: l.pic, source: `https://www.youtube.com/channel/${l.ch}/${l.list ? 'streams' : 'live'}`, embedUrl: `https://www.youtube-nocookie.com/embed/${l.list ? 'videoseries?list=UULV' + l.ch.slice(2) : 'live_stream?channel=' + l.ch}&autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1` }); }
+  Object.assign(c, { type: 'player', ytch: l.ch, network: 'YouTube', thumbUrl: l.pic, source: `https://www.youtube.com/channel/${l.ch}/live`, embedUrl: `https://www.youtube-nocookie.com/embed/live_stream?channel=${l.ch}&autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1` }); }
 const ytSrc = c => c.ytch ? c.embedUrl : embed(c), onYT = c => isYT(c) || !!c.ytch;
 // The channels of the other YouTube cams (research/channels.json: { "<cam id>": [the channel, 1 when it shows only this one stream] }).
 const CHAN = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'channels.json'))); } catch (e) { return {}; } })();
