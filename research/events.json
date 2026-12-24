@@ -1,5 +1,277 @@
 [
  {
+  "slug": "northeast-christmas-eve-storm-december-2026",
+  "status": "live",
+  "published": "2026-12-24",
+  "updated": "2026-12-24",
+  "until": "2026-12-25",
+  "short": "Northeast coast: Christmas Eve storm",
+  "title": "Christmas Eve storm, live: the Northeast coast cam by cam",
+  "metaTitle": "Christmas Eve storm live cams: New York to Maine, December 2026 | Watch This Cam",
+  "desc": "Watch the Christmas Eve storm live on the US Northeast coast: webcams at New York Harbor, the Hamptons, Montauk, Cape Cod, Martha’s Vineyard, Plum Island and Maine, with the official warnings updated live.",
+  "lede": "A storm is hitting the Northeast coast of the United States on Christmas Eve, with strong south winds, heavy rain and big waves arriving around the morning high tide. The US National Weather Service has Coastal Flood Warnings out for Brooklyn, Long Island and the Connecticut shore, and High Wind Warnings from eastern Long Island to Maine. These are the live cameras along that coast, with the warnings in force right now and the weather at each camera.",
+  "asOf": "Thursday 24 December 2026, 5 am Eastern time",
+  "facts": [
+   {
+    "t": "Long Island oceanfront: large breaking waves of 15 to 20 ft (5 to 6 m), with widespread beach flooding and considerable dune erosion expected around high tide. In Suffolk County, which includes the Hamptons and Montauk, 1 to 2 ft (30 to 60 cm) of water above ground level is expected in vulnerable areas near the shore. Coastal Flood Warning there from 5 am to 2 pm Thursday.",
+    "src": "NWS New York"
+   },
+   {
+    "t": "Brooklyn and southern Queens: 1 to 2 ft (30 to 60 cm) of water above ground level, and 2½ ft (76 cm) in places, is expected in vulnerable areas near the waterfront. Numerous road closures are expected. Coastal Flood Warning from 5 am to 10 am Thursday.",
+    "src": "NWS New York"
+   },
+   {
+    "t": "Suffolk County on Long Island and New London County in Connecticut: gusts up to 60 mph (97 km/h), with widespread power outages expected. High Wind Warning until midnight on Thursday night.",
+    "src": "NWS New York"
+   },
+   {
+    "t": "Cape Cod, Martha’s Vineyard, Nantucket, Rhode Island and parts of eastern Massachusetts: gusts up to 60 mph (97 km/h). High Wind Warning from 7 am Thursday to 1 am Friday.",
+    "src": "NWS Boston"
+   },
+   {
+    "t": "North of Boston, from Salem and Marblehead to Gloucester and Newburyport: flooding 1 to 2 ft (30 to 60 cm) deep on some roads around high tide, and rough surf that will wear away beaches. Coastal Flood Advisory from 8 am to 1 pm Thursday.",
+    "src": "NWS Boston"
+   },
+   {
+    "t": "Maine coast: gusts up to 60 mph (97 km/h) in York and Cumberland counties, and up to 65 mph (105 km/h) from Sagadahoc County to Waldo County. The wind is expected to peak on Thursday evening and overnight. High Wind Warning from 10 am Thursday to 7 am on Friday, Christmas Day.",
+    "src": "NWS Gray, Maine"
+   }
+  ],
+  "alerts": {
+   "areas": [
+    "NY",
+    "CT",
+    "RI",
+    "MA",
+    "ME"
+   ],
+   "match": "Coastal Flood Warning|Coastal Flood Advisory|High Wind Warning|High Surf|Storm Surge"
+  },
+  "sections": [
+   {
+    "h": "New York Harbor",
+    "p": "The Brooklyn waterfront is inside the Coastal Flood Warning. These cameras look over the harbor, not the open ocean, so watch the height of the water and the wind on it.",
+    "ids": [
+     "new-york-city-harbor-brooklyn-new-york",
+     "new-york-city-new-york-harbor-brooklyn-m",
+     "nyc-brooklyn-bridge-lower-manhattan-new-"
+    ]
+   },
+   {
+    "h": "Long Island: the Hamptons and Montauk",
+    "p": "Waves of 15 to 20 ft (5 to 6 m) are forecast on this oceanfront. Most of these cameras look straight at the ocean over the dunes, from Westhampton in the west to Amagansett. The Shinnecock dock is on the bay side, and Gin Beach is by the inlet at Montauk.",
+    "ids": [
+     "westhampton-pikes-beach",
+     "westhampton-rogers-beach",
+     "tiana-beach-hampton-bays-new-york",
+     "hamptons-com-surf-ponquogue-beach-pavili",
+     "hampton-bays-fishing-boats-at-the-shinnecock-dock",
+     "southampton-coopers-beach",
+     "water-mill-flying-point-beach",
+     "bridgehampton-w-scott-cameron-beach",
+     "sagaponack-sagg-main-beach",
+     "east-hampton-main-beach",
+     "east-hampton-main-beach-surf-and-weather",
+     "amagansett-atlantic-avenue-beach",
+     "montauk-gin-beach-and-the-inlet"
+    ]
+   },
+   {
+    "h": "Rhode Island, Martha’s Vineyard and Cape Cod",
+    "p": "All of these places are inside the High Wind Warning, for strong south winds. The ferry harbors at Woods Hole and Vineyard Haven are worth a look too.",
+    "ids": [
+     "hill-lighthouse",
+     "gomv-com-aquinnah-gay-head-beach-martha-",
+     "menemsha-the-harbor-and-fishing-dock",
+     "martha-s-vineyard-ferry-cam",
+     "woods-hole-the-harbor-and-the-martha-s-v",
+     "falmouth-heights-beach-cape-cod",
+     "harwich-port-cape-cod-winstead-inn-beach",
+     "chatham-cape-cod-fish-pier"
+    ]
+   },
+   {
+    "h": "North of Boston",
+    "p": "Beaches from Nahant up to the New Hampshire line, where flooding is forecast on some coastal roads around high tide.",
+    "ids": [
+     "nahant-massachusetts-waves-on-the-long-beach",
+     "plum-island-beach-newburyport",
+     "newburyport-the-mouth-of-the-merrimack",
+     "salisbury-beach-massachusetts-north"
+    ]
+   },
+   {
+    "h": "The coast of Maine",
+    "p": "The storm lasts longest here, with the strongest wind expected on Thursday evening and overnight into Christmas morning. Pemaquid Point looks over bare rocks where the waves break.",
+    "ids": [
+     "york-beach-maine-anchorage-inn-north-vie",
+     "seaside-inn-kennebunk-beach-maine-us",
+     "higgins-beach-scarborough-maine",
+     "pemaquid-point-maine-the-lighthouse-park-and-surf",
+     "rockport-maine-the-harbor",
+     "bar-harbor-maine-shore-path-east-view"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "National Weather Service New York",
+    "https://www.weather.gov/okx/"
+   ],
+   [
+    "National Weather Service Boston",
+    "https://www.weather.gov/box/"
+   ],
+   [
+    "National Weather Service Gray, Maine",
+    "https://www.weather.gov/gyx/"
+   ],
+   [
+    "National Weather Service Caribou (Bar Harbor)",
+    "https://www.weather.gov/car/"
+   ]
+  ],
+  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and your local officials, stay back from the water and never drive through a flooded road. Forecasters warn that the wind will blow down trees and power lines. Cameras can drop offline in a storm.",
+  "coords": {
+   "new-york-city-harbor-brooklyn-new-york": [
+    40.68,
+    -74.02
+   ],
+   "new-york-city-new-york-harbor-brooklyn-m": [
+    40.7,
+    -74
+   ],
+   "nyc-brooklyn-bridge-lower-manhattan-new-": [
+    40.704,
+    -73.99
+   ],
+   "westhampton-pikes-beach": [
+    40.785,
+    -72.69
+   ],
+   "westhampton-rogers-beach": [
+    40.796,
+    -72.64
+   ],
+   "tiana-beach-hampton-bays-new-york": [
+    40.833,
+    -72.535
+   ],
+   "hamptons-com-surf-ponquogue-beach-pavili": [
+    40.842,
+    -72.5
+   ],
+   "hampton-bays-fishing-boats-at-the-shinnecock-dock": [
+    40.845,
+    -72.49
+   ],
+   "southampton-coopers-beach": [
+    40.867,
+    -72.41
+   ],
+   "water-mill-flying-point-beach": [
+    40.881,
+    -72.355
+   ],
+   "bridgehampton-w-scott-cameron-beach": [
+    40.893,
+    -72.3
+   ],
+   "sagaponack-sagg-main-beach": [
+    40.898,
+    -72.28
+   ],
+   "east-hampton-main-beach": [
+    40.944,
+    -72.185
+   ],
+   "east-hampton-main-beach-surf-and-weather": [
+    40.944,
+    -72.185
+   ],
+   "amagansett-atlantic-avenue-beach": [
+    40.967,
+    -72.125
+   ],
+   "montauk-gin-beach-and-the-inlet": [
+    41.077,
+    -71.93
+   ],
+   "hill-lighthouse": [
+    41.304,
+    -71.859
+   ],
+   "gomv-com-aquinnah-gay-head-beach-martha-": [
+    41.345,
+    -70.835
+   ],
+   "menemsha-the-harbor-and-fishing-dock": [
+    41.352,
+    -70.767
+   ],
+   "martha-s-vineyard-ferry-cam": [
+    41.455,
+    -70.602
+   ],
+   "woods-hole-the-harbor-and-the-martha-s-v": [
+    41.523,
+    -70.669
+   ],
+   "falmouth-heights-beach-cape-cod": [
+    41.545,
+    -70.594
+   ],
+   "harwich-port-cape-cod-winstead-inn-beach": [
+    41.665,
+    -70.075
+   ],
+   "chatham-cape-cod-fish-pier": [
+    41.688,
+    -69.951
+   ],
+   "nahant-massachusetts-waves-on-the-long-beach": [
+    42.446,
+    -70.939
+   ],
+   "plum-island-beach-newburyport": [
+    42.8,
+    -70.81
+   ],
+   "newburyport-the-mouth-of-the-merrimack": [
+    42.818,
+    -70.82
+   ],
+   "salisbury-beach-massachusetts-north": [
+    42.84,
+    -70.815
+   ],
+   "york-beach-maine-anchorage-inn-north-vie": [
+    43.17,
+    -70.61
+   ],
+   "seaside-inn-kennebunk-beach-maine-us": [
+    43.348,
+    -70.476
+   ],
+   "higgins-beach-scarborough-maine": [
+    43.561,
+    -70.273
+   ],
+   "pemaquid-point-maine-the-lighthouse-park-and-surf": [
+    43.837,
+    -69.506
+   ],
+   "rockport-maine-the-harbor": [
+    44.186,
+    -69.074
+   ],
+   "bar-harbor-maine-shore-path-east-view": [
+    44.39,
+    -68.2
+   ]
+  }
+ },
+ {
   "slug": "california-big-surf-high-tides-december-2026",
   "status": "live",
   "published": "2026-12-20",
@@ -193,7 +465,7 @@
  },
  {
   "slug": "california-sierra-snow-storm-december-2026",
-  "status": "live",
+  "status": "ended",
   "published": "2026-12-20",
   "updated": "2026-12-20",
   "until": "2026-12-22",
