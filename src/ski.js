@@ -31,6 +31,6 @@ module.exports = [
     text: 'From the hills near Oslo and Stockholm to the fells of Lapland. In the far north the sun stays below the horizon for weeks in midwinter, so many slopes are lit, and a dark sky at noon is no fault of the camera.',
     resorts: [['Levi', /levi\b|tuikku/i], ['Ylläs', /ylläs/i], ['Ruka', /ruka|pessari/i], ['Pyhä', /pyhä/i], ['Stöten', /stöten/i]] },
   { slug: 'japan', title: 'Japan Ski Cams', short: 'Japan', at: 'in Japan', has: land('JP'), also: 'hokkaido nagano hirafu shiga kogen',
-    text: 'Niseko and Sapporo are on the northern island of Hokkaido; Hakuba, Shiga Kogen, Kusatsu and Karuizawa are on the main island. Cold wind from Siberia picks up water over the Sea of Japan and drops it on the mountains as snow, often day after day in January and February.',
-    resorts: [['Niseko', /niseko|hirafu|hanazono|annupuri/i], ['Hakuba', /hakuba/i], ['Sapporo Teine', /teine/i]] },
+    text: 'Niseko and Sapporo are on the northern island of Hokkaido; Hakuba, Shiga Kogen, Zao, Kusatsu and Karuizawa are on the main island. Far to the south there are ski runs in the hills behind Hiroshima and even on Kyushu. Cold wind from Siberia picks up water over the Sea of Japan and drops it on the mountains as snow, often day after day in January and February.',
+    resorts: [['Niseko', /niseko|hirafu|hanazono|annupuri/i], ['Hakuba', /hakuba/i], ['Sapporo Teine', /teine/i], ['Karuizawa', /karuizawa/i], ['Shiga Kogen', /shiga kogen/i], ['Hunter Mountain Shiobara', /hunter mountain shiobara/i], ['Omachi: Kashimayari and Jigatake', /kashimayari|jigatake/i]] },
 ];

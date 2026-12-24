@@ -18568,5 +18568,1029 @@
   "category": "city",
   "area": "Cripple Creek",
   "hand": 1
+ },
+ "jT_KIZOoXXo": {
+  "note": "Kamikochi: the bus terminal and the Hotaka peaks",
+  "name": "Kamikochi: the bus terminal and the Hotaka peaks",
+  "country": "JP",
+  "category": "mountain",
+  "area": "Kamikochi, Nagano",
+  "hand": 1
+ },
+ "EmtsXnYXyVM": {
+  "note": "Monbetsu: the seals at the Okhotsk Tokkari Center",
+  "name": "Monbetsu: the seals at the Okhotsk Tokkari Center",
+  "country": "JP",
+  "category": "wildlife",
+  "area": "Monbetsu, Hokkaido",
+  "hand": 1
+ },
+ "7XzfKy8CzdY": {
+  "note": "Tokyo Dome City: the big white dome from above",
+  "name": "Tokyo Dome City: the big white dome from above",
+  "country": "JP",
+  "category": "city",
+  "area": "Bunkyo, Tokyo",
+  "hand": 1
+ },
+ "cvrTVNfsgCM": {
+  "note": "Fumotoppara: Mount Fuji over the campsite",
+  "name": "Fumotoppara: Mount Fuji over the campsite",
+  "country": "JP",
+  "category": "mountain",
+  "area": "Fujinomiya, Shizuoka",
+  "hand": 1
+ },
+ "GsD9QQEKSzQ": {
+  "note": "Satta Pass: Mount Fuji across the bay",
+  "name": "Satta Pass: Mount Fuji across the bay",
+  "country": "JP",
+  "category": "mountain",
+  "area": "Shizuoka City, Shizuoka",
+  "hand": 1
+ },
+ "pPW9tqTL0BU": {
+  "note": "Nihondaira: Shimizu port and Mount Fuji",
+  "name": "Nihondaira: Shimizu port and Mount Fuji",
+  "country": "JP",
+  "category": "mountain",
+  "area": "Shizuoka City, Shizuoka",
+  "hand": 1
+ },
+ "uMxa6Z_YfD0": {
+  "note": "Lake Motosu: Mount Fuji across the water",
+  "name": "Lake Motosu: Mount Fuji across the water",
+  "country": "JP",
+  "category": "mountain",
+  "area": "Lake Motosu, Yamanashi",
+  "hand": 1
+ },
+ "MOkZUavnHM4": {
+  "note": "Miura Beach: the long sands south of Tokyo",
+  "name": "Miura Beach: the long sands south of Tokyo",
+  "country": "JP",
+  "category": "beach",
+  "area": "Miura, Kanagawa",
+  "hand": 1
+ },
+ "WfT-lcsiKL0": {
+  "note": "Futtsu: Shin-Maiko beach on Tokyo Bay",
+  "name": "Futtsu: Shin-Maiko beach on Tokyo Bay",
+  "country": "JP",
+  "category": "beach",
+  "area": "Futtsu, Chiba",
+  "hand": 1
+ },
+ "1bVPiIOim4I": {
+  "note": "Hebara Point, Katsuura: waves and surfers",
+  "name": "Hebara Point, Katsuura: waves and surfers",
+  "country": "JP",
+  "category": "surf",
+  "area": "Katsuura, Chiba",
+  "hand": 1
+ },
+ "5ZIw5x5jnQg": {
+  "note": "Bise, Okinawa: the sea path and Ie Island",
+  "name": "Bise, Okinawa: the sea path and Ie Island",
+  "country": "JP",
+  "category": "beach",
+  "area": "Motobu, Okinawa",
+  "hand": 1
+ },
+ "A9Mpcuo_fu0": {
+  "note": "Tottori: the Fushino coast from a painter's studio",
+  "name": "Tottori: the Fushino coast from a painter's studio",
+  "country": "JP",
+  "category": "beach",
+  "area": "Tottori",
+  "hand": 1
+ },
+ "kZe-f4KrNFM": {
+  "note": "Hasaki: the long research pier in the Pacific surf",
+  "name": "Hasaki: the long research pier in the Pacific surf",
+  "country": "JP",
+  "category": "beach",
+  "area": "Kamisu, Ibaraki",
+  "hand": 1
+ },
+ "9eFB6hE72Ro": {
+  "note": "Yawatahama: ferries to Kyushu from the terminal",
+  "name": "Yawatahama: ferries to Kyushu from the terminal",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Yawatahama, Ehime",
+  "hand": 1
+ },
+ "6cFjH2f0ZHg": {
+  "note": "Utsumi Beach: the curved bay on the Chita Peninsula",
+  "name": "Utsumi Beach: the curved bay on the Chita Peninsula",
+  "country": "JP",
+  "category": "beach",
+  "area": "Minamichita, Aichi",
+  "hand": 1
+ },
+ "C3yW6ecbclA": {
+  "note": "Morozaki: the harbour at the tip of Chita",
+  "name": "Morozaki: the harbour at the tip of Chita",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Minamichita, Aichi",
+  "hand": 1
+ },
+ "kuov5Bd0aYE": {
+  "note": "Mikurajima: the pier in the open sea",
+  "name": "Mikurajima: the pier in the open sea",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Izu Islands, Tokyo",
+  "hand": 1
+ },
+ "Q-TG3dT0Jmg": {
+  "note": "Aogashima: Sanpo port, far out in the Pacific",
+  "name": "Aogashima: Sanpo port, far out in the Pacific",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Izu Islands, Tokyo",
+  "hand": 1
+ },
+ "WAb_fXdeQMs": {
+  "note": "Izu Oshima: Habu, the harbour in a crater",
+  "name": "Izu Oshima: Habu, the harbour in a crater",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Izu Islands, Tokyo",
+  "hand": 1
+ },
+ "ciBuVo8Sozk": {
+  "note": "Hachijojima: the fishing boats at Kaminato",
+  "name": "Hachijojima: the fishing boats at Kaminato",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Izu Islands, Tokyo",
+  "hand": 1
+ },
+ "PHcM-Xh2fyY": {
+  "note": "Niijima: the calm water at Wakago",
+  "name": "Niijima: the calm water at Wakago",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Izu Islands, Tokyo",
+  "hand": 1
+ },
+ "1NRUjmE6WwU": {
+  "note": "Chichijima: the pier at Futami port",
+  "name": "Chichijima: the pier at Futami port",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Ogasawara Islands, Tokyo",
+  "hand": 1
+ },
+ "poluvhrt6Dk": {
+  "note": "Chichijima: Futami Bay from the hill",
+  "name": "Chichijima: Futami Bay from the hill",
+  "country": "JP",
+  "category": "nature",
+  "area": "Ogasawara Islands, Tokyo",
+  "hand": 1
+ },
+ "UYVDZJi_4-Y": {
+  "note": "Saikazaki: the fishing port and the hillside houses",
+  "name": "Saikazaki: the fishing port and the hillside houses",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Wakayama",
+  "hand": 1
+ },
+ "aDqrHn775EM": {
+  "note": "Kurushima Strait: ships passing with their names",
+  "name": "Kurushima Strait: ships passing with their names",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Imabari, Ehime",
+  "hand": 1
+ },
+ "hcnW6E5jK-g": {
+  "note": "Ijika: the fishing harbour and the open sea",
+  "name": "Ijika: the fishing harbour and the open sea",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Toba, Mie",
+  "hand": 1
+ },
+ "GUVHlrxsEos": {
+  "note": "Akiya: the beach and the fishing harbour",
+  "name": "Akiya: the beach and the fishing harbour",
+  "country": "JP",
+  "category": "beach",
+  "area": "Yokosuka, Kanagawa",
+  "hand": 1
+ },
+ "sb10iOaFzK4": {
+  "note": "Nagato Yumoto: the river in the hot spring town",
+  "name": "Nagato Yumoto: the river in the hot spring town",
+  "country": "JP",
+  "category": "city",
+  "area": "Nagato, Yamaguchi",
+  "hand": 1
+ },
+ "9KVUU0LOYmY": {
+  "note": "Kawayu Onsen: the steaming river",
+  "name": "Kawayu Onsen: the steaming river",
+  "country": "JP",
+  "category": "nature",
+  "area": "Teshikaga, Hokkaido",
+  "hand": 1
+ },
+ "Xn7YQxxC5R0": {
+  "note": "Kawazu: trains crossing the river",
+  "name": "Kawazu: trains crossing the river",
+  "country": "JP",
+  "category": "transport",
+  "area": "Kawazu, Shizuoka",
+  "hand": 1
+ },
+ "6yBclgTId0w": {
+  "note": "Kakegawa Castle: the view from the top of the keep",
+  "name": "Kakegawa Castle: the view from the top of the keep",
+  "country": "JP",
+  "category": "landmark",
+  "area": "Kakegawa, Shizuoka",
+  "hand": 1
+ },
+ "dOKOq-jU1b8": {
+  "note": "Osaka Castle: the keep in its wide park",
+  "name": "Osaka Castle: the keep in its wide park",
+  "country": "JP",
+  "category": "landmark",
+  "area": "Osaka",
+  "hand": 1
+ },
+ "ManyEcR75T4": {
+  "note": "Fukuchiyama Castle: the keep above the town",
+  "name": "Fukuchiyama Castle: the keep above the town",
+  "country": "JP",
+  "category": "landmark",
+  "area": "Fukuchiyama, Kyoto",
+  "hand": 1
+ },
+ "0s5kMFZ1FfQ": {
+  "note": "Kameoka: the sea of fog from the Kiri no Terrace",
+  "name": "Kameoka: the sea of fog from the Kiri no Terrace",
+  "country": "JP",
+  "category": "nature",
+  "area": "Kameoka, Kyoto",
+  "hand": 1
+ },
+ "50N5fNOr2CU": {
+  "note": "Hiyoshi: the green valley below the dam",
+  "name": "Hiyoshi: the green valley below the dam",
+  "country": "JP",
+  "category": "nature",
+  "area": "Nantan, Kyoto",
+  "hand": 1
+ },
+ "1TG6jxYggFY": {
+  "note": "Higashihazu: a path in the sea at low tide",
+  "name": "Higashihazu: a path in the sea at low tide",
+  "country": "JP",
+  "category": "beach",
+  "area": "Nishio, Aichi",
+  "hand": 1
+ },
+ "ZsoV_eLAngM": {
+  "note": "Matsuyama Castle: the keep on top of the hill",
+  "name": "Matsuyama Castle: the keep on top of the hill",
+  "country": "JP",
+  "category": "landmark",
+  "area": "Matsuyama, Ehime",
+  "hand": 1
+ },
+ "-5F-QtPe6j8": {
+  "note": "Yamato-Koriyama Castle: the gate and the grounds",
+  "name": "Yamato-Koriyama Castle: the gate and the grounds",
+  "country": "JP",
+  "category": "landmark",
+  "area": "Yamatokoriyama, Nara",
+  "hand": 1
+ },
+ "QJC3YiRhTHc": {
+  "note": "Osaka: Tsutenkaku tower and Abeno Harukas",
+  "name": "Osaka: Tsutenkaku tower and Abeno Harukas",
+  "country": "JP",
+  "category": "landmark",
+  "area": "Osaka",
+  "hand": 1
+ },
+ "jJ4Juhl8Iq0": {
+  "note": "Omaezaki Lighthouse: the white tower on the cape",
+  "name": "Omaezaki Lighthouse: the white tower on the cape",
+  "country": "JP",
+  "category": "landmark",
+  "area": "Omaezaki, Shizuoka",
+  "hand": 1
+ },
+ "trSGa-eTSrk": {
+  "note": "Lake Towada: the jetty at the marina",
+  "name": "Lake Towada: the jetty at the marina",
+  "country": "JP",
+  "category": "nature",
+  "area": "Lake Towada, Aomori",
+  "hand": 1
+ },
+ "HXp5x6llMo4": {
+  "note": "Karuizawa: small birds and squirrels at the feeder",
+  "name": "Karuizawa: small birds and squirrels at the feeder",
+  "country": "JP",
+  "category": "wildlife",
+  "area": "Karuizawa, Nagano",
+  "hand": 1
+ },
+ "zFCpoFBAcXg": {
+  "note": "Lake Kizaki: still water among the trees",
+  "name": "Lake Kizaki: still water among the trees",
+  "country": "JP",
+  "category": "nature",
+  "area": "Omachi, Nagano",
+  "hand": 1
+ },
+ "_bMBDjPMoAc": {
+  "note": "Lake Sagami: swan boats at the pier",
+  "name": "Lake Sagami: swan boats at the pier",
+  "country": "JP",
+  "category": "nature",
+  "area": "Sagamihara, Kanagawa",
+  "hand": 1
+ },
+ "V6muNB5biYE": {
+  "note": "Lake Shinji: the wide water at Matsue",
+  "name": "Lake Shinji: the wide water at Matsue",
+  "country": "JP",
+  "category": "nature",
+  "area": "Matsue, Shimane",
+  "hand": 1
+ },
+ "qdOl_q1OzhU": {
+  "note": "Lake Tazawa: the statue of Tatsuko",
+  "name": "Lake Tazawa: the statue of Tatsuko",
+  "country": "JP",
+  "category": "nature",
+  "area": "Semboku, Akita",
+  "hand": 1
+ },
+ "NqMCWu_4QLY": {
+  "note": "Kakunodate: the street of samurai houses",
+  "name": "Kakunodate: the street of samurai houses",
+  "country": "JP",
+  "category": "landmark",
+  "area": "Semboku, Akita",
+  "hand": 1
+ },
+ "sNMeuMIHbxY": {
+  "note": "Lake Tateshina: the lake and the mountains",
+  "name": "Lake Tateshina: the lake and the mountains",
+  "country": "JP",
+  "category": "nature",
+  "area": "Chino, Nagano",
+  "hand": 1
+ },
+ "GaKp6Mofepc": {
+  "note": "Oki Islands: the ferries at Saigo port",
+  "name": "Oki Islands: the ferries at Saigo port",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Okinoshima, Shimane",
+  "hand": 1
+ },
+ "yyKt4PYmyJ0": {
+  "note": "Irozaki: the lighthouse at the tip of Izu",
+  "name": "Irozaki: the lighthouse at the tip of Izu",
+  "country": "JP",
+  "category": "landmark",
+  "area": "Minamiizu, Shizuoka",
+  "hand": 1
+ },
+ "Lkb1y_4HWOQ": {
+  "note": "East Izu: the coast at Atagawa and Katase",
+  "name": "East Izu: the coast at Atagawa and Katase",
+  "country": "JP",
+  "category": "nature",
+  "area": "Higashiizu, Shizuoka",
+  "hand": 1
+ },
+ "v9VsY721RSs": {
+  "note": "Gandate Gorge: the wall of lava columns",
+  "name": "Gandate Gorge: the wall of lava columns",
+  "country": "JP",
+  "category": "nature",
+  "area": "Gero, Gifu",
+  "hand": 1
+ },
+ "4RkMMzVOojM": {
+  "note": "Tajiri Pond, Toyama: the winter swans",
+  "name": "Tajiri Pond, Toyama: the winter swans",
+  "country": "JP",
+  "category": "wildlife",
+  "area": "Toyama City, Toyama",
+  "hand": 1
+ },
+ "_kNCRJ2Ray0": {
+  "note": "Mount Tsukuba: the plain from the summit",
+  "name": "Mount Tsukuba: the plain from the summit",
+  "country": "JP",
+  "category": "mountain",
+  "area": "Tsukuba, Ibaraki",
+  "hand": 1
+ },
+ "m0zx7vPJtC0": {
+  "note": "Satsukiyama Zoo: the wombats",
+  "name": "Satsukiyama Zoo: the wombats",
+  "country": "JP",
+  "category": "wildlife",
+  "area": "Ikeda, Osaka",
+  "hand": 1
+ },
+ "1NtYMzERRxs": {
+  "note": "Niikappu: horses in the paddock",
+  "name": "Niikappu: horses in the paddock",
+  "country": "JP",
+  "category": "wildlife",
+  "area": "Niikappu, Hokkaido",
+  "hand": 1
+ },
+ "0a5nXZoW18U": {
+  "note": "Iida City Zoo: the monkey mountain",
+  "name": "Iida City Zoo: the monkey mountain",
+  "country": "JP",
+  "category": "wildlife",
+  "area": "Iida, Nagano",
+  "hand": 1
+ },
+ "831QJ5DMU3M": {
+  "note": "Iida City Zoo: the penguins' pool",
+  "name": "Iida City Zoo: the penguins' pool",
+  "country": "JP",
+  "category": "wildlife",
+  "area": "Iida, Nagano",
+  "hand": 1
+ },
+ "BUDHEe4zrKg": {
+  "note": "Hakodate: the station square and the harbour",
+  "name": "Hakodate: the station square and the harbour",
+  "country": "JP",
+  "category": "transport",
+  "area": "Hakodate, Hokkaido",
+  "hand": 1
+ },
+ "_ftiKvxM-VE": {
+  "note": "Omisaki Station: the platform by the sea",
+  "name": "Omisaki Station: the platform by the sea",
+  "country": "JP",
+  "category": "transport",
+  "area": "Shimabara, Nagasaki",
+  "hand": 1
+ },
+ "tvjMNjv06wc": {
+  "note": "Tokyo: bullet trains on the Yurakucho curve",
+  "name": "Tokyo: bullet trains on the Yurakucho curve",
+  "country": "JP",
+  "category": "transport",
+  "area": "Chiyoda, Tokyo",
+  "hand": 1
+ },
+ "0TTKSYTtc5s": {
+  "note": "Akabane, Tokyo: trains on the wide tracks",
+  "name": "Akabane, Tokyo: trains on the wide tracks",
+  "country": "JP",
+  "category": "transport",
+  "area": "Kita, Tokyo",
+  "hand": 1
+ },
+ "Jpe05aPuxpY": {
+  "note": "Kansai Airport: the runway on the sea",
+  "name": "Kansai Airport: the runway on the sea",
+  "country": "JP",
+  "category": "transport",
+  "area": "Izumisano, Osaka",
+  "hand": 1
+ },
+ "zNahac5x0Tw": {
+  "note": "Nagasaki Airport: planes at the gates",
+  "name": "Nagasaki Airport: planes at the gates",
+  "country": "JP",
+  "category": "transport",
+  "area": "Omura, Nagasaki",
+  "hand": 1
+ },
+ "oOGLOLR8VKw": {
+  "note": "Nagasaki: cruise ships in the long harbour",
+  "name": "Nagasaki: cruise ships in the long harbour",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Nagasaki",
+  "hand": 1
+ },
+ "WAzZUkjgT4k": {
+  "note": "Matsumoto Airport: the runway below the Alps",
+  "name": "Matsumoto Airport: the runway below the Alps",
+  "country": "JP",
+  "category": "transport",
+  "area": "Matsumoto, Nagano",
+  "hand": 1
+ },
+ "A9wLsDmg7eA": {
+  "note": "Daikanbo: the lookout over the Aso caldera",
+  "name": "Daikanbo: the lookout over the Aso caldera",
+  "country": "JP",
+  "category": "volcano",
+  "area": "Aso, Kumamoto",
+  "hand": 1
+ },
+ "jNvYmONE0kk": {
+  "note": "Onna, Okinawa: Malibu Beach",
+  "name": "Onna, Okinawa: Malibu Beach",
+  "country": "JP",
+  "category": "beach",
+  "area": "Onna, Okinawa",
+  "hand": 1
+ },
+ "THryehCFhUU": {
+  "note": "Kariyushi Beach: palms and a little green island",
+  "name": "Kariyushi Beach: palms and a little green island",
+  "country": "JP",
+  "category": "beach",
+  "area": "Nago, Okinawa",
+  "hand": 1
+ },
+ "5u1QhOehO_A": {
+  "note": "Ishigaki: the 730 crossing",
+  "name": "Ishigaki: the 730 crossing",
+  "country": "JP",
+  "category": "city",
+  "area": "Ishigaki, Okinawa",
+  "hand": 1
+ },
+ "39lKibq1rQs": {
+  "note": "Kushiro: the river and Nusamai Bridge",
+  "name": "Kushiro: the river and Nusamai Bridge",
+  "country": "JP",
+  "category": "city",
+  "area": "Kushiro, Hokkaido",
+  "hand": 1
+ },
+ "iBwjkDhl9ys": {
+  "note": "Rishiri Island: the ferry and Cape Peshi",
+  "name": "Rishiri Island: the ferry and Cape Peshi",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Rishiri, Hokkaido",
+  "hand": 1
+ },
+ "4SW9YQI4lXQ": {
+  "note": "Otaru: the town and the bay from Mount Tengu",
+  "name": "Otaru: the town and the bay from Mount Tengu",
+  "country": "JP",
+  "category": "city",
+  "area": "Otaru, Hokkaido",
+  "hand": 1
+ },
+ "_r-g8wU-0o8": {
+  "note": "Kanmon Strait: ships between two islands",
+  "name": "Kanmon Strait: ships between two islands",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Kitakyushu, Fukuoka",
+  "hand": 1
+ },
+ "hbM340IimbM": {
+  "note": "Wakkanai: the port in the far north",
+  "name": "Wakkanai: the port in the far north",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Wakkanai, Hokkaido",
+  "hand": 1
+ },
+ "ErwBdhISN5Q": {
+  "note": "Byodoji Temple: the altar and the Buddha",
+  "name": "Byodoji Temple: the altar and the Buddha",
+  "country": "JP",
+  "category": "landmark",
+  "area": "Anan, Tokushima",
+  "hand": 1
+ },
+ "1vdmvnXnkQ4": {
+  "note": "Musashi Mitake Shrine: the plain from the mountain",
+  "name": "Musashi Mitake Shrine: the plain from the mountain",
+  "country": "JP",
+  "category": "mountain",
+  "area": "Ome, Tokyo",
+  "hand": 1
+ },
+ "mP_Nks3acIM": {
+  "note": "Yambaru: a waterhole in the forest",
+  "name": "Yambaru: a waterhole in the forest",
+  "country": "JP",
+  "category": "wildlife",
+  "area": "Kunigami, Okinawa",
+  "hand": 1
+ },
+ "jxG3qZd6xKo": {
+  "note": "Takamatsu: the ferry harbour from above",
+  "name": "Takamatsu: the ferry harbour from above",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Takamatsu, Kagawa",
+  "hand": 1
+ },
+ "JbYreNO6deY": {
+  "note": "Wai'ao Beach: the surf and Turtle Island",
+  "name": "Wai'ao Beach: the surf and Turtle Island",
+  "country": "TW",
+  "category": "beach",
+  "area": "Toucheng, Yilan",
+  "hand": 1
+ },
+ "SKUUWWR7cvU": {
+  "note": "Bitou: the coast road by the sea",
+  "name": "Bitou: the coast road by the sea",
+  "country": "TW",
+  "category": "nature",
+  "area": "Ruifang, New Taipei",
+  "hand": 1
+ },
+ "uFWjCr5YbUg": {
+  "note": "Wenshui: the pond at Shei-Pa National Park",
+  "name": "Wenshui: the pond at Shei-Pa National Park",
+  "country": "TW",
+  "category": "nature",
+  "area": "Miaoli County",
+  "hand": 1
+ },
+ "sJyKI--gdnA": {
+  "note": "Qigu: black-faced spoonbills",
+  "name": "Qigu: black-faced spoonbills",
+  "country": "TW",
+  "category": "wildlife",
+  "area": "Qigu, Tainan",
+  "hand": 1
+ },
+ "hrpwltQqtq0": {
+  "note": "Kenting: the main street",
+  "name": "Kenting: the main street",
+  "country": "TW",
+  "category": "city",
+  "area": "Hengchun, Pingtung",
+  "hand": 1
+ },
+ "EH4V8IwFIp4": {
+  "note": "Zengwen Reservoir: the wooded shore",
+  "name": "Zengwen Reservoir: the wooded shore",
+  "country": "TW",
+  "category": "nature",
+  "area": "Southern Taiwan",
+  "hand": 1
+ },
+ "AE1wiaqDZjw": {
+  "note": "Emei Lake: the giant sitting Buddha",
+  "name": "Emei Lake: the giant sitting Buddha",
+  "country": "TW",
+  "category": "landmark",
+  "area": "Emei, Hsinchu",
+  "hand": 1
+ },
+ "R_5jhoux3nY": {
+  "note": "Sanxia Old Street: the red brick arches",
+  "name": "Sanxia Old Street: the red brick arches",
+  "country": "TW",
+  "category": "city",
+  "area": "Sanxia, New Taipei",
+  "hand": 1
+ },
+ "4GCKjl4jDhg": {
+  "note": "Tamsui: the ferry pier and the wide river",
+  "name": "Tamsui: the ferry pier and the wide river",
+  "country": "TW",
+  "category": "harbour",
+  "area": "Tamsui, New Taipei",
+  "hand": 1
+ },
+ "uKVPPfmnQYM": {
+  "note": "Dapeng Bay: the calm lagoon",
+  "name": "Dapeng Bay: the calm lagoon",
+  "country": "TW",
+  "category": "nature",
+  "area": "Donggang, Pingtung",
+  "hand": 1
+ },
+ "RaTbGYKMUtk": {
+  "note": "Baguashan: the Changhua plain from the hills",
+  "name": "Baguashan: the Changhua plain from the hills",
+  "country": "TW",
+  "category": "city",
+  "area": "Changhua",
+  "hand": 1
+ },
+ "_LRkfObNP_U": {
+  "note": "Wenshan Farm: the long lawn among the trees",
+  "name": "Wenshan Farm: the long lawn among the trees",
+  "country": "TW",
+  "category": "nature",
+  "area": "Xindian, New Taipei",
+  "hand": 1
+ },
+ "veNquzwc_TY": {
+  "note": "Busan: Haeundae Beach and its glass towers",
+  "name": "Busan: Haeundae Beach and its glass towers",
+  "country": "KR",
+  "category": "beach",
+  "area": "Busan",
+  "hand": 1
+ },
+ "VSiH88nJHGk": {
+  "note": "Goseong: beaches in the far north-east",
+  "name": "Goseong: beaches in the far north-east",
+  "country": "KR",
+  "category": "beach",
+  "area": "Goseong, Gangwon",
+  "hand": 1
+ },
+ "XoSWz6DyN-8": {
+  "note": "Seoul: the crossing at Hongdae",
+  "name": "Seoul: the crossing at Hongdae",
+  "country": "KR",
+  "category": "city",
+  "area": "Seoul",
+  "hand": 1
+ },
+ "1mqrmHaRR3Q": {
+  "note": "Ulleungdo: under the sea at the observatory",
+  "name": "Ulleungdo: under the sea at the observatory",
+  "country": "KR",
+  "category": "wildlife",
+  "area": "Ulleungdo",
+  "hand": 1
+ },
+ "vx_afjPZGwE": {
+  "note": "Bukhansan: a garden table for wild birds",
+  "name": "Bukhansan: a garden table for wild birds",
+  "country": "KR",
+  "category": "wildlife",
+  "area": "Seoul",
+  "hand": 1
+ },
+ "mNElgJ0XYTU": {
+  "note": "Alpensia: four views of the ski slopes",
+  "name": "Alpensia: four views of the ski slopes",
+  "country": "KR",
+  "category": "ski",
+  "area": "Pyeongchang",
+  "hand": 1
+ },
+ "OtreHvXgAoA": {
+  "note": "Hong Kong: the Causeway Bay typhoon shelter",
+  "name": "Hong Kong: the Causeway Bay typhoon shelter",
+  "country": "HK",
+  "category": "harbour",
+  "area": "Causeway Bay",
+  "hand": 1
+ },
+ "tn07-5zWlug": {
+  "note": "Hong Kong: the skyline from the Peak",
+  "name": "Hong Kong: the skyline from the Peak",
+  "country": "HK",
+  "category": "city",
+  "area": "Victoria Peak",
+  "hand": 1
+ },
+ "ZoTc5tNCFKo": {
+  "note": "Singapore: the container port at Tanjong Pagar",
+  "name": "Singapore: the container port at Tanjong Pagar",
+  "country": "SG",
+  "category": "harbour",
+  "area": "Singapore",
+  "hand": 1
+ },
+ "jGK19cpq4M0": {
+  "note": "Singapore: the towers of the business district",
+  "name": "Singapore: the towers of the business district",
+  "country": "SG",
+  "category": "city",
+  "area": "Singapore",
+  "hand": 1
+ },
+ "CSp55hSd_6A": {
+  "note": "Bophut, Koh Samui: the beach at Fisherman's Village",
+  "name": "Bophut, Koh Samui: the beach at Fisherman's Village",
+  "country": "TH",
+  "category": "beach",
+  "area": "Koh Samui",
+  "hand": 1
+ },
+ "6E3zxB9z9U0": {
+  "note": "Mount Bromo: the volcano watch",
+  "name": "Mount Bromo: the volcano watch",
+  "country": "ID",
+  "category": "volcano",
+  "area": "Probolinggo, East Java",
+  "hand": 1
+ },
+ "30dXMUUDaHc": {
+  "note": "Yogyakarta: Malioboro street",
+  "name": "Yogyakarta: Malioboro street",
+  "country": "ID",
+  "category": "city",
+  "area": "Yogyakarta",
+  "hand": 1
+ },
+ "QN24FBr6J9Y": {
+  "note": "Yogyakarta: the white Tugu monument",
+  "name": "Yogyakarta: the white Tugu monument",
+  "country": "ID",
+  "category": "landmark",
+  "area": "Yogyakarta",
+  "hand": 1
+ },
+ "T_wPrSGOXIQ": {
+  "note": "Yogyakarta: the banyan trees of Alun-alun Kidul",
+  "name": "Yogyakarta: the banyan trees of Alun-alun Kidul",
+  "country": "ID",
+  "category": "landmark",
+  "area": "Yogyakarta",
+  "hand": 1
+ },
+ "HAC0rRz-Asc": {
+  "note": "Pangil Beach: the surf at Currimao",
+  "name": "Pangil Beach: the surf at Currimao",
+  "country": "PH",
+  "category": "beach",
+  "area": "Currimao, Ilocos Norte",
+  "hand": 1
+ },
+ "Pb4ITxXazSU": {
+  "note": "Sugadaira: ski classes on the family slope",
+  "name": "Sugadaira: ski classes on the family slope",
+  "country": "JP",
+  "category": "ski",
+  "area": "Ueda, Nagano",
+  "hand": 1
+ },
+ "IKh47o_FlwU": {
+  "note": "Hunter Mountain Shiobara: the Wall Street run",
+  "name": "Hunter Mountain Shiobara: the Wall Street run",
+  "country": "JP",
+  "category": "ski",
+  "area": "Nasushiobara, Tochigi",
+  "hand": 1
+ },
+ "P3pUDINyISk": {
+  "note": "Hunter Mountain Shiobara: the Broadway run",
+  "name": "Hunter Mountain Shiobara: the Broadway run",
+  "country": "JP",
+  "category": "ski",
+  "area": "Nasushiobara, Tochigi",
+  "hand": 1
+ },
+ "Nzu1LLOOo7I": {
+  "note": "Kawaba: the foot of the slopes",
+  "name": "Kawaba: the foot of the slopes",
+  "country": "JP",
+  "category": "ski",
+  "area": "Kawaba, Gunma",
+  "hand": 1
+ },
+ "fqgXBt2ZzpE": {
+  "note": "Karuizawa Prince Hotel: the slope at the ski centre",
+  "name": "Karuizawa Prince Hotel: the slope at the ski centre",
+  "country": "JP",
+  "category": "ski",
+  "area": "Karuizawa, Nagano",
+  "hand": 1
+ },
+ "D4YiBKIsZVA": {
+  "note": "Zao Onsen: the Jupeer slope",
+  "name": "Zao Onsen: the Jupeer slope",
+  "country": "JP",
+  "category": "ski",
+  "area": "Yamagata City, Yamagata",
+  "hand": 1
+ },
+ "FGCT01qsoYc": {
+  "note": "Takamine Mountain Park: the third lift",
+  "name": "Takamine Mountain Park: the third lift",
+  "country": "JP",
+  "category": "ski",
+  "area": "Komoro, Nagano",
+  "hand": 1
+ },
+ "p7wHPjWmDSc": {
+  "note": "Kashimayari: the slopes from the top",
+  "name": "Kashimayari: the slopes from the top",
+  "country": "JP",
+  "category": "ski",
+  "area": "Omachi, Nagano",
+  "hand": 1
+ },
+ "n4G4iQTme1g": {
+  "note": "Kumanoyu, Shiga Kogen: the lift station",
+  "name": "Kumanoyu, Shiga Kogen: the lift station",
+  "country": "JP",
+  "category": "ski",
+  "area": "Yamanouchi, Nagano",
+  "hand": 1
+ },
+ "5zWqAe-XLpo": {
+  "note": "Hakuba Goryu: the slopes from a ski inn",
+  "name": "Hakuba Goryu: the slopes from a ski inn",
+  "country": "JP",
+  "category": "ski",
+  "area": "Hakuba, Nagano",
+  "hand": 1
+ },
+ "4DwvylP30QE": {
+  "note": "Jigatake: the slope at the lodge",
+  "name": "Jigatake: the slope at the lodge",
+  "country": "JP",
+  "category": "ski",
+  "area": "Omachi, Nagano",
+  "hand": 1
+ },
+ "ZTwsZMgGKzQ": {
+  "note": "Megahira: the Centre course",
+  "name": "Megahira: the Centre course",
+  "country": "JP",
+  "category": "ski",
+  "area": "Hatsukaichi, Hiroshima",
+  "hand": 1
+ },
+ "QWE3L8TqpqA": {
+  "note": "Dynaland: the runs from the foot of the mountain",
+  "name": "Dynaland: the runs from the foot of the mountain",
+  "country": "JP",
+  "category": "ski",
+  "area": "Gujo, Gifu",
+  "hand": 1
+ },
+ "nZ0cCQpWPqk": {
+  "note": "Niseko Moiwa: the top of the lift",
+  "name": "Niseko Moiwa: the top of the lift",
+  "country": "JP",
+  "category": "ski",
+  "area": "Niseko, Hokkaido",
+  "hand": 1
+ },
+ "w1BuUCVYdsQ": {
+  "note": "Niseko Village: the gondola and the first slope",
+  "name": "Niseko Village: the gondola and the first slope",
+  "country": "JP",
+  "category": "ski",
+  "area": "Niseko, Hokkaido",
+  "hand": 1
+ },
+ "WMAL8MGGnRg": {
+  "note": "Niseko Village: the Green Leaf slope",
+  "name": "Niseko Village: the Green Leaf slope",
+  "country": "JP",
+  "category": "ski",
+  "area": "Niseko, Hokkaido",
+  "hand": 1
+ },
+ "hEaggGOlsDg": {
+  "note": "Niseko Annupuri: the slope from the hotel",
+  "name": "Niseko Annupuri: the slope from the hotel",
+  "country": "JP",
+  "category": "ski",
+  "area": "Niseko, Hokkaido",
+  "hand": 1
+ },
+ "QEnDJ5_zfNI": {
+  "note": "Sapporo Bankei: the city's own ski hill",
+  "name": "Sapporo Bankei: the city's own ski hill",
+  "country": "JP",
+  "category": "ski",
+  "area": "Sapporo",
+  "hand": 1
+ },
+ "7ctpnHSdB68": {
+  "note": "Katashina Kogen: the front slope",
+  "name": "Katashina Kogen: the front slope",
+  "country": "JP",
+  "category": "ski",
+  "area": "Katashina, Gunma",
+  "hand": 1
+ },
+ "IZ3hxdfZlwo": {
+  "note": "Kirigamine: the road on the highland",
+  "name": "Kirigamine: the road on the highland",
+  "country": "JP",
+  "category": "mountain",
+  "area": "Suwa, Nagano",
+  "hand": 1
+ },
+ "urphCGe20A4": {
+  "note": "Kuju: a ski run in the far south",
+  "name": "Kuju: a ski run in the far south",
+  "country": "JP",
+  "category": "ski",
+  "area": "Kokonoe, Oita",
+  "hand": 1
  }
 }
