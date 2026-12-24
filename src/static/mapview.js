@@ -159,7 +159,7 @@
       const place = places[r[11]] || nowhere, country = countries[r[2]] || nowhere, kind = all.cats[r[3]] || ['', ''];
       return {
         i, id: r[0], name: r[1], place: place.name || country.name, townSlugs: place.towns, state: place.state, country: country.slug, kind: kind[0], kindName: kind[1],
-        video: r[4] !== 2, youtube: r[4] === 0, pic: r[5], lat: r[6], lon: r[7], spot: r[8], town: -1, tz: all.tzs[r[9]] || '', ownDay: r[10] & 8, out: all.own && all.own.c[r[0]] ? all.own.n[all.own.c[r[0]][0]][0] : '', regions: r.in || [], // spot: 1 the camera's own, 2 only its town or area, 0 unknown
+        video: r[4] !== 2, youtube: r[4] === 0, pic: r[5], lat: r[6], lon: r[7], spot: r[8], town: -1, tz: all.tzs[r[9]] || '', ownDay: r[10] & 8, away: r[10] & 96, out: all.own && all.own.c[r[0]] ? all.own.n[all.own.c[r[0]][0]][0] : '', regions: r.in || [], // spot: 1 the camera's own, 2 only its town or area, 0 unknown
       };
     };
     cams = all.cams.filter(r => !(r[10] & 1)).map((r, i) => Object.assign(cam(r, i), { surf: !!(r[10] & 16) })); // surf: a beach or another kind that is a surf spot too, as on the page of the surf cams
@@ -309,7 +309,7 @@
     if (!a.cam) return;
     const c = cams.find(x => x.id === a.cam), asleep = resting.find(x => x.id === a.cam);
     if (c && c.spot) return openCard(c, { fly: !a.view, quiet: true });
-    note(asleep ? 'That cam is resting at the moment, so it is not on the map.' : c ? 'We do not know where that cam is, so it is not on the map yet.' : 'That cam is not on the map right now.',
+    note(asleep ? (asleep.away ? `That cam only plays on ${asleep.away & 64 ? 'its owner\'s own website' : 'YouTube'}, so it is not on the map.` : 'That cam is resting at the moment, so it is not on the map.') : c ? 'We do not know where that cam is, so it is not on the map yet.' : 'That cam is not on the map right now.',
       c || asleep ? 'Open its page' : '', () => { location.href = camPage(c || asleep); });
   }
 
@@ -837,7 +837,7 @@ ${c.spot === 2 ? '<p class="mv-soft">Exact spot not known, only the area.</p>' :
     const parts = known[0].place.split(', '), title = type === 'region' ? regionNames[name] : type === 'country' ? parts[parts.length - 1] : type === 'state' ? parts[parts.length - 2] : parts[0];
     if (!some.length) {
       closeList(true);
-      note(!all.length ? `The ${one ? 'cam' : 'cams'} in ${title} ${one ? 'is' : 'are'} resting at the moment, so the map does not show ${one ? 'it' : 'them'}.`
+      note(!all.length ? `The ${one ? 'cam' : 'cams'} in ${title} ${known.every(c => c.away) ? (one ? 'only plays on its owner\'s own page' : 'only play on their owners\' own pages') : (one ? 'is' : 'are') + ' resting at the moment'}, so the map does not show ${one ? 'it' : 'them'}.`
         : `We do not know where the ${one ? 'cam' : 'cams'} in ${title} ${one ? 'is' : 'are'} exactly, so the map cannot show ${one ? 'it' : 'them'} yet.`, `See ${title}`, () => { location.href = page; });
       return;
     }
@@ -974,8 +974,8 @@ ${c.spot === 2 ? '<p class="mv-soft">Exact spot not known, only the area.</p>' :
   }
   function placeOption(p) {
     if (p.type.key === 'kind') return { title: '', html: `<b>${esc(p.title)}</b><span>${p.type.word}</span>`, act: () => change({ kind: p.key }) };
-    const all = camsOf(p.type.key, p.key), n = all.filter(c => c.spot).length, asleep = !all.length && camsOf(p.type.key, p.key, resting).length;
-    const line = p.bare ? 'Place, shows the closest cams' : p.type.word + (!cams.length ? '' : n ? ', ' + camsWord(n) + ' on the map' : asleep ? ', resting at the moment' : ', not on the map yet');
+    const all = camsOf(p.type.key, p.key), n = all.filter(c => c.spot).length, still = all.length ? [] : camsOf(p.type.key, p.key, resting), asleep = still.length;
+    const line = p.bare ? 'Place, shows the closest cams' : p.type.word + (!cams.length ? '' : n ? ', ' + camsWord(n) + ' on the map' : asleep ? (still.every(c => c.away) ? ', only on its owner\'s own page' : ', resting at the moment') : ', not on the map yet');
     return { title: p.title, html: `<b>${esc(p.title)}</b><span>${line}</span>`, act: () => openPlace(p.type.key, p.key) };
   }
   function camOption(c) {

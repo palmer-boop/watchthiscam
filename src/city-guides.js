@@ -131,19 +131,18 @@ module.exports = {
   },
 
   'city:miyazaki': {
-    lede: 'Miyazaki is the warm south-east corner of Kyushu and one of the best places to surf in Japan. These cameras follow its Pacific coast from the wide beach at Kisakihama down to the coves near Cape Toi, and climb up to the volcanoes of the Kirishima mountains inland.',
+    lede: 'Miyazaki is the warm south-east corner of Kyushu. These cameras show the palm trees along its river, the coast road that runs south beside the Pacific, and the volcanoes of the Kirishima mountains inland, with steam coming out of the ground.',
     picks: [
-      { id: 'koigaura-the-surf-cove-by-the-coast-road', why: 'blue-green water in a sandy cove, a favourite of surfers.' },
       { id: 'ebino-plateau-the-steam-vents-of-mount-io', why: 'steam puffing out of a crater that woke up in 2018, after 250 quiet years.' },
       { id: 'miyazaki-the-oyodo-river-and-the-palm-trees', why: 'palm trees on the river in the middle of the city.' },
-      { id: 'aoshima-the-surf-off-miyazaki', why: 'the surf off the little island of Aoshima.' },
       { id: 'kirishima-down-into-the-ohachi-crater', why: 'straight down into a deep red and grey crater.' },
-      { id: 'umegahama-the-surf-below-the-trees', why: 'the breakers of the Nichinan coast.' },
+      { id: 'miyaura-the-nichinan-coast-road-above-the-rocks', why: 'the coast road curving round a wooded cliff above the Pacific.' },
+      { id: 'ebino-plateau-the-peaks-of-the-kirishima-mountains', why: 'two dark peaks side by side beyond the open grassland.' },
     ],
     sections: [
       { h: 'When to watch', p: [
-        'Japan is on UTC+9 all year, nine hours ahead of Ireland and the UK in winter and eight in summer. It gets light on this coast when it is late evening in Europe, and surfers are often in the water soon after sunrise.',
-        'Typhoons far out at sea send the biggest swell from about August to October. In winter the days are mild and often sunny.',
+        'Japan is on UTC+9 all year, nine hours ahead of Ireland and the UK in winter and eight in summer. It gets light on this coast when it is late evening in Europe.',
+        'Winter days are mild and often sunny by the sea, while there can be snow around the vents up on the Ebino Plateau.',
       ] },
     ],
   },

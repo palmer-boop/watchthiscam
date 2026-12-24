@@ -123,13 +123,16 @@ if(mode==='sunset'||mode==='sunrise'){(function(){
   $('rank').innerHTML=list.map(function(x,i){var p=x.p,v=x.m===0?'now':Math.abs(x.m)+' min',s=(x.m>0?'to '+word:x.m<0?'since '+word:'')+(x.c!=null?(x.m===0?'':' · ')+sky(x.c):'');return row(i+1,'/cam/'+p[0]+'.html',p[3],p[1],p[2]&&p[1].indexOf(p[2])<0?p[2]:'',v,s);}).join('');
   if(!withPlayer)return;
   var ok=function(x){return x.c==null||x.c<70;},top=null,k;
-  for(k=0;k<list.length&&!top;k++)if(list[k].p[6]&&ok(list[k]))top=list[k];
+  for(k=0;k<list.length&&!top;k++)if(list[k].p[6]&&ok(list[k])&&!old[list[k].p[0]])top=list[k];
   for(k=0;k<list.length&&!top;k++)if(list[k].p[7]&&ok(list[k]))top=list[k];
   if(!top){$('sunplay').innerHTML='';return;}
+  on=top.p[0];
   var lnk='<a href="/cam/'+top.p[0]+'.html">'+esc(top.p[1])+'</a>';
   $('sunplay').innerHTML=top.p[6]?'<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/'+top.p[6]+'?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1" title="'+esc(top.p[1])+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p class="note">Playing: '+lnk+'. '+when(top.m)+'.</p>'
    :'<a class="player" style="display:block" href="/cam/'+top.p[0]+'.html"><img src="'+esc(top.p[3])+'" alt="'+esc(top.p[1])+'" onerror="this.style.visibility=\'hidden\'"></a><p class="note">Latest picture from '+lnk+'. '+when(top.m)+'.</p>';
  }
+ var old={},on='';
+ $('sunplay').addEventListener('camgone',function(){old[on]=1;draw(true);});   // ytnow.js: that stream has stopped, so play the next one
  draw(false);
  if(!list.length)return;
  fetch('https://api.open-meteo.com/v1/forecast?latitude='+list.map(function(x){return x.p[4];}).join(',')+'&longitude='+list.map(function(x){return x.p[5];}).join(',')+'&current=cloud_cover')

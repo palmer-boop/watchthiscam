@@ -186,10 +186,6 @@
   "note": "sheep-pasture-at-farm-sanctuary",
   "country": "US"
  },
- "fXiekt4_Ulo": {
-  "note": "bergamo-skyline",
-  "country": "IT"
- },
  "L60Zg6dY0fU": {
   "note": "highley-station-on-the-severn-valley-rai",
   "country": "GB"
@@ -305,11 +301,6 @@
  "a6v5zNvcIzQ": {
   "note": "middelkerke-zeedijk-hotel-excelsior",
   "country": "BE"
- },
- "vnf-p_37PzE": {
-  "note": "warren-peak",
-  "country": "US",
-  "state": "Wyoming"
  },
  "VCstDVViEJc": {
   "note": "newscenter1-tower",
@@ -1061,13 +1052,6 @@
   "category": "other",
   "state": "Arizona"
  },
- "7Y16dpih5Fo": {
-  "note": "St Paul Curling Club, Minnesota: sheet 1",
-  "name": "St Paul Curling Club, Minnesota: sheet 1",
-  "country": "US",
-  "category": "other",
-  "state": "Minnesota"
- },
  "yBJK7nEba1U": {
   "note": "Kamloops Curling Club, BC: sheet 8",
   "name": "Kamloops Curling Club, BC: sheet 8",
@@ -1582,10 +1566,12 @@
   "category": "city"
  },
  "3TZuMO1WiGU": {
-  "note": "Kroměříž",
-  "name": "Kroměříž",
+  "note": "Kroměříž: over the red roofs of the town",
+  "name": "Kroměříž: over the red roofs of the town",
   "country": "CZ",
-  "category": "city"
+  "category": "city",
+  "area": "Kroměříž",
+  "hand": 1
  },
  "I4iv2upaRJ0": {
   "note": "Koper Old Town from the Bell Tower",
@@ -1653,13 +1639,6 @@
   "country": "IT",
   "category": "mountain"
  },
- "CDEONENucM8": {
-  "note": "Sixth Avenue, West Village",
-  "name": "Sixth Avenue, West Village",
-  "country": "US",
-  "category": "city",
-  "state": "New York"
- },
  "G-tlKF32_p4": {
   "note": "South Beach, South Haven",
   "name": "South Beach, South Haven",
@@ -1712,12 +1691,6 @@
   "country": "US",
   "category": "mountain",
   "state": "Montana"
- },
- "liW4_fLCE5A": {
-  "note": "Balcón de Europa, Nerja",
-  "name": "Balcón de Europa, Nerja",
-  "country": "ES",
-  "category": "landmark"
  },
  "2axfHUSD97E": {
   "note": "La Mata Beach, Torrevieja",
@@ -2765,12 +2738,6 @@
   "name": "Shanghai: the Huangpu River and the Oriental Pearl",
   "country": "CN",
   "category": "city"
- },
- "LOSBOm1SaeM": {
-  "note": "Lulworth Cove, Dorset",
-  "name": "Lulworth Cove, Dorset",
-  "country": "GB",
-  "category": "beach"
  },
  "Ee4dRpBkMX4": {
   "note": "Chesil Beach, Portland",
@@ -4175,13 +4142,6 @@
   "category": "city",
   "hand": 1
  },
- "SaQl4eUs--0": {
-  "note": "Kamakura: Yuigahama beach from Daisy's Cafe",
-  "name": "Kamakura: Yuigahama beach from Daisy's Cafe",
-  "country": "JP",
-  "category": "beach",
-  "hand": 1
- },
  "rwS7fw307n4": {
   "note": "Enoshima from Inamuragasaki, Kamakura",
   "name": "Enoshima from Inamuragasaki, Kamakura",
@@ -4661,14 +4621,6 @@
  "fys6aYdwIvs": {
   "note": "Orcas Island: the yacht club from West Sound",
   "name": "Orcas Island: the yacht club from West Sound",
-  "country": "US",
-  "category": "harbour",
-  "hand": 1,
-  "state": "Washington"
- },
- "o76PCTDyR0Q": {
-  "note": "Port Angeles: the marina",
-  "name": "Port Angeles: the marina",
   "country": "US",
   "category": "harbour",
   "hand": 1,
@@ -6012,12 +5964,6 @@
   "country": "PT",
   "category": "city"
  },
- "EkxTOCDVObE": {
-  "note": "Grand Harbour, Malta: ship spotting",
-  "name": "Grand Harbour, Malta: ship spotting",
-  "country": "MT",
-  "category": "harbour"
- },
  "FqgTC1hW2TE": {
   "note": "Necochea: the beach and seafront",
   "name": "Necochea: the beach and seafront",
@@ -6336,14 +6282,6 @@
   "country": "BR",
   "category": "city",
   "area": "Gramado",
-  "hand": 1
- },
- "mWJXvFSirAc": {
-  "note": "Rio de Janeiro: Copacabana beach at Posto 3",
-  "name": "Rio de Janeiro: Copacabana beach at Posto 3",
-  "country": "BR",
-  "category": "beach",
-  "area": "Copacabana, Rio de Janeiro",
   "hand": 1
  },
  "VBWqx5kugm4": {
@@ -6804,14 +6742,6 @@
   "country": "DE",
   "category": "beach",
   "area": "Dornumersiel",
-  "hand": 1
- },
- "QlQGvIPeiqo": {
-  "note": "Mittenwald: the Wetterstein range and the Zugspitze",
-  "name": "Mittenwald: the Wetterstein range and the Zugspitze",
-  "country": "DE",
-  "category": "mountain",
-  "area": "Mittenwald",
   "hand": 1
  },
  "EYdVPJ_wvHo": {
@@ -9622,14 +9552,6 @@
   "country": "ES",
   "category": "beach",
   "area": "Can Pastilla, Mallorca",
-  "hand": 1
- },
- "eeCDvfxVahg": {
-  "note": "Machico, Madeira: palm trees and the bay",
-  "name": "Machico, Madeira: palm trees and the bay",
-  "country": "PT",
-  "category": "beach",
-  "area": "Machico, Madeira",
   "hand": 1
  },
  "hJSiBhNURgE": {
@@ -18506,15 +18428,6 @@
   "area": "Fairbanks",
   "hand": 1
  },
- "y0NadrT2sgA": {
-  "note": "Hudson Valley, New York: birds at a garden feeder",
-  "name": "Hudson Valley, New York: birds at a garden feeder",
-  "country": "US",
-  "state": "New York",
-  "category": "wildlife",
-  "area": "Montgomery",
-  "hand": 1
- },
  "E8zr71diwvY": {
   "note": "Reading, Massachusetts: trains at the old station",
   "name": "Reading, Massachusetts: trains at the old station",
@@ -19577,30 +19490,6 @@
   "area": "Kokonoe, Oita",
   "hand": 1
  },
- "w3iA82q-nFo": {
-  "note": "Kongde Ri from Hotel Everest View",
-  "name": "Kongde Ri from Hotel Everest View",
-  "country": "NP",
-  "category": "mountain",
-  "area": "Khumjung, Khumbu",
-  "hand": 1
- },
- "b_3_YTz2A-I": {
-  "note": "Kagbeni, Mustang: the village between the mountains",
-  "name": "Kagbeni, Mustang: the village between the mountains",
-  "country": "NP",
-  "category": "mountain",
-  "area": "Kagbeni, Mustang",
-  "hand": 1
- },
- "v9s2_RDYuHg": {
-  "note": "Jomsom, Mustang: the street below Nilgiri",
-  "name": "Jomsom, Mustang: the street below Nilgiri",
-  "country": "NP",
-  "category": "mountain",
-  "area": "Jomsom, Mustang",
-  "hand": 1
- },
  "vDL-ziHbZas": {
   "note": "Pasikudah beach, Sri Lanka",
   "name": "Pasikudah beach, Sri Lanka",
@@ -20627,38 +20516,6 @@
   "area": "Kumamoto",
   "hand": 1
  },
- "eLDEJtZwvsQ": {
-  "note": "Aoshima: the surf off Miyazaki",
-  "name": "Aoshima: the surf off Miyazaki",
-  "country": "JP",
-  "category": "surf",
-  "area": "Miyazaki",
-  "hand": 1
- },
- "0nrqmJ9NrIk": {
-  "note": "Koigaura: the surf cove by the coast road",
-  "name": "Koigaura: the surf cove by the coast road",
-  "country": "JP",
-  "category": "surf",
-  "area": "Kushima, Miyazaki",
-  "hand": 1
- },
- "zyZCtU9DA3U": {
-  "note": "Umegahama: the surf below the trees",
-  "name": "Umegahama: the surf below the trees",
-  "country": "JP",
-  "category": "surf",
-  "area": "Nichinan, Miyazaki",
-  "hand": 1
- },
- "BFe-kSCnmRI": {
-  "note": "Kisakihama: the wide surf beach near Miyazaki",
-  "name": "Kisakihama: the wide surf beach near Miyazaki",
-  "country": "JP",
-  "category": "surf",
-  "area": "Miyazaki",
-  "hand": 1
- },
  "O_O6yqHEyhs": {
   "note": "Makurazaki: a palm tree above the rocky shore",
   "name": "Makurazaki: a palm tree above the rocky shore",
@@ -20737,14 +20594,6 @@
   "country": "JP",
   "category": "nature",
   "area": "Kimitsu, Chiba",
-  "hand": 1
- },
- "mbTZYcGHwyU": {
-  "note": "Mount Fuji from the farms of Fujigane",
-  "name": "Mount Fuji from the farms of Fujigane",
-  "country": "JP",
-  "category": "mountain",
-  "area": "Fujikawaguchiko, Yamanashi",
   "hand": 1
  },
  "3pfpRzVgtoE": {
@@ -20889,6 +20738,212 @@
   "country": "JP",
   "category": "harbour",
   "area": "Ishigaki, Okinawa",
+  "hand": 1
+ },
+ "1D8-ZfZd74A": {
+  "note": "bergamo-skyline",
+  "country": "IT"
+ },
+ "0YV0Zwg0_D0": {
+  "note": "Machico, Madeira: palm trees and the bay",
+  "name": "Machico, Madeira: palm trees and the bay",
+  "country": "PT",
+  "category": "beach",
+  "area": "Machico, Madeira",
+  "hand": 1
+ },
+ "vt3UsTsnA6M": {
+  "note": "Lulworth Cove, Dorset",
+  "name": "Lulworth Cove, Dorset",
+  "country": "GB",
+  "category": "beach"
+ },
+ "VecPgG6raNY": {
+  "note": "warren-peak",
+  "country": "US",
+  "state": "Wyoming"
+ },
+ "aYGzPnoNGVo": {
+  "note": "Sixth Avenue, West Village",
+  "name": "Sixth Avenue, West Village",
+  "country": "US",
+  "category": "city",
+  "state": "New York"
+ },
+ "rFDk9qGrGfI": {
+  "note": "St Paul Curling Club, Minnesota: sheet 1",
+  "name": "St Paul Curling Club, Minnesota: sheet 1",
+  "country": "US",
+  "category": "other",
+  "state": "Minnesota"
+ },
+ "GveLbYraE5o": {
+  "note": "Kamakura: Yuigahama beach from Daisy's Cafe",
+  "name": "Kamakura: Yuigahama beach from Daisy's Cafe",
+  "country": "JP",
+  "category": "beach",
+  "hand": 1
+ },
+ "MrJCBuRYwVI": {
+  "note": "Mittenwald: the Wetterstein range and the Zugspitze",
+  "name": "Mittenwald: the Wetterstein range and the Zugspitze",
+  "country": "DE",
+  "category": "mountain",
+  "area": "Mittenwald",
+  "hand": 1
+ },
+ "YqWNEW1otWE": {
+  "note": "Port Angeles: the marina",
+  "name": "Port Angeles: the marina",
+  "country": "US",
+  "category": "harbour",
+  "hand": 1,
+  "state": "Washington"
+ },
+ "Yn6iuJxPai8": {
+  "note": "Balcón de Europa, Nerja",
+  "name": "Balcón de Europa, Nerja",
+  "country": "ES",
+  "category": "landmark"
+ },
+ "SIrxf7_6Sd0": {
+  "note": "Hudson Valley, New York: birds at a garden feeder",
+  "name": "Hudson Valley, New York: birds at a garden feeder",
+  "country": "US",
+  "state": "New York",
+  "category": "wildlife",
+  "area": "Montgomery",
+  "hand": 1
+ },
+ "09PL2OcRqgY": {
+  "note": "Rio de Janeiro: Copacabana beach at Posto 3",
+  "name": "Rio de Janeiro: Copacabana beach at Posto 3",
+  "country": "BR",
+  "category": "beach",
+  "area": "Copacabana, Rio de Janeiro",
+  "hand": 1
+ },
+ "EaRgJQ--2eE": {
+  "note": "Shibuya Center Street: the crowds in the middle of it",
+  "name": "Shibuya Center Street: the crowds in the middle of it",
+  "country": "JP",
+  "category": "city",
+  "area": "Shibuya, Tokyo",
+  "hand": 1
+ },
+ "Xy2sLEMEj5Y": {
+  "note": "Shibuya: Inokashira Street from above",
+  "name": "Shibuya: Inokashira Street from above",
+  "country": "JP",
+  "category": "city",
+  "area": "Shibuya, Tokyo",
+  "hand": 1
+ },
+ "2mMGOAjWTnc": {
+  "note": "Holnicote, Somerset: the beaver lodge",
+  "name": "Holnicote, Somerset: the beaver lodge",
+  "country": "GB",
+  "category": "wildlife",
+  "area": "Holnicote, Somerset",
+  "hand": 1
+ },
+ "NRSDW349KPk": {
+  "note": "London: a woodland feeder for birds, foxes and hedgehogs",
+  "name": "London: a woodland feeder for birds, foxes and hedgehogs",
+  "country": "GB",
+  "category": "wildlife",
+  "area": "London",
+  "hand": 1
+ },
+ "T4rldBcnHqY": {
+  "note": "Bryant Park, New York: the lawn and the winter market",
+  "name": "Bryant Park, New York: the lawn and the winter market",
+  "country": "US",
+  "state": "New York",
+  "category": "city",
+  "area": "New York",
+  "hand": 1
+ },
+ "uPXvT-eE0To": {
+  "note": "Hiroshima Airport: planes at the gates",
+  "name": "Hiroshima Airport: planes at the gates",
+  "country": "JP",
+  "category": "transport",
+  "area": "Mihara, Hiroshima",
+  "hand": 1
+ },
+ "-7rurBIgjgw": {
+  "note": "International Space Station: NASA's live video",
+  "name": "International Space Station: NASA's live video",
+  "country": "XX",
+  "category": "space",
+  "hand": 1
+ },
+ "lsxYH2XQQCg": {
+  "note": "Awaji Island: wild monkeys at the feeding place",
+  "name": "Awaji Island: wild monkeys at the feeding place",
+  "country": "JP",
+  "category": "wildlife",
+  "area": "Sumoto, Hyogo",
+  "hand": 1
+ },
+ "CSJ-pbEj69o": {
+  "note": "Hamamatsu Flower Park: the fountain lake",
+  "name": "Hamamatsu Flower Park: the fountain lake",
+  "country": "JP",
+  "category": "nature",
+  "area": "Hamamatsu, Shizuoka",
+  "hand": 1
+ },
+ "3o9aoRyrvAk": {
+  "note": "Iwaki: inside the Umineko café and shop",
+  "name": "Iwaki: inside the Umineko café and shop",
+  "country": "JP",
+  "category": "other",
+  "area": "Iwaki, Fukushima",
+  "hand": 1
+ },
+ "4eVi8X0FJRU": {
+  "note": "Bucharest: the fountains of Piata Unirii",
+  "name": "Bucharest: the fountains of Piata Unirii",
+  "country": "RO",
+  "category": "landmark",
+  "area": "Bucharest",
+  "hand": 1
+ },
+ "OIQtzaaslEY": {
+  "note": "Grand Harbour, Malta: ship spotting",
+  "name": "Grand Harbour, Malta: ship spotting",
+  "country": "MT",
+  "category": "harbour"
+ },
+ "fGpm4FL61NQ": {
+  "note": "Poland and Slovakia: ski slopes, one after another",
+  "name": "Poland and Slovakia: ski slopes, one after another",
+  "country": "PL",
+  "category": "ski",
+  "hand": 1
+ },
+ "W3Y2T66t--Y": {
+  "note": "Poland: mountain towns from the Tatras to the Karkonosze",
+  "name": "Poland: mountain towns from the Tatras to the Karkonosze",
+  "country": "PL",
+  "category": "mountain",
+  "hand": 1
+ },
+ "uxC7Gf0_MwM": {
+  "note": "Poland: 50 Baltic beaches, one after another",
+  "name": "Poland: 50 Baltic beaches, one after another",
+  "country": "PL",
+  "category": "beach",
+  "hand": 1
+ },
+ "RecTp45_lSg": {
+  "note": "Prague: over the roofs of Vršovice",
+  "name": "Prague: over the roofs of Vršovice",
+  "country": "CZ",
+  "category": "city",
+  "area": "Prague",
   "hand": 1
  }
 }

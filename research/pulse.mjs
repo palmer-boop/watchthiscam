@@ -4,7 +4,7 @@
 //   node research/pulse.mjs look      about 2 minutes, 30 MB      node research/pulse.mjs report     prints the still ones, writes research/net/fresh/pulse-still.json
 import fs from 'node:fs'; import crypto from 'node:crypto';
 const F = 'research/net/fresh/pulse.json', J = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } }; fs.mkdirSync('research/net/fresh', { recursive: true });
-const S = J(F, {}), rest = J('research/resting.json', {}), K = J('research/thumbkind.json', {}), all = J('research/all-cams.json').filter(c => c.videoId && K[c.videoId] === 1);
+const S = J(F, {}), rest = J('research/resting.json', {}), K = J('research/thumbkind.json', {}), CH = J('research/channel-live.json', {}), all = J('research/all-cams.json').filter(c => c.videoId && K[c.videoId] === 1 && !CH[c.id]);   // channel-live.json: cams played through their channel, whose video id changes all the time: never judge those by the old id
 if (process.argv[2] === 'look') {
   let i = 0, slow = 0; const n = {}, t0 = Date.now();
   await Promise.all(Array.from({ length: 12 }, async () => { while (i < all.length && slow < 8) { const c = all[i++]; let h = 0; for (let k = 0; k < 3; k++) { try { const r = await fetch(`https://i.ytimg.com/vi/${c.videoId}/mqdefault_live.jpg`, { signal: AbortSignal.timeout(15000) }); if (r.status === 429) { slow++; await new Promise(z => setTimeout(z, 20000)); continue; } const b = Buffer.from(await r.arrayBuffer()); n[r.status] = (n[r.status] || 0) + 1; h = r.ok ? crypto.createHash('sha1').update(b).digest('hex').slice(0, 10) : 0; break; } catch (e) {} } (S[c.videoId] = (S[c.videoId] || []).slice(-5)).push([Date.now(), h]); } }));

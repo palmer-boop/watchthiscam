@@ -164,14 +164,17 @@ TIDES.forEach(s => { s.k = plainName(s.name); });
 // The tides.watch beach for a cam: one named in the cam's own name (40 km at most), else the nearest (25 km at most).
 const tideFor = c => { if (c.lat == null || c.lon == null || !['beach', 'surf', 'harbour', 'nature'].includes(c.category)) return null; const k = plainName(c.name); let best = null, bd = 1e9, named = null, nd = 40; for (const s of TIDES) { const d = kmBetween(c.lat, c.lon, s.lat, s.lon); if (d < bd) { bd = d; best = s; } if (d < nd && s.k.length > 6 && k.includes(s.k)) { nd = d; named = s; } } return named || (bd <= 25 ? best : null); };
 const embed = c => `https://www.youtube-nocookie.com/embed/${c.videoId}?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1`;
+// Where the channel shows only this one stream, YouTube's own address for "what is live on this channel" finds the owner's next stream when this one has stopped: src/static/ytnow.js does that.
+const chanAttr = c => CHAN[c.id] ? ` data-ch="${CHAN[c.id][0]}"${CHAN[c.id][1] ? ' data-one' : ''}` : '';
 const YTNOW = () => `<script src="/ytnow.js?v=${versionOf('ytnow.js')}" defer></script>`;   // a live stream that starts hours behind is moved to now
 // Nothing may lie on top of somebody else's player (YouTube asks that of everybody), so LIVE or RESTING stands in the line under the name. Our own photo cams have their label in the picture, except those whose owners want their picture left alone (isFW).
-const liveTag = c => RESTING[c.id] ? RESTING[c.id].own ? '' : '<span class="livetag rest">RESTING</span>' : isFW(c) ? '<span class="livetag snap"><i></i><span id="campilltxt">PHOTO</span></span>' : c.type === 'image' && !c.isMjpeg ? '' : '<span class="livetag"><i></i>LIVE</span>';
+const liveTag = c => RESTING[c.id] ? RESTING[c.id].own ? '' : `<span class="livetag rest">${RESTING[c.id].yt ? 'ON YOUTUBE' : 'RESTING'}</span>` : isFW(c) ? '<span class="livetag snap"><i></i><span id="campilltxt">PHOTO</span></span>' : c.type === 'image' && !c.isMjpeg ? '' : '<span class="livetag"><i></i>LIVE</span>';
 const dayWords = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });   // 22 December 2026
 // Player markup differs by source: YouTube iframe, MJPEG <img> stream, or a still image we refresh ourselves.
 function playerInner(c) {
+  if (c.ytch) return `<iframe id="ytframe" data-ch="${c.ytch}" src="${esc(c.embedUrl)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)}"></iframe>`;
   if (isPlayer(c)) return `<iframe id="netframe" src="${esc(c.embedUrl)}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)}"></iframe>`;
-  if (c.type !== 'image') return `<iframe id="ytframe" src="${embed(c)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)}"></iframe>`;
+  if (c.type !== 'image') return `<iframe id="ytframe"${chanAttr(c)} src="${embed(c)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)}"></iframe>`;
   if (framed(c)) return `<iframe class="fwframe" src="${esc(c.playerUrl)}" scrolling="no" allowfullscreen title="${esc(c.name)}"></iframe>`;
   // Six cameras in a ring on an ocean buoy, sent as one very wide picture: shown as a view you can drag round (src/static/cam.js).
   if (c.strip) return `<span class="pill snap"><span class="dot"></span>PHOTO</span><div class="look" id="look" tabindex="0" role="img" aria-label="${esc(c.name)}: a wide view all the way round. Drag it, or use the left and right arrow keys, to look around."><img id="camimg" draggable="false" src="${esc(c.imageUrl)}" alt="" data-refresh="${c.refreshSeconds || 600}"></div>`;
@@ -429,7 +432,7 @@ const cityDefs = CITIES.map(([name, ccs, terms, lat, lon, tz, st, region]) => ({
 // Names that contain a city word but are somewhere else (unless the camera's own position says it is right there after all) (Porto Moniz is Madeira, Piazza Venezia is Rome).
 const CITY_NOT = { rome: /monte livata/i, istanbul: /istanbul airport/i, miami: /little miami/i, kumamoto: /aso\b|hitoyoshi|yushima|amakusa/i, 'mount-fuji': /hakone|kujukuri|hachijo/i, taipei: /new taipei|jiufen|tamsui|wulai/i, 'new-taipei': /taoyuan/i, munich: /f[uü]rstenfeld/i, 'morskie-oko': /przedni staw/i, honolulu: /wahiawa/i, vancouver: /vancouver island/i, madrid: /sierra de madrid/i, nashville: /nashville to chattanooga/i, 'grand-canyon': /snowbowl/i, split: /unije/i, chattanooga: /nashville to chattanooga/i, tokyo: /kiso observatory|izu islands|ogasawara|miura beach|futtsu/i, kyoto: /fukuchiyama|hiyoshi/i, fukuoka: /kitakyushu|ukiha/i, nagasaki: /unzen|shimabara|matsuura|\biki\b|ojika/i, hiroshima: /megahira/i, sakurajima: /amami|kirishima|shinmoedake|iojima|kuchinoerabu|nakanoshima|suwanosejima|yakushima|izumi|makurazaki|sogi falls|satsumasendai/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia|venezia giulia/i, yellowstone: /old faithful inn|miles city/i, dolomites: /sompdogna|sella nevea|friuli|monte cavallo/i, 'santos-and-guaruja': /santos.dumont/i, 'valparaiso-and-vina-del-mar': /san antonio/i, 'long-beach': /new york|washington|mississippi|island|carolina|\bN\.?Y\b|\bWA\b/i, vigo: /cangas de/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning|lyndonville/i };
 // "Ithaca, New York: the hawks" means the state, not the city, unless the place named is a part of the city.
-const nyState = x => { const m = /^([^:]+), New York\b(?! City)/.exec(x) || /^([^:]+), N\.?Y\.?\b/.exec(x); return !!m && !/times square|brooklyn|manhattan|queens|bronx|staten|harlem|central park|coney|broadway|sixth avenue|fifth avenue|long island city|rockaway|nyc|new york/i.test(m[1]); };
+const nyState = x => { const m = /^([^:]+), New York\b(?! City)/.exec(x) || /^([^:]+), N\.?Y\.?\b/.exec(x); return !!m && !/times square|bryant park|brooklyn|manhattan|queens|bronx|staten|harlem|central park|coney|broadway|sixth avenue|fifth avenue|long island city|rockaway|nyc|new york/i.test(m[1]); };
 // A cam belongs to a town when its title, its name here or its area says so (and, in the USA, its state agrees).
 const cityOf = c => { const said = [c.was, c.name, c.area].filter(Boolean), at = c.state || (c.country === 'US' && stateFromName(c.name || '')) || ''; return cityDefs.find(d => d.ccs.includes(c.country) && !(d.st && at && d.st !== at) && said.some(x => d.re.test(x)) && !(CITY_NOT[d.slug] && said.some(x => CITY_NOT[d.slug].test(x)) && !(c.lat != null && !c.byName && Math.abs(c.lat - d.lat) < 0.12 && Math.abs(c.lon - d.lon) < 0.15)) && !(d.slug === 'new-york' && said.some(nyState))) || null; };
 // Countries with a single time zone: lets a cam with no coordinates still show the right local time.
@@ -459,8 +462,18 @@ function stateFromName(n) {
 const BEACH_AT = { 'broad-haven-beach-pembrokeshire': [51.782, -5.106] };
 // Cams whose owner has turned off showing the YouTube stream elsewhere, with the owner's own webcam page: no embed offered.
 const OWNSITE = c => (RESTING[c.id] || {}).own;   // the owner's terms do not let other websites show the picture: no picture from them anywhere, only a link
+const ownTurn = c => (RESTING[c.id] || {}).turn;   // no ban, but the owner starts a new stream under a new address every few hours, and shows several at once, so that no fixed address finds it
 const ownYT = c => /^https:\/\/www\.youtube\.com\//.test(OWNSITE(c) || '');   // the owner shows it on YouTube and writes under the stream that nobody may embed it without permission
 for (const c of cams) if (OWNSITE(c)) { c.type = 'image'; c.imageUrl = '/mountain.svg'; for (const k of ['videoId', 'thumbUrl', 'embedUrl', 'refreshSeconds']) delete c[k]; }
+// Some owners start a new stream every twelve hours, each under a new address. Where a channel shows only this one stream, YouTube's own address for "what this channel
+// is showing live" always finds the running one (research/channel-live.json: { "<cam id>": { ch: the channel, pic: a small picture from one of its recordings, seen: when we looked } }).
+// With list: 1 the channel has several streams of the same thing on at once; then its list of live streams is played, which begins with the newest.
+const CHLIVE = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'channel-live.json'))); } catch (e) { return {}; } })();
+for (const c of cams) { const l = CHLIVE[c.id]; if (!l || !isYT(c)) continue; delete c.videoId;
+  Object.assign(c, { type: 'player', ytch: l.ch, network: 'YouTube', thumbUrl: l.pic, source: `https://www.youtube.com/channel/${l.ch}/${l.list ? 'streams' : 'live'}`, embedUrl: `https://www.youtube-nocookie.com/embed/${l.list ? 'videoseries?list=UULV' + l.ch.slice(2) : 'live_stream?channel=' + l.ch}&autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1` }); }
+const ytSrc = c => c.ytch ? c.embedUrl : embed(c), onYT = c => isYT(c) || !!c.ytch;
+// The channels of the other YouTube cams (research/channels.json: { "<cam id>": [the channel, 1 when it shows only this one stream] }).
+const CHAN = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'channels.json'))); } catch (e) { return {}; } })();
 // Owners who let other sites show their stream only with their own words right beside it (research/owner-lines.json): the words stand directly under
 // the player, on the cam page and in the embed. A wall has no room for them, so these cams stay off it.
 const OWNLINES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'owner-lines.json'))); } catch (e) { return {}; } })();
@@ -582,7 +595,7 @@ const watchers = c => { const m = (c.watching || '').match(/([\d,]+)\s*watching/
 const THUMBKIND = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'thumbkind.json'))); } catch (e) { return {}; } })();
 // How good a cam's picture looks, 1 to 5, judged by eye (research/looks.json, 22 Dec 2026). Not judged yet = no opinion.
 const LOOKS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'looks.json'))); } catch (e) { return {}; } })();
-const realFrame = c => c.type === 'image' || (isPlayer(c) ? !!c.thumbUrl : THUMBKIND[c.videoId] === 1);
+const realFrame = c => c.type === 'image' || (isPlayer(c) ? !!c.thumbUrl && !c.ytch : THUMBKIND[c.videoId] === 1);
 const SCENIC = { beach: 3, harbour: 3, city: 3, mountain: 3, volcano: 3, wildlife: 3, landmark: 3, nature: 3, surf: 3, ski: 2.5, transport: 1.5, space: 1, bar: 1, weather: 0.5, other: 0.5, traffic: -1 };
 const ORDER = (() => {
   const score = c => (awake(c) ? 0 : -50) + (isPhoto(c) ? 0 : 1.5) + (realFrame(c) ? 1.5 : 0) + (SCENIC[c.category] || 0) - (c.tour ? 3 : 0) + (LOOKS[c.id] ? (LOOKS[c.id] - 3) * 2 : 0) + (c.loc === 'exact' ? 0.6 : c.loc === 'city' ? 0.3 : 0)
@@ -861,7 +874,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
 const pace = c => c.type === 'image' && (c.refreshSeconds || 300) > 15 ? { r: Math.min(c.refreshSeconds || 300, 3600) } : {};   // seconds between two pictures
 fs.writeFileSync(path.join(DIST, 'wall.js'), 'window.WALL=' + JSON.stringify(cams.filter(c => awake(c) && !isFW(c) && !c.strip && !mustSay(c)).map(c => ({
   id: c.id, n: c.name, co: c.countryLabel, type: c.type, ...(RANK[c.id] < 900 && SCENIC[c.category] >= 2.5 ? { b: 1 } : {}), ...(c.mla != null ? { g: [Math.round(c.mla), Math.round(c.mln)] } : {}), ...pace(c),
-  src: c.type === 'image' ? c.imageUrl : isPlayer(c) ? c.embedUrl : `https://www.youtube-nocookie.com/embed/${c.videoId}?autoplay=1&mute=1&playsinline=1&controls=0&rel=0`,
+  src: c.type === 'image' ? c.imageUrl : isPlayer(c) ? c.embedUrl + (c.ytch ? '&controls=0' : '') : `https://www.youtube-nocookie.com/embed/${c.videoId}?autoplay=1&mute=1&playsinline=1&controls=0&rel=0`,
 }))) + ';');
 
 // Still running, but only to be watched at its owner's: not "resting".
@@ -1301,9 +1314,9 @@ const fmtCoord = (la, lo) => `${Math.abs(la).toFixed(2)}°${la >= 0 ? 'N' : 'S'}
 function camFaq(c) {
   const qa = [], op = c.channel || 'its operator', k = feedKind(c);
   qa.push({ q: `Is ${c.name} live right now?`, a:
-    OWNSITE(c) ? ownYT(c) ? `Yes, on YouTube. ${op} asks other websites not to show the stream without permission, so we only link to it.` : `Yes, on its owner’s website. ${op} does not let other websites show the picture, so we only link to it.` : ONYT(c) ? OWN_PAGE[c.id] ? `Yes, but you need to watch it on YouTube. ${op} has turned off showing that stream on other websites, so it cannot play here. ${op} also has a webcam page of its own.` : `Yes, but only on YouTube. ${op} has turned off showing it on other websites, so it cannot play here.`
+    ownTurn(c) ? `Usually yes, on YouTube. ${op} starts a new stream every few hours under a new address, so we link to the channel instead of showing you an old recording.` : OWNSITE(c) ? ownYT(c) ? `Yes, on YouTube. ${op} asks other websites not to show the stream without permission, so we only link to it.` : `Yes, on its owner’s website. ${op} does not let other websites show the picture, so we only link to it.` : ONYT(c) ? OWN_PAGE[c.id] ? `Yes, but you need to watch it on YouTube. ${op} has turned off showing that stream on other websites, so it cannot play here. ${op} also has a webcam page of its own.` : `Yes, but only on YouTube. ${op} has turned off showing it on other websites, so it cannot play here.`
     : !awake(c) ? 'Not when we last checked. The camera had stopped, so it is having a rest. We keep its page in case it comes back.'
-    : isYT(c) ? `Yes. It is a live video stream that ${op} broadcasts on YouTube, and it plays here as it happens. If the player shows an error, the operator has taken the stream offline for now.`
+    : onYT(c) ? `Yes. It is a live video stream that ${op} broadcasts on YouTube, and it plays here as it happens. If the player shows an error, the operator has taken the stream offline for now.`
     : c.moving ? `Yes. It comes straight from the camera, published by ${op}: one picture after the other, usually one to three every second, so everything moves along in little steps. If it stops, you see the camera's latest picture instead.`
     : c.direct ? `Yes. It is live video straight from the camera, published by ${op}. If the video stops, you see the camera's latest picture instead.`
     : isPlayer(c) ? `Yes. It is a live video stream. The camera's operator publishes it through ${c.network || op}, and it plays here in that network's own player. If the player stays blank, the stream is offline for now.`
@@ -1318,14 +1331,14 @@ function camFaq(c) {
   if (c.tz) qa.push({ q: 'What time is it there?', a: `The camera is in the ${c.tz.replace(/_/g, ' ')} time zone. The local time is shown under the player${c.loc === 'exact' || c.loc === 'city' ? ', along with the weather, sunrise and sunset' : ''}.` });
   qa.push({ q: 'Who runs this camera?', a: c.direct
     ? `${op} runs it and publishes the live video. Watch This Cam plays it and links back to the source.`
-    : isPlayer(c)
+    : isPlayer(c) && !c.ytch
     ? `The camera's own operator streams it through ${c.network || op}, a camera hosting service. Watch This Cam shows that network's player and links back to it.`
     : netOf(c)
     ? `${netOf(c).name} runs it and publishes the pictures. Watch This Cam shows them and links back to the source.`
     : k === 'windy'
     ? `It is listed in the public webcam directory on windy.com, which credits the original operator. Watch This Cam shows windy.com's own player and links back to it.`
     : `${op} runs it and publishes it for anyone to watch. Watch This Cam does not host the feed. ${RESTING[c.id] && RESTING[c.id].own ? 'It only links to it.' : 'It shows the public stream and links back to the source.'}` });
-  if (OWNSITE(c) || noEmbed(c)) qa.push({ q: 'Can I put this cam on my own website?', a: OWNSITE(c) ? ownYT(c) ? `No. ${op} asks other websites not to show this stream without permission. You are welcome to share the link to it.` : `No. ${op} shows this camera only on its own website.` : noEmbed(c) ? `Not at the moment. ${op} has turned off showing its YouTube stream on other websites.` : '' });
+  if (OWNSITE(c) || noEmbed(c)) qa.push({ q: 'Can I put this cam on my own website?', a: ownTurn(c) ? 'Not this one. Its stream gets a new address every few hours, so the code would soon stop working.' : OWNSITE(c) ? ownYT(c) ? `No. ${op} asks other websites not to show this stream without permission. You are welcome to share the link to it.` : `No. ${op} shows this camera only on its own website.` : noEmbed(c) ? `Not at the moment. ${op} has turned off showing its YouTube stream on other websites.` : '' });
   return qa;
 }
 // Same operator, same spot: the "other angles" of a place.
@@ -1367,7 +1380,8 @@ const inlineJson = o => JSON.stringify(o).replace(/</g, '\\u003c').replace(/>/g,
 // Embeddable version of a cam for other people's sites: /embed/<id> (noindex; the credit link in the snippet points at the cam page).
 function embedInner(c) {
   const t = esc(c.name);
-  if (isYT(c)) return `<iframe src="${embed(c)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${t}"></iframe>${YTNOW()}`;
+  if (c.ytch) return `<iframe data-ch="${c.ytch}" src="${esc(c.embedUrl)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${t}"></iframe>${YTNOW()}`;
+  if (isYT(c)) return `<iframe${chanAttr(c)} src="${embed(c)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${t}"></iframe>${YTNOW()}`;
   if (isPlayer(c)) return `<iframe src="${esc(c.embedUrl)}" allow="autoplay; fullscreen" allowfullscreen title="${t}"></iframe>`;
   const wid = windyId(c);
   if (wid) return `<iframe src="https://webcams.windy.com/webcams/public/embed/player/${wid}/day" allow="autoplay; fullscreen" allowfullscreen title="${t}"></iframe>`;
@@ -1437,7 +1451,7 @@ ${ONYT(c) ? `<style>.ytonly { position: absolute; inset: 0; display: flex; flex-
 </div>${mustSay(c) ? `\n<p class="ownsay">${sayLine(c)}</p>` : ''}
 <div class="cam-actions">
 <button class="iconbtn" id="fav" data-id="${c.id}">♡ Save</button>
-${isYT(c) && !ONYT(c) ? `<button class="iconbtn" id="sound" data-mute="${embed(c)}" data-unmute="${embed(c).replace('mute=1', 'mute=0')}">🔇 Sound</button>` : ''}
+${isYT(c) && !ONYT(c) || c.ytch ? `<button class="iconbtn" id="sound" data-mute="${ytSrc(c)}" data-unmute="${ytSrc(c).replace('mute=1', 'mute=0')}">🔇 Sound</button>` : ''}
 ${c.replayUrl && awake(c) ? `<button class="iconbtn" id="replay" data-src="${esc(c.replayUrl)}">▶ Play the last 24 hours</button>` : ''}
 <button class="iconbtn" id="fs">⛶ Fullscreen</button>
 <button class="iconbtn" id="share">🔗 Share</button>
@@ -1459,7 +1473,7 @@ ${hasNow ? `<div class="nowstrip" id="now">
 <div><span>Sunset</span><b id="nowset">&nbsp;</b></div>
 </div>
 <p class="nowcredit">Weather from <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>. Sun times are worked out for ${c.loc === 'exact' ? 'the camera’s position' : esc(townOf(c))}.</p>` : ''}
-${RESTING[c.id] ? `<p class="resting"><b>${OWNSITE(c) ? ownYT(c) ? `This one is on YouTube, not here.` : `This one is on its owner’s website, not here.` : OWN_PAGE[c.id] ? `This one plays on YouTube, not here.` : ONYT(c) ? `This one only plays on YouTube now.` : `This cam is having a rest.`}</b> ${OWNSITE(c) ? `${esc(c.channel)} ${ownYT(c) ? 'asks other websites not to show this stream without permission' : 'does not want its pictures shown on other sites'}, so we only give you the way there: <a href="${OWNSITE(c)}" target="_blank" rel="noopener">${ownYT(c) ? 'watch it on YouTube' : 'open the camera page'}</a>.` : ONYT(c) ? `Its owner has turned off showing it on other websites. <a href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener">Watch it on YouTube</a>${OWN_PAGE[c.id] ? ` or see <a href="${OWN_PAGE[c.id]}" target="_blank" rel="noopener">${esc(c.channel)}’s own webcam page</a>` : ''}.` : RESTING[c.id].note ? esc(RESTING[c.id].note) : RESTING[c.id].last ? `Its last new picture was on ${new Date(RESTING[c.id].last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'It was not sending anything when we last checked.'}${OWNSITE(c) || RESTING[c.id].note ? '' : ' We keep its page in case it comes back.'} ${near.length || related.length ? `<a href="#others">${near.length ? 'See the cams nearby' : 'See more cams like this'}</a>` : '<a href="/random.html">Try another cam</a>'}</p>` : ''}
+${RESTING[c.id] ? `<p class="resting"><b>${OWNSITE(c) ? ownYT(c) ? `This one is on YouTube, not here.` : `This one is on its owner’s website, not here.` : OWN_PAGE[c.id] ? `This one plays on YouTube, not here.` : ONYT(c) ? `This one only plays on YouTube now.` : `This cam is having a rest.`}</b> ${ownTurn(c) ? `${esc(c.channel)} starts a new stream every few hours, each under a new address, so we cannot keep it playing here. <a href="${OWNSITE(c)}" target="_blank" rel="noopener">See what is live on the channel now</a>.` : OWNSITE(c) ? `${esc(c.channel)} ${ownYT(c) ? 'asks other websites not to show this stream without permission' : 'does not want its pictures shown on other sites'}, so we only give you the way there: <a href="${OWNSITE(c)}" target="_blank" rel="noopener">${ownYT(c) ? 'watch it on YouTube' : 'open the camera page'}</a>.` : ONYT(c) ? `Its owner has turned off showing it on other websites. <a href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener">Watch it on YouTube</a>${OWN_PAGE[c.id] ? ` or see <a href="${OWN_PAGE[c.id]}" target="_blank" rel="noopener">${esc(c.channel)}’s own webcam page</a>` : ''}.` : RESTING[c.id].note ? esc(RESTING[c.id].note) : RESTING[c.id].last ? `Its last new picture was on ${new Date(RESTING[c.id].last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'It was not sending anything when we last checked.'}${OWNSITE(c) || RESTING[c.id].note ? '' : ' We keep its page in case it comes back.'} ${near.length || related.length ? `<a href="#others">${near.length ? 'See the cams nearby' : 'See more cams like this'}</a>` : '<a href="/random.html">Try another cam</a>'}</p>` : ''}
 ${tideBox(c)}${waitBox(borderOf(c))}
 <p class="kbd-hint">On a keyboard: <kbd>Space</kbd> for a random cam, <kbd>←</kbd> <kbd>→</kbd> to flick through, <kbd>Esc</kbd> to stop.</p>
 ${near.length ? `<section class="camrow" id="others"><h2>${c.loc === 'exact' || !c.city ? 'Nearby cams' : 'More in ' + esc(c.city.name)}</h2><div class="grid">${near.map(x => cardWith(x.c, x.km != null ? kmLabel(x.km, c.country) + ' away' : x.c.catLabel)).join('')}</div></section>` : ''}
@@ -1487,7 +1501,7 @@ ${(() => { const t = tideFor(c); return t ? `<dt>Tides</dt><dd><a href="https://
   : `Published by ${esc(c.channel || 'its operator')}. Watch This Cam ${framed(c) ? 'shows their own player' : 'shows it refreshing'} and links back to the source.`
   : c.direct
   ? `Live ${c.moving ? 'pictures' : 'video'} published by ${esc(c.channel || 'its operator')}. Watch This Cam ${c.moving ? 'shows' : 'plays'} it straight from them and links back to the source.`
-  : isPlayer(c)
+  : isPlayer(c) && !c.ytch
   ? `Streamed live by its operator through ${esc(c.network || c.channel || 'a camera network')}. Watch This Cam embeds that player and links back to it.`
   : `Streamed live by ${esc(c.channel || 'its operator')} on YouTube. Watch This Cam just points you at it.`}</p>
 ${licenceLine(c)}
@@ -1500,7 +1514,7 @@ ${trip ? `<div class="box tripbox"><h3>Plan a trip</h3>${trip}</div>` : ''}
 <canvas id="tvstatic"></canvas><div id="tvch"></div>
 <script>window.CAM=${inlineJson(D)};${c.tz || c.mla == null ? '' : `CAM.off=${GEO[c.country] ? GEO[c.country].off : Math.round((c.mln || 0) / 15)};`}</script>
 <script src="/pick.js?v=${versionOf('pick.js')}"></script>
-<script src="/cam.js?v=${versionOf('cam.js')}"></script>${isYT(c) && !ONYT(c) ? '\n' + YTNOW() : ''}` + footer);
+<script src="/cam.js?v=${versionOf('cam.js')}"></script>${isYT(c) && !ONYT(c) || c.ytch ? '\n' + YTNOW() : ''}` + footer);
 });
 
 // ---- About ----

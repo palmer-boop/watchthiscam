@@ -10,9 +10,6 @@
   "yt": true,
   "since": "2026-12-22"
  },
- "snake-river-cabins": {
-  "since": "2026-12-22"
- },
  "grand-targhee-resort-plaza": {
   "yt": true,
   "since": "2026-12-22"
@@ -48,13 +45,7 @@
  "kanazawa-kenrokuen-garden": {
   "since": "2026-12-22"
  },
- "lulworth-cove-dorset": {
-  "since": "2026-12-22"
- },
  "table-mountain": {
-  "since": "2026-12-22"
- },
- "warren-peak": {
   "since": "2026-12-22"
  },
  "playa-de-muro-resort-playa-esperanza-mur": {
@@ -65,9 +56,6 @@
   "since": "2026-12-22"
  },
  "st-george-island-blue-parrot": {
-  "since": "2026-12-22"
- },
- "st-paul-curling-club-minnesota-sheet-1": {
   "since": "2026-12-22"
  },
  "port-isaac": {
@@ -91,9 +79,6 @@
   "since": "2026-12-22"
  },
  "hiroshima-route-2-over-the-kyobashi-rive": {
-  "since": "2026-12-22"
- },
- "port-angeles-the-marina": {
   "since": "2026-12-22"
  },
  "ocean-city-nj-the-boardwalk": {
@@ -139,10 +124,6 @@
   "since": "2026-12-22"
  },
  "dauphin-island-alabama-west-end-beach": {
-  "since": "2026-12-22"
- },
- "broome-bird-observatory-banjo-s-bower": {
-  "yt": true,
   "since": "2026-12-22"
  },
  "macquarie-island-station": {
@@ -421,25 +402,12 @@
  "balneario-camboriu-the-city-centre": {
   "since": "2026-12-22"
  },
- "bergamo-skyline": {
-  "since": "2026-12-22"
- },
- "balc-n-de-europa-nerja": {
-  "since": "2026-12-22"
- },
- "machico-madeira-palm-trees-and-the-bay": {
-  "since": "2026-12-23"
- },
- "casa-sissy-an-italian-couple-at-home-24-": {
-  "since": "2026-12-22"
- },
- "kamakura-yuigahama-beach-from-daisy-s-ca": {
-  "since": "2026-12-22"
- },
  "cartagena-colombia-castillogrande-and-the-sea": {
   "since": "2026-12-23"
  },
  "kathmandu-the-dharahara-tower-above-the-city": {
+  "own": "https://www.youtube.com/channel/UCp8FhsgzNmYR6F1HxTDMTvw/streams",
+  "turn": 1,
   "since": "2026-12-22"
  },
  "jahorina-termag": {
@@ -489,18 +457,13 @@
   "own": "https://www.antarctica.gov.au/antarctic-operations/webcams/mawson/",
   "since": "2026-12-22"
  },
- "sixth-avenue-west-village": {
-  "since": "2026-12-22"
- },
- "mittenwald-the-wetterstein-range-and-the-zugspitze": {
-  "since": "2026-12-22"
- },
  "ny-alesund-north-east-kongsfjorden": {
   "note": "It is polar night in Ny-Ålesund. The sun does not come up there until the middle of February, so the picture is black for now.",
   "since": "2026-12-22"
  },
  "montreal-trudeau-airport-cyul-runway-24r": {
-  "note": "Its owner starts a new stream every morning, so the one we had is over. Look for today’s on YouTube under Moore Equipment.",
+  "own": "https://www.youtube.com/channel/UCmM8fJ5uDl8pqu8nnd8Ixlg/streams",
+  "turn": 1,
   "since": "2026-12-22"
  },
  "sr-91-910-wb-sr-91-at-sr-241-coal-canyon": {
@@ -554,10 +517,6 @@
  },
  "tourismo-malta-pilot-at-ir-ramla-tal-mix": {
   "last": "2026-12-22",
-  "since": "2026-12-23"
- },
- "lake-kawaguchiko-the-sightseeing-boat-pi": {
-  "last": "2026-12-23",
   "since": "2026-12-23"
  },
  "macaque-japonais": {
@@ -642,6 +601,136 @@
  },
  "sakurajima-the-volcano-across-the-bay-from-tarumizu": {
   "own": "https://www.youtube.com/watch?v=eF9PohrRP_o",
+  "since": "2026-12-24"
+ },
+ "kanazawa-kenrokuen-garden-the-snow-rope-": {
+  "own": "https://www.youtube.com/watch?v=ZpzNv_hNxPE",
+  "since": "2026-12-24"
+ },
+ "wajima-ishikawa-japan": {
+  "own": "https://www.youtube.com/watch?v=rXF9kQldlao",
+  "since": "2026-12-24"
+ },
+ "montreal-trudeau-airport-runway-24l": {
+  "own": "https://www.youtube.com/channel/UCmM8fJ5uDl8pqu8nnd8Ixlg/streams",
+  "turn": 1,
+  "since": "2026-12-24"
+ },
+ "snake-river-cabins": {
+  "yt": true,
+  "since": "2026-12-22"
+ },
+ "balc-n-de-europa-nerja": {
+  "yt": true,
+  "since": "2026-12-22"
+ },
+ "scilla-calabria": {
+  "own": "https://www.youtube.com/watch?v=FwBOqis5Yh8",
+  "since": "2026-12-24"
+ },
+ "porto-ribeira-and-vila-nova-de-gaia": {
+  "last": "2026-12-21",
+  "since": "2026-12-24"
+ },
+ "osaka-itami-airport-sky-cam": {
+  "last": "2026-12-22",
+  "since": "2026-12-24"
+ },
+ "mobile-the-uss-alabama-battleship": {
+  "last": "2026-12-24",
+  "since": "2026-12-24"
+ },
+ "basilica-of-the-sacred-heart-krak-w": {
+  "last": "2026-12-24",
+  "since": "2026-12-24"
+ },
+ "castillo-de-villapadierna": {
+  "last": "2026-12-24",
+  "since": "2026-12-24"
+ },
+ "rotterdam-container-ships-in-the-amazonehaven": {
+  "last": "2026-12-24",
+  "since": "2026-12-24"
+ },
+ "bermuda-the-rocky-shore-of-nonsuch-island": {
+  "last": "2026-12-24",
+  "since": "2026-12-24"
+ },
+ "mirador-pillan-chile-the-volcano-camera": {
+  "last": "2026-12-24",
+  "since": "2026-12-24"
+ },
+ "san-antonio-chile-fishing-boats-and-the-port": {
+  "last": "2026-12-24",
+  "since": "2026-12-24"
+ },
+ "chichijima-futami-bay-from-the-hill": {
+  "last": "2026-12-24",
+  "since": "2026-12-24"
+ },
+ "city-of-des-moines-skyline-camera": {
+  "last": "2026-12-24",
+  "since": "2026-12-24"
+ },
+ "pszczyna-market-square": {
+  "last": "2026-12-24",
+  "since": "2026-12-24"
+ },
+ "porto-da-cruz-madeira-the-bay-and-the-cliffs": {
+  "last": "2026-12-24",
+  "since": "2026-12-24"
+ },
+ "liverpool-ships-on-the-mersey-by-langton-dock": {
+  "last": "2026-12-24",
+  "since": "2026-12-24"
+ },
+ "nikko-lake-chuzenji-from-kojoen": {
+  "last": "2026-12-24",
+  "since": "2026-12-24"
+ },
+ "nikko-chuzenji-onsen-street": {
+  "last": "2026-12-24",
+  "since": "2026-12-24"
+ },
+ "egrianbar-a-green-valley-near-the-black-sea": {
+  "last": "2026-12-24",
+  "since": "2026-12-24"
+ },
+ "sugarloaf-maine-the-slopes-from-bullwinkles": {
+  "last": "2026-12-24",
+  "since": "2026-12-24"
+ },
+ "ciudad-juarez-the-queue-for-the-cordova-americas-bridge": {
+  "last": "2026-12-24",
+  "since": "2026-12-24"
+ },
+ "sodankyla-lapland-the-river-in-a-180-degree-view": {
+  "last": "2026-12-24",
+  "since": "2026-12-24"
+ },
+ "manchester-people-on-a-city-centre-street": {
+  "own": "https://www.youtube.com/channel/UCYDixE4-I_sFX3T2he11ZcA/streams",
+  "turn": 1,
+  "since": "2026-12-24"
+ },
+ "verkalix-aurora-cam": {
+  "last": "2026-12-23",
+  "since": "2026-12-24"
+ },
+ "abu-dhabi-osprey-nest": {
+  "last": "2026-12-23",
+  "since": "2026-12-24"
+ },
+ "arraial-do-cabo-the-beach": {
+  "last": "2026-12-23",
+  "since": "2026-12-24"
+ },
+ "christmas-market-hradec-kr-lov": {
+  "last": "2026-12-23",
+  "since": "2026-12-24"
+ },
+ "cuchara-colorado-a-small-ski-hill-in-the-woods": {
+  "last": "2026-12-23",
   "since": "2026-12-24"
  },
  "sr-20-at-sr-1-looking-east-c020": {

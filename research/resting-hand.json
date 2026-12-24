@@ -73,14 +73,6 @@
   "seen": "2026-12-22",
   "why": "copyright page: not to be used to increase traffic to your web site, not to be re-transmitted"
  },
- "sixth-avenue-west-village": {
-  "seen": "2026-12-22",
-  "why": "no live picture on YouTube at 18:11, 18:17 and 18:32 UTC"
- },
- "mittenwald-the-wetterstein-range-and-the-zugspitze": {
-  "seen": "2026-12-22",
-  "why": "no live picture on YouTube at 18:11, 18:17 and 18:32 UTC"
- },
  "ny-alesund-north-east-kongsfjorden": {
   "seen": "2026-12-22",
   "until": "2027-02-15",
@@ -88,10 +80,10 @@
   "why": "moved to the Norwegian Polar Institute’s own picture on 22 December; black until the sun is back"
  },
  "montreal-trudeau-airport-cyul-runway-24r": {
-  "seen": "2026-12-22",
-  "last": "2026-12-21",
-  "note": "Its owner starts a new stream every morning, so the one we had is over. Look for today’s on YouTube under Moore Equipment.",
-  "why": "the channel starts a new video every day at 11:00 UTC; ours is a recording of 21 December"
+  "own": "https://www.youtube.com/channel/UCmM8fJ5uDl8pqu8nnd8Ixlg/streams",
+  "turn": 1,
+  "seen": "2026-12-24",
+  "why": "The owner starts a new stream with a new address about every twelve hours and shows more than one at a time, so YouTube has no fixed address for it. Our page links to the channel."
  },
  "sr-91-910-wb-sr-91-at-sr-241-coal-canyon": {
   "seen": "2026-12-22",
@@ -180,12 +172,6 @@
   "last": "2026-12-22",
   "seen": "2026-12-23",
   "why": "the stream is offline: YouTube shows a technical difficulties card",
-  "until": "2026-12-28"
- },
- "lake-kawaguchiko-the-sightseeing-boat-pi": {
-  "last": "2026-12-23",
-  "seen": "2026-12-23",
-  "why": "YouTube still calls it live, but its picture stands still and the real player only shows a turning wheel (looked twice in the evening of 23 December)",
   "until": "2026-12-28"
  },
  "macaque-japonais": {
@@ -301,5 +287,197 @@
   "own": "https://www.youtube.com/watch?v=eF9PohrRP_o",
   "seen": "2026-12-24",
   "why": "The owner (財宝公式チャンネル) writes under the stream that unauthorised use of the channel is not allowed, that nobody may build something mainly out of it, and that anyone who wants to use it should ask first (無断使用を禁じます … コンテンツそのものを主として構成することは許可しません。ご利用の際は利用可否をお問い合わせの上). To be asked by email."
+ },
+ "kanazawa-kenrokuen-garden-the-snow-rope-": {
+  "own": "https://www.youtube.com/watch?v=ZpzNv_hNxPE",
+  "seen": "2026-12-24",
+  "why": "TV Kanazawa writes under the stream that re-posting, downloading and any other secondary use of the pictures are not possible (配信映像の転載やダウンロード等、二次利用はできません). To be asked by email."
+ },
+ "wajima-ishikawa-japan": {
+  "own": "https://www.youtube.com/watch?v=rXF9kQldlao",
+  "seen": "2026-12-24",
+  "why": "TV Kanazawa writes under the stream that re-posting, downloading and any other secondary use of the pictures are not possible (配信映像の転載やダウンロード等、二次利用はできません). To be asked by email."
+ },
+ "montreal-trudeau-airport-runway-24l": {
+  "own": "https://www.youtube.com/channel/UCmM8fJ5uDl8pqu8nnd8Ixlg/streams",
+  "turn": 1,
+  "seen": "2026-12-24",
+  "why": "The owner starts a new stream with a new address about every twelve hours and shows more than one at a time, so YouTube has no fixed address for it. Our page links to the channel."
+ },
+ "kathmandu-the-dharahara-tower-above-the-city": {
+  "own": "https://www.youtube.com/channel/UCp8FhsgzNmYR6F1HxTDMTvw/streams",
+  "turn": 1,
+  "seen": "2026-12-24",
+  "why": "The owner starts a new stream with a new address about every twelve hours and shows more than one at a time, so YouTube has no fixed address for it. Our page links to the channel."
+ },
+ "snake-river-cabins": {
+  "yt": true,
+  "seen": "2026-12-24",
+  "why": "The owner’s new stream of this camera does not play on other websites (player error 150: playback on other websites has been disabled by the video owner)."
+ },
+ "balc-n-de-europa-nerja": {
+  "yt": true,
+  "seen": "2026-12-24",
+  "why": "The owner’s new stream of this camera does not play on other websites (player error 150: playback on other websites has been disabled by the video owner)."
+ },
+ "scilla-calabria": {
+  "own": "https://www.youtube.com/watch?v=FwBOqis5Yh8",
+  "seen": "2026-12-24",
+  "why": "The owner writes under the stream that embedding this player on commercial websites or information portals is forbidden without an agreement beforehand. To be asked by email: info@scillawebcam.com."
+ },
+ "porto-ribeira-and-vila-nova-de-gaia": {
+  "last": "2026-12-21",
+  "seen": "2026-12-24",
+  "why": "The stream has ended (player: this live stream recording is not available) and the channel shows no new one of Porto today.",
+  "until": "2026-12-31"
+ },
+ "osaka-itami-airport-sky-cam": {
+  "last": "2026-12-22",
+  "seen": "2026-12-24",
+  "why": "The stream has ended (player: this live stream recording is not available) and the channel shows nothing live today.",
+  "until": "2026-12-31"
+ },
+ "mobile-the-uss-alabama-battleship": {
+  "last": "2026-12-24",
+  "seen": "2026-12-24",
+  "why": "YouTube still calls it live, but its picture stands still and the real player only shows a turning wheel (looked three times in four hours).",
+  "until": "2026-12-28"
+ },
+ "basilica-of-the-sacred-heart-krak-w": {
+  "last": "2026-12-24",
+  "seen": "2026-12-24",
+  "why": "YouTube still calls it live, but its picture stands still and the real player only shows a turning wheel (looked three times in four hours).",
+  "until": "2026-12-28"
+ },
+ "castillo-de-villapadierna": {
+  "last": "2026-12-24",
+  "seen": "2026-12-24",
+  "why": "YouTube still calls it live, but its picture stands still and the real player only shows a turning wheel (looked three times in four hours).",
+  "until": "2026-12-28"
+ },
+ "rotterdam-container-ships-in-the-amazonehaven": {
+  "last": "2026-12-24",
+  "seen": "2026-12-24",
+  "why": "YouTube still calls it live, but its picture stands still and the real player only shows a turning wheel (looked three times in four hours).",
+  "until": "2026-12-28"
+ },
+ "bermuda-the-rocky-shore-of-nonsuch-island": {
+  "last": "2026-12-24",
+  "seen": "2026-12-24",
+  "why": "YouTube still calls it live, but its picture stands still and the real player only shows a turning wheel (looked three times in four hours).",
+  "until": "2026-12-28"
+ },
+ "mirador-pillan-chile-the-volcano-camera": {
+  "last": "2026-12-24",
+  "seen": "2026-12-24",
+  "why": "YouTube still calls it live, but its picture stands still and the real player only shows a turning wheel (looked three times in four hours).",
+  "until": "2026-12-28"
+ },
+ "san-antonio-chile-fishing-boats-and-the-port": {
+  "last": "2026-12-24",
+  "seen": "2026-12-24",
+  "why": "YouTube still calls it live, but its picture stands still and the real player only shows a turning wheel (looked three times in four hours).",
+  "until": "2026-12-28"
+ },
+ "chichijima-futami-bay-from-the-hill": {
+  "last": "2026-12-24",
+  "seen": "2026-12-24",
+  "why": "YouTube still calls it live, but its picture stands still and the real player only shows a turning wheel (looked three times in four hours).",
+  "until": "2026-12-28"
+ },
+ "city-of-des-moines-skyline-camera": {
+  "last": "2026-12-24",
+  "seen": "2026-12-24",
+  "why": "The stream has ended (player: this live stream recording is not available) and the channel shows no new one of this camera today.",
+  "until": "2026-12-28"
+ },
+ "pszczyna-market-square": {
+  "last": "2026-12-24",
+  "seen": "2026-12-24",
+  "why": "The stream has ended (player: this live stream recording is not available) and the channel shows no new one of this camera today.",
+  "until": "2026-12-28"
+ },
+ "porto-da-cruz-madeira-the-bay-and-the-cliffs": {
+  "last": "2026-12-24",
+  "seen": "2026-12-24",
+  "why": "The stream has ended (player: this live stream recording is not available) and the channel shows no new one of this camera today.",
+  "until": "2026-12-28"
+ },
+ "liverpool-ships-on-the-mersey-by-langton-dock": {
+  "last": "2026-12-24",
+  "seen": "2026-12-24",
+  "why": "The stream has ended (player: this live stream recording is not available) and the channel shows no new one of this camera today.",
+  "until": "2026-12-28"
+ },
+ "nikko-lake-chuzenji-from-kojoen": {
+  "last": "2026-12-24",
+  "seen": "2026-12-24",
+  "why": "The stream has ended (player: this live stream recording is not available) and the channel shows no new one of this camera today.",
+  "until": "2026-12-28"
+ },
+ "nikko-chuzenji-onsen-street": {
+  "last": "2026-12-24",
+  "seen": "2026-12-24",
+  "why": "The stream has ended (player: this live stream recording is not available) and the channel shows no new one of this camera today.",
+  "until": "2026-12-28"
+ },
+ "egrianbar-a-green-valley-near-the-black-sea": {
+  "last": "2026-12-24",
+  "seen": "2026-12-24",
+  "why": "The stream has ended (player: this live stream recording is not available) and the channel shows no new one of this camera today.",
+  "until": "2026-12-28"
+ },
+ "sugarloaf-maine-the-slopes-from-bullwinkles": {
+  "last": "2026-12-24",
+  "seen": "2026-12-24",
+  "why": "The player shows the card \"Live stream offline\" (looked three times in four hours).",
+  "until": "2026-12-28"
+ },
+ "ciudad-juarez-the-queue-for-the-cordova-americas-bridge": {
+  "last": "2026-12-24",
+  "seen": "2026-12-24",
+  "why": "The player shows the card \"Live stream offline\" (looked three times in four hours).",
+  "until": "2026-12-28"
+ },
+ "sodankyla-lapland-the-river-in-a-180-degree-view": {
+  "last": "2026-12-24",
+  "seen": "2026-12-24",
+  "why": "YouTube still lists it as live, but the player says: this live event is no longer available (looked three times in four hours).",
+  "until": "2026-12-28"
+ },
+ "manchester-people-on-a-city-centre-street": {
+  "own": "https://www.youtube.com/channel/UCYDixE4-I_sFX3T2he11ZcA/streams",
+  "turn": 1,
+  "seen": "2026-12-24",
+  "why": "The owner starts a new stream with a new address about every twelve hours and has the next one waiting, so YouTube has no fixed address for it (the channel address shows nothing). Our page links to the channel."
+ },
+ "verkalix-aurora-cam": {
+  "last": "2026-12-23",
+  "seen": "2026-12-24",
+  "why": "The stream has ended and the channel shows nothing live today.",
+  "until": "2026-12-28"
+ },
+ "abu-dhabi-osprey-nest": {
+  "last": "2026-12-23",
+  "seen": "2026-12-24",
+  "why": "The stream has ended (three short ones this morning) and the channel shows nothing live at the moment.",
+  "until": "2026-12-28"
+ },
+ "arraial-do-cabo-the-beach": {
+  "last": "2026-12-23",
+  "seen": "2026-12-24",
+  "why": "The public stream has ended; the channel now shows its camera to paying members only.",
+  "until": "2026-12-28"
+ },
+ "christmas-market-hradec-kr-lov": {
+  "last": "2026-12-23",
+  "seen": "2026-12-24",
+  "why": "The stream of the Christmas market has ended; the channel shows only its other cameras."
+ },
+ "cuchara-colorado-a-small-ski-hill-in-the-woods": {
+  "last": "2026-12-23",
+  "seen": "2026-12-24",
+  "why": "The stream has ended and the channel shows nothing live today.",
+  "until": "2026-12-28"
  }
 }

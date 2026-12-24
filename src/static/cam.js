@@ -169,6 +169,14 @@ if(snd)(function(){var f=$('ytframe'),st,at=Date.now(),p=null;if(!f)return;
  setInterval(function(){if(document.hidden){at=Date.now();return;}if(st!==3||Date.now()-at<25000)return;
   if(!p){var n=$('next');p=document.createElement('p');p.className='note';p.id='nopic';p.setAttribute('role','status');p.innerHTML='No picture yet? This stream may have stopped for now.'+(n?' <a href="'+n.getAttribute('href')+'">Show me the next cam</a>':'');$('player').insertAdjacentElement('afterend',p);}p.hidden=false;},3000);})();
 
+// The stream has stopped for good, says the player (ytnow.js), and there is no new one to change to: say so, and where to look.
+document.addEventListener('camgone',function(e){var f=e.target,ch=f.getAttribute&&f.getAttribute('data-ch'),a=document.querySelector('.cam-actions'),t=document.querySelector('.livetag'),n=$('next'),p;
+ if(f.id!=='ytframe'||!a||$('stopped'))return;
+ p=document.createElement('p');p.className='resting';p.id='stopped';p.setAttribute('role','status');
+ p.innerHTML=(e.detail==='old'?'<b>This stream has stopped.</b> What you see is an old recording. Sometimes the owner has already started a new stream: ':'<b>YouTube does not play this stream here.</b> It may have stopped, or it may be blocked where you are: ')+'<a href="'+(ch?'https://www.youtube.com/channel/'+ch+'/streams':'https://www.youtube.com/watch?v='+(/\/embed\/([\w-]+)/.exec(f.src)||[])[1])+'" target="_blank" rel="noopener">look on YouTube</a>. '+($('others')?'<a href="#others">See more cams like this</a>':n?'<a href="'+n.getAttribute('href')+'">Show me the next cam</a>':'');
+ a.insertAdjacentElement('afterend',p);if(t){t.setAttribute('data-was',t.className+'|'+t.innerHTML);t.className='livetag rest';t.textContent=e.detail==='old'?'STOPPED':'NOT PLAYING';}});
+document.addEventListener('camback',function(){var p=$('stopped'),t=document.querySelector('.livetag'),w;if(p)p.parentNode.removeChild(p);if(t&&(w=t.getAttribute('data-was'))){t.className=w.split('|')[0];t.innerHTML=w.slice(w.indexOf('|')+1);}});
+
 // A remote has no space bar, so on a television Down goes to "Surprise me" first. A very wide window counts as one until a mouse moves in it. Everywhere else Down scrolls.
 var TV=/TV\b|Web0S|Tizen|BRAVIA|\bAFT/i.test(navigator.userAgent),wide=matchMedia('(min-width: 1700px), (min-width: 900px) and (min-height: 480px) and (max-height: 620px) and (min-resolution: 1.9dppx)').matches,mouse=false;
 document.addEventListener('mousemove',function(){mouse=true;});

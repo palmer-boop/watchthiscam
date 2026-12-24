@@ -237,6 +237,7 @@
       break;
     }
   });
+  wall.addEventListener('camgone', function (e) { var t = e.target.parentNode && e.target.parentNode.parentNode; if (t) swapEl(t); });   // ytnow.js: this one only plays an old recording
   // A stream whose owner's computer has stopped is often still called live by YouTube and only shows a turning wheel. After half a minute it gives its place to the next cam:
   // one at a time, at most twice an hour in the same place, and only while most of the others play. A browser that will not start players by itself is not sent round in circles.
   var hid = 0, moved = [];

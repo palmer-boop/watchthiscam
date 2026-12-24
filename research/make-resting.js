@@ -4,20 +4,22 @@
 const fs = require('fs'), path = require('path'), R = __dirname, DAY = 864e5;
 const S = JSON.parse(fs.readFileSync(path.join(R, 'net/find21/sweep2.json'))), at = fs.statSync(path.join(R, 'net/find21/sweep2.json')).mtimeMs;
 const cams = JSON.parse(fs.readFileSync(path.join(R, 'all-cams.json'))), out = {}, iso = t => new Date(t).toISOString().slice(0, 10);
+let CH = {}; try { CH = JSON.parse(fs.readFileSync(path.join(R, 'channel-live.json'))); } catch (e) {}   // cams played through their channel: their video id changes all the time, so an old look at it says nothing
 for (const c of cams) {
-  const r = S[c.id]; if (!r || (r.v && r.v !== c.videoId)) continue;   // moved to a new stream since: not resting
+  const r = S[c.id]; if (!r || (r.v && r.v !== c.videoId) || CH[c.id]) continue;   // moved to a new stream since: not resting
   if (r.k === 'img' && r.s === 'stale' && r.h > 168) out[c.id] = { last: iso(at - r.h * 36e5) };
   else if (r.k === 'img' && (r.s === 'gone' || r.s === 'stale' && r.h == null || r.c === 404)) out[c.id] = {};
   else if (r.k === 'yt' && ['ended', 'gone', 'noembed'].includes(r.s)) out[c.id] = r.s === 'noembed' && r.ps === 'OK' ? { yt: true } : {};   // yt = still live, only on YouTube
 }
 // The calm look at the YouTube pages (slowyt.mjs) is newer than the sweep above, so it wins, both ways.
 let Y = {}; try { Y = JSON.parse(fs.readFileSync(path.join(R, 'net/fresh/yt-slow.json'))); } catch (e) {}
-for (const c of cams) { const y = c.videoId && Y[c.videoId]; if (!y || y.at < at) continue; if (y.s === 'live') delete out[c.id]; else if (y.s === 'noembed') out[c.id] = { yt: true }; else if (y.s === 'ended' || y.s === 'gone') out[c.id] = {}; }
+for (const c of cams) { const y = c.videoId && Y[c.videoId]; if (!y || y.at < at || CH[c.id]) continue; if (y.s === 'live') delete out[c.id]; else if (y.s === 'noembed') out[c.id] = { yt: true }; else if (y.s === 'ended' || y.s === 'gone') out[c.id] = {}; }
 // Put to rest by hand, because somebody looked: a frozen picture, a "temporarily unavailable" card. { id: { last: date of the last real picture, if known, seen: date we looked, why } }
 const H = JSON.parse(fs.readFileSync(path.join(R, 'resting-hand.json'))), ids = new Set(cams.map(c => c.id));
-// own = the owner's page: its terms do not let other sites show the picture, so our page only links there.
+// own = the owner's page: its terms do not let other sites show the picture, so our page only links there. With turn: no ban, but a new stream under a new address every few hours, several at once.
+// yt = its owner has switched off showing it on other websites: our page says so and links to YouTube.
 // until = the day it may come back by itself (polar night); note = the reason in plain words, shown on its page.
-for (const [id, h] of Object.entries(H)) if (ids.has(id) && (!out[id] || h.own || h.note) && !(h.until && h.until <= iso(Date.now()))) out[id] = h.own ? { own: h.own } : h.note ? { note: h.note } : h.last ? { last: h.last } : {};
+for (const [id, h] of Object.entries(H)) if (ids.has(id) && (!out[id] || h.own || h.note || h.yt) && !(h.until && h.until <= iso(Date.now()))) out[id] = h.own ? { own: h.own, ...(h.turn ? { turn: 1 } : {}) } : h.yt ? { yt: true } : h.note ? { note: h.note } : h.last ? { last: h.last } : {};
 // Pictures that are only a card, "Temporarily unavailable" and the like: research/cards.json has the pattern of each card, net/twins/look.py takes the pattern of every cam.
 const CARDS = JSON.parse(fs.readFileSync(path.join(R, 'cards.json'))); let L = {}; try { L = JSON.parse(fs.readFileSync(path.join(R, 'net/twins/looks.json'))); } catch (e) {}
 const off = (p, q) => { let n = BigInt('0x' + p) ^ BigInt('0x' + q), k = 0; while (n) { k += Number(n & 1n); n >>= 1n; } return k; };

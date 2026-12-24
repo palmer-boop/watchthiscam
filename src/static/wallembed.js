@@ -155,6 +155,7 @@
     if (d.event === 'onError') swapEl(f.parentNode.parentNode);
     else if (d.info && typeof d.info.playerState === 'number') { f._st = d.info.playerState; if (f._st === 1) f._played = true; }
   });
+  wall.addEventListener('camgone', function (e) { var t = e.target.parentNode && e.target.parentNode.parentNode; if (t) swapEl(t); });   // ytnow.js: this one only plays an old recording
   // Photo cams: a fresh picture as often as the camera makes one (never more than every 15 seconds), shown once it has loaded.
   setInterval(function () {
     if (!live || document.hidden) return;
