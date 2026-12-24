@@ -5,7 +5,7 @@ module.exports = {
   'city:tokyo': {
     lede: 'Tokyo is one of the easiest cities in the world to watch live. Shibuya Crossing, Shinjuku’s back alleys, Tokyo Tower and the bay all have cameras pointed at them around the clock.',
     picks: [
-      { id: 'shibuya-scramble-crossing-camera', why: 'the famous scramble. Every couple of minutes the lights stop all traffic and the crowd crosses in every direction at once.' },
+      { id: 'shibuya-scramble-crossing-tokyo-japan', why: 'the famous scramble. Every couple of minutes the lights stop all traffic and the crowd crosses in every direction at once.' },
       { id: 'shinjuku-east-exit-3d-cat-screen-tokyo', why: 'outside Shinjuku Station’s East Exit, under the giant 3D cat billboard. Busy at every hour.' },
       { id: 'tokyo-shinjuku-jr-omoideyokocho-2024', why: 'Omoide Yokocho in Shinjuku, the narrow lane of tiny bars and yakitori stalls beside the JR tracks. Best after dark.' },
       { id: 'tokyo-tower-live-camera', why: 'Tokyo’s red-and-white tower. Worth a look at night when it is lit up.' },

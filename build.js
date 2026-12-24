@@ -2375,10 +2375,12 @@ const ARTICLES = [
     lede: 'The new year does not arrive all at once. It starts in the Pacific and takes about a day to work its way round to Hawaii. The cameras below are in the order midnight reaches them, and each one shows when that is in your own time, so you can follow it from city to city. We cannot promise every camera points at the fireworks. These are the closest we have to each party.',
     picks: [
       { id: 'webcamsydney-1-of-harbour', tz: 'Australia/Sydney', why: 'Sydney Harbour, home of one of the most watched fireworks shows on earth, fired from the Harbour Bridge.' },
-      { id: 'shibuya-scramble-crossing-camera', why: 'Shibuya crossing in Tokyo. Japan mostly sees the year in quietly, with temple bells rather than fireworks.' },
+      { id: 'shibuya-scramble-crossing-tokyo-japan', tz: 'Asia/Tokyo', why: 'Shibuya crossing in Tokyo. Japan mostly sees the year in quietly, with temple bells rather than fireworks.' },
       { id: 'seoul-gyeongbokgung-palace-and-the-mountains', why: 'Central Seoul and Gyeongbokgung Palace, a short walk from the Bosingak bell, which is rung at midnight.' },
-      { id: 'overlooking-taipei-from-xiangshan-taipei', why: 'Taipei from Xiangshan, the hill people climb to watch the fireworks on the Taipei 101 tower.' },
+      { id: 'hongludi-new-taipei-the-skyline-with-taipei-101', tz: 'Asia/Taipei', why: 'Taipei 101 in the middle of the skyline, seen from the temple hill of Hongludi. At midnight the fireworks go up from the tower itself.' },
       { id: 'camera-downtown-singapore', why: 'Downtown Singapore, where the countdown is held around Marina Bay.' },
+      { id: 'hong-kong-the-skyline-from-the-peak', tz: 'Asia/Hong_Kong', why: 'Hong Kong from the Peak. The tourist board says this year’s fireworks over Victoria Harbour will be its biggest New Year show yet: 15 minutes, along 1.3 kilometres of water.' },
+      { id: 'istanbul-the-maidens-tower-on-the-bosphorus', tz: 'Europe/Istanbul', why: 'The Maiden’s Tower on the Bosphorus in Istanbul, with Asia on one side and Europe on the other.' },
       { id: 'port-of-helsinki-west-harbour-south', why: 'Helsinki, from the harbour.' },
       { id: 'venice-san-marco-basin-in-streaming', why: 'St Mark’s Basin in Venice, where the fireworks go up over the water.' },
       { id: 'dn-skrapan-stockholm', why: 'Stockholm, from a tower above the city.' },
@@ -2387,15 +2389,16 @@ const ARTICLES = [
       { id: 'niagara-falls-3', why: 'Niagara Falls, lit up at night.' },
       { id: 'nyc-brooklyn-bridge-lower-manhattan-new-', why: 'Lower Manhattan and the Brooklyn Bridge. The ball drops in Times Square, a few miles uptown.' },
       { id: 'miami-skyline', why: 'The Miami skyline.' },
-      { id: 'duval-street-key-west', tz: 'America/New_York', why: 'Duval Street in Key West, which sees the year in by lowering things from rooftops: a conch shell, a pirate wench and a drag queen in a giant red shoe.' },
+      { id: 'sloppy-joe-s-bar-key-west', tz: 'America/New_York', why: 'Sloppy Joe’s Bar on Duval Street in Key West, where a giant conch shell comes down at midnight instead of a ball.' },
       { id: 'nashville-lower-broadway', why: 'Lower Broadway in Nashville, where the honky-tonks are.' },
+      { id: 'denver-skyline-camera', tz: 'America/Denver', why: 'The Denver skyline. The fireworks at midnight go up from two rooftops downtown.' },
       { id: 'fremont-street-camera-2-brand-new-view-o', why: 'Fremont Street in downtown Las Vegas, which throws a street party every New Year’s Eve.' },
       { id: 'san-francisco-oakland-bay-bridge-camera', why: 'The Bay Bridge in San Francisco. The city’s fireworks are fired from barges off the waterfront nearby.' },
       { id: 'waikiki-from-a-lanai', tz: 'Pacific/Honolulu', why: 'Waikiki in Honolulu, one of the last big cities to reach midnight.' },
       { vid: 'nu6NE55_X7A', tz: 'Asia/Tokyo', why: "Tokyo Tower, from the tower's own camera." },
       { vid: 'a6k2evUSFOU', tz: 'Europe/Berlin', why: "Berlin, looking along Straße des 17. Juni, the avenue that runs to the Brandenburg Gate." },
-      { vid: 'WuBmLBuvKYA', tz: 'Atlantic/Reykjavik', why: "Reykjavík from the Perlan hill. Icelanders set off their own fireworks all over the city." },
-      { vid: 'A9Ztonz1Lgs', tz: 'America/Sao_Paulo', why: "Copacabana beach, where Rio de Janeiro gathers to see in the new year." },
+      { id: 'reykjav-k-aurora-cam', tz: 'Atlantic/Reykjavik', why: "Reykjavík, looking up for the northern lights. Icelanders set off their own fireworks all over the city." },
+      { vid: 'Bz9Hkrk1NcY', tz: 'America/Sao_Paulo', why: "Copacabana beach, where Rio de Janeiro gathers to see in the new year." },
       { vid: 'XQ9MBlM0kCU', tz: 'America/Sao_Paulo', why: "The beachfront avenue in Balneário Camboriú, in southern Brazil." },
       { vid: 'VXo0VqVcbK4', tz: 'America/New_York', why: "Times Square in New York, where the ball drops at midnight." },
       { vid: '0r5sNl5MTj8', tz: 'America/Toronto', why: "Toronto and the CN Tower." },
@@ -2406,7 +2409,7 @@ const ARTICLES = [
       { id: 'auckland-viaduct-harbour-and-the-harbour', tz: 'Pacific/Auckland', why: 'Viaduct Harbour in Auckland, one of the first big cities to see the new year. Its midnight fireworks go up from the Sky Tower.' },
       { vid: '6FLSjlQhiKo', tz: 'Australia/Sydney', why: 'The Sydney Harbour Bridge from McMahons Point, with the Opera House showing under the arch.' },
       { id: 'melbourne-from-platinum-apartments', tz: 'Australia/Melbourne', why: 'Melbourne from high up in the city centre. Its midnight fireworks are fired from rooftops across the city.' },
-      { id: 'bangkok-the-chao-phraya-river', tz: 'Asia/Bangkok', why: 'The Chao Phraya river in Bangkok, where the city holds its big riverside countdown.' },
+      { id: 'el-gaucho', tz: 'Asia/Bangkok', why: 'Soi 11 in Bangkok, a side street off Sukhumvit Road, with its tuk-tuks, taxis and food carts.' },
       { id: 'sacr-c-ur-de-montmartre', tz: 'Europe/Paris', why: 'The Sacré-Cœur on the hill of Montmartre. Paris holds its countdown on the Champs-Élysées, with fireworks at the Arc de Triomphe.' },
       { vid: 'P-NlDyi02LM', tz: 'Europe/London', why: 'London Bridge and the Thames, with the towers of the City behind. The fireworks are upriver from here, at the London Eye.' },
       { vid: 'q-_5Nu01tl8', tz: 'America/Santiago', why: 'Valparaíso bay in Chile, from the hill of Cerro Barón. The New Year fireworks here are fired from barges along the bay, one of the biggest displays in South America.' },
@@ -2423,7 +2426,7 @@ const ARTICLES = [
       { vid: '3EL69Tkg4zo', why: "The Church of the Immaculate Conception in Oranmore, on Galway Bay just east of Galway city." },
       { vid: 'f45J_sIkZpE', why: "The Church of the Assumption in Sooey, Co. Sligo." },
       { vid: 'emd7vwtlSjo', why: "St Brigid's in Suncroft, a village beside the Curragh in Co. Kildare." },
-      { vid: '9WSbe2sdmhQ', why: "The Church of the Blessed Trinity in Moone, the Kildare village known for its high cross." },
+      { vid: 'XKjyKvDDgPM', why: "The Church of the Blessed Trinity in Moone, the Kildare village known for its high cross." },
       { vid: 'f9b1w-plToQ', why: "St Clare's in Graiguecullen, across the River Barrow from Carlow town." },
       { vid: 'OqD7UZmdVD8', why: "St Mary's in Bennekerry, just outside Carlow town." },
       { vid: 'a4Y2RvlwqIU', why: "Sacred Heart Church in Borris, Co. Carlow." },
@@ -2507,7 +2510,7 @@ const ARTICLES = [
     desc: 'A hand-picked tour of the most watchable live cameras on the planet: an erupting volcano, the world’s busiest crossing, the northern lights and more. All free.',
     lede: 'Thousands of cameras stream the world live, around the clock. These are the ones worth dropping everything for: a mix of the jaw-dropping, the beautiful and the quietly hypnotic. Every one is free and live right now.',
     picks: [
-      { id: 'shibuya-scramble-crossing-camera', why: 'The busiest pedestrian crossing on earth. Hundreds surge across at every light change, neon reflecting off the wet tarmac. It never stops being mesmerising.' },
+      { id: 'shibuya-scramble-crossing-tokyo-japan', why: 'The busiest pedestrian crossing on earth. Hundreds surge across at every light change, neon reflecting off the wet tarmac. It never stops being mesmerising.' },
       { id: 'mount-etna-volcano-sicily-italy', why: 'Europe’s most active volcano, live from Sicily. On a quiet day you’ll catch it steaming; on a louder one, glowing.' },
       { id: 'camera-mt-fuji', why: 'Japan’s snow-capped cone above the rooftops. Worth catching at dawn, when the peak turns pink before the city wakes.' },
       { id: 'maho-beach-st-martin', why: 'Jets on the Caribbean’s shortest approach come in just metres over the sunbathers’ heads. You’ll flinch every single time.' },
@@ -3171,11 +3174,11 @@ const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-
   if (NY_ON) {
     // Named by the hour (UTC) midnight arrives there. The first cam is the one that opens at midnight.
     const AT = { 11: ['New Zealand', 'auckland-viaduct-harbour-and-the-harbour'], 13: ['Sydney and Melbourne', 'sydney-harbour-bridge-and-opera-house-fr'], 15: ['Tokyo and Busan', 'tokyo-tower-live-camera'],
-      16: ['Taipei and Singapore', 'overlooking-taipei-from-xiangshan-taipei'], 17: ['Bangkok', 'bangkok-the-chao-phraya-river'], 22: ['Cape Town and Helsinki', 'signal-hill-and-cape-town-city-centre'],
-      23: ['Paris, Berlin and Venice', 'berlin-stra-e-des-17-juni-and-the-skylin'], 0: ['London, Dublin and Madeira', 'funchal-city-from-s-o-roque-madeira-isla'], 3: ['Rio and Valparaíso', 'copacabana-beach-rio-de-janeiro-posto-6'],
-      5: ['New York and Toronto', 'times-square-new-york-1560-broadway-view'], 6: ['Nashville', 'nashville-lower-broadway'], 7: ['Vancouver', 'vancouver-harbour-and-canada-place'], 8: ['Las Vegas and San Francisco', 'fremont-street-camera-2-brand-new-view-o'], 10: ['Hawaii', 'waikiki-from-a-lanai'] };
+      16: ['Taipei, Hong Kong and Singapore', 'hongludi-new-taipei-the-skyline-with-taipei-101'], 17: ['Bangkok', 'el-gaucho'], 21: ['Istanbul', 'istanbul-the-maidens-tower-on-the-bosphorus'], 22: ['Cape Town and Helsinki', 'signal-hill-and-cape-town-city-centre'],
+      23: ['Paris, Berlin and Venice', 'berlin-stra-e-des-17-juni-and-the-skylin'], 0: ['London, Dublin and Madeira', 'funchal-city-from-s-o-roque-madeira-isla'], 3: ['Rio and Valparaíso', 'copacabana-beach-panorama-rio-de-janeiro'],
+      5: ['New York and Toronto', 'times-square-new-york-1560-broadway-view'], 6: ['Nashville', 'nashville-lower-broadway'], 7: ['Denver and Vancouver', 'denver-skyline-camera'], 8: ['Las Vegas and San Francisco', 'fremont-street-camera-2-brand-new-view-o'], 10: ['Hawaii', 'waikiki-from-a-lanai'] };
     const groups = [];
-    for (const [t, id] of NY_SET) { const g = groups[groups.length - 1]; if (g && g[0] === t) g[2].push(id); else groups.push([t, (AT[new Date(t).getUTCHours()] || [])[0], [id]]); }
+    for (const [t, id] of NY_SET) { if (RESTING[id]) continue; const g = groups[groups.length - 1]; if (g && g[0] === t) g[2].push(id); else groups.push([t, (AT[new Date(t).getUTCHours()] || [])[0], [id]]); }
     for (const g of groups) {
       if (!g[1]) throw new Error('New Year wall: no place name for midnight at ' + new Date(g[0]).toISOString());
       const star = AT[new Date(g[0]).getUTCHours()][1], i = g[2].indexOf(star); if (i > 0) { g[2].splice(i, 1); g[2].unshift(star); }
