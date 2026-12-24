@@ -1,5 +1,294 @@
 [
  {
+  "slug": "great-lakes-christmas-snow-december-2026",
+  "status": "live",
+  "published": "2026-12-24",
+  "updated": "2026-12-24",
+  "until": "2026-12-26",
+  "short": "Christmas snow on the Great Lakes",
+  "title": "Christmas snow on the Great Lakes, live: Buffalo, Michigan and Duluth, cam by cam",
+  "metaTitle": "Christmas snow live cams: Buffalo, Michigan, Duluth | Watch This Cam",
+  "desc": "Watch the Christmas snow on the Great Lakes live: webcams in Buffalo, at the Peace Bridge, in Duluth, Petoskey and Grand Rapids and at the Mackinac Bridge, with the official warnings updated live.",
+  "lede": "Heavy lake effect snow is forecast for Buffalo from the evening of Christmas Eve until Saturday morning, and snow with whiteouts for northern and western Michigan into Christmas morning. The US National Weather Service has warnings out from Lake Superior to Lake Erie. These are the live cameras in and around those areas, with the warnings in force right now and the temperature, snow and wind at each camera.",
+  "asOf": "Thursday 24 December 2026, early morning, Eastern time",
+  "facts": [
+   {
+    "t": "Buffalo and the counties of Erie, Genesee and Wyoming: 8 to 14 inches (20 to 35 cm) of lake effect snow where it snows longest, and 15 to 20 inches (38 to 50 cm) in a few spots. Gusts up to 50 mph (80 km/h). The most is expected from central Buffalo to Pembroke. Lake Effect Snow Warning from 7 pm on Christmas Eve to 7 am on Saturday 26 December.",
+    "src": "NWS Buffalo"
+   },
+   {
+    "t": "The Straits of Mackinac, Petoskey, Cheboygan and Sault Ste. Marie: 3 to 6 inches (8 to 15 cm), more in places, with gusts up to 45 mph (72 km/h) and periods of whiteout. Winter Storm Warning from 7 am on Christmas Eve to 10 am on Christmas Day.",
+    "src": "NWS Gaylord"
+   },
+   {
+    "t": "West Michigan, from Mason County down to Van Buren County and inland to Grand Rapids: 3 to 5 inches (8 to 13 cm), gusts up to 45 mph (72 km/h) and frequent whiteouts. Winter Storm Warning until 10 am on Christmas Day.",
+    "src": "NWS Grand Rapids"
+   },
+   {
+    "t": "Lake Superior: blizzard conditions in Bayfield County, Wisconsin, until noon Central time on Christmas Eve, with 3 to 5 more inches (8 to 13 cm) and gusts up to 40 mph (64 km/h). On the Minnesota shore a Winter Storm Warning runs until 6 pm on Christmas Eve.",
+    "src": "NWS Duluth"
+   },
+   {
+    "t": "Houghton County in the Keweenaw: Winter Storm Warning until 7 am on Christmas Day.",
+    "src": "NWS Marquette"
+   }
+  ],
+  "alerts": {
+   "areas": [
+    "NY",
+    "MI",
+    "MN",
+    "WI"
+   ],
+   "match": "Winter Storm|Blizzard|Lake Effect Snow|Winter Weather Advisory"
+  },
+  "sections": [
+   {
+    "h": "Buffalo and the Niagara River",
+    "p": "The snow comes in off Lake Erie in a narrow band, so one street can be white and the next one clear. The Peace Bridge cams show both ends of the bridge to Canada.",
+    "ids": [
+     "buffalo-toronto-public-media-roof",
+     "peace-bridge-canada-bound",
+     "peace-bridge-the-american-border-lanes-in-buffalo",
+     "peace-bridge-the-canadian-border-booths",
+     "peace-bridge-the-motorway-from-ontario",
+     "peace-bridge-lorries-at-the-canadian-customs",
+     "buffalo-naval-park",
+     "niagara-falls-3"
+    ]
+   },
+   {
+    "h": "Mackinac, Petoskey and Charlevoix",
+    "p": "The top of Michigan, where Lake Michigan and Lake Huron meet. The snow stake at Boyne Mountain shows how much has come down.",
+    "ids": [
+     "freighter-ships-under-the-mackinac-bridg",
+     "mackinac-bridge-the-whole-bridge-from-mackinaw-city",
+     "little-traverse-bay",
+     "harbor-springs-michigan-main-street-from-the-steeple",
+     "harbor-springs-michigan-the-white-church",
+     "the-highlands-michigan-ski-runs-from-the-day-lodge",
+     "boyne-mountain-michigan-the-snow-stake",
+     "boyne-mountain-michigan-the-resort-from-the-hilltop",
+     "ferrycam",
+     "charlevoix-michigan-round-lake",
+     "beaver-island-michigan",
+     "soo-locks-sault-ste-marie-michigan-usa"
+    ]
+   },
+   {
+    "h": "West Michigan",
+    "p": "Beaches on Lake Michigan and the towns behind them, from South Haven and Holland to Grand Rapids and White Cloud.",
+    "ids": [
+     "downtown-grand-rapids-michigan",
+     "south-beach-south-haven",
+     "north-beach-park-michigan-sunsets-on-lake-michigan",
+     "kollen-park-holland-michigan",
+     "white-cloud-michigan-the-town-from-the-water-tower",
+     "observatory-towercam",
+     "caberfae-peaks-east-peak-triple",
+     "caberfae-peaks-ski-runs-and-lifts-on-the-north-peak"
+    ]
+   },
+   {
+    "h": "Duluth and the North Shore of Lake Superior",
+    "p": "Duluth stands at the western tip of the lake. Two Harbors, Silver Bay and Grand Marais are up the shore in Minnesota.",
+    "ids": [
+     "duluth-the-lighthouse-cam",
+     "duluth-canal",
+     "duluth-the-aerial-lift-bridge-up-close",
+     "duluth-harbour-panorama-from-the-hillside",
+     "duluth-lake-superior-beach-at-the-solglimt-b-b",
+     "two-harbors-the-boat-launch-on-lake-superior",
+     "silver-bay-minnesota-marina-on-lake-superior",
+     "split-rock-lighthouse",
+     "grand-marais-minnesota-harbor",
+     "giants-ridge-minnesota-chairlift-on-sarajevo-hill"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "National Weather Service Buffalo",
+    "https://www.weather.gov/buf/"
+   ],
+   [
+    "National Weather Service Gaylord (northern Michigan)",
+    "https://www.weather.gov/apx/"
+   ],
+   [
+    "National Weather Service Grand Rapids (west Michigan)",
+    "https://www.weather.gov/grr/"
+   ],
+   [
+    "National Weather Service Duluth",
+    "https://www.weather.gov/dlh/"
+   ],
+   [
+    "New York roads: 511NY",
+    "https://511ny.org/"
+   ],
+   [
+    "Minnesota roads: 511MN",
+    "https://511mn.org/"
+   ]
+  ],
+  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check the roads before you drive: forecasters warn that whiteouts will make travel treacherous and potentially life-threatening. Cameras can drop offline in a storm.",
+  "coords": {
+   "buffalo-toronto-public-media-roof": [
+    42.886,
+    -78.878
+   ],
+   "peace-bridge-canada-bound": [
+    42.907,
+    -78.909
+   ],
+   "peace-bridge-the-american-border-lanes-in-buffalo": [
+    42.907,
+    -78.903
+   ],
+   "peace-bridge-the-canadian-border-booths": [
+    42.907,
+    -78.909
+   ],
+   "peace-bridge-the-motorway-from-ontario": [
+    42.907,
+    -78.909
+   ],
+   "peace-bridge-lorries-at-the-canadian-customs": [
+    42.907,
+    -78.909
+   ],
+   "buffalo-naval-park": [
+    42.877,
+    -78.879
+   ],
+   "niagara-falls-3": [
+    43.107,
+    -79.094
+   ],
+   "freighter-ships-under-the-mackinac-bridg": [
+    45.787,
+    -84.728
+   ],
+   "mackinac-bridge-the-whole-bridge-from-mackinaw-city": [
+    45.784,
+    -84.728
+   ],
+   "little-traverse-bay": [
+    45.369,
+    -85.016
+   ],
+   "harbor-springs-michigan-main-street-from-the-steeple": [
+    45.429,
+    -84.991
+   ],
+   "harbor-springs-michigan-the-white-church": [
+    45.429,
+    -84.991
+   ],
+   "the-highlands-michigan-ski-runs-from-the-day-lodge": [
+    45.479,
+    -84.925
+   ],
+   "boyne-mountain-michigan-the-snow-stake": [
+    45.159,
+    -84.939
+   ],
+   "boyne-mountain-michigan-the-resort-from-the-hilltop": [
+    45.159,
+    -84.939
+   ],
+   "ferrycam": [
+    45.334,
+    -85.266
+   ],
+   "charlevoix-michigan-round-lake": [
+    45.317,
+    -85.254
+   ],
+   "beaver-island-michigan": [
+    45.747,
+    -85.521
+   ],
+   "soo-locks-sault-ste-marie-michigan-usa": [
+    46.501,
+    -84.371
+   ],
+   "downtown-grand-rapids-michigan": [
+    42.963,
+    -85.668
+   ],
+   "south-beach-south-haven": [
+    42.399,
+    -86.284
+   ],
+   "north-beach-park-michigan-sunsets-on-lake-michigan": [
+    43.081,
+    -86.218
+   ],
+   "kollen-park-holland-michigan": [
+    42.786,
+    -86.125
+   ],
+   "white-cloud-michigan-the-town-from-the-water-tower": [
+    43.55,
+    -85.772
+   ],
+   "observatory-towercam": [
+    43.512,
+    -85.794
+   ],
+   "caberfae-peaks-east-peak-triple": [
+    44.242,
+    -85.717
+   ],
+   "caberfae-peaks-ski-runs-and-lifts-on-the-north-peak": [
+    44.242,
+    -85.717
+   ],
+   "duluth-the-lighthouse-cam": [
+    46.813,
+    -92.088
+   ],
+   "duluth-canal": [
+    46.799,
+    -92.094
+   ],
+   "duluth-the-aerial-lift-bridge-up-close": [
+    46.769,
+    -92.12
+   ],
+   "duluth-harbour-panorama-from-the-hillside": [
+    46.805,
+    -92.094
+   ],
+   "duluth-lake-superior-beach-at-the-solglimt-b-b": [
+    46.801,
+    -92.112
+   ],
+   "two-harbors-the-boat-launch-on-lake-superior": [
+    47.026,
+    -91.673
+   ],
+   "silver-bay-minnesota-marina-on-lake-superior": [
+    47.294,
+    -91.257
+   ],
+   "split-rock-lighthouse": [
+    47.2,
+    -91.367
+   ],
+   "grand-marais-minnesota-harbor": [
+    47.751,
+    -90.335
+   ],
+   "giants-ridge-minnesota-chairlift-on-sarajevo-hill": [
+    47.571,
+    -92.314
+   ]
+  }
+ },
+ {
   "slug": "california-big-surf-high-tides-december-2026",
   "status": "live",
   "published": "2026-12-20",
@@ -193,7 +482,7 @@
  },
  {
   "slug": "california-sierra-snow-storm-december-2026",
-  "status": "live",
+  "status": "ended",
   "published": "2026-12-20",
   "updated": "2026-12-20",
   "until": "2026-12-22",
