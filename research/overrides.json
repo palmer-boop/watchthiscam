@@ -19557,14 +19557,6 @@
   "area": "Ciudad Acuña, Coahuila",
   "hand": 1
  },
- "TLsk1NJtG20": {
-  "note": "Ciudad Acuña: the road to the shopping centres",
-  "name": "Ciudad Acuña: the road to the shopping centres",
-  "country": "MX",
-  "category": "traffic",
-  "area": "Ciudad Acuña, Coahuila",
-  "hand": 1
- },
  "kXve34XzLc8": {
   "note": "Del Rio, Texas: Veterans Boulevard",
   "name": "Del Rio, Texas: Veterans Boulevard",
@@ -22481,6 +22473,14 @@
   "state": "New York",
   "category": "wildlife",
   "area": "Montgomery",
+  "hand": 1
+ },
+ "IomO5qcldAU": {
+  "note": "Ciudad Acuña: the road to the shopping centres",
+  "name": "Ciudad Acuña: the road to the shopping centres",
+  "country": "MX",
+  "category": "traffic",
+  "area": "Ciudad Acuña, Coahuila",
   "hand": 1
  }
 }

@@ -39854,10 +39854,10 @@
   "area": "Ciudad Acuña, Coahuila",
   "category": "traffic",
   "type": "youtube",
-  "videoId": "TLsk1NJtG20",
+  "videoId": "IomO5qcldAU",
   "channel": "Live Cam Del Rio-Acuña",
   "watching": "",
-  "source": "https://www.youtube.com/watch?v=TLsk1NJtG20"
+  "source": "https://www.youtube.com/watch?v=IomO5qcldAU"
  },
  {
   "id": "del-rio-texas-veterans-boulevard",
@@ -42630,18 +42630,6 @@
   "source": "https://www.youtube.com/watch?v=N2wG2vub7mg"
  },
  {
-  "id": "williton-old-trains-stop-at-the-platform",
-  "name": "Williton: old trains stop at the platform",
-  "country": "GB",
-  "area": "Williton, Somerset",
-  "category": "transport",
-  "type": "youtube",
-  "videoId": "77rYzQYyQYQ",
-  "channel": "RailcamLive - WSR ",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=77rYzQYyQYQ"
- },
- {
   "id": "truckee-california-trains-by-the-railway-museum",
   "name": "Truckee, California: trains by the railway museum",
   "country": "US",
@@ -42777,54 +42765,6 @@
   "channel": "Webcam Liguria",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=xq777oMERi4"
- },
- {
-  "id": "ribblehead-viaduct-the-great-stone-arches-on-the-moor",
-  "name": "Ribblehead Viaduct: the great stone arches on the moor",
-  "country": "GB",
-  "area": "Ribblehead, North Yorkshire",
-  "category": "transport",
-  "type": "youtube",
-  "videoId": "k8DV46qMblY",
-  "channel": "Railcam Live2",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=k8DV46qMblY"
- },
- {
-  "id": "corfe-castle-station-the-swanage-railways-platform",
-  "name": "Corfe Castle station: the Swanage Railway's platform",
-  "country": "GB",
-  "area": "Corfe Castle, Dorset",
-  "category": "transport",
-  "type": "youtube",
-  "videoId": "CSlnuT5m3dI",
-  "channel": "Railcam Live-Steam1",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=CSlnuT5m3dI"
- },
- {
-  "id": "bury-bolton-street-the-east-lancashire-railway",
-  "name": "Bury Bolton Street: the East Lancashire Railway",
-  "country": "GB",
-  "area": "Bury, Greater Manchester",
-  "category": "transport",
-  "type": "youtube",
-  "videoId": "pjXVMhL9DZM",
-  "channel": "Railcam - ELR",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=pjXVMhL9DZM"
- },
- {
-  "id": "ramsbottom-the-crossing-gates-and-the-signal-box",
-  "name": "Ramsbottom: the crossing gates and the signal box",
-  "country": "GB",
-  "area": "Ramsbottom, Greater Manchester",
-  "category": "transport",
-  "type": "youtube",
-  "videoId": "jLyy1TdfnYQ",
-  "channel": "Railcam - ELR- 2",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=jLyy1TdfnYQ"
  },
  {
   "id": "birdland-cotswolds-the-king-penguins-by-their-pool",
@@ -43649,19 +43589,6 @@
   "channel": "SEOBirdLife",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=QEG6gpOAkQg"
- },
- {
-  "id": "iroquois-refuge-new-york-the-bald-eagles-nest",
-  "name": "Iroquois refuge, New York: the bald eagles' nest",
-  "country": "US",
-  "state": "New York",
-  "area": "Basom",
-  "category": "wildlife",
-  "type": "youtube",
-  "videoId": "nhffONcy8Eg",
-  "channel": "PixCams",
-  "watching": "",
-  "source": "https://www.youtube.com/watch?v=nhffONcy8Eg"
  },
  {
   "id": "zandvoort-the-whole-beach-from-the-strandhotel",

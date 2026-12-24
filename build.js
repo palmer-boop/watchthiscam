@@ -2644,7 +2644,7 @@ const ARTICLES = [
   {
     slug: 'live-train-cams', title: 'Live train cams: railcams worth leaving on',
     metaTitle: 'Live train cams: railcams from the USA, UK and beyond | Watch This Cam',
-    desc: 'Live railcams from busy junctions and heritage lines: La Grange, Rochelle, Strasburg, Banbury, the West Somerset Railway, Amsterdam and Tokyo.',
+    desc: 'Live railcams from busy junctions and heritage lines: La Grange, Rochelle, Strasburg, Dawlish, the Isle of Wight, Amsterdam and Tokyo.',
     lede: 'A railcam is slow television at its best. Nothing happens, then a mile of freight rolls through. These are trained on busy junctions, big yards and a few lines that still run steam.',
     picks: [
       { id: 'trains-in-the-street-at-la-grange-kentuc', why: 'La Grange, Kentucky, where freight trains run straight down the middle of Main Street.' },
@@ -2653,8 +2653,8 @@ const ARTICLES = [
       { id: 'kearney-nebraska-usa', why: 'Kearney, Nebraska, on Union Pacific’s main line across the Great Plains.' },
       { id: 'bnsf-railway-yard-in-belen-new-mexico-us', why: 'The BNSF yard at Belen, New Mexico, on the main line across the Southwest.' },
       { id: 'cheyenne-wyoming-usa', why: 'Cheyenne, Wyoming, a Union Pacific railway town.' },
-      { id: 'railcam-banbury-station-camera-showcase', why: 'Banbury station in Oxfordshire, England.' },
-      { id: 'wsr-blue-anchor-station-camera-1-west-so', why: 'Blue Anchor station on the West Somerset Railway in England, a heritage line that still runs steam.' },
+      { id: 'dawlish-trains-along-the-sea-wall', why: 'Dawlish in Devon, England, where the main line runs along the sea wall, a few steps from the waves.' },
+      { id: 'havenstreet-isle-of-wight-steam-railway-station', why: 'Havenstreet station on the Isle of Wight Steam Railway in England, where old steam trains arrive and depart.' },
       { id: 'station-amsterdam-centraal-de-vijf-brugg', why: 'The bridges on the approach to Amsterdam Centraal, filmed by ProRail, which runs the Dutch rail network.' },
       { id: 'hamamatsu-cho-railway-tracks-tokyo', why: 'Railway tracks at Hamamatsuchō in central Tokyo.' },
       { id: 'fukui-trains-at-the-station-between-the-towers', why: 'Fukui Station in Japan, where local trains and the bullet train pull in between tall towers.' },
