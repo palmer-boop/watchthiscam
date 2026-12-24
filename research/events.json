@@ -47,12 +47,12 @@
     "end": "2026-12-25T12:00:00Z"
    },
    {
-    "t": "Duluth: up to 2 more inches (5 cm), blowing snow and gusts up to 40 mph (64 km/h). Winter Storm Warning until noon Central time on Christmas Eve.",
+    "t": "Duluth and Superior: up to 2 more inches (5 cm) of snow and gusts up to 40 mph (64 km/h). Winter Weather Advisory until 6 pm Central time on Christmas Eve.",
     "src": "NWS Duluth",
-    "end": "2026-12-24T18:00:00Z"
+    "end": "2026-12-25T00:00:00Z"
    },
    {
-    "t": "The North Shore, from Two Harbors to Grand Marais: 1 to 4 more inches (3 to 10 cm) and gusts up to 50 mph (80 km/h), with whiteouts possible along Highway 61. Winter Storm Warning until 6 pm Central time on Christmas Eve.",
+    "t": "The North Shore, from Two Harbors to Grand Marais: up to 2 more inches (5 cm) and gusts up to 45 mph (72 km/h), with whiteouts possible along Highway 61. Winter Storm Warning until 6 pm Central time on Christmas Eve.",
     "src": "NWS Duluth",
     "end": "2026-12-25T00:00:00Z"
    }
@@ -390,7 +390,7 @@
     -88.56
    ]
   },
-  "factsNote": "Figures as issued by the US National Weather Service and Environment Canada on the morning of Thursday 24 December 2026, Eastern time. Forecasts change, so for the American side the live box below is the one to trust."
+  "factsNote": "Figures as issued by the US National Weather Service and Environment Canada by the early afternoon of Thursday 24 December 2026, Eastern time. Forecasts change, so for the American side the live box below is the one to trust."
  },
  {
   "slug": "northeast-christmas-eve-storm-december-2026",
