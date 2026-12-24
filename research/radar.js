@@ -1,13 +1,22 @@
 // What is happening in the world right now that our cams can see?
 // Reads free official feeds and counts our cams near each event, so we know when a news page is worth writing.
-//   node radar.js            (needs a fresh build: reads ../dist/meta.js for cam positions)
+//   node radar.js            (asks build.js for the cams with their places, a second or two; also writes them to research/radar-cams.json for picking cams)
 // Sources: USGS earthquakes, NOAA NHC storms, NASA EONET (storms, wildfires, volcanoes worldwide),
 //          US National Weather Service alerts, USGS volcano alert levels (HANS).
 const fs = require('fs'), path = require('path');
-const UA = 'watchthiscam.com radar (site owner contact via watchthiscam.com/about)';
+const UA = 'news-event-reader/1.0';
 const get = async (u, json = true) => { try { const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: json ? 'application/geo+json, application/json' : '*/*' }, signal: AbortSignal.timeout(40000) }); if (!r.ok) return null; return json ? await r.json() : await r.text(); } catch (e) { return null; } };
 const km = (a, b, c, d) => { const R = 6371, t = Math.PI / 180, x = (c - a) * t, y = (d - b) * t, h = Math.sin(x / 2) ** 2 + Math.cos(a * t) * Math.cos(c * t) * Math.sin(y / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
-const meta = (() => { const s = fs.readFileSync(path.join(__dirname, '..', 'dist', 'meta.js'), 'utf8'); return JSON.parse(s.slice(s.indexOf('['), s.indexOf(';window.TZS'))); })();
+// Every cam that works, with its place: i id, n name, co country, st US state, cat kind, la/ln, x (1 = its own spot, 2 = its town, 0 = only the country is known), snap (1 = a still picture).
+const LIST = path.join(__dirname, 'radar-cams.json');
+const meta = (() => {
+  const tmp = path.join(require('os').tmpdir(), 'radar-places.json');
+  require('child_process').execFileSync(process.execPath, ['build.js'], { cwd: path.join(__dirname, '..'), env: { ...process.env, WTC_DUMP: tmp }, stdio: 'ignore' });
+  const still = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, 'all-cams.json'))).filter(c => !c.videoId && !c.embedUrl && !c.direct).map(c => c.id)), rest = JSON.parse(fs.readFileSync(path.join(__dirname, 'resting.json')));
+  const l = JSON.parse(fs.readFileSync(tmp, 'utf8')).filter(c => !rest[c.id]).map(c => ({ i: c.id, n: c.name, co: c.label || c.country, st: c.state || undefined, cat: c.cat, la: c.lat, ln: c.lon, x: c.loc === 'exact' ? 1 : c.loc === 'city' ? 2 : 0, snap: still.has(c.id) ? 1 : undefined }));
+  fs.writeFileSync(LIST, '[\n' + l.map(c => JSON.stringify(c)).join(',\n') + '\n]\n');
+  return l;
+})();
 const located = meta.filter(m => m.x);            // 1 = the camera's own position, 2 = its city
 const all = JSON.parse(fs.readFileSync(path.join(__dirname, 'all-cams.json')));
 const near = (la, ln, r) => located.map(m => ({ m, d: km(la, ln, m.la, m.ln) })).filter(x => x.d <= r).sort((a, b) => a.d - b.d);
@@ -38,6 +47,7 @@ const out = [];
   const volc = (Array.isArray(hans) ? hans : []).map(v => `${v.volcano_name}: ${v.alert_level} / ${v.color_code}${v.sent_utc ? ' (' + String(v.sent_utc).slice(0, 10) + ')' : ''}`);
 
   out.sort((a, b) => b.n - a.n);
+  console.log('All ' + meta.length + ' working cams with their places, for picking: research/radar-cams.json (dist/meta.js is no longer made)\n');
   console.log('=== EVENTS WITH CAMS NEARBY (located cams: ' + located.length + ') ===');
   for (const e of out.filter(e => e.n > 0).slice(0, 25)) console.log(`[${e.kind}] ${e.title} | ${e.when} | ${e.n} cams within ${e.r} km (${e.live} video) | ${e.top.join('; ')}`);
   console.log('\n=== EVENTS WITH NO CAMS NEARBY: ' + out.filter(e => !e.n).length + ' ===');
