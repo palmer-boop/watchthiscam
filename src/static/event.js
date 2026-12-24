@@ -7,6 +7,8 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 function when(iso){try{return new Date(iso).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'});}catch(e){return '';}}
 // A page built while the event was live stops saying "Happening now" once its end date has gone by.
 var st8=$('evstate');if(st8&&st8.dataset.until&&new Date().toISOString().slice(0,10)>st8.dataset.until)st8.textContent='This event has passed · ';
+// A forecast line whose time is over says so (research/events.json: "end" of a fact, UTC). The office may have made the warning longer, so it points to the live box.
+function overdue(){document.querySelectorAll('.factlist li[data-end]').forEach(function(l){if(l.className||Date.now()<Date.parse(l.getAttribute('data-end')))return;l.className='over';var b=document.createElement('b');b.textContent='That time has passed.'+($('alerts')&&/NWS/.test(l.textContent)?' The box below shows what is in force now.':'');l.appendChild(b);});}overdue();setInterval(overdue,60000);
 
 // ---- Warnings in force ----
 var box=$('alerts');

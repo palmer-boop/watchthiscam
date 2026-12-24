@@ -247,6 +247,8 @@ figure.byday figcaption { flex: 1 1 240px; font-size: 18px; line-height: 1.5; co
 
 /* The lists on the Right now pages, and the small lines in guides, news and the surf page */
 .note, .dateline, .factlist .src, .card .meta .cond, .kpdays span, .pick .pwhere { font-size: 16px; line-height: 1.5; }
+.factlist li.over { color: var(--muted); }
+.factlist li.over b { display: block; margin-top: 4px; color: var(--ink, #16202e); }
 .kpdays span { text-transform: none; letter-spacing: 0; }
 .kpdays i { font-style: normal; }
 .pick .pwhen { font-size: 18px; line-height: 1.45; font-weight: 600; }

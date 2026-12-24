@@ -13,39 +13,39 @@
   "facts": [
    {
     "t": "Buffalo and the counties of Erie, Genesee and Wyoming: 8 to 14 inches (20 to 36 cm) of lake effect snow where it snows longest, and 15 to 20 inches (38 to 51 cm) in a few spots. Gusts up to 50 mph (80 km/h). The most is expected from central Buffalo to Pembroke. Lake Effect Snow Warning from 7 pm on Christmas Eve to 7 am on Saturday 26 December.",
-    "src": "NWS Buffalo"
+    "src": "NWS Buffalo", "end": "2026-12-26T12:00:00Z"
    },
    {
     "t": "Fort Erie and the Canadian side of the Niagara River: snow squalls are likely, with 20 to 40 cm (8 to 16 inches) in places and gusts up to 80 km/h (50 mph). At its heaviest the snow could come down at more than 5 cm (2 inches) an hour. Snow squall watch from the night of Christmas Eve to the evening of Christmas Day.",
-    "src": "Environment Canada"
+    "src": "Environment Canada", "end": "2026-12-26T03:00:00Z"
    },
    {
     "t": "Oswego, Watertown and the Tug Hill, at the eastern end of Lake Ontario: 6 to 12 inches (15 to 30 cm) on the Tug Hill and 3 to 6 inches (8 to 15 cm) from Watertown to Fort Drum. Lake Effect Snow Warning from 10 pm on Christmas Eve to 7 am on Saturday 26 December.",
-    "src": "NWS Buffalo"
+    "src": "NWS Buffalo", "end": "2026-12-26T12:00:00Z"
    },
    {
     "t": "Northern Michigan, from Manistee, Cadillac and Traverse City up to Petoskey, Mackinac and Sault Ste. Marie: 3 to 6 inches (8 to 15 cm), more in places, with gusts up to 45 mph (72 km/h) and periods of whiteout. Winter Storm Warning until 10 am on Christmas Day.",
-    "src": "NWS Gaylord"
+    "src": "NWS Gaylord", "end": "2026-12-25T15:00:00Z"
    },
    {
     "t": "Charlevoix, Boyne Mountain and Beaver Island: 1 to 4 inches (3 to 10 cm), more in places, with gusts up to 45 mph (72 km/h) and short whiteouts. Winter Weather Advisory until 10 am on Christmas Day.",
-    "src": "NWS Gaylord"
+    "src": "NWS Gaylord", "end": "2026-12-25T15:00:00Z"
    },
    {
     "t": "West Michigan, from Mason County down to Van Buren County and inland to Grand Rapids: 3 to 5 inches (8 to 13 cm), gusts up to 45 mph (72 km/h) and frequent whiteouts. Winter Storm Warning until 10 am on Christmas Day.",
-    "src": "NWS Grand Rapids"
+    "src": "NWS Grand Rapids", "end": "2026-12-25T15:00:00Z"
    },
    {
     "t": "Houghton, on the Keweenaw Peninsula: 4 to 7 more inches (10 to 18 cm) around the Portage Canal, and 7 to 12 inches (18 to 30 cm) south and west of Painesdale. Winter Storm Warning until 7 am on Christmas Day.",
-    "src": "NWS Marquette"
+    "src": "NWS Marquette", "end": "2026-12-25T12:00:00Z"
    },
    {
     "t": "Duluth: up to 2 more inches (5 cm), blowing snow and gusts up to 45 mph (72 km/h). Winter Storm Warning until noon Central time on Christmas Eve.",
-    "src": "NWS Duluth"
+    "src": "NWS Duluth", "end": "2026-12-24T18:00:00Z"
    },
    {
     "t": "The North Shore, from Two Harbors to Grand Marais: Blizzard Warning until 9 am Central time on Christmas Eve, then a Winter Storm Warning until 6 pm. Up to 4 more inches (10 cm), or 1 to 3 inches (3 to 8 cm) right beside the lake, and gusts up to 50 mph (80 km/h).",
-    "src": "NWS Duluth"
+    "src": "NWS Duluth", "end": "2026-12-25T00:00:00Z"
    }
   ],
   "alerts": {
@@ -388,7 +388,7 @@
   "published": "2026-12-24",
   "updated": "2026-12-24",
   "until": "2026-12-25",
-  "short": "Northeast coast: Christmas Eve storm",
+  "short": "Christmas Eve storm on the Northeast coast",
   "title": "Christmas Eve storm, live: the Northeast coast cam by cam",
   "metaTitle": "Christmas Eve storm live cams: New York to Maine, December 2026 | Watch This Cam",
   "desc": "Watch the Christmas Eve storm live on the US Northeast coast: webcams at New York Harbor, the Hamptons, Montauk, Cape Cod, Martha’s Vineyard, Plum Island and Maine, with the official warnings updated live.",

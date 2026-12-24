@@ -3066,7 +3066,7 @@ ${ev.map !== false ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/
 <h1>${esc(ev.title)}</h1><p class="lede">${esc(ev.lede)}</p></div>
 ${secs.length > 2 ? `<nav class="hubchips" aria-label="Jump to the cams of an area"><span class="chipword">Go to the cams</span>${secs.map((s, i) => chip('#area' + (i + 1), s.nav || s.h.split(':')[0], s.cams.length)).join('')}</nav>` : ''}
 ${ev.facts && ev.facts.length ? `<h2 class="subhead">${esc(ev.factsHead || 'What the forecasters say')}</h2>
-<ul class="factlist">${ev.facts.map(f => `<li>${esc(f.t)} <span class="src">Source: ${esc(f.src)}.</span></li>`).join('')}</ul>
+<ul class="factlist">${ev.facts.map(f => `<li${f.end ? ` data-end="${esc(f.end)}"` : ''}>${esc(f.t)} <span class="src">Source: ${esc(f.src)}.</span></li>`).join('')}</ul>
 ${ev.factsNote ? `<p class="note">${esc(ev.factsNote)}</p>` : ev.asOf ? `<p class="note">Figures as issued by the US National Weather Service on ${esc(ev.asOf)}. Forecasts change, so the live box below is the one to trust.</p>` : ''}` : ''}
 ${ev.volcano ? `<h2 class="subhead">Alert level right now</h2>
 <div id="volcano"><p class="note">Asking the US Geological Survey…</p></div>` : ''}
