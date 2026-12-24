@@ -3,5 +3,37 @@
   "say": "This video was captured by an automatic tracking camera streaming live to the Flightradar24 YouTube channel.",
   "link": "Flightradar24 YouTube channel",
   "seen": "2026-12-24"
+ },
+ "alma-observatory-and-the-night-sky-chile": {
+  "say": "Credit: NAOJ & Asahi Shimbun",
+  "link": "NAOJ & Asahi Shimbun",
+  "seen": "2026-12-24"
+ },
+ "meteor-shower-from-kiso-observatory-u-to": {
+  "say": "Credit: U-Tokyo & Asahi Shimbun",
+  "link": "U-Tokyo & Asahi Shimbun",
+  "seen": "2026-12-24"
+ },
+ "maunakea-east-view-meteor-shower-from-su": {
+  "say": "Credit: NAOJ & Asahi Shimbun",
+  "link": "NAOJ & Asahi Shimbun",
+  "seen": "2026-12-24"
+ },
+ "Go Martha's Vineyard": {
+  "say": "Live from gomarthasvineyard.com.",
+  "link": "gomarthasvineyard.com",
+  "url": "https://gomarthasvineyard.com",
+  "seen": "2026-12-24"
+ },
+ "東京都伊豆・小笠原諸島港湾ライブカメラ": {
+  "say": "東京都港湾局提供 (provided by the Bureau of Port and Harbor, Tokyo Metropolitan Government).",
+  "link": "東京都港湾局提供",
+  "seen": "2026-12-24"
+ },
+ "Camview NZ": {
+  "say": "Camera: camview.nz",
+  "link": "camview.nz",
+  "url": "https://camview.nz",
+  "seen": "2026-12-24"
  }
 }

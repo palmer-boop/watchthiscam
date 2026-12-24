@@ -207,7 +207,7 @@ const notCam = /documentary|4k tv|8k ultra|mesmerizing|relaxation|not[ií]cias|v
 // Indoor cams the owner streams themselves (their own house, a parish church, a bar, a studio) ARE welcome (site owner's decision, 2 Dec 2026).
 // Never, whatever the place: unsecured or hacked feeds (Insecam, Shodan, search dorks).
 const notOk = /(primary|elementary|middle|high|secondary|grammar|pre)[ -]?school|school (gate|yard)|cổng trường|kindergarten|nursery|daycare|playground|classroom|bazén|swimming pool|piscina|piscine|schwimmbad|waterpark|water park|\bpool cam|landfill|convenience center|transfer station|recycling|\bjail\b|prison/i;
-const plantNursery = new Set(['Ser61JnI_Ds']);   // seen: a nursery for trees, the cam looks at the motorway
+const plantNursery = new Set(['Ser61JnI_Ds', 'f-iNvCTTZo0']);   // seen: a nursery for trees, the cam looks at the motorway; a railway station where people change trains
 const noChannel = /^use-ip|cctv|security camera/i;
 // A hand-checked pick (hand: 1, watched in the player) skips the notCam name guess only, e.g. a fixed city cam on a TV station channel whose name ends in ニュース.
 const blockedChannel = /earthcam/i;  // EarthCam reports embeddable but blocks playback via referrer
