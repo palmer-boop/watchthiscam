@@ -27,6 +27,9 @@ http.createServer((req, res) => {
   const [rawPath, query] = req.url.split('?');
   let p;
   try { p = decodeURIComponent(rawPath); } catch { p = rawPath; }
+  // The newest picture of a camera without a fixed address. On the live site functions/pic/[id].js does this; here every page asks this server.
+  const pic = /^\/pic\/([a-z]+-\w+)$/.exec(p), none = () => { res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('No picture right now'); };
+  if (pic) return void import('./fn-lib/pic.js').then(m => m.newest(pic[1])).then(x => { if (!x) return none(); res.writeHead(302, { Location: x.u, 'Cache-Control': 'no-cache' }); res.end(); }).catch(none);
   for (const c of candidates(p, query)) {
     const file = path.join(root, c);
     if (!file.startsWith(root)) break;
@@ -34,6 +37,7 @@ http.createServer((req, res) => {
       if (!path.extname(p) && !p.endsWith('/') && c.endsWith('/index.html')) { res.writeHead(301, { Location: p + '/' }); return res.end(); }
       const ext = path.extname(file).toLowerCase(), head = { 'Content-Type': types[ext] || 'application/octet-stream', 'Cache-Control': 'no-cache' };
       // Packed for the way, as on the live site, so that speed tests tell the truth.
+      if (/^\.(html|js|json)$/.test(ext)) { const b = fs.readFileSync(file); if (b.includes('https://www.watchthiscam.com/pic/')) { res.writeHead(200, head); return res.end(Buffer.from(b.toString('latin1').replaceAll('https://www.watchthiscam.com/pic/', '/pic/'), 'latin1')); } }
       if (/^\.(html|js|css|json|svg|xml|txt)$/.test(ext) && /gzip/.test(req.headers['accept-encoding'] || '')) { res.writeHead(200, { ...head, 'Content-Encoding': 'gzip' }); return fs.createReadStream(file).pipe(zlib.createGzip()).pipe(res); }
       res.writeHead(200, head);
       return fs.createReadStream(file).pipe(res);

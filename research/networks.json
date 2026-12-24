@@ -69,8 +69,12 @@
  },
  "imo": {
   "name": "Icelandic Meteorological Office",
-  "host": "en.vedur.is",
-  "skip": "the newest picture has no fixed address"
+  "home": "https://en.vedur.is/",
+  "credit": "Image: Icelandic Meteorological Office (Veðurstofa Íslands), fetched from its website when you open this page",
+  "licence": "Free to use with credit.",
+  "licenceUrl": "https://en.vedur.is/about-imo/the-web/conditions",
+  "host": "www.watchthiscam.com",
+  "match": "/pic/imo-"
  },
  "madrid": {
   "name": "Ayuntamiento de Madrid",
@@ -460,5 +464,44 @@
    "www.qsr.mlit.go.jp"
   ],
   "ownTerms": true
+ },
+ "jma": {
+  "name": "Japan Meteorological Agency",
+  "home": "https://www.jma.go.jp/jma/indexe.html",
+  "credit": "Source: Japan Meteorological Agency website (出典：気象庁ホームページ)",
+  "licence": "Shared under Japan's Public Data License 1.0, which allows reuse with credit.",
+  "licenceUrl": "https://www.jma.go.jp/jma/kishou/info/coment.html",
+  "host": "www.watchthiscam.com",
+  "match": "/pic/jma-",
+  "ownTerms": true
+ },
+ "moe": {
+  "name": "Biodiversity Center of Japan",
+  "home": "https://www.sizenken.biodic.go.jp/",
+  "credit": "Source: Biodiversity Center of Japan, Ministry of the Environment (出典：環境省生物多様性センター)",
+  "licence": "Shared under Japan's Public Data License 1.0, which allows reuse with credit.",
+  "licenceUrl": "https://www.biodic.go.jp/copyright/terms_of_service.html",
+  "host": "www.watchthiscam.com",
+  "match": "/pic/moe-",
+  "ownTerms": true
+ },
+ "moenv-tw": {
+  "name": "Ministry of Environment, Taiwan",
+  "home": "https://airtw.moenv.gov.tw/",
+  "credit": "Ministry of Environment, Taiwan, 2026, Air quality monitoring real-time image data (空氣品質監測即時影像資料)",
+  "licence": "The open data is made available to the public under the Open Government Data License, version 1.0.",
+  "licenceUrl": "https://data.gov.tw/license",
+  "host": "www.watchthiscam.com",
+  "match": "/pic/tw-"
+ },
+ "imo-dated": {
+  "name": "Icelandic Meteorological Office, dated pictures",
+  "host": "en.vedur.is",
+  "skip": "shown through /pic/imo-… (src22/pic-cams)"
+ },
+ "moenv-tw-dated": {
+  "name": "Ministry of Environment, Taiwan, dated pictures",
+  "host": "airtw.moenv.gov.tw",
+  "skip": "shown through /pic/tw-… (src22/pic-cams)"
  }
 }

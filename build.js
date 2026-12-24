@@ -116,6 +116,7 @@ const ownDay = c => c.type === 'image' && !c.strip && !pano(c) && (OWNTHUMB[c.id
 const hasDay = c => c.type === 'image' && !RESTING[c.id] && !!(ownDay(c) || !c.thumbUrl && (c.imageUrl || '').includes(WINDYNOW));
 const dayPic = c => ownDay(c) ? `/thumbs/${c.id}.jpg` : c.imageUrl.replace(WINDYNOW, WINDYNOW.replace('current', 'daylight'));
 const dayAt = c => hasDay(c) && c.mla != null && (c.loc === 'exact' || c.loc === 'city') ? ` data-day="${c.mla.toFixed(1)},${c.mln.toFixed(1)}"${ownDay(c) ? ` data-src="${dayPic(c)}"` : ''}` : '';
+const viaPic = c => (c.imageUrl || '').startsWith('https://www.watchthiscam.com/pic/');   // the newest picture has no fixed address: functions/pic/[id].js finds it
 const sharePic = c => ownDay(c) || (OWNTHUMB[c.id] || {}).own ? `https://www.watchthiscam.com/thumbs/${c.id}.jpg` : hasDay(c) ? dayPic(c) : bigThumb(c);
 const bigThumb = c => isFW(c) ? DEFAULT_OG : isYT(c) ? `https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg` : c.type === 'image' ? c.imageUrl : thumb(c);
 // Windy webcams expose an embeddable player (timelapse + near-live) keyed by the webcam id in the source URL.
@@ -129,7 +130,8 @@ const LICENCE_LINES = [
   [/tripcheck\.com\/.*USCG|Coast Guard/i, 'Camera courtesy of the United States Coast Guard, shown via ODOT TripCheck.', 'https://www.tripcheck.com/'],
   [/tripcheck\.com/, 'Camera courtesy of ODOT (Oregon Department of Transportation), via TripCheck.', 'https://www.tripcheck.com/Pages/Frequently-Asked-Questions'],
 ];
-const licenceLine = c => { const N = netOf(c); if (N) return `<p class="licence">${esc(c.credit || N.credit)}. ${esc(N.licence)} <a href="${esc(N.licenceUrl)}" target="_blank" rel="noopener">More</a></p>`; if (c.type !== 'image') return ''; const key = (c.imageUrl || '') + ' ' + (c.channel || ''); const m = LICENCE_LINES.find(([re]) => re.test(key)); return m ? `<p class="licence">${esc(m[1])} <a href="${esc(m[2])}" target="_blank" rel="noopener">Licence and terms</a></p>` : ''; };
+const smaller = c => (OWNTHUMB[c.id] || {}).own || (OWNTHUMB[c.id] || {}).day ? ' The small preview picture is a reduced copy made by Watch This Cam.' : '';   // what we changed has to be said
+const licenceLine = c => { const N = netOf(c); if (N) return `<p class="licence">${esc(c.credit || N.credit)}. ${esc(N.licence)}${smaller(c)} <a href="${esc(N.licenceUrl)}" target="_blank" rel="noopener">More</a></p>`; if (c.type !== 'image') return ''; const key = (c.imageUrl || '') + ' ' + (c.channel || ''); const m = LICENCE_LINES.find(([re]) => re.test(key)); return m ? `<p class="licence">${esc(m[1])}${smaller(c)} <a href="${esc(m[2])}" target="_blank" rel="noopener">Licence and terms</a></p>` : ''; };
 // Tide-times cross-link to tides.watch: match a coastal cam to the nearest tide spot (contextual, not sitewide).
 const TIDES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'tides-spots.json'))); } catch (e) { return []; } })();
 const kmBetween = (a, b, c, d) => { const R = 6371, t = x => x * Math.PI / 180, dla = t(c - a), dlo = t(d - b); const h = Math.sin(dla / 2) ** 2 + Math.cos(t(a)) * Math.cos(t(c)) * Math.sin(dlo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
@@ -412,7 +414,7 @@ const CITIES = [
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityDefs = CITIES.map(([name, ccs, terms, lat, lon, tz, st, region]) => ({ name, cc: ccs.split('|')[0], ccs: ccs.split('|'), lat, lon, tz, st, region: region || 0, slug: slugify(plainName(name)), re: new RegExp('(?<![\\p{L}\\p{N}_])(' + terms.map(reEsc).join('|') + ')(?![\\p{L}\\p{N}_])', 'iu') }));
 // Names that contain a city word but are somewhere else (unless the camera's own position says it is right there after all) (Porto Moniz is Madeira, Piazza Venezia is Rome).
-const CITY_NOT = { rome: /monte livata/i, istanbul: /istanbul airport/i, miami: /little miami/i, kumamoto: /aso\b|hitoyoshi|yushima|amakusa/i, 'mount-fuji': /hakone|kujukuri/i, taipei: /new taipei|jiufen|tamsui|wulai/i, 'new-taipei': /taoyuan/i, munich: /f[uü]rstenfeld/i, 'morskie-oko': /przedni staw/i, honolulu: /wahiawa/i, vancouver: /vancouver island/i, madrid: /sierra de madrid/i, nashville: /nashville to chattanooga/i, 'grand-canyon': /snowbowl/i, split: /unije/i, chattanooga: /nashville to chattanooga/i, tokyo: /kiso observatory|izu islands|ogasawara|miura beach|futtsu/i, kyoto: /fukuchiyama|hiyoshi/i, fukuoka: /kitakyushu|ukiha/i, nagasaki: /unzen|shimabara|matsuura/i, hiroshima: /megahira/i, sakurajima: /amami/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia|venezia giulia/i, yellowstone: /old faithful inn|miles city/i, dolomites: /sompdogna|sella nevea|friuli|monte cavallo/i, 'santos-and-guaruja': /santos.dumont/i, 'valparaiso-and-vina-del-mar': /san antonio/i, 'long-beach': /new york|washington|mississippi|island|carolina|\bN\.?Y\b|\bWA\b/i, vigo: /cangas de/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning|lyndonville/i };
+const CITY_NOT = { rome: /monte livata/i, istanbul: /istanbul airport/i, miami: /little miami/i, kumamoto: /aso\b|hitoyoshi|yushima|amakusa/i, 'mount-fuji': /hakone|kujukuri|hachijo/i, taipei: /new taipei|jiufen|tamsui|wulai/i, 'new-taipei': /taoyuan/i, munich: /f[uü]rstenfeld/i, 'morskie-oko': /przedni staw/i, honolulu: /wahiawa/i, vancouver: /vancouver island/i, madrid: /sierra de madrid/i, nashville: /nashville to chattanooga/i, 'grand-canyon': /snowbowl/i, split: /unije/i, chattanooga: /nashville to chattanooga/i, tokyo: /kiso observatory|izu islands|ogasawara|miura beach|futtsu/i, kyoto: /fukuchiyama|hiyoshi/i, fukuoka: /kitakyushu|ukiha/i, nagasaki: /unzen|shimabara|matsuura/i, hiroshima: /megahira/i, sakurajima: /amami|kirishima|shinmoedake|iojima|kuchinoerabu|nakanoshima|suwanosejima|yakushima|izumi/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia|venezia giulia/i, yellowstone: /old faithful inn|miles city/i, dolomites: /sompdogna|sella nevea|friuli|monte cavallo/i, 'santos-and-guaruja': /santos.dumont/i, 'valparaiso-and-vina-del-mar': /san antonio/i, 'long-beach': /new york|washington|mississippi|island|carolina|\bN\.?Y\b|\bWA\b/i, vigo: /cangas de/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning|lyndonville/i };
 // "Ithaca, New York: the hawks" means the state, not the city, unless the place named is a part of the city.
 const nyState = x => { const m = /^([^:]+), New York\b(?! City)/.exec(x) || /^([^:]+), N\.?Y\.?\b/.exec(x); return !!m && !/times square|brooklyn|manhattan|queens|bronx|staten|harlem|central park|coney|broadway|sixth avenue|fifth avenue|long island city|rockaway|nyc|new york/i.test(m[1]); };
 // A cam belongs to a town when its title, its name here or its area says so (and, in the USA, its state agrees).
@@ -489,7 +491,7 @@ const THEMES = [
   ['railways', 'Railways', '🚂', /\brail|monorail|prorail|\btrains?\b|train station|centraal station|bahnhof|\btram\b|\bsubway\b|\bmetro station/i],
   ['lakes-and-rivers', 'Lakes & rivers', '🏞️', /\blake\b|\blago\b|\bam see\b|\b(?!tennessee\b)[a-zäöü]{4,}see\b|\briver\b|\bloch\b|fjord(en|s)?\b|reservoir/i],
   ['zoos-and-aquariums', 'Zoos & aquariums', '🐼', /\bzoo\b|aquarium|sanctuary|wildlife park/i],
-  ['birds', 'Bird cams', '🦅', /\beagles?\b(?! beach)|\bospreys?\b|\bowls?\b|\bfalcons?\b|\bbirds?\b|\bnest\b|feeder|\bstorks?\b|puffin|hummingbird|\bherons?\b|kestrel|\bcondor|albatross/i],
+  ['birds', 'Bird cams', '🦅', /\beagles?\b(?! beach)|\bospreys?\b|\bowls?\b|\bfalcons?\b|\bbirds?\b|waterbird|\bswans\b|\bgeese\b|sandhill cranes|\bcranes in the\b|\bnest\b|feeder|\bstorks?\b|puffin|hummingbird|\bherons?\b|kestrel|\bcondor|albatross/i],
   ['underwater', 'Underwater', '🐠', /underwater|\breef\b|aquarium|shark|manatee|octopus|kelp|jellyfish|open sea|deep ocean/i],
   ['northern-lights', 'Northern lights', '🌌', /aurora|northern lights|polarlicht|nordlys/i],
   ['border-crossings', 'Border crossings', '🛂', /border (?:bridge|crossing)|\bpeace bridge\b|international bridge/i],
@@ -530,7 +532,7 @@ for (const c of cams) c.themes = THEMES.filter(t => (THEME_TAG[t.slug] && (c.tag
 const THEME_NOT = {
   'osprey-cams': /Osprey Meadows/, 'eagle-cams': /eagle-owl|eagle owl|Eagle.s Eye/i,
   'airports': /Ferris wheel/, 'birds': /Osprey Meadows|bee nest|Crow.s Nest|Heron Point|Eagle.s Eye/i, 'bridges': /Ponte di Legno|Ponte de Sor|Brückenau|Twin Bridges|Spences Bridge|near Fishing Bridge|Southwark Bridge Road|beach and pier|: Bridge Street/i,
-  'castles': /Corfe Castle [Ss]tation|Castle Peak|Castle Beach|^Lenk:|^Krk:/, 'cat-cams': /Cat Tien|Cat Eye|cat screen/i, 'churches': /nest box|falcon nest/i, 'dog-cams': /Dog Canyon|prairie dog/i, 'farm-cams': /Goat.s Eye|Sheep Rock|Cow Canyon|^Kicking Horse/,
+  'castles': /Corfe Castle [Ss]tation|Castle Peak|Castle Beach|^Lenk:|^Krk:/, 'cat-cams': /Cat Tien|Cat Eye|cat screen|leopard cat/i, 'churches': /nest box|falcon nest/i, 'dog-cams': /Dog Canyon|prairie dog/i, 'farm-cams': /Goat.s Eye|Sheep Rock|Cow Canyon|^Kicking Horse/,
   'glaciers': /Glacier (NP|National Park|Bay|Basin)|West Glacier/, 'indoors': /the road outside/, 'lakes-and-rivers': /Snake River Brewing|^Sunday River|Lake Tahoe Airport|Johnson Meadow|^Grand Lake, Colorado|above Rock Isle Lake|Mad River Glen|Insel Hiddensee|Hiddensee island|^Nashville: the saloons|trains at|Santo Stefano church|River City|fish tank|Duffey Lake Road|Diamond Lake junction/, 'lighthouses': /Kalapaki Beach/, 'mountain-huts': /wildlife refuge|round hut under the snow/i,
   'national-parks': /^Tacoma|Grand Canyon Express|Charlestown|^Boston|Rendezvous Ski|Miles City/, 'observatories': /underwater|bird observatory/i, 'ports-and-ships': /^Bar Harbor|^Harbor Springs|Bay Harbor|Blue Harbor Resort|Porto de Galinhas|underwater|osprey nest|Harwich Port|Sag Harbor$|^Sag Harbor|City Airport|^Albissola|Key West: Schooner Wharf Bar|golf course|Harbor Freeway|Harbor Boulevard|Harbour Motorway|Upper Harbour Bridge|Highway \d|^Ferry Lane|open Baltic|on the Seine|on the Danube|canal beside|Via Marina|Monfalcone beach|^Port Ainé|Lees Ferry|^Port Orford|airfield|Port Jervis/i,
   'railways': /near a railway overpass|^Romanshorn/, 'squares-and-markets': /Market Street Bridge|Boardwalk Plaza|plaza and the slopes|base plaza/, 'underwater': /above (the )?water|Sharky|Reef Resorts|REEF Surf|Green Reef|Shark River|Aquarium Resort|the beach (by|at)|Bay from the aquarium|Spring Bayou|African penguins|and open sea/i,
@@ -643,7 +645,7 @@ function camJsonLd(c) {
     : isFW(c) ? null : {
         '@context': 'https://schema.org', '@type': 'ImageObject',
         name: `${c.name}, live cam`, description: c.blurb,
-        contentUrl: c.imageUrl, thumbnailUrl: c.imageUrl, url,
+        contentUrl: viaPic(c) ? sharePic(c) : c.imageUrl, thumbnailUrl: viaPic(c) ? sharePic(c) : c.imageUrl, url,
       };
   const crumbs = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -731,9 +733,9 @@ const pageSig = require('./research/pagesig.js');
 const cleanLinksIn = s => s.replace(/(["'`=])(\/(?!\/)[^"'`\s<>?#]*)\.html(?=["'`\s<>?#\\])/g, '$1$2').replace(/(["'`])\.html(?=["'`>\s#?\\])/g, '$1');
 // Lists that show pictures from a network with a credit line (research/networks.json) end with that credit, whatever kind of page it is.
 const NCOUNTRY = new Set(cams.filter(awake).map(c => c.countryLabel).filter(Boolean)).size;
-const PIC_NET = {}; cams.forEach(c => { if (c.net && NETS[c.net]) for (const u of [c.imageUrl, c.thumbUrl]) if (u) PIC_NET[u] = c.net; });
+const PIC_NET = {}; cams.forEach(c => { if (c.net && NETS[c.net]) for (const u of [c.imageUrl, c.thumbUrl, thumb(c)]) if (u) PIC_NET[u] = c.net; });
 const listed = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0] || '';
-const netCredits = html => { if (html.includes('class="netcredit"')) return html; const n = new Set(); for (const m of html.matchAll(/<img[^>]+?src="(https?:[^"]+)"/g)) { const k = PIC_NET[m[1].replace(/&amp;/g, '&')]; if (k) n.add(k); }
+const netCredits = html => { if (html.includes('class="netcredit"')) return html; const n = new Set(); for (const m of html.matchAll(/<img[^>]+?src="((?:https?:|\/thumbs\/)[^"]+)"/g)) { const k = PIC_NET[m[1].replace(/&amp;/g, '&')]; if (k) n.add(k); }
   return n.size ? html.replace(/<\/main>(?![\s\S]*<\/main>)/, () => `<p class="netcredit">Pictures from open sources on this page: ${listed([...n].map(k => `<a href="${esc(NETS[k].home)}" target="_blank" rel="noopener">${esc(NETS[k].name)}</a>`))}. The full credit and licence are on each cam’s own page.</p>\n</main>`) : html; };
 function put(rel, text) {
   const html = /\.html$/.test(rel), t = html ? cleanLinksIn(/^cam\//.test(rel) ? netCredits(text) : text) : text, f = path.join(DIST, rel);
@@ -3120,6 +3122,8 @@ const GUIDE_TAGS = {"irish-church-webcams":"☘️ Parish churches, live","nosy-
 // which cams are near each other; it never goes out in an answer. Rows: [id, name, place, kind, live video 1 / photo 0, time zone,
 // extra words, category, latitude, longitude, position known to the camera 1 / to the town 2 / no 0, who runs it, a line about it].
 fs.mkdirSync(path.join(ROOT, 'fn-data'), { recursive: true });
+// Cameras whose every picture has an address of its own: functions/pic/[id].js looks up the newest one, only for these.
+fs.writeFileSync(path.join(ROOT, 'fn-data', 'pics.js'), 'export default ' + JSON.stringify(cams.map(c => (/^https:\/\/www\.watchthiscam\.com\/pic\/([a-z]+-\w+)$/.exec(c.type === 'image' && c.imageUrl || '') || [])[1]).filter(Boolean).sort()) + ';\n');
 fs.writeFileSync(path.join(ROOT, 'fn-data', 'surf.js'), 'export default ' + JSON.stringify(Object.fromEntries(Object.entries(SURF).filter(([id]) => camById[id]))) + ';\n');
 fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON.stringify(cams.filter(awake).map(c => {
   const known = c.loc === 'exact' ? 1 : c.loc === 'city' ? 2 : 0;

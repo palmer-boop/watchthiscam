@@ -1,0 +1,45 @@
+// node research/pic-test.mjs   the picture finder (fn-lib/pic.js, functions/pic/[id].js) with a made-up clock and made-up pages: no request leaves this computer
+let n = 0, bad = 0; const is = (what, a, b) => { n++; const x = JSON.stringify(a), y = JSON.stringify(b); if (x !== y) { bad++; console.log('WRONG', what, '\n  got   ', x, '\n  wanted', y); } };
+const fresh = k => import('../fn-lib/pic.js?' + k);   // a new copy of the module = another Cloudflare worker with an empty memory
+const T0 = Date.UTC(2026, 11, 24, 1, 0, 0), min = 60e3;
+const jma = (hhmmss, dir = '306_820078B4') => `x file_array[0]="../camera/${dir}/20261224${hhmmss}.jpg"; file_array[1]="../camera/${dir}/20261224000000.jpg";`;
+const pic = (hhmmss, dir = '306_820078B4') => `https://www.data.jma.go.jp/vois/data/obs/camera/${dir}/20261224${hhmmss}.jpg`;
+const web = () => { const w = { text: '', status: 200, asked: [], fail: false }; w.get = async u => { w.asked.push(u); if (w.fail) throw new Error('no answer'); return { ok: w.status === 200, status: w.status, text: async () => w.text }; }; return w; };
+const store = () => { const m = new Map(); return { m, get: async k => m.has(k) ? structuredClone(m.get(k)) : null, put: async (k, v) => { m.set(k, structuredClone(v)); } }; };
+
+{ // the usual course of a day
+  const P = await fresh('a'), w = web(), box = store(), jobs = [], ask = (at, later = j => jobs.push(j)) => P.newest('jma-30601', { now: at, get: w.get, box, later });
+  w.text = jma('095800');
+  is('first look', (await ask(T0)).u, pic('095800')); is('one question', w.asked.length, 1); is('when taken', (await ask(T0)).t, Date.UTC(2026, 11, 24, 0, 58, 0));
+  w.text = jma('100200'); is('a minute later: the same, not asked again', (await ask(T0 + min)).u, pic('095800')); is('still one question', w.asked.length, 1);
+  is('five minutes later: the last one at once', (await ask(T0 + 5 * min)).u, pic('095800')); is('asked behind the scenes', jobs.length, 1); await Promise.all(jobs);
+  is('the next visitor gets the new one', (await ask(T0 + 5 * min + 1000)).u, pic('100200')); is('two questions', w.asked.length, 2);
+  w.text = jma('110000'); is('an hour later: waits for the new one', (await ask(T0 + 65 * min)).u, pic('110000')); is('three questions', w.asked.length, 3);
+  w.fail = true; is('no answer: the last one stays', (await ask(T0 + 70 * min)).u, pic('110000')); await Promise.all(jobs); is('four', w.asked.length, 4);
+  await ask(T0 + 71 * min); is('not asked again within two minutes', w.asked.length, 4); await ask(T0 + 73 * min); await Promise.all(jobs); is('then asked again', w.asked.length, 5);
+  is('no answer for hours: nothing old is shown', await ask(T0 + 9 * 60 * min), null);
+}
+{ // the camera has stopped, or names no picture
+  const P = await fresh('b'), w = web(); w.text = jma('020000'); is('a picture eight hours old is not shown', await P.newest('jma-30601', { now: T0, get: w.get }), null);
+  const v = web(); v.text = 'nothing here'; is('no picture named', await P.newest('jma-10501', { now: T0, get: v.get }), null); await P.newest('jma-10501', { now: T0 + min, get: v.get }); is('asked once in two minutes', v.asked.length, 1); await P.newest('jma-10501', { now: T0 + 3 * min, get: v.get }); is('then again', v.asked.length, 2);
+}
+{ // turned away: the whole owner is left alone for an hour, also by another worker of the same place
+  const P = await fresh('c'), Q = await fresh('d'), w = web(), box = store(); w.status = 403;
+  is('turned away', await P.newest('jma-30601', { now: T0, get: w.get, box }), null); is('one question', w.asked.length, 1);
+  w.status = 200; w.text = jma('100000'); is('another camera of theirs is not asked for', await P.newest('jma-50301', { now: T0 + min, get: w.get, box }), null); is('another worker neither', await Q.newest('jma-50301', { now: T0 + 2 * min, get: w.get, box }), null); is('still one question', w.asked.length, 1);
+  is('after an hour it works again', (await Q.newest('jma-30601', { now: T0 + 62 * min, get: w.get, box })).u, pic('100000'));
+}
+{ // the memory is shared by the workers of one place
+  const P = await fresh('e'), Q = await fresh('f'), w = web(), box = store(); w.text = jma('095800'); await P.newest('jma-30601', { now: T0, get: w.get, box }); is('the second worker knows it', (await Q.newest('jma-30601', { now: T0 + min, get: w.get, box })).u, pic('095800')); is('and did not ask', w.asked.length, 1);
+}
+{ // names and addresses that are not theirs
+  const P = await fresh('g'), w = web(); for (const id of ['', 'jma', 'jma-1', 'jma-306011', 'jma-30601/../x', 'xx-30601', 'moe-1', 'imo-akureyri', 'tw-84', 'constructor-12', 'JMA-30601']) is('no such name ' + id, await P.newest(id, { now: T0, get: w.get }), null); is('nothing asked', w.asked.length, 0);
+  for (const t of ['file_array[0]="https://evil.example/20261224095800.jpg"', 'file_array[0]="../camera/../../../evil/20261224095800.jpg"', 'file_array[0]="//evil.example/camera/a/20261224095800.jpg"', 'file_array[0]="../camera/306/20261224095800.jpg?x=https://evil.example"']) { const v = web(); v.text = t; const X = await fresh('h' + t.length + t.slice(-9)); is('refused: ' + t, await X.newest('jma-30601', { now: T0, get: v.get }), null); }
+}
+{ // the other owners' pages
+  const P = await fresh('i'), one = async (id, text) => { const w = web(); w.text = text; return P.newest(id, { now: T0, get: w.get }); };
+  is('nature cam', await one('moe-43', '<img src="./camera_img/42_c/image/2026/12/24/NCS20261224090003140.jpg"><img src="./camera_img/43_c/image/2026/12/24/NCS2026122409000000.jpg" alt="">'), { u: 'https://www.sizenken.biodic.go.jp/camera_img/43_c/image/2026/12/24/NCS2026122409000000.jpg', t: Date.UTC(2026, 11, 24, 0, 0, 0), at: T0 });
+  is('Taiwan', await one('tw-084', "data-original='../../../AirSitePic/20261224/001-202612240830.jpg' data-original='../../../AirSitePic/20261224/084-202612240840.jpg'"), { u: 'https://airtw.moenv.gov.tw/AirSitePic/20261224/084-202612240840.jpg', t: Date.UTC(2026, 11, 24, 0, 40, 0), at: T0 });
+  is('Reykjavik: the newest of the northern camera', await one('imo-reykjavik', "'/photos/cam1_rvk/20261224_0040.jpg' '/photos/cam1_rvk/20261224_0050.jpg' '/photos/cam3_rvk/20261224_0050.jpg'"), { u: 'https://en.vedur.is/photos/cam1_rvk/20261224_0050.jpg', t: Date.UTC(2026, 11, 24, 0, 50, 0), at: T0 });
+}
+console.log(n + ' checks, ' + (bad ? bad + ' WRONG' : 'all right')); process.exitCode = bad ? 1 : 0;

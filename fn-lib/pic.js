@@ -1,0 +1,66 @@
+// Where is the newest picture? Some public services give every picture a name of its own, with the time in it, so there is no fixed address
+// to show. Their own page always names the newest one. We read that page, and functions/pic/[id].js sends the visitor's browser straight
+// to the owner's picture. No picture is copied or kept here, and an address is only used if it looks exactly like that owner's pictures.
+//
+// Pictures are asked for as /pic/<source>-<key>, for example /pic/jma-30601. Times are in seconds:
+//   ask = how long we trust the last answer before we look at the owner's page again
+//   old = a picture taken longer ago than this is not shown any more: the camera has stopped
+const at = (s, zone) => { const m = /(\d{4})(\d\d)(\d\d)_?(\d\d)(\d\d)(\d\d)?/.exec(s); return m ? Date.UTC(+m[1], m[2] - 1, +m[3], m[4] - zone, +m[5], +(m[6] || 0)) : 0; };
+export const SOURCES = {
+  // Japan Meteorological Agency, volcano cameras: a new picture every two minutes
+  jma: { key: /^\d{5}$/, page: k => 'https://www.data.jma.go.jp/vois/data/obs/volcam/volcam.php?VC=' + k, ask: 240, old: 6 * 3600,
+    find: t => (/file_array\[0\]\s*=\s*"\.\.\/(camera\/\w+\/\d{14}\.jpg)"/.exec(t) || [])[1], base: 'https://www.data.jma.go.jp/vois/data/obs/',
+    ok: /^https:\/\/www\.data\.jma\.go\.jp\/vois\/data\/obs\/camera\/\w+\/\d{14}\.jpg$/, time: u => at(u.split('/').pop(), 9) },
+  // Ministry of the Environment of Japan, nature cameras: a new picture every hour
+  moe: { key: /^\d{2,3}$/, page: k => 'https://www.sizenken.biodic.go.jp/view_new.php?no=' + k, ask: 900, old: 26 * 3600,
+    find: (t, k) => (new RegExp('<img src="\\./(camera_img/' + k + '_c/image/\\d{4}/\\d\\d/\\d\\d/NCS\\d{15,17}\\.jpg)"').exec(t) || [])[1], base: 'https://www.sizenken.biodic.go.jp/',
+    ok: /^https:\/\/www\.sizenken\.biodic\.go\.jp\/camera_img\/\d+_c\/image\/\d{4}\/\d\d\/\d\d\/NCS\d{15,17}\.jpg$/, time: u => at(u.split('/NCS').pop(), 9) },
+  // Ministry of Environment, Taiwan, air quality stations: a new picture every ten minutes, one page for all of them
+  tw: { key: /^\d{3}$/, page: () => 'https://airtw.moenv.gov.tw/ajax.aspx?Target=SitePhoto', ask: 300, old: 6 * 3600,
+    find: (t, k) => (new RegExp('(AirSitePic/\\d{8}/' + k + '-\\d{12}\\.jpg)').exec(t) || [])[1], base: 'https://airtw.moenv.gov.tw/',
+    ok: /^https:\/\/airtw\.moenv\.gov\.tw\/AirSitePic\/\d{8}\/\d{3}-\d{12}\.jpg$/, time: u => at(u.split('-').pop(), 8) },
+  // Icelandic Meteorological Office: every ten minutes, Surtsey every hour by day. The newest picture stands last.
+  imo: { key: /^(reykjavik|manarbakki|surtsey)$/, page: k => 'https://en.vedur.is/weather/observations/webcams/' + k + '/', ask: 600, old: 26 * 3600,
+    find: (t, k) => (t.match(new RegExp('photos/' + { reykjavik: 'cam1_rvk', manarbakki: 'camManarbakki', surtsey: 'camN_surt' }[k] + '/\\d{8}_\\d{4}\\.jpg', 'g')) || []).sort().pop(), base: 'https://en.vedur.is/',
+    ok: /^https:\/\/en\.vedur\.is\/photos\/cam\w+\/\d{8}_\d{4}\.jpg$/, time: u => at(u.split('/').pop(), 0) },
+};
+export const split = id => { const m = /^([a-z]+)-(\w+)$/.exec(id || ''), s = m && Object.hasOwn(SOURCES, m[1]) && SOURCES[m[1]]; return s && s.key.test(m[2]) ? { src: m[1], s, k: m[2] } : null; };
+
+// One look at an owner's page: { u: address, t: when it was taken }, or { u: '' } when the page names no picture, or { stop: 1 } when the owner turns us away.
+const pages = new Map();   // several cameras can share one page: its text is kept for a minute
+export async function look(id, now = Date.now(), get = fetch) {
+  const w = split(id); if (!w) return { u: '' };
+  const page = w.s.page(w.k), had = pages.get(page); let text = had && now - had.at < 60e3 ? had.text : null;
+  if (text === null) {
+    const r = await get(page, { headers: { 'User-Agent': 'webcam-picture-finder/1.0' }, signal: AbortSignal.timeout(9000) });
+    if (r.status === 403 || r.status === 429) return { stop: 1 };
+    if (!r.ok) throw new Error(page + ' ' + r.status);
+    text = (await r.text()).slice(0, 4e5); pages.delete(page); pages.set(page, { at: now, text }); if (pages.size > 20) pages.delete(pages.keys().next().value);
+  }
+  const f = w.s.find(text, w.k), u = f ? new URL(f, w.s.base).href : '';
+  if (!u || !w.s.ok.test(u)) return { u: '' };
+  const t = w.s.time(u); return t && t < now + 36e5 ? { u, t } : { u: '' };
+}
+
+// The newest picture of a camera, with a memory. `box` is a store shared by the visitors of one place: { get(name), put(name, value, seconds) }.
+// Only plain values are remembered between visitors, never a running question: a Cloudflare worker must not wait for another visitor's request.
+const mem = new Map(), asked = new Map();
+export async function newest(id, { now = Date.now(), box = null, later = null, get = fetch } = {}) {
+  const w = split(id); if (!w) return null;
+  const good = x => x && x.u && now - x.t < w.s.old * 1000 ? x : null, age = x => x ? now - x.at : 9e15;
+  let last = mem.get(id); if (box && age(last) > w.s.ask * 1000) { const b = await box.get(id).catch(() => null); if (b && age(b) < age(last)) mem.set(id, last = b); }
+  const wait = last ? (last.u ? w.s.ask : 120) * 1000 : 0;   // no picture named, or no answer: asked again after two minutes
+  if (last && age(last) < wait) return good(last);
+  const halt = mem.get('stop-' + w.src) || (box && await box.get('stop-' + w.src).catch(() => null)); if (halt && now - halt.at < 36e5) return good(last);   // turned away: not again for an hour
+  if (good(last) && now - (asked.get(id) || 0) < 10e3) return last;   // someone is asking right now
+  asked.set(id, now); if (asked.size > 500) asked.delete(asked.keys().next().value);
+  const job = look(id, now, get).catch(() => ({ u: '' })).then(async r => {
+      if (r.stop) { const x = { at: now }; mem.set('stop-' + w.src, x); if (box) await box.put('stop-' + w.src, x, 3600).catch(() => {}); return last || null; }
+      const x = r.u ? { u: r.u, t: r.t, at: now } : last && last.u ? { ...last, at: now - w.s.ask * 1000 + 120e3 } : { u: '', at: now };   // no luck: the last one stays, and we look again in two minutes
+      mem.set(id, x); if (mem.size > 500) mem.delete(mem.keys().next().value);
+      if (box) await box.put(id, x, 86400).catch(() => {});
+      return x;
+  });
+  if (good(last) && later && age(last) < 6 * w.s.ask * 1000) { later(job); return last; }   // not long ago: that one at once, the new one for the next visitor
+  return good(await job);
+}
