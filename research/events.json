@@ -397,27 +397,33 @@
   "facts": [
    {
     "t": "Long Island oceanfront: large breaking waves of 15 to 20 ft (5 to 6 m), with widespread beach flooding and considerable dune erosion expected around high tide. In Suffolk County, which includes the Hamptons and Montauk, 1 to 2 ft (30 to 60 cm) of water above ground level is expected in vulnerable areas near the shore. Coastal Flood Warning there from 5 am to 2 pm Thursday.",
-    "src": "NWS New York"
+    "src": "NWS New York",
+    "end": "2026-12-24T19:00:00Z"
    },
    {
     "t": "Brooklyn and southern Queens: 1 to 2 ft (30 to 60 cm) of water above ground level, and 2½ ft (76 cm) in places, is expected in vulnerable areas near the waterfront. Numerous road closures are expected. Coastal Flood Warning from 5 am to 10 am Thursday.",
-    "src": "NWS New York"
+    "src": "NWS New York",
+    "end": "2026-12-24T15:00:00Z"
    },
    {
     "t": "Suffolk County on Long Island and New London County in Connecticut: gusts up to 60 mph (97 km/h), with widespread power outages expected. High Wind Warning until midnight on Thursday night.",
-    "src": "NWS New York"
+    "src": "NWS New York",
+    "end": "2026-12-25T05:00:00Z"
    },
    {
     "t": "Cape Cod, Martha’s Vineyard, Nantucket, Rhode Island and parts of eastern Massachusetts: gusts up to 60 mph (97 km/h). High Wind Warning from 7 am Thursday to 1 am Friday.",
-    "src": "NWS Boston"
+    "src": "NWS Boston",
+    "end": "2026-12-25T06:00:00Z"
    },
    {
     "t": "North of Boston, from Salem and Marblehead to Gloucester and Newburyport: flooding 1 to 2 ft (30 to 60 cm) deep on some roads around high tide, and rough surf that will wear away beaches. Coastal Flood Advisory from 8 am to 1 pm Thursday.",
-    "src": "NWS Boston"
+    "src": "NWS Boston",
+    "end": "2026-12-24T18:00:00Z"
    },
    {
     "t": "Maine coast: gusts up to 60 mph (97 km/h) in York and Cumberland counties, and up to 65 mph (105 km/h) from Sagadahoc County to Waldo County. The wind is expected to peak on Thursday evening and overnight. High Wind Warning from 10 am Thursday to 7 am on Friday, Christmas Day.",
-    "src": "NWS Gray, Maine"
+    "src": "NWS Gray, Maine",
+    "end": "2026-12-25T12:00:00Z"
    }
   ],
   "alerts": {
@@ -658,40 +664,61 @@
   "slug": "california-big-surf-high-tides-december-2026",
   "status": "live",
   "published": "2026-12-20",
-  "updated": "2026-12-20",
-  "until": "2026-12-24",
-  "short": "California coast: big surf and high tides",
-  "title": "California big surf and high tides, live: the coast cam by cam",
-  "metaTitle": "California big surf and high tides live cams, December 2026 | Watch This Cam",
-  "desc": "Watch the California coast live as big surf meets very high tides before Christmas: webcams at San Francisco, Monterey, Morro Bay, Malibu, Huntington Beach, Oceanside and San Diego, with the official warnings updated live.",
-  "lede": "Big surf and very high tides are arriving together on the California coast in the days before Christmas. The US National Weather Service has a High Surf Warning and a Coastal Flood Warning out for Monday on the Central Coast, with lower-level surf and flood advisories around San Francisco, Los Angeles and San Diego. The tides keep climbing into Christmas week. These are the live cameras along that coast, with the warnings in force right now and the weather at each camera.",
-  "asOf": "Saturday 19 December 2026, Pacific time",
+  "updated": "2026-12-24",
+  "until": "2026-12-27",
+  "short": "California king tides at Christmas",
+  "title": "California king tides at Christmas, live: the coast cam by cam",
+  "metaTitle": "California king tides live cams, Christmas 2026 | Watch This Cam",
+  "desc": "Watch the king tides reach the California coast live at Christmas: webcams in San Francisco, Pacifica, Santa Cruz, Morro Bay, Venice Beach, Huntington Beach and San Diego, with the official flood warnings updated live.",
+  "lede": "King tides are back on the California coast for Christmas, with bigger waves to follow on Saturday. The US National Weather Service has Coastal Flood Warnings out around San Francisco Bay, along Big Sur and in Orange and San Diego counties. The water is highest in the morning. These are the live cameras along that coast, with the warnings in force right now and the weather at each camera.",
   "facts": [
    {
-    "t": "San Luis Obispo County and Santa Barbara County Central Coast beaches: breaking waves of 15 to 22 ft (5 to 7 m). High Surf Warning from 8 am to 10 pm Monday. Significant coastal flooding is expected around the morning high tide, with a Coastal Flood Warning from 3 am to 10 am Monday.",
-    "src": "NWS Los Angeles/Oxnard"
+    "t": "When to look: the morning high tide is the highest of the day. On Friday it comes at about 9:15 am in San Diego and Los Angeles, 10:20 am at Monterey and 11:30 am in San Francisco. That is 5:15 pm to 7:30 pm in Ireland and the UK. On Saturday it comes about 50 minutes later.",
+    "src": "NOAA tide predictions",
+    "end": "2026-12-26T21:00:00Z"
    },
    {
-    "t": "San Francisco, Point Reyes, the San Francisco Peninsula coast, Monterey Bay and Big Sur: breaking waves of 20 to 25 ft (6 to 8 m). High Surf Advisory from 9 pm Sunday to 9 pm Monday.",
-    "src": "NWS San Francisco Bay Area"
+    "t": "San Francisco and the Bay shoreline: up to 2.3 ft (0.7 m) of water above ground level is possible in low-lying areas near the water, with numerous road closures. Coastal Flood Warning until 3 pm on Saturday 26 December.",
+    "src": "NWS San Francisco Bay Area",
+    "end": "2026-12-26T23:00:00Z"
    },
    {
-    "t": "San Francisco and the Bay shoreline: up to 2.1 ft (0.6 m) of water above ground level is possible in low-lying areas. A Coastal Flood Watch for up to 2.8 ft (0.9 m) runs from Wednesday afternoon to Saturday afternoon.",
-    "src": "NWS San Francisco Bay Area"
+    "t": "The San Francisco tide gauge is forecast to reach 8.1 ft at 10:37 am on Thursday, 8.1 ft at 11:30 am on Friday, Christmas Day, and 8.0 ft at 12:24 pm on Saturday. That is 2.2 to 2.3 ft above normal.",
+    "src": "NWS San Francisco Bay Area",
+    "end": "2026-12-26T23:00:00Z"
    },
    {
-    "t": "The San Francisco tide gauge is forecast to reach 7.6 ft (MLLW) on Monday morning, rising to 8.5 ft at 11:30 am on Friday, Christmas Day. That is 2.7 ft above normal. Forecasters say this is a long-range forecast and it will change.",
-    "src": "NWS San Francisco Bay Area"
+    "t": "Southern Monterey Bay and Big Sur: up to 2.3 ft (0.7 m) of water above ground level is possible in low-lying areas. Coastal Flood Warning until 3 pm on Saturday. Point Reyes, the San Francisco Peninsula coast and northern Monterey Bay have a Coastal Flood Advisory for the same hours.",
+    "src": "NWS San Francisco Bay Area",
+    "end": "2026-12-26T23:00:00Z"
    },
    {
-    "t": "Ventura County beaches: breaking waves of 7 to 12 ft (2 to 4 m), with sets to 14 ft on Monday. Malibu and Los Angeles County beaches: 5 to 7 ft, with sets to 9 ft. High Surf Advisories until Tuesday, and minor to locally moderate coastal flooding is expected early on Monday.",
-    "src": "NWS Los Angeles/Oxnard"
+    "t": "Open coast from Point Reyes to Big Sur: breaking waves of 13 to 18 ft (4 to 5.5 m) and sneaker waves until 4 pm on Saturday, then 20 to 25 ft (6 to 8 m). High Surf Advisory from 4 pm Saturday to 4 pm Sunday.",
+    "src": "NWS San Francisco Bay Area",
+    "end": "2026-12-28T00:00:00Z"
    },
    {
-    "t": "San Diego County: breaking waves of 4 to 8 ft (1 to 2 m), with sets to around 10 ft, until 2 pm Tuesday. On the San Diego and Orange County coasts, tides over 8 ft (MLLW) are expected from Wednesday to Friday, peaking on Thursday, Christmas Eve. Coastal Flood Watch from early Tuesday to Thursday afternoon.",
-    "src": "NWS San Diego"
+    "t": "Far north, in Humboldt and Del Norte counties: up to 1½ ft (0.5 m) of water above ground level is possible around the high tide on Thursday, and parts of Highway 101 and Crescent City Harbor could flood. Coastal Flood Warning until 1 pm on Thursday.",
+    "src": "NWS Eureka",
+    "end": "2026-12-24T21:00:00Z"
+   },
+   {
+    "t": "San Luis Obispo County and the Central Coast of Santa Barbara County: breaking waves of 10 to 15 ft (3 to 5 m). High Surf Advisory from 9 am Thursday to 10 pm Saturday.",
+    "src": "NWS Los Angeles/Oxnard",
+    "end": "2026-12-27T06:00:00Z"
+   },
+   {
+    "t": "Santa Barbara, Ventura, Malibu and the Los Angeles County beaches: minor to moderate flooding of beach parking lots, bike paths and harbor walkways around the morning high tide, with tides of up to 8.3 ft. Coastal Flood Advisory until noon on Saturday.",
+    "src": "NWS Los Angeles/Oxnard",
+    "end": "2026-12-26T20:00:00Z"
+   },
+   {
+    "t": "Orange County and San Diego County: moderate to locally significant flooding, and numerous roads may be closed. Tides of 7.5 to 8.0 ft are expected on Thursday and Friday, highest on Thursday. Coastal Flood Warning until 3 pm on Christmas Day.",
+    "src": "NWS San Diego",
+    "end": "2026-12-25T23:00:00Z"
    }
   ],
+  "factsNote": "Figures as issued by the US National Weather Service by the early hours of Thursday 24 December 2026, Pacific time. Tide heights are measured from the usual zero of US tide tables, the average of the lower low tides. Forecasts change, so the live box below is the one to trust.",
   "alerts": {
    "areas": [
     "CA"
@@ -700,20 +727,60 @@
   },
   "sections": [
    {
-    "h": "San Francisco Bay",
-    "p": "These cameras look over the Bay, not the open ocean. The high tide is the thing to watch here: the water is highest in the morning, and the level climbs through Christmas week.",
+    "h": "The open coast north of San Francisco",
+    "nav": "North coast",
+    "p": "Coves, cliffs and long beaches on the open ocean, from the redwood coast near Orick down to Point Reyes. The biggest waves are forecast for Saturday evening and Sunday.",
     "ids": [
-     "san-francisco-aquatic-park-from-the-dolp",
-     "san-francisco-bay-from-pier-23-cafe",
-     "mersea-restaurant-bay-view-san-francisco"
+     "redwood-coast-the-pacific-from-the-kuchel-visitor-centre",
+     "fort-bragg-california-noyo-headlands",
+     "bodega-bay-california-horseshoe-cove",
+     "point-reyes-national-seashore"
     ]
    },
    {
-    "h": "Monterey Bay and Morro Bay",
-    "p": "Morro Bay is in San Luis Obispo County, where the High Surf Warning is. This camera looks over the sheltered harbor, not the open beach. Monterey Bay is inside the High Surf Advisory.",
+    "h": "San Francisco Bay",
+    "p": "These cameras look over the Bay, not the open ocean. The high tide is the thing to watch here, late in the morning on Friday and just after noon on Saturday.",
     "ids": [
-     "monterey-bay",
-     "morro-bay-yacht-club"
+     "san-francisco-aquatic-park-from-the-dolp",
+     "san-francisco-bay-from-pier-23-cafe",
+     "mersea-restaurant-bay-view-san-francisco",
+     "treasure-island-california",
+     "san-francisco-oakland-bay-bridge-camera",
+     "san-francisco-golden-gate-bridge-and-pal",
+     "ayala-cove"
+    ]
+   },
+   {
+    "h": "Pacifica",
+    "p": "Big waves and a king tide broke the end off Pacifica Pier on 25 November. The pier had been closed since the summer, after cracks were found.",
+    "ids": [
+     "pacifica-pier-closeup-pacifica-ca",
+     "pacifica-pier-surf-and-beach",
+     "pacifica-california-the-surf-at-sharp-park-beach",
+     "mori-point-pacifica-ca",
+     "pacifica-linda-mar-beach"
+    ]
+   },
+   {
+    "h": "Santa Cruz and Monterey Bay",
+    "nav": "Santa Cruz and Monterey",
+    "p": "Santa Cruz wharf and Sunset State Beach are on the northern side of the bay. The Monterey camera looks out from the southern end.",
+    "ids": [
+     "santa-cruz-beach-and-wharf",
+     "santa-cruz-the-sea-and-west-cliff",
+     "sunset-state-beach",
+     "sunset-state-beach-along-the-shore",
+     "monterey-bay"
+    ]
+   },
+   {
+    "h": "Morro Bay, Pismo Beach and Summerland",
+    "nav": "Morro Bay to Summerland",
+    "p": "Morro Bay and Pismo Beach are in San Luis Obispo County, inside the High Surf Advisory. The Morro Bay camera looks over the sheltered harbor, not the open beach.",
+    "ids": [
+     "morro-bay-yacht-club",
+     "pismo-beach-the-long-curve-of-the-bay",
+     "summerland-pacific-ocean-beside-the-freeway"
     ]
    },
    {
@@ -723,24 +790,31 @@
      "malibu-beach",
      "santa-monica-beach-pier-california",
      "venice-beach-surf",
+     "venice-beach-the-boardwalk",
+     "los-angeles-venice-beach-venice-v-hotel-",
      "venice-beach-north-boardwalk",
      "manhattan-beach-and-surf-report",
+     "redondo-beach-the-pier",
      "redondo-beach-the-harbor",
      "seal-beach-harbor-and-marina",
-     "huntington-beach-pier"
+     "seal-beach-water-channel-in-the-los-cerritos-wetlands",
+     "huntington-beach-pier",
+     "catalina-island-west-end-overlook"
     ]
    },
    {
     "h": "Oceanside and San Diego",
-    "p": "Two views of the surf at Oceanside Pier, then the water around San Diego, where the highest tides are forecast for Christmas Eve.",
+    "p": "Two views of the surf at Oceanside Pier, then the water around San Diego.",
     "ids": [
      "oceanside-pier-wide-view-from-the-roofto",
      "the-rooftop-bar",
      "san-diego-mission-bay",
      "san-diego-point-loma",
      "san-diego-shelter-island",
+     "san-diego-skyline-across-the-bay-from-shelter-island",
      "san-diego-harbor-island",
-     "san-diego-bay-the-seaport-village-side"
+     "san-diego-bay-the-seaport-village-side",
+     "san-diego"
     ]
    }
   ],
@@ -748,6 +822,10 @@
    [
     "National Weather Service San Francisco Bay Area",
     "https://www.weather.gov/mtr/"
+   ],
+   [
+    "National Weather Service Eureka (far north)",
+    "https://www.weather.gov/eka/"
    ],
    [
     "National Weather Service Los Angeles/Oxnard",
@@ -760,6 +838,10 @@
    [
     "NOAA tides: San Francisco gauge",
     "https://tidesandcurrents.noaa.gov/stationhome.html?id=9414290"
+   ],
+   [
+    "California King Tides Project (California Coastal Commission)",
+    "https://www.coastal.ca.gov/kingtides/"
    ]
   ],
   "safety": "This page is not a forecast. If you are on the coast, follow the National Weather Service and stay well back from the water: forecasters warn that large waves can sweep across the shore without warning and pull people into the sea from beaches, jetties and rocks. Cameras can drop offline in a storm.",
@@ -843,92 +925,187 @@
    "san-diego-bay-the-seaport-village-side": [
     32.708,
     -117.17
+   ],
+   "san-francisco-golden-gate-bridge-and-pal": [
+    37.803,
+    -122.448
+   ],
+   "san-francisco-oakland-bay-bridge-camera": [
+    37.798,
+    -122.378
+   ],
+   "treasure-island-california": [
+    37.8238,
+    -122.3704
+   ],
+   "pacifica-pier-closeup-pacifica-ca": [
+    37.6334,
+    -122.497
+   ],
+   "pacifica-pier-surf-and-beach": [
+    37.633,
+    -122.496
+   ],
+   "pacifica-california-the-surf-at-sharp-park-beach": [
+    37.631,
+    -122.494
+   ],
+   "venice-beach-the-boardwalk": [
+    33.986,
+    -118.473
+   ],
+   "los-angeles-venice-beach-venice-v-hotel-": [
+    33.988,
+    -118.474
+   ],
+   "redondo-beach-the-pier": [
+    33.839,
+    -118.391
+   ],
+   "catalina-island-west-end-overlook": [
+    33.479,
+    -118.605
+   ],
+   "san-diego": [
+    32.7105,
+    -117.1735
    ]
   }
  },
  {
   "slug": "california-sierra-snow-storm-december-2026",
-  "status": "ended",
+  "status": "live",
   "published": "2026-12-20",
-  "updated": "2026-12-20",
-  "until": "2026-12-22",
-  "short": "California winter storm: Sierra snow",
-  "title": "California winter storm, live: Sierra snow, cam by cam",
-  "metaTitle": "California snow storm live cams, December 2026 | Watch This Cam",
-  "desc": "Watch the California winter storm live: webcams on Interstate 80 near Donner Summit, Highway 50, Lake Tahoe, Mammoth Mountain and Highway 395, with the official warnings updated live.",
-  "lede": "A winter storm is forecast to hit the mountains of California on Sunday 20 December and into Monday, just as Christmas week begins. The US National Weather Service has Winter Storm Warnings out from the Oregon border down through Lake Tahoe, Yosemite’s high country and Mammoth. These are the live cameras in its path, with the warnings in force right now and the temperature, snow and wind at each camera.",
-  "asOf": "Saturday 19 December 2026, Pacific time",
+  "updated": "2026-12-24",
+  "until": "2026-12-27",
+  "short": "Christmas snow in the Sierra Nevada",
+  "title": "Christmas snow in the Sierra Nevada, live: Donner Pass, Lake Tahoe and Mammoth, cam by cam",
+  "metaTitle": "Sierra snow live cams: Donner Pass, Tahoe, Mammoth | Watch This Cam",
+  "desc": "Watch the Christmas snow in the mountains of California live: webcams at Donner Pass, on Interstate 80 and Highway 50, around Lake Tahoe, at Mammoth Mountain and near Mount Shasta, with the official warnings updated live.",
+  "lede": "Heavy snow is forecast for the Sierra Nevada from the afternoon of Christmas Eve until Sunday morning, with a lull from Christmas Day in the afternoon to early Saturday. Up to 3 ft (90 cm) could fall above 5,000 ft in the northern Sierra, and Interstate 80 and Highway 50 are both inside the Winter Storm Warning. These are the live cameras on those roads, around Lake Tahoe, at Mammoth and in the far north, with the warnings in force right now and the temperature, snow and wind at each camera.",
   "facts": [
    {
-    "t": "Northern Sierra, including Interstate 80: 10 to 20 inches (25 to 50 cm) of snow above 5,000 ft, with over 2 feet (60 cm) on the higher peaks. Heaviest on Sunday evening, at 1 to 3 inches an hour at times. Winter Storm Warning from 10 am Sunday to 4 pm Monday.",
-    "src": "NWS Sacramento"
+    "t": "Northern Sierra, including Interstate 80 and Highway 50: 1 to 3 ft (30 to 90 cm) of snow above 5,000 ft, and up to 1 ft (30 cm) between 4,000 and 5,000 ft. Gusts up to 60 mph (97 km/h). Travel could be very difficult to impossible. Winter Storm Warning from 4 pm Thursday to 10 am Sunday.",
+    "src": "NWS Sacramento",
+    "end": "2026-12-27T18:00:00Z"
    },
    {
-    "t": "Lake Tahoe area: 3 to 8 inches (8 to 20 cm) of snow, and 8 to 18 inches (20 to 45 cm) above 7,000 ft. Gusts up to 65 mph (105 km/h), and over 100 mph (160 km/h) on the ridge tops. Winter Storm Warning from 4 pm Sunday to 10 am Monday.",
-    "src": "NWS Reno"
+    "t": "The heaviest snow there is expected on Thursday evening and overnight, at 1 to 2 inches (3 to 5 cm) an hour at times. After a short lull, the next round of heavy snow comes on Saturday.",
+    "src": "NWS Sacramento",
+    "end": "2026-12-27T08:00:00Z"
    },
    {
-    "t": "On Lake Tahoe itself, waves of 3 to 6 ft (1 to 2 m) are forecast, highest along the northeastern shores. High Wind Warning from 4 am to 7 pm Sunday.",
-    "src": "NWS Reno"
+    "t": "Lake Tahoe and Truckee, by Christmas morning: 2 to 6 inches (5 to 15 cm) of snow, 6 to 10 inches (15 to 25 cm) above 7,000 ft and up to 12 inches (30 cm) in places along the crest. Winter Weather Advisory from 4 pm Thursday to 10 am Friday.",
+    "src": "NWS Reno",
+    "end": "2026-12-25T18:00:00Z"
    },
    {
-    "t": "Mono County and Highway 395: 2 to 8 inches (5 to 20 cm) of snow near and west of the highway, and 8 to 14 inches (20 to 35 cm) near the Sierra crest above 8,000 ft. Before the snow, gusts of 70 to 80 mph (113 to 129 km/h) are possible in wind-prone canyons along Highway 395.",
-    "src": "NWS Reno"
+    "t": "Lake Tahoe and Truckee, on Saturday: another 5 to 10 inches (13 to 25 cm), 10 to 20 inches (25 to 50 cm) above 7,000 ft and up to 2 ft (60 cm) in places along the crest. Gusts could reach 90 mph (145 km/h) on the ridge tops. Winter Storm Watch from late Friday night through late Saturday night.",
+    "src": "NWS Reno",
+    "end": "2026-12-27T12:00:00Z"
    },
    {
-    "t": "Southern Sierra, including Yosemite outside the valley, Kings Canyon and Sequoia: 4 to 8 inches (10 to 20 cm) above 6,000 ft and around a foot (30 cm) higher up. Winter Storm Warning from 10 am Sunday to 4 pm Monday.",
-    "src": "NWS Hanford"
+    "t": "Mammoth and the rest of Mono County, on Saturday: 3 to 8 inches (8 to 20 cm), mainly west of Highway 395, and up to 15 inches (38 cm) near the crest. Winter Storm Watch from late Friday night through late Saturday night.",
+    "src": "NWS Reno",
+    "end": "2026-12-27T12:00:00Z"
    },
    {
-    "t": "Far north: up to 11 inches (28 cm) in northeastern interior Humboldt above 2,000 ft, including Berry Summit on Highway 299, with gusts up to 70 mph (113 km/h). Winter Storm Warning from 10 am Sunday to 3 am Tuesday.",
-    "src": "NWS Eureka"
+    "t": "Interstate 5 and the mountains of Shasta County: up to 1 ft (30 cm) above 2,000 ft and up to 2 ft (60 cm) on the peaks. Winter Storm Warning from 10 am Thursday to 10 pm Saturday.",
+    "src": "NWS Sacramento",
+    "end": "2026-12-27T06:00:00Z"
+   },
+   {
+    "t": "Mount Shasta City, Dunsmuir and Interstate 5 south of Weed: 8 to 14 inches (20 to 35 cm) above 3,500 ft is possible, with gusts up to 50 mph (80 km/h). Winter Storm Warning until 4 am on Friday.",
+    "src": "NWS Medford",
+    "end": "2026-12-25T12:00:00Z"
    }
   ],
+  "factsNote": "Figures as issued by the US National Weather Service by the early hours of Thursday 24 December 2026, Pacific time. Forecasts change, so the live box below is the one to trust.",
   "alerts": {
    "areas": [
     "CA",
     "NV"
    ],
-   "match": "Winter Storm|Blizzard|High Wind Warning|Avalanche|Winter Weather Advisory"
+   "match": "Winter Storm|Blizzard|Avalanche|Winter Weather Advisory",
+   "from": "Sacramento|Reno|Medford|Hanford|Eureka"
   },
   "sections": [
    {
-    "h": "Interstate 80 and Donner Summit",
-    "p": "The main road over the Sierra. The road pictures come from Caltrans. Kingvale and Soda Springs are on the climb to Donner Summit, and Floriston is on the way down to Reno.",
+    "h": "Interstate 80, Donner Pass and Truckee",
+    "nav": "Donner Pass and I-80",
+    "p": "The main road and the railroad over the Sierra. Kingvale and Soda Springs are on the climb from Sacramento to Donner Summit. Truckee and Floriston are on the way down to Reno.",
     "ids": [
+     "donner-pass-california-trains-at-norden",
+     "boreal-california-busy-slopes-on-donner-summit",
+     "donner-ski-ranch-california-the-deck-and-the-slopes",
+     "castle-peak-high-freeway-near-donner-summit",
      "hwy-80-at-soda-springs-eb",
      "hwy-80-at-kingvale-wb",
-     "hwy-80-at-old-ag-sta",
+     "tahoe-donner-california-the-top-of-the-snowbird-lift",
+     "truckee-river-bridge-and-ski-slopes",
      "hwy-80-at-hwy-89",
-     "hwy-80-at-floriston",
-     "reno-arch-camera"
+     "hwy-80-at-old-ag-sta",
+     "hwy-80-at-floriston"
     ]
    },
    {
-    "h": "Lake Tahoe and Highway 50",
-    "p": "Ski resorts and the roads around the lake. Echo Summit is the top of Highway 50. Bear Valley is further south, on the west side of the Sierra.",
+    "h": "North Lake Tahoe and Palisades Tahoe",
+    "nav": "North Lake Tahoe",
+    "p": "The ski area where the 1960 Winter Olympics were held, and the roads down to the north shore of the lake.",
     "ids": [
+     "palisades-tahoe-ski-slopes-and-mountain-views",
      "palisades-tahoe-ski-resort-palisades-bas",
-     "sierra-at-tahoe-grandview",
-     "bear-valley-mountain-resort-summit",
+     "palisades-tahoe-snow-at-high-camp",
+     "palisades-tahoe-snowy-peaks-from-far-east-top",
+     "palisades-tahoe-the-terrace-at-alpine-lodge",
+     "brockway-summit-forest-pass-above-lake-tahoe",
+     "hwy-28-at-hwy-267-kings-beach",
+     "hwy-89-at-hwy-28"
+    ]
+   },
+   {
+    "h": "South Lake Tahoe and Highway 50",
+    "nav": "South Lake Tahoe",
+    "p": "Echo Summit is the top of Highway 50, and Meyers is at the foot of it on the lake side. Sierra-at-Tahoe is the ski area just west of the pass.",
+    "ids": [
+     "south-lake-tahoe-california",
+     "south-lake-tahoe-johnson-meadow",
+     "hwy-50-at-ski-run",
+     "hwy-50-at-hwy-89",
+     "hwy-50-at-meyers",
      "hwy-50-at-echo-summit",
      "hwy-50-at-twin-bridges",
-     "hwy-50-at-meyers",
-     "hwy-50-at-hwy-89",
-     "hwy-50-at-ski-run",
-     "hwy-89-at-hwy-28",
-     "hwy-28-at-hwy-267-kings-beach"
+     "sierra-at-tahoe-the-busy-plaza",
+     "sierra-at-tahoe-the-slopes-of-west-bowl",
+     "sierra-at-tahoe-grandview"
+    ]
+   },
+   {
+    "h": "Bear Valley, Dodge Ridge and Strawberry",
+    "nav": "Bear Valley and Dodge Ridge",
+    "p": "Further south on the western side: two ski areas and the old general store on Highway 108.",
+    "ids": [
+     "strawberry-general-store-highway-108-cal",
+     "bear-valley-mountain-resort-summit",
+     "bear-valley-california-slopes-at-the-base-area",
+     "dodge-ridge-mountain-resort-base-area",
+     "dodge-ridge-chairlift-at-the-summit",
+     "dodge-ridge-california-skiers-at-the-waystation"
     ]
    },
    {
     "h": "Mammoth, June Mountain and Highway 395",
-    "p": "The east side of the range, where the wind comes first and the snow follows on Sunday evening. Conway Summit is the highest point on Highway 395.",
+    "nav": "Mammoth and Highway 395",
+    "p": "The eastern side of the range. Most of the snow here is forecast for Saturday. Conway Summit is the highest point on Highway 395.",
     "ids": [
-     "mammoth-mountain-the-summit",
+     "the-village",
      "main-lodge-woolly",
+     "mammoth-mountain-the-summit",
      "mammoth-mountain-mccoy-station",
      "mammoth-mountain-canyon-lodge",
      "mammoth-mountain-chair-14-outpost",
+     "mammoth-mountain-skiers-at-eagle-lodge",
+     "mammoth-lakes-woollys-snow-tubing-hill",
      "mammoth-lakes-tamarack-lodge",
      "june-mountain-the-upper-slopes",
      "june-mountain-by-the-chalet",
@@ -942,15 +1119,17 @@
     ]
    },
    {
-    "h": "The far north",
-    "p": "Berry Summit on Highway 299, and the mountain roads around Mount Shasta and Burney.",
+    "h": "Interstate 5, Mount Shasta and the far north",
+    "nav": "Mount Shasta and I-5",
+    "p": "Interstate 5 between Shasta Lake and Mount Shasta, and the mountain roads to the east of it.",
     "ids": [
-     "sr-299-berry-summit-looking-south-c035",
-     "sr-299-berry-summit-vista-point-east",
      "abrams-lake-nb",
+     "la-moine",
+     "antlers-bridge",
+     "hatchet-mtn",
      "grass-lake",
-     "anderson-grade",
-     "hatchet-mtn"
+     "bogard",
+     "fredonyer-smt"
     ]
    }
   ],
@@ -960,23 +1139,27 @@
     "https://quickmap.dot.ca.gov/"
    ],
    [
+    "Nevada roads",
+    "https://www.nvroads.com/"
+   ],
+   [
+    "National Weather Service Sacramento (Interstate 80 and Highway 50)",
+    "https://www.weather.gov/sto/"
+   ],
+   [
     "National Weather Service Reno (Lake Tahoe, Mono County)",
     "https://www.weather.gov/rev/"
    ],
    [
-    "National Weather Service Sacramento (Interstate 80)",
-    "https://www.weather.gov/sto/"
+    "National Weather Service Medford (Mount Shasta)",
+    "https://www.weather.gov/mfr/"
    ],
    [
-    "National Weather Service Hanford (Yosemite, Sequoia, Kings Canyon)",
-    "https://www.weather.gov/hnx/"
-   ],
-   [
-    "National Weather Service Eureka (Highway 299)",
-    "https://www.weather.gov/eka/"
+    "Sierra Avalanche Center",
+    "https://www.sierraavalanchecenter.org/"
    ]
   ],
-  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check Caltrans before you drive: forecasters warn of whiteout conditions that could make travel treacherous and potentially life-threatening. Cameras can drop offline in a storm.",
+  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check Caltrans before you drive: forecasters warn that travel could be very difficult to impossible. Cameras can drop offline in a storm.",
   "coords": {
    "reno-arch-camera": [
     39.528,
@@ -1025,6 +1208,10 @@
    "june-mountain-by-the-chalet": [
     37.757,
     -119.09
+   ],
+   "bear-valley-california-slopes-at-the-base-area": [
+    38.492,
+    -120.043
    ]
   }
  },

@@ -24,7 +24,7 @@ if(box&&EVT.alerts&&window.fetch){(function(){
   all.forEach(function(p){var k=p.event+'|'+p.senderName+'|'+p.areaDesc;if(seen[k])return;seen[k]=1;rows.push(p);});
   var now=Date.now();rows=rows.filter(function(p){var e=Date.parse(p.ends||p.expires||'');return !e||e>now;});
   if(!rows.length){box.innerHTML='<p class="note">No warnings of this kind are in force right now. The storm may have passed, or not have reached the area yet.</p>';}
-  else{var line=function(p){var area=String(p.areaDesc||'').split(';').slice(0,4).join(';')+(String(p.areaDesc||'').split(';').length>4?' and more':'');
+  else{var line=function(p){var ar=String(p.areaDesc||'').split(/\s*;\s*/).filter(function(x,i,l){return l.indexOf(x)===i;}),area=ar.slice(0,4).join('; ')+(ar.length>4?' and more':'');
    return '<div class="rankrow nolink"><span class="rk"></span><span class="nm"><b>'+esc(p.event)+'</b><i>'+esc(area)+'. Until '+esc(when(p.ends||p.expires))+' your time.</i></span><span class="val by">'+esc(String(p.senderName||'').replace(/^NWS /,''))+'</span></div>';},rest=rows.slice(FIRST);
    if(rest.length<3)rest=[];
    box.innerHTML=rows.slice(0,rows.length-rest.length).map(line).join('')+(rest.length?'<details class="morewarn"><summary>Show the other '+rest.length+' warnings</summary>'+rest.map(line).join('')+'</details>':'');}

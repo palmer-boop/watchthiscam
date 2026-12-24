@@ -3088,17 +3088,17 @@ ${ev.map !== false ? '<script src="https://cdnjs.cloudflare.com/ajax/libs/leafle
 }
 // Index of event pages (live first, then past)
 {
-  const used = new Set(), row = ev => menuBox(`/news/${ev.slug}.html`, ev.short || ev.title, ev.status === 'standing' ? 'Always on' : ev.status === 'live' && (!ev.until || ev.until >= TODAY) ? 'Happening now' : longDate(ev.published), menuImg(ev.cams, used));
+  const used = new Set(), row = ev => menuBox(`/news/${ev.slug}.html`, ev.short || ev.title, ev.status === 'standing' ? 'Always on' : ev.status === 'live' && (!ev.until || ev.until >= TODAY) ? 'Happening now' : longDate(ev.published), menuImg(ev.cams, used)).replace('<a ', () => ev.status === 'live' && ev.until && ev.until >= TODAY ? `<a data-until="${ev.until}" data-day="${longDate(ev.published)}" ` : '<a ');
   const shown = EVENTS.filter(ev => newsUrls.includes(`/news/${ev.slug}.html`)).sort((a, b) => b.published.localeCompare(a.published));
   fs.writeFileSync(path.join(DIST, 'news', 'index.html'), head('Happening now: news you can watch live | Watch This Cam', 'Storms, eruptions and other big events, told through the live cameras that can see them, with official warnings and live conditions.', null, '/news/', liveLd('Happening now', 'News events through live cams.', '/news/')) + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › Happening now</nav>
 <div class="hubhead"><h1>Happening now</h1><p>When something big is going on and our cameras can see it, we gather them on one page with the official warnings. For the everyday version, see <a href="/live/">Right now</a>.</p></div>
-${shown.length ? `<div class="menugrid">\n${shown.map(row).join('\n')}\n</div>\n${MENUPICK}` : '<p class="note">Nothing big near our cameras at the moment.</p>'}
+${shown.length ? `<div class="menugrid">\n${shown.map(row).join('\n')}\n</div>\n<script>(function(){var d=new Date().toISOString().slice(0,10);[].forEach.call(document.querySelectorAll('.menucard[data-until]'),function(e){if(d>e.dataset.until)e.querySelector('span').textContent=e.dataset.day;});})();</script>\n${MENUPICK}` : '<p class="note">Nothing big near our cameras at the moment.</p>'}
 ${hubFooter}
 </main>` + footer);
 }
-{ const used = new Set(), pics = l => menuImg(l, used), ev = liveEvents[0] || EVENTS.filter(e => newsUrls.includes(`/news/${e.slug}.html`)).sort((x, y) => y.published.localeCompare(x.published))[0], kinds = (...k) => ORDER.filter(c => k.includes(c.category));
+{ const used = new Set(), pics = l => menuImg(l, used), ev = [...liveEvents].sort((x, y) => (y.until || '9').localeCompare(x.until || '9'))[0] || EVENTS.filter(e => newsUrls.includes(`/news/${e.slug}.html`)).sort((x, y) => y.published.localeCompare(x.published))[0], kinds = (...k) => ORDER.filter(c => k.includes(c.category));
   const lists = { sunset: kinds('beach', 'harbour'), sunrise: kinds('beach', 'harbour', 'surf'), warm: kinds('beach').filter(c => Math.abs(c.mla) < 20), cold: kinds('nature', 'mountain', 'city').filter(c => c.mla > 60 && !c.themes.includes('northern-lights')), snow: kinds('ski') };
 // "Right now" index
 fs.writeFileSync(path.join(DIST, 'live', 'index.html'), bodyLive(head('Right now: live weather, aurora and earthquakes over the cams | Watch This Cam', 'What is happening right now where the cameras are: sunsets and sunrises, the warmest and coldest cams, tonight’s northern lights forecast and this week’s earthquakes.', null, '/live/', liveLd('Right now', 'Live data laid over the cams.', '/live/')), 'menu') + header + `
@@ -3115,10 +3115,10 @@ ${menuBox('/new.html', 'Newest cams', newest.length ? newest.length.toLocaleStri
 ${MENUPICK}
 </main>
 <script src="/snowpts.js?v=${DATAV}" defer></script><script src="/live.js?v=${versionOf('live.js')}" defer></script>` + footer); }
-// Homepage strips for live events, the first two of the file (the homepage is written earlier; it carries a marker). Each one hides itself after its "until".
+// Homepage strips for live events (the homepage is written earlier; it carries a marker). All of them are in the page, but only the first two of the file whose "until" has not gone by are shown.
 { const f = path.join(DIST, 'index.html');
-  const strip = liveEvents.length ? liveEvents.slice(0, 2).map(ev => `<a class="nowstripe" href="${ev.p}" data-until="${ev.until || ''}"><span class="livedot"></span><b>Happening now</b><span>${esc(ev.short || ev.title)}: ${ev.n} cams and the official warnings</span><em>Watch →</em></a>`).join('\n') + `
-<script>(function(){var d=new Date().toISOString().slice(0,10);[].forEach.call(document.querySelectorAll('.nowstripe[data-until]'),function(e){if(e.dataset.until&&d>e.dataset.until)e.style.display='none';});})();</script>` : '';
+  const strip = liveEvents.length ? liveEvents.map((ev, i) => `<a class="nowstripe" href="${ev.p}" data-until="${ev.until || ''}"${i > 1 ? ' style="display:none"' : ''}><span class="livedot"></span><b>Happening now</b><span>${esc(ev.short || ev.title)}: ${ev.n} cams and the official warnings</span><em>Watch →</em></a>`).join('\n') + `
+<script>(function(){var d=new Date().toISOString().slice(0,10),n=0;[].forEach.call(document.querySelectorAll('.nowstripe[data-until]'),function(e){e.style.display=(e.dataset.until&&d>e.dataset.until)||++n>2?'none':'';});})();</script>` : '';
   fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('<!--HAPPENING-->', () => strip)); }
 
 // Homepage guide cards (see the marker in the homepage template).
