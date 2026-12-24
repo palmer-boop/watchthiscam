@@ -2414,10 +2414,10 @@
   "state": "Maine",
   "category": "nature",
   "type": "youtube",
-  "videoId": "J75f0_W1x2Y",
+  "videoId": "wUSeD5vIAGI",
   "channel": "Boston and Maine Live",
   "watching": "2 watching",
-  "source": "https://www.youtube.com/watch?v=J75f0_W1x2Y"
+  "source": "https://www.youtube.com/watch?v=wUSeD5vIAGI"
  },
  {
   "id": "turners-falls-airport-massachusetts",
@@ -43783,6 +43783,19 @@
   "channel": "Bristol Parks and Recreation- Maine",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=88vORiNeX2I"
+ },
+ {
+  "id": "mount-washington-cog-railway-up-the-track-to-the-summit",
+  "name": "Mount Washington Cog Railway: up the track to the summit",
+  "country": "US",
+  "state": "New Hampshire",
+  "area": "Mount Washington",
+  "category": "transport",
+  "type": "youtube",
+  "videoId": "1jiuJY7McAU",
+  "channel": "Mount Washington Observatory",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=1jiuJY7McAU"
  },
  {
   "id": "zlin-namesti-miru",

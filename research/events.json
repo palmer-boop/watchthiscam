@@ -42,7 +42,7 @@
     "end": "2026-12-25T15:00:00Z"
    },
    {
-    "t": "Houghton, on the Keweenaw Peninsula: 4 to 7 more inches (10 to 18 cm) around the Portage Canal, and 7 to 12 inches (18 to 30 cm) south and west of Painesdale. Winter Storm Warning until 7 am on Christmas Day.",
+    "t": "Houghton, on the Keweenaw Peninsula: 3 to 6 more inches (8 to 15 cm) around the Portage Canal and north of it, and 5 to 10 inches (13 to 25 cm) south of it, with gusts up to 45 mph (72 km/h). Winter Storm Warning until 7 am on Christmas Day.",
     "src": "NWS Marquette",
     "end": "2026-12-25T12:00:00Z"
    },
@@ -774,10 +774,12 @@
    {
     "h": "Santa Cruz and Monterey Bay",
     "nav": "Santa Cruz and Monterey",
-    "p": "Santa Cruz wharf is on the northern side of the bay. The Monterey camera looks out from the southern end, and the road camera shows Highway 1 a short way behind the beach.",
+    "p": "Santa Cruz wharf is on the northern side of the bay, and Sunset State Beach is further round, near Watsonville. The Monterey camera looks out from the southern end, and the road camera shows Highway 1 a short way behind the beach.",
     "ids": [
      "santa-cruz-beach-and-wharf",
      "santa-cruz-the-sea-and-west-cliff",
+     "sunset-state-beach",
+     "sunset-state-beach-along-the-shore",
      "monterey-bay",
      "monterey-highway-1-bends-past-the-lake-at-del-monte"
     ]
@@ -1014,14 +1016,14 @@
     "end": "2026-12-25T18:00:00Z"
    },
    {
-    "t": "Lake Tahoe and Truckee, on Saturday: another 5 to 10 inches (13 to 25 cm), 10 to 20 inches (25 to 50 cm) above 7,000 ft and up to 2 ft (60 cm) in places along the crest. Gusts could reach 90 mph (145 km/h) on the ridge tops. Winter Storm Watch from late Friday night through late Saturday night.",
+    "t": "Lake Tahoe and Truckee, on Saturday: another 3 to 10 inches (8 to 25 cm), 10 to 20 inches (25 to 50 cm) above 7,000 ft and up to 2 ft (60 cm) in places along the crest. Gusts could reach 90 mph (145 km/h) on the ridge tops. Winter Storm Warning from 4 am to 10 pm on Saturday.",
     "src": "NWS Reno",
-    "end": "2026-12-27T12:00:00Z"
+    "end": "2026-12-27T06:00:00Z"
    },
    {
-    "t": "Mammoth and the rest of Mono County, on Saturday: 3 to 8 inches (8 to 20 cm), mainly west of Highway 395, and up to 15 inches (38 cm) near the crest. Winter Storm Watch from late Friday night through late Saturday night.",
+    "t": "Mammoth and the rest of Mono County, on Saturday: 3 to 8 inches (8 to 20 cm) along Highway 395 and west of it, and 10 to 15 inches (25 to 38 cm) near the crest, with gusts up to 55 mph (89 km/h). Winter Weather Advisory from 4 am to 10 pm on Saturday.",
     "src": "NWS Reno",
-    "end": "2026-12-27T12:00:00Z"
+    "end": "2026-12-27T06:00:00Z"
    },
    {
     "t": "Interstate 5 and the mountains of Shasta County: up to 1 ft (30 cm) above 2,000 ft and up to 2 ft (60 cm) on the peaks. Winter Storm Warning from 10 am Thursday to 10 pm Saturday.",
@@ -1034,7 +1036,7 @@
     "end": "2026-12-25T12:00:00Z"
    }
   ],
-  "factsNote": "Figures as issued by the US National Weather Service by the early hours of Thursday 24 December 2026, Pacific time. Forecasts change, so the live box below is the one to trust.",
+  "factsNote": "Figures as issued by the US National Weather Service by the late morning of Thursday 24 December 2026, Pacific time. Forecasts change, so the live box below is the one to trust.",
   "alerts": {
    "areas": [
     "CA",

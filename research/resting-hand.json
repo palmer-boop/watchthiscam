@@ -614,10 +614,6 @@
   "seen": "2026-12-24",
   "why": "The stream ended and the owner (Asahi Shimbun LIVE) has no new one of Sapporo."
  },
- "big-wood-lake-jackman-maine": {
-  "seen": "2026-12-24",
-  "why": "Offline at 08:36 and at 14:36 UTC, though the owner still lists it as live. Look again on 28 December."
- },
  "cannon-mountain-ski-area-new-hampshire": {
   "seen": "2026-12-24",
   "why": "Offline at 14:24 and at 14:36 UTC, though the owner still lists it as live. Look again on 28 December."
@@ -903,5 +899,21 @@
  "ciudad-acuna-the-macroplaza": {
   "seen": "2026-12-24",
   "why": "The stream runs more than twelve hours late: on 24 December at 18:28 and 18:38 UTC (noon there) it showed the night before, 00:05 and 00:14 on its own clock. Look again on 28 December."
+ },
+ "lake-kawaguchiko-the-sightseeing-boat-pi": {
+  "seen": "2026-12-24",
+  "why": "The stream stands still: its picture has not changed since 12:35 UTC on 24 December and the player only loads, though the owner still lists it as live. Look again on 28 December."
+ },
+ "los-angeles-towers-and-hills-seen-from-culver-city": {
+  "seen": "2026-12-24",
+  "why": "The stream stands still: its picture has not changed since 12:35 UTC on 24 December and the player only loads, though the owner still lists it as live. Look again on 28 December."
+ },
+ "schweitzer-idaho-wide-mountain-view-at-rowdy-grouse": {
+  "seen": "2026-12-24",
+  "why": "The stream stands still: its picture has not changed since 12:35 UTC on 24 December and the player only loads, though the owner still lists it as live. Look again on 28 December."
+ },
+ "mount-washington-cog-railway-the-base-station": {
+  "seen": "2026-12-24",
+  "why": "The stream ended on 24 December and the owner has no new one. The two cams at Waumbek Station, higher up the line, are on."
  }
 }
