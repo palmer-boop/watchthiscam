@@ -409,18 +409,6 @@
   "why": "The stream has ended (player: this live stream recording is not available) and the channel shows no new one of this camera today.",
   "until": "2026-12-28"
  },
- "nikko-lake-chuzenji-from-kojoen": {
-  "last": "2026-12-24",
-  "seen": "2026-12-24",
-  "why": "The stream has ended (player: this live stream recording is not available) and the channel shows no new one of this camera today.",
-  "until": "2026-12-28"
- },
- "nikko-chuzenji-onsen-street": {
-  "last": "2026-12-24",
-  "seen": "2026-12-24",
-  "why": "The stream has ended (player: this live stream recording is not available) and the channel shows no new one of this camera today.",
-  "until": "2026-12-28"
- },
  "egrianbar-a-green-valley-near-the-black-sea": {
   "last": "2026-12-24",
   "seen": "2026-12-24",
@@ -491,5 +479,17 @@
   "turn": 1,
   "seen": "2026-12-24",
   "why": "Three streams at once, each under a new address every twelve hours; YouTube’s own list of them sometimes plays an old recording first."
+ },
+ "shibuya-scramble-crossing-camera": {
+  "last": "2026-12-23",
+  "seen": "2026-12-24",
+  "why": "The channel has made this stream private.",
+  "until": "2026-12-28"
+ },
+ "copacabana-beach-rio-de-janeiro-posto-6": {
+  "last": "2026-12-22",
+  "seen": "2026-12-24",
+  "why": "The stream ended on 23 December and has not started again.",
+  "until": "2026-12-28"
  }
 }

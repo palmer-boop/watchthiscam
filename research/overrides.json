@@ -5840,20 +5840,6 @@
   "category": "transport",
   "hand": 1
  },
- "UVixM2JXwQs": {
-  "note": "Nikko: Lake Chuzenji from Kojoen",
-  "name": "Nikko: Lake Chuzenji from Kojoen",
-  "country": "JP",
-  "category": "nature",
-  "hand": 1
- },
- "rDkbIh0RHHs": {
-  "note": "Nikko: Chuzenji Onsen street",
-  "name": "Nikko: Chuzenji Onsen street",
-  "country": "JP",
-  "category": "city",
-  "hand": 1
- },
  "hVj035drzrQ": {
   "note": "Broome Bird Observatory: Banjo's bower",
   "name": "Broome Bird Observatory: Banjo's bower",
@@ -20944,6 +20930,516 @@
   "country": "CZ",
   "category": "city",
   "area": "Prague",
+  "hand": 1
+ },
+ "--cfUFc_sU8": {
+  "note": "Gioiosa Marea: the green hills and the coast from above",
+  "name": "Gioiosa Marea: the green hills and the coast from above",
+  "country": "IT",
+  "category": "nature",
+  "area": "Gioiosa Marea, Sicily",
+  "hand": 1
+ },
+ "Q4K4uhwdl7E": {
+  "note": "Marsala: the Egadi Islands on the horizon",
+  "name": "Marsala: the Egadi Islands on the horizon",
+  "country": "IT",
+  "category": "nature",
+  "area": "Marsala, Sicily",
+  "hand": 1
+ },
+ "uxv4aRvSHFM": {
+  "note": "Furnari, Sicily: the gulf from a farm on the hill",
+  "name": "Furnari, Sicily: the gulf from a farm on the hill",
+  "country": "IT",
+  "category": "nature",
+  "area": "Furnari, Sicily",
+  "hand": 1
+ },
+ "k05vYT5v9hA": {
+  "note": "Pietrasanta: the cathedral square",
+  "name": "Pietrasanta: the cathedral square",
+  "country": "IT",
+  "category": "city",
+  "area": "Pietrasanta, Tuscany",
+  "hand": 1
+ },
+ "b66MhBy9J3o": {
+  "note": "Genoa: Nervi and the sea from Sant'Ilario",
+  "name": "Genoa: Nervi and the sea from Sant'Ilario",
+  "country": "IT",
+  "category": "nature",
+  "area": "Genoa, Liguria",
+  "hand": 1
+ },
+ "0qChs9PkjgA": {
+  "note": "Limone Piemonte: snowy peaks above the San Giovanni valley",
+  "name": "Limone Piemonte: snowy peaks above the San Giovanni valley",
+  "country": "IT",
+  "category": "mountain",
+  "area": "Limone Piemonte, Piedmont",
+  "hand": 1
+ },
+ "t_kuiocBz0U": {
+  "note": "Montalcino: the old village of Camigliano",
+  "name": "Montalcino: the old village of Camigliano",
+  "country": "IT",
+  "category": "nature",
+  "area": "Montalcino, Tuscany",
+  "hand": 1
+ },
+ "yifiJNYlRMI": {
+  "note": "Santa Cesarea Terme: the spa town above the sea",
+  "name": "Santa Cesarea Terme: the spa town above the sea",
+  "country": "IT",
+  "category": "nature",
+  "area": "Santa Cesarea Terme, Puglia",
+  "hand": 1
+ },
+ "9njNf0KTNDk": {
+  "note": "Cingoli: old roofs high above the Marche",
+  "name": "Cingoli: old roofs high above the Marche",
+  "country": "IT",
+  "category": "city",
+  "area": "Cingoli, Marche",
+  "hand": 1
+ },
+ "JAaJhRRw_ug": {
+  "note": "Gemona del Friuli: the cathedral and the castle",
+  "name": "Gemona del Friuli: the cathedral and the castle",
+  "country": "IT",
+  "category": "city",
+  "area": "Gemona del Friuli, Friuli",
+  "hand": 1
+ },
+ "6iWjqVt8jmE": {
+  "note": "Ischia: boats in the harbour",
+  "name": "Ischia: boats in the harbour",
+  "country": "IT",
+  "category": "harbour",
+  "area": "Ischia, Campania",
+  "hand": 1
+ },
+ "Olvu7Z6_7x0": {
+  "note": "Monteromano: an observatory in the Apennines",
+  "name": "Monteromano: an observatory in the Apennines",
+  "country": "IT",
+  "category": "space",
+  "area": "Brisighella, Emilia-Romagna",
+  "hand": 1
+ },
+ "DlqGr4EKbAM": {
+  "note": "Rapallo: the waterfront and its palms",
+  "name": "Rapallo: the waterfront and its palms",
+  "country": "IT",
+  "category": "harbour",
+  "area": "Rapallo, Liguria",
+  "hand": 1
+ },
+ "sDvwDRWOlBs": {
+  "note": "Monesi di Triora: snowy peaks from a mountain hut",
+  "name": "Monesi di Triora: snowy peaks from a mountain hut",
+  "country": "IT",
+  "category": "mountain",
+  "area": "Triora, Liguria",
+  "hand": 1
+ },
+ "vdaeWOtTS9k": {
+  "note": "Alassio: the marina and Gallinara Island",
+  "name": "Alassio: the marina and Gallinara Island",
+  "country": "IT",
+  "category": "harbour",
+  "area": "Alassio, Liguria",
+  "hand": 1
+ },
+ "uFWQ4xM--f0": {
+  "note": "Chiavari: the marina and the Portofino headland",
+  "name": "Chiavari: the marina and the Portofino headland",
+  "country": "IT",
+  "category": "harbour",
+  "area": "Chiavari, Liguria",
+  "hand": 1
+ },
+ "APd2Se6iNfI": {
+  "note": "Viareggio: the harbour canal and the beach",
+  "name": "Viareggio: the harbour canal and the beach",
+  "country": "IT",
+  "category": "harbour",
+  "area": "Viareggio, Tuscany",
+  "hand": 1
+ },
+ "S6v-8dHcd04": {
+  "note": "Assisi: the Roman temple on Piazza del Comune",
+  "name": "Assisi: the Roman temple on Piazza del Comune",
+  "country": "IT",
+  "category": "landmark",
+  "area": "Assisi, Umbria",
+  "hand": 1
+ },
+ "38wwNVIxRb8": {
+  "note": "Bastia Umbra: Piazza Mazzini and the church",
+  "name": "Bastia Umbra: Piazza Mazzini and the church",
+  "country": "IT",
+  "category": "city",
+  "area": "Bastia Umbra, Umbria",
+  "hand": 1
+ },
+ "u4lFMySaGzA": {
+  "note": "Sierra Morena: a hillside where Iberian lynx pass",
+  "name": "Sierra Morena: a hillside where Iberian lynx pass",
+  "country": "ES",
+  "category": "wildlife",
+  "area": "Sierra Morena, Jaén",
+  "hand": 1
+ },
+ "Y9REn6_4OHk": {
+  "note": "Barbate: Playa del Carmen and the promenade",
+  "name": "Barbate: Playa del Carmen and the promenade",
+  "country": "ES",
+  "category": "beach",
+  "area": "Barbate, Cádiz",
+  "hand": 1
+ },
+ "uaniZ6AKfXs": {
+  "note": "Guardamar del Segura: the view from the castle",
+  "name": "Guardamar del Segura: the view from the castle",
+  "country": "ES",
+  "category": "city",
+  "area": "Guardamar del Segura, Alicante",
+  "hand": 1
+ },
+ "CMdvAF7mPwg": {
+  "note": "Alto Campoo: the snowy ridge at 2,175 metres",
+  "name": "Alto Campoo: the snowy ridge at 2,175 metres",
+  "country": "ES",
+  "category": "mountain",
+  "area": "Alto Campoo, Cantabria",
+  "hand": 1
+ },
+ "N2IjgStpnNE": {
+  "note": "San Emiliano: the Ubiña peaks above Babia",
+  "name": "San Emiliano: the Ubiña peaks above Babia",
+  "country": "ES",
+  "category": "mountain",
+  "area": "San Emiliano, León",
+  "hand": 1
+ },
+ "qnxM8ciM3W8": {
+  "note": "Hammerfest: ships in an Arctic harbour",
+  "name": "Hammerfest: ships in an Arctic harbour",
+  "country": "NO",
+  "category": "harbour",
+  "area": "Hammerfest",
+  "hand": 1
+ },
+ "FwkM8B3ZiPQ": {
+  "note": "Kråkenes lighthouse: waves on the rocks",
+  "name": "Kråkenes lighthouse: waves on the rocks",
+  "country": "NO",
+  "category": "nature",
+  "area": "Kråkenes, Vågsøy",
+  "hand": 1
+ },
+ "FhMFae-SZME": {
+  "note": "Loch Leven, Scotland: the red squirrels' feeder",
+  "name": "Loch Leven, Scotland: the red squirrels' feeder",
+  "country": "GB",
+  "category": "wildlife",
+  "area": "Loch Leven, Scotland",
+  "hand": 1
+ },
+ "Yhs-DLSc1ng": {
+  "note": "Zabrzeż, Poland: the church of St Stanislaus",
+  "name": "Zabrzeż, Poland: the church of St Stanislaus",
+  "country": "PL",
+  "category": "landmark",
+  "area": "Zabrzeż, Lesser Poland",
+  "hand": 1
+ },
+ "HikKTEM_Esw": {
+  "note": "São Vicente, Brazil: the paragliders' take-off hill",
+  "name": "São Vicente, Brazil: the paragliders' take-off hill",
+  "country": "BR",
+  "category": "nature",
+  "area": "São Vicente, São Paulo",
+  "hand": 1
+ },
+ "B4zkUHMP1Mw": {
+  "note": "Santa Fé do Sul, Brazil: the railway station",
+  "name": "Santa Fé do Sul, Brazil: the railway station",
+  "country": "BR",
+  "category": "transport",
+  "area": "Santa Fé do Sul, São Paulo",
+  "hand": 1
+ },
+ "ONzzvXfylak": {
+  "note": "Santa Maria, Brazil: the city beyond the trees",
+  "name": "Santa Maria, Brazil: the city beyond the trees",
+  "country": "BR",
+  "category": "city",
+  "area": "Santa Maria, Rio Grande do Sul",
+  "hand": 1
+ },
+ "ERW0yoIhbDI": {
+  "note": "Cambuci, Brazil: the square and the white church",
+  "name": "Cambuci, Brazil: the square and the white church",
+  "country": "BR",
+  "category": "city",
+  "area": "Cambuci",
+  "hand": 1
+ },
+ "G1HuBgLw28o": {
+  "note": "São José do Calçado, Brazil: the garden square",
+  "name": "São José do Calçado, Brazil: the garden square",
+  "country": "BR",
+  "category": "city",
+  "area": "São José do Calçado, Espírito Santo",
+  "hand": 1
+ },
+ "zW9kLZTpU90": {
+  "note": "Bom Jesus do Itabapoana, Brazil: the town in the hills",
+  "name": "Bom Jesus do Itabapoana, Brazil: the town in the hills",
+  "country": "BR",
+  "category": "city",
+  "area": "Bom Jesus do Itabapoana",
+  "hand": 1
+ },
+ "ZVRUiKmCs84": {
+  "note": "Kalahari Salt Pan, Botswana: waterhole by the palms",
+  "name": "Kalahari Salt Pan, Botswana: waterhole by the palms",
+  "country": "BW",
+  "category": "wildlife",
+  "area": "Makgadikgadi Pans",
+  "hand": 1
+ },
+ "2EZavJUNdLI": {
+  "note": "Selinda, Botswana: the wildlife hide at Twin Pan",
+  "name": "Selinda, Botswana: the wildlife hide at Twin Pan",
+  "country": "BW",
+  "category": "wildlife",
+  "area": "Selinda Reserve",
+  "hand": 1
+ },
+ "-q7PIgn8YLY": {
+  "note": "Lisbon Falls, South Africa: two streams over a cliff",
+  "name": "Lisbon Falls, South Africa: two streams over a cliff",
+  "country": "ZA",
+  "category": "nature",
+  "area": "Mpumalanga",
+  "hand": 1
+ },
+ "zqc0Z2oWmo8": {
+  "note": "Sabi Sand, South Africa: the dam at Ulusaba",
+  "name": "Sabi Sand, South Africa: the dam at Ulusaba",
+  "country": "ZA",
+  "category": "wildlife",
+  "area": "Sabi Sand, Greater Kruger",
+  "hand": 1
+ },
+ "YhXWGJQtEQY": {
+  "note": "Hoedspruit, South Africa: the orphaned rhinos",
+  "name": "Hoedspruit, South Africa: the orphaned rhinos",
+  "country": "ZA",
+  "category": "wildlife",
+  "area": "Hoedspruit, Limpopo",
+  "hand": 1
+ },
+ "6chFyeLJUFY": {
+  "note": "Greyton, South Africa: the valley from the Galgeberg",
+  "name": "Greyton, South Africa: the valley from the Galgeberg",
+  "country": "ZA",
+  "category": "mountain",
+  "area": "Greyton, Western Cape",
+  "hand": 1
+ },
+ "EbdnE0I_Aoo": {
+  "note": "Tarangire, Tanzania: the waterhole at Nimali",
+  "name": "Tarangire, Tanzania: the waterhole at Nimali",
+  "country": "TZ",
+  "category": "wildlife",
+  "area": "Tarangire",
+  "hand": 1
+ },
+ "jIh2FYqMOw0": {
+  "note": "Masai Mara: the plains below Mahali Mzuri",
+  "name": "Masai Mara: the plains below Mahali Mzuri",
+  "country": "KE",
+  "category": "wildlife",
+  "area": "Olare Motorogi Conservancy",
+  "hand": 1
+ },
+ "ZWhvO6R37ck": {
+  "note": "Masai Mara: the river bend at Mahali Mzuri",
+  "name": "Masai Mara: the river bend at Mahali Mzuri",
+  "country": "KE",
+  "category": "wildlife",
+  "area": "Olare Motorogi Conservancy",
+  "hand": 1
+ },
+ "wRRMyiEJ2CQ": {
+  "note": "Azuga: skiers on the Sorica slope",
+  "name": "Azuga: skiers on the Sorica slope",
+  "country": "RO",
+  "category": "ski",
+  "area": "Azuga",
+  "hand": 1
+ },
+ "3HaoDxPHLA4": {
+  "note": "Mejillones, Chile: the old tower and the fishing bay",
+  "name": "Mejillones, Chile: the old tower and the fishing bay",
+  "country": "CL",
+  "category": "harbour",
+  "area": "Mejillones, Antofagasta",
+  "hand": 1
+ },
+ "zPdvR7ZIz90": {
+  "note": "Pichilemu, Chile: the dark beach behind the dunes",
+  "name": "Pichilemu, Chile: the dark beach behind the dunes",
+  "country": "CL",
+  "category": "surf",
+  "area": "Pichilemu",
+  "hand": 1
+ },
+ "C6x5KQnE3Nc": {
+  "note": "San Antonio, Chile: container ships in the port",
+  "name": "San Antonio, Chile: container ships in the port",
+  "country": "CL",
+  "category": "harbour",
+  "area": "San Antonio, Valparaíso",
+  "hand": 1
+ },
+ "UwS7_eZsnqo": {
+  "note": "El Bolsón, Argentina: the main square",
+  "name": "El Bolsón, Argentina: the main square",
+  "country": "AR",
+  "category": "city",
+  "area": "El Bolsón, Río Negro",
+  "hand": 1
+ },
+ "kohQ2uMX834": {
+  "note": "San Clemente del Tuyú: the quiet port on the creek",
+  "name": "San Clemente del Tuyú: the quiet port on the creek",
+  "country": "AR",
+  "category": "harbour",
+  "area": "San Clemente del Tuyú, Buenos Aires",
+  "hand": 1
+ },
+ "2gZIRLmTooM": {
+  "note": "Elistvere, Estonia: the brown bear Mõmmu-Ursula",
+  "name": "Elistvere, Estonia: the brown bear Mõmmu-Ursula",
+  "country": "EE",
+  "category": "wildlife",
+  "area": "Elistvere",
+  "hand": 1
+ },
+ "vsJBqHwnK9w": {
+  "note": "Kalajoki, Finland: the snowy shore and its cabins",
+  "name": "Kalajoki, Finland: the snowy shore and its cabins",
+  "country": "FI",
+  "category": "beach",
+  "area": "Kalajoki",
+  "hand": 1
+ },
+ "PcqbfVAKygo": {
+  "note": "Grímsnes, Iceland: a lava field under a wide sky",
+  "name": "Grímsnes, Iceland: a lava field under a wide sky",
+  "country": "IS",
+  "category": "nature",
+  "area": "Grímsnes",
+  "hand": 1
+ },
+ "9vT9jWnDN5k": {
+  "note": "Sarajevo: the old mosque by the boulevard",
+  "name": "Sarajevo: the old mosque by the boulevard",
+  "country": "BA",
+  "category": "city",
+  "area": "Sarajevo",
+  "hand": 1
+ },
+ "Gx7ToOnsNEA": {
+  "note": "Texel: hens and turkeys in the rescue barn",
+  "name": "Texel: hens and turkeys in the rescue barn",
+  "country": "NL",
+  "category": "wildlife",
+  "area": "Texel",
+  "hand": 1
+ },
+ "1_1svopiuqg": {
+  "note": "Madeira airport: planes at the terminal",
+  "name": "Madeira airport: planes at the terminal",
+  "country": "PT",
+  "category": "transport",
+  "area": "Santa Cruz, Madeira",
+  "hand": 1
+ },
+ "6OgYfTMOmhY": {
+  "note": "Osaka: the neon signs of Dotonbori",
+  "name": "Osaka: the neon signs of Dotonbori",
+  "country": "JP",
+  "category": "city",
+  "area": "Osaka",
+  "hand": 1
+ },
+ "rPNHFcaZSp8": {
+  "note": "Hamamatsu: the crossing on Kajimachi Street",
+  "name": "Hamamatsu: the crossing on Kajimachi Street",
+  "country": "JP",
+  "category": "city",
+  "area": "Hamamatsu, Shizuoka",
+  "hand": 1
+ },
+ "tHMEnSTnFd4": {
+  "note": "Fukui: trains at the station between the towers",
+  "name": "Fukui: trains at the station between the towers",
+  "country": "JP",
+  "category": "transport",
+  "area": "Fukui",
+  "hand": 1
+ },
+ "O4Lr6EdXZqY": {
+  "note": "Otaru: the marina in the snow",
+  "name": "Otaru: the marina in the snow",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Otaru, Hokkaido",
+  "hand": 1
+ },
+ "vqzlwfaXWAE": {
+  "note": "Teotihuacán, Mexico: the great pyramid",
+  "name": "Teotihuacán, Mexico: the great pyramid",
+  "country": "MX",
+  "category": "landmark",
+  "area": "Teotihuacán",
+  "hand": 1
+ },
+ "y7HXA6MueKU": {
+  "note": "Carrara: the station and the marble mountains",
+  "name": "Carrara: the station and the marble mountains",
+  "country": "IT",
+  "category": "mountain",
+  "area": "Carrara, Tuscany",
+  "hand": 1
+ },
+ "_h_ICRmlXgg": {
+  "note": "Måløy: rows of houses above the harbour",
+  "name": "Måløy: rows of houses above the harbour",
+  "country": "NO",
+  "category": "harbour",
+  "area": "Måløy",
+  "hand": 1
+ },
+ "73Cj2TEddCQ": {
+  "note": "Nikko: Lake Chuzenji from Kojoen",
+  "name": "Nikko: Lake Chuzenji from Kojoen",
+  "country": "JP",
+  "category": "nature",
+  "hand": 1
+ },
+ "ks5zO1semyQ": {
+  "note": "Nikko: Chuzenji Onsen street",
+  "name": "Nikko: Chuzenji Onsen street",
+  "country": "JP",
+  "category": "city",
   "hand": 1
  }
 }

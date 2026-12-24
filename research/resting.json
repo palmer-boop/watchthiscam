@@ -689,14 +689,6 @@
   "last": "2026-12-24",
   "since": "2026-12-24"
  },
- "nikko-lake-chuzenji-from-kojoen": {
-  "last": "2026-12-24",
-  "since": "2026-12-24"
- },
- "nikko-chuzenji-onsen-street": {
-  "last": "2026-12-24",
-  "since": "2026-12-24"
- },
  "egrianbar-a-green-valley-near-the-black-sea": {
   "last": "2026-12-24",
   "since": "2026-12-24"
@@ -741,6 +733,14 @@
  "cheyenne-mountain-zoo-colorado-the-giraffes-yard": {
   "own": "https://www.youtube.com/channel/UCjcb1QOtYHCQcbiY9V6zIew/streams",
   "turn": 1,
+  "since": "2026-12-24"
+ },
+ "shibuya-scramble-crossing-camera": {
+  "last": "2026-12-23",
+  "since": "2026-12-24"
+ },
+ "copacabana-beach-rio-de-janeiro-posto-6": {
+  "last": "2026-12-22",
   "since": "2026-12-24"
  },
  "sr-20-at-sr-1-looking-east-c020": {
@@ -835,11 +835,5 @@
  },
  "east-along-sh26-morrinsville-rd": {
   "since": "2026-12-22"
- },
- "shibuya-scramble-crossing-camera": {
-  "since": "2026-12-24"
- },
- "copacabana-beach-rio-de-janeiro-posto-6": {
-  "since": "2026-12-24"
  }
 }
