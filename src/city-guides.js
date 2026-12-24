@@ -228,9 +228,74 @@ module.exports = {
     ],
   },
   // "Puentes Juárez en vivo": the queues for the bridges to El Paso, all of them live video.
+  'city:vancouver-border-crossings': {
+    title: 'Peace Arch and Pacific Highway Border Cams: see the line-up',
+    desc: 'Live cameras and official waiting times at the Peace Arch, Pacific Highway, Aldergrove and Abbotsford border crossings south of Vancouver. Free.',
+    together: 1,
+    intro: 'These are road cameras of the province, with a new picture every few minutes. Pick one, or see them all together.',
+    lede: 'The four roads from the Vancouver area into Washington State: the line-up on camera, and the official waiting times both ways.',
+    picks: [
+      { id: 'peace-arch-border-crossing-the-lanes-into-the-usa', why: 'the cars creep past the white Peace Arch and its park on their way to the American border post.' },
+      { id: 'pacific-highway-border-crossing-the-lanes-into-the-usa', why: 'row after row of cars at the crossing next door, the one that lorries use too.' },
+      { id: 'abbotsford-border-crossing-the-lanes-to-sumas', why: 'cars for Sumas keep right, and the ones arriving in Canada come past on the left.' },
+    ],
+    sections: [
+      { h: 'Which crossing is which', p: [
+        'Peace Arch is where Highway 99 from Vancouver turns into Interstate 5 to Seattle. The Canadian side is also called Douglas. Lorries cannot cross there.',
+        'Pacific Highway is a little further east, at the end of Highway 15, and lorries use it as well as cars. Highway 13 goes through Aldergrove to Lynden, and Highway 11 goes through Abbotsford to Sumas.',
+      ] },
+      { h: 'Is the border open at night?', p: 'Peace Arch, Pacific Highway and Abbotsford are open day and night. At Aldergrove the American side is open from 8 in the morning until midnight, by the clock in Washington State.' },
+      { h: 'Mind the clocks', p: 'The Vancouver area stopped changing its clocks in 2026. From early November to the middle of March it is one hour later there than in Washington State. For the rest of the year the clocks on both sides agree.' },
+    ],
+    faq: [
+      { q: 'Is there a live camera at the Peace Arch border?', a: 'Yes. One camera shows the cars on their last stretch to the American border post, beside the white arch. A second one shows Highway 99 at the duty free shop just before it.' },
+      { q: 'How long is the wait at the border right now?', a: 'The table on this page has the latest official waiting times for cars, into the USA and into Canada. The cameras show you how long the line really is.' },
+      { q: 'Which crossing do lorries use?', a: 'Pacific Highway, Aldergrove and Abbotsford all take lorries. Peace Arch does not.' },
+    ],
+  },
+  'city:peace-bridge': {
+    title: 'Peace Bridge Cams: the wait at Fort Erie and Buffalo now',
+    desc: 'Live video from both ends of the Peace Bridge between Fort Erie, Ontario and Buffalo, New York, with the official waiting times both ways. Free.',
+    together: 1,
+    intro: 'These are live video cams from the people who run the bridge, day and night. Pick one, or see them all together.',
+    lede: 'Both ends of the Peace Bridge between Fort Erie and Buffalo, with the official waiting times for this bridge and two more near Niagara Falls.',
+    picks: [
+      { id: 'peace-bridge-the-american-border-lanes-in-buffalo', why: 'the American end of the bridge, where drivers from Canada wait for the border booths.' },
+      { id: 'peace-bridge-the-canadian-border-booths', why: 'cars from Buffalo spread over the lanes to the Canadian border booths.' },
+      { id: 'peace-bridge-the-motorway-from-ontario', why: 'the very end of the QEW in Fort Erie, where the way to the bridge begins.' },
+    ],
+    sections: [
+      { h: 'Which camera shows what', p: 'Going to the USA? Look at the motorway from Ontario first, then at the American border lanes in Buffalo. Going to Canada? Look at the traffic to Canada, then at the Canadian border booths. Lorries have a yard of their own at the Canadian end, with its own camera.' },
+      { h: 'If the line is long', p: 'The Rainbow Bridge at Niagara Falls and the Lewiston-Queenston Bridge north of it cross the same river. The table has the waiting times for all three, so you can compare them before you set off. The Rainbow Bridge is for cars and people on foot, not for lorries.' },
+    ],
+    faq: [
+      { q: 'Is there a live camera at the Peace Bridge?', a: 'Yes. The bridge authority streams live video from both ends of the bridge, day and night, and you can watch it here for free.' },
+      { q: 'How long is the wait at the Peace Bridge right now?', a: 'The table on this page has the latest official waiting times for cars, into the USA and into Canada. The cameras show you how long the line really is.' },
+    ],
+  },
+  'city:ciudad-acuna-and-del-rio': {
+    title: 'Ciudad Acuña to Del Rio Border Bridge Cam: see the queue',
+    desc: 'Live cameras in Ciudad Acuña, Mexico and Del Rio, Texas: the border bridge, the street that leads to it and the Macroplaza, with the official wait. Free.',
+    local: ['es', 'Puente internacional de Ciudad Acuña a Del Rio, en vivo'],
+    together: 1,
+    intro: 'These are live video cams from a local radio station, day and night, with music. Pick one, or see them all together.',
+    lede: 'The bridge from Ciudad Acuña to Del Rio in Texas, the streets on both sides, and the official waiting time into the USA.',
+    picks: [
+      { id: 'ciudad-acuna-the-border-bridge-to-del-rio-texas', why: 'the long bridge over the Rio Grande, with the cars on their way to Texas.' },
+      { id: 'ciudad-acuna-the-street-to-the-border-bridge', why: 'the street that leads to the customs building and the bridge.' },
+      { id: 'ciudad-acuna-the-macroplaza', why: 'the big open square of the town, with palm trees and a tall arch.' },
+    ],
+    sections: [
+      { h: 'About the bridge', p: 'It crosses the Rio Grande, which people in Mexico call the Río Bravo. The crossing is open day and night, for cars, lorries and people on foot.' },
+    ],
+    faq: [
+      { q: 'How long is the wait at the Del Rio bridge right now?', a: 'The table on this page has the latest official waiting time for cars going into the USA. The cameras show you the line itself.' },
+      { q: 'Why is there music on these cameras?', a: 'A local radio station runs them and plays its music over the picture. You can turn the sound off in the player.' },
+    ],
+  },
   'city:ciudad-juarez': {
     title: 'Ciudad Juárez Border Bridge Cams: the queues to El Paso',
-    desc: 'Live cameras at the bridges between Ciudad Juárez and El Paso: Zaragoza, Córdova-Américas, Paso del Norte and Lerdo. See the queues right now, free.',
+    desc: 'Live cameras and official waiting times at the bridges between Ciudad Juárez and El Paso: Zaragoza, Córdova-Américas, Paso del Norte and Lerdo. Free.',
     local: ['es', 'Puentes internacionales de Ciudad Juárez en vivo'],
     together: 1,
     intro: 'These are live video cams, day and night. Pick one, or see them all together.',
@@ -251,7 +316,7 @@ module.exports = {
     faq: [
       { q: 'Is there a live camera at the Zaragoza bridge?', a: 'Yes, there are three: one on the queue of cars, one on the lorries on their way up to the bridge, and one on the toll booths.' },
       { q: 'Which bridge to El Paso has no toll?', a: 'Córdova-Américas, also called the Bridge of the Americas. You pay a toll on the others.' },
-      { q: 'Do the cameras show how long the wait is?', a: 'They show the line of cars, not a number of minutes. US Customs and Border Protection publishes the waiting times for every bridge on its own website.' },
+      { q: 'How long is the wait into El Paso right now?', a: 'The table on this page has the latest official waiting times for every bridge, for normal lanes, Ready Lanes and SENTRI. The cameras show you how long the line really is.' },
     ],
   },
   'city:sydney': {

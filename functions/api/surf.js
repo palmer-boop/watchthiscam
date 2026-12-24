@@ -3,8 +3,9 @@
 // The spots come from research/surf-spots.json through build.js. A spot with no figure is left out, never guessed.
 import SPOTS from '../../fn-data/surf.js';
 
-const UA = { headers: { 'User-Agent': 'watchthiscam.com surf page (https://www.watchthiscam.com/about)', Accept: 'application/json' } };
-const get = async url => { const r = await fetch(url, { ...UA, signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); };
+// MET Norway wants every caller to say who it is (their terms of service); for the American service any program name will do.
+const who = url => url.startsWith('https://api.met.no/') ? 'watchthiscam.com surf page (https://www.watchthiscam.com/about)' : 'wave-forecast-reader/1.0';
+const get = async url => { const r = await fetch(url, { headers: { 'User-Agent': who(url), Accept: 'application/json' }, signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); };
 const num = (x, d) => x == null ? null : +(+x).toFixed(d);
 
 function at(prop, t) {

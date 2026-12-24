@@ -7936,6 +7936,18 @@
   "source": "https://www.youtube.com/watch?v=mp3RS0y77tY"
  },
  {
+  "id": "ciudad-juarez-the-start-of-the-paso-del-norte-bridge",
+  "name": "Ciudad Juárez: the start of the Paso del Norte bridge",
+  "country": "MX",
+  "area": "Ciudad Juárez",
+  "category": "traffic",
+  "type": "youtube",
+  "videoId": "0Pg3S6s76IE",
+  "channel": "Fideicomiso de Puentes Fronterizos de Chihuahua",
+  "watching": "5 watching",
+  "source": "https://www.youtube.com/watch?v=0Pg3S6s76IE"
+ },
+ {
   "id": "mount-washington-observatory-deck",
   "name": "Mount Washington Observatory Deck",
   "country": "US",
@@ -11107,7 +11119,8 @@
   "videoId": "DnUFAShZKus",
   "channel": "PeaceBridgeAuthority",
   "watching": "4 watching",
-  "source": "https://www.youtube.com/watch?v=DnUFAShZKus"
+  "source": "https://www.youtube.com/watch?v=DnUFAShZKus",
+  "area": "Fort Erie, Ontario"
  },
  {
   "id": "takapuna-boating-club",
@@ -39590,6 +39603,200 @@
   "channel": "備中松山城雲海展望台ライブカメラ",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=KKF2DH4KUfQ"
+ },
+ {
+  "id": "peace-bridge-the-american-border-lanes-in-buffalo",
+  "name": "Peace Bridge: the American border lanes in Buffalo",
+  "country": "US",
+  "state": "New York",
+  "area": "Buffalo",
+  "category": "traffic",
+  "type": "youtube",
+  "videoId": "9En2186vo5g",
+  "channel": "PeaceBridgeAuthority",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=9En2186vo5g"
+ },
+ {
+  "id": "peace-bridge-the-canadian-border-booths",
+  "name": "Peace Bridge: the Canadian border booths",
+  "country": "CA",
+  "area": "Fort Erie, Ontario",
+  "category": "traffic",
+  "type": "youtube",
+  "videoId": "WPMgP2C3_co",
+  "channel": "PeaceBridgeAuthority",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=WPMgP2C3_co"
+ },
+ {
+  "id": "peace-bridge-the-motorway-from-ontario",
+  "name": "Peace Bridge: the motorway from Ontario",
+  "country": "CA",
+  "area": "Fort Erie, Ontario",
+  "category": "traffic",
+  "type": "youtube",
+  "videoId": "SETJ79HmwI0",
+  "channel": "PeaceBridgeAuthority",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=SETJ79HmwI0"
+ },
+ {
+  "id": "peace-bridge-lorries-at-the-canadian-customs",
+  "name": "Peace Bridge: lorries at the Canadian customs",
+  "country": "CA",
+  "area": "Fort Erie, Ontario",
+  "category": "traffic",
+  "type": "youtube",
+  "videoId": "g9hNGJxw6Yw",
+  "channel": "PeaceBridgeAuthority",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=g9hNGJxw6Yw"
+ },
+ {
+  "id": "ciudad-juarez-the-lanes-of-the-lerdo-bridge",
+  "name": "Ciudad Juárez: the lanes of the Lerdo bridge",
+  "country": "MX",
+  "area": "Ciudad Juárez",
+  "category": "traffic",
+  "type": "youtube",
+  "videoId": "CYhISA_wFQ8",
+  "channel": "Fideicomiso de Puentes Fronterizos de Chihuahua",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=CYhISA_wFQ8"
+ },
+ {
+  "id": "ciudad-juarez-the-avenue-to-the-zaragoza-bridge",
+  "name": "Ciudad Juárez: the avenue to the Zaragoza bridge",
+  "country": "MX",
+  "area": "Ciudad Juárez",
+  "category": "traffic",
+  "type": "youtube",
+  "videoId": "o5h9RB7qwY8",
+  "channel": "Fideicomiso de Puentes Fronterizos de Chihuahua",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=o5h9RB7qwY8"
+ },
+ {
+  "id": "piedras-negras-the-square-and-the-queue-for-bridge-1",
+  "name": "Piedras Negras: the square and the queue for Bridge 1",
+  "country": "MX",
+  "area": "Piedras Negras, Coahuila",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "nRQHrh_mtOM",
+  "channel": "Municipio de Piedras Negras Coahuila",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=nRQHrh_mtOM"
+ },
+ {
+  "id": "piedras-negras-the-road-to-bridge-2",
+  "name": "Piedras Negras: the road to Bridge 2",
+  "country": "MX",
+  "area": "Piedras Negras, Coahuila",
+  "category": "traffic",
+  "type": "youtube",
+  "videoId": "9c8hO398vCc",
+  "channel": "Ruta Fiscal PN Puentes internacionales I y II",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=9c8hO398vCc"
+ },
+ {
+  "id": "piedras-negras-both-border-bridges-on-one-screen",
+  "name": "Piedras Negras: both border bridges on one screen",
+  "country": "MX",
+  "area": "Piedras Negras, Coahuila",
+  "category": "traffic",
+  "type": "youtube",
+  "videoId": "kHU1RMS5SJo",
+  "channel": "Super Channel 12 Puentes Internacionales",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=kHU1RMS5SJo"
+ },
+ {
+  "id": "ciudad-acuna-the-border-bridge-to-del-rio-texas",
+  "name": "Ciudad Acuña: the border bridge to Del Rio, Texas",
+  "country": "MX",
+  "area": "Ciudad Acuña, Coahuila",
+  "category": "traffic",
+  "type": "youtube",
+  "videoId": "xjLwTutCROE",
+  "channel": "Live Cam Del Rio-Acuña",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=xjLwTutCROE"
+ },
+ {
+  "id": "ciudad-acuna-the-street-to-the-border-bridge",
+  "name": "Ciudad Acuña: the street to the border bridge",
+  "country": "MX",
+  "area": "Ciudad Acuña, Coahuila",
+  "category": "traffic",
+  "type": "youtube",
+  "videoId": "vyuRvTK9byQ",
+  "channel": "Live Cam Del Rio-Acuña",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=vyuRvTK9byQ"
+ },
+ {
+  "id": "ciudad-acuna-the-macroplaza",
+  "name": "Ciudad Acuña: the Macroplaza",
+  "country": "MX",
+  "area": "Ciudad Acuña, Coahuila",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "iYgYcl-uSh0",
+  "channel": "Live Cam Del Rio-Acuña",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=iYgYcl-uSh0"
+ },
+ {
+  "id": "ciudad-acuna-the-road-to-the-shopping-centres",
+  "name": "Ciudad Acuña: the road to the shopping centres",
+  "country": "MX",
+  "area": "Ciudad Acuña, Coahuila",
+  "category": "traffic",
+  "type": "youtube",
+  "videoId": "TLsk1NJtG20",
+  "channel": "Live Cam Del Rio-Acuña",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=TLsk1NJtG20"
+ },
+ {
+  "id": "del-rio-texas-veterans-boulevard",
+  "name": "Del Rio, Texas: Veterans Boulevard",
+  "country": "US",
+  "state": "Texas",
+  "area": "Del Rio",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "kXve34XzLc8",
+  "channel": "Live Cam Del Rio-Acuña",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=kXve34XzLc8"
+ },
+ {
+  "id": "agua-prieta-the-street-to-the-border-from-the-east",
+  "name": "Agua Prieta: the street to the border from the east",
+  "country": "MX",
+  "area": "Agua Prieta, Sonora",
+  "category": "traffic",
+  "type": "youtube",
+  "videoId": "EzMji4v-XUY",
+  "channel": "k multimedios",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=EzMji4v-XUY"
+ },
+ {
+  "id": "agua-prieta-the-street-to-the-border-from-the-west",
+  "name": "Agua Prieta: the street to the border from the west",
+  "country": "MX",
+  "area": "Agua Prieta, Sonora",
+  "category": "traffic",
+  "type": "youtube",
+  "videoId": "LWg6h9jAOKM",
+  "channel": "k multimedios",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=LWg6h9jAOKM"
  },
  {
   "id": "zlin-namesti-miru",
@@ -74572,7 +74779,8 @@
    "forest",
    "mountain"
   ],
-  "why": "Tall evergreens, a bend in the road and steep mountains, white in winter. The dam itself is not in the picture."
+  "why": "Tall evergreens, a bend in the road and steep mountains, white in winter. The dam itself is not in the picture.",
+  "tz": "America/Vancouver"
  },
  {
   "id": "yale-village-under-the-fraser-canyon-peaks",
@@ -80571,5 +80779,754 @@
   "lat": 1.26,
   "lon": 103.82361,
   "why": "The monorail track and the road from Sentosa to the city, with the white VivoCity mall at the end."
+ },
+ {
+  "id": "peace-arch-border-crossing-the-lanes-into-the-usa",
+  "name": "Peace Arch border crossing: the lanes into the USA",
+  "country": "CA",
+  "category": "landmark",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Surrey, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/13.jpg",
+  "refreshSeconds": 300,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/13",
+  "lat": 49.0021,
+  "lon": -122.75705,
+  "tags": [
+   "border",
+   "peace arch",
+   "blaine"
+  ],
+  "why": "Cars on their way to the American border post pass the white Peace Arch in its park, beside the railway.",
+  "tz": "America/Vancouver"
+ },
+ {
+  "id": "peace-arch-border-crossing-highway-99-at-the-duty-free",
+  "name": "Peace Arch border crossing: Highway 99 at the duty free",
+  "country": "CA",
+  "category": "traffic",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Surrey, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/445.jpg",
+  "refreshSeconds": 300,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/445",
+  "lat": 49.0074,
+  "lon": -122.75789,
+  "tags": [
+   "border",
+   "peace arch"
+  ],
+  "why": "The last stretch of Highway 99 before the border, with the duty free shop on the right."
+ },
+ {
+  "id": "pacific-highway-border-crossing-the-lanes-into-the-usa",
+  "name": "Pacific Highway border crossing: the lanes into the USA",
+  "country": "CA",
+  "category": "traffic",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Surrey, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/15.jpg",
+  "refreshSeconds": 360,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/15",
+  "lat": 49.00304,
+  "lon": -122.73563,
+  "tags": [
+   "border",
+   "truck crossing",
+   "blaine"
+  ],
+  "why": "Row after row of cars can line up here for the American border post, at the crossing that lorries use too."
+ },
+ {
+  "id": "pacific-highway-border-crossing-the-road-from-surrey",
+  "name": "Pacific Highway border crossing: the road from Surrey",
+  "country": "CA",
+  "category": "traffic",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Surrey, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/564.jpg",
+  "refreshSeconds": 300,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/564",
+  "lat": 49.00664,
+  "lon": -122.73508,
+  "tags": [
+   "border",
+   "truck crossing"
+  ],
+  "why": "Cars drive away from the camera, down Highway 15 to the border. A long queue comes all the way back into view."
+ },
+ {
+  "id": "aldergrove-border-crossing-the-road-south-to-lynden",
+  "name": "Aldergrove border crossing: the road south to Lynden",
+  "country": "CA",
+  "category": "traffic",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Aldergrove, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/169.jpg",
+  "refreshSeconds": 300,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/169",
+  "lat": 49.00364,
+  "lon": -122.48504,
+  "tags": [
+   "border",
+   "lynden"
+  ],
+  "why": "Cars turn past the duty free shop and join the queue for the American side."
+ },
+ {
+  "id": "abbotsford-border-crossing-the-lanes-to-sumas",
+  "name": "Abbotsford border crossing: the lanes to Sumas",
+  "country": "CA",
+  "category": "traffic",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Abbotsford, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/170.jpg",
+  "refreshSeconds": 300,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/170",
+  "lat": 49.00433,
+  "lon": -122.26511,
+  "tags": [
+   "border",
+   "huntingdon",
+   "sumas"
+  ],
+  "why": "Drivers for the USA keep right here, and cars arriving in Canada come past on the left."
+ },
+ {
+  "id": "port-mann-bridge-highway-1-over-the-fraser-river",
+  "name": "Port Mann Bridge: Highway 1 over the Fraser River",
+  "country": "CA",
+  "category": "landmark",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Surrey, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/292.jpg",
+  "refreshSeconds": 900,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/292",
+  "lat": 49.21013,
+  "lon": -122.80746,
+  "tags": [
+   "bridge"
+  ],
+  "why": "Two tall towers and fans of white cables carry Highway 1 across the Fraser River, east of Vancouver."
+ },
+ {
+  "id": "kelowna-the-long-bridge-over-okanagan-lake",
+  "name": "Kelowna: the long bridge over Okanagan Lake",
+  "country": "CA",
+  "category": "landmark",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Kelowna, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/149.jpg",
+  "refreshSeconds": 300,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/149",
+  "lat": 49.88131,
+  "lon": -119.5019,
+  "tags": [
+   "bridge",
+   "okanagan"
+  ],
+  "why": "Traffic on the William R. Bennett Bridge, the floating bridge between Kelowna and West Kelowna."
+ },
+ {
+  "id": "fraser-canyon-the-alexandra-bridge-on-highway-1",
+  "name": "Fraser Canyon: the Alexandra Bridge on Highway 1",
+  "country": "CA",
+  "category": "landmark",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Fraser Canyon, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/912.jpg",
+  "refreshSeconds": 840,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/912",
+  "lat": 49.69983,
+  "lon": -121.41098,
+  "tags": [
+   "bridge"
+  ],
+  "why": "Highway 1 crosses the Fraser River here, between rock walls and thick forest."
+ },
+ {
+  "id": "glade-the-little-cable-ferry-on-the-kootenay-river",
+  "name": "Glade: the little cable ferry on the Kootenay River",
+  "country": "CA",
+  "category": "harbour",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Glade, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/1117.jpg",
+  "refreshSeconds": 900,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/1117",
+  "lat": 49.3956,
+  "lon": -117.54621,
+  "tags": [
+   "ferry"
+  ],
+  "why": "A small cable ferry carries cars over the Kootenay River, from one ramp to the other and back again."
+ },
+ {
+  "id": "needles-the-road-down-to-the-arrow-lake-ferry",
+  "name": "Needles: the road down to the Arrow Lake ferry",
+  "country": "CA",
+  "category": "mountain",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Needles, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/1043.jpg",
+  "refreshSeconds": 840,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/1043",
+  "lat": 49.87291,
+  "lon": -118.09986,
+  "tags": [
+   "ferry"
+  ],
+  "why": "Highway 6 bends down through the trees to the cable ferry for Fauquier, with the long lake behind."
+ },
+ {
+  "id": "skidegate-haida-gwaii-the-shore-road-by-the-ferry",
+  "name": "Skidegate, Haida Gwaii: the shore road by the ferry",
+  "country": "CA",
+  "category": "harbour",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Haida Gwaii, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/197.jpg",
+  "refreshSeconds": 600,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/197",
+  "lat": 53.24725,
+  "lon": -132.00963,
+  "tags": [
+   "ferry",
+   "haida gwaii"
+  ],
+  "why": "The road runs right beside the water, and cars line up along it when a ferry is due."
+ },
+ {
+  "id": "nanaimo-the-departure-bay-ferry-terminal",
+  "name": "Nanaimo: the Departure Bay ferry terminal",
+  "country": "CA",
+  "category": "harbour",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Nanaimo, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/743.jpg",
+  "refreshSeconds": 900,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/743",
+  "lat": 49.18912,
+  "lon": -123.95174,
+  "tags": [
+   "ferry",
+   "vancouver island"
+  ],
+  "why": "Cars gather in the lanes here for the ferry across to Horseshoe Bay, near Vancouver."
+ },
+ {
+  "id": "revelstoke-a-snowshed-on-the-trans-canada-highway",
+  "name": "Revelstoke: a snowshed on the Trans-Canada Highway",
+  "country": "CA",
+  "category": "mountain",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Revelstoke, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/1161.jpg",
+  "refreshSeconds": 900,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/1161",
+  "lat": 51.20126,
+  "lon": -117.74542,
+  "tags": [
+   "rogers pass",
+   "avalanche"
+  ],
+  "why": "Lorries drive through a yellow snowshed, a roof over the road that lets avalanches slide across the top."
+ },
+ {
+  "id": "coquihalla-highway-steep-walls-at-box-canyon",
+  "name": "Coquihalla Highway: steep walls at Box Canyon",
+  "country": "CA",
+  "category": "mountain",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Hope, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/674.jpg",
+  "refreshSeconds": 720,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/674",
+  "lat": 49.57559,
+  "lon": -121.17985,
+  "tags": [
+   "coquihalla"
+  ],
+  "why": "Highway 5 climbs between steep mountains here. In winter lorries stop beside it to put on their chains."
+ },
+ {
+  "id": "kootenay-pass-the-top-of-the-road-to-creston",
+  "name": "Kootenay Pass: the top of the road to Creston",
+  "country": "CA",
+  "category": "mountain",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Salmo, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/5.jpg",
+  "refreshSeconds": 900,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/5",
+  "lat": 49.05873,
+  "lon": -117.04077,
+  "tags": [
+   "mountain pass"
+  ],
+  "why": "The summit of Highway 3 between Salmo and Creston, with a car park that skiers use in winter."
+ },
+ {
+  "id": "allison-pass-the-top-of-the-road-in-manning-park",
+  "name": "Allison Pass: the top of the road in Manning Park",
+  "country": "CA",
+  "category": "mountain",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Manning Park, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/1112.jpg",
+  "refreshSeconds": 480,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/1112",
+  "lat": 49.116,
+  "lon": -120.867,
+  "tags": [
+   "mountain pass"
+  ],
+  "why": "Highway 3 goes over the Cascade Mountains here, through tall evergreen forest."
+ },
+ {
+  "id": "sunday-summit-highway-3-on-the-way-to-princeton",
+  "name": "Sunday Summit: Highway 3 on the way to Princeton",
+  "country": "CA",
+  "category": "mountain",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Princeton, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/246.jpg",
+  "refreshSeconds": 900,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/246",
+  "lat": 49.23938,
+  "lon": -120.56231,
+  "tags": [
+   "mountain pass"
+  ],
+  "why": "The road from Manning Park to Princeton drops through open forest, with long hills behind."
+ },
+ {
+  "id": "hope-slide-highway-3-where-a-mountainside-came-down",
+  "name": "Hope Slide: Highway 3 where a mountainside came down",
+  "country": "CA",
+  "category": "mountain",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Hope, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/467.jpg",
+  "refreshSeconds": 1140,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/467",
+  "lat": 49.29762,
+  "lon": -121.26407,
+  "tags": [
+   "landslide"
+  ],
+  "why": "In January 1965 a huge rockslide buried the road here. Today's highway crosses the foot of it."
+ },
+ {
+  "id": "devil-lake-hope-highway-7-below-the-mountains",
+  "name": "Devil Lake, Hope: Highway 7 below the mountains",
+  "country": "CA",
+  "category": "mountain",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Hope, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/726.jpg",
+  "refreshSeconds": 780,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/726",
+  "lat": 49.38841,
+  "lon": -121.46738,
+  "why": "A quiet road between mossy rocks and tall evergreens, just west of Hope, with a mountain at the end of it."
+ },
+ {
+  "id": "castle-junction-banff-peaks-above-the-highway",
+  "name": "Castle Junction, Banff: peaks above the highway",
+  "country": "CA",
+  "category": "mountain",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Banff National Park, Alberta",
+  "imageUrl": "https://www.drivebc.ca/images/558.jpg",
+  "refreshSeconds": 780,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/558",
+  "lat": 51.26397,
+  "lon": -115.93431,
+  "tags": [
+   "banff",
+   "rocky mountains"
+  ],
+  "why": "The Trans-Canada Highway between Banff and Lake Louise, with a row of sharp peaks over the forest."
+ },
+ {
+  "id": "banff-the-trans-canada-highway-between-the-peaks",
+  "name": "Banff: the Trans-Canada Highway between the peaks",
+  "country": "CA",
+  "category": "mountain",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Banff, Alberta",
+  "imageUrl": "https://www.drivebc.ca/images/221.jpg",
+  "refreshSeconds": 420,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/221",
+  "lat": 51.16131,
+  "lon": -115.67366,
+  "tags": [
+   "rocky mountains"
+  ],
+  "why": "Mountains on both sides and dark forest below them, on the main road just west of Banff."
+ },
+ {
+  "id": "field-the-main-road-through-yoho-national-park",
+  "name": "Field: the main road through Yoho National Park",
+  "country": "CA",
+  "category": "mountain",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Field, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/189.jpg",
+  "refreshSeconds": 900,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/189",
+  "lat": 51.3985,
+  "lon": -116.492,
+  "tags": [
+   "rocky mountains"
+  ],
+  "why": "The Trans-Canada Highway runs past the tiny village of Field, shut in by steep mountains."
+ },
+ {
+  "id": "quartz-creek-a-bridge-on-the-trans-canada-highway",
+  "name": "Quartz Creek: a bridge on the Trans-Canada Highway",
+  "country": "CA",
+  "category": "mountain",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Golden, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/487.jpg",
+  "refreshSeconds": 960,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/487",
+  "lat": 51.47988,
+  "lon": -117.35813,
+  "tags": [
+   "bridge"
+  ],
+  "why": "Highway 1 sweeps round a bend high over the creek, between Golden and Rogers Pass."
+ },
+ {
+  "id": "golden-the-town-sign-on-the-trans-canada-highway",
+  "name": "Golden: the town sign on the Trans-Canada Highway",
+  "country": "CA",
+  "category": "traffic",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Golden, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/901.jpg",
+  "refreshSeconds": 720,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/901",
+  "lat": 51.30736,
+  "lon": -116.96631,
+  "why": "The big Golden sign greets drivers where the road from Radium meets Highway 1."
+ },
+ {
+  "id": "crowsnest-pass-highway-3-near-the-alberta-border",
+  "name": "Crowsnest Pass: Highway 3 near the Alberta border",
+  "country": "CA",
+  "category": "mountain",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Sparwood, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/131.jpg",
+  "refreshSeconds": 600,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/131",
+  "lat": 49.65019,
+  "lon": -114.71282,
+  "tags": [
+   "rocky mountains"
+  ],
+  "why": "The southern road over the Rockies runs along a wide valley here, with a line of dark peaks above it."
+ },
+ {
+  "id": "elkford-mountain-peaks-above-the-town",
+  "name": "Elkford: mountain peaks above the town",
+  "country": "CA",
+  "category": "mountain",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Elkford, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/937.jpg",
+  "refreshSeconds": 1020,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/937",
+  "lat": 50.02168,
+  "lon": -114.9167,
+  "tags": [
+   "rocky mountains"
+  ],
+  "why": "A quiet town high in the Elk Valley, with big mountains standing close behind it."
+ },
+ {
+  "id": "lillooet-bare-hills-and-high-peaks-on-highway-99",
+  "name": "Lillooet: bare hills and high peaks on Highway 99",
+  "country": "CA",
+  "category": "mountain",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Lillooet, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/206.jpg",
+  "refreshSeconds": 960,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/206",
+  "lat": 50.74727,
+  "lon": -121.85119,
+  "why": "The road crosses dry, brown slopes above the Fraser River, and steep mountains rise behind the bend."
+ },
+ {
+  "id": "little-fort-highway-5-by-the-north-thompson-river",
+  "name": "Little Fort: Highway 5 by the North Thompson River",
+  "country": "CA",
+  "category": "nature",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Little Fort, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/1110.jpg",
+  "refreshSeconds": 900,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/1110",
+  "lat": 51.43418,
+  "lon": -120.19363,
+  "tags": [
+   "river"
+  ],
+  "why": "Cars and lorries follow the wide river round a bend, between wooded mountains."
+ },
+ {
+  "id": "wood-lake-highway-97-along-the-shore",
+  "name": "Wood Lake: Highway 97 along the shore",
+  "country": "CA",
+  "category": "nature",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Lake Country, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/533.jpg",
+  "refreshSeconds": 900,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/533",
+  "lat": 50.05711,
+  "lon": -119.40765,
+  "tags": [
+   "okanagan"
+  ],
+  "why": "The road between Kelowna and Vernon runs right beside the lake here."
+ },
+ {
+  "id": "kamloops-the-trans-canada-highway-and-dry-hills",
+  "name": "Kamloops: the Trans-Canada Highway and dry hills",
+  "country": "CA",
+  "category": "traffic",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Kamloops, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/1059.jpg",
+  "refreshSeconds": 540,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/1059",
+  "lat": 50.66172,
+  "lon": -120.32446,
+  "why": "Steady traffic through the bare, grassy hills on the edge of Kamloops."
+ },
+ {
+  "id": "peace-river-the-wide-valley-from-highway-29",
+  "name": "Peace River: the wide valley from Highway 29",
+  "country": "CA",
+  "category": "nature",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Fort St. John, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/205.jpg",
+  "refreshSeconds": 900,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/205",
+  "lat": 56.24084,
+  "lon": -121.40409,
+  "tags": [
+   "river"
+  ],
+  "why": "The road drops towards the broad Peace River, west of Fort St. John in the far north-east of the province."
+ },
+ {
+  "id": "horseshoe-bay-the-highway-down-to-howe-sound",
+  "name": "Horseshoe Bay: the highway down to Howe Sound",
+  "country": "CA",
+  "category": "traffic",
+  "type": "image",
+  "net": "drivebc",
+  "area": "West Vancouver, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/1070.jpg",
+  "refreshSeconds": 720,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/1070",
+  "lat": 49.36081,
+  "lon": -123.2719,
+  "tags": [
+   "sea to sky",
+   "ferry"
+  ],
+  "why": "The road drops towards the ferry port, with the sea and the mountains of Howe Sound behind the bridge."
+ },
+ {
+  "id": "lions-bay-a-bend-on-the-sea-to-sky-highway",
+  "name": "Lions Bay: a bend on the Sea to Sky Highway",
+  "country": "CA",
+  "category": "traffic",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Lions Bay, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/765.jpg",
+  "refreshSeconds": 660,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/765",
+  "lat": 49.45662,
+  "lon": -123.23728,
+  "tags": [
+   "sea to sky"
+  ],
+  "why": "The road between Vancouver and Whistler, cut into the steep forest above Howe Sound."
+ },
+ {
+  "id": "squamish-a-footbridge-over-the-sea-to-sky-highway",
+  "name": "Squamish: a footbridge over the Sea to Sky Highway",
+  "country": "CA",
+  "category": "traffic",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Squamish, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/1062.jpg",
+  "refreshSeconds": 900,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/1062",
+  "lat": 49.69091,
+  "lon": -123.14643,
+  "tags": [
+   "sea to sky",
+   "bridge"
+  ],
+  "why": "A slim steel arch carries a footpath over the main road to Whistler."
+ },
+ {
+  "id": "whistler-the-turn-into-the-village-at-village-gate",
+  "name": "Whistler: the turn into the village at Village Gate",
+  "country": "CA",
+  "category": "traffic",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Whistler, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/528.jpg",
+  "refreshSeconds": 960,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/528",
+  "lat": 50.11603,
+  "lon": -122.95922,
+  "tags": [
+   "sea to sky",
+   "whistler"
+  ],
+  "why": "The place where drivers leave the Sea to Sky Highway for Whistler Village."
+ },
+ {
+  "id": "malahat-the-road-over-the-summit-vancouver-island",
+  "name": "Malahat: the road over the summit, Vancouver Island",
+  "country": "CA",
+  "category": "traffic",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Malahat, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/427.jpg",
+  "refreshSeconds": 900,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/427",
+  "lat": 48.56791,
+  "lon": -123.54212,
+  "tags": [
+   "vancouver island"
+  ],
+  "why": "The main road between Victoria and Nanaimo winds over the Malahat, past mossy rock and tall trees."
+ },
+ {
+  "id": "tlell-haida-gwaii-waves-on-the-rocks-by-the-road",
+  "name": "Tlell, Haida Gwaii: waves on the rocks by the road",
+  "country": "CA",
+  "category": "nature",
+  "type": "image",
+  "net": "drivebc",
+  "area": "Haida Gwaii, British Columbia",
+  "imageUrl": "https://www.drivebc.ca/images/1188.jpg",
+  "refreshSeconds": 960,
+  "channel": "BC Ministry of Transportation and Transit (DriveBC)",
+  "source": "https://www.drivebc.ca/cameras/1188",
+  "lat": 53.55736,
+  "lon": -131.92904,
+  "tags": [
+   "waves",
+   "haida gwaii"
+  ],
+  "why": "Waves from the open sea break on the rocks right beside Highway 16. Stormy days are the best ones."
+ },
+ {
+  "id": "deception-island-antarctica-inside-the-crater",
+  "name": "Deception Island, Antarctica: inside the crater",
+  "country": "AQ",
+  "category": "volcano",
+  "type": "image",
+  "net": "ign-es",
+  "area": "Deception Island",
+  "imageUrl": "https://www.ign.es/web/resources/volcanologia/WCM/jpg/DCP_WCM_ultimo.jpg",
+  "refreshSeconds": 900,
+  "channel": "Instituto Geográfico Nacional (IGN), Spain, with SEGEMAR, Argentina",
+  "source": "https://www.ign.es/web/ign/portal/camara-web-antartida",
+  "lat": -62.977,
+  "lon": -60.676,
+  "tags": [
+   "antarctica"
+  ],
+  "why": "The sea has flooded this volcano, and the camera stands on the black beach inside, at a Spanish research base.",
+  "tz": "Antarctica/Palmer"
  }
 ]

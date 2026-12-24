@@ -608,5 +608,13 @@
   "licenceUrl": "https://data.gov.sg/open-data-licence",
   "host": "www.watchthiscam.com",
   "match": "/pic/sg-"
+ },
+ "ign-es": {
+  "name": "Instituto Geográfico Nacional, Spain",
+  "home": "https://www.ign.es/web/ign/portal/camara-web-antartida",
+  "credit": "© Instituto Geográfico Nacional de España, with SEGEMAR (Argentina). The time of the picture is printed in it",
+  "licence": "Free to reuse when the source is named.",
+  "licenceUrl": "https://www.ign.es/web/ign/portal/info-aviso-legal",
+  "host": "www.ign.es"
  }
 }

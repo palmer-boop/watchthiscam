@@ -19632,5 +19632,143 @@
   "category": "landmark",
   "area": "Takahashi, Okayama",
   "hand": 1
+ },
+ "9En2186vo5g": {
+  "note": "Peace Bridge: the American border lanes in Buffalo",
+  "name": "Peace Bridge: the American border lanes in Buffalo",
+  "country": "US",
+  "state": "New York",
+  "category": "traffic",
+  "area": "Buffalo",
+  "hand": 1
+ },
+ "WPMgP2C3_co": {
+  "note": "Peace Bridge: the Canadian border booths",
+  "name": "Peace Bridge: the Canadian border booths",
+  "country": "CA",
+  "category": "traffic",
+  "area": "Fort Erie, Ontario",
+  "hand": 1
+ },
+ "SETJ79HmwI0": {
+  "note": "Peace Bridge: the motorway from Ontario",
+  "name": "Peace Bridge: the motorway from Ontario",
+  "country": "CA",
+  "category": "traffic",
+  "area": "Fort Erie, Ontario",
+  "hand": 1
+ },
+ "g9hNGJxw6Yw": {
+  "note": "Peace Bridge: lorries at the Canadian customs",
+  "name": "Peace Bridge: lorries at the Canadian customs",
+  "country": "CA",
+  "category": "traffic",
+  "area": "Fort Erie, Ontario",
+  "hand": 1
+ },
+ "CYhISA_wFQ8": {
+  "note": "Ciudad Juárez: the lanes of the Lerdo bridge",
+  "name": "Ciudad Juárez: the lanes of the Lerdo bridge",
+  "country": "MX",
+  "category": "traffic",
+  "area": "Ciudad Juárez",
+  "hand": 1
+ },
+ "o5h9RB7qwY8": {
+  "note": "Ciudad Juárez: the avenue to the Zaragoza bridge",
+  "name": "Ciudad Juárez: the avenue to the Zaragoza bridge",
+  "country": "MX",
+  "category": "traffic",
+  "area": "Ciudad Juárez",
+  "hand": 1
+ },
+ "nRQHrh_mtOM": {
+  "note": "Piedras Negras: the square and the queue for Bridge 1",
+  "name": "Piedras Negras: the square and the queue for Bridge 1",
+  "country": "MX",
+  "category": "city",
+  "area": "Piedras Negras, Coahuila",
+  "hand": 1
+ },
+ "9c8hO398vCc": {
+  "note": "Piedras Negras: the road to Bridge 2",
+  "name": "Piedras Negras: the road to Bridge 2",
+  "country": "MX",
+  "category": "traffic",
+  "area": "Piedras Negras, Coahuila",
+  "hand": 1
+ },
+ "kHU1RMS5SJo": {
+  "note": "Piedras Negras: both border bridges on one screen",
+  "name": "Piedras Negras: both border bridges on one screen",
+  "country": "MX",
+  "category": "traffic",
+  "area": "Piedras Negras, Coahuila",
+  "hand": 1
+ },
+ "xjLwTutCROE": {
+  "note": "Ciudad Acuña: the border bridge to Del Rio, Texas",
+  "name": "Ciudad Acuña: the border bridge to Del Rio, Texas",
+  "country": "MX",
+  "category": "traffic",
+  "area": "Ciudad Acuña, Coahuila",
+  "hand": 1
+ },
+ "vyuRvTK9byQ": {
+  "note": "Ciudad Acuña: the street to the border bridge",
+  "name": "Ciudad Acuña: the street to the border bridge",
+  "country": "MX",
+  "category": "traffic",
+  "area": "Ciudad Acuña, Coahuila",
+  "hand": 1
+ },
+ "iYgYcl-uSh0": {
+  "note": "Ciudad Acuña: the Macroplaza",
+  "name": "Ciudad Acuña: the Macroplaza",
+  "country": "MX",
+  "category": "city",
+  "area": "Ciudad Acuña, Coahuila",
+  "hand": 1
+ },
+ "TLsk1NJtG20": {
+  "note": "Ciudad Acuña: the road to the shopping centres",
+  "name": "Ciudad Acuña: the road to the shopping centres",
+  "country": "MX",
+  "category": "traffic",
+  "area": "Ciudad Acuña, Coahuila",
+  "hand": 1
+ },
+ "kXve34XzLc8": {
+  "note": "Del Rio, Texas: Veterans Boulevard",
+  "name": "Del Rio, Texas: Veterans Boulevard",
+  "country": "US",
+  "state": "Texas",
+  "category": "city",
+  "area": "Del Rio",
+  "hand": 1
+ },
+ "EzMji4v-XUY": {
+  "note": "Agua Prieta: the street to the border from the east",
+  "name": "Agua Prieta: the street to the border from the east",
+  "country": "MX",
+  "category": "traffic",
+  "area": "Agua Prieta, Sonora",
+  "hand": 1
+ },
+ "LWg6h9jAOKM": {
+  "note": "Agua Prieta: the street to the border from the west",
+  "name": "Agua Prieta: the street to the border from the west",
+  "country": "MX",
+  "category": "traffic",
+  "area": "Agua Prieta, Sonora",
+  "hand": 1
+ },
+ "0Pg3S6s76IE": {
+  "note": "Ciudad Juárez: the start of the Paso del Norte bridge",
+  "name": "Ciudad Juárez: the start of the Paso del Norte bridge",
+  "country": "MX",
+  "category": "traffic",
+  "area": "Ciudad Juárez",
+  "hand": 1
  }
 }

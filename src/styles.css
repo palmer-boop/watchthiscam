@@ -380,6 +380,22 @@ body.ambient .wtile { aspect-ratio: auto; border: 0; border-radius: 0; }
 .globe-tap[hidden] { display: none; }
 .globe-off + .globe-help { display: none; }
 
+.part .section-head { gap: 4px 16px; }
+
+/* Official waiting times on the pages of border cams */
+.waitbox { margin: 20px 0 26px; max-width: 46em; }
+.waitbox h2 { font-size: 20px; margin: 0 0 4px; }
+.waitbox h3 { font-size: 17px; margin: 0 0 2px; }
+.waitbox table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.35; }
+.waitbox th, .waitbox td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.waitbox thead th { color: var(--muted); font-size: 16px; font-weight: 500; }
+.waitbox tbody th { font-weight: 500; }
+.waitbox td { font-weight: 700; white-space: nowrap; }
+.waitbox td.none { font-weight: 400; color: var(--muted); }
+.waitbox td.long { color: #b3261e; }
+.waitbox td i { white-space: normal; display: block; font-style: normal; font-weight: 400; font-size: 16px; color: var(--muted); }
+.waitnote { font-size: 16px; line-height: 1.5; color: var(--muted); margin: 10px 0 0; }
+
 /* Tides on beach cam pages, and the surf report */
 .tidebox { margin: 22px 0 8px; max-width: 46em; }
 .tidebox h2 { font-size: 20px; margin: 0 0 4px; }
