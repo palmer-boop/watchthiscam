@@ -184,7 +184,7 @@ function playerInner(c) {
   if (wid) return `<iframe class="windyplayer" src="https://webcams.windy.com/webcams/public/embed/player/${wid}/day" allow="autoplay; fullscreen" allowfullscreen title="${esc(c.name)}"></iframe>`;
   const live = c.isMjpeg, now = !live && !!(netOf(c) || {}).bust;   // bust: this operator's fixed address can hand out an old copy, so the time goes behind it from the first moment
   const rest = RESTING[c.id], own = !live && ((OWNTHUMB[c.id] || {}).own || (OWNTHUMB[c.id] || {}).day), pill = rest ? (rest.last ? 'Picture of ' + dayWords(rest.last) : '') : live ? 'LIVE' : 'PHOTO';
-  const pic = `${pill && !isFW(c) ? `<span class="pill${live ? '' : ' snap'}"><span class="dot"></span><span id="campilltxt">${pill}</span></span>\n` : ''}<img class="${c.bars ? 'bars' : 'contain'}" id="camimg"${live || rest ? ` onerror="this.onerror=null;this.src='/ph.svg'"` : own ? ` data-own="${dayWords(own)}" style="background:#000 url(/thumbs/${c.id}.jpg) center/contain no-repeat"` : ''} ${now && !rest ? 'data-u' : 'src'}="${esc(c.imageUrl)}" alt="${esc(c.name)}"${live || rest ? '' : ` data-refresh="${c.refreshSeconds || 300}"`}>`;   // src/static/cam.js fetches the next picture
+  const pic = `${pill && !isFW(c) ? `<span class="pill${live ? '' : ' snap'}${(netOf(c) || {}).corner ? ' low' : ''}"><span class="dot"></span><span id="campilltxt">${pill}</span></span>\n` : ''}<img class="${c.bars ? 'bars' : 'contain'}" id="camimg"${live || rest ? ` onerror="this.onerror=null;this.src='/ph.svg'"` : own ? ` data-own="${dayWords(own)}" style="background:#000 url(/thumbs/${c.id}.jpg) center/contain no-repeat"` : ''} ${now && !rest ? 'data-u' : 'src'}="${esc(c.imageUrl)}" alt="${esc(c.name)}"${live || rest ? '' : ` data-refresh="${c.refreshSeconds || 300}"`}>`;   // src/static/cam.js fetches the next picture
   return isFW(c) ? `<a class="toown" href="${esc(c.source)}" target="_blank" rel="noopener" title="Opens this camera on ${esc(ownSay(c))}">${pic}</a>` : pic;   // the whole picture is the link: that is what its owner asks for
 }
 
@@ -2493,6 +2493,7 @@ const ARTICLES = [
     picks: [
       { id: 'mayon-volcano-is-erupting-in-the-philipp', why: 'An actively erupting volcano in the Philippines. Not a loop, not old footage: the real thing, and it glows after dark.' },
       { id: 'ol-donyo-lodge', why: 'A waterhole at a lodge in Kenya. Elephants, giraffes and whoever else wanders down to drink, and it comes alive after dark.' },
+      { id: 'sierra-morena-a-hillside-where-iberian-lynx-pass', why: 'A hillside in the south of Spain where wild Iberian lynx walk past. In 2001 there were only 62 grown ones left in the world.' },
       { id: 'utopia-village-edge-of-wall-underwater-r', why: 'A camera bolted to a reef wall in the Caribbean, streaming the fish traffic out in the blue. You’ll lose ten minutes easy.' },
       { id: 'southern-camera-in-octopus-tank-at-scien', why: 'A live octopus in a tank at an Oregon science centre. Watch it hunt, sulk, or quietly rearrange its furniture.' },
       { id: 'underwater-manatee-at-homosassa-springs', why: 'Underwater with the manatees at a Florida spring: gentle giants drifting right past the lens.' },
@@ -2553,6 +2554,8 @@ const ARTICLES = [
       { id: 'northern-light-kilpisj-rvi-finland-north', why: 'Kilpisjärvi, in the far north-west corner of Finland, looking north.' },
       { id: 'northern-light-sodankyl-finland-north-vi', why: 'Sodankylä, in the middle of Finnish Lapland, looking north.' },
       { id: 'nallikari-seaside-aurora-cam-oulu', why: 'The seafront at Nallikari in Oulu, Finland. By day it shows the beach, by night the sky.' },
+      { id: 'kalajoki-finland-the-snowy-shore-and-its-cabins', why: 'Kalajoki, on the west coast of Finland, with yellow cabins among the pines. It is one of a network of cameras with its own aurora alert app.' },
+      { id: 'ofotfjord-snowy-peaks-and-the-lights-of-narvik', why: 'The Ofotfjord and the lights of Narvik in the north of Norway, well inside the Arctic Circle. A new photo every few minutes.' },
       { id: 'aurora-camp-moose-mountain-fairbanks', why: 'A northern lights camp on Moose Mountain, north-west of Fairbanks, Alaska.' },
       { id: 'fairbanks-aurora-camera', why: 'Another camera near Fairbanks, Alaska, one of the best-known places in the world for seeing the aurora.' },
       { id: 'northern-lights', why: 'Northern Canada, from the nature camera network explore.org.' },
@@ -2627,6 +2630,7 @@ const ARTICLES = [
       { id: 'new-york-laguardia-airport-and-the-manhattan-skyline', why: 'LaGuardia in New York City, from Flightradar24’s airport cameras.' },
       { id: 'las-vegas-airport-with-views-of-26r-26l', why: 'Harry Reid International in Las Vegas, with a view of runways 26R and 26L.' },
       { id: 'madeira-airport-planes-over-the-sea', why: 'Madeira’s airport, where part of the runway is built out over the sea on pillars. Pilots need special training to land here.' },
+      { id: 'madeira-airport-planes-at-the-terminal', why: 'The same airport from close by. Planes park, load and leave beside the sea, and the next flight is shown on the screen.' },
       { id: 'miami-international-airport', why: 'Miami International Airport in Florida.' },
       { id: 'planespotting-at-prague-vaclav-havel-air', why: 'Václav Havel Airport in Prague, set up for plane spotters.' },
       { id: 'streaming-from-hokkaido-new-chitose-airp', why: 'New Chitose Airport on Hokkaido, in the north of Japan. Worth a look in winter, when the snow arrives.' },
@@ -2653,7 +2657,9 @@ const ARTICLES = [
       { id: 'wsr-blue-anchor-station-camera-1-west-so', why: 'Blue Anchor station on the West Somerset Railway in England, a heritage line that still runs steam.' },
       { id: 'station-amsterdam-centraal-de-vijf-brugg', why: 'The bridges on the approach to Amsterdam Centraal, filmed by ProRail, which runs the Dutch rail network.' },
       { id: 'hamamatsu-cho-railway-tracks-tokyo', why: 'Railway tracks at Hamamatsuchō in central Tokyo.' },
+      { id: 'fukui-trains-at-the-station-between-the-towers', why: 'Fukui Station in Japan, where local trains and the bullet train pull in between tall towers.' },
       { id: 'alishan-forest-railway-camera-taiwan', why: 'The Alishan Forest Railway in Taiwan, a narrow-gauge line that climbs into the mountains.' },
+      { id: 'santa-fe-do-sul-brazil-the-railway-station', why: 'Santa Fé do Sul in Brazil, where freight trains roll past a blue and white country station.' },
       { id: 'galesburg-illinois-usa', why: 'Galesburg, Illinois, a busy BNSF junction.' },
     ],
   },
@@ -3247,7 +3253,8 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   const HOME_NOT = /\b(inside|indoor|studio|nest|feeder|kitten|pupp|office|church|chapel|cathedral|shrine|mass)\b/i;
   // The best 520, and for the picture tiles at least three of every kind from each side of the world, so that a tile always finds one in daylight.
   const BARS = new Set((() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'bars.json'))); } catch (e) { return []; } })());   // pictures with black bars round them (research/net/home/bars.py)
-  const homeFit = ORDER.filter(c => awake(c) && !BARS.has(c.id) && realFrame(c) && !isFW(c) && !c.strip && !c.tour && (LOOKS[c.id] || 3) >= 3 && (LOOKS[c.id] === 5 || !roadOwned(c)) && c.loc !== 'country' && c.mla != null && !HOME_NOT.test(c.name)), homeBest = homeFit.filter(c => SCENIC[c.category] >= 2.5).slice(0, 520);
+  // a picture we saved ourselves (/thumbs/) never changes, so it cannot say what is there now
+  const homeFit = ORDER.filter(c => awake(c) && !BARS.has(c.id) && realFrame(c) && !thumb(c).startsWith('/thumbs/') && !isFW(c) && !(netOf(c) || {}).corner && !c.strip && !c.tour && (LOOKS[c.id] || 3) >= 3 && (LOOKS[c.id] === 5 || !roadOwned(c)) && c.loc !== 'country' && c.mla != null && !HOME_NOT.test(c.name)), homeBest = homeFit.filter(c => SCENIC[c.category] >= 2.5).slice(0, 520);
   // (and two dozen thrills from each side, for the row of thrills, and the cams for the special dates)
   const dated = uniq(Object.values(SPECIAL_DAYS).flatMap(x => x.slice(1))), datedOk = dated.filter(id => homeFit.some(c => c.id === id && !isPhoto(c)));
   if (datedOk.length < dated.length) console.log('SPECIAL DAYS: not there any more, please choose others: ' + dated.filter(id => !datedOk.includes(id)).join(', '));

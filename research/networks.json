@@ -626,5 +626,133 @@
   "licence": "Free to reuse when the source is named.",
   "licenceUrl": "https://www.ign.es/web/ign/portal/info-aviso-legal",
   "host": "www.ign.es"
+ },
+ "urbino": {
+  "name": "Osservatorio Meteorologico Serpieri, University of Urbino",
+  "home": "https://webcam.uniurb.it/",
+  "credit": "Picture: Osservatorio Meteorologico “Alessandro Serpieri”, University of Urbino Carlo Bo",
+  "licence": "Free to use when the source is named and its name at the top left stays in the picture.",
+  "licenceUrl": "https://webcam.uniurb.it/",
+  "host": "webcam.uniurb.it",
+  "corner": true
+ },
+ "campo-dei-fiori": {
+  "name": "Centro Geofisico Prealpino, Varese",
+  "home": "https://www.astrogeo.va.it/",
+  "credit": "Picture: Centro Geofisico Prealpino, Società Astronomica G.V. Schiaparelli, Varese",
+  "licence": "Licence CC BY-SA 4.0.",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "host": "www.astrogeo.va.it"
+ },
+ "borghetto": {
+  "name": "Comune di Borghetto Santo Spirito",
+  "home": "https://comune.borghettosantospirito.sv.it/webcam/",
+  "credit": "Picture: Comune di Borghetto Santo Spirito",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://comune.borghettosantospirito.sv.it/note-legali/",
+  "host": "webcam.rocketway.it",
+  "match": "Borghetto"
+ },
+ "portogruaro": {
+  "name": "Comune di Portogruaro",
+  "home": "https://www.comune.portogruaro.ve.it/",
+  "credit": "Picture: Comune di Portogruaro",
+  "licence": "Published as public domain.",
+  "licenceUrl": "https://www.comune.portogruaro.ve.it/it/documenti_pubblici/webcam-ed-eventi-in-diretta",
+  "host": "www.comune-portogruaro-ve.it"
+ },
+ "livigno": {
+  "name": "Comune di Livigno",
+  "home": "https://www.comune.livigno.so.it/",
+  "credit": "Picture: Comune di Livigno",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://www.comune.livigno.so.it/it/legal_notices",
+  "host": "www.comune.livigno.so.it"
+ },
+ "sotto-il-monte": {
+  "name": "Comune di Sotto il Monte Giovanni XXIII",
+  "home": "https://www.comune.sottoilmontegiovannixxiii.bg.it/",
+  "credit": "Picture: Comune di Sotto il Monte Giovanni XXIII",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://www.comune.sottoilmontegiovannixxiii.bg.it/note-legali",
+  "host": "www.comune.sottoilmontegiovannixxiii.bg.it"
+ },
+ "scanzorosciate": {
+  "name": "Comune di Scanzorosciate",
+  "home": "https://comune.scanzorosciate.bg.it/",
+  "credit": "Picture: Comune di Scanzorosciate",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://comune.scanzorosciate.bg.it/it/legal_notices",
+  "host": "www.webcamscanzorosciate.it"
+ },
+ "valtellina": {
+  "name": "Comunità Montana Valtellina di Tirano",
+  "home": "https://webcam.cmtirano.so.it/",
+  "credit": "Picture: Comunità Montana Valtellina di Tirano",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://www.cmtirano.so.it/note-legali/",
+  "host": "webcam.cmtirano.so.it"
+ },
+ "villetta-barrea": {
+  "name": "Comune di Villetta Barrea",
+  "home": "https://www.comune.villettabarrea.aq.it/",
+  "credit": "Picture: Comune di Villetta Barrea",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://www.comune.villettabarrea.aq.it/it/legal_notices",
+  "host": "webcam.witel.it",
+  "match": "Villetta Barrea"
+ },
+ "bisegna": {
+  "name": "Comune di Bisegna",
+  "home": "https://www.comune.bisegna.aq.it/",
+  "credit": "Picture: Comune di Bisegna",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://www.comune.bisegna.aq.it/note-legali/",
+  "host": "webcam.witel.it",
+  "match": "Bisegna"
+ },
+ "lyon": {
+  "name": "Métropole de Lyon",
+  "home": "https://www.data.gouv.fr/datasets/cameras-web-criter-de-la-metropole-de-lyon",
+  "credit": "Source: Métropole de Lyon, Criter road cameras, the newest picture",
+  "licence": "Licence Ouverte / Open Licence 2.0.",
+  "licenceUrl": "https://www.data.gouv.fr/datasets/cameras-web-criter-de-la-metropole-de-lyon",
+  "host": "download.data.grandlyon.com"
+ },
+ "143b": {
+  "name": "Webcam 143b",
+  "home": "https://143b.ch/",
+  "credit": "Picture: Webcam 143b, 143b.ch",
+  "licence": "Its owner lets every website show it.",
+  "licenceUrl": "https://143b.ch/",
+  "host": "143b.ch"
+ },
+ "ofotfjorden": {
+  "name": "ofotfjorden.no",
+  "home": "https://ofotfjorden.no/en/",
+  "credit": "Photo: Snorre Jensen / ofotfjorden.no",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://ofotfjorden.no/en/usage",
+  "host": "ofotfjorden.no"
+ },
+ "irrsee": {
+  "name": "Irrsee West Webcam",
+  "home": "https://irrseewebcam.sein.at/",
+  "credit": "Webcam: Poidl Vermietung, irrseewebcam.sein.at",
+  "licence": "Its owner offers the picture for other websites.",
+  "licenceUrl": "https://irrseewebcam.sein.at/einbinden-der-webcam-in-andere-seiten/",
+  "host": "irrseewebcam.sein.at"
+ },
+ "blickfix": {
+  "name": "BlickFix",
+  "home": "https://www.blickfix.eu/",
+  "credit": "Video and player: BlickFix, www.blickfix.eu",
+  "licence": "Shown in the operator’s own player, with the code it offers for other websites.",
+  "licenceUrl": "https://www.blickfix.eu/live-streams/",
+  "host": [
+   "tech.blickfix.eu",
+   "stream01.blickfix.com",
+   "stream02.blickfix.com"
+  ]
  }
 }

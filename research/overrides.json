@@ -5840,13 +5840,6 @@
   "category": "transport",
   "hand": 1
  },
- "hVj035drzrQ": {
-  "note": "Broome Bird Observatory: Banjo's bower",
-  "name": "Broome Bird Observatory: Banjo's bower",
-  "country": "AU",
-  "category": "wildlife",
-  "hand": 1
- },
  "1FHJcK48Uis": {
   "note": "Raccoon Saloon: raccoons in an abandoned house",
   "name": "Raccoon Saloon: raccoons in an abandoned house",
@@ -21440,6 +21433,13 @@
   "name": "Nikko: Chuzenji Onsen street",
   "country": "JP",
   "category": "city",
+  "hand": 1
+ },
+ "ojuPOnLhg-o": {
+  "note": "Broome Bird Observatory: Banjo's bower",
+  "name": "Broome Bird Observatory: Banjo's bower",
+  "country": "AU",
+  "category": "wildlife",
   "hand": 1
  }
 }

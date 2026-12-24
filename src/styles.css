@@ -58,7 +58,7 @@ img { max-width: 100%; display: block; }
 .player img.contain { object-fit: contain; background: #000; }
 .player:fullscreen img.bars, .player.fill img.bars { object-fit: cover; }
 .pill { position: absolute; top: 12px; left: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; background: rgba(0, 0, 0, .65);
-  color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .06em; padding: 4px 9px; border-radius: 999px; }
+  color: #fff; font-size: 16px; font-weight: 700; line-height: 1.2; letter-spacing: .02em; padding: 4px 10px; border-radius: 999px; }
 .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 0 rgba(255, 59, 78, .7); animation: pulse 1.8s infinite; }
 .pill.snap .dot { background: #f5b301; animation: none; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(255, 59, 78, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 59, 78, 0); } }
@@ -77,7 +77,7 @@ img { max-width: 100%; display: block; }
 .card:hover { transform: translateY(-3px); border-color: #c4d0e0; text-decoration: none; }
 .card .thumb { position: relative; aspect-ratio: 16 / 9; background: #e8edf4; }
 .card .thumb img { width: 100%; height: 100%; object-fit: cover; }
-.card .thumb .pill { top: 8px; left: 8px; font-size: 11px; }
+.card .thumb .pill { top: 8px; left: 8px; }
 .card .meta { padding: 10px 12px 12px; }
 .card .meta b { display: block; font-size: 15px; line-height: 1.3; }
 .card .meta span { color: var(--muted); font-size: 13px; }
@@ -325,7 +325,7 @@ body.ambient .wtile { aspect-ratio: auto; border: 0; border-radius: 0; }
 .factlist .src { color: var(--muted); font-size: 13px; white-space: nowrap; }
 .secnote { color: var(--muted); margin: -6px 0 14px; max-width: 52em; }
 .card .meta .cond { display: block; color: #3c4657; font-size: 13px; margin-top: 3px; }
-.nowstripe { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; margin: 0 0 8px; color: var(--ink); }
+.nowstripe { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; margin: 0 0 -1px; color: var(--ink); }   /* one line between two of them */
 .nowstripe:hover { text-decoration: none; background: var(--panel); }
 .nowstripe .livedot { margin-right: 0; }
 .nowstripe b { text-transform: uppercase; letter-spacing: .06em; font-size: 13px; color: var(--live); }

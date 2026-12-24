@@ -1,7 +1,7 @@
 /* Cam pages, home page and lists (22 Dec 2026). Nothing a person reads is under 16px. */
 .card .meta b { font-size: 17px; line-height: 1.35; }
 .card .meta span { font-size: 16px; line-height: 1.4; }
-.card .thumb .pill { font-size: 13px; padding: 4px 8px; }
+.card .thumb .pill { padding: 3px 9px; }
 .card .meta { padding: 11px 13px 14px; }
 .section-head a { font-size: 17px; }
 .section-head h2 { font-size: 26px; }
@@ -17,11 +17,15 @@ div.card > a { display: block; color: inherit; text-decoration: none; }
 div.card > a.thumb img { display: block; margin: 0 auto; max-width: 512px; object-fit: contain; }
 .card .meta .outl { display: block; margin-top: 3px; }
 .card .thumb .pill.byday { left: auto; right: 8px; background: rgba(255, 246, 214, .94); color: #4a3500; font-weight: 600; }
-.br-grid .card .thumb .pill.byday { white-space: nowrap; font-size: 14px; }
+.card .thumb .pill.byday { white-space: nowrap; }
+/* Urbino's weather observatory lets its pictures be shown as long as its name at the top left can be read: our labels go to the other corners there (`corner` in research/networks.json) */
+[href^="/cam/urbino-"] .pill:not(.byday), [href^="/cam/urbino-"] .mv-pill, .player > .pill.low { top: auto !important; bottom: 8px; }
+[href^="/cam/urbino-"] .pill.byday, [href^="/cam/urbino-"] .mv-byday { top: 8px !important; bottom: auto !important; }
 /* Favourites: the top right corner of a card belongs to the heart */
 .fv .card .thumb .pill.byday { top: auto; bottom: 8px; }
 .fv-heart { z-index: 3; }
-@media (max-width: 600px) { .br-grid .card .thumb .pill.byday { font-size: 13px; padding: 2px 8px; right: 6px; } .br-grid .card .thumb .pill.byday { top: auto; bottom: 6px; left: auto; } }
+/* Two narrow cards side by side: the two labels do not fit next to each other */
+@media (max-width: 600px) { .card .thumb .pill.byday { top: auto; bottom: 6px; right: 6px; padding: 2px 8px; } }
 
 /* Home */
 .hero { padding: 38px 0 22px; grid-template-columns: 1fr 1.08fr; gap: 40px; align-items: center; }
@@ -45,10 +49,10 @@ div.card > a.thumb img { display: block; margin: 0 auto; max-width: 512px; objec
 .hero-player img { transition: opacity .22s ease; background: #dfe6ef; }
 .hero-cap { font-size: 17px; font-weight: 500; line-height: 1.35; }
 .hero-cap b { font-weight: 700; }
-.hero-player .pill { font-size: 14px; }
+.hero-player .pill { font-size: 16px; }
 .cotd { margin: 36px 0 4px; gap: 0; display: grid; grid-template-columns: 1.25fr 1fr; align-items: stretch; }
 .cotd-pic { position: relative; display: block; aspect-ratio: 16 / 9; background: #e8edf4; }
-.cotd-pic .pill { top: 12px; left: 12px; font-size: 14px; }
+.cotd-pic .pill { top: 12px; left: 12px; }
 .cotd .cotd-pic img { width: 100%; height: 100%; object-fit: cover; }
 .cotd-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 26px 34px; }
 .cotd-badge { background: none; padding: 0; color: var(--muted); font-size: 17px; font-weight: 600; margin-bottom: 8px; }

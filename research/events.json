@@ -40,11 +40,11 @@
     "src": "NWS Marquette"
    },
    {
-    "t": "Duluth: 2 to 4 more inches (5 to 10 cm) and gusts up to 45 mph (72 km/h). Winter Storm Warning until noon Central time on Christmas Eve.",
+    "t": "Duluth: up to 2 more inches (5 cm), blowing snow and gusts up to 45 mph (72 km/h). Winter Storm Warning until noon Central time on Christmas Eve.",
     "src": "NWS Duluth"
    },
    {
-    "t": "The North Shore, from Two Harbors to Grand Marais: Blizzard Warning until 9 am Central time on Christmas Eve, then a Winter Storm Warning until 6 pm. 3 to 5 more inches (8 to 13 cm), less right beside the lake, and gusts up to 50 mph (80 km/h).",
+    "t": "The North Shore, from Two Harbors to Grand Marais: Blizzard Warning until 9 am Central time on Christmas Eve, then a Winter Storm Warning until 6 pm. Up to 4 more inches (10 cm), or 1 to 3 inches (3 to 8 cm) right beside the lake, and gusts up to 50 mph (80 km/h).",
     "src": "NWS Duluth"
    }
   ],
@@ -380,7 +380,7 @@
     -88.56
    ]
   },
-  "factsNote": "Figures as issued by the US National Weather Service and Environment Canada early on Thursday 24 December 2026, Eastern time. Forecasts change, so for the American side the live box below is the one to trust."
+  "factsNote": "Figures as issued by the US National Weather Service and Environment Canada on the morning of Thursday 24 December 2026, Eastern time. Forecasts change, so for the American side the live box below is the one to trust."
  },
  {
   "slug": "northeast-christmas-eve-storm-december-2026",
