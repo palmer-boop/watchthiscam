@@ -9,43 +9,52 @@
   "title": "Christmas snow on the Great Lakes, live: Buffalo, Michigan and Duluth, cam by cam",
   "metaTitle": "Christmas snow live cams: Buffalo, Michigan, Duluth | Watch This Cam",
   "desc": "Watch the Christmas snow on the Great Lakes live: cams in Buffalo, at the Peace Bridge, in Watertown, Petoskey, Grand Rapids and Duluth, with the official warnings updated live.",
-  "lede": "Heavy lake effect snow is forecast for Buffalo from the evening of Christmas Eve until Saturday morning, and snow squalls are likely across the river in Fort Erie. Northern and western Michigan are due snow and whiteouts into Christmas morning. These are live cameras in and around those areas, with the US warnings in force right now and the temperature, snow and wind at each camera.",
+  "lede": "Heavy lake effect snow is forecast for Buffalo from the evening of Christmas Eve until Saturday morning, and Canada has a snow squall warning out for Fort Erie, across the river. Northern and western Michigan are due snow and whiteouts into Christmas morning. These are live cameras in and around those areas, with the US warnings in force right now and the temperature, snow and wind at each camera.",
   "facts": [
    {
     "t": "Buffalo and the counties of Erie, Genesee and Wyoming: 8 to 14 inches (20 to 36 cm) of lake effect snow where it snows longest, and 15 to 20 inches (38 to 51 cm) in a few spots. Gusts up to 50 mph (80 km/h). The most is expected from central Buffalo to Pembroke. Lake Effect Snow Warning from 7 pm on Christmas Eve to 7 am on Saturday 26 December.",
-    "src": "NWS Buffalo", "end": "2026-12-26T12:00:00Z"
+    "src": "NWS Buffalo",
+    "end": "2026-12-26T12:00:00Z"
    },
    {
-    "t": "Fort Erie and the Canadian side of the Niagara River: snow squalls are likely, with 20 to 40 cm (8 to 16 inches) in places and gusts up to 80 km/h (50 mph). At its heaviest the snow could come down at more than 5 cm (2 inches) an hour. Snow squall watch from the night of Christmas Eve to the evening of Christmas Day.",
-    "src": "Environment Canada", "end": "2026-12-26T03:00:00Z"
+    "t": "Fort Erie and the Canadian side of the Niagara River: snow squalls with 20 to 40 cm (8 to 16 inches) of snow, more in places, and gusts up to 80 km/h (50 mph). At its heaviest the snow could come down at more than 5 cm (2 inches) an hour. Snow squall warning from the night of Christmas Eve to the evening of Christmas Day.",
+    "src": "Environment Canada",
+    "end": "2026-12-26T03:00:00Z"
    },
    {
     "t": "Oswego, Watertown and the Tug Hill, at the eastern end of Lake Ontario: 6 to 12 inches (15 to 30 cm) on the Tug Hill and 3 to 6 inches (8 to 15 cm) from Watertown to Fort Drum. Lake Effect Snow Warning from 10 pm on Christmas Eve to 7 am on Saturday 26 December.",
-    "src": "NWS Buffalo", "end": "2026-12-26T12:00:00Z"
+    "src": "NWS Buffalo",
+    "end": "2026-12-26T12:00:00Z"
    },
    {
     "t": "Northern Michigan, from Manistee, Cadillac and Traverse City up to Petoskey, Mackinac and Sault Ste. Marie: 3 to 6 inches (8 to 15 cm), more in places, with gusts up to 45 mph (72 km/h) and periods of whiteout. Winter Storm Warning until 10 am on Christmas Day.",
-    "src": "NWS Gaylord", "end": "2026-12-25T15:00:00Z"
+    "src": "NWS Gaylord",
+    "end": "2026-12-25T15:00:00Z"
    },
    {
     "t": "Charlevoix, Boyne Mountain and Beaver Island: 1 to 4 inches (3 to 10 cm), more in places, with gusts up to 45 mph (72 km/h) and short whiteouts. Winter Weather Advisory until 10 am on Christmas Day.",
-    "src": "NWS Gaylord", "end": "2026-12-25T15:00:00Z"
+    "src": "NWS Gaylord",
+    "end": "2026-12-25T15:00:00Z"
    },
    {
     "t": "West Michigan, from Mason County down to Van Buren County and inland to Grand Rapids: 3 to 5 inches (8 to 13 cm), gusts up to 45 mph (72 km/h) and frequent whiteouts. Winter Storm Warning until 10 am on Christmas Day.",
-    "src": "NWS Grand Rapids", "end": "2026-12-25T15:00:00Z"
+    "src": "NWS Grand Rapids",
+    "end": "2026-12-25T15:00:00Z"
    },
    {
     "t": "Houghton, on the Keweenaw Peninsula: 4 to 7 more inches (10 to 18 cm) around the Portage Canal, and 7 to 12 inches (18 to 30 cm) south and west of Painesdale. Winter Storm Warning until 7 am on Christmas Day.",
-    "src": "NWS Marquette", "end": "2026-12-25T12:00:00Z"
+    "src": "NWS Marquette",
+    "end": "2026-12-25T12:00:00Z"
    },
    {
-    "t": "Duluth: up to 2 more inches (5 cm), blowing snow and gusts up to 45 mph (72 km/h). Winter Storm Warning until noon Central time on Christmas Eve.",
-    "src": "NWS Duluth", "end": "2026-12-24T18:00:00Z"
+    "t": "Duluth: up to 2 more inches (5 cm), blowing snow and gusts up to 40 mph (64 km/h). Winter Storm Warning until noon Central time on Christmas Eve.",
+    "src": "NWS Duluth",
+    "end": "2026-12-24T18:00:00Z"
    },
    {
-    "t": "The North Shore, from Two Harbors to Grand Marais: Blizzard Warning until 9 am Central time on Christmas Eve, then a Winter Storm Warning until 6 pm. Up to 4 more inches (10 cm), or 1 to 3 inches (3 to 8 cm) right beside the lake, and gusts up to 50 mph (80 km/h).",
-    "src": "NWS Duluth", "end": "2026-12-25T00:00:00Z"
+    "t": "The North Shore, from Two Harbors to Grand Marais: 1 to 4 more inches (3 to 10 cm) and gusts up to 50 mph (80 km/h), with whiteouts possible along Highway 61. Winter Storm Warning until 6 pm Central time on Christmas Eve.",
+    "src": "NWS Duluth",
+    "end": "2026-12-25T00:00:00Z"
    }
   ],
   "alerts": {
@@ -61,7 +70,7 @@
   "sections": [
    {
     "h": "Buffalo, Fort Erie and the Niagara River",
-    "p": "Lake effect snow comes in off Lake Erie in narrow bands, so one street can be white and the next one clear. The Peace Bridge cams show both ends of the bridge between Buffalo and Fort Erie in Canada. Port Colborne is further along the Canadian shore.",
+    "p": "Lake effect snow comes in off Lake Erie in narrow bands, so one street can be white and the next one clear. The Peace Bridge cams show both ends of the bridge between Buffalo and Fort Erie in Canada. Port Colborne is further along the Canadian shore. The eagles' nest is at the Iroquois refuge, between Buffalo and Rochester.",
     "ids": [
      "buffalo-toronto-public-media-roof",
      "peace-bridge-canada-bound",
@@ -71,7 +80,8 @@
      "peace-bridge-lorries-at-the-canadian-customs",
      "buffalo-naval-park",
      "niagara-falls-3",
-     "port-colborne-ontario-canada-welland-can"
+     "port-colborne-ontario-canada-welland-can",
+     "iroquois-refuge-new-york-the-bald-eagles-nest"
     ],
     "nav": "Buffalo and Niagara"
    },
@@ -764,23 +774,26 @@
    {
     "h": "Santa Cruz and Monterey Bay",
     "nav": "Santa Cruz and Monterey",
-    "p": "Santa Cruz wharf and Sunset State Beach are on the northern side of the bay. The Monterey camera looks out from the southern end.",
+    "p": "Santa Cruz wharf and Sunset State Beach are on the northern side of the bay. The Monterey camera looks out from the southern end, and the road camera shows Highway 1 a short way behind the beach.",
     "ids": [
      "santa-cruz-beach-and-wharf",
      "santa-cruz-the-sea-and-west-cliff",
      "sunset-state-beach",
      "sunset-state-beach-along-the-shore",
-     "monterey-bay"
+     "monterey-bay",
+     "monterey-highway-1-bends-past-the-lake-at-del-monte"
     ]
    },
    {
-    "h": "Morro Bay, Pismo Beach and Summerland",
-    "nav": "Morro Bay to Summerland",
-    "p": "Morro Bay and Pismo Beach are in San Luis Obispo County, inside the High Surf Advisory. The Morro Bay camera looks over the sheltered harbor, not the open beach.",
+    "h": "Morro Bay, Pismo Beach and Santa Barbara",
+    "nav": "Morro Bay to Santa Barbara",
+    "p": "Morro Bay and Pismo Beach are in San Luis Obispo County, inside the High Surf Advisory. The Morro Bay camera looks over the sheltered harbor, not the open beach. Campus Point, Summerland and Carpinteria are further south, on the Santa Barbara coast.",
     "ids": [
      "morro-bay-yacht-club",
      "pismo-beach-the-long-curve-of-the-bay",
-     "summerland-pacific-ocean-beside-the-freeway"
+     "summerland-pacific-ocean-beside-the-freeway",
+     "carpinteria-highway-101-beside-the-pacific",
+     "santa-barbara-the-surf-at-campus-point"
     ]
    },
    {
@@ -797,6 +810,7 @@
      "redondo-beach-the-pier",
      "redondo-beach-the-harbor",
      "seal-beach-harbor-and-marina",
+     "huntington-beach-california-the-sand-and-the-pier",
      "seal-beach-water-channel-in-the-los-cerritos-wetlands",
      "huntington-beach-pier",
      "catalina-island-west-end-overlook"
@@ -804,10 +818,12 @@
    },
    {
     "h": "Oceanside and San Diego",
-    "p": "Two views of the surf at Oceanside Pier, then the water around San Diego.",
+    "p": "Two views of the surf at Oceanside Pier, two road cameras where Interstate 5 passes a tidal lagoon, then the water around San Diego.",
     "ids": [
      "oceanside-pier-wide-view-from-the-roofto",
      "the-rooftop-bar",
+     "carlsbad-interstate-5-across-batiquitos-lagoon",
+     "solana-beach-interstate-5-at-san-elijo-lagoon",
      "san-diego-mission-bay",
      "san-diego-point-loma",
      "san-diego-shelter-island",
@@ -1033,7 +1049,7 @@
    {
     "h": "Interstate 80, Donner Pass and Truckee",
     "nav": "Donner Pass and I-80",
-    "p": "The main road and the railroad over the Sierra. Kingvale and Soda Springs are on the climb from Sacramento to Donner Summit. Truckee and Floriston are on the way down to Reno.",
+    "p": "The main road and the railroad over the Sierra. Kingvale and Soda Springs are on the climb from Sacramento to Donner Summit. Donner Lake and Truckee lie just below the summit on the far side, and Floriston is on the way down to Reno.",
     "ids": [
      "donner-pass-california-trains-at-norden",
      "boreal-california-busy-slopes-on-donner-summit",
@@ -1042,7 +1058,10 @@
      "hwy-80-at-soda-springs-eb",
      "hwy-80-at-kingvale-wb",
      "tahoe-donner-california-the-top-of-the-snowbird-lift",
+     "tahoe-donner-california-the-meadow-and-the-pines",
+     "donner-lake-california-the-beach-at-the-marina",
      "truckee-river-bridge-and-ski-slopes",
+     "truckee-california-trains-by-the-railway-museum",
      "hwy-80-at-hwy-89",
      "hwy-80-at-old-ag-sta",
      "hwy-80-at-floriston"

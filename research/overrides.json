@@ -9294,14 +9294,6 @@
   "area": "Oostvoorne",
   "hand": 1
  },
- "8nn9fAr9LCE": {
-  "note": "Scheveningen: the sea and the surf at Hart Beach",
-  "name": "Scheveningen: the sea and the surf at Hart Beach",
-  "country": "NL",
-  "category": "surf",
-  "area": "Scheveningen",
-  "hand": 1
- },
  "ITk70lBHSvI": {
   "note": "Egmond aan Zee: the Pompplein square",
   "name": "Egmond aan Zee: the Pompplein square",
@@ -22229,6 +22221,197 @@
   "state": "California",
   "category": "mountain",
   "area": "Truckee",
+  "hand": 1
+ },
+ "LVl9TqP6hW8": {
+  "note": "Amersfoort Zoo: the Siberian tigers",
+  "name": "Amersfoort Zoo: the Siberian tigers",
+  "country": "NL",
+  "category": "wildlife",
+  "area": "Amersfoort",
+  "hand": 1
+ },
+ "XsATqwXs9eU": {
+  "note": "Amersfoort Zoo: the tigers' pond",
+  "name": "Amersfoort Zoo: the tigers' pond",
+  "country": "NL",
+  "category": "wildlife",
+  "area": "Amersfoort",
+  "hand": 1
+ },
+ "mxJHd6u-bVQ": {
+  "note": "Japan: a room full of guinea pigs, day and night",
+  "name": "Japan: a room full of guinea pigs, day and night",
+  "country": "JP",
+  "category": "wildlife",
+  "hand": 1
+ },
+ "sr-12HuiO58": {
+  "note": "Sierra Morena: the WWF's Iberian lynx cam",
+  "name": "Sierra Morena: the WWF's Iberian lynx cam",
+  "country": "ES",
+  "category": "wildlife",
+  "area": "Ciudad Real",
+  "hand": 1
+ },
+ "V3aTpIxIGDg": {
+  "note": "Zărnești, Romania: the pool at the Libearty bear sanctuary",
+  "name": "Zărnești, Romania: the pool at the Libearty bear sanctuary",
+  "country": "RO",
+  "category": "wildlife",
+  "area": "Zărnești",
+  "hand": 1
+ },
+ "DhCfRI7XssU": {
+  "note": "Hwange Safari Lodge, Zimbabwe: the waterhole",
+  "name": "Hwange Safari Lodge, Zimbabwe: the waterhole",
+  "country": "ZW",
+  "category": "wildlife",
+  "area": "Hwange National Park",
+  "hand": 1
+ },
+ "TBfREzARnJM": {
+  "note": "Checheng, Taiwan: Atlantic sea nettles in deep blue water",
+  "name": "Checheng, Taiwan: Atlantic sea nettles in deep blue water",
+  "country": "TW",
+  "category": "wildlife",
+  "area": "Checheng, Pingtung",
+  "hand": 1
+ },
+ "i7OxP1S8CDI": {
+  "note": "BirdMania, Hungary: the storks that stay for the winter",
+  "name": "BirdMania, Hungary: the storks that stay for the winter",
+  "country": "HU",
+  "category": "wildlife",
+  "hand": 1
+ },
+ "FVyEjgPD95I": {
+  "note": "BirdMania, Hungary: the black storks' aviary",
+  "name": "BirdMania, Hungary: the black storks' aviary",
+  "country": "HU",
+  "category": "wildlife",
+  "hand": 1
+ },
+ "Ze7rK5K5e4Q": {
+  "note": "Tamási, Hungary: deer and birds of prey at the feeder",
+  "name": "Tamási, Hungary: deer and birds of prey at the feeder",
+  "country": "HU",
+  "category": "wildlife",
+  "area": "Tamási, Tolna",
+  "hand": 1
+ },
+ "pOP3szGiSFE": {
+  "note": "Tamási, Hungary: the water basin at the edge of the woods",
+  "name": "Tamási, Hungary: the water basin at the edge of the woods",
+  "country": "HU",
+  "category": "wildlife",
+  "area": "Tamási, Tolna",
+  "hand": 1
+ },
+ "4igfY1_4lXo": {
+  "note": "Tiszalök, Hungary: the little owls in the attic",
+  "name": "Tiszalök, Hungary: the little owls in the attic",
+  "country": "HU",
+  "category": "wildlife",
+  "area": "Tiszalök",
+  "hand": 1
+ },
+ "3w8bVFJUztk": {
+  "note": "Ebro Delta: ducks on the Riet Vell lagoon",
+  "name": "Ebro Delta: ducks on the Riet Vell lagoon",
+  "country": "ES",
+  "category": "wildlife",
+  "area": "Riet Vell, Tarragona",
+  "hand": 1
+ },
+ "Aw34G6-pAJo": {
+  "note": "Ebro Delta: inside the barn owls' nest box",
+  "name": "Ebro Delta: inside the barn owls' nest box",
+  "country": "ES",
+  "category": "wildlife",
+  "area": "Riet Vell, Tarragona",
+  "hand": 1
+ },
+ "QEG6gpOAkQg": {
+  "note": "Santander Bay: birds on the Astillero marsh",
+  "name": "Santander Bay: birds on the Astillero marsh",
+  "country": "ES",
+  "category": "wildlife",
+  "area": "El Astillero, Cantabria",
+  "hand": 1
+ },
+ "nhffONcy8Eg": {
+  "note": "Iroquois refuge, New York: the bald eagles' nest",
+  "name": "Iroquois refuge, New York: the bald eagles' nest",
+  "country": "US",
+  "state": "New York",
+  "category": "wildlife",
+  "area": "Basom",
+  "hand": 1
+ },
+ "Cbp3Wg44fPo": {
+  "note": "Scheveningen: the sea and the surf at Hart Beach",
+  "name": "Scheveningen: the sea and the surf at Hart Beach",
+  "country": "NL",
+  "category": "surf",
+  "area": "Scheveningen",
+  "hand": 1
+ },
+ "q0-DDh1zdY4": {
+  "note": "Zandvoort: the whole beach from the Strandhotel",
+  "name": "Zandvoort: the whole beach from the Strandhotel",
+  "country": "NL",
+  "category": "beach",
+  "area": "Zandvoort",
+  "hand": 1
+ },
+ "g2lAhHAA1zw": {
+  "note": "IJmuiden: ships at the gateway to Amsterdam",
+  "name": "IJmuiden: ships at the gateway to Amsterdam",
+  "country": "NL",
+  "category": "harbour",
+  "area": "IJmuiden",
+  "hand": 1
+ },
+ "zgOgIbmiTU0": {
+  "note": "Egmond aan Zee: the terrace of beach pavilion Nautilus",
+  "name": "Egmond aan Zee: the terrace of beach pavilion Nautilus",
+  "country": "NL",
+  "category": "beach",
+  "area": "Egmond aan Zee",
+  "hand": 1
+ },
+ "kugkhiPZtBc": {
+  "note": "Zandvoort: trains at the station by the sea",
+  "name": "Zandvoort: trains at the station by the sea",
+  "country": "NL",
+  "category": "transport",
+  "area": "Zandvoort",
+  "hand": 1
+ },
+ "zAF1Lfp6cKQ": {
+  "note": "San Francisco: over Lake Merced to the Pacific",
+  "name": "San Francisco: over Lake Merced to the Pacific",
+  "country": "US",
+  "state": "California",
+  "category": "weather",
+  "area": "San Francisco",
+  "hand": 1
+ },
+ "_i6YKfZRtNM": {
+  "note": "Banff Sunshine: the top of the Goat's Eye lift",
+  "name": "Banff Sunshine: the top of the Goat's Eye lift",
+  "country": "CA",
+  "category": "ski",
+  "area": "Banff Sunshine Village, Alberta",
+  "hand": 1
+ },
+ "vD7DJEqvKQs": {
+  "note": "Alberta foothills: songbirds at the feeders",
+  "name": "Alberta foothills: songbirds at the feeders",
+  "country": "CA",
+  "category": "wildlife",
+  "area": "Alberta foothills",
   "hand": 1
  }
 }

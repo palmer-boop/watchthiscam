@@ -40,5 +40,19 @@
   "say": "Credit: CFHT & Asahi Shimbun",
   "link": "CFHT & Asahi Shimbun",
   "seen": "2026-12-24"
+ },
+ "Madarles - Live Bird Cams": {
+  "say": "Copyright @ Madarles - Live Bird Cams, youtube.com/madarles, madarles.hu",
+  "links": [
+   [
+    "youtube.com/madarles",
+    "https://youtube.com/madarles"
+   ],
+   [
+    "madarles.hu",
+    "https://madarles.hu"
+   ]
+  ],
+  "seen": "2026-12-24"
  }
 }

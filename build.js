@@ -478,7 +478,7 @@ const CHAN = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'r
 // the player, on the cam page and in the embed. A wall has no room for them, so these cams stay off it.
 const OWNLINES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'owner-lines.json'))); } catch (e) { return {}; } })();
 const mustSay = c => (isYT(c) && (OWNLINES[c.id] || OWNLINES[c.channel])) || null;   // by cam id first, then by channel
-const sayLine = c => { const o = mustSay(c); return o ? esc(o.say).replace(esc(o.link), `<a href="${esc(o.url || 'https://www.youtube.com/watch?v=' + c.videoId)}" target="_blank" rel="noopener">${esc(o.link)}</a>`) : ''; };
+const sayLine = c => { const o = mustSay(c); let t = o ? esc(o.say) : ''; if (o) for (const [x, u] of o.links || [[o.link, o.url || 'https://www.youtube.com/watch?v=' + c.videoId]]) t = t.replace(esc(x), `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x)}</a>`); return t; };   // links: some owners ask for two
 const OWN_PAGE = { 'broad-haven-beach-pembrokeshire': 'https://www.havensports.co.uk/broad-haven-webcam/' };
 const PROVINCE = require('./src/provinces.js'), PROVS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'regions.json'))); } catch (e) { return {}; } })();
 const CANADA = /^(Alberta|British Columbia|Manitoba|New Brunswick|Newfoundland and Labrador|Northwest Territories|Nova Scotia|Nunavut|Ontario|Prince Edward Island|Quebec|Saskatchewan|Yukon)$/, OVER = { 'New York': 'Ontario', Michigan: 'Ontario', Minnesota: 'Ontario', Washington: 'British Columbia', Alaska: 'British Columbia', Vermont: 'Quebec', Maine: 'New Brunswick' };   // OVER: a town right on the border, where the rough map says the other side
