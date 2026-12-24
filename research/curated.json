@@ -10105,10 +10105,10 @@
   "country": "BR",
   "category": "beach",
   "type": "youtube",
-  "videoId": "A9Ztonz1Lgs",
+  "videoId": "1wHvXwpc1Kk",
   "channel": "Homes in Rio",
   "watching": "60 watching",
-  "source": "https://www.youtube.com/watch?v=A9Ztonz1Lgs"
+  "source": "https://www.youtube.com/watch?v=1wHvXwpc1Kk"
  },
  {
   "id": "copacabana-beach-panorama-rio-de-janeiro",
@@ -43737,5 +43737,18 @@
   "channel": "Isle of Wight",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=aot_bJ-c7vE"
+ },
+ {
+  "id": "pemaquid-point-maine-the-lighthouse-above-the-waves",
+  "name": "Pemaquid Point, Maine: the lighthouse above the waves",
+  "country": "US",
+  "state": "Maine",
+  "area": "Bristol, Maine",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "88vORiNeX2I",
+  "channel": "Bristol Parks and Recreation- Maine",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=88vORiNeX2I"
  }
 ]

@@ -511,7 +511,7 @@
 "brisbane-the-city-skyline":[-27.4698,153.0251,"Brisbane","Australia/Brisbane",""],
 "le-mont-dore-a-ski-slope-in-the-sancy-mountains":[45.5453,2.8053,"Le Mont-Dore","Europe/Paris",""],
 "barry-boats-in-the-harbour-from-the-yacht-club":[51.4065,-3.2667,"Barry, Wales","Europe/London",""],
-"pemaquid-point-maine-the-lighthouse-park-and-surf":[43.9575,-69.5092,"Bristol, Maine","America/New_York","Maine"],
+"pemaquid-point-maine-the-lighthouse-park-and-surf":[43.837,-69.506,"Bristol, Maine","America/New_York","Maine"],
 "glaslyn-snowdonia-the-valley-of-the-ospreys":[52.9256,-4.1297,"Porthmadog, Snowdonia","Europe/London",""],
 "manchester-people-on-a-city-centre-street":[53.4425,-2.2325,"Manchester","Europe/London",""],
 "liverpool-ships-on-the-mersey-by-langton-dock":[53.3933,-2.9166,"Liverpool","Europe/London",""],
@@ -3266,5 +3266,6 @@
 "coombs-british-columbia-the-goats-grass-roof":[49.3052,-124.4237,"Coombs","America/Vancouver",""],
 "anchorage-alaska-small-planes-at-lake-hood":[61.1791,-149.9725,"Anchorage","America/Anchorage","Alaska"],
 "cowes-isle-of-wight-the-harbour-entrance":[50.7625,-1.2975,"Cowes","Europe/London",""],
-"digital-tallinn-citycam":[59.4365,24.7547,"Tallinn","Europe/Tallinn",""]
+"digital-tallinn-citycam":[59.4365,24.7547,"Tallinn","Europe/Tallinn",""],
+"pemaquid-point-maine-the-lighthouse-above-the-waves":[43.837,-69.506,"Bristol, Maine","America/New_York","Maine"]
 }

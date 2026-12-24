@@ -1483,12 +1483,6 @@
   "category": "city",
   "state": "New York"
  },
- "A9Ztonz1Lgs": {
-  "note": "Copacabana beach, Rio de Janeiro: Posto 6",
-  "name": "Copacabana beach, Rio de Janeiro: Posto 6",
-  "country": "BR",
-  "category": "beach"
- },
  "Bz9Hkrk1NcY": {
   "note": "Copacabana beach panorama, Rio de Janeiro",
   "name": "Copacabana beach panorama, Rio de Janeiro",
@@ -22482,5 +22476,20 @@
   "category": "traffic",
   "area": "Ciudad Acuña, Coahuila",
   "hand": 1
+ },
+ "88vORiNeX2I": {
+  "note": "Pemaquid Point, Maine: the lighthouse above the waves",
+  "name": "Pemaquid Point, Maine: the lighthouse above the waves",
+  "country": "US",
+  "state": "Maine",
+  "category": "landmark",
+  "area": "Bristol, Maine",
+  "hand": 1
+ },
+ "1wHvXwpc1Kk": {
+  "note": "Copacabana beach, Rio de Janeiro: Posto 6",
+  "name": "Copacabana beach, Rio de Janeiro: Posto 6",
+  "country": "BR",
+  "category": "beach"
  }
 }

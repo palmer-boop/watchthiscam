@@ -486,12 +486,6 @@
   "why": "The channel has made this stream private.",
   "until": "2026-12-28"
  },
- "copacabana-beach-rio-de-janeiro-posto-6": {
-  "last": "2026-12-22",
-  "seen": "2026-12-24",
-  "why": "The stream ended on 23 December and has not started again.",
-  "until": "2026-12-28"
- },
  "shichirigahama-kamakura-enoshima-and-mount-fuji": {
   "own": "https://www.youtube.com/channel/UC_9dgNP8GvfhUURELouR3Dg/streams",
   "turn": 1,
@@ -905,5 +899,9 @@
   "own": "https://www.youtube.com/watch?v=SCXirfESCck",
   "seen": "2026-12-24",
   "why": "Mallorca Webcam (mallorca-webcam.com) writes under several of its streams, in different words: \"Do NOT record, upload, or share this livestream on other channels, websites, or social media.\" To be asked by email."
+ },
+ "ciudad-acuna-the-macroplaza": {
+  "seen": "2026-12-24",
+  "why": "The stream runs more than twelve hours late: on 24 December at 18:28 and 18:38 UTC (noon there) it showed the night before, 00:05 and 00:14 on its own clock. Look again on 28 December."
  }
 }
