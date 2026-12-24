@@ -905,6 +905,19 @@
   "source": "https://www.youtube.com/watch?v=fVa6-zCBR7A"
  },
  {
+  "id": "monterey-bay-aquarium-shorebirds-in-the-aviary",
+  "name": "Monterey Bay Aquarium: shorebirds in the aviary",
+  "country": "US",
+  "state": "California",
+  "area": "Monterey",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "AWJi0LgyA28",
+  "channel": "Monterey Bay Aquarium",
+  "watching": "14 watching",
+  "source": "https://www.youtube.com/watch?v=AWJi0LgyA28"
+ },
+ {
   "id": "new-york-laguardia-airport-and-the-manhattan-skyline",
   "name": "New York: LaGuardia Airport and the Manhattan skyline",
   "country": "US",
@@ -43753,6 +43766,32 @@
   "channel": "Canadian Bird Nerd",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=vD7DJEqvKQs"
+ },
+ {
+  "id": "trinidad-california-the-harbor-below-trinidad-head",
+  "name": "Trinidad, California: the harbor below Trinidad Head",
+  "country": "US",
+  "state": "California",
+  "area": "Trinidad",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "aMMm13H46eM",
+  "channel": "Trinidad Harbor Live Webcam",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=aMMm13H46eM"
+ },
+ {
+  "id": "corvallis-oregon-the-memorial-union-at-oregon-state",
+  "name": "Corvallis, Oregon: the Memorial Union at Oregon State",
+  "country": "US",
+  "state": "Oregon",
+  "area": "Corvallis",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "4vr0IHk3YGg",
+  "channel": "Oregon State University",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=4vr0IHk3YGg"
  },
  {
   "id": "zlin-namesti-miru",

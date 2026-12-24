@@ -30,9 +30,11 @@ if(box&&EVT.alerts&&window.fetch){(function(){
    box.innerHTML=rows.slice(0,rows.length-rest.length).map(line).join('')+(rest.length?'<details class="morewarn"><summary>Show the other '+rest.length+' warnings</summary>'+rest.map(line).join('')+'</details>':'');}
   var st=$('alertstamp');if(st)st.textContent='Checked at '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' your time'+(rows.length?', '+rows.length+' in force'+(from?' around these cams':''):'')+'.';
  }
+ // a watch that was replaced by a warning (UPG), or one called off (CAN, EXP), stays in the list for a while: leave it out
+ function over(p){var v=(p.parameters||{}).VTEC||[];return v.length>0&&v.every(function(x){return /^\/\w\.(CAN|UPG|EXP)\./.test(x);});}
  EVT.alerts.areas.forEach(function(a){
   fetch('https://api.weather.gov/alerts/active?area='+a,{headers:{Accept:'application/geo+json'}}).then(function(r){return r.ok?r.json():Promise.reject();}).then(function(j){
-   (j.features||[]).forEach(function(f){var p=f.properties||{};if(re.test(p.event||'')&&(!from||from.test(p.senderName||'')))all.push(p);});done();
+   (j.features||[]).forEach(function(f){var p=f.properties||{};if(re.test(p.event||'')&&(!from||from.test(p.senderName||''))&&!over(p))all.push(p);});done();
   }).catch(function(){failed++;done();});});
 })();}
 
