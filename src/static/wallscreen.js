@@ -191,7 +191,7 @@
     var d = document.createElement('div'); d.className = 'cw-t'; d.setAttribute('data-id', c.id);
     var p = document.createElement('div'); p.className = 'cw-p';
     if (c.type === 'image') {
-      var im = new Image(); im.alt = c.n; im.setAttribute('data-u', c.src);
+      var im = new Image(); im.alt = c.n; im.setAttribute('data-u', c.src); im._r = (c.r || 15) * 1000; im._at = Date.now();
       im.onerror = function () { im.onerror = null; swapEl(d); };
       im.src = c.src; p.appendChild(im);
     } else {
@@ -251,11 +251,12 @@
       if (moved[i].length < 2) { moved[i].push(n); swapEl(el); return; }
     }
   }, 5000);
-  // Photo cams: fetch a fresh picture every 15 seconds, and only show it once it has loaded.
+  // Photo cams: fetch a fresh picture as often as the camera makes one (never more than every 15 seconds), and only show it once it has loaded.
   setInterval(function () {
     if (document.hidden) return;
     [].forEach.call(wall.querySelectorAll('img[data-u]'), function (im) {
-      var u = im.getAttribute('data-u'), t = new Image();
+      if (Date.now() - im._at < im._r - 1000) return;
+      var u = im.getAttribute('data-u'), t = new Image(); im._at = Date.now();
       t.onload = function () { im.src = t.src; };
       t.src = u + (u.indexOf('?') < 0 ? '?' : '&') + '_t=' + Date.now();
     });

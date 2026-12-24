@@ -30,6 +30,9 @@ http.createServer((req, res) => {
   // The newest picture of a camera without a fixed address. On the live site functions/pic/[id].js does this; here every page asks this server.
   const pic = /^\/pic\/([a-z]+-\w+)$/.exec(p), none = () => { res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('No picture right now'); };
   if (pic) return void import('./fn-lib/pic.js').then(m => m.newest(pic[1])).then(x => { if (!x) return none(); res.writeHead(302, { Location: x.u, 'Cache-Control': 'no-cache' }); res.end(); }).catch(none);
+  // The small data of one cam, as functions/wc/[id].js gives it on the live site.
+  const wc = /^\/wc\/([a-z0-9-]{1,90})\.json$/.exec(p);
+  if (wc) { let x = null; try { const all = JSON.parse(JSON.parse(fs.readFileSync(path.join(__dirname, 'fn-data', 'wc.js'), 'utf8').slice(15).replace(/;\s*$/, ''))); x = Object.hasOwn(all, wc[1]) ? all[wc[1]] : null; } catch (e) {} res.writeHead(x ? 200 : 404, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }); return res.end(JSON.stringify(x)); }
   for (const c of candidates(p, query)) {
     const file = path.join(root, c);
     if (!file.startsWith(root)) break;

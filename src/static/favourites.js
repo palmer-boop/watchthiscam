@@ -13,16 +13,17 @@
   function card(r) {
     const s = F.stateOf(r), name = F.esc(F.tidy(r[1]));
     const own = F.ownPage(r), pill = `<span class="pill${{ live: '', photo: ' snap', rest: ' snap rest' }[s[0]]}"><span class="dot"></span>${s[1]}</span>`, text = `<b>${name}</b><span>${F.esc(F.placeOf(r) || F.kindOf(r))}</span>${s[0] === 'rest' ? '<span class="fv-rest">This cam has stopped for now.</span>' : ''}`;
-    return `<div class="fv">${own ? `<div class="card"><a class="thumb" href="${own}" target="_blank" rel="noopener" title="Opens this camera on foto-webcam.eu">${pill}<span class="pill out">foto-webcam.eu ↗</span><img loading="lazy" src="${own}current/400.jpg" alt=""></a><a class="meta" href="/cam/${r[0]}">${text}</a></div>`
+    return `<div class="fv">${own ? `<div class="card"><a class="thumb" href="${own.page}" target="_blank" rel="noopener" title="Opens this camera on ${own.name}"><img loading="lazy" src="${own.pic}" alt=""></a><a class="meta" href="/cam/${r[0]}">${text}<span class="outl">${s[0] === 'rest' ? 'Resting' : 'Photo'} on ${own.name} ↗</span></a></div>`
       : `<a class="card" href="/cam/${r[0]}"><div class="thumb">${pill}<img loading="lazy" src="${F.esc(F.picture(r))}"${F.byDay(r)} alt=""></div><div class="meta">${text}</div></a>`}<button type="button" class="fv-heart" data-id="${r[0]}" aria-pressed="true" aria-label="Saved: ${name}">${HEART}</button></div>`;
   }
   // The line under the heading, and the way to see them all together.
   function words() {
     const ids = Array.from(grid.querySelectorAll('.fv-heart[aria-pressed="true"]'), b => b.dataset.id), byId = rows();
     say.textContent = ids.length ? F.many(ids.length, 'cam') + ' saved on this device. Press the heart to take one off the list.' : 'Nothing is saved any more. Press a heart to put a cam back.';
-    // The wall shows up to 24 cams at once, in a grid of 4, 6, 9, 12, 16 or 24.
-    const up = ids.filter(id => !(byId.get(id)[10] & 1)).slice(0, 24), n = [4, 6, 9, 12, 16, 24].find(x => x >= up.length);
+    // The wall shows up to 24 cams at once, in a grid of 4, 6, 9, 12, 16 or 24. Cams that must open on their owner's page never stand there.
+    const up = ids.filter(id => { const r = byId.get(id); return !(r[10] & 1) && !F.ownPage(r); }).slice(0, 24), n = [4, 6, 9, 12, 16, 24].find(x => x >= up.length);
     wall.hidden = up.length < 2; wall.href = '/wall#cams=' + up.join(',') + '&n=' + n;
+    wall.textContent = up.length < ids.length ? 'Watch ' + up.length + ' of them together on the wall' : 'Watch them together on the wall';
   }
   let map = null;
   const rows = () => map || (map = new Map(window.WTC_ALL.cams.map(r => [r[0], r])));

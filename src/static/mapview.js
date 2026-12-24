@@ -159,7 +159,7 @@
       const place = places[r[11]] || nowhere, country = countries[r[2]] || nowhere, kind = all.cats[r[3]] || ['', ''];
       return {
         i, id: r[0], name: r[1], place: place.name || country.name, townSlugs: place.towns, state: place.state, country: country.slug, kind: kind[0], kindName: kind[1],
-        video: r[4] !== 2, youtube: r[4] === 0, pic: r[5], lat: r[6], lon: r[7], spot: r[8], town: -1, tz: all.tzs[r[9]] || '', ownDay: r[10] & 8, out: all.fw && all.fw[r[0]] ? 1 : 0, regions: r.in || [], // spot: 1 the camera's own, 2 only its town or area, 0 unknown
+        video: r[4] !== 2, youtube: r[4] === 0, pic: r[5], lat: r[6], lon: r[7], spot: r[8], town: -1, tz: all.tzs[r[9]] || '', ownDay: r[10] & 8, out: all.own && all.own.c[r[0]] ? all.own.n[all.own.c[r[0]][0]][0] : '', regions: r.in || [], // spot: 1 the camera's own, 2 only its town or area, 0 unknown
       };
     };
     cams = all.cams.filter(r => !(r[10] & 1)).map((r, i) => Object.assign(cam(r, i), { surf: !!(r[10] & 16) })); // surf: a beach or another kind that is a surf spot too, as on the page of the surf cams
@@ -760,7 +760,7 @@ ${c.spot === 2 ? '<p class="mv-soft">Exact spot not known, only the area.</p>' :
   function showList() {
     const l = list, some = l.find(), low = !!l.low && phone.matches;
     const old = panel.querySelector('.mv-rows'), down = old ? old.scrollTop : 0, held = panel.contains(document.activeElement) ? document.activeElement.dataset.cam : '';
-    const row = c => `<li><a class="mv-row" href="${esc(camPage(c))}" data-cam="${c.i}">${picture(c)}<span class="mv-row-text"><b>${esc(c.name)}</b><span>${esc(l.from ? howFar(l.from, c) : c.place || c.kindName)}</span>${c.out ? '<span>Picture on <i style="font-style:normal;white-space:nowrap">foto-webcam.eu</i></span>' : ''}</span></a></li>`;
+    const row = c => `<li><a class="mv-row" href="${esc(camPage(c))}" data-cam="${c.i}">${picture(c)}<span class="mv-row-text"><b>${esc(c.name)}</b><span>${esc(l.from ? howFar(l.from, c) : c.place || c.kindName)}</span>${c.out ? `<span>Picture on <i style="font-style:normal;white-space:nowrap">${esc(c.out)}</i></span>` : ''}</span></a></li>`;
     panel.className = 'mv-panel is-list' + (low ? ' is-low' : ''); panel.setAttribute('aria-label', l.title);
     panel.innerHTML = `<div class="mv-panel-top"><div><h2>${esc(l.title)}</h2><p>${esc(l.line ? l.line(some.length) : camsWord(some.length))}</p></div>`
       + `${low ? '<button type="button" class="btn ghost" data-do="see">See the list</button>' : ''}<button type="button" class="mv-x" data-do="close" aria-label="Close the list">${CROSS}</button></div>`
@@ -808,7 +808,7 @@ ${c.spot === 2 ? '<p class="mv-soft">Exact spot not known, only the area.</p>' :
     else if (down > 40) { if (card) closeCard(); else pressEmpty(); }
   });
 
-  // foto-webcam.eu only lets its own pages show its pictures, so in a list its cams have a drawing (c.out). They come after the cams that have a picture.
+  // Two networks let their pictures be shown only where a click opens their own page, so in a list their cams have a drawing (c.out: the network's name). They come after the cams that have a picture.
   // Not in a list of the closest cams: that one stays in the order of the distance.
   const pictured = some => some.filter(c => !c.out).concat(some.filter(c => c.out));
   const openView = how => openList({ title: 'Cams in view', address: 'list=view', find: () => pictured(inView()) }, how);

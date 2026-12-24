@@ -223,5 +223,17 @@
   "seen": "2026-12-23",
   "why": "the road office shows \"This image is currently unavailable\" since 21 December (looked again in the evening of 23 December)",
   "until": "2026-12-28"
+ },
+ "camera-downtown-singapore-coastal-view": {
+  "last": "2026-12-15",
+  "seen": "2026-12-24",
+  "why": "YouTube still calls it live, but the picture has stood still since 15 December (its clock says 01:00; looked four times on 24 December)",
+  "until": "2026-12-28"
+ },
+ "itscom-camera-tokyo-shibuya": {
+  "last": "2026-12-23",
+  "seen": "2026-12-24",
+  "why": "the owner shows a card: the equipment is being looked after, the stream comes back later (looked twice on 24 December)",
+  "until": "2026-12-28"
  }
 }

@@ -72,7 +72,7 @@
     if (!left) return cb([]);
     ids.forEach(function (id, i) {
       getJSON('/wc/' + id + '.json', function (j) {
-        if (j && j.s) out[i] = { id: id, n: j.n, p: j.p, t: j.t, s: j.s };
+        if (j && j.s && !j.o) out[i] = { id: id, n: j.n, p: j.p, t: j.t, s: j.s, r: j.r };
         if (!--left) cb(out.filter(Boolean));
       });
     });
@@ -108,7 +108,7 @@
     if (c.t === 'y' && !AUTO) return still(c, p);
     p.innerHTML = '';
     if (c.t === 'i') {
-      var im = new Image(); im.alt = c.n; im.setAttribute('data-u', c.s);
+      var im = new Image(); im.alt = c.n; im.setAttribute('data-u', c.s); im._r = (c.r || 15) * 1000; im._at = Date.now();
       im.onerror = function () { im.onerror = null; swapEl(p.parentNode); };
       im.src = c.s; p.appendChild(im);
       return;
@@ -155,11 +155,12 @@
     if (d.event === 'onError') swapEl(f.parentNode.parentNode);
     else if (d.info && typeof d.info.playerState === 'number') { f._st = d.info.playerState; if (f._st === 1) f._played = true; }
   });
-  // Photo cams: a fresh picture every 15 seconds, shown once it has loaded.
+  // Photo cams: a fresh picture as often as the camera makes one (never more than every 15 seconds), shown once it has loaded.
   setInterval(function () {
     if (!live || document.hidden) return;
     [].forEach.call(wall.querySelectorAll('img[data-u]'), function (im) {
-      var u = im.getAttribute('data-u'), t = new Image();
+      if (Date.now() - im._at < im._r - 1000) return;
+      var u = im.getAttribute('data-u'), t = new Image(); im._at = Date.now();
       t.onload = function () { im.src = t.src; };
       t.src = u + (u.indexOf('?') < 0 ? '?' : '&') + '_t=' + Date.now();
     });

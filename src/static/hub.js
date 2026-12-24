@@ -14,7 +14,7 @@
     var p = line.dataset.p.split(','), zone = line.dataset.z, place = line.dataset.n, mine = Intl.DateTimeFormat().resolvedOptions().timeZone;
     var clock = function (ms, z) { return new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', timeZone: z }); };
     var draw = function () {
-      var now = Date.now(), s = sun(+p[0], +p[1], now), here = clock(now, zone), same = clock(now, mine) === here, light = s.always || (!s.never && now > s.up && now < s.down), t = 'It is ' + here + ' in ' + place + ', and ';
+      var now = Date.now(), s = sun(+p[0], +p[1], now), here = clock(now, zone), same = clock(now, mine) === here, light = s.always || (!s.never && now > s.up && now < s.down), t = 'It is ' + here + ' ' + place + ', and ';
       if (s.always) t += 'the sun stays up all day and night at the moment.';
       else if (s.never) t += 'the sun does not come up there today.';
       else if (light) t += 'light until ' + clock(s.down, zone) + (same ? '.' : ' (' + clock(s.down, mine) + ' your time).');

@@ -39505,5 +39505,65 @@
   "channel": "くじゅうスキー場【公式】",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=urphCGe20A4"
+ },
+ {
+  "id": "kongde-ri-from-hotel-everest-view",
+  "name": "Kongde Ri from Hotel Everest View",
+  "country": "NP",
+  "area": "Khumjung, Khumbu",
+  "category": "mountain",
+  "type": "youtube",
+  "videoId": "w3iA82q-nFo",
+  "channel": "WEBCAM NEPAL – HIMALAYA",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=w3iA82q-nFo"
+ },
+ {
+  "id": "kagbeni-mustang-the-village-between-the-mountains",
+  "name": "Kagbeni, Mustang: the village between the mountains",
+  "country": "NP",
+  "area": "Kagbeni, Mustang",
+  "category": "mountain",
+  "type": "youtube",
+  "videoId": "b_3_YTz2A-I",
+  "channel": "WEBCAM NEPAL - ANNAPURNA",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=b_3_YTz2A-I"
+ },
+ {
+  "id": "jomsom-mustang-the-street-below-nilgiri",
+  "name": "Jomsom, Mustang: the street below Nilgiri",
+  "country": "NP",
+  "area": "Jomsom, Mustang",
+  "category": "mountain",
+  "type": "youtube",
+  "videoId": "v9s2_RDYuHg",
+  "channel": "WEBCAM NEPAL - ANNAPURNA",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=v9s2_RDYuHg"
+ },
+ {
+  "id": "pasikudah-beach-sri-lanka",
+  "name": "Pasikudah beach, Sri Lanka",
+  "country": "LK",
+  "area": "Pasikudah",
+  "category": "beach",
+  "type": "youtube",
+  "videoId": "vDL-ziHbZas",
+  "channel": "Live ",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=vDL-ziHbZas"
+ },
+ {
+  "id": "bitchu-matsuyama-castle-the-keep-on-the-ridge",
+  "name": "Bitchu Matsuyama Castle: the keep on the ridge",
+  "country": "JP",
+  "area": "Takahashi, Okayama",
+  "category": "landmark",
+  "type": "youtube",
+  "videoId": "KKF2DH4KUfQ",
+  "channel": "備中松山城雲海展望台ライブカメラ",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=KKF2DH4KUfQ"
  }
 ]

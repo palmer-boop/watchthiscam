@@ -627,8 +627,8 @@
   // The same words for a cam everywhere: its picture, its place and what it is.
   const A = () => window.WTC_ALL;
   const picture = r => (r[4] === 0 ? 'https://i.ytimg.com/vi/' + r[5] + '/mqdefault.jpg' : r[5]);
-  // foto-webcam.eu lets its pictures be shown where a click on the picture opens its own page. Cards do that; everywhere else those cams get a drawing.
-  const ownPage = r => { const A = window.WTC_ALL, s = A && A.fw && A.fw[r[0]]; return s ? 'https://www.foto-webcam.eu/webcam/' + s + '/' : ''; };
+  // Two networks let their pictures be shown where a click on the picture opens the cam's own page. Cards do that; everywhere else those cams get a drawing.
+  const ownPage = r => { const o = (window.WTC_ALL || {}).own, c = o && o.c[r[0]], n = c && o.n[c[0]]; return n ? { name: n[0], page: n[1].replace('*', c[1]), pic: n[1].replace('*', c[1]) + n[2] } : null; };
   // Where windy.com also has the last picture by daylight: day.js shows that one while it is dark there.
   const byDay = r => (r[8] && (r[10] & 8 || String(r[5]).indexOf('/plain/current/') > 0) ? ` data-day="${r[6]},${r[7]}"${r[10] & 8 ? ` data-src="/thumbs/${r[0]}.jpg"` : ''}` : '');
   const placeOf = r => String(A().pls[r[11]] || A().cos[r[2]] || '').replace(/^(.+, .+), USA$/, '$1');   // "Monterey, California", but "Texas, USA"
@@ -661,7 +661,7 @@
   // One cam in a list: its picture, its name, and where it is. Also for the lists on the wall page and the widget page.
   const camText = (r, km) => {
     const s = stateOf(r);
-    return `<span class="fd-pic"><img src="${esc(picture(r))}"${byDay(r)} alt="" width="96" height="54"></span><span class="fd-txt"><b>${esc(tidy(r[1]))}</b><i><em class="${s[0]}">${s[1]}</em> ${esc(placeOf(r) || kindOf(r))}${km == null ? '' : ', ' + distance(km)}</i>${ownPage(r) ? '<i>Picture on foto-webcam.eu</i>' : ''}</span>`;
+    return `<span class="fd-pic"><img src="${esc(picture(r))}"${byDay(r)} alt="" width="96" height="54"></span><span class="fd-txt"><b>${esc(tidy(r[1]))}</b><i><em class="${s[0]}">${s[1]}</em> ${esc(placeOf(r) || kindOf(r))}${km == null ? '' : ', ' + distance(km)}</i>${ownPage(r) ? `<i>Picture on ${esc(ownPage(r).name)}</i>` : ''}</span>`;
   };
   const browse = q => '/browse' + (q ? '?q=' + encodeURIComponent(q) : '');
 

@@ -7,7 +7,8 @@ const fs = require('fs'), path = require('path');
 const R = __dirname, read = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(R, f), 'utf8')); } catch (e) { return d; } };
 const exact = process.argv.includes('--exact'), args = process.argv.slice(2).filter(a => a !== '--exact'), dir = args[0], only = args.slice(1);
 const NETS = read('networks.json', {}), old = read('open-cams.json', []), all = read('all-cams.json', []), gone = read('gone.json', {}), looks = read('looks.json', {});
-const key = c => c.playerUrl && /foto-webcam/.test(c.playerUrl) ? c.playerUrl : c.videoUrl || c.imageUrl || c.playerUrl;
+const ownPlayer = u => !!u && Object.values(NETS).some(n => [].concat(n.page || []).some(p => u.startsWith(p.split('*')[0])));   // a network that shows its cams in its own player or behind its own link
+const key = c => ownPlayer(c.playerUrl) ? c.playerUrl : c.videoUrl || c.imageUrl || c.playerUrl;
 const host = u => { try { return new URL(u).host.replace(/^www\./, ''); } catch (e) { return ''; } };
 const slug = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/ø/gi, 'o').replace(/ł/gi, 'l').replace(/ð/gi, 'd').replace(/þ/gi, 'th').replace(/æ/gi, 'ae').toLowerCase().replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const cut = s => { if (s.length <= 56) return s; const t = s.slice(0, 57); return t.slice(0, t.lastIndexOf('-')); };
@@ -34,13 +35,13 @@ for (const src of fs.readdirSync(dir)) {
     const was = mine.get(k); let id = was && was.id;
     if (!id) { const base = cut(slug(p.name)); id = base; for (let n = 2; taken.has(id); n++) id = p.area && n === 2 && !base.includes(slug(p.area)) ? cut(base + '-' + slug(p.area)) : base.slice(0, 52) + '-' + n; taken.add(id); added++; } else kept++;
     const O = s => own(tidy(s), p.country);
-    const c = { id, name: O(p.name), country: p.country || 'XX', category: p.category, type: p.videoUrl || (p.playerUrl && net !== 'foto-webcam') ? 'player' : 'image', net };
+    const c = { id, name: O(p.name), country: p.country || 'XX', category: p.category, type: p.videoUrl || (p.playerUrl && !NETS[net].page) ? 'player' : 'image', net };
     if (p.rough) c.rough = 1; if (p.countryName) c.countryName = p.countryName; if (p.state) c.state = p.state; if (p.area) c.area = O(p.area);
     if (c.type === 'image') { c.imageUrl = p.imageUrl; c.refreshSeconds = p.refreshSeconds || 600; if (p.isMjpeg) c.isMjpeg = true; if (p.playerUrl) c.playerUrl = p.playerUrl; }
-    else if (p.videoUrl) { c.direct = true; c.videoUrl = p.videoUrl; c.network = p.operator; c.embedUrl = '/play?v=' + encodeURIComponent(p.videoUrl) + (p.imageUrl ? '&s=' + encodeURIComponent(p.imageUrl) : ''); }
+    else if (p.videoUrl) { c.direct = true; c.videoUrl = p.videoUrl; c.network = p.operator; if (p.moving) c.moving = 1; c.embedUrl = (p.moving ? '/moving?v=' : '/play?v=') + encodeURIComponent(p.videoUrl) + (p.imageUrl ? '&s=' + encodeURIComponent(p.imageUrl) : ''); }
     else { c.embedUrl = c.playerUrl = p.playerUrl; c.network = p.network || NETS[net].name; }
     const th = p.thumbUrl || (c.type === 'player' ? p.imageUrl : ''); if (th && th !== c.imageUrl) c.thumbUrl = th;
-    if (p.replayUrl) c.replayUrl = p.replayUrl; if (p.strip) c.strip = p.strip;
+    if (p.replayUrl) c.replayUrl = p.replayUrl; if (p.strip) c.strip = p.strip; if (p.bars) c.bars = 1;
     Object.assign(c, { channel: O(p.operator || NETS[net].name), source: p.sourcePage, lat: +(+p.lat).toFixed(5), lon: +(+p.lon).toFixed(5) });
     if (p.tags && p.tags.length) c.tags = p.tags; if (p.why) c.why = O(p.why); if (NETS[net].ownTerms && p.terms) c.credit = O(p.terms).replace(/[.,;]?\s*(licen[cs]e:? )?CC BY(-SA)? 4\.0\.?$/i, '').replace(/\.$/, '');
     out.set(k, c); touched.add(net); if (p.score) looks[id] = p.score;

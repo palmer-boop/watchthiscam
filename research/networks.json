@@ -5,7 +5,9 @@
   "credit": "Picture and player: www.foto-webcam.eu",
   "licence": "Shown in the operator’s own player with a link back, as its rules allow.",
   "licenceUrl": "https://www.foto-webcam.eu/",
-  "host": "foto-webcam.eu"
+  "host": "foto-webcam.eu",
+  "page": "https://www.foto-webcam.eu/webcam/*/",
+  "small": "current/400.jpg"
  },
  "usgs": {
   "name": "U.S. Geological Survey",
@@ -503,5 +505,99 @@
   "name": "Ministry of Environment, Taiwan, dated pictures",
   "host": "airtw.moenv.gov.tw",
   "skip": "shown through /pic/tw-… (src22/pic-cams)"
+ },
+ "terra-hd": {
+  "name": "terra-hd.com",
+  "home": "https://terra-hd.com/",
+  "credit": "Picture and player: terra-hd.com",
+  "licence": "Shown in the operator’s own player with a link back, as its rules allow.",
+  "licenceUrl": "https://terra-hd.com/",
+  "host": "terra-hd.com",
+  "page": "https://terra-hd.com/*/",
+  "small": "img/current/512.jpg",
+  "most": 816
+ },
+ "megacam": {
+  "name": "megacam.at",
+  "home": "https://www.megacam.at/",
+  "credit": "Picture: megacam.at",
+  "licence": "Shown where a click on the picture opens the camera’s own page, as its rules allow.",
+  "licenceUrl": "https://www.megacam.at/",
+  "host": "megacam.at",
+  "page": [
+   "https://www.megacam.at/webcam/*/",
+   "https://hochpustertal.megacam.at/webcam/*/",
+   "https://www.hochpustertal.megacam.at/webcam/*/"
+  ],
+  "small": "current/400.jpg"
+ },
+ "schultz": {
+  "name": "schultz.at",
+  "home": "https://www.schultz-ski.at/",
+  "credit": "Picture: schultz.at",
+  "licence": "Shown where a click on the picture opens the camera’s own page, as its rules allow.",
+  "licenceUrl": "https://webcamsggresort.schultz.at/",
+  "host": "schultz.at",
+  "page": [
+   "https://webcamsggresort.schultz.at/webcam/*/",
+   "https://www.webcamssillian.schultz.at/webcam/*/",
+   "https://webcamsstjakob.schultz.at/webcam/*/",
+   "https://www.webcamshochzillertal.schultz.at/webcam/*/"
+  ],
+  "small": "current/400.jpg"
+ },
+ "sauerland": {
+  "name": "sauerland.camera",
+  "home": "https://www.sauerland.camera/",
+  "credit": "Picture: sauerland.camera",
+  "licence": "Shown where a click on the picture opens the camera’s own page, as its rules allow.",
+  "licenceUrl": "https://www.sauerland.camera/",
+  "host": "sauerland.camera",
+  "page": "https://www.sauerland.camera/webcam/*",
+  "small": "/current/400.jpg"
+ },
+ "fw-org": {
+  "name": "foto-webcam.org",
+  "home": "https://www.foto-webcam.org/",
+  "credit": "Picture: www.foto-webcam.org",
+  "licence": "Shown where a click on the picture opens the camera’s own page, as its rules allow.",
+  "licenceUrl": "https://www.foto-webcam.org/",
+  "host": "foto-webcam.org",
+  "page": "https://www.foto-webcam.org/webcam/*/",
+  "small": "current/400.jpg"
+ },
+ "fw-net": {
+  "name": "foto-webcam.net",
+  "home": "https://www.foto-webcam.net/",
+  "credit": "Picture and player: www.foto-webcam.net",
+  "licence": "Shown in the operator’s own player with a link back, as its rules allow.",
+  "licenceUrl": "https://www.foto-webcam.net/",
+  "host": "foto-webcam.net",
+  "page": "https://www.foto-webcam.net/webcam/*/",
+  "small": "current/400.jpg"
+ },
+ "thb-tw": {
+  "name": "Highway Bureau, Taiwan",
+  "home": "https://data.gov.tw/en/datasets/29817",
+  "credit": "Highway Bureau, Ministry of Transportation and Communications, Taiwan, 2026, Provincial highway traffic control roadside equipment data (省道交控路側設備資料)",
+  "licence": "The open data is made available to the public under the Open Government Data License, version 1.0.",
+  "licenceUrl": "https://data.gov.tw/license",
+  "host": "thb.gov.tw"
+ },
+ "hk-td": {
+  "name": "Transport Department, Hong Kong",
+  "home": "https://data.gov.hk/en-data/dataset/hk-td-tis_2-traffic-snapshot-images",
+  "credit": "Picture: Transport Department, the Government of the Hong Kong Special Administrative Region, through DATA.GOV.HK",
+  "licence": "Free to use under the terms of DATA.GOV.HK.",
+  "licenceUrl": "https://data.gov.hk/en/terms-and-conditions",
+  "host": "tdcctv.data.one.gov.hk"
+ },
+ "keelung-tw": {
+  "name": "Keelung City Government",
+  "home": "https://data.gov.tw/dataset/59458",
+  "credit": "Keelung City Government, Taiwan, 2026, CCTV static information (CCTV靜態資訊)",
+  "licence": "The open data is made available to the public under the Open Government Data License, version 1.0.",
+  "licenceUrl": "https://data.gov.tw/license",
+  "host": "cctv.klcg.gov.tw"
  }
 }

@@ -1434,7 +1434,6 @@
 "kiryat-haim-beach-haifa":[32.8343,35.0523,"Haifa","Asia/Jerusalem",""],
 "ashdod-ashdod":[31.7879,34.6253,"Ashdod","Asia/Jerusalem",""],
 "takhat-sachkhand-sri-hazur-sahib-nanded":[19.1528,77.3187,"Nanded","Asia/Kolkata",""],
-"shantikunj-haridwar":[29.9914,78.1906,"Haridwar","Asia/Kolkata",""],
 "akureyri-iceland":[65.6839,-18.1122,"Akureyri","Atlantic/Reykjavik",""],
 "rif-harbour-iceland":[64.9219,-23.8223,"Rif","Atlantic/Reykjavik",""],
 "iceland-volcano-fagradalsfjall":[63.8643,-22.441,"Grindavik","Atlantic/Reykjavik",""],
@@ -2749,5 +2748,10 @@
 "sapporo-teine-shirakaba-slope-olympia-zone":[43.0867,141.2042,"Sapporo","Asia/Tokyo",""],
 "hakuba-happo-one-ski-resort":[36.702,137.838,"Hakuba","Asia/Tokyo",""],
 "mount-fuji-and-the-shin-tomei-expressway":[35.1681,138.7512,"Fuji City","Asia/Tokyo",""],
-"shibuya-tokyo-the-crossing-in-front-of-modi":[35.6612,139.7011,"Tokyo","Asia/Tokyo",""]
+"shibuya-tokyo-the-crossing-in-front-of-modi":[35.6612,139.7011,"Tokyo","Asia/Tokyo",""],
+"kongde-ri-from-hotel-everest-view":[27.8167,86.7236,"Khumjung","Asia/Kathmandu",""],
+"kagbeni-mustang-the-village-between-the-mountains":[28.8378,83.7843,"Kagbeni","Asia/Kathmandu",""],
+"jomsom-mustang-the-street-below-nilgiri":[28.7838,83.7305,"Jomsom","Asia/Kathmandu",""],
+"pasikudah-beach-sri-lanka":[7.9295,81.5614,"Pasikudah","Asia/Colombo",""],
+"bitchu-matsuyama-castle-the-keep-on-the-ridge":[34.8087,133.6221,"Takahashi","Asia/Tokyo",""]
 }
