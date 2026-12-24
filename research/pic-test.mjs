@@ -47,6 +47,14 @@ const store = () => { const m = new Map(); return { m, get: async k => m.has(k) 
   is('the Causeway', await one('2701'), { u: a, t: Date.UTC(2026, 11, 24, 0, 56, 12), at: T0 }); is('an old picture is not shown', await one('2702'), null); is('an address that is not theirs', await one('4703'), null); is('not in the list', await one('4712'), null); is('one question for all of them', w.asked.length, 1);
   const Q = await fresh('k'), v = web(); v.text = '<html>busy</html>'; is('no list at all', await Q.newest('sg-2701', { now: T0, get: v.get }), null);
 }
+{ // the Tenryu river office: no page, the address is worked out from the clock and looked for
+  const P = await fresh('m'), asked = [], there = new Set(['202612240950']), get = async (u, o) => { asked.push(o.method + ' ' + u.split('/image1/')[1]); const ok = there.has(u.split('/image1/')[1].split('/')[0]); return { ok, status: ok ? 200 : 404 }; };
+  const T = T0 + 4 * min, is10 = 'https://www.cbr.mlit.go.jp/tenjyo/cctv/data/image1/202612240950/0018.jpg';
+  is('Tenryu: ten minutes earlier', await P.newest('ten-0018', { now: T, get }), { u: is10, t: Date.UTC(2026, 11, 24, 0, 50, 0), at: T }); is('Tenryu: asked for the newest first', asked, ['HEAD 202612241000/0018.jpg', 'HEAD 202612240950/0018.jpg']);
+  is('Tenryu: the lookout has a dash in its name', (await P.newest('ten-206_216', { now: T, get })).u, is10.replace('0018', '206-216')); is('Tenryu: no such key', await P.newest('ten-206', { now: T, get }), null);
+  there.clear(); const Q = await fresh('n'); asked.length = 0; is('Tenryu: nothing in half an hour', await Q.newest('ten-0057', { now: T, get }), null); is('Tenryu: three tries at most', asked.length, 3);
+  const R = await fresh('o'); let n403 = 0; is('Tenryu: turned away', await R.newest('ten-0057', { now: T, get: async () => { n403++; return { ok: false, status: 403 }; } }), null); is('Tenryu: and not asked again', n403, 1);
+}
 { // the other owners' pages
   const P = await fresh('i'), one = async (id, text) => { const w = web(); w.text = text; return P.newest(id, { now: T0, get: w.get }); };
   is('nature cam', await one('moe-43', '<img src="./camera_img/42_c/image/2026/12/24/NCS20261224090003140.jpg"><img src="./camera_img/43_c/image/2026/12/24/NCS2026122409000000.jpg" alt="">'), { u: 'https://www.sizenken.biodic.go.jp/camera_img/43_c/image/2026/12/24/NCS2026122409000000.jpg', t: Date.UTC(2026, 11, 24, 0, 0, 0), at: T0 });
@@ -57,6 +65,11 @@ const store = () => { const m = new Map(); return { m, get: async k => m.has(k) 
   is('Yamagata: a river camera', await one('yama-11211030', river('90048', '202612240950.jpg')), { u: 'https://www2.thr.mlit.go.jp/yamagata/river_dp2014/images/camera/90048/202612240950.jpg', t: Date.UTC(2026, 11, 24, 0, 50, 0), at: T0 });
   is('Yamagata: no picture named', await one('yama-11211020', '<Camera>\n  <CameraCode>90097</CameraCode>\n  <PictureFilename />\n</Camera>'), null); is('Yamagata: a name with a way out of the folder', await one('yama-11211040', river('90047', '../../../202612240950.jpg')), null);
   is('Yamagata: a picture of yesterday', await one('yama-12024010', river('90086', '202612230950.jpg')), null); is('no such Zao camera', await one('zao-okama2', names(['202612240950.jpg'])), null); is('no such river camera', await one('yama-1121103', river('90048', '202612240950.jpg')), null);
+  const wall = l => l.map(x => " <div class = 'box'> <div class = 'image'>  <a href= 'Webcam.php?Vulcano=X'><img src = '" + x + "' width = '350' height = '260'></a></div></div>").join('');
+  is('Etna: the 14th picture of the day', await one('ingv-ecv', wall(['Nowork.jpg', '../../dati/webcams/Ecv/20261224/0000/Ecv0014.jpg', '../../dati/webcams/Emv/20261224/0000/Emv0014.jpg'])), { u: 'https://www.ct.ingv.it/dati/webcams/Ecv/20261224/0000/Ecv0014.jpg', t: Date.UTC(2026, 11, 24, 0, 42, 0), at: T0 });
+  is('Etna: a camera without a picture', await one('ingv-ebt', wall(['Nowork.jpg', '../../dati/webcams/Ecv/20261224/0000/Ecv0014.jpg'])), null); is('Etna: Emov is not Emo', await one('ingv-emo', wall(['../../dati/webcams/Emov/20261224/0000/Emov0014.jpg'])), null);
+  is('Etna: stopped yesterday', await one('ingv-env', wall(['../../dati/webcams/Env/20261223/0700/Env0150.jpg'])), null); is('Etna: not a camera of theirs', await one('ingv-Ecv', wall(['../../dati/webcams/Ecv/20261224/0000/Ecv0014.jpg'])), null);
+  is('Lipari has a page of its own', await (async () => { const P2 = await fresh('l'), w = web(); w.text = wall(['../../dati/webcams/Vlvh/20261224/0000/Vlvh0019.jpg']); await P2.newest('ingv-vlvh', { now: T0, get: w.get }); await P2.newest('ingv-scv', { now: T0, get: w.get }); await P2.newest('ingv-ecv', { now: T0, get: w.get }); return w.asked.map(u => u.split('/').pop()); })(), ['WebcamEolie.php', 'WebcamEtna.php']);
   is('Reykjavik: the newest of the northern camera', await one('imo-reykjavik', "'/photos/cam1_rvk/20261224_0040.jpg' '/photos/cam1_rvk/20261224_0050.jpg' '/photos/cam3_rvk/20261224_0050.jpg'"), { u: 'https://en.vedur.is/photos/cam1_rvk/20261224_0050.jpg', t: Date.UTC(2026, 11, 24, 0, 50, 0), at: T0 });
 }
 console.log(n + ' checks, ' + (bad ? bad + ' WRONG' : 'all right')); process.exitCode = bad ? 1 : 0;

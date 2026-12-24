@@ -173,13 +173,13 @@
   "host": "camaras.vigo.org"
  },
  "ingv": {
-  "name": "INGV Osservatorio Etneo",
+  "name": "INGV, Osservatorio Etneo",
   "home": "https://www.ct.ingv.it/",
-  "credit": "Video: INGV Osservatorio Etneo",
+  "credit": "Image: Istituto Nazionale di Geofisica e Vulcanologia (INGV), Osservatorio Etneo, Catania",
   "licence": "Licence CC BY 4.0.",
-  "licenceUrl": "https://doi.org/10.13127/etna/tvchn",
-  "host": "garr.tv",
-  "ownTerms": true
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "host": "www.watchthiscam.com",
+  "match": "/pic/ingv-"
  },
  "bizkaia": {
   "name": "Diputación Foral de Bizkaia",
@@ -474,7 +474,7 @@
   "licence": "Shared under Japan's Public Data License 1.0, which allows reuse with credit.",
   "licenceUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
   "host": "www.watchthiscam.com",
-  "match": "/pic/(zao|yama)-",
+  "match": "/pic/(zao|yama|ten)-",
   "ownTerms": true
  },
  "jma": {

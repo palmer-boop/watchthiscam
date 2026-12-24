@@ -75,6 +75,115 @@ module.exports = {
     ],
   },
 
+  'city:matsumoto-and-kamikochi': {
+    lede: 'Matsumoto has one of the oldest castles in Japan, and behind the city the Northern Alps go up to 3,000 metres. These cameras show both: the black keep and its moat, and the rivers, birch woods and volcanoes around Kamikochi and Norikura.',
+    picks: [
+      { id: 'matsumoto-castle-the-honmaru-garden-and-the-keep', why: 'the black and white keep from its inner garden.' },
+      { id: 'kamikochi-kappa-bashi-camera', why: 'the famous wooden bridge at Kamikochi with the Hotaka peaks behind it.' },
+      { id: 'mount-yakedake-the-volcano-above-kamikochi', why: 'the volcano that stands over the Kamikochi valley.' },
+      { id: 'matsumoto-castle-the-keep-from-above', why: 'the whole castle island from above, with the Alps behind it on clear days.' },
+      { id: 'kamagafuchi-a-curtain-of-water-azusa-river', why: 'a broad curtain of water where the Azusa leaves the valley.' },
+      { id: 'mount-norikura-the-bare-summits-from-the-highlands', why: 'a volcano of 3,026 metres, deep in snow for more than half the year.' },
+    ],
+    sections: [
+      { h: 'When to watch', p: [
+        'Japan is on UTC+9 all year, nine hours ahead of Ireland and the UK in winter and eight in summer. Morning in the mountains is the evening before in Europe. The peaks are most often free of cloud early in the day.',
+        'Kamikochi is closed to visitors from the middle of November to the middle of April, so in winter the bridge camera shows a valley with nobody in it. In summer it is one of the best loved walks in the country, and private cars have to stay outside.',
+      ] },
+    ],
+    faq: [
+      { q: 'How old is Matsumoto Castle?', a: 'The keep was built in the 1590s. It is one of twelve in Japan that have come down to us from the age of the samurai, and one of five that are national treasures.' },
+    ],
+  },
+
+  'city:izu-peninsula': {
+    lede: 'The Izu Peninsula hangs down into the Pacific south-west of Tokyo. It is the seaside of the capital: sandy coves, hot springs, a small white lighthouse at the very tip and, in Kawazu, a zoo full of giant tortoises.',
+    picks: [
+      { id: 'shimoda-the-round-cove-of-sotoura', why: 'a small round bay of blue-green water, one of nine beaches around Shimoda.' },
+      { id: 'yumigahama-palms-and-pines-along-the-beach', why: 'a long bow of sand with old pines behind it, live video.' },
+      { id: 'giant-tortoise-ranch-izoo-shizuoka', why: 'giant tortoises on their daily rounds. Slow, but always up to something.' },
+      { id: 'irozaki-the-lighthouse-at-the-tip-of-izu', why: 'the little white lighthouse at the southern end of the peninsula.' },
+      { id: 'shimoda-izu-the-harbour', why: 'the harbour that opened to American ships in 1854.' },
+      { id: 'kawazu-trains-crossing-the-river', why: 'the coast railway over the Kawazu River, a town known for its early cherry blossom.' },
+    ],
+    sections: [
+      { h: 'When to watch', p: [
+        'Japan is on UTC+9 all year, nine hours ahead of Ireland and the UK in winter and eight in summer. It is light in Izu while most of Europe sleeps, so early risers and night owls get the best of it.',
+        'The cherry trees of Kawazu flower from about the middle of February to early March, weeks before the ones in Tokyo. The beaches are busiest in July and August.',
+      ] },
+    ],
+  },
+
+  'city:shimanami-kaido': {
+    lede: 'The Shimanami Kaido is a road over the sea. It hops from Onomichi on Japan\'s main island over six smaller islands to Imabari on Shikoku, and it has a path for bicycles all the way. These cameras watch both ends.',
+    picks: [
+      { id: 'kurushima-strait-the-giant-bridge-from-close-by', why: 'one of the tall towers from close by, with the traffic high above the water.' },
+      { id: 'kurushima-strait-the-bridges-from-mount-kiro', why: 'three suspension bridges in a row, from the lookout on Mount Kiro.' },
+      { id: 'onomichi-view-from-the-senkoji-ropeway', why: 'the other end: the rooftops of Onomichi and the narrow strait.' },
+      { id: 'kurushima-strait-ships-passing-with-their-names', why: 'cargo ships in the tide, each with its name on the screen.' },
+    ],
+    sections: [
+      { h: 'Bridges, islands and a fast tide', p: [
+        'The road opened in full in 1999. The Kurushima bridges at the southern end are about four kilometres long together, and they were the first in the world to put three suspension bridges in one line.',
+        'The tide runs hard through the Kurushima Strait, at times as fast as ten knots. Ships even change sides here, depending on which way the water flows. It is light there when it is night in Europe: Japan is on UTC+9 all year.',
+      ] },
+    ],
+  },
+
+  'city:miyazaki': {
+    lede: 'Miyazaki is the warm south-east corner of Kyushu and one of the best places to surf in Japan. These cameras follow its Pacific coast from the wide beach at Kisakihama down to the coves near Cape Toi, and climb up to the volcanoes of the Kirishima mountains inland.',
+    picks: [
+      { id: 'koigaura-the-surf-cove-by-the-coast-road', why: 'blue-green water in a sandy cove, a favourite of surfers.' },
+      { id: 'ebino-plateau-the-steam-vents-of-mount-io', why: 'steam puffing out of a crater that woke up in 2018, after 250 quiet years.' },
+      { id: 'miyazaki-the-oyodo-river-and-the-palm-trees', why: 'palm trees on the river in the middle of the city.' },
+      { id: 'aoshima-the-surf-off-miyazaki', why: 'the surf off the little island of Aoshima.' },
+      { id: 'kirishima-down-into-the-ohachi-crater', why: 'straight down into a deep red and grey crater.' },
+      { id: 'umegahama-the-surf-below-the-trees', why: 'the breakers of the Nichinan coast.' },
+    ],
+    sections: [
+      { h: 'When to watch', p: [
+        'Japan is on UTC+9 all year, nine hours ahead of Ireland and the UK in winter and eight in summer. It gets light on this coast when it is late evening in Europe, and surfers are often in the water soon after sunrise.',
+        'Typhoons far out at sea send the biggest swell from about August to October. In winter the days are mild and often sunny.',
+      ] },
+    ],
+  },
+
+  'city:beppu-and-oita': {
+    lede: 'Beppu has more hot springs than any other town in Japan, and steam rises between its houses all day. These cameras show the bay with its coast railway, an inn full of cats, and the bare volcanoes of the Kuju mountains behind.',
+    picks: [
+      { id: 'beppu-the-cats-of-the-inn-at-their-window', why: 'the cats of an old hot spring inn, usually asleep and always worth a look.' },
+      { id: 'beppu-bay-camera-limited-express-yufuin-', why: 'trains and cars side by side along the sea wall.' },
+      { id: 'mount-hossho-the-bare-crater-slopes-kuju', why: 'close up on the bare slopes of a volcano.' },
+      { id: 'beppu-bay-the-coast-road-and-the-hills', why: 'the whole bay from a hotel roof.' },
+      { id: 'yabakei-where-two-rocky-rivers-meet', why: 'two mountain rivers meeting in a rocky gorge.' },
+      { id: 'kuju-mountains-the-high-ridge-from-ueno', why: 'the highest mountains on the main island of Kyushu.' },
+    ],
+    sections: [
+      { h: 'When to watch', p: [
+        'Japan is on UTC+9 all year, nine hours ahead of Ireland and the UK in winter and eight in summer. The cats keep their own hours, but late evening in Europe is breakfast time at the inn.',
+        'There is even skiing down here: the run at Kuju is one of the southernmost in Japan, and most of its snow is made by machines.',
+      ] },
+    ],
+  },
+
+  'city:wakayama-and-koyasan': {
+    lede: 'South of Osaka the land climbs into deep forest, and in the middle of it stands Koyasan, a town of temples high in the mountains. These cameras show its great red pagoda, and the coast below with a white beach, fishing towns and a reef under water.',
+    picks: [
+      { id: 'koyasan-the-great-red-pagoda', why: 'the Konpon Daito, the red and white pagoda at the heart of Koyasan.' },
+      { id: 'shirahama-wakayama-the-white-beach', why: 'a curved beach of very white sand.' },
+      { id: 'kushimoto-the-reef-under-the-sea', why: 'fish on a reef, under water. Best by day.' },
+      { id: 'saikazaki-the-fishing-port-and-the-hillside-houses', why: 'houses stacked up a hill above the boats.' },
+      { id: 'kushimoto-the-roofs-and-the-bay-from-the-hill', why: 'the southernmost town of Japan\'s main island.' },
+    ],
+    sections: [
+      { h: 'A town of temples, and a warm sea', p: [
+        'The monk Kukai was given the mountain in the year 816. Today there are more than a hundred temples in Koyasan, and visitors can stay the night in many of them. Snow is common here in winter.',
+        'Down at Kushimoto the warm Kuroshio current runs close to the shore, so corals and bright fish live much further north than you would expect.',
+        'Japan is on UTC+9 all year, nine hours ahead of Ireland and the UK in winter and eight in summer.',
+      ] },
+    ],
+  },
+
   'city:kenting': {
     lede: 'Kenting is the warm southern tip of Taiwan: coral reefs, sandy bays and a national park between three seas. These cameras go all the way round it, from the sunset side in the west to the surf in the east, and one of them is under water.',
     picks: [

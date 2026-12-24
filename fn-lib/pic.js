@@ -37,6 +37,16 @@ export const SOURCES = {
   yama: { key: /^\d{8}$/, page: k => 'https://www2.thr.mlit.go.jp/yamagata/river_dp2014/Data/Popover/' + k + '.xml', ask: 600, old: 6 * 3600,
     find: t => { const c = /<CameraCode>(\d{5})</.exec(t), f = /<PictureFilename>(\d{12}\.jpg)</.exec(t); return c && f ? c[1] + '/' + f[1] : ''; }, base: 'https://www2.thr.mlit.go.jp/yamagata/river_dp2014/images/camera/',
     ok: /^https:\/\/www2\.thr\.mlit\.go\.jp\/yamagata\/river_dp2014\/images\/camera\/\d{5}\/\d{12}\.jpg$/, time: u => at(u.split('/').pop(), 9) },
+  // Upper Tenryu river office: every ten minutes, in a folder named after the time in Japan. No page names the newest one: their own page
+  // tries the last full ten minutes and then the ten before, and so do we.
+  ten: { key: /^(\d{4}|206_216)$/, ask: 600, old: 3 * 3600,
+    guess: (k, now) => [0, 1, 2].map(n => 'https://www.cbr.mlit.go.jp/tenjyo/cctv/data/image1/' + new Date((Math.floor(now / 6e5) - n) * 6e5 + 9 * 36e5).toISOString().replace(/\D/g, '').slice(0, 12) + '/' + k.replace('_', '-') + '.jpg'),
+    ok: /^https:\/\/www\.cbr\.mlit\.go\.jp\/tenjyo\/cctv\/data\/image1\/\d{12}\/[\d-]+\.jpg$/, time: u => at(u.split('/image1/').pop(), 9) },
+  // INGV, the Etna observatory in Catania: every three minutes. One page for the cameras on Etna, one for Stromboli and Vulcano.
+  // A name like Ecv/20261224/0600/Ecv0121.jpg is the 121st picture of that day: 121 times three minutes after midnight (UTC).
+  ingv: { key: /^[esv][a-z]{2,3}$/, page: k => 'https://www.ct.ingv.it/sezioniesterne/webcam/Webcam' + (k[0] === 'e' ? 'Etna' : 'Eolie') + '.php', ask: 240, old: 6 * 3600,
+    find: (t, k) => { const K = k[0].toUpperCase() + k.slice(1); return (new RegExp('dati/webcams/' + K + '/\\d{8}/\\d{4}/' + K + '\\d{4}\\.jpg').exec(t) || [])[0]; }, base: 'https://www.ct.ingv.it/',
+    ok: /^https:\/\/www\.ct\.ingv\.it\/dati\/webcams\/[A-Z][a-z]{2,3}\/\d{8}\/\d{4}\/[A-Z][a-z]{2,3}\d{4}\.jpg$/, time: u => { const m = /(\d{4})(\d\d)(\d\d)\/\d{4}\/\w+?(\d{4})\.jpg$/.exec(u); return m ? Date.UTC(+m[1], m[2] - 1, +m[3]) + m[4] * 180e3 : 0; } },
 };
 export const split = id => { const m = /^([a-z]+)-(\w+)$/.exec(id || ''), s = m && Object.hasOwn(SOURCES, m[1]) && SOURCES[m[1]]; return s && s.key.test(m[2]) ? { src: m[1], s, k: m[2] } : null; };
 
@@ -44,10 +54,15 @@ export const split = id => { const m = /^([a-z]+)-(\w+)$/.exec(id || ''), s = m 
 const pages = new Map();   // several cameras can share one page: its text is kept for a minute
 export async function look(id, now = Date.now(), get = fetch) {
   const w = split(id); if (!w) return { u: '' };
+  const ask = { headers: { 'User-Agent': 'webcam-picture-finder/1.0' }, signal: AbortSignal.timeout(9000) }, stop = r => r.status === 429 ? { stop: 300 } : r.status === 403 ? { stop: 3600 } : null;
+  if (w.s.guess) {
+    for (const u of w.s.guess(w.k, now)) { const r = await get(u, { ...ask, method: 'HEAD' }); if (stop(r)) return stop(r); if (r.ok && w.s.ok.test(u)) return { u, t: w.s.time(u) }; }
+    return { u: '' };
+  }
   const page = w.s.page(w.k), had = pages.get(page); let text = had && now - had.at < 60e3 ? had.text : null;
   if (text === null) {
-    const r = await get(page, { headers: { 'User-Agent': 'webcam-picture-finder/1.0' }, signal: AbortSignal.timeout(9000) });
-    if (r.status === 403 || r.status === 429) return { stop: r.status === 429 ? 300 : 3600 };
+    const r = await get(page, ask);
+    if (stop(r)) return stop(r);
     if (!r.ok) throw new Error(page + ' ' + r.status);
     text = (await r.text()).slice(0, 4e5); pages.delete(page); pages.set(page, { at: now, text }); if (pages.size > 20) pages.delete(pages.keys().next().value);
   }
