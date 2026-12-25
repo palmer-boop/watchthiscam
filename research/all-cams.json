@@ -2218,7 +2218,7 @@
  {
   "id": "wild-africa-safari",
   "name": "Wild Africa ! Safari",
-  "country": "ZA",
+  "country": "XX",
   "category": "wildlife",
   "type": "youtube",
   "videoId": "qpukdDslCjk",
@@ -6036,7 +6036,7 @@
   "id": "manarola-italy-cinque-terre",
   "name": "Manarola Italy - Cinque Terre",
   "country": "IT",
-  "category": "city",
+  "category": "landmark",
   "type": "youtube",
   "videoId": "QpqsJKI0Wfk",
   "channel": "Paesaggi Digitali",
@@ -12689,7 +12689,7 @@
   "id": "rogoznica-croatia-panorama-view",
   "name": "Rogoznica, Croatia - panorama view",
   "country": "HR",
-  "category": "city",
+  "category": "harbour",
   "type": "youtube",
   "videoId": "iSbn8x3IUhs",
   "channel": "Croatia - Live panorama view",
@@ -16746,7 +16746,7 @@
   "id": "ashdod-ashdod",
   "name": "ashdod ashdod",
   "country": "IL",
-  "category": "harbour",
+  "category": "beach",
   "type": "youtube",
   "videoId": "fcbaCxpUs9Y",
   "channel": "ashdod ashdod",
@@ -16924,10 +16924,10 @@
   "state": "Iowa",
   "category": "city",
   "type": "youtube",
-  "videoId": "BEZZ0KoIObw",
+  "videoId": "nZ0yxYtUj1o",
   "channel": "City of Des Moines – DMTV",
   "watching": "2 watching",
-  "source": "https://www.youtube.com/watch?v=BEZZ0KoIObw"
+  "source": "https://www.youtube.com/watch?v=nZ0yxYtUj1o"
  },
  {
   "id": "strand-beach-cape-town",
@@ -23064,10 +23064,10 @@
   "state": "Alaska",
   "category": "nature",
   "type": "youtube",
-  "videoId": "66ntAAShemE",
+  "videoId": "zXJa6Z3nBHw",
   "channel": "Aurora Camp",
   "watching": "2 watching",
-  "source": "https://www.youtube.com/watch?v=66ntAAShemE"
+  "source": "https://www.youtube.com/watch?v=zXJa6Z3nBHw"
  },
  {
   "id": "andy-s-backyard-bird-feeder-michigan",
@@ -24125,10 +24125,10 @@
   "country": "SE",
   "category": "nature",
   "type": "youtube",
-  "videoId": "iUMTiq6wjq8",
+  "videoId": "RZ69DV0VDUU",
   "channel": "Alex Correia – Aurora e Vida na Lapônia Sueca",
   "watching": "",
-  "source": "https://www.youtube.com/watch?v=iUMTiq6wjq8"
+  "source": "https://www.youtube.com/watch?v=RZ69DV0VDUU"
  },
  {
   "id": "church-of-the-blessed-trinity-moone-co-k",
@@ -40377,10 +40377,10 @@
   "area": "Gongliao, New Taipei",
   "category": "landmark",
   "type": "youtube",
-  "videoId": "BBC0b5xjizA",
+  "videoId": "dmGUaA-86Zc",
   "channel": "交通部航港局",
   "watching": "",
-  "source": "https://www.youtube.com/watch?v=BBC0b5xjizA"
+  "source": "https://www.youtube.com/watch?v=dmGUaA-86Zc"
  },
  {
   "id": "shicheng-the-small-harbour-and-turtle-island",
@@ -40713,10 +40713,10 @@
   "area": "Dongyin, Matsu Islands",
   "category": "harbour",
   "type": "youtube",
-  "videoId": "PDN8WOvPZxs",
+  "videoId": "CgUoMcSdfBk",
   "channel": "東引中柱港",
   "watching": "",
-  "source": "https://www.youtube.com/watch?v=PDN8WOvPZxs"
+  "source": "https://www.youtube.com/watch?v=CgUoMcSdfBk"
  },
  {
   "id": "matsushima-pine-islands-in-the-bay-from-a-hotel",
@@ -43013,10 +43013,10 @@
   "area": "Corona",
   "category": "wildlife",
   "type": "youtube",
-  "videoId": "2d2x5ngKJGE",
+  "videoId": "KwgZLW9_2jQ",
   "channel": "Live Owl Camera",
   "watching": "",
-  "source": "https://www.youtube.com/watch?v=2d2x5ngKJGE"
+  "source": "https://www.youtube.com/watch?v=KwgZLW9_2jQ"
  },
  {
   "id": "ebro-delta-the-barn-owls-at-their-front-door",
@@ -44488,7 +44488,7 @@
   "id": "dubrovnik",
   "name": "Dubrovnik",
   "country": "HR",
-  "category": "city",
+  "category": "nature",
   "type": "player",
   "embedUrl": "https://ipcamlive.com/player/player.php?alias=oldtown001&autoplay=1",
   "thumbUrl": "https://ipcamlive.com/player/snapshot.php?alias=oldtown001",
@@ -44500,7 +44500,7 @@
   "id": "kola-in-montenegro",
   "name": "Kolašin, Montenegro",
   "country": "ME",
-  "category": "mountain",
+  "category": "ski",
   "type": "player",
   "embedUrl": "https://ipcamlive.com/player/player.php?alias=jeze&autoplay=1",
   "thumbUrl": "https://ipcamlive.com/player/snapshot.php?alias=jeze",
@@ -47562,7 +47562,7 @@
   "id": "maribor-airport",
   "name": "Maribor Airport",
   "country": "SI",
-  "category": "transport",
+  "category": "nature",
   "type": "image",
   "imageUrl": "https://meteo.arso.gov.si/uploads/probase/www/observ/webcam/MARIBOR_SLIVNICA_dir/siwc_MARIBOR_SLIVNICA_nw_latest.jpg",
   "isMjpeg": false,
@@ -52999,7 +52999,7 @@
   "id": "mossel-bay-north-mossel-bay-harbour-sant",
   "name": "Mossel Bay · North: Mossel Bay Harbour - Santos Beach Mossel",
   "country": "ZA",
-  "category": "nature",
+  "category": "harbour",
   "type": "image",
   "imageUrl": "https://imgproxy.windy.com/_/preview/plain/current/1338449105/original.jpg",
   "isMjpeg": false,
@@ -63444,7 +63444,7 @@
   "id": "goro-sky-tower",
   "name": "Goro Sky Tower",
   "country": "JP",
-  "category": "city",
+  "category": "landmark",
   "type": "image",
   "imageUrl": "https://panodata40.panomax.com/cams/7092/recent_reduced.jpg",
   "isMjpeg": false,

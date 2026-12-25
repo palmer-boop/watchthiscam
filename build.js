@@ -1376,6 +1376,18 @@ function relatedOf(c, exclude) {
   add(same.filter(r => r.country === c.country), 2); add(pool.filter(r => r.country === c.country), 3); add(same, 5); add(pool, 6);
   return out;
 }
+// On the page of a cam that rests: up to three that are running in the same town or within 30 km. A word the names share counts most ("Shibuya"), then the same kind of place, then how good the view is.
+const DULLW = new Set('beach street square city town centre center harbour harbor river lake bridge church tower park road north south east west from over with above into view views skyline station main port island webcam camera live news'.split(' '));
+const nameWords = c => new Set((String(c.name).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().match(/[a-z]{4,}/g) || []).filter(w => !DULLW.has(w)));
+function insteadOf(c) {
+  const placed = x => x.loc === 'exact' || x.loc === 'city', own = nameWords(c), out = [];
+  for (const w of nameWords({ name: [c.city && c.city.name, c.state, c.countryLabel].filter(Boolean).join(' ') })) own.delete(w);
+  for (const o of cams) { if (o === c || o.country !== c.country || !awake(o) || isFW(o)) continue;
+    const km = placed(c) && placed(o) ? kmBetween(c.lat, c.lon, o.lat, o.lon) : c.city && o.city && c.city.slug === o.city.slug ? 0 : 999; if (km > 30) continue;
+    const words = [...nameWords(o)].filter(w => own.has(w)).length; if (!words && o.category === 'traffic' && c.category !== 'traffic') continue;
+    out.push([words * 10 + (o.category === c.category ? 3 : 0) + (isPhoto(o) ? 0 : 1) + (LOOKS[o.id] || 3) - km / 5, o]); }
+  return out.sort((a, b) => b[0] - a[0] || (a[1].id < b[1].id ? -1 : 1)).slice(0, 3).map(x => x[1]);
+}
 const kmLabel = (km, co) => { if (/^(US|GB|PR|VI|GU)$/.test(co)) { const m = km * 0.6214; return m < 1 ? 'under a mile' : Math.round(m) + (Math.round(m) === 1 ? ' mile' : ' miles'); } return km < 1 ? 'under 1 km' : km < 10 ? km.toFixed(1) + ' km' : Math.round(km) + ' km'; };
 const inlineJson = o => JSON.stringify(o).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
 // Embeddable version of a cam for other people's sites: /embed/<id> (noindex; the credit link in the snippet points at the cam page).
@@ -1407,7 +1419,7 @@ cams.forEach((c, i) => {
   if (SAMPLE && i % SAMPLE && !c.net) return;
   const angles = anglesOf(c), excl = new Set(angles);
   const near = nearbyOf(c, excl); near.forEach(x => excl.add(x.c));
-  const related = relatedOf(c, excl);
+  const related = relatedOf(c, excl), instead = awake(c) || OWNSITE(c) || ONYT(c) ? [] : insteadOf(c);
   const step = WALK_AT.has(c.id) ? WALK_AT.get(c.id) : Math.max(0, WALK.findIndex(w => w[2] === c.country)), next = WALK[(step + 1) % WALK.length][1], prev = WALK[(step - 1 + WALK.length) % WALK.length][1];
   const faq = camFaq(c);
   const ld = camJsonLd(c).concat([{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }]);
@@ -1465,6 +1477,7 @@ ${c.strip || pano(c) ? '<p class="turnhint">This is a wide view. Drag the pictur
 <textarea id="embedcode" readonly rows="4" spellcheck="false">${esc(embedCode(c))}</textarea>
 <button class="iconbtn" id="copyembed">Copy code</button>
 </div>`}
+${RESTING[c.id] ? `<p class="resting"><b>${OWNSITE(c) ? ownYT(c) ? `This one is on YouTube, not here.` : `This one is on its owner’s website, not here.` : OWN_PAGE[c.id] ? `This one plays on YouTube, not here.` : ONYT(c) ? `This one only plays on YouTube now.` : `This cam is having a rest.`}</b> ${ownTurn(c) ? `${esc(c.channel)} starts a new stream ${turnOften(c)}, each under a new address, so we cannot keep it playing here. <a href="${OWNSITE(c)}" target="_blank" rel="noopener">See what is live on the channel now</a>.` : OWNSITE(c) ? `${esc(c.channel)} ${ownYT(c) ? 'asks other websites not to show this stream without permission' : 'does not want its pictures shown on other sites'}, so we only give you the way there: <a href="${OWNSITE(c)}" target="_blank" rel="noopener">${ownYT(c) ? 'watch it on YouTube' : 'open the camera page'}</a>.` : ONYT(c) ? `Its owner has turned off showing it on other websites. <a href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener">Watch it on YouTube</a>${OWN_PAGE[c.id] ? ` or see <a href="${OWN_PAGE[c.id]}" target="_blank" rel="noopener">${esc(c.channel)}’s own webcam page</a>` : ''}.` : RESTING[c.id].note ? esc(RESTING[c.id].note) : RESTING[c.id].last ? `Its last new picture was on ${new Date(RESTING[c.id].last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'It was not sending anything when we last checked.'}${OWNSITE(c) || RESTING[c.id].note ? '' : ' We keep its page in case it comes back.'} ${instead.length ? `<span class="instead">On now close by: ${instead.map(o => `<a href="/cam/${o.id}.html">${esc(o.name)}</a>`).join('')}</span>` : near.length || related.length ? `<a href="#others">${near.length ? 'See the cams nearby' : 'See more cams like this'}</a>` : '<a href="/random.html">Try another cam</a>'}</p>` : ''}
 ${awake(c) ? `<p class="about">${esc(c.blurb)}</p>` : ''}${NOTES[c.id] ? `\n<p class="about placenote">${esc(NOTES[c.id])}</p>` : ''}${dayAt(c) ? `\n<figure class="byday"${dayAt(c)} hidden><img data-src="${esc(dayPic(c))}" alt="${esc(c.name)} by daylight" width="400" height="224"><figcaption>It is dark there now. ${ownDay(c) ? `This is what it looks like by day: a picture from ${new Date(ownDay(c)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'This is the last picture this camera took by daylight.'}</figcaption></figure>` : ''}
 ${angles.length ? `<p class="angles"><span>${c.loc === 'exact' ? 'Other cameras right here' : 'More from this spot'}</span>${angles.map(a => `<a href="/cam/${a.id}.html">${esc(a.name)}</a>`).join('')}</p>` : ''}
 ${hasNow ? `<div class="nowstrip" id="now">
@@ -1474,7 +1487,6 @@ ${hasNow ? `<div class="nowstrip" id="now">
 <div><span>Sunset</span><b id="nowset">&nbsp;</b></div>
 </div>
 <p class="nowcredit">Weather from <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>. Sun times are worked out for ${c.loc === 'exact' ? 'the camera’s position' : esc(townOf(c))}.</p>` : ''}
-${RESTING[c.id] ? `<p class="resting"><b>${OWNSITE(c) ? ownYT(c) ? `This one is on YouTube, not here.` : `This one is on its owner’s website, not here.` : OWN_PAGE[c.id] ? `This one plays on YouTube, not here.` : ONYT(c) ? `This one only plays on YouTube now.` : `This cam is having a rest.`}</b> ${ownTurn(c) ? `${esc(c.channel)} starts a new stream ${turnOften(c)}, each under a new address, so we cannot keep it playing here. <a href="${OWNSITE(c)}" target="_blank" rel="noopener">See what is live on the channel now</a>.` : OWNSITE(c) ? `${esc(c.channel)} ${ownYT(c) ? 'asks other websites not to show this stream without permission' : 'does not want its pictures shown on other sites'}, so we only give you the way there: <a href="${OWNSITE(c)}" target="_blank" rel="noopener">${ownYT(c) ? 'watch it on YouTube' : 'open the camera page'}</a>.` : ONYT(c) ? `Its owner has turned off showing it on other websites. <a href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener">Watch it on YouTube</a>${OWN_PAGE[c.id] ? ` or see <a href="${OWN_PAGE[c.id]}" target="_blank" rel="noopener">${esc(c.channel)}’s own webcam page</a>` : ''}.` : RESTING[c.id].note ? esc(RESTING[c.id].note) : RESTING[c.id].last ? `Its last new picture was on ${new Date(RESTING[c.id].last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'It was not sending anything when we last checked.'}${OWNSITE(c) || RESTING[c.id].note ? '' : ' We keep its page in case it comes back.'} ${near.length || related.length ? `<a href="#others">${near.length ? 'See the cams nearby' : 'See more cams like this'}</a>` : '<a href="/random.html">Try another cam</a>'}</p>` : ''}
 ${tideBox(c)}${waitBox(borderOf(c))}
 <p class="kbd-hint">On a keyboard: <kbd>Space</kbd> for a random cam, <kbd>←</kbd> <kbd>→</kbd> to flick through, <kbd>Esc</kbd> to stop.</p>
 ${near.length ? `<section class="camrow" id="others"><h2>${c.loc === 'exact' || !c.city ? 'Nearby cams' : 'More in ' + esc(c.city.name)}</h2><div class="grid">${near.map(x => cardWith(x.c, x.km != null ? kmLabel(x.km, c.country) + ' away' : x.c.catLabel)).join('')}</div></section>` : ''}

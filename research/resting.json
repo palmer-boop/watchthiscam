@@ -431,9 +431,6 @@
  "mexico-city-west-view-from-torre-latinoamericana": {
   "since": "2026-12-24"
  },
- "aurora-camp-moose-mountain-fairbanks": {
-  "since": "2026-12-24"
- },
  "monterey-bay-aquarium-coral-reef": {
   "since": "2026-12-24"
  },
@@ -607,7 +604,7 @@
   "since": "2026-12-24"
  },
  "itscom-camera-tokyo-shibuya": {
-  "last": "2026-12-23",
+  "note": "Its owner shows a card instead: the equipment is being looked after, and the picture comes back later.",
   "since": "2026-12-24"
  },
  "wilderness-south-africa-beach-from-map-of-africa": {
@@ -720,14 +717,10 @@
   "since": "2026-12-24"
  },
  "san-antonio-chile-fishing-boats-and-the-port": {
-  "last": "2026-12-24",
+  "own": "https://www.youtube.com/watch?v=fok9csghOsw",
   "since": "2026-12-24"
  },
  "chichijima-futami-bay-from-the-hill": {
-  "last": "2026-12-24",
-  "since": "2026-12-24"
- },
- "city-of-des-moines-skyline-camera": {
   "last": "2026-12-24",
   "since": "2026-12-24"
  },
@@ -762,10 +755,6 @@
  "manchester-people-on-a-city-centre-street": {
   "own": "https://www.youtube.com/channel/UCYDixE4-I_sFX3T2he11ZcA/streams",
   "turn": 1,
-  "since": "2026-12-24"
- },
- "verkalix-aurora-cam": {
-  "last": "2026-12-23",
   "since": "2026-12-24"
  },
  "abu-dhabi-osprey-nest": {
@@ -1175,6 +1164,81 @@
  },
  "takaoka-the-tram-tracks-on-hirokoji-street": {
   "own": "https://www.youtube.com/watch?v=B1tvHi67OgA",
+  "since": "2026-12-25"
+ },
+ "san-juan-puerto-rico-the-lagoon-bridges-from-above": {
+  "last": "2026-12-25",
+  "since": "2026-12-25"
+ },
+ "hartford-connecticut-the-river-and-the-skyline": {
+  "note": "It stopped sending late on 24 December 2026, while the Christmas storm was passing. We keep its page in case it comes back.",
+  "since": "2026-12-25"
+ },
+ "falmouth-heights-beach-cape-cod": {
+  "note": "It stopped sending late on 24 December 2026, while the Christmas storm was passing. We keep its page in case it comes back.",
+  "since": "2026-12-25"
+ },
+ "pemaquid-point-maine-the-lighthouse-park-and-surf": {
+  "note": "It stopped sending late on 24 December 2026, while the Christmas storm was passing. We keep its page in case it comes back.",
+  "since": "2026-12-25"
+ },
+ "pemaquid-point-maine-the-lighthouse-above-the-waves": {
+  "note": "It stopped sending late on 24 December 2026, while the Christmas storm was passing. We keep its page in case it comes back.",
+  "since": "2026-12-25"
+ },
+ "perugia-palazzo-dei-priori-and-the-fontana-maggiore": {
+  "last": "2026-12-24",
+  "since": "2026-12-25"
+ },
+ "assisi-the-roman-temple-on-piazza-del-comune": {
+  "last": "2026-12-24",
+  "since": "2026-12-25"
+ },
+ "tourism-red-deer": {
+  "last": "2026-12-25",
+  "since": "2026-12-25"
+ },
+ "jacob-westerhof-mcmaster-university": {
+  "last": "2026-12-24",
+  "since": "2026-12-25"
+ },
+ "loreto-the-17th-hole-above-the-sea-at-danzante-bay": {
+  "last": "2026-12-24",
+  "since": "2026-12-25"
+ },
+ "green-wildlife-sanctuary-texas-tortoises-and-parrots": {
+  "last": "2026-12-25",
+  "since": "2026-12-25"
+ },
+ "camera-mt-fuji": {
+  "last": "2026-12-25",
+  "since": "2026-12-25"
+ },
+ "midway-atoll-nwr-wildlife-camera": {
+  "note": "Its owner shows a card instead: the camera is offline for the moment. We keep its page in case it comes back.",
+  "since": "2026-12-25"
+ },
+ "swakopmund-jetty-1905": {
+  "note": "Its owner shows a card instead: the stream is off for now and will be back.",
+  "since": "2026-12-25"
+ },
+ "semmering-hirschenkogel-valley-station": {
+  "note": "Its owner shows a card instead: the live stream is off for now and will be back shortly.",
+  "since": "2026-12-25"
+ },
+ "bangkok-the-chao-phraya-river": {
+  "note": "The picture was nothing but green and purple stripes when we last looked, on 25 December 2026. We keep its page in case it gets repaired.",
+  "since": "2026-12-25"
+ },
+ "belkis-mahallesi-south-west-hip-notics-c": {
+  "last": "2026-12-23",
+  "since": "2026-12-25"
+ },
+ "praia-grande-s-o-paulo-coast": {
+  "since": "2026-12-25"
+ },
+ "urz-d-transportu-kolejowego-transmisja-w": {
+  "note": "Its owner shows a card instead: the broadcast is suspended for now. We keep its page in case it comes back.",
   "since": "2026-12-25"
  },
  "sr-20-at-sr-1-looking-east-c020": {

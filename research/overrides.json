@@ -5664,12 +5664,6 @@
   "country": "FI",
   "category": "nature"
  },
- "iUMTiq6wjq8": {
-  "note": "Överkalix Aurora Cam",
-  "name": "Överkalix Aurora Cam",
-  "country": "SE",
-  "category": "nature"
- },
  "VJP6ibgA5hA": {
   "note": "Rendezvous Ski Trails, West Yellowstone",
   "name": "Rendezvous Ski Trails, West Yellowstone",
@@ -5894,13 +5888,6 @@
   "name": "Lyngen North Aurora Cam",
   "country": "NO",
   "category": "nature"
- },
- "66ntAAShemE": {
-  "note": "Aurora Camp, Moose Mountain, Fairbanks",
-  "name": "Aurora Camp, Moose Mountain, Fairbanks",
-  "country": "US",
-  "category": "nature",
-  "state": "Alaska"
  },
  "N_LHs73UJjs": {
   "note": "June Mountain: by the chalet",
@@ -19888,14 +19875,6 @@
   "area": "Keelung",
   "hand": 1
  },
- "BBC0b5xjizA": {
-  "note": "Sandiaojiao: the white lighthouse on the eastern cape",
-  "name": "Sandiaojiao: the white lighthouse on the eastern cape",
-  "country": "TW",
-  "category": "landmark",
-  "area": "Gongliao, New Taipei",
-  "hand": 1
- },
  "sFN4JMlhtSg": {
   "note": "Shicheng: the small harbour and Turtle Island",
   "name": "Shicheng: the small harbour and Turtle Island",
@@ -20110,14 +20089,6 @@
   "country": "TW",
   "category": "city",
   "area": "Beigang, Yunlin",
-  "hand": 1
- },
- "PDN8WOvPZxs": {
-  "note": "Dongyin: the harbour at Taiwan's northern edge",
-  "name": "Dongyin: the harbour at Taiwan's northern edge",
-  "country": "TW",
-  "category": "harbour",
-  "area": "Dongyin, Matsu Islands",
   "hand": 1
  },
  "GB64WeZZQPQ": {
@@ -21859,15 +21830,6 @@
   "area": "Kisatchie National Forest",
   "hand": 1
  },
- "2d2x5ngKJGE": {
-  "note": "Corona, California: the great horned owls' nest",
-  "name": "Corona, California: the great horned owls' nest",
-  "country": "US",
-  "state": "California",
-  "category": "wildlife",
-  "area": "Corona",
-  "hand": 1
- },
  "3BZ-rgidYyU": {
   "note": "Ebro Delta: the barn owls at their front door",
   "name": "Ebro Delta: the barn owls at their front door",
@@ -22557,5 +22519,43 @@
   "category": "city",
   "area": "Kyoto",
   "hand": 1
+ },
+ "dmGUaA-86Zc": {
+  "note": "Sandiaojiao: the white lighthouse on the eastern cape",
+  "name": "Sandiaojiao: the white lighthouse on the eastern cape",
+  "country": "TW",
+  "category": "landmark",
+  "area": "Gongliao, New Taipei",
+  "hand": 1
+ },
+ "CgUoMcSdfBk": {
+  "note": "Dongyin: the harbour at Taiwan's northern edge",
+  "name": "Dongyin: the harbour at Taiwan's northern edge",
+  "country": "TW",
+  "category": "harbour",
+  "area": "Dongyin, Matsu Islands",
+  "hand": 1
+ },
+ "KwgZLW9_2jQ": {
+  "note": "Corona, California: the great horned owls' nest",
+  "name": "Corona, California: the great horned owls' nest",
+  "country": "US",
+  "state": "California",
+  "category": "wildlife",
+  "area": "Corona",
+  "hand": 1
+ },
+ "RZ69DV0VDUU": {
+  "note": "Överkalix Aurora Cam",
+  "name": "Överkalix Aurora Cam",
+  "country": "SE",
+  "category": "nature"
+ },
+ "zXJa6Z3nBHw": {
+  "note": "Aurora Camp, Moose Mountain, Fairbanks",
+  "name": "Aurora Camp, Moose Mountain, Fairbanks",
+  "country": "US",
+  "category": "nature",
+  "state": "Alaska"
  }
 }

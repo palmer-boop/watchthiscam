@@ -90,6 +90,9 @@ div.card > a.thumb img { display: block; margin: 0 auto; max-width: 512px; objec
 /* Cam page */
 .cam .about { font-size: 20px; line-height: 1.6; }
 .cam .where, .cam .resting { font-size: 17px; line-height: 1.55; }
+/* a cam that rests: what is running close by, right under its note */
+.resting .instead { display: block; margin-top: 8px; }
+.resting .instead a { display: inline-block; margin-right: 16px; padding: 4px 0; }
 .livetag { display: inline-flex; align-items: center; gap: 7px; margin-right: 12px; font-size: 16px; font-weight: 700; letter-spacing: .04em; color: #b3142a; }
 .livetag i { width: 9px; height: 9px; border-radius: 50%; background: var(--live); }
 .livetag.rest { color: #5c6675; }

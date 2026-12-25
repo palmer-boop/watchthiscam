@@ -8,9 +8,9 @@
   "short": "Christmas storm and floods in the Northeast",
   "title": "Christmas storm and floods, live: the Northeast cam by cam",
   "metaTitle": "Northeast floods live cams, Christmas 2026 | Watch This Cam",
-  "desc": "Live webcams of the Christmas floods and storm in the US Northeast: the Passaic in New Jersey, the Connecticut River at Hartford, the Kennebec in Maine and the coast, with the official warnings updated live.",
+  "desc": "Live webcams of the Christmas floods and storm in the US Northeast: the Passaic in New Jersey, the Connecticut River, the Kennebec in Maine and the coast, with the official warnings updated live.",
   "lede": "A storm with heavy rain, strong south winds and big waves hit the Northeast of the United States on Christmas Eve, and then the rivers rose. Major flooding was forecast in Connecticut, Rhode Island, New Hampshire and New Jersey, with the highest water between the first hours of Christmas Day and Saturday evening. These are the live cameras on the rivers, along the coast and inland, with the warnings in force right now and the weather at each camera.",
-  "asOf": "Thursday 24 December 2026, 11:25 pm Eastern time",
+  "asOf": "Friday 25 December 2026, 2:45 am Eastern time",
   "facts": [
    {
     "t": "Rivers in New Hampshire and Maine: major flooding is forecast on the Pemigewasset at Plymouth and on the Saco at Conway, both in New Hampshire. At Conway it could be one of the ten highest floods on record, and people there were told to move to safety. Moderate flooding is forecast on the Androscoggin at Rumford and the Piscataquis at Dover-Foxcroft in Maine. The water is expected to be highest between the morning and the early afternoon of Christmas Day. The last of these four Flood Warnings runs until Saturday afternoon.",
@@ -23,24 +23,24 @@
     "end": "2026-12-26T17:00:00Z"
    },
    {
-    "t": "Southern Connecticut: the Flash Flood Warnings of Thursday evening call the flooding life-threatening. Major flooding is forecast on the Yantic River near Norwich, close to its record, with the highest water between midnight and Christmas morning. Some areas along the river were told to evacuate. The Flood Warning for it runs until Saturday afternoon.",
+    "t": "Southern Connecticut: the Flash Flood Warnings call the flooding life-threatening. The Yantic River near Norwich is in major flood, close to its record, with the highest water expected on Christmas morning. People in some areas along the river were ordered to leave. The Flood Warning for it runs until Saturday afternoon.",
     "src": "NWS New York",
     "end": "2026-12-26T20:48:00Z"
    },
    {
-    "t": "Northern New Jersey: major flooding is forecast on the Passaic River, with the highest water at Little Falls on Saturday morning and at Pine Brook on Saturday evening. The Flood Warnings for both run until further notice. The Saddle River at Lodi was in major flood on Thursday evening. Moderate flooding is forecast on the Ramapo at Pompton Lakes, the Pompton at Pompton Plains and the Raritan at Manville and Bound Brook, with the highest water between midnight and the morning of Christmas Day.",
+    "t": "Northern New Jersey: major flooding is forecast on the Passaic River, with the highest water at Little Falls and Pine Brook in the course of Saturday. The Flood Warnings for both run until further notice. The Saddle River at Lodi was in major flood on Thursday evening and has been falling since. Moderate flooding is forecast on the Ramapo at Pompton Lakes, the Pompton at Pompton Plains and the Raritan at Manville and Bound Brook, with the highest water between midnight and the morning of Christmas Day.",
     "src": "NWS Mount Holly and NWS New York",
     "end": "2026-12-27T05:00:00Z"
    },
    {
-    "t": "The Connecticut River: minor flooding is forecast from Montague and Northampton in Massachusetts down to Hartford in Connecticut. The water is expected to be highest on Saturday, early in the morning at Montague and in the evening at Hartford.",
+    "t": "The Connecticut River: minor flooding is forecast from Montague and Northampton in Massachusetts down to Hartford and Middle Haddam in Connecticut. The water is expected to be highest early on Saturday morning at Montague, on Saturday evening at Hartford and on Sunday afternoon at Middle Haddam.",
     "src": "NWS Boston",
     "end": "2026-12-27T05:00:00Z"
    },
    {
-    "t": "The Kennebec River in Maine: moderate flooding is forecast at North Sidney and minor flooding further up at Skowhegan, with the highest water on Friday evening. The Flood Warning for North Sidney runs until 7 pm on Saturday. At Augusta and Hallowell the river forecast shows moderate flooding on Friday evening too.",
+    "t": "The Kennebec River in Maine: moderate flooding is forecast at North Sidney, Augusta and Hallowell, and minor flooding further up at Skowhegan, with the highest water on Friday evening. At Augusta the river could rise a little higher than in the flood of May 2023. The Flood Warning there runs until Sunday afternoon.",
     "src": "NWS Gray and NOAA river forecasts",
-    "end": "2026-12-27T00:00:00Z"
+    "end": "2026-12-27T17:00:00Z"
    },
    {
     "t": "Inland, in New Hampshire and western Maine: 2 to 5 inches (5 to 13 cm) of rain had fallen by Thursday evening, and melting snow added to it. Flash Flood Warnings followed, some of them calling the flooding life-threatening, and officials ordered evacuations in part of northern New Hampshire. Late that evening another one followed for southern Maine, with Portland, Lewiston and Augusta, until 7:15 am on Christmas Day. Flood Watch until 7 pm on Christmas Day.",
@@ -126,7 +126,7 @@
    },
    {
     "h": "The coast of Maine",
-    "p": "The storm was forecast to last longest here, with the strongest wind on Thursday evening and overnight into Christmas morning. Pemaquid Point looks over bare rocks where the waves break. Its camera was offline late on Christmas Eve, so it may take a while to come back.",
+    "p": "The storm was forecast to last longest here, with the strongest wind on Thursday evening and overnight into Christmas morning. Some cameras on this coast went dark during the storm, so a few are missing here until their owners have them running again.",
     "ids": [
      "york-beach-maine-anchorage-inn-north-vie",
      "seaside-inn-kennebunk-beach-maine-us",
@@ -445,7 +445,7 @@
     -74.112
    ]
   },
-  "factsNote": "These figures are from the US National Weather Service warnings as they stood at 11:25 pm Eastern time on Thursday 24 December 2026, and from earlier ones that had ended by then. Forecasts change, so the live box below is the one to trust.",
+  "factsNote": "These figures are from the US National Weather Service warnings as they stood at 2:45 am Eastern time on Friday 25 December 2026, and from earlier ones that had ended by then. Forecasts change, so the live box below is the one to trust.",
   "pic": "/pics/northeast-floods-december-2026.jpg",
   "start": [
    [
@@ -453,8 +453,12 @@
     "The Connecticut River at Hartford was forecast to be highest on Saturday evening."
    ],
    [
+    "vermont-covered-bridge-in-from-the-mad-r",
+    "The Mad River at Waitsfield in Vermont, under an old covered bridge that is lit up for Christmas."
+   ],
+   [
     "passaic-river-and-old-mill-little-falls",
-    "Major flooding was forecast on the Passaic here, highest on Saturday morning. A new picture about every hour."
+    "Major flooding was forecast on the Passaic here, highest on Saturday. A new picture about every hour."
    ],
    [
     "bar-harbor-maine-shore-path-east-view",
@@ -495,7 +499,7 @@
     "end": "2026-12-26T12:00:00Z"
    },
    {
-    "t": "Northern Michigan around Manistee, Cadillac and Traverse City, and farther north around Petoskey, Mackinac and Sault Ste. Marie: up to 2 more inches (5 cm) of snow, and up to 3 (8 cm) from Petoskey to the Straits of Mackinac and Sault Ste. Marie, with gusts up to 35 mph (56 km/h) there. Winter Storm Warning until 10 am on Christmas Day.",
+    "t": "Northern Michigan around Petoskey, Cheboygan and Mackinac Island: 1 to 3 more inches (3 to 8 cm) of lake effect snow, with gusts up to 35 mph (56 km/h). Winter Storm Warning until 10 am on Christmas Day. Farther south, around Traverse City, Cadillac and Manistee, the last inch (3 cm) was due by 4 am.",
     "src": "NWS Gaylord",
     "end": "2026-12-25T15:00:00Z"
    },
@@ -510,7 +514,7 @@
     "end": "2026-12-25T15:00:00Z"
    },
    {
-    "t": "Houghton, on the Keweenaw Peninsula: 3 to 5 more inches (8 to 13 cm) in the north of Houghton County, with gusts up to 45 mph (72 km/h) and whiteouts likely on higher ground. Winter Storm Warning until 7 am on Christmas Day. In the south of the county 1 to 3 inches (3 to 8 cm), with a Winter Weather Advisory.",
+    "t": "Houghton, on the Keweenaw Peninsula: 1 to 3 more inches (3 to 8 cm) in the north of Houghton County, with gusts up to 45 mph (72 km/h) and blowing snow. Winter Storm Warning until 7 am on Christmas Day. In the south of the county up to 2 more inches (5 cm), with a Winter Weather Advisory.",
     "src": "NWS Marquette",
     "end": "2026-12-25T12:00:00Z"
    },
@@ -857,7 +861,7 @@
     -88.56
    ]
   },
-  "factsNote": "Figures as issued by the US National Weather Service and Environment Canada by 11 pm on Thursday 24 December 2026, Eastern time. Forecasts change, so for the American side the live box below is the one to trust.",
+  "factsNote": "Figures as issued by the US National Weather Service and Environment Canada by 2:45 am on Friday 25 December 2026, Eastern time. Forecasts change, so for the American side the live box below is the one to trust.",
   "front": "2026-12-26T12",
   "start": [
    [
@@ -1204,10 +1208,10 @@
   }
  },
  {
-  "slug": "california-sierra-snow-storm-december-2026",
+  "slug": "california-christmas-snow-storm-december-2026",
   "status": "live",
-  "published": "2026-12-20",
-  "updated": "2026-12-24",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
   "until": "2026-12-27",
   "short": "Christmas snow in the Sierra Nevada",
   "title": "Christmas snow in the Sierra Nevada, live: Donner Pass, Lake Tahoe and Mammoth, cam by cam",
@@ -1326,7 +1330,8 @@
      "hwy-50-at-twin-bridges",
      "sierra-at-tahoe-the-busy-plaza",
      "sierra-at-tahoe-the-slopes-of-west-bowl",
-     "sierra-at-tahoe-grandview"
+     "sierra-at-tahoe-grandview",
+     "wrights-lake-turn-off-mountain-bend-in-the-forest"
     ]
    },
    {
@@ -1378,7 +1383,8 @@
      "hatchet-mtn",
      "grass-lake",
      "bogard",
-     "fredonyer-smt"
+     "fredonyer-smt",
+     "lassen-volcanic-national-park-snow-below-mount-diller"
     ]
    }
   ],
@@ -1461,6 +1467,188 @@
    "bear-valley-california-slopes-at-the-base-area": [
     38.492,
     -120.043
+   ]
+  }
+ },
+ {
+  "slug": "california-sierra-snow-storm-december-2026",
+  "status": "ended",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "until": "2026-12-22",
+  "short": "California winter storm: Sierra snow",
+  "title": "California winter storm, live: Sierra snow, cam by cam",
+  "metaTitle": "California snow storm live cams, December 2026 | Watch This Cam",
+  "desc": "Watch the California winter storm live: webcams on Interstate 80 near Donner Summit, Highway 50, Lake Tahoe, Mammoth Mountain and Highway 395, with the official warnings updated live.",
+  "lede": "A winter storm is forecast to hit the mountains of California on Sunday 20 December and into Monday, just as Christmas week begins. The US National Weather Service has Winter Storm Warnings out from the Oregon border down through Lake Tahoe, Yosemite’s high country and Mammoth. These are the live cameras in its path, with the warnings in force right now and the temperature, snow and wind at each camera.",
+  "asOf": "Saturday 19 December 2026, Pacific time",
+  "facts": [
+   {
+    "t": "Northern Sierra, including Interstate 80: 10 to 20 inches (25 to 50 cm) of snow above 5,000 ft, with over 2 feet (60 cm) on the higher peaks. Heaviest on Sunday evening, at 1 to 3 inches an hour at times. Winter Storm Warning from 10 am Sunday to 4 pm Monday.",
+    "src": "NWS Sacramento"
+   },
+   {
+    "t": "Lake Tahoe area: 3 to 8 inches (8 to 20 cm) of snow, and 8 to 18 inches (20 to 45 cm) above 7,000 ft. Gusts up to 65 mph (105 km/h), and over 100 mph (160 km/h) on the ridge tops. Winter Storm Warning from 4 pm Sunday to 10 am Monday.",
+    "src": "NWS Reno"
+   },
+   {
+    "t": "On Lake Tahoe itself, waves of 3 to 6 ft (1 to 2 m) are forecast, highest along the northeastern shores. High Wind Warning from 4 am to 7 pm Sunday.",
+    "src": "NWS Reno"
+   },
+   {
+    "t": "Mono County and Highway 395: 2 to 8 inches (5 to 20 cm) of snow near and west of the highway, and 8 to 14 inches (20 to 35 cm) near the Sierra crest above 8,000 ft. Before the snow, gusts of 70 to 80 mph (113 to 129 km/h) are possible in wind-prone canyons along Highway 395.",
+    "src": "NWS Reno"
+   },
+   {
+    "t": "Southern Sierra, including Yosemite outside the valley, Kings Canyon and Sequoia: 4 to 8 inches (10 to 20 cm) above 6,000 ft and around a foot (30 cm) higher up. Winter Storm Warning from 10 am Sunday to 4 pm Monday.",
+    "src": "NWS Hanford"
+   },
+   {
+    "t": "Far north: up to 11 inches (28 cm) in northeastern interior Humboldt above 2,000 ft, including Berry Summit on Highway 299, with gusts up to 70 mph (113 km/h). Winter Storm Warning from 10 am Sunday to 3 am Tuesday.",
+    "src": "NWS Eureka"
+   }
+  ],
+  "alerts": {
+   "areas": [
+    "CA",
+    "NV"
+   ],
+   "match": "Winter Storm|Blizzard|High Wind Warning|Avalanche|Winter Weather Advisory"
+  },
+  "sections": [
+   {
+    "h": "Interstate 80 and Donner Summit",
+    "p": "The main road over the Sierra. The road pictures come from Caltrans. Kingvale and Soda Springs are on the climb to Donner Summit, and Floriston is on the way down to Reno.",
+    "ids": [
+     "hwy-80-at-soda-springs-eb",
+     "hwy-80-at-kingvale-wb",
+     "hwy-80-at-old-ag-sta",
+     "hwy-80-at-hwy-89",
+     "hwy-80-at-floriston",
+     "reno-arch-camera"
+    ]
+   },
+   {
+    "h": "Lake Tahoe and Highway 50",
+    "p": "Ski resorts and the roads around the lake. Echo Summit is the top of Highway 50. Bear Valley is further south, on the west side of the Sierra.",
+    "ids": [
+     "palisades-tahoe-ski-resort-palisades-bas",
+     "sierra-at-tahoe-grandview",
+     "bear-valley-mountain-resort-summit",
+     "hwy-50-at-echo-summit",
+     "hwy-50-at-twin-bridges",
+     "hwy-50-at-meyers",
+     "hwy-50-at-hwy-89",
+     "hwy-50-at-ski-run",
+     "hwy-89-at-hwy-28",
+     "hwy-28-at-hwy-267-kings-beach"
+    ]
+   },
+   {
+    "h": "Mammoth, June Mountain and Highway 395",
+    "p": "The east side of the range, where the wind comes first and the snow follows on Sunday evening. Conway Summit is the highest point on Highway 395.",
+    "ids": [
+     "mammoth-mountain-the-summit",
+     "main-lodge-woolly",
+     "mammoth-mountain-mccoy-station",
+     "mammoth-mountain-canyon-lodge",
+     "mammoth-mountain-chair-14-outpost",
+     "mammoth-lakes-tamarack-lodge",
+     "june-mountain-the-upper-slopes",
+     "june-mountain-by-the-chalet",
+     "sr-203-mammoth-mountain",
+     "us-395-conway-summit",
+     "us-395-crestview",
+     "us-395-mcgee-creek-road",
+     "us-395-tom-s-place",
+     "us-395-bridgeport",
+     "us-395-sr-108-sonora-junction"
+    ]
+   },
+   {
+    "h": "The far north",
+    "p": "Berry Summit on Highway 299, and the mountain roads around Mount Shasta and Burney.",
+    "ids": [
+     "sr-299-berry-summit-looking-south-c035",
+     "sr-299-berry-summit-vista-point-east",
+     "abrams-lake-nb",
+     "grass-lake",
+     "anderson-grade",
+     "hatchet-mtn"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "Caltrans QuickMap: road closures and chain controls",
+    "https://quickmap.dot.ca.gov/"
+   ],
+   [
+    "National Weather Service Reno (Lake Tahoe, Mono County)",
+    "https://www.weather.gov/rev/"
+   ],
+   [
+    "National Weather Service Sacramento (Interstate 80)",
+    "https://www.weather.gov/sto/"
+   ],
+   [
+    "National Weather Service Hanford (Yosemite, Sequoia, Kings Canyon)",
+    "https://www.weather.gov/hnx/"
+   ],
+   [
+    "National Weather Service Eureka (Highway 299)",
+    "https://www.weather.gov/eka/"
+   ]
+  ],
+  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check Caltrans before you drive: forecasters warn of whiteout conditions that could make travel treacherous and potentially life-threatening. Cameras can drop offline in a storm.",
+  "coords": {
+   "reno-arch-camera": [
+    39.528,
+    -119.814
+   ],
+   "palisades-tahoe-ski-resort-palisades-bas": [
+    39.197,
+    -120.236
+   ],
+   "sierra-at-tahoe-grandview": [
+    38.8,
+    -120.081
+   ],
+   "bear-valley-mountain-resort-summit": [
+    38.492,
+    -120.044
+   ],
+   "mammoth-mountain-the-summit": [
+    37.631,
+    -119.033
+   ],
+   "main-lodge-woolly": [
+    37.651,
+    -119.037
+   ],
+   "mammoth-mountain-mccoy-station": [
+    37.642,
+    -119.033
+   ],
+   "mammoth-mountain-canyon-lodge": [
+    37.647,
+    -119.003
+   ],
+   "mammoth-mountain-chair-14-outpost": [
+    37.645,
+    -119.06
+   ],
+   "mammoth-lakes-tamarack-lodge": [
+    37.614,
+    -119.006
+   ],
+   "june-mountain-the-upper-slopes": [
+    37.747,
+    -119.09
+   ],
+   "june-mountain-by-the-chalet": [
+    37.757,
+    -119.09
    ]
   }
  },
