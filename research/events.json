@@ -1,5 +1,211 @@
 [
  {
+  "slug": "california-christmas-snow-storm-december-2026",
+  "status": "live",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "until": "2026-12-27",
+  "short": "California: Christmas snow storm",
+  "title": "California’s Christmas snow storm, live: the Sierra cam by cam",
+  "metaTitle": "California Christmas snow storm live cams, December 2026 | Watch This Cam",
+  "desc": "Watch the Christmas snow storm in California live: webcams on Interstate 80 at Donner Summit, Highway 50, Lake Tahoe, Palisades Tahoe, Mammoth Mountain and Mount Shasta, with the official warnings updated live.",
+  "lede": "Two storms are bringing heavy snow to the mountains of California over the Christmas weekend. The US National Weather Service has a Winter Storm Warning out for the northern Sierra until Sunday morning, including Interstate 80 and Highway 50, and a second round of heavy snow is forecast for Saturday. These are the live cameras on those roads and ski slopes, with the warnings in force right now and the temperature, snow and wind at each camera.",
+  "asOf": "Thursday 24 December 2026, late evening Pacific time",
+  "facts": [
+   {
+    "t": "Northern Sierra and southern Cascades, including Interstate 80 and Highway 50: 1 to 3 ft (30 to 90 cm) of snow above 5,000 ft, and up to 1 ft (30 cm) between 4,000 and 5,000 ft, by Sunday morning. Winter Storm Warning from 4 pm Thursday to 10 am Sunday.",
+    "src": "NWS Sacramento"
+   },
+   {
+    "t": "The snow comes in two rounds. The first is on Thursday evening and overnight, at 1 to 2 inches (3 to 5 cm) an hour at times. A brief lull is forecast from Friday afternoon, Christmas Day, into early Saturday. Heavy snow returns on Saturday, with the strongest winds.",
+    "src": "NWS Sacramento"
+   },
+   {
+    "t": "Lake Tahoe area on Saturday: 3 to 10 inches (8 to 25 cm) of snow, 10 to 20 inches (25 to 50 cm) above 7,000 ft, and up to 2 ft (60 cm) in places along the Sierra crest. Ridge top gusts up to 90 mph (145 km/h), and waves of 2 to 5 ft (0.6 to 1.5 m) on the lake. Winter Storm Warning from 4 am to 10 pm Saturday, after a lower-level snow advisory until 10 am on Christmas Day.",
+    "src": "NWS Reno"
+   },
+   {
+    "t": "Mammoth, June Mountain and Highway 395 in Mono County: 3 to 8 inches (8 to 20 cm) along and west of the highway on Saturday, and 10 to 15 inches (25 to 38 cm) near the Sierra crest. This is a Winter Weather Advisory, a step below a warning, from 4 am to 10 pm Saturday.",
+    "src": "NWS Reno"
+   },
+   {
+    "t": "Around Mount Shasta, including Interstate 5 south of Weed: 4 to 12 inches (10 to 30 cm) above 3,000 ft on Saturday, and 12 to 24 inches (30 to 60 cm) on higher ground, with gusts up to 55 mph (89 km/h). Winter Storm Warning from 1 am to 10 pm Saturday.",
+    "src": "NWS Medford"
+   },
+   {
+    "t": "Shasta County mountains: up to 1 ft (30 cm) of snow above 2,000 ft and up to 2 ft (60 cm) over the peaks by Sunday morning. Winter Storm Warning until 10 pm Saturday.",
+    "src": "NWS Sacramento"
+   }
+  ],
+  "alerts": {
+   "areas": [
+    "CA",
+    "NV"
+   ],
+   "match": "Winter Storm|Blizzard|High Wind Warning|Avalanche|Winter Weather Advisory"
+  },
+  "sections": [
+   {
+    "h": "Interstate 80 and Donner Summit",
+    "p": "The main road over the Sierra, inside the Winter Storm Warning until Sunday morning. The road views come from Caltrans. Boreal and Donner Ski Ranch are ski areas right by the summit.",
+    "ids": [
+     "hwy-80-at-soda-springs-eb",
+     "castle-peak-high-freeway-near-donner-summit",
+     "hwy-80-at-kingvale-wb",
+     "boreal-california-busy-slopes-on-donner-summit",
+     "donner-ski-ranch-california-the-deck-and-the-slopes"
+    ]
+   },
+   {
+    "h": "Truckee, Palisades and Lake Tahoe",
+    "p": "The biggest snow here is forecast for Saturday. Palisades has a camera at High Camp, up on the mountain, and others lower down. Brockway Summit is the pass between Truckee and the north shore of the lake.",
+    "ids": [
+     "palisades-tahoe-snow-at-high-camp",
+     "palisades-tahoe-ski-resort-palisades-bas",
+     "palisades-tahoe-snowy-peaks-from-far-east-top",
+     "tahoe-donner-california-the-top-of-the-snowbird-lift",
+     "truckee-river-bridge-and-ski-slopes",
+     "hwy-80-at-hwy-89",
+     "hwy-80-at-old-ag-sta",
+     "brockway-summit-forest-pass-above-lake-tahoe",
+     "hwy-28-at-hwy-267-kings-beach",
+     "hwy-89-at-hwy-28",
+     "hwy-50-at-ski-run",
+     "hwy-50-at-meyers"
+    ]
+   },
+   {
+    "h": "Highway 50 and the ski areas to the south",
+    "p": "Echo Summit is where Highway 50 crosses the top of the Sierra. Sierra-at-Tahoe is just off the same road. Bear Valley, Dodge Ridge and Strawberry are further south, on the west side of the Sierra, and all of them are inside the warning until Sunday morning.",
+    "ids": [
+     "hwy-50-at-echo-summit",
+     "hwy-50-at-twin-bridges",
+     "wrights-lake-turn-off-mountain-bend-in-the-forest",
+     "sierra-at-tahoe-grandview",
+     "sierra-at-tahoe-the-slopes-of-west-bowl",
+     "bear-valley-mountain-resort-summit",
+     "dodge-ridge-chairlift-at-the-summit",
+     "dodge-ridge-mountain-resort-base-area",
+     "strawberry-general-store-highway-108-cal"
+    ]
+   },
+   {
+    "h": "Mammoth, June Mountain and Highway 395",
+    "p": "The east side of the range, where the snow is forecast for Saturday. Conway Summit is the highest point on Highway 395.",
+    "ids": [
+     "mammoth-mountain-the-summit",
+     "main-lodge-woolly",
+     "mammoth-mountain-mccoy-station",
+     "mammoth-mountain-canyon-lodge",
+     "june-mountain-the-upper-slopes",
+     "us-395-conway-summit",
+     "us-395-crestview"
+    ]
+   },
+   {
+    "h": "Mount Shasta and Lassen",
+    "p": "The far north of the state. Abrams Lake is on Interstate 5 near Mount Shasta, Hatchet Mountain is on Highway 299, and Fredonyer Summit is on Highway 36.",
+    "ids": [
+     "abrams-lake-nb",
+     "grass-lake",
+     "hatchet-mtn",
+     "lassen-volcanic-national-park-snow-below-mount-diller",
+     "fredonyer-smt",
+     "bogard"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "Caltrans QuickMap: road closures and chain controls",
+    "https://quickmap.dot.ca.gov/"
+   ],
+   [
+    "National Weather Service Sacramento (Interstate 80, Highway 50)",
+    "https://www.weather.gov/sto/"
+   ],
+   [
+    "National Weather Service Reno (Lake Tahoe, Mono County)",
+    "https://www.weather.gov/rev/"
+   ],
+   [
+    "National Weather Service Medford (Mount Shasta)",
+    "https://www.weather.gov/mfr/"
+   ]
+  ],
+  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check Caltrans before you drive: forecasters warn that travel could be very difficult to impossible, with chain controls and delays possible. Cameras can drop offline in a storm.",
+  "coords": {
+   "boreal-california-busy-slopes-on-donner-summit": [
+    39.336,
+    -120.35
+   ],
+   "donner-ski-ranch-california-the-deck-and-the-slopes": [
+    39.318,
+    -120.33
+   ],
+   "palisades-tahoe-snow-at-high-camp": [
+    39.197,
+    -120.257
+   ],
+   "palisades-tahoe-ski-resort-palisades-bas": [
+    39.197,
+    -120.236
+   ],
+   "palisades-tahoe-snowy-peaks-from-far-east-top": [
+    39.199,
+    -120.231
+   ],
+   "tahoe-donner-california-the-top-of-the-snowbird-lift": [
+    39.353,
+    -120.26
+   ],
+   "sierra-at-tahoe-grandview": [
+    38.8,
+    -120.081
+   ],
+   "sierra-at-tahoe-the-slopes-of-west-bowl": [
+    38.8,
+    -120.081
+   ],
+   "bear-valley-mountain-resort-summit": [
+    38.492,
+    -120.044
+   ],
+   "dodge-ridge-chairlift-at-the-summit": [
+    38.18,
+    -119.96
+   ],
+   "dodge-ridge-mountain-resort-base-area": [
+    38.19,
+    -119.956
+   ],
+   "strawberry-general-store-highway-108-cal": [
+    38.198,
+    -120.01
+   ],
+   "mammoth-mountain-the-summit": [
+    37.631,
+    -119.033
+   ],
+   "main-lodge-woolly": [
+    37.651,
+    -119.037
+   ],
+   "mammoth-mountain-mccoy-station": [
+    37.642,
+    -119.033
+   ],
+   "mammoth-mountain-canyon-lodge": [
+    37.647,
+    -119.003
+   ],
+   "june-mountain-the-upper-slopes": [
+    37.747,
+    -119.09
+   ]
+  }
+ },
+ {
   "slug": "northeast-christmas-eve-storm-december-2026",
   "status": "live",
   "published": "2026-12-24",
@@ -273,7 +479,7 @@
  },
  {
   "slug": "california-big-surf-high-tides-december-2026",
-  "status": "live",
+  "status": "ended",
   "published": "2026-12-20",
   "updated": "2026-12-20",
   "until": "2026-12-24",
