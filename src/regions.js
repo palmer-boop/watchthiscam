@@ -4,13 +4,15 @@
 // [slug, name as people say it, country, which cams, what the place is like, more]
 // which cams: p = provinces, g = groups of provinces, u = part of the kingdom, add / not = single cams (ids) that the map puts on the wrong side of a border
 // more: at = how to say it in a sentence when "in <name>" is wrong; the = the name needs "the" in a sentence; full = the name in titles when the short one is not enough; also = other words people search for
+// A text may only promise what plays. up('id') is true while that cam plays here (research/resting.json), so the old sentence comes back by itself when an owner says yes or a cam wakes up.
+const REST = (() => { try { return require('../research/resting.json'); } catch (e) { return {}; } })(), up = id => !REST[id];
 const REGIONS = [
   ['scotland', 'Scotland', 'GB', { u: ['Scotland'] }, 'Sea lochs, islands and harbours, from Edinburgh out to Skye, the Outer Hebrides and Shetland.', { also: 'highlands hebrides skye' }],
   ['wales', 'Wales', 'GB', { u: ['Wales'] }, 'Fishing harbours along the coast, with the mountains of Snowdonia (Eryri) behind them.', { also: 'cymru snowdonia eryri' }],
   ['northern-ireland', 'Northern Ireland', 'GB', { u: ['Northern Ireland'] }, 'Beaches and ferry ports, from Portrush on the north coast round to Belfast Lough.', { also: 'ulster antrim causeway coast' }],
-  ['yorkshire', 'Yorkshire', 'GB', { g: ['Yorkshire and the Humber'] }, 'One for train lovers: main line trains at York, and steam on the Keighley and Worth Valley Railway.'],
-  ['somerset', 'Somerset', 'GB', { p: ['Somerset', 'North Somerset', 'Bath and North East Somerset'] }, 'The Bristol Channel coast, and the old West Somerset Railway that runs to the sea at Minehead.'],
-  ['east-anglia-and-essex', 'East Anglia and Essex', 'GB', { p: ['Norfolk', 'Suffolk', 'Essex', 'Cambridgeshire', 'Peterborough', 'Southend-on-Sea', 'Thurrock'] }, 'Seals on the Norfolk coast, old churches and quiet railway crossings.'],
+  ['yorkshire', 'Yorkshire', 'GB', { g: ['Yorkshire and the Humber'] }, up('haworth-station-on-the-worth-valley-steam-line') ? 'One for train lovers: main line trains at York, and steam on the Keighley and Worth Valley Railway.' : 'Whitby on the North Sea coast, a wide view over Sheffield, and barn owls in the Yorkshire Wolds.'],
+  ['somerset', 'Somerset', 'GB', { p: ['Somerset', 'North Somerset', 'Bath and North East Somerset'] }, up('minehead-west-somerset-railway-station') ? 'The Bristol Channel coast, and the old West Somerset Railway that runs to the sea at Minehead.' : 'The Bristol Channel coast at Weston-super-Mare and Burnham-on-Sea, Cheddar Reservoir, and a beaver lodge at Holnicote.'],
+  ['east-anglia-and-essex', 'East Anglia and Essex', 'GB', { p: ['Norfolk', 'Suffolk', 'Essex', 'Cambridgeshire', 'Peterborough', 'Southend-on-Sea', 'Thurrock'] }, up('wansford-level-crossing-on-the-nene-valley-railway') ? 'Seals on the Norfolk coast, old churches and quiet railway crossings.' : 'Seals on the Norfolk coast, the Norfolk Broads, and churches in Leigh-on-Sea and Southend-on-Sea.'],
   ['kent-and-sussex', 'Kent and Sussex', 'GB', { p: ['Kent', 'Medway', 'East Sussex', 'West Sussex', 'Brighton and Hove'] }, 'The south coast at Brighton and Worthing, and the countryside behind it.'],
   ['wild-atlantic-way', 'Wild Atlantic Way', 'IE', { p: ['Donegal', 'Leitrim', 'Sligo', 'Mayo', 'Galway', 'Clare', 'Limerick', 'Kerry', 'Cork'] }, 'Ireland’s west coast, from Donegal down to Cork: surf beaches, harbours and small towns.', { the: 1, at: 'on the Wild Atlantic Way', also: 'west of ireland connacht munster' }],
   ['bavaria', 'Bavaria', 'DE', { p: ['Bavaria'] }, 'The Alps in the south, with the Zugspitze, Germany’s highest mountain, and old market towns further north.', { also: 'bayern' }],
@@ -31,7 +33,7 @@ const REGIONS = [
   ['lombardy', 'Lombardy', 'IT', { g: ['Lombardia'] }, 'Lake Como, Milan, and ski villages up in the Alps.', { also: 'lombardia lake como' }],
   ['tuscany', 'Tuscany', 'IT', { g: ['Toscana'] }, 'Siena, Florence, vineyards and the sea.', { also: 'toscana' }],
   ['sicily', 'Sicily', 'IT', { g: ['Sicily', 'Sicilia'] }, 'Active volcanoes, Etna and Stromboli among them, with beaches, harbours and old hill towns.', { also: 'sicilia', at: 'in Sicily' }],
-  ['sardinia', 'Sardinia', 'IT', { g: ['Sardegna'] }, 'Pale sand, clear water and small harbours in the middle of the Mediterranean.', { also: 'sardegna' }],
+  ['sardinia', 'Sardinia', 'IT', { g: ['Sardegna'] }, up('porto-cervo-sardinia-the-marina-and-liscia-di-vacca') ? 'Pale sand, clear water and small harbours in the middle of the Mediterranean.' : 'Pale sand and clear water in the middle of the Mediterranean.', { also: 'sardegna' }],
   ['emilia-romagna', 'Emilia-Romagna', 'IT', { g: ['Emilia-Romagna'] }, 'Small towns in the Apennine hills, and the beaches of the Adriatic.'],
   ['piedmont-and-aosta-valley', 'Piedmont and the Aosta Valley', 'IT', { g: ['Piemonte', "Valle d'Aosta"] }, 'Lakes and mountain villages in the north-west corner of Italy.', { also: 'piemonte valle d aosta turin' }],
   ['valais', 'Valais', 'CH', { p: ['Valais'] }, 'The Matterhorn, Zermatt and Verbier, with glaciers all around.', { also: 'wallis' }],
@@ -78,7 +80,7 @@ const REGIONS = [
   ['quebec', 'Quebec', 'CA', { p: ['Quebec'] }, 'Montréal, Québec City and the Saguenay fjord.'],
   ['manitoba', 'Manitoba', 'CA', { p: ['Manitoba'] }, 'Polar bear country around Churchill, on Hudson Bay, and small airports on the prairie.', { also: 'churchill polar bears' }],
   ['atlantic-canada', 'Atlantic Canada', 'CA', { p: ['Nova Scotia', 'New Brunswick', 'Prince Edward Island', 'Newfoundland and Labrador'] }, 'Harbours, bridges and ospreys in New Brunswick, Nova Scotia, Prince Edward Island and Newfoundland.', { also: 'nova scotia new brunswick prince edward island newfoundland maritimes' }],
-  ['riviera-maya-and-yucatan', 'Riviera Maya and the Yucatán Peninsula', 'MX', { p: ['Quintana Roo', 'Yucatán', 'Campeche'] }, 'White beaches from Cancún down to Akumal, and the islands of Cozumel and Isla Mujeres.', { the: 1, at: 'on the Riviera Maya and the Yucatán Peninsula', also: 'quintana roo cozumel playa del carmen tulum' }],
+  ['riviera-maya-and-yucatan', 'Riviera Maya and the Yucatán Peninsula', 'MX', { p: ['Quintana Roo', 'Yucatán', 'Campeche'] }, up('isla-mujeres-playa-norte-and-the-boats') ? 'White beaches from Cancún down to Akumal, and the islands of Cozumel and Isla Mujeres.' : 'White beaches from Cancún down to Akumal, and the island of Cozumel.', { the: 1, at: 'on the Riviera Maya and the Yucatán Peninsula', also: 'quintana roo cozumel playa del carmen tulum' }],
   ['baja-california', 'Baja California', 'MX', { p: ['Baja California', 'Baja California Sur'] }, 'Cabo San Lucas, Loreto and the border city of Tijuana, with desert on one side and sea on the other.', { also: 'cabo loreto tijuana' }],
   ['queretaro', 'Querétaro', 'MX', { p: ['Querétaro'] }, 'Old town squares in the highlands north-west of Mexico City.'],
   ['santa-catarina', 'Santa Catarina', 'BR', { p: ['Santa Catarina'] }, 'Beach towns in the south of Brazil, with the tall towers of Balneário Camboriú.'],

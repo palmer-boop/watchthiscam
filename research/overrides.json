@@ -20695,13 +20695,6 @@
   "country": "US",
   "state": "Wyoming"
  },
- "aYGzPnoNGVo": {
-  "note": "Sixth Avenue, West Village",
-  "name": "Sixth Avenue, West Village",
-  "country": "US",
-  "category": "city",
-  "state": "New York"
- },
  "rFDk9qGrGfI": {
   "note": "St Paul Curling Club, Minnesota: sheet 1",
   "name": "St Paul Curling Club, Minnesota: sheet 1",
@@ -21521,14 +21514,6 @@
   "country": "MX",
   "category": "volcano",
   "area": "Montitlán, Colima",
-  "hand": 1
- },
- "wLE7-eKo8Rc": {
-  "note": "Bacalar: the lagoon from Hotel Laguna",
-  "name": "Bacalar: the lagoon from Hotel Laguna",
-  "country": "MX",
-  "category": "nature",
-  "area": "Bacalar, Quintana Roo",
   "hand": 1
  },
  "RmfgCxfAlmo": {
@@ -22499,6 +22484,30 @@
   "state": "New Hampshire",
   "category": "transport",
   "area": "Mount Washington",
+  "hand": 1
+ },
+ "Dw7WgLNSem0": {
+  "note": "Sixth Avenue, West Village",
+  "name": "Sixth Avenue, West Village",
+  "country": "US",
+  "category": "city",
+  "state": "New York"
+ },
+ "xH2Rwt6EtZA": {
+  "note": "Bacalar: the lagoon from Hotel Laguna",
+  "name": "Bacalar: the lagoon from Hotel Laguna",
+  "country": "MX",
+  "category": "nature",
+  "area": "Bacalar, Quintana Roo",
+  "hand": 1
+ },
+ "x0CloLdk44g": {
+  "note": "San Francisco: the old rescue dogs of Muttville",
+  "name": "San Francisco: the old rescue dogs of Muttville",
+  "country": "US",
+  "state": "California",
+  "category": "wildlife",
+  "area": "San Francisco",
   "hand": 1
  }
 }

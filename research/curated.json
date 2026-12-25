@@ -16529,10 +16529,10 @@
   "state": "New York",
   "category": "city",
   "type": "youtube",
-  "videoId": "aYGzPnoNGVo",
+  "videoId": "Dw7WgLNSem0",
   "channel": "Brandon Remler Photo",
   "watching": "17 watching",
-  "source": "https://www.youtube.com/watch?v=aYGzPnoNGVo"
+  "source": "https://www.youtube.com/watch?v=Dw7WgLNSem0"
  },
  {
   "id": "kusatsu-onsen-the-path-to-the-sai-no-kawara-baths",
@@ -42537,10 +42537,10 @@
   "area": "Bacalar, Quintana Roo",
   "category": "nature",
   "type": "youtube",
-  "videoId": "wLE7-eKo8Rc",
+  "videoId": "xH2Rwt6EtZA",
   "channel": "Webcams de México TV / Canal 10",
   "watching": "",
-  "source": "https://www.youtube.com/watch?v=wLE7-eKo8Rc"
+  "source": "https://www.youtube.com/watch?v=xH2Rwt6EtZA"
  },
  {
   "id": "montclar-the-chairlift-and-the-snow-by-the-lake",
@@ -43763,5 +43763,18 @@
   "channel": "Mount Washington Observatory",
   "watching": "",
   "source": "https://www.youtube.com/watch?v=1jiuJY7McAU"
+ },
+ {
+  "id": "san-francisco-the-old-rescue-dogs-of-muttville",
+  "name": "San Francisco: the old rescue dogs of Muttville",
+  "country": "US",
+  "state": "California",
+  "area": "San Francisco",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "x0CloLdk44g",
+  "channel": "Explore Dogs",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=x0CloLdk44g"
  }
 ]

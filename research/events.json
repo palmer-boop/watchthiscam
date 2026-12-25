@@ -9,7 +9,7 @@
   "title": "Christmas snow on the Great Lakes, live: Buffalo, Michigan and Duluth, cam by cam",
   "metaTitle": "Christmas snow live cams: Buffalo, Michigan, Duluth | Watch This Cam",
   "desc": "Watch the Christmas snow on the Great Lakes live: cams in Buffalo, at the Peace Bridge, in Watertown, Petoskey, Grand Rapids and Duluth, with the official warnings updated live.",
-  "lede": "Heavy lake effect snow is forecast for Buffalo from the evening of Christmas Eve until Saturday morning, and Canada has a snow squall warning out for Fort Erie, across the river. Northern and western Michigan are due snow and whiteouts into Christmas morning. These are live cameras in and around those areas, with the US warnings in force right now and the temperature, snow and wind at each camera.",
+  "lede": "Buffalo has a Lake Effect Snow Warning from 7 pm on Christmas Eve to 7 am on Saturday 26 December. Canada’s snow squall warning for Fort Erie, across the river, runs until the evening of Christmas Day, and the snow warnings in northern and western Michigan run until that morning, with whiteouts possible in the north. These are live cameras in and around those areas, with the US warnings in force right now and the temperature, snow and wind at each camera.",
   "facts": [
    {
     "t": "Buffalo and the counties of Erie, Genesee and Wyoming: 8 to 14 inches (20 to 36 cm) of lake effect snow where it snows longest, and 15 to 20 inches (38 to 51 cm) in a few spots. Gusts up to 50 mph (80 km/h). The most is expected from central Buffalo to Pembroke. Lake Effect Snow Warning from 7 pm on Christmas Eve to 7 am on Saturday 26 December.",
@@ -17,9 +17,14 @@
     "end": "2026-12-26T12:00:00Z"
    },
    {
-    "t": "Fort Erie and the Canadian side of the Niagara River: snow squalls with 20 to 40 cm (8 to 16 inches) of snow, more in places, and gusts up to 80 km/h (50 mph). At its heaviest the snow could come down at more than 5 cm (2 inches) an hour. Snow squall warning from the night of Christmas Eve to the evening of Christmas Day.",
+    "t": "The New York side of Niagara Falls, and the rest of Niagara and Orleans counties: 5 to 10 inches (13 to 25 cm) of lake effect snow where it snows longest, most of it in the far south of both counties, with gusts up to 50 mph (80 km/h). Winter Weather Advisory from 7 pm on Christmas Eve to 7 am on Saturday 26 December.",
+    "src": "NWS Buffalo",
+    "end": "2026-12-26T12:00:00Z"
+   },
+   {
+    "t": "Fort Erie, Port Colborne, Welland and Niagara Falls in Ontario: snow squalls, most likely near Fort Erie, with 20 to 40 cm (8 to 16 inches) of snow, more in places, and gusts up to 80 km/h (50 mph). At its heaviest the snow could come down at more than 5 cm (2 inches) an hour. Snow squall warning from the night of Christmas Eve to the evening of Christmas Day.",
     "src": "Environment Canada",
-    "end": "2026-12-26T03:00:00Z"
+    "end": "2026-12-26T04:10:00Z"
    },
    {
     "t": "Oswego, Watertown and the Tug Hill, at the eastern end of Lake Ontario: 6 to 12 inches (15 to 30 cm) on the Tug Hill and 3 to 6 inches (8 to 15 cm) from Watertown to Fort Drum. Lake Effect Snow Warning from 10 pm on Christmas Eve to 7 am on Saturday 26 December.",
@@ -27,7 +32,7 @@
     "end": "2026-12-26T12:00:00Z"
    },
    {
-    "t": "Northern Michigan, from Manistee, Cadillac and Traverse City up to Petoskey, Mackinac and Sault Ste. Marie: 3 to 6 inches (8 to 15 cm), more in places, with gusts up to 45 mph (72 km/h) and periods of whiteout. Winter Storm Warning until 10 am on Christmas Day.",
+    "t": "Northern Michigan around Manistee, Cadillac and Traverse City, and farther north around Petoskey, Mackinac and Sault Ste. Marie: 3 to 6 inches (8 to 15 cm), more in places, with gusts up to 45 mph (72 km/h) and periods of whiteout. Winter Storm Warning until 10 am on Christmas Day.",
     "src": "NWS Gaylord",
     "end": "2026-12-25T15:00:00Z"
    },
@@ -37,12 +42,12 @@
     "end": "2026-12-25T15:00:00Z"
    },
    {
-    "t": "West Michigan, from Mason County down to Van Buren County and inland to Grand Rapids: 3 to 5 inches (8 to 13 cm), gusts up to 45 mph (72 km/h) and frequent whiteouts. Winter Storm Warning until 10 am on Christmas Day.",
+    "t": "West Michigan, from Mason County down to Van Buren County and inland to Grand Rapids: 1 to 3 more inches (3 to 8 cm), with gusts up to 35 mph (56 km/h) and some blowing snow. Winter Storm Warning until 10 am on Christmas Day.",
     "src": "NWS Grand Rapids",
     "end": "2026-12-25T15:00:00Z"
    },
    {
-    "t": "Houghton, on the Keweenaw Peninsula: 3 to 6 more inches (8 to 15 cm) around the Portage Canal and north of it, and 5 to 10 inches (13 to 25 cm) south of it, with gusts up to 45 mph (72 km/h). Winter Storm Warning until 7 am on Christmas Day.",
+    "t": "Houghton, on the Keweenaw Peninsula: 3 to 5 more inches (8 to 13 cm) in the north of Houghton County, with gusts up to 45 mph (72 km/h) and whiteouts likely on higher ground. Winter Storm Warning until 7 am on Christmas Day. In the south of the county 1 to 3 inches (3 to 8 cm), with a Winter Weather Advisory.",
     "src": "NWS Marquette",
     "end": "2026-12-25T12:00:00Z"
    },
@@ -52,7 +57,7 @@
     "end": "2026-12-25T00:00:00Z"
    },
    {
-    "t": "The North Shore, from Two Harbors to Grand Marais: up to 2 more inches (5 cm) and gusts up to 45 mph (72 km/h), with whiteouts possible along Highway 61. Winter Storm Warning until 6 pm Central time on Christmas Eve.",
+    "t": "The North Shore, from Two Harbors to Grand Marais: up to 1 more inch (3 cm) and gusts up to 45 mph (72 km/h), with whiteouts possible along Highway 61. Winter Storm Warning until 6 pm Central time on Christmas Eve.",
     "src": "NWS Duluth",
     "end": "2026-12-25T00:00:00Z"
    }
@@ -194,7 +199,7 @@
     "https://511mn.org/"
    ]
   ],
-  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check the roads before you drive: forecasters warn that whiteouts will make travel treacherous and potentially life-threatening. Cameras can drop offline in a storm.",
+  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service, or Environment Canada on the Canadian side, and check the roads before you drive: forecasters warn that travel will be very difficult inside the bands of snow, with very poor visibility. Cameras can drop offline in a storm.",
   "coords": {
    "buffalo-toronto-public-media-roof": [
     42.886,
@@ -389,7 +394,7 @@
     -88.56
    ]
   },
-  "factsNote": "Figures as issued by the US National Weather Service and Environment Canada by the early afternoon of Thursday 24 December 2026, Eastern time. Forecasts change, so for the American side the live box below is the one to trust."
+  "factsNote": "Figures as issued by the US National Weather Service and Environment Canada by 8 pm on Thursday 24 December 2026, Eastern time. Forecasts change, so for the American side the live box below is the one to trust."
  },
  {
   "slug": "northeast-christmas-eve-storm-december-2026",
@@ -401,23 +406,43 @@
   "title": "Christmas Eve storm, live: the Northeast coast cam by cam",
   "metaTitle": "Christmas Eve storm live cams: New York to Maine, December 2026 | Watch This Cam",
   "desc": "Watch the Christmas Eve storm live on the US Northeast coast: webcams at New York Harbor, the Hamptons, Montauk, Cape Cod, Martha’s Vineyard, Plum Island and Maine, with the official warnings updated live.",
-  "lede": "A storm is hitting the Northeast coast of the United States on Christmas Eve, with strong south winds, heavy rain and big waves arriving around the morning high tide. The US National Weather Service has Coastal Flood Warnings out for Brooklyn, Long Island and the Connecticut shore, and High Wind Warnings from eastern Long Island to Maine. These are the live cameras along that coast, with the warnings in force right now and the weather at each camera.",
-  "asOf": "Thursday 24 December 2026, 5 am Eastern time",
+  "lede": "A storm with strong south winds, heavy rain and big waves hit the Northeast coast of the United States on Christmas Eve, and it was forecast to last longest in Maine. Heavy rain flooded rivers in southern Connecticut, and inland, on melting snow, it brought flash floods to New Hampshire and western Maine. The Coastal Flood Warnings for Brooklyn, Long Island and the Connecticut shore have ended. The High Wind Warnings were set to end at 1 am on Christmas Day on Cape Cod and at 7 am in Maine. The Coastal Flood Warning around Bar Harbor covers 9 am to 1 pm that day. These are the live cameras along that coast and a few inland, with the warnings in force right now and the weather at each camera.",
+  "asOf": "Thursday 24 December 2026, 8 pm Eastern time",
   "facts": [
    {
-    "t": "Long Island oceanfront: large breaking waves of 15 to 20 ft (5 to 6 m), with widespread beach flooding and considerable dune erosion expected around high tide. In Suffolk County, which includes the Hamptons and Montauk, 1 to 2 ft (30 to 60 cm) of water above ground level is expected in vulnerable areas near the shore. Coastal Flood Warning there from 5 am to 2 pm Thursday.",
-    "src": "NWS New York",
-    "end": "2026-12-24T19:00:00Z"
+    "t": "Inland, in New Hampshire and western Maine: 2 to 5 inches (5 to 13 cm) of rain had fallen by Thursday evening, and melting snow added to it. Flash Flood Warnings followed, some of them calling the flooding life-threatening, and officials ordered evacuations in part of northern New Hampshire. Flood Watch until 7 pm on Christmas Day.",
+    "src": "NWS Gray",
+    "end": "2026-12-26T00:00:00Z"
    },
    {
-    "t": "Brooklyn and southern Queens: 1 to 2 ft (30 to 60 cm) of water above ground level, and 2½ ft (76 cm) in places, is expected in vulnerable areas near the waterfront. Numerous road closures are expected. Coastal Flood Warning from 5 am to 10 am Thursday.",
-    "src": "NWS New York",
-    "end": "2026-12-24T15:00:00Z"
+    "t": "Rivers in New Hampshire and western Maine: major flooding is forecast on the Pemigewasset at Plymouth, New Hampshire, and moderate flooding on the Saco at Conway, with the highest water on Christmas morning. The Flood Warnings for these two run into Saturday morning.",
+    "src": "NWS Gray",
+    "end": "2026-12-26T11:20:00Z"
    },
    {
-    "t": "Suffolk County on Long Island and New London County in Connecticut: gusts up to 60 mph (97 km/h), with widespread power outages expected. High Wind Warning until midnight on Thursday night.",
+    "t": "Southern Connecticut: the Flash Flood Warnings of Thursday evening call the flooding life-threatening. Major flooding is forecast on the Yantic River near Norwich, close to its record, with the highest water around midnight. Some areas along the river were told to evacuate. The Flood Warning for it runs until Saturday afternoon.",
     "src": "NWS New York",
-    "end": "2026-12-25T05:00:00Z"
+    "end": "2026-12-26T20:48:00Z"
+   },
+   {
+    "t": "Bar Harbor and the rest of the coast of Hancock and Washington counties: big waves could wash over exposed coastal roads, with up to 2 ft (60 cm) of water along the shoreline. Coastal Flood Warning from 9 am to 1 pm on Christmas Day.",
+    "src": "NWS Caribou",
+    "end": "2026-12-25T18:00:00Z"
+   },
+   {
+    "t": "The Maine coast from Scarborough and Portland to Belfast: up to 1 ft (30 cm) of water in some low-lying places near the waterfront around the high tide on Christmas Day. Coastal Flood Advisory from 9 am to 1 pm.",
+    "src": "NWS Gray",
+    "end": "2026-12-25T18:00:00Z"
+   },
+   {
+    "t": "Heavy rain: 2 to 5 inches (5 to 13 cm) had fallen in parts of southern Connecticut, New York City and Long Island by Thursday evening, and a few places could get 6 inches (15 cm) or more. Flash Flood Warnings were out in southern Connecticut from Thursday morning, and by Thursday evening they reached from Long Island to Rhode Island and southeastern Massachusetts. Flood Watch until 7 am on Christmas Day, and until 10 am in Rhode Island and Massachusetts.",
+    "src": "NWS New York and NWS Boston",
+    "end": "2026-12-25T15:00:00Z"
+   },
+   {
+    "t": "Maine coast: gusts up to 60 mph (97 km/h), and a few up to 65 mph (105 km/h) on the islands and exposed shores of Hancock and Washington counties. The wind is expected to peak on Thursday evening and overnight. High Wind Warning until 7 am on Friday, Christmas Day.",
+    "src": "NWS Gray and NWS Caribou",
+    "end": "2026-12-25T12:00:00Z"
    },
    {
     "t": "Cape Cod, Martha’s Vineyard, Nantucket, Rhode Island and parts of eastern Massachusetts: gusts up to 60 mph (97 km/h). High Wind Warning from 7 am Thursday to 1 am Friday.",
@@ -425,14 +450,29 @@
     "end": "2026-12-25T06:00:00Z"
    },
    {
+    "t": "The south coasts of Massachusetts and Rhode Island, with Narragansett Bay: 1 to 2 ft (30 to 60 cm) of water above ground level in low-lying places around the high tide on the evening of Christmas Eve. Coastal Flood Advisory until 1 am on Friday.",
+    "src": "NWS Boston",
+    "end": "2026-12-25T06:00:00Z"
+   },
+   {
+    "t": "Eastern Suffolk County on Long Island, with the Hamptons and Montauk, and New London County in Connecticut: gusts up to 60 mph (97 km/h) possible, with widespread power outages expected. High Wind Warning until midnight on Thursday night.",
+    "src": "NWS New York",
+    "end": "2026-12-25T05:00:00Z"
+   },
+   {
+    "t": "Long Island oceanfront: large breaking waves of 15 to 20 ft (5 to 6 m), with widespread beach flooding and considerable dune erosion expected around high tide. In Suffolk County, which includes the Hamptons and Montauk, 1 to 2 ft (30 to 60 cm) of water above ground level is expected in vulnerable areas near the shore. Coastal Flood Warning there from 5 am to 2 pm Thursday.",
+    "src": "NWS New York",
+    "end": "2026-12-24T19:00:00Z"
+   },
+   {
     "t": "North of Boston, from Salem and Marblehead to Gloucester and Newburyport: flooding 1 to 2 ft (30 to 60 cm) deep on some roads around high tide, and rough surf that will wear away beaches. Coastal Flood Advisory from 8 am to 1 pm Thursday.",
     "src": "NWS Boston",
     "end": "2026-12-24T18:00:00Z"
    },
    {
-    "t": "Maine coast: gusts up to 60 mph (97 km/h) in York and Cumberland counties, and up to 65 mph (105 km/h) from Sagadahoc County to Waldo County. The wind is expected to peak on Thursday evening and overnight. High Wind Warning from 10 am Thursday to 7 am on Friday, Christmas Day.",
-    "src": "NWS Gray, Maine",
-    "end": "2026-12-25T12:00:00Z"
+    "t": "Brooklyn and southern Queens: 1 to 2 ft (30 to 60 cm) of water above ground level, and 2½ ft (76 cm) in places, is expected in vulnerable areas near the waterfront. Numerous road closures are expected. Coastal Flood Warning from 5 am to 10 am Thursday.",
+    "src": "NWS New York",
+    "end": "2026-12-24T15:00:00Z"
    }
   ],
   "alerts": {
@@ -441,14 +481,16 @@
     "CT",
     "RI",
     "MA",
+    "NH",
     "ME"
    ],
-   "match": "Coastal Flood Warning|Coastal Flood Advisory|High Wind Warning|High Surf|Storm Surge"
+   "match": "Coastal Flood Warning|Coastal Flood Advisory|High Wind Warning|High Surf|Storm Surge|Flash Flood Warning",
+   "from": "Upton|Boston|Gray|Caribou"
   },
   "sections": [
    {
     "h": "New York Harbor",
-    "p": "The Brooklyn waterfront is inside the Coastal Flood Warning. These cameras look over the harbor, not the open ocean, so watch the height of the water and the wind on it.",
+    "p": "The Brooklyn waterfront had a Coastal Flood Warning on the morning of Christmas Eve. These cameras look over the harbor, not the open ocean, so watch the height of the water and the wind on it.",
     "ids": [
      "new-york-city-harbor-brooklyn-new-york",
      "new-york-city-new-york-harbor-brooklyn-m",
@@ -457,7 +499,7 @@
    },
    {
     "h": "Long Island: the Hamptons and Montauk",
-    "p": "Waves of 15 to 20 ft (5 to 6 m) are forecast on this oceanfront. Most of these cameras look straight at the ocean over the dunes, from Westhampton in the west to Amagansett. The Shinnecock dock is on the bay side, and Gin Beach is by the inlet at Montauk.",
+    "p": "Waves of 15 to 20 ft (5 to 6 m) were forecast on this oceanfront for Christmas Eve. Most of these cameras look straight at the ocean over the dunes, from Westhampton in the west to Amagansett. The Shinnecock dock is on the bay side, and Gin Beach is by the inlet at Montauk.",
     "ids": [
      "westhampton-pikes-beach",
      "westhampton-rogers-beach",
@@ -476,7 +518,7 @@
    },
    {
     "h": "Rhode Island, Martha’s Vineyard and Cape Cod",
-    "p": "All of these places are inside the High Wind Warning, for strong south winds. The ferry harbors at Woods Hole and Vineyard Haven are worth a look too.",
+    "p": "All of these places were inside the High Wind Warning, for strong south winds, that ran until 1 am on Christmas Day. The ferry harbors at Woods Hole and Vineyard Haven are worth a look too.",
     "ids": [
      "hill-lighthouse",
      "gomv-com-aquinnah-gay-head-beach-martha-",
@@ -490,7 +532,7 @@
    },
    {
     "h": "North of Boston",
-    "p": "Beaches from Nahant up to the New Hampshire line, where flooding is forecast on some coastal roads around high tide.",
+    "p": "Beaches from Nahant up to the New Hampshire line, where flooding was forecast on some coastal roads around the high tide on Christmas Eve.",
     "ids": [
      "nahant-massachusetts-waves-on-the-long-beach",
      "plum-island-beach-newburyport",
@@ -500,7 +542,7 @@
    },
    {
     "h": "The coast of Maine",
-    "p": "The storm lasts longest here, with the strongest wind expected on Thursday evening and overnight into Christmas morning. Pemaquid Point looks over bare rocks where the waves break.",
+    "p": "The storm was forecast to last longest here, with the strongest wind on Thursday evening and overnight into Christmas morning. Pemaquid Point looks over bare rocks where the waves break.",
     "ids": [
      "york-beach-maine-anchorage-inn-north-vie",
      "seaside-inn-kennebunk-beach-maine-us",
@@ -508,6 +550,17 @@
      "pemaquid-point-maine-the-lighthouse-park-and-surf",
      "rockport-maine-the-harbor",
      "bar-harbor-maine-shore-path-east-view"
+    ]
+   },
+   {
+    "h": "Inland: New Hampshire and western Maine",
+    "p": "Flash Flood Warnings were out here on the evening of Christmas Eve, and Flood Warnings for several rivers run through Christmas Day, some into Saturday. These cameras show the lakes, a town and the ski areas in that region, not the rivers themselves.",
+    "ids": [
+     "weirs-beach-new-hampshire-lake-winnipesaukee",
+     "squam-lake-new-hampshire",
+     "bretton-woods-new-hampshire-ski-area-view",
+     "hanover-new-hampshire-main-street-and-the-college-green",
+     "sunday-river-maine-the-red-barker-6-chairlift"
     ]
    }
   ],
@@ -529,7 +582,7 @@
     "https://www.weather.gov/car/"
    ]
   ],
-  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and your local officials, stay back from the water and never drive through a flooded road. Forecasters warn that the wind will blow down trees and power lines. Cameras can drop offline in a storm.",
+  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and your local officials, stay back from the water and never drive through a flooded road. Strong wind can bring down trees and power lines. Cameras can drop offline in a storm.",
   "coords": {
    "new-york-city-harbor-brooklyn-new-york": [
     40.68,
@@ -666,8 +719,29 @@
    "bar-harbor-maine-shore-path-east-view": [
     44.39,
     -68.2
+   ],
+   "weirs-beach-new-hampshire-lake-winnipesaukee": [
+    43.608,
+    -71.46
+   ],
+   "squam-lake-new-hampshire": [
+    43.776,
+    -71.542
+   ],
+   "bretton-woods-new-hampshire-ski-area-view": [
+    44.26,
+    -71.443
+   ],
+   "hanover-new-hampshire-main-street-and-the-college-green": [
+    43.702,
+    -72.288
+   ],
+   "sunday-river-maine-the-red-barker-6-chairlift": [
+    44.472,
+    -70.867
    ]
-  }
+  },
+  "factsNote": "These figures are from the US National Weather Service warnings as they stood at 8 pm Eastern time on Thursday 24 December 2026, and from earlier ones that had ended by then. Forecasts change, so the live box below is the one to trust."
  },
  {
   "slug": "california-big-surf-high-tides-december-2026",
@@ -679,7 +753,7 @@
   "title": "California king tides at Christmas, live: the coast cam by cam",
   "metaTitle": "California king tides live cams, Christmas 2026 | Watch This Cam",
   "desc": "Watch the king tides reach the California coast live at Christmas: webcams in San Francisco, Pacifica, Santa Cruz, Morro Bay, Venice Beach, Huntington Beach and San Diego, with the official flood warnings updated live.",
-  "lede": "King tides are back on the California coast for Christmas, with bigger waves to follow on Saturday. The US National Weather Service has Coastal Flood Warnings out around San Francisco Bay, along Big Sur and in Orange and San Diego counties. The water is highest in the morning. These are the live cameras along that coast, with the warnings in force right now and the weather at each camera.",
+  "lede": "King tides are back on the California coast for Christmas, with bigger waves to follow from Saturday evening. Coastal Flood Warnings run until 3 pm on Saturday around San Francisco Bay and along Big Sur, and until 3 pm on Christmas Day around Humboldt Bay and in Orange and San Diego counties. The water is highest from mid-morning in the south to around midday in the north. These are the live cameras along that coast, with the warnings in force right now and the weather at each camera.",
   "facts": [
    {
     "t": "When to look: the morning high tide is the highest of the day. On Friday it comes at about 9:15 am in San Diego and Los Angeles, 10:20 am at Monterey and 11:30 am in San Francisco. That is 5:15 pm to 7:30 pm in Ireland and the UK. On Saturday it comes about 50 minutes later.",
@@ -687,47 +761,52 @@
     "end": "2026-12-26T21:00:00Z"
    },
    {
-    "t": "San Francisco and the Bay shoreline: up to 2.3 ft (0.7 m) of water above ground level is possible in low-lying areas near the water, with numerous road closures. Coastal Flood Warning until 3 pm on Saturday 26 December.",
+    "t": "San Francisco and the Bay shoreline: up to 2.2 ft (0.7 m) of water above ground level is possible in low-lying areas near the water, with numerous road closures. Coastal Flood Warning until 3 pm on Saturday 26 December.",
     "src": "NWS San Francisco Bay Area",
     "end": "2026-12-26T23:00:00Z"
    },
    {
-    "t": "The San Francisco tide gauge is forecast to reach 8.1 ft at 10:37 am on Thursday, 8.1 ft at 11:30 am on Friday, Christmas Day, and 8.0 ft at 12:24 pm on Saturday. That is 2.2 to 2.3 ft above normal.",
+    "t": "The San Francisco tide gauge is forecast to reach 8.0 ft at 11:30 am on Friday, Christmas Day, and 8.0 ft again at 12:24 pm on Saturday. That is 2.2 ft above normal.",
     "src": "NWS San Francisco Bay Area",
     "end": "2026-12-26T23:00:00Z"
    },
    {
-    "t": "Southern Monterey Bay and Big Sur: up to 2.3 ft (0.7 m) of water above ground level is possible in low-lying areas. Coastal Flood Warning until 3 pm on Saturday. Point Reyes, the San Francisco Peninsula coast and northern Monterey Bay have a Coastal Flood Advisory for the same hours.",
+    "t": "Southern Monterey Bay and Big Sur: up to 2.2 ft (0.7 m) of water above ground level is possible in low-lying areas. Coastal Flood Warning until 3 pm on Saturday. The Sonoma and Marin coast, with Bodega Bay and Point Reyes, the San Francisco Peninsula coast and northern Monterey Bay have a Coastal Flood Advisory for the same hours.",
     "src": "NWS San Francisco Bay Area",
     "end": "2026-12-26T23:00:00Z"
    },
    {
-    "t": "Open coast from Point Reyes to Big Sur: breaking waves of 13 to 18 ft (4 to 5.5 m) and sneaker waves until 4 pm on Saturday, then 20 to 25 ft (6 to 8 m). High Surf Advisory from 4 pm Saturday to 4 pm Sunday.",
+    "t": "Open coast from Sonoma County, with Bodega Bay, to Big Sur: breaking waves of 13 to 20 ft (4 to 6 m) and sneaker waves until 4 pm on Saturday, then 20 to 25 ft (6 to 8 m). High Surf Advisory from 4 pm Saturday to 4 pm Sunday.",
     "src": "NWS San Francisco Bay Area",
     "end": "2026-12-28T00:00:00Z"
    },
    {
-    "t": "Far north, in Humboldt and Del Norte counties: up to 1½ ft (0.5 m) of water above ground level is possible around the high tide on Thursday, and parts of Highway 101 and Crescent City Harbor could flood. Coastal Flood Warning until 1 pm on Thursday.",
+    "t": "Humboldt Bay, around Eureka: up to 1 ft (30 cm) of water above ground level is possible in low-lying areas around the high tide at 11:45 am on Christmas Day. Coastal Flood Warning from 9 am to 3 pm on Friday, then a Coastal Flood Watch until 3 pm on Saturday. The Mendocino coast has a Coastal Flood Advisory from 10 am to 1 pm on Friday.",
     "src": "NWS Eureka",
-    "end": "2026-12-24T21:00:00Z"
+    "end": "2026-12-26T23:00:00Z"
    },
    {
-    "t": "San Luis Obispo County and the Central Coast of Santa Barbara County: breaking waves of 10 to 15 ft (3 to 5 m). High Surf Advisory from 9 am Thursday to 10 pm Saturday.",
+    "t": "San Luis Obispo County and the Central Coast of Santa Barbara County: breaking waves of 10 to 15 ft (3 to 5 m). High Surf Advisory from 9 am Thursday to 10 pm Saturday. There is also a Coastal Flood Advisory until noon on Saturday, for minor to moderate flooding around the high tide, at about 10 am on Friday and 11 am on Saturday.",
     "src": "NWS Los Angeles/Oxnard",
     "end": "2026-12-27T06:00:00Z"
    },
    {
-    "t": "Santa Barbara, Ventura, Malibu and the Los Angeles County beaches: minor to moderate flooding of beach parking lots, bike paths and harbor walkways around the morning high tide, with tides of up to 8.3 ft. Coastal Flood Advisory until noon on Saturday.",
+    "t": "Santa Barbara, Ventura, Malibu and the Los Angeles County beaches: minor to moderate flooding of beach parking lots, bike paths and harbor walkways around the morning high tide, with tides of up to 8.0 ft. Coastal Flood Advisory until noon on Saturday.",
     "src": "NWS Los Angeles/Oxnard",
     "end": "2026-12-26T20:00:00Z"
    },
    {
-    "t": "Orange County and San Diego County: moderate to locally significant flooding, and numerous roads may be closed. Tides of 7.5 to 8.0 ft are expected on Thursday and Friday, highest on Thursday. Coastal Flood Warning until 3 pm on Christmas Day.",
+    "t": "Ventura County: breaking waves of 7 to 10 ft (2 to 3 m) from Friday morning. High Surf Advisory from 6 am on Friday to 4 pm on Monday.",
+    "src": "NWS Los Angeles/Oxnard",
+    "end": "2026-12-29T00:00:00Z"
+   },
+   {
+    "t": "Orange County and San Diego County: moderate flooding around the high tide, at about 9 am on Friday, with tides of 7.5 to 7.75 ft. Roads may be closed. Coastal Flood Warning until 3 pm on Christmas Day, then a Coastal Flood Advisory until 2 pm on Sunday, when waves of 8 to 10 ft (2.5 to 3 m) are expected in San Diego County.",
     "src": "NWS San Diego",
-    "end": "2026-12-25T23:00:00Z"
+    "end": "2026-12-27T22:00:00Z"
    }
   ],
-  "factsNote": "Figures as issued by the US National Weather Service by the early hours of Thursday 24 December 2026, Pacific time. Tide heights are measured from the usual zero of US tide tables, the average of the lower low tides. Forecasts change, so the live box below is the one to trust.",
+  "factsNote": "Figures as issued by the US National Weather Service by the early afternoon of Thursday 24 December 2026, Pacific time. Tide heights are measured from the usual zero of US tide tables, the average of the lower low tides. Forecasts change, so the live box below is the one to trust.",
   "alerts": {
    "areas": [
     "CA"
@@ -787,7 +866,7 @@
    {
     "h": "Morro Bay, Pismo Beach and Santa Barbara",
     "nav": "Morro Bay to Santa Barbara",
-    "p": "Morro Bay and Pismo Beach are in San Luis Obispo County, inside the High Surf Advisory. The Morro Bay camera looks over the sheltered harbor, not the open beach. Campus Point, Summerland and Carpinteria are further south, on the Santa Barbara coast.",
+    "p": "Morro Bay and Pismo Beach are in San Luis Obispo County, inside the High Surf Advisory until 10 pm on Saturday and a Coastal Flood Advisory until noon that day. The Morro Bay camera looks over the sheltered harbor, not the open beach. Campus Point, Summerland and Carpinteria are further south, on the Santa Barbara coast.",
     "ids": [
      "morro-bay-yacht-club",
      "pismo-beach-the-long-curve-of-the-bay",
@@ -998,7 +1077,7 @@
   "title": "Christmas snow in the Sierra Nevada, live: Donner Pass, Lake Tahoe and Mammoth, cam by cam",
   "metaTitle": "Sierra snow live cams: Donner Pass, Tahoe, Mammoth | Watch This Cam",
   "desc": "Watch the Christmas snow in the mountains of California live: webcams at Donner Pass, on Interstate 80 and Highway 50, around Lake Tahoe, at Mammoth Mountain and near Mount Shasta, with the official warnings updated live.",
-  "lede": "Heavy snow is forecast for the Sierra Nevada from the afternoon of Christmas Eve until Sunday morning, with a lull from Christmas Day in the afternoon to early Saturday. Up to 3 ft (90 cm) could fall above 5,000 ft in the northern Sierra, and Interstate 80 and Highway 50 are both inside the Winter Storm Warning. These are the live cameras on those roads, around Lake Tahoe, at Mammoth and in the far north, with the warnings in force right now and the temperature, snow and wind at each camera.",
+  "lede": "Heavy snow is forecast for the Sierra Nevada from the afternoon of Christmas Eve until Sunday morning, with a lull from Christmas Day in the afternoon to early Saturday. Up to 3 ft (90 cm) could fall above 5,000 ft in the northern Sierra, and Interstate 80 and Highway 50 are both inside the Winter Storm Warning until 10 am on Sunday. These are the live cameras on those roads, around Lake Tahoe, at Mammoth and in the far north, with the warnings in force right now and the temperature, snow and wind at each camera.",
   "facts": [
    {
     "t": "Northern Sierra, including Interstate 80 and Highway 50: 1 to 3 ft (30 to 90 cm) of snow above 5,000 ft, and up to 1 ft (30 cm) between 4,000 and 5,000 ft. Gusts up to 60 mph (97 km/h). Travel could be very difficult to impossible. Winter Storm Warning from 4 pm Thursday to 10 am Sunday.",
@@ -1006,12 +1085,12 @@
     "end": "2026-12-27T18:00:00Z"
    },
    {
-    "t": "The heaviest snow there is expected on Thursday evening and overnight, at 1 to 2 inches (3 to 5 cm) an hour at times. After a short lull, the next round of heavy snow comes on Saturday.",
+    "t": "The first round of snow there was forecast to be heaviest on Thursday evening and overnight, at 1 to 2 inches (3 to 5 cm) an hour at times. After a lull on Friday, a second and stronger storm brings more heavy snow on Saturday.",
     "src": "NWS Sacramento",
     "end": "2026-12-27T08:00:00Z"
    },
    {
-    "t": "Lake Tahoe and Truckee, by Christmas morning: 2 to 6 inches (5 to 15 cm) of snow, 6 to 10 inches (15 to 25 cm) above 7,000 ft and up to 12 inches (30 cm) in places along the crest. Winter Weather Advisory from 4 pm Thursday to 10 am Friday.",
+    "t": "Lake Tahoe and Truckee, by Christmas morning: 2 to 6 inches (5 to 15 cm) of snow, 6 to 10 inches (15 to 25 cm) above 7,000 ft and up to 12 inches (30 cm) in places along the crest. Gusts could reach 55 mph (89 km/h), and 90 mph (145 km/h) on the ridge tops. Winter Weather Advisory from 4 pm Thursday to 10 am Friday.",
     "src": "NWS Reno",
     "end": "2026-12-25T18:00:00Z"
    },
@@ -1021,7 +1100,7 @@
     "end": "2026-12-27T06:00:00Z"
    },
    {
-    "t": "Mammoth and the rest of Mono County, on Saturday: 3 to 8 inches (8 to 20 cm) along Highway 395 and west of it, and 10 to 15 inches (25 to 38 cm) near the crest, with gusts up to 55 mph (89 km/h). Winter Weather Advisory from 4 am to 10 pm on Saturday.",
+    "t": "Mammoth and the rest of Mono County, on Saturday: 3 to 8 inches (8 to 20 cm) along Highway 395 and west of it, and 10 to 15 inches (25 to 38 cm) near the crest, with gusts up to 55 mph (89 km/h), and up to 85 mph (137 km/h) on the ridge tops. Winter Weather Advisory from 4 am to 10 pm on Saturday.",
     "src": "NWS Reno",
     "end": "2026-12-27T06:00:00Z"
    },
@@ -1031,12 +1110,22 @@
     "end": "2026-12-27T06:00:00Z"
    },
    {
-    "t": "Mount Shasta City, Dunsmuir and Interstate 5 south of Weed: 8 to 14 inches (20 to 35 cm) above 3,500 ft is possible, with gusts up to 50 mph (80 km/h). Winter Storm Warning until 4 am on Friday.",
+    "t": "Mount Shasta City, Dunsmuir and Interstate 5 south of Weed: 2 to 8 more inches (5 to 20 cm) above 3,500 ft, with gusts up to 45 mph (72 km/h). Winter Storm Warning until 4 am on Friday.",
     "src": "NWS Medford",
     "end": "2026-12-25T12:00:00Z"
+   },
+   {
+    "t": "The same area on Saturday: 4 to 12 inches (10 to 30 cm) above 3,000 ft, and 1 to 2 ft (30 to 60 cm) in the higher terrain, with gusts up to 55 mph (89 km/h). Winter Storm Warning from 1 am to 10 pm on Saturday.",
+    "src": "NWS Medford",
+    "end": "2026-12-27T06:00:00Z"
+   },
+   {
+    "t": "Lassen County west of Highway 395, with Highway 36 at Fredonyer Summit and Highway 44 at Bogard: 4 to 10 inches (10 to 25 cm) of snow above 5,000 ft by Christmas morning, then 6 to 12 inches (15 to 30 cm) above 5,500 ft on Saturday, and up to 18 inches (46 cm) in places. Winter Weather Advisory from 4 pm Thursday to 10 am Friday, and Winter Storm Warning from 4 am to 10 pm on Saturday.",
+    "src": "NWS Reno",
+    "end": "2026-12-27T06:00:00Z"
    }
   ],
-  "factsNote": "Figures as issued by the US National Weather Service by the late morning of Thursday 24 December 2026, Pacific time. Forecasts change, so the live box below is the one to trust.",
+  "factsNote": "Figures as issued by the US National Weather Service by the early afternoon of Thursday 24 December 2026, Pacific time. Forecasts change, so the live box below is the one to trust.",
   "alerts": {
    "areas": [
     "CA",

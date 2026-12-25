@@ -1,6 +1,9 @@
 // Hand-written guide text for the city and country pages that get the most search impressions.
 // Keys: 'city:<slug>' or 'place:<slug>'. Picks name cam ids; a pick whose cam has left the page is skipped.
 // Keep every line true: only say what the cams actually show and facts about the place that do not change.
+// A text may only promise what plays. up('id') is true while that cam plays here (research/resting.json), so the old sentence comes back by itself when an owner says yes or a cam wakes up.
+const REST = (() => { try { return require('../research/resting.json'); } catch (e) { return {}; } })(), up = id => !REST[id];
+const GOLDEN = up('tourismo-malta-pilot-at-ir-ramla-tal-mix'), RIBEIRA = up('porto-ribeira-and-vila-nova-de-gaia'), ACUNA = up('ciudad-acuna-the-border-bridge-to-del-rio-texas'), PLAZA = up('ciudad-acuna-the-macroplaza'), CORDOVA = up('ciudad-juarez-the-queue-for-the-cordova-americas-bridge') || up('transmisi-n-en-vivo-puente-internacional-3');
 module.exports = {
   'city:tokyo': {
     lede: 'Tokyo is one of the easiest cities in the world to watch live. Shibuya Crossing, Shinjuku’s back alleys, Tokyo Tower and the bay all have cameras pointed at them around the clock.',
@@ -330,7 +333,7 @@ module.exports = {
   },
 
   'place:malta': {
-    lede: 'Malta live: the Grand Harbour, Golden Bay and Gozo. A small country, so these few cams cover a lot of it.',
+    lede: `Malta live: the Grand Harbour${GOLDEN ? ', Golden Bay' : ''} and Gozo. A small country, so these few cams cover a lot of it.`,
     picks: [
       { id: 'grand-harbour-malta-ship-spotting', why: 'live video of the Grand Harbour: tankers, cruise ships and ferries by day, the lit-up harbour by night.' },
       { id: 'birgu-north-grand-harbour', why: 'the Grand Harbour from Birgu, looking across to Valletta. Cruise ships and ferries come in here.' },
@@ -339,27 +342,27 @@ module.exports = {
     ],
     sections: [
       { h: 'When to watch', p: [
-        'Malta is on Central European Time, one hour ahead of Ireland and the UK. Sunset at Golden Bay faces west over the open sea. In summer the beach cams fill up from mid-morning.',
+        'Malta is on Central European Time, one hour ahead of Ireland and the UK.' + (GOLDEN ? ' Sunset at Golden Bay faces west over the open sea. In summer the beach cams fill up from mid-morning.' : ''),
       ] },
     ],
     faq: [
-      { q: 'Is there a live webcam of the Grand Harbour in Malta?', a: 'Yes, two. Grand Harbour Live streams video of the ships coming and going, and the Birgu cam is a still image across the harbour towards Valletta.' },
-      { q: 'Is there a webcam of Golden Bay?', a: 'Yes. The ir-Ramla tal-Mixquqa cam is Golden Bay, and it streams live video.' },
+      { q: 'Is there a live webcam of the Grand Harbour in Malta?', a: 'Yes. Grand Harbour Live streams video of the ships coming and going.' },
+      { q: 'Is there a webcam of Golden Bay?', a: GOLDEN ? 'Yes. The ir-Ramla tal-Mixquqa cam is Golden Bay, and it streams live video.' : 'Not at the moment. The cam at ir-Ramla tal-Mixquqa, better known as Golden Bay, has stopped.' },
     ],
   },
   'city:porto': {
-    lede: 'Porto live: the Ribeira riverfront and the port-wine cellars of Vila Nova de Gaia across the Douro, plus the beach at Matosinhos.',
+    lede: RIBEIRA ? 'Porto live: the Ribeira riverfront and the port-wine cellars of Vila Nova de Gaia across the Douro, plus the beach at Matosinhos.' : 'Porto live: the beach at Matosinhos and Leça da Palmeira, Porto’s own stretch of the Atlantic.',
     picks: [
       { id: 'porto-ribeira-and-vila-nova-de-gaia', why: 'the classic Porto view: the Douro, the Dom Luís I bridge, the Ribeira on one bank and the Gaia wine lodges on the other. River cruise boats pass all day.' },
       { id: 'matosinhos-e-leca-da-palmeira', why: 'Matosinhos and Leça da Palmeira, Porto’s beach and fishing port on the Atlantic.' },
     ],
     sections: [
       { h: 'When to watch', p: [
-        'Porto is on Western European Time, the same as Ireland and the UK all year. Late afternoon is the best time on the river cam, when the sun lights up the Ribeira houses. On the night of 23 June the São João festival fills the riverfront and ends with fireworks over the Douro.',
+        'Porto is on Western European Time, the same as Ireland and the UK all year. ' + (RIBEIRA ? 'Late afternoon is the best time on the river cam, when the sun lights up the Ribeira houses. ' : '') + 'On the night of 23 June the São João festival fills the riverfront and ends with fireworks over the Douro.',
       ] },
     ],
     faq: [
-      { q: 'Is there a live webcam of the Ribeira in Porto?', a: 'Yes. The Ribeira and Vila Nova de Gaia cam looks along the Douro with the Dom Luís I bridge in view, live video 24 hours a day.' },
+      { q: 'Is there a live webcam of the Ribeira in Porto?', a: RIBEIRA ? 'Yes. The Ribeira and Vila Nova de Gaia cam looks along the Douro with the Dom Luís I bridge in view, live video 24 hours a day.' : 'Not at the moment. The cam that looked along the Douro at the Ribeira has stopped. The Matosinhos cam shows Porto’s beach.' },
       { q: 'What time is it in Porto?', a: 'Porto is on the same time as Dublin and London all year: GMT in winter, an hour ahead in summer.' },
       { q: 'Are there more webcams in Portugal?', a: 'Yes. The Portugal page has the Algarve beaches, Madeira and the Azores.' },
     ],
@@ -449,11 +452,11 @@ module.exports = {
   },
   'city:ciudad-acuna-and-del-rio': {
     title: 'Ciudad Acuña to Del Rio Border Bridge Cam: see the queue',
-    desc: 'Live cameras in Ciudad Acuña, Mexico and Del Rio, Texas: the border bridge, the street that leads to it and the Macroplaza, with the official wait. Free.',
+    desc: `Live cameras in Ciudad Acuña, Mexico and Del Rio, Texas: ${ACUNA ? 'the border bridge, the street that leads to it' : 'the street that leads to the border bridge'} and ${PLAZA ? 'the Macroplaza' : 'the roads on both sides'}, with the official wait. Free.`,
     local: ['es', 'Puente internacional de Ciudad Acuña a Del Rio, en vivo'],
     together: 1,
     intro: 'These are live video cams from a local radio station, day and night, with music. Pick one, or see them all together.',
-    lede: 'The bridge from Ciudad Acuña to Del Rio in Texas, the streets on both sides, and the official waiting time into the USA.',
+    lede: ACUNA ? 'The bridge from Ciudad Acuña to Del Rio in Texas, the streets on both sides, and the official waiting time into the USA.' : 'The streets on both sides of the bridge from Ciudad Acuña to Del Rio in Texas, and the official waiting time into the USA.',
     picks: [
       { id: 'ciudad-acuna-the-border-bridge-to-del-rio-texas', why: 'the long bridge over the Rio Grande, with the cars on their way to Texas.' },
       { id: 'ciudad-acuna-the-street-to-the-border-bridge', why: 'the street that leads to the customs building and the bridge.' },
@@ -469,7 +472,7 @@ module.exports = {
   },
   'city:ciudad-juarez': {
     title: 'Ciudad Juárez Border Bridge Cams: the queues to El Paso',
-    desc: 'Live cameras and official waiting times at the bridges between Ciudad Juárez and El Paso: Zaragoza, Córdova-Américas, Paso del Norte and Lerdo. Free.',
+    desc: `Live cameras and official waiting times at the bridges between Ciudad Juárez and El Paso: Zaragoza, ${CORDOVA ? 'Córdova-Américas, ' : ''}Paso del Norte and Lerdo. Free.`,
     local: ['es', 'Puentes internacionales de Ciudad Juárez en vivo'],
     together: 1,
     intro: 'These are live video cams, day and night. Pick one, or see them all together.',

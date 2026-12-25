@@ -2226,7 +2226,7 @@ ${l.sun ? YTNOW() : ''}<script src="/${l.sun ? 'sunpts' : l.mode === 'snow' ? 's
 {
   const p = '/live/northern-lights.html'; liveUrls.push(p);
   const zone = cams.filter(c => ((c.loc === 'exact' || c.loc === 'city') && c.mla >= 62) || c.themes.includes('northern-lights'))
-    .filter(c => c.category !== 'traffic' && c.mla != null).sort((a, b) => (isPhoto(a) ? 1 : 0) - (isPhoto(b) ? 1 : 0)).slice(0, 60);
+    .filter(c => awake(c) && c.category !== 'traffic' && c.mla != null).sort((a, b) => (isPhoto(a) ? 1 : 0) - (isPhoto(b) ? 1 : 0)).slice(0, 60);
   const title = 'Northern lights tonight: the aurora forecast and live cams', desc = 'Will the northern lights show tonight? The live Kp index and three-day aurora forecast from NOAA, plus live cams from inside the aurora zone and which of them are in the dark right now.';
   fs.writeFileSync(path.join(DIST, 'live', 'northern-lights.html'), bodyLive(head('Northern lights tonight: live aurora forecast and cams | Watch This Cam', desc, null, p, liveLd(title, desc, p)), 'aurora') + header + `
 <main class="wrap article">
@@ -2518,7 +2518,7 @@ const ARTICLES = [
       { id: 'rolling-venice-in-venice-italy', why: 'Gondolas and water-taxis drifting along the canal, no crowds to shoulder through. The next best thing to standing on the bridge.' },
       { id: 'lyngen-north-aurora-cam', why: 'Deep in the Norwegian aurora zone. When the sky is clear and the lights are out, this is a front-row seat to the northern lights.' },
       { id: 'kilauea-summit-b1cam-caldera-halemaumau', why: 'A live USGS feed into the caldera of an active Hawaiian volcano. Quiet for now tends not to stay that way.' },
-      { id: 'big-bear-bald-eagle-nest-1', why: 'A bald-eagle pair on the nest in California. Slow TV at its finest, and once the chicks arrive, you won’t look away.' },
+      { id: 'winter-park-eagle-nest-florida', why: 'Straight down into the nest of Wink and Atlas, a pair of bald eagles in Florida. Slow TV at its finest, and once the chicks arrive, you won’t look away.' },
       { id: 'la-trattoria-duval-street', why: 'The end-of-the-road party street in the Florida Keys, where it always seems to be happy hour. Pure people-watching.' },
       { id: 'coral-city-camera', why: 'A living coral reef streaming its fish traffic all day. Oddly calming, and you never know what will swim past next.' },
     ],
@@ -2535,7 +2535,7 @@ const ARTICLES = [
       { id: 'erupting-semeru-volcano-in-java-indonesi', why: 'Semeru on Java, Indonesia, one of the country’s most restless peaks, often puffing ash high into the sky.' },
       { id: 'erupcion-del-volcan-de-fuego-en-ultra', why: 'Volcán de Fuego in Guatemala. “Fuego” means fire, and it earns the name with regular bursts.' },
       { id: 'sakurajima-volcano-in-4k-from-tarumizu', why: "Sakurajima in southern Japan, one of the country's most active volcanoes, filmed from Tarumizu. Its 1914 eruption poured out enough lava to join the island to the mainland." },
-      { id: 'popocat-petl-volcano-from-tlamacas', why: "Popocatépetl, the active volcano south-east of Mexico City that locals call Don Goyo. This view comes from Tlamacas, high on its slopes." },
+      { id: 'popocatepetl-the-volcano-from-san-pedro-benito-juarez', why: "Popocatépetl, the active volcano south-east of Mexico City that locals call Don Goyo. This view comes from the town of San Pedro Benito Juárez, about 10 km from the volcano." },
       { id: 'iceland-volcano-fagradalsfjall', why: "Iceland's Reykjanes Peninsula from Mount Þorbjörn, looking over Grindavík, Svartsengi and Fagradalsfjall, where eruptions have broken out again and again since 2021." },
     ],
   },
@@ -2685,10 +2685,11 @@ const ARTICLES = [
   {
     slug: 'live-nest-cams', title: 'Live nest cams: eagles, ospreys, falcons and owls',
     metaTitle: 'Live nest cams: eagles, ospreys, falcons and owls | Watch This Cam',
-    desc: 'Live bird nest cameras: the Big Bear and Decorah bald eagles, Cornell’s red-tailed hawks, a royal albatross in New Zealand, ospreys in England and Australia, and peregrine falcons.',
+    desc: 'Live bird nest cameras: bald eagles in Florida and Iowa, Cornell’s red-tailed hawks, a royal albatross in New Zealand, ospreys in England and Australia, and peregrine falcons.',
     lede: 'A nest cam is a slow story told over months: eggs, chicks, first flights. Seasons differ. Eagles in the north start in late winter, ospreys come back in spring, and the southern hemisphere runs the other way round. Out of season you will be looking at an empty nest.',
     picks: [
-      { id: 'big-bear-bald-eagle-nest-1', why: 'The bald eagle nest above Big Bear Lake in California, home of the pair known as Jackie and Shadow.' },
+      { id: 'winter-park-florida-bald-eagle-nest-wink', why: "Wink and Atlas, a bald eagle pair in Winter Park, Florida. Wink, the female, is blind in her right eye, and it has never stopped her hunting." },
+      { id: 'big-bear-bald-eagle-nest-1', why: 'The bald eagle nest above Big Bear Lake in California. Jackie, who raised her chicks here, died in August 2026. Shadow still comes to the nest, and eggs here are laid between January and April.' },
       { id: 'decorah-eagles', why: 'The bald eagle nest at Decorah, Iowa.' },
       { id: 'cornell-red-tailed-hawks', why: 'Red-tailed hawks that nest on a light tower at Cornell University in Ithaca, New York.' },
       { id: 'northern-royal-albatross-nz-dept-of-cons', why: 'A northern royal albatross nest in New Zealand, run with the country’s Department of Conservation.' },
@@ -2701,11 +2702,12 @@ const ARTICLES = [
       { id: 'storchennest-kirchzarten-jungst-rche-mar', why: 'A white stork nest at Kirchzarten, on the edge of the Black Forest in Germany.' },
       { id: 'white-stork-nest-pfreimd', why: 'A white stork nest on a rooftop in Pfreimd, Bavaria.' },
       { id: 'american-barn-owl-florida-1', why: 'A barn owl nest box in Florida.' },
-      { id: 'winter-park-florida-bald-eagle-nest-wink', why: "Wink and Atlas, a bald eagle pair in Winter Park, Florida. Wink, the female, is blind in her right eye, and it has never stopped her hunting." },
       { id: 'central-florida-bald-eagle-nest-pepe-and', why: "Pepe and Muhlady's bald eagle nest in Central Florida, filmed in 4K." },
       { id: 'northeast-florida-bald-eagle-nest', why: "The North East Florida Eagle Cam from the American Eagle Foundation. The pair here are Gabrielle and Beau." },
       { id: 'little-miami-conservancy-bald-eagle-nest', why: "A bald eagle nest beside the Little Miami River near South Lebanon, Ohio, looked after by the Little Miami Conservancy." },
     ],
+    // Only while the owners want to be asked first (research/resting-hand.json): when they say yes the nest comes back into the list by itself.
+    foot: RESTING['big-bear-bald-eagle-nest-1'] ? 'Looking for the nest above Big Bear Lake in California? Its owners, Friends of Big Bear Valley, show it on their own YouTube channel, and <a href="/cam/big-bear-bald-eagle-nest-1.html">our page</a> takes you there. Jackie, the eagle who raised her chicks there for years, died in August 2026. Shadow still comes to the nest.' : '',
   },
   {
     slug: 'underwater-live-cams', title: 'Underwater live cams: reefs, sharks, otters and jellyfish',
