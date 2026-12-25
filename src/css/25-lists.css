@@ -18,6 +18,13 @@
 .evarea { scroll-margin-top: 80px; }
 .morewarn summary { cursor: pointer; padding: 13px 0; font-size: 17px; font-weight: 600; color: var(--blue); border-bottom: 1px solid var(--line); }
 .morewarn[open] summary { color: var(--muted); }
+/* Two pictures of the same view, before and after */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin: 0 0 20px; }
+.pair a { position: relative; display: block; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.pair img { display: block; width: 100%; height: auto; }
+.pair a span { position: absolute; left: 10px; bottom: 10px; padding: 4px 11px; border-radius: 9px; background: rgba(10, 14, 22, .8); color: #fff; font-size: 17px; font-weight: 600; }
+.pair figcaption { grid-column: 1 / -1; color: var(--muted); font-size: 17px; }
+@media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
 .part .section-head { margin: 0 0 14px; }
 .part .section-head h2 a { color: var(--ink); font-size: inherit; }
 .part .section-head > a { padding: 8px 0; white-space: nowrap; }

@@ -16,10 +16,10 @@ let Y = {}; try { Y = JSON.parse(fs.readFileSync(path.join(R, 'net/fresh/yt-slow
 for (const c of cams) { const y = c.videoId && Y[c.videoId]; if (!y || y.at < at || CH[c.id]) continue; if (y.s === 'live') delete out[c.id]; else if (y.s === 'noembed') out[c.id] = { yt: true }; else if (y.s === 'ended' || y.s === 'gone') out[c.id] = {}; }
 // Put to rest by hand, because somebody looked: a frozen picture, a "temporarily unavailable" card. { id: { last: date of the last real picture, if known, seen: date we looked, why } }
 const H = JSON.parse(fs.readFileSync(path.join(R, 'resting-hand.json'))), ids = new Set(cams.map(c => c.id));
-// own = the owner's page: its terms do not let other sites show the picture, so our page only links there. With turn: no ban, but a new stream under a new address every few hours, several at once.
+// own = the owner's page: its terms do not let other sites show the picture, so our page only links there. With turn: no ban, but a new stream under a new address every few hours (turn: 1) or as often as turn says ("every morning").
 // yt = its owner has switched off showing it on other websites: our page says so and links to YouTube.
 // until = the day it may come back by itself (polar night); note = the reason in plain words, shown on its page.
-for (const [id, h] of Object.entries(H)) if (ids.has(id) && (!out[id] || h.own || h.note || h.yt) && !(h.until && h.until <= iso(Date.now()))) out[id] = h.own ? { own: h.own, ...(h.turn ? { turn: 1 } : {}) } : h.yt ? { yt: true } : h.note ? { note: h.note } : h.last ? { last: h.last } : {};
+for (const [id, h] of Object.entries(H)) if (ids.has(id) && (!out[id] || h.own || h.note || h.yt) && !(h.until && h.until <= iso(Date.now()))) out[id] = h.own ? { own: h.own, ...(h.turn ? { turn: h.turn } : {}) } : h.yt ? { yt: true } : h.note ? { note: h.note } : h.last ? { last: h.last } : {};
 // Pictures that are only a card, "Temporarily unavailable" and the like: research/cards.json has the pattern of each card, net/twins/look.py takes the pattern of every cam.
 const CARDS = JSON.parse(fs.readFileSync(path.join(R, 'cards.json'))); let L = {}; try { L = JSON.parse(fs.readFileSync(path.join(R, 'net/twins/looks.json'))); } catch (e) {}
 const off = (p, q) => { let n = BigInt('0x' + p) ^ BigInt('0x' + q), k = 0; while (n) { k += Number(n & 1n); n >>= 1n; } return k; };

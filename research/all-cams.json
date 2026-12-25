@@ -43811,6 +43811,78 @@
   "source": "https://www.youtube.com/watch?v=x0CloLdk44g"
  },
  {
+  "id": "kuala-lumpur-the-black-panther-at-zoo-negara",
+  "name": "Kuala Lumpur: the black panther at Zoo Negara",
+  "country": "MY",
+  "area": "Kuala Lumpur",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "gYPQ0NqIZCI",
+  "channel": "LH Technologies & Solutions Sdn Bhd",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=gYPQ0NqIZCI"
+ },
+ {
+  "id": "kuala-lumpur-the-camel-at-zoo-negara",
+  "name": "Kuala Lumpur: the camel at Zoo Negara",
+  "country": "MY",
+  "area": "Kuala Lumpur",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "Ng-dKYVApPA",
+  "channel": "LH Technologies & Solutions Sdn Bhd",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=Ng-dKYVApPA"
+ },
+ {
+  "id": "checheng-taiwan-beluga-whales-at-the-aquarium",
+  "name": "Checheng, Taiwan: beluga whales at the aquarium",
+  "country": "TW",
+  "area": "Checheng",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "uZKmABH7xSw",
+  "channel": "國立海洋生物博物館",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=uZKmABH7xSw"
+ },
+ {
+  "id": "checheng-taiwan-the-kelp-forest-at-the-aquarium",
+  "name": "Checheng, Taiwan: the kelp forest at the aquarium",
+  "country": "TW",
+  "area": "Checheng",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "E7YophQDeg0",
+  "channel": "國立海洋生物博物館",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=E7YophQDeg0"
+ },
+ {
+  "id": "checheng-taiwan-the-coral-tank-at-the-aquarium",
+  "name": "Checheng, Taiwan: the coral tank at the aquarium",
+  "country": "TW",
+  "area": "Checheng",
+  "category": "wildlife",
+  "type": "youtube",
+  "videoId": "WyP-yRGgQW4",
+  "channel": "國立海洋生物博物館",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=WyP-yRGgQW4"
+ },
+ {
+  "id": "kyoto-nishiki-market",
+  "name": "Kyoto: Nishiki Market",
+  "country": "JP",
+  "area": "Kyoto",
+  "category": "city",
+  "type": "youtube",
+  "videoId": "qZ2ghbe3zc0",
+  "channel": "京都市観光協会_Live配信",
+  "watching": "",
+  "source": "https://www.youtube.com/watch?v=qZ2ghbe3zc0"
+ },
+ {
   "id": "zlin-namesti-miru",
   "name": "Zlín: náměstí Míru",
   "country": "CZ",
@@ -87651,5 +87723,115 @@
   "lat": 33.08415,
   "lon": -117.2977,
   "why": "The busy freeway to San Diego crosses a tidal lagoon here, seen from the La Costa Avenue exit."
+ },
+ {
+  "id": "connecticut-river-at-thompsonville",
+  "name": "Connecticut River at Thompsonville",
+  "country": "US",
+  "category": "nature",
+  "type": "image",
+  "net": "usgs",
+  "state": "Connecticut",
+  "area": "Thompsonville",
+  "imageUrl": "https://usgs-nims-images.s3.amazonaws.com/overlay/CT_Connecticut_River_at_Thompsonville/CT_Connecticut_River_at_Thompsonville_newest.jpg",
+  "refreshSeconds": 3600,
+  "thumbUrl": "https://usgs-nims-images.s3.amazonaws.com/720/CT_Connecticut_River_at_Thompsonville/CT_Connecticut_River_at_Thompsonville_newest.jpg",
+  "channel": "U.S. Geological Survey (USGS)",
+  "source": "https://apps.usgs.gov/hivis/camera/CT_Connecticut_River_at_Thompsonville",
+  "lat": 41.98732,
+  "lon": -72.60537,
+  "tags": [
+   "river"
+  ],
+  "why": "A wide bend of the river with low rapids, seen from an old stone pier, with a long bridge and houses on the far bank."
+ },
+ {
+  "id": "ramapo-river-dam-at-pompton-lakes",
+  "name": "Ramapo River dam at Pompton Lakes",
+  "country": "US",
+  "category": "nature",
+  "type": "image",
+  "net": "usgs",
+  "state": "New Jersey",
+  "area": "Pompton Lakes",
+  "imageUrl": "https://usgs-nims-images.s3.amazonaws.com/overlay/NJ_Ramapo_River_at_Pompton_Lakes/NJ_Ramapo_River_at_Pompton_Lakes_newest.jpg",
+  "refreshSeconds": 3600,
+  "thumbUrl": "https://usgs-nims-images.s3.amazonaws.com/720/NJ_Ramapo_River_at_Pompton_Lakes/NJ_Ramapo_River_at_Pompton_Lakes_newest.jpg",
+  "channel": "U.S. Geological Survey (USGS)",
+  "source": "https://apps.usgs.gov/hivis/camera/NJ_Ramapo_River_at_Pompton_Lakes",
+  "lat": 40.99194,
+  "lon": -74.28,
+  "tags": [
+   "river",
+   "dam"
+  ],
+  "why": "White water pours over a low dam beside a road bridge. In a big flood the dam disappears under the river."
+ },
+ {
+  "id": "pompton-river-at-pompton-plains",
+  "name": "Pompton River at Pompton Plains",
+  "country": "US",
+  "category": "nature",
+  "type": "image",
+  "net": "usgs",
+  "state": "New Jersey",
+  "area": "Pompton Plains",
+  "imageUrl": "https://usgs-nims-images.s3.amazonaws.com/overlay/NJ_Pompton_River_at_Pompton_Plains/NJ_Pompton_River_at_Pompton_Plains_newest.jpg",
+  "refreshSeconds": 3600,
+  "thumbUrl": "https://usgs-nims-images.s3.amazonaws.com/720/NJ_Pompton_River_at_Pompton_Plains/NJ_Pompton_River_at_Pompton_Plains_newest.jpg",
+  "channel": "U.S. Geological Survey (USGS)",
+  "source": "https://apps.usgs.gov/hivis/camera/NJ_Pompton_River_at_Pompton_Plains",
+  "lat": 40.96972,
+  "lon": -74.28194,
+  "tags": [
+   "river",
+   "dam",
+   "bridge"
+  ],
+  "why": "A low dam across a wide river, with a road bridge and bare trees behind it. In a big flood the dam goes right under."
+ },
+ {
+  "id": "raritan-river-bridge-at-manville",
+  "name": "Raritan River bridge at Manville",
+  "country": "US",
+  "category": "nature",
+  "type": "image",
+  "net": "usgs",
+  "state": "New Jersey",
+  "area": "Manville",
+  "imageUrl": "https://usgs-nims-images.s3.amazonaws.com/overlay/NJ_Raritan_River_at_Manville/NJ_Raritan_River_at_Manville_newest.jpg",
+  "refreshSeconds": 3600,
+  "thumbUrl": "https://usgs-nims-images.s3.amazonaws.com/720/NJ_Raritan_River_at_Manville/NJ_Raritan_River_at_Manville_newest.jpg",
+  "channel": "U.S. Geological Survey (USGS)",
+  "source": "https://apps.usgs.gov/hivis/camera/NJ_Raritan_River_at_Manville",
+  "lat": 40.55556,
+  "lon": -74.58278,
+  "tags": [
+   "river",
+   "bridge"
+  ],
+  "why": "The river runs past a long road bridge with old-style street lamps."
+ },
+ {
+  "id": "hohokus-brook-falls-at-ho-ho-kus",
+  "name": "Hohokus Brook falls at Ho-Ho-Kus",
+  "country": "US",
+  "category": "nature",
+  "type": "image",
+  "net": "usgs",
+  "state": "New Jersey",
+  "area": "Ho-Ho-Kus",
+  "imageUrl": "https://usgs-nims-images.s3.amazonaws.com/overlay/NJ_Hohokus_Brook_at_HoHoKus/NJ_Hohokus_Brook_at_HoHoKus_newest.jpg",
+  "refreshSeconds": 3600,
+  "thumbUrl": "https://usgs-nims-images.s3.amazonaws.com/720/NJ_Hohokus_Brook_at_HoHoKus/NJ_Hohokus_Brook_at_HoHoKus_newest.jpg",
+  "channel": "U.S. Geological Survey (USGS)",
+  "source": "https://apps.usgs.gov/hivis/camera/NJ_Hohokus_Brook_at_HoHoKus",
+  "lat": 40.99778,
+  "lon": -74.11194,
+  "tags": [
+   "river",
+   "dam"
+  ],
+  "why": "A fast brook drops over a small straight dam between wooded banks."
  }
 ]

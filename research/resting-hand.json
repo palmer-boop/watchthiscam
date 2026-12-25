@@ -954,5 +954,21 @@
   "own": "https://www.youtube.com/watch?v=EXmmE9T2nRk",
   "seen": "2026-12-25",
   "why": "The Franciscans write under the stream that on websites only the link to it may be shared (DOZWALA SIĘ TYLKO na UDOSTĘPNIANIE LINKU do tego filmu na portalach społecznościowych i stronach internetowych). Ask first, then show it again."
+ },
+ "nagato-yumoto-the-river-in-the-hot-spring-town": {
+  "own": "https://www.youtube.com/channel/UCfE5u1B3RuyBxgpuh8biMfA/live",
+  "turn": "every morning",
+  "seen": "2026-12-25",
+  "why": "The owner's stream runs from 7:00 to 22:30 in Japan and starts again every morning under a new address. YouTube's channel player says 'This video is unavailable', so our page links to the channel."
+ },
+ "digital-tallinn-citycam": {
+  "own": "https://www.youtube.com/channel/UCQVre66peaZxhdvfIE1Ahxw/live",
+  "turn": 1,
+  "seen": "2026-12-25",
+  "why": "The owner starts three streams a day (2:00, 5:00 and 16:00 there), each under a new address. YouTube's channel player says 'This video is unavailable', so our page links to the channel's address for what is live now."
+ },
+ "lake-winnipesaukee-the-islands-from-the-hills": {
+  "seen": "2026-12-25",
+  "why": "The stream ended on 24 December at 19:28 UTC and the owner (TheHighCabin) had no new one at 02:55 UTC on 25 December. Look again on 28 December."
  }
 }
