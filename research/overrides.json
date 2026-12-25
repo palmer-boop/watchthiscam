@@ -12373,14 +12373,6 @@
   "area": "Cabo Frio",
   "hand": 1
  },
- "dagh0b2SiHM": {
-  "note": "Arraial do Cabo: the beach",
-  "name": "Arraial do Cabo: the beach",
-  "country": "BR",
-  "category": "beach",
-  "area": "Arraial do Cabo",
-  "hand": 1
- },
  "bNJsbSzjhXE": {
   "note": "São Paulo: planes at Guarulhos airport",
   "name": "São Paulo: planes at Guarulhos airport",
@@ -16833,14 +16825,6 @@
   "country": "TR",
   "category": "mountain",
   "area": "Bulancak, Giresun",
-  "hand": 1
- },
- "WyeDROZZAsU": {
-  "note": "Kulakkaya Yaylası: houses below the forest",
-  "name": "Kulakkaya Yaylası: houses below the forest",
-  "country": "TR",
-  "category": "mountain",
-  "area": "Dereli, Giresun",
   "hand": 1
  },
  "TFqty0DZz6c": {
@@ -22557,5 +22541,21 @@
   "country": "US",
   "category": "nature",
   "state": "Alaska"
+ },
+ "Lphei3ftzIc": {
+  "note": "Arraial do Cabo: the beach",
+  "name": "Arraial do Cabo: the beach",
+  "country": "BR",
+  "category": "beach",
+  "area": "Arraial do Cabo",
+  "hand": 1
+ },
+ "xyYunZZBXRg": {
+  "note": "Kulakkaya Yaylası: houses below the forest",
+  "name": "Kulakkaya Yaylası: houses below the forest",
+  "country": "TR",
+  "category": "mountain",
+  "area": "Dereli, Giresun",
+  "hand": 1
  }
 }

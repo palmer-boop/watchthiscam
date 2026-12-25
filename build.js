@@ -170,10 +170,13 @@ const YTNOW = () => `<script src="/ytnow.js?v=${versionOf('ytnow.js')}" defer></
 // Nothing may lie on top of somebody else's player (YouTube asks that of everybody), so LIVE or RESTING stands in the line under the name. Our own photo cams have their label in the picture, except those whose owners want their picture left alone (isFW).
 const liveTag = c => RESTING[c.id] ? RESTING[c.id].own ? '' : `<span class="livetag rest">${RESTING[c.id].yt ? 'ON YOUTUBE' : 'RESTING'}</span>` : isFW(c) ? '<span class="livetag snap"><i></i><span id="campilltxt">PHOTO</span></span>' : c.type === 'image' && !c.isMjpeg ? '' : '<span class="livetag"><i></i>LIVE</span>';
 const dayWords = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });   // 22 December 2026
+// Three players of this network always draw 640 x 360, whatever room they get (the others fit themselves): in a small frame only a corner of the picture would show, with scroll bars. So they get their size, and the whole frame is scaled.
+const FIT = new Set(['jasper-alabama', 'atlanta-georgia', 'blue-ridge-georgia']);
+const fitJs = c => FIT.has(c.id) ? `<script>(function(){var f=document.querySelector('iframe'),b=f.parentNode;function s(){var k=b.clientWidth/640;f.style.cssText='width:640px;height:'+Math.round(b.clientHeight/k)+'px;right:auto;bottom:auto;transform-origin:0 0;transform:scale('+k+')';}s();addEventListener('resize',s);})()</script>` : '';
 // Player markup differs by source: YouTube iframe, MJPEG <img> stream, or a still image we refresh ourselves.
 function playerInner(c) {
   if (c.ytch) return `<iframe id="ytframe" data-ch="${c.ytch}" src="${esc(c.embedUrl)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)}"></iframe>`;
-  if (isPlayer(c)) return `<iframe id="netframe" src="${esc(c.embedUrl)}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)}"></iframe>`;
+  if (isPlayer(c)) return `<iframe id="netframe" src="${esc(c.embedUrl)}"${FIT.has(c.id) ? ' scrolling="no"' : ''} allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)}"></iframe>${fitJs(c)}`;
   if (c.type !== 'image') return `<iframe id="ytframe"${chanAttr(c)} src="${embed(c)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)}"></iframe>`;
   if (framed(c)) return `<iframe class="fwframe" src="${esc(c.playerUrl)}" scrolling="no" allowfullscreen title="${esc(c.name)}"></iframe>`;
   // Six cameras in a ring on an ocean buoy, sent as one very wide picture: shown as a view you can drag round (src/static/cam.js).
@@ -875,7 +878,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
 const pace = c => c.type === 'image' && (c.refreshSeconds || 300) > 15 ? { r: Math.min(c.refreshSeconds || 300, 3600) } : {};   // seconds between two pictures
 fs.writeFileSync(path.join(DIST, 'wall.js'), 'window.WALL=' + JSON.stringify(cams.filter(c => awake(c) && !isFW(c) && !c.strip && !mustSay(c)).map(c => ({
   id: c.id, n: c.name, co: c.countryLabel, type: c.type, ...(RANK[c.id] < 900 && SCENIC[c.category] >= 2.5 ? { b: 1 } : {}), ...(c.mla != null ? { g: [Math.round(c.mla), Math.round(c.mln)] } : {}), ...pace(c),
-  src: c.type === 'image' ? c.imageUrl : isPlayer(c) ? c.embedUrl + (c.ytch ? '&controls=0' : '') : `https://www.youtube-nocookie.com/embed/${c.videoId}?autoplay=1&mute=1&playsinline=1&controls=0&rel=0`,
+  src: c.type === 'image' ? c.imageUrl : FIT.has(c.id) ? '/embed/' + c.id : isPlayer(c) ? c.embedUrl + (c.ytch ? '&controls=0' : '') : `https://www.youtube-nocookie.com/embed/${c.videoId}?autoplay=1&mute=1&playsinline=1&controls=0&rel=0`,
 }))) + ';');
 
 // Still running, but only to be watched at its owner's: not "resting".
@@ -1395,7 +1398,7 @@ function embedInner(c) {
   const t = esc(c.name);
   if (c.ytch) return `<iframe data-ch="${c.ytch}" src="${esc(c.embedUrl)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${t}"></iframe>${YTNOW()}`;
   if (isYT(c)) return `<iframe${chanAttr(c)} src="${embed(c)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${t}"></iframe>${YTNOW()}`;
-  if (isPlayer(c)) return `<iframe src="${esc(c.embedUrl)}" allow="autoplay; fullscreen" allowfullscreen title="${t}"></iframe>`;
+  if (isPlayer(c)) return `<iframe src="${esc(c.embedUrl)}"${FIT.has(c.id) ? ' scrolling="no"' : ''} allow="autoplay; fullscreen" allowfullscreen title="${t}"></iframe>${fitJs(c)}`;
   const wid = windyId(c);
   if (wid) return `<iframe src="https://webcams.windy.com/webcams/public/embed/player/${wid}/day" allow="autoplay; fullscreen" allowfullscreen title="${t}"></iframe>`;
   const most = (netOf(c) || {}).most, pic = `<img id="i"${c.bars ? ' style="object-fit:cover"' : most ? ` style="right:0;bottom:0;margin:auto;max-width:${most}px;max-height:${Math.round(most * 9 / 16)}px"` : ''} src="${esc(c.imageUrl)}" alt="${t}">`;   // the next picture takes its place when it has arrived; one that does not come is tried again, and nothing is fetched while nobody looks
@@ -3056,9 +3059,9 @@ const camById = {}; cams.forEach(c => camById[c.id] = c);
 const TODAY = new Date().toISOString().slice(0, 10);
 const longDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const eventCard = (c, at) => { let h = card(c).replace(/<\/span>(<\/div><\/a>|<\/a><\/div>)$/, '</span><span class="cond"></span>$1'); const p = c.loc === 'exact' ? [c.mla, c.mln] : at || (c.loc === 'city' ? [c.mla, c.mln] : null); if (p) h = h.replace(/^<(a|div) class="card"/, `<$1 class="card" data-la="${p[0]}" data-ln="${p[1]}"`); return h; };
-// Three cams right under the opening of a news page, because on a phone the groups only begin after the forecasts and the warnings. "start" in events.json names them (an id, or [id, sentence]); any place left goes to the best looking video of another group.
-const newsStart = (ev, secs) => { const own = (ev.start || []).map(x => [].concat(x)).map(([id, say]) => [camById[id], say]).filter(x => x[0] && !isFW(x[0])).map(([c, say]) => [c, say || c.why || '']), used = secs.filter(s => s.cams.some(c => own.some(x => x[0] === c)));
-  const best = secs.filter(s => !used.includes(s)).map(s => s.cams.filter(c => c.why && !isFW(c) && !isPhoto(c) && (LOOKS[c.id] || 0) >= 4).sort((a, b) => LOOKS[b.id] - LOOKS[a.id])[0]).filter(Boolean).sort((a, b) => LOOKS[b.id] - LOOKS[a.id]).map(c => [c, c.why]);
+// Three cams right under the opening of a news page, because on a phone the groups only begin after the forecasts and the warnings. "start" in events.json names them (an id, or [id, sentence]), a resting one is passed over; any place left goes to the best looking video of another group.
+const newsStart = (ev, secs) => { const own = (ev.start || []).map(x => [].concat(x)).map(([id, say]) => [camById[id], say]).filter(x => x[0] && awake(x[0]) && !isFW(x[0])).map(([c, say]) => [c, say || c.why || '']), used = secs.filter(s => s.cams.some(c => own.some(x => x[0] === c)));
+  const best = secs.filter(s => !used.includes(s)).map(s => s.cams.filter(c => c.why && awake(c) && !isFW(c) && !isPhoto(c) && (LOOKS[c.id] || 0) >= 4).sort((a, b) => LOOKS[b.id] - LOOKS[a.id])[0]).filter(Boolean).sort((a, b) => LOOKS[b.id] - LOOKS[a.id]).map(c => [c, c.why]);
   const l = own.concat(best).slice(0, 3); return l.length === 3 && secs.reduce((n, s) => n + s.cams.length, 0) >= 12 ? startCards(l, () => '', cardWith) : ''; };
 // What the forecasters say: the place in bold; a long list shows six lines and opens with a tap.
 const factRow = f => { const m = /^([^:]+): /.exec(f.t), lead = m && m[1].split(' ').length <= 20 ? m : null; return `<li${f.end ? ` data-end="${esc(f.end)}"` : ''}>${lead ? `<strong>${esc(lead[1])}:</strong> ` : ''}${esc(lead ? f.t.slice(lead[0].length) : f.t)} <span class="src">Source: ${esc(f.src)}.</span></li>`; };
@@ -3439,6 +3442,8 @@ if (!SAMPLE) {
     let sig = SIGS[rel] || ''; if (!sig) try { sig = pageSig(rel, fs.readFileSync(path.join(DIST, rel), 'utf8')); } catch (e) {}
     const was = old[u];
     if (was && was[0] === sig) now[u] = was; else { now[u] = [sig, today]; changed++; }
+    const ev = u.startsWith('/news/') && EVENTS.find(e => u === '/news/' + e.slug);   // new forecasts on a storm page change neither its cams nor the words that count above, so it takes at least the day the page itself gives
+    if (ev && (ev.updated || '') > now[u][1]) { now[u] = [now[u][0], ev.updated]; changed++; }
   }
   fs.writeFileSync(path.join(DIST, 'sitemap.xml'),
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

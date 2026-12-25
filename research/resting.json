@@ -761,10 +761,6 @@
   "last": "2026-12-23",
   "since": "2026-12-24"
  },
- "arraial-do-cabo-the-beach": {
-  "last": "2026-12-23",
-  "since": "2026-12-24"
- },
  "christmas-market-hradec-kr-lov": {
   "last": "2026-12-23",
   "since": "2026-12-24"
@@ -1211,7 +1207,7 @@
   "since": "2026-12-25"
  },
  "camera-mt-fuji": {
-  "last": "2026-12-25",
+  "note": "It sends nothing but a black picture at the moment. We keep its page in case it comes back.",
   "since": "2026-12-25"
  },
  "midway-atoll-nwr-wildlife-camera": {
@@ -1239,6 +1235,127 @@
  },
  "urz-d-transportu-kolejowego-transmisja-w": {
   "note": "Its owner shows a card instead: the broadcast is suspended for now. We keep its page in case it comes back.",
+  "since": "2026-12-25"
+ },
+ "horseshoe-curve-altoona-trains": {
+  "note": "Its owner shows a card instead: the feed is down, and they are working to bring it back.",
+  "since": "2026-12-25"
+ },
+ "the-okaukuejo-waterhole-in-etosha-nation": {
+  "note": "Its owner shows a card instead: the connection is interrupted, and the picture will be back shortly.",
+  "since": "2026-12-25"
+ },
+ "meerkats-at-mundenhof-freiburg": {
+  "note": "Its owner shows a card instead: a short break in the broadcast. We keep its page in case it comes back.",
+  "since": "2026-12-25"
+ },
+ "parliament-square": {
+  "note": "Transport for London shows a card instead: this camera is offline for the moment. We keep its page in case it comes back.",
+  "since": "2026-12-25"
+ },
+ "seven-sisters-rd-alexandria-grove": {
+  "note": "Transport for London shows a card instead: this camera is offline for the moment. We keep its page in case it comes back.",
+  "since": "2026-12-25"
+ },
+ "strasburg-pennsylvania-usa": {
+  "note": "Its owner shows a card instead: the feed is down, and they are working to bring it back.",
+  "since": "2026-12-25"
+ },
+ "planespotting-at-prague-vaclav-havel-air": {
+  "note": "Its owner says the camera at the airport is offline, and they are working on it.",
+  "since": "2026-12-25"
+ },
+ "denver-skyline-camera": {
+  "note": "It sends nothing but a black picture at the moment. We keep its page in case it comes back.",
+  "since": "2026-12-25"
+ },
+ "gregory-south-dakota": {
+  "since": "2026-12-25"
+ },
+ "denizk-z-beach": {
+  "note": "Its player tries to connect, but no picture comes at the moment. We keep its page in case it comes back.",
+  "since": "2026-12-25"
+ },
+ "hamburg-harbour": {
+  "note": "Its player only starts for people who agree to all its adverts first, so we don’t show it.",
+  "since": "2026-12-25"
+ },
+ "westerland-sylt": {
+  "note": "Its player has a fault at the moment and shows an error instead of the beach. We keep its page in case it comes back.",
+  "since": "2026-12-25"
+ },
+ "zihuatanejo-playa-la-ropa": {
+  "note": "Its owner shows a card instead: technical difficulties, please stand by.",
+  "since": "2026-12-25"
+ },
+ "b-ezn-k": {
+  "last": "2026-12-22",
+  "since": "2026-12-25"
+ },
+ "bobbio": {
+  "last": "2026-12-17",
+  "since": "2026-12-25"
+ },
+ "district-of-star-ubov-a-stara-lubovna-mi": {
+  "last": "2026-12-18",
+  "since": "2026-12-25"
+ },
+ "graz-city-panorama": {
+  "last": "2026-12-22",
+  "since": "2026-12-25"
+ },
+ "kuznice-south-east-zone-de-ski-de-kaspro": {
+  "last": "2026-12-19",
+  "since": "2026-12-25"
+ },
+ "munich": {
+  "last": "2026-12-20",
+  "since": "2026-12-25"
+ },
+ "nordenskiold-land-sveagruva-braganzav-ge": {
+  "last": "2026-12-21",
+  "since": "2026-12-25"
+ },
+ "rogil-south-west": {
+  "last": "2026-12-22",
+  "since": "2026-12-25"
+ },
+ "rosenheim": {
+  "last": "2026-12-17",
+  "since": "2026-12-25"
+ },
+ "tromso-south-east-fakultet-for-naturvite": {
+  "last": "2026-12-22",
+  "since": "2026-12-25"
+ },
+ "zermatt-west-wandfluehorn-t-te-blanche": {
+  "last": "2026-12-22",
+  "since": "2026-12-25"
+ },
+ "znojmo-north-east-m-stsk-park": {
+  "last": "2026-12-21",
+  "since": "2026-12-25"
+ },
+ "jezerce-pri-dobjem-kredarica": {
+  "note": "The weather service shows a card instead of the picture: image not available. We keep its page in case it comes back.",
+  "since": "2026-12-25"
+ },
+ "litochoro": {
+  "since": "2026-12-25"
+ },
+ "poiana-brasov-the-bradul-ski-slope": {
+  "note": "The owner shows a card instead: this camera is not available right now, and they are working on it. We keep its page for when it comes back.",
+  "since": "2026-12-25"
+ },
+ "san-pellegrino-in-alpe-garfagnana": {
+  "since": "2026-12-25"
+ },
+ "bass-rock-360": {
+  "note": "The picture is black at the moment. The gannets are away for the winter and come back from late February.",
+  "since": "2026-12-25"
+ },
+ "kulakkaya-yaylasi-houses-below-the-forest": {
+  "last": "2026-12-24",
   "since": "2026-12-25"
  },
  "sr-20-at-sr-1-looking-east-c020": {

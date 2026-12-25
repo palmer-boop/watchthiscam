@@ -439,12 +439,6 @@
   "why": "The stream has ended (three short ones this morning) and the channel shows nothing live at the moment.",
   "until": "2026-12-28"
  },
- "arraial-do-cabo-the-beach": {
-  "last": "2026-12-23",
-  "seen": "2026-12-24",
-  "why": "The public stream has ended; the channel now shows its camera to paying members only.",
-  "until": "2026-12-28"
- },
  "christmas-market-hradec-kr-lov": {
   "last": "2026-12-23",
   "seen": "2026-12-24",
@@ -1049,7 +1043,8 @@
   "last": "2026-12-25",
   "seen": "2026-12-25",
   "why": "Sends nothing on 25 December, 07:58 and 08:04 UTC: only noise in the player.",
-  "until": "2026-12-28"
+  "until": "2026-12-28",
+  "note": "It sends nothing but a black picture at the moment. We keep its page in case it comes back."
  },
  "midway-atoll-nwr-wildlife-camera": {
   "seen": "2026-12-25",
@@ -1090,6 +1085,191 @@
   "seen": "2026-12-25",
   "why": "the owner shows a card: Transmisja zawieszona, broadcast suspended (played 25 December 08:09 UTC)",
   "note": "Its owner shows a card instead: the broadcast is suspended for now. We keep its page in case it comes back.",
+  "until": "2026-12-28"
+ },
+ "horseshoe-curve-altoona-trains": {
+  "seen": "2026-12-25",
+  "why": "the owner shows a card: this feed is currently down (little pictures of the stream, 25 December 08:15 UTC)",
+  "note": "Its owner shows a card instead: the feed is down, and they are working to bring it back.",
+  "until": "2026-12-28"
+ },
+ "the-okaukuejo-waterhole-in-etosha-nation": {
+  "seen": "2026-12-25",
+  "why": "the owner shows a card: we'll be back shortly, slight connectivity interruption (25 December 08:22 UTC)",
+  "note": "Its owner shows a card instead: the connection is interrupted, and the picture will be back shortly.",
+  "until": "2026-12-28"
+ },
+ "meerkats-at-mundenhof-freiburg": {
+  "seen": "2026-12-25",
+  "why": "the owner shows a card: Kurze Sendepause, short break (25 December 08:28 UTC)",
+  "note": "Its owner shows a card instead: a short break in the broadcast. We keep its page in case it comes back.",
+  "until": "2026-12-28"
+ },
+ "parliament-square": {
+  "last": "2026-12-25",
+  "seen": "2026-12-25",
+  "why": "Transport for London shows its card: camera offline (25 December 08:23 UTC)",
+  "note": "Transport for London shows a card instead: this camera is offline for the moment. We keep its page in case it comes back.",
+  "until": "2026-12-28"
+ },
+ "seven-sisters-rd-alexandria-grove": {
+  "last": "2026-12-25",
+  "seen": "2026-12-25",
+  "why": "Transport for London shows its card: camera offline (25 December 08:26 UTC)",
+  "note": "Transport for London shows a card instead: this camera is offline for the moment. We keep its page in case it comes back.",
+  "until": "2026-12-28"
+ },
+ "strasburg-pennsylvania-usa": {
+  "seen": "2026-12-25",
+  "why": "the owner shows a card: this feed is currently down (little pictures of the stream, 25 December 08:28 UTC)",
+  "note": "Its owner shows a card instead: the feed is down, and they are working to bring it back.",
+  "until": "2026-12-28"
+ },
+ "planespotting-at-prague-vaclav-havel-air": {
+  "seen": "2026-12-25",
+  "why": "black picture with a line of text: the camera is off-line, we are working on the issue (25 December 08:31 UTC)",
+  "note": "Its owner says the camera at the airport is offline, and they are working on it.",
+  "until": "2026-12-28"
+ },
+ "denver-skyline-camera": {
+  "seen": "2026-12-25",
+  "why": "nothing but black with the logo, by day too (little pictures of 24 December 18:30 UTC to 25 December 08:33 UTC)",
+  "note": "It sends nothing but a black picture at the moment. We keep its page in case it comes back.",
+  "until": "2026-12-28"
+ },
+ "gregory-south-dakota": {
+  "seen": "2026-12-25",
+  "why": "the player says available = 0 and there is no picture (25 December 08:39 UTC)",
+  "until": "2026-12-28"
+ },
+ "denizk-z-beach": {
+  "seen": "2026-12-25",
+  "why": "the player only says: Connecting to camera (25 December 08:41 and 08:45 UTC, 30 seconds each)",
+  "note": "Its player tries to connect, but no picture comes at the moment. We keep its page in case it comes back.",
+  "until": "2026-12-28"
+ },
+ "hamburg-harbour": {
+  "seen": "2026-12-25",
+  "why": "the player asks visitors to agree to all advertising first: Insufficient consent (25 December 08:46 UTC)",
+  "note": "Its player only starts for people who agree to all its adverts first, so we don’t show it.",
+  "until": "2026-12-28"
+ },
+ "westerland-sylt": {
+  "seen": "2026-12-25",
+  "why": "the player says: Invalid playlist, there is a configuration problem (25 December 08:46 UTC)",
+  "note": "Its player has a fault at the moment and shows an error instead of the beach. We keep its page in case it comes back.",
+  "until": "2026-12-28"
+ },
+ "zihuatanejo-playa-la-ropa": {
+  "seen": "2026-12-25",
+  "why": "the owner shows a card: technical difficulties, please stand by (little pictures of 25 December 05:48 and 08:40 UTC; fine on 24 December 20:48 UTC)",
+  "note": "Its owner shows a card instead: technical difficulties, please stand by.",
+  "until": "2026-12-28"
+ },
+ "b-ezn-k": {
+  "last": "2026-12-22",
+  "seen": "2026-12-25",
+  "why": "the picture stands still since 2026-12-22 (file date, looked 25 December 09:06 UTC)",
+  "until": "2026-12-28"
+ },
+ "bobbio": {
+  "last": "2026-12-17",
+  "seen": "2026-12-25",
+  "why": "the picture stands still since 2026-12-17 (file date, looked 25 December 09:06 UTC)",
+  "until": "2026-12-28"
+ },
+ "district-of-star-ubov-a-stara-lubovna-mi": {
+  "last": "2026-12-18",
+  "seen": "2026-12-25",
+  "why": "the picture stands still since 2026-12-18 (file date, looked 25 December 09:06 UTC)",
+  "until": "2026-12-28"
+ },
+ "graz-city-panorama": {
+  "last": "2026-12-22",
+  "seen": "2026-12-25",
+  "why": "the picture stands still since 2026-12-22 (file date, looked 25 December 09:06 UTC)",
+  "until": "2026-12-28"
+ },
+ "kuznice-south-east-zone-de-ski-de-kaspro": {
+  "last": "2026-12-19",
+  "seen": "2026-12-25",
+  "why": "the picture stands still since 2026-12-19 (file date, looked 25 December 09:06 UTC)",
+  "until": "2026-12-28"
+ },
+ "munich": {
+  "last": "2026-12-20",
+  "seen": "2026-12-25",
+  "why": "the picture stands still since 2026-12-20 (file date, looked 25 December 09:06 UTC)",
+  "until": "2026-12-28"
+ },
+ "nordenskiold-land-sveagruva-braganzav-ge": {
+  "last": "2026-12-21",
+  "seen": "2026-12-25",
+  "why": "the picture stands still since 2026-12-21 (file date, looked 25 December 09:06 UTC)",
+  "until": "2026-12-28"
+ },
+ "rogil-south-west": {
+  "last": "2026-12-22",
+  "seen": "2026-12-25",
+  "why": "the picture stands still since 2026-12-22 (file date, looked 25 December 09:06 UTC)",
+  "until": "2026-12-28"
+ },
+ "rosenheim": {
+  "last": "2026-12-17",
+  "seen": "2026-12-25",
+  "why": "the picture stands still since 2026-12-17 (file date, looked 25 December 09:06 UTC)",
+  "until": "2026-12-28"
+ },
+ "tromso-south-east-fakultet-for-naturvite": {
+  "last": "2026-12-22",
+  "seen": "2026-12-25",
+  "why": "the picture stands still since 2026-12-22 (file date, looked 25 December 09:06 UTC)",
+  "until": "2026-12-28"
+ },
+ "zermatt-west-wandfluehorn-t-te-blanche": {
+  "last": "2026-12-22",
+  "seen": "2026-12-25",
+  "why": "the picture stands still since 2026-12-22 (file date, looked 25 December 09:06 UTC)",
+  "until": "2026-12-28"
+ },
+ "znojmo-north-east-m-stsk-park": {
+  "last": "2026-12-21",
+  "seen": "2026-12-25",
+  "why": "the picture stands still since 2026-12-21 (file date, looked 25 December 09:06 UTC)",
+  "until": "2026-12-28"
+ },
+ "jezerce-pri-dobjem-kredarica": {
+  "seen": "2026-12-25",
+  "why": "the picture only says: image not available (since 21 December, looked 25 December 09:06 UTC)",
+  "note": "The weather service shows a card instead of the picture: image not available. We keep its page in case it comes back.",
+  "until": "2026-12-28"
+ },
+ "litochoro": {
+  "seen": "2026-12-25",
+  "why": "the picture is broken at the source (422, looked 25 December 09:06 UTC); litochoro-2 beside it runs",
+  "until": "2026-12-28"
+ },
+ "poiana-brasov-the-bradul-ski-slope": {
+  "seen": "2026-12-25",
+  "why": "the owner shows a card: this camera is not available right now (looked 25 December 09:06 UTC)",
+  "note": "The owner shows a card instead: this camera is not available right now, and they are working on it. We keep its page for when it comes back.",
+  "until": "2026-12-28"
+ },
+ "san-pellegrino-in-alpe-garfagnana": {
+  "seen": "2026-12-25",
+  "why": "black by day (played by hand 25 December 09:08 UTC)",
+  "until": "2026-12-28"
+ },
+ "bass-rock-360": {
+  "seen": "2026-12-25",
+  "why": "black by day (played by hand 25 December 09:14 UTC); the gannets are away from the end of October to late February anyway",
+  "note": "The picture is black at the moment. The gannets are away for the winter and come back from late February.",
+  "until": "2026-12-28"
+ },
+ "kulakkaya-yaylasi-houses-below-the-forest": {
+  "last": "2026-12-24",
+  "seen": "2026-12-25",
+  "why": "the moving camera ended on 24 December 13:58 UTC, and the owner's camera 2 there (xyYunZZBXRg, now in the list) shows no picture (played 25 December 09:24 UTC)",
   "until": "2026-12-28"
  }
 }

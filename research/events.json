@@ -10,12 +10,12 @@
   "metaTitle": "Northeast floods live cams, Christmas 2026 | Watch This Cam",
   "desc": "Live webcams of the Christmas floods and storm in the US Northeast: the Passaic in New Jersey, the Connecticut River, the Kennebec in Maine and the coast, with the official warnings updated live.",
   "lede": "A storm with heavy rain, strong south winds and big waves hit the Northeast of the United States on Christmas Eve, and then the rivers rose. Major flooding was forecast in Connecticut, Rhode Island, New Hampshire and New Jersey, with the highest water between the first hours of Christmas Day and Saturday evening. These are the live cameras on the rivers, along the coast and inland, with the warnings in force right now and the weather at each camera.",
-  "asOf": "Friday 25 December 2026, 2:45 am Eastern time",
+  "asOf": "Friday 25 December 2026, 4:40 am Eastern time",
   "facts": [
    {
     "t": "Rivers in New Hampshire and Maine: major flooding is forecast on the Pemigewasset at Plymouth and on the Saco at Conway, both in New Hampshire. At Conway it could be one of the ten highest floods on record, and people there were told to move to safety. Moderate flooding is forecast on the Androscoggin at Rumford and the Piscataquis at Dover-Foxcroft in Maine. The water is expected to be highest between the morning and the early afternoon of Christmas Day. The last of these four Flood Warnings runs until Saturday afternoon.",
     "src": "NWS Gray and NWS Caribou",
-    "end": "2026-12-26T18:22:00Z"
+    "end": "2026-12-26T17:38:00Z"
    },
    {
     "t": "Rhode Island: major flooding is forecast on the Pawtuxet River at Cranston, with the highest water early on Friday afternoon, and moderate flooding on the Pawcatuck River at Westerly, highest on Saturday morning. Both Flood Warnings run until further notice.",
@@ -23,7 +23,7 @@
     "end": "2026-12-26T17:00:00Z"
    },
    {
-    "t": "Southern Connecticut: the Flash Flood Warnings call the flooding life-threatening. The Yantic River near Norwich is in major flood, close to its record, with the highest water expected on Christmas morning. People in some areas along the river were ordered to leave. The Flood Warning for it runs until Saturday afternoon.",
+    "t": "Southern Connecticut: the Flash Flood Warnings of the night called the flooding life-threatening. The Yantic River near Norwich is in major flood, close to its record, with the highest water expected on Christmas morning. People in some areas along the Yantic were ordered to leave, and its Flood Warning runs until Saturday afternoon. The Still River at Brookfield was in major flood early on Christmas morning too.",
     "src": "NWS New York",
     "end": "2026-12-26T20:48:00Z"
    },
@@ -43,7 +43,7 @@
     "end": "2026-12-27T17:00:00Z"
    },
    {
-    "t": "Inland, in New Hampshire and western Maine: 2 to 5 inches (5 to 13 cm) of rain had fallen by Thursday evening, and melting snow added to it. Flash Flood Warnings followed, some of them calling the flooding life-threatening, and officials ordered evacuations in part of northern New Hampshire. Late that evening another one followed for southern Maine, with Portland, Lewiston and Augusta, until 7:15 am on Christmas Day. Flood Watch until 7 pm on Christmas Day.",
+    "t": "Inland, in New Hampshire and western Maine: 2 to 5 inches (5 to 13 cm) of rain had fallen by Thursday evening, and melting snow added to it. Flash Flood Warnings followed, some of them calling the flooding life-threatening, and officials ordered evacuations in part of northern New Hampshire. Late that evening another one followed for southern Maine, with Portland, Lewiston and Augusta. Early on Christmas morning a Flood Warning took its place, until 12:45 pm: the small streams were starting to go down, but their water was still pushing the main rivers higher. Flood Watch until 7 pm on Christmas Day.",
     "src": "NWS Gray",
     "end": "2026-12-26T00:00:00Z"
    },
@@ -445,7 +445,7 @@
     -74.112
    ]
   },
-  "factsNote": "These figures are from the US National Weather Service warnings as they stood at 2:45 am Eastern time on Friday 25 December 2026, and from earlier ones that had ended by then. Forecasts change, so the live box below is the one to trust.",
+  "factsNote": "These figures are from the US National Weather Service warnings as they stood at 4:40 am Eastern time on Friday 25 December 2026, and from earlier ones that had ended by then. Forecasts change, so the live box below is the one to trust.",
   "pic": "/pics/northeast-floods-december-2026.jpg",
   "start": [
    [
@@ -476,7 +476,7 @@
   "title": "Christmas snow on the Great Lakes, live: Buffalo, Michigan and Duluth, cam by cam",
   "metaTitle": "Christmas snow live cams: Buffalo, Michigan, Duluth | Watch This Cam",
   "desc": "Watch the Christmas snow on the Great Lakes live: cams in Buffalo, at the Peace Bridge, in Watertown, Petoskey, Grand Rapids and Duluth, with the official warnings updated live.",
-  "lede": "Buffalo has a Lake Effect Snow Warning from 7 pm on Christmas Eve to 7 am on Saturday 26 December. Canada’s snow squall warning for Fort Erie, across the river, runs until the evening of Christmas Day, and the snow warnings in northern and western Michigan run until that morning. These are live cameras in and around those areas, with the US warnings in force right now and the temperature, snow and wind at each camera.",
+  "lede": "Buffalo has a Lake Effect Snow Warning from 7 pm on Christmas Eve to 7 am on Saturday 26 December. Canada’s snow squall warning for Fort Erie, across the river, runs until the evening of Christmas Day, and the snow warnings in northern Michigan run until that morning. These are live cameras in and around those areas, with the US warnings in force right now and the temperature, snow and wind at each camera.",
   "facts": [
    {
     "t": "Buffalo and the counties of Erie, Genesee and Wyoming: 8 to 14 inches (20 to 36 cm) of lake effect snow where it snows longest, and 15 to 20 inches (38 to 51 cm) in a few spots. Gusts up to 50 mph (80 km/h). The most is expected from central Buffalo to Pembroke. Lake Effect Snow Warning from 7 pm on Christmas Eve to 7 am on Saturday 26 December.",
@@ -509,7 +509,7 @@
     "end": "2026-12-25T15:00:00Z"
    },
    {
-    "t": "West Michigan, from Mason County down to Van Buren County and inland to Grand Rapids: 1 to 3 more inches (3 to 8 cm), with gusts up to 35 mph (56 km/h) and some blowing snow. Winter Storm Warning until 10 am on Christmas Day.",
+    "t": "West Michigan, from Mason County down to Van Buren County and inland to Grand Rapids: the Winter Storm Warning was called off at 3:42 am on Christmas Day, about six hours early.",
     "src": "NWS Grand Rapids",
     "end": "2026-12-25T15:00:00Z"
    },
@@ -861,7 +861,7 @@
     -88.56
    ]
   },
-  "factsNote": "Figures as issued by the US National Weather Service and Environment Canada by 2:45 am on Friday 25 December 2026, Eastern time. Forecasts change, so for the American side the live box below is the one to trust.",
+  "factsNote": "Figures as issued by the US National Weather Service and Environment Canada by 4:40 am on Friday 25 December 2026, Eastern time. Forecasts change, so for the American side the live box below is the one to trust.",
   "front": "2026-12-26T12",
   "start": [
    [
@@ -882,13 +882,13 @@
   "slug": "california-big-surf-high-tides-december-2026",
   "status": "live",
   "published": "2026-12-20",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "until": "2026-12-27",
   "short": "California king tides at Christmas",
   "title": "California king tides at Christmas, live: the coast cam by cam",
   "metaTitle": "California king tides live cams, Christmas 2026 | Watch This Cam",
   "desc": "Watch the king tides reach the California coast live at Christmas: webcams in San Francisco, Pacifica, Santa Cruz, Morro Bay, Venice Beach, Huntington Beach and San Diego, with the official flood warnings updated live.",
-  "lede": "King tides are back on the California coast for Christmas, with bigger waves to follow from Saturday evening. Coastal Flood Warnings run until 3 pm on Saturday around San Francisco Bay and along Big Sur, and until 3 pm on Christmas Day around Humboldt Bay and in Orange and San Diego counties. The water is highest from mid-morning in the south to around midday in the north. These are the live cameras along that coast, with the warnings in force right now and the weather at each camera.",
+  "lede": "King tides are back on the California coast for Christmas, with bigger waves to follow from Saturday afternoon. Coastal Flood Warnings run until 3 pm on Saturday around San Francisco Bay and along Big Sur, and until 3 pm on Christmas Day around Humboldt Bay and in Orange and San Diego counties. The water is highest from mid-morning in the south to around midday in the north. These are the live cameras along that coast, with the warnings in force right now and the weather at each camera.",
   "start": [
    "trinidad-california-the-harbor-below-trinidad-head",
    "pacifica-california-the-surf-at-sharp-park-beach",
@@ -926,6 +926,11 @@
     "end": "2026-12-26T23:00:00Z"
    },
    {
+    "t": "The coast of Mendocino, Humboldt and Del Norte counties: breaking waves of 22 to 25 ft (about 7 m) from Saturday afternoon. High Surf Advisory from 1 pm on Saturday to 1 pm on Sunday.",
+    "src": "NWS Eureka",
+    "end": "2026-12-27T21:00:00Z"
+   },
+   {
     "t": "San Luis Obispo County and the Central Coast of Santa Barbara County: breaking waves of 10 to 15 ft (3 to 5 m). High Surf Advisory from 9 am Thursday to 10 pm Saturday. There is also a Coastal Flood Advisory until noon on Saturday, for minor to moderate flooding around the high tide, at about 10 am on Friday and 11 am on Saturday.",
     "src": "NWS Los Angeles/Oxnard",
     "end": "2026-12-27T06:00:00Z"
@@ -941,12 +946,12 @@
     "end": "2026-12-29T00:00:00Z"
    },
    {
-    "t": "Orange County and San Diego County: moderate flooding around the high tide, at about 9 am on Friday, with tides of 7.5 to 7.75 ft. Roads may be closed. Coastal Flood Warning until 3 pm on Christmas Day, then a Coastal Flood Advisory until 2 pm on Sunday, when waves of 8 to 10 ft (2.5 to 3 m) are expected in San Diego County.",
+    "t": "Orange County and San Diego County: moderate flooding around the high tide, at about 9 am on Friday, with tides of 7.5 to 7.75 ft. Roads may be closed. Coastal Flood Warning until 3 pm on Christmas Day, then a Coastal Flood Advisory until 2 pm on Sunday, when waves of 8 to 9 ft (about 2.5 m) are expected in San Diego County.",
     "src": "NWS San Diego",
     "end": "2026-12-27T22:00:00Z"
    }
   ],
-  "factsNote": "Figures as issued by the US National Weather Service by the early afternoon of Thursday 24 December 2026, Pacific time. Tide heights are measured from the usual zero of US tide tables, the average of the lower low tides. Forecasts change, so the live box below is the one to trust.",
+  "factsNote": "Figures as issued by the US National Weather Service up to 1:45 am on Friday 25 December 2026, Pacific time. Tide heights are measured from the usual zero of US tide tables, the average of the lower low tides. Forecasts change, so the live box below is the one to trust.",
   "alerts": {
    "areas": [
     "CA"
@@ -1235,17 +1240,17 @@
     "end": "2026-12-27T08:00:00Z"
    },
    {
-    "t": "Lake Tahoe and Truckee, by Christmas morning: 2 to 6 inches (5 to 15 cm) of snow, 6 to 10 inches (15 to 25 cm) above 7,000 ft and up to 12 inches (30 cm) in places along the crest. Gusts could reach 55 mph (89 km/h), and 90 mph (145 km/h) on the ridge tops. Winter Weather Advisory from 4 pm Thursday to 10 am Friday.",
+    "t": "Lake Tahoe and Truckee, by Christmas morning: 2 to 6 inches (5 to 15 cm) of snow, 6 to 10 inches (15 to 25 cm) above 7,000 ft and up to 12 inches (30 cm) in places along the crest. Gusts could reach 55 mph (89 km/h), and 110 mph (177 km/h) on the ridge tops. Winter Weather Advisory from 4 pm Thursday to 10 am Friday.",
     "src": "NWS Reno",
     "end": "2026-12-25T18:00:00Z"
    },
    {
-    "t": "Lake Tahoe and Truckee, on Saturday: another 3 to 10 inches (8 to 25 cm), 10 to 20 inches (25 to 50 cm) above 7,000 ft and up to 2 ft (60 cm) in places along the crest. Gusts could reach 90 mph (145 km/h) on the ridge tops. Winter Storm Warning from 4 am to 10 pm on Saturday.",
+    "t": "Lake Tahoe and Truckee, on Saturday: another 3 to 10 inches (8 to 25 cm), 10 to 20 inches (25 to 50 cm) above 7,000 ft and up to 2 ft (60 cm) in places along the crest. Gusts could reach 110 mph (177 km/h) on the ridge tops. Winter Storm Warning from 4 am to 10 pm on Saturday.",
     "src": "NWS Reno",
     "end": "2026-12-27T06:00:00Z"
    },
    {
-    "t": "Mammoth and the rest of Mono County, on Saturday: 3 to 8 inches (8 to 20 cm) along Highway 395 and west of it, and 10 to 15 inches (25 to 38 cm) near the crest, with gusts up to 55 mph (89 km/h), and up to 85 mph (137 km/h) on the ridge tops. Winter Weather Advisory from 4 am to 10 pm on Saturday.",
+    "t": "Mammoth and the rest of Mono County, on Saturday: 3 to 8 inches (8 to 20 cm) along Highway 395 and west of it, and 10 to 18 inches (25 to 46 cm) near the crest, with gusts up to 55 mph (89 km/h), and up to 110 mph (177 km/h) on the ridge tops. Winter Weather Advisory from 4 am to 10 pm on Saturday.",
     "src": "NWS Reno",
     "end": "2026-12-27T06:00:00Z"
    },
@@ -1270,7 +1275,7 @@
     "end": "2026-12-27T06:00:00Z"
    }
   ],
-  "factsNote": "Figures as issued by the US National Weather Service by the early afternoon of Thursday 24 December 2026, Pacific time. Forecasts change, so the live box below is the one to trust.",
+  "factsNote": "Figures as issued by the US National Weather Service up to 1:45 am on Friday 25 December 2026, Pacific time. Forecasts change, so the live box below is the one to trust.",
   "alerts": {
    "areas": [
     "CA",
