@@ -3044,6 +3044,13 @@ const camById = {}; cams.forEach(c => camById[c.id] = c);
 const TODAY = new Date().toISOString().slice(0, 10);
 const longDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const eventCard = (c, at) => { let h = card(c).replace(/<\/span>(<\/div><\/a>|<\/a><\/div>)$/, '</span><span class="cond"></span>$1'); const p = c.loc === 'exact' ? [c.mla, c.mln] : at || (c.loc === 'city' ? [c.mla, c.mln] : null); if (p) h = h.replace(/^<(a|div) class="card"/, `<$1 class="card" data-la="${p[0]}" data-ln="${p[1]}"`); return h; };
+// Three cams right under the opening of a news page, because on a phone the groups only begin after the forecasts and the warnings. "start" in events.json names them (an id, or [id, sentence]); any place left goes to the best looking video of another group.
+const newsStart = (ev, secs) => { const own = (ev.start || []).map(x => [].concat(x)).map(([id, say]) => [camById[id], say]).filter(x => x[0] && !isFW(x[0])).map(([c, say]) => [c, say || c.why || '']), used = secs.filter(s => s.cams.some(c => own.some(x => x[0] === c)));
+  const best = secs.filter(s => !used.includes(s)).map(s => s.cams.filter(c => c.why && !isFW(c) && !isPhoto(c) && (LOOKS[c.id] || 0) >= 4).sort((a, b) => LOOKS[b.id] - LOOKS[a.id])[0]).filter(Boolean).sort((a, b) => LOOKS[b.id] - LOOKS[a.id]).map(c => [c, c.why]);
+  const l = own.concat(best).slice(0, 3); return l.length === 3 && secs.reduce((n, s) => n + s.cams.length, 0) >= 12 ? startCards(l, () => '', cardWith) : ''; };
+// What the forecasters say: the place in bold; a long list shows six lines and opens with a tap.
+const factRow = f => { const m = /^([^:]+): /.exec(f.t), lead = m && m[1].split(' ').length <= 20 ? m : null; return `<li${f.end ? ` data-end="${esc(f.end)}"` : ''}>${lead ? `<strong>${esc(lead[1])}:</strong> ` : ''}${esc(lead ? f.t.slice(lead[0].length) : f.t)} <span class="src">Source: ${esc(f.src)}.</span></li>`; };
+const factRows = l => { const n = l.length > 8 ? 6 : l.length; return `<ul class="factlist">${l.slice(0, n).map(factRow).join('')}</ul>${l.length > n ? `\n<details class="morewarn"><summary>Show the other ${l.length - n}</summary><ul class="factlist">${l.slice(n).map(factRow).join('')}</ul></details>` : ''}`; };
 fs.mkdirSync(path.join(DIST, 'news'), { recursive: true });
 const newsUrls = [], liveEvents = [];
 for (const ev of EVENTS) {
@@ -3068,8 +3075,9 @@ ${ev.map !== false ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/
 <div class="hubhead"><p class="dateline"><span id="evstate" data-until="${isLive ? ev.until || '' : ''}">${standing ? 'Always on · ' : isLive ? '<span class="livedot"></span>Happening now · ' : 'This event has passed · '}</span>Published ${longDate(ev.published)}${ev.updated && ev.updated !== ev.published ? ' · updated ' + longDate(ev.updated) : ''}</p>
 <h1>${esc(ev.title)}</h1><p class="lede">${esc(ev.lede)}</p></div>
 ${secs.length > 2 ? `<nav class="hubchips" aria-label="Jump to the cams of an area"><span class="chipword">Go to the cams</span>${secs.map((s, i) => chip('#area' + (i + 1), s.nav || s.h.split(':')[0], s.cams.length)).join('')}</nav>` : ''}
+${newsStart(ev, secs)}
 ${ev.facts && ev.facts.length ? `<h2 class="subhead">${esc(ev.factsHead || 'What the forecasters say')}</h2>
-<ul class="factlist">${ev.facts.map(f => `<li${f.end ? ` data-end="${esc(f.end)}"` : ''}>${esc(f.t)} <span class="src">Source: ${esc(f.src)}.</span></li>`).join('')}</ul>
+${factRows(ev.facts)}
 ${ev.factsNote ? `<p class="note">${esc(ev.factsNote)}</p>` : ev.asOf ? `<p class="note">Figures as issued by the US National Weather Service on ${esc(ev.asOf)}. Forecasts change, so the live box below is the one to trust.</p>` : ''}` : ''}
 ${ev.volcano ? `<h2 class="subhead">Alert level right now</h2>
 <div id="volcano"><p class="note">Asking the US Geological Survey…</p></div>` : ''}

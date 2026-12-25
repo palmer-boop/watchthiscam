@@ -5,17 +5,19 @@
 const fs = require('fs'), path = require('path');
 const D = path.join(__dirname, '..', 'dist'), SITE = 'https://www.watchthiscam.com', want = process.argv[2];
 const dec = t => String(t || '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
-const pages = [];
-(function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) walk(p); else if (f.name.endsWith('.html')) pages.push(path.relative(D, p).replace(/\\/g, '/')); } })(D);
+const pages = [], FILES = new Set();   // every built file, so that a link is checked against this list and not on the disk (that took a million questions)
+(function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) walk(p); else { const rel = path.relative(D, p).replace(/\\/g, '/'); FILES.add('/' + rel); if (f.name.endsWith('.html')) pages.push(rel); } } })(D);
 const sitemap = new Set([...fs.readFileSync(path.join(D, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]));
 const urlOf = rel => SITE + '/' + (rel === 'index.html' ? '' : rel.endsWith('/index.html') ? rel.slice(0, -10) : rel.slice(0, -5));
-const exists = u => { const f = path.join(D, decodeURIComponent(u)); return (fs.existsSync(f) && fs.statSync(f).isFile()) || fs.existsSync(f + '.html') || fs.existsSync(path.join(f, 'index.html')); };
+const exists = u => { const f = path.posix.normalize(decodeURIComponent(u)); return FILES.has(f) || FILES.has(f + '.html') || FILES.has(f.replace(/\/$/, '') + '/index.html'); };
 const redirects = new Set(fs.readFileSync(path.join(D, '_redirects'), 'utf8').split('\n').map(l => l.split(' ')[0]).filter(Boolean));
 const issues = {}, add = (k, rel, extra) => (issues[k] = issues[k] || []).push(rel + (extra ? '  [' + extra + ']' : ''));
 const titles = {}, descs = {};
 let indexable = 0;
-for (const rel of pages) {
-  const h = fs.readFileSync(path.join(D, rel), 'utf8');
+(async () => {   // sixteen pages are read side by side, and looked at in order
+for (let at = 0; at < pages.length; at += 16) { const part = pages.slice(at, at + 16), texts = await Promise.all(part.map(rel => fs.promises.readFile(path.join(D, rel), 'utf8')));
+for (const [i, rel] of part.entries()) {
+  const h = texts[i];
   const robots = (h.match(/<meta name="robots" content="([^"]*)/) || [])[1] || '';
   const noindex = /noindex/.test(robots), url = urlOf(rel);
   const title = dec((h.match(/<title>([^<]*)/) || [])[1]), desc = dec((h.match(/name="description" content="([^"]*)/) || [])[1]);
@@ -41,9 +43,10 @@ for (const rel of pages) {
   }
   if (/<a\b[^>]*href="http:\/\//.test(h)) add('link to a plain http address', rel, (h.match(/<a\b[^>]*href="(http:\/\/[^"]{0,50})/) || [])[1]);
   if (Buffer.byteLength(h) > 500000) add('page over 500 KB of HTML', rel, Math.round(Buffer.byteLength(h) / 1024) + ' KB');
-}
+} }
 for (const [t, list] of Object.entries(titles)) if (list.length > 1) add('duplicate title', list.join(' = '), t.slice(0, 60));
 for (const [t, list] of Object.entries(descs)) if (list.length > 1) add('duplicate description', list.slice(0, 4).join(' = ') + (list.length > 4 ? ' +' + (list.length - 4) : ''), t.slice(0, 50));
 for (const u of sitemap) { const rel = u === SITE + '/' ? 'index.html' : u.replace(SITE + '/', ''); if (!exists('/' + rel)) add('sitemap address with no page', u); }
 if (want) { for (const x of (issues[want] || []).slice(0, 40)) console.log(x); console.log((issues[want] || []).length, 'in all'); }
 else { console.log('pages', pages.length, '| indexable', indexable, '| in sitemap', sitemap.size); for (const [k, v] of Object.entries(issues).sort((a, b) => b[1].length - a[1].length)) console.log(String(v.length).padStart(5), k, '| e.g.', v[0].slice(0, 110)); if (!Object.keys(issues).length) console.log('no issues found'); }
+})();

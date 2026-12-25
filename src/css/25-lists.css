@@ -18,6 +18,9 @@
 .evarea { scroll-margin-top: 80px; }
 .morewarn summary { cursor: pointer; padding: 13px 0; font-size: 17px; font-weight: 600; color: var(--blue); border-bottom: 1px solid var(--line); }
 .morewarn[open] summary { color: var(--muted); }
+.morewarn .factlist { border-top: 0; }
+.factlist strong { color: var(--ink, #16202e); font-weight: 600; }   /* the place at the start of a forecast line */
+.factlist li.over strong { color: inherit; }
 /* Two pictures of the same view, before and after */
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin: 0 0 20px; }
 .pair a { position: relative; display: block; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }

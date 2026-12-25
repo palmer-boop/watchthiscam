@@ -9,8 +9,8 @@
   "title": "Christmas storm and floods, live: the Northeast cam by cam",
   "metaTitle": "Northeast floods live cams, Christmas 2026 | Watch This Cam",
   "desc": "Live webcams of the Christmas floods and storm in the US Northeast: the Passaic in New Jersey, the Connecticut River at Hartford, the Kennebec in Maine and the coast, with the official warnings updated live.",
-  "lede": "A storm with strong south winds, heavy rain and big waves hit the Northeast of the United States on Christmas Eve, and then the rivers rose. Major flooding was forecast near Norwich in Connecticut for the first hours of Christmas Day, at Plymouth and Conway in New Hampshire for the morning, at Cranston in Rhode Island for the early afternoon and on the Passaic River in New Jersey for Saturday. The Connecticut River at Hartford was forecast to keep rising until Saturday evening. In Maine the High Wind Warnings were set to end at 7 am on Christmas Day, and the Coastal Flood Warning around Bar Harbor covers 9 am to 1 pm that day. These are the live cameras on the rivers, along the coast and inland, with the warnings in force right now and the weather at each camera.",
-  "asOf": "Thursday 24 December 2026, 10:25 pm Eastern time",
+  "lede": "A storm with heavy rain, strong south winds and big waves hit the Northeast of the United States on Christmas Eve, and then the rivers rose. Major flooding was forecast in Connecticut, Rhode Island, New Hampshire and New Jersey, with the highest water between the first hours of Christmas Day and Saturday evening. These are the live cameras on the rivers, along the coast and inland, with the warnings in force right now and the weather at each camera.",
+  "asOf": "Thursday 24 December 2026, 11:25 pm Eastern time",
   "facts": [
    {
     "t": "Rivers in New Hampshire and Maine: major flooding is forecast on the Pemigewasset at Plymouth and on the Saco at Conway, both in New Hampshire. At Conway it could be one of the ten highest floods on record, and people there were told to move to safety. Moderate flooding is forecast on the Androscoggin at Rumford and the Piscataquis at Dover-Foxcroft in Maine. The water is expected to be highest between the morning and the early afternoon of Christmas Day. The last of these four Flood Warnings runs until Saturday afternoon.",
@@ -23,7 +23,7 @@
     "end": "2026-12-26T17:00:00Z"
    },
    {
-    "t": "Southern Connecticut: the Flash Flood Warnings of Thursday evening call the flooding life-threatening. Major flooding is forecast on the Yantic River near Norwich, close to its record, with the highest water around midnight. Some areas along the river were told to evacuate. The Flood Warning for it runs until Saturday afternoon.",
+    "t": "Southern Connecticut: the Flash Flood Warnings of Thursday evening call the flooding life-threatening. Major flooding is forecast on the Yantic River near Norwich, close to its record, with the highest water between midnight and Christmas morning. Some areas along the river were told to evacuate. The Flood Warning for it runs until Saturday afternoon.",
     "src": "NWS New York",
     "end": "2026-12-26T20:48:00Z"
    },
@@ -43,7 +43,7 @@
     "end": "2026-12-27T00:00:00Z"
    },
    {
-    "t": "Inland, in New Hampshire and western Maine: 2 to 5 inches (5 to 13 cm) of rain had fallen by Thursday evening, and melting snow added to it. Flash Flood Warnings followed, some of them calling the flooding life-threatening, and officials ordered evacuations in part of northern New Hampshire. Flood Watch until 7 pm on Christmas Day.",
+    "t": "Inland, in New Hampshire and western Maine: 2 to 5 inches (5 to 13 cm) of rain had fallen by Thursday evening, and melting snow added to it. Flash Flood Warnings followed, some of them calling the flooding life-threatening, and officials ordered evacuations in part of northern New Hampshire. Late that evening another one followed for southern Maine, with Portland, Lewiston and Augusta, until 7:15 am on Christmas Day. Flood Watch until 7 pm on Christmas Day.",
     "src": "NWS Gray",
     "end": "2026-12-26T00:00:00Z"
    },
@@ -445,20 +445,34 @@
     -74.112
    ]
   },
-  "factsNote": "These figures are from the US National Weather Service warnings as they stood at 10:25 pm Eastern time on Thursday 24 December 2026, and from earlier ones that had ended by then. Forecasts change, so the live box below is the one to trust.",
-  "pic": "/pics/northeast-floods-december-2026.jpg"
+  "factsNote": "These figures are from the US National Weather Service warnings as they stood at 11:25 pm Eastern time on Thursday 24 December 2026, and from earlier ones that had ended by then. Forecasts change, so the live box below is the one to trust.",
+  "pic": "/pics/northeast-floods-december-2026.jpg",
+  "start": [
+   [
+    "hartford-connecticut-the-river-and-the-skyline",
+    "The Connecticut River at Hartford was forecast to be highest on Saturday evening."
+   ],
+   [
+    "passaic-river-and-old-mill-little-falls",
+    "Major flooding was forecast on the Passaic here, highest on Saturday morning. A new picture about every hour."
+   ],
+   [
+    "bar-harbor-maine-shore-path-east-view",
+    "The coast of Maine, where a Coastal Flood Warning covers the high tide on Christmas Day."
+   ]
+  ]
  },
  {
   "slug": "great-lakes-christmas-snow-december-2026",
   "status": "live",
   "published": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "until": "2026-12-26",
   "short": "Christmas snow on the Great Lakes",
   "title": "Christmas snow on the Great Lakes, live: Buffalo, Michigan and Duluth, cam by cam",
   "metaTitle": "Christmas snow live cams: Buffalo, Michigan, Duluth | Watch This Cam",
   "desc": "Watch the Christmas snow on the Great Lakes live: cams in Buffalo, at the Peace Bridge, in Watertown, Petoskey, Grand Rapids and Duluth, with the official warnings updated live.",
-  "lede": "Buffalo has a Lake Effect Snow Warning from 7 pm on Christmas Eve to 7 am on Saturday 26 December. Canada’s snow squall warning for Fort Erie, across the river, runs until the evening of Christmas Day, and the snow warnings in northern and western Michigan run until that morning, with whiteouts possible in the north. These are live cameras in and around those areas, with the US warnings in force right now and the temperature, snow and wind at each camera.",
+  "lede": "Buffalo has a Lake Effect Snow Warning from 7 pm on Christmas Eve to 7 am on Saturday 26 December. Canada’s snow squall warning for Fort Erie, across the river, runs until the evening of Christmas Day, and the snow warnings in northern and western Michigan run until that morning. These are live cameras in and around those areas, with the US warnings in force right now and the temperature, snow and wind at each camera.",
   "facts": [
    {
     "t": "Buffalo and the counties of Erie, Genesee and Wyoming: 8 to 14 inches (20 to 36 cm) of lake effect snow where it snows longest, and 15 to 20 inches (38 to 51 cm) in a few spots. Gusts up to 50 mph (80 km/h). The most is expected from central Buffalo to Pembroke. Lake Effect Snow Warning from 7 pm on Christmas Eve to 7 am on Saturday 26 December.",
@@ -481,12 +495,12 @@
     "end": "2026-12-26T12:00:00Z"
    },
    {
-    "t": "Northern Michigan around Manistee, Cadillac and Traverse City, and farther north around Petoskey, Mackinac and Sault Ste. Marie: 3 to 6 inches (8 to 15 cm), more in places, with gusts up to 45 mph (72 km/h) and periods of whiteout. Winter Storm Warning until 10 am on Christmas Day.",
+    "t": "Northern Michigan around Manistee, Cadillac and Traverse City, and farther north around Petoskey, Mackinac and Sault Ste. Marie: up to 2 more inches (5 cm) of snow, and up to 3 (8 cm) from Petoskey to the Straits of Mackinac and Sault Ste. Marie, with gusts up to 35 mph (56 km/h) there. Winter Storm Warning until 10 am on Christmas Day.",
     "src": "NWS Gaylord",
     "end": "2026-12-25T15:00:00Z"
    },
    {
-    "t": "Charlevoix, Boyne Mountain and Beaver Island: 1 to 4 inches (3 to 10 cm), more in places, with gusts up to 45 mph (72 km/h) and short whiteouts. Winter Weather Advisory until 10 am on Christmas Day.",
+    "t": "Charlevoix, Boyne Mountain and Beaver Island: up to 2 more inches (5 cm) of snow, with gusts up to 35 mph (56 km/h). Winter Weather Advisory until 10 am on Christmas Day.",
     "src": "NWS Gaylord",
     "end": "2026-12-25T15:00:00Z"
    },
@@ -843,8 +857,22 @@
     -88.56
    ]
   },
-  "factsNote": "Figures as issued by the US National Weather Service and Environment Canada by 8 pm on Thursday 24 December 2026, Eastern time. Forecasts change, so for the American side the live box below is the one to trust.",
-  "front": "2026-12-26T12"
+  "factsNote": "Figures as issued by the US National Weather Service and Environment Canada by 11 pm on Thursday 24 December 2026, Eastern time. Forecasts change, so for the American side the live box below is the one to trust.",
+  "front": "2026-12-26T12",
+  "start": [
+   [
+    "niagara-falls-3",
+    "The falls from the Canadian side, where snow squalls were forecast until the evening of Christmas Day."
+   ],
+   [
+    "peace-bridge-canada-bound",
+    "The long bridge between Buffalo and Fort Erie, with snow warnings on both sides of the river."
+   ],
+   [
+    "harbor-springs-michigan-main-street-from-the-steeple",
+    "A camera in a church steeple turns slowly over this small town in northern Michigan. A big Christmas tree stands in the middle of Main Street."
+   ]
+  ]
  },
  {
   "slug": "california-big-surf-high-tides-december-2026",
@@ -857,6 +885,11 @@
   "metaTitle": "California king tides live cams, Christmas 2026 | Watch This Cam",
   "desc": "Watch the king tides reach the California coast live at Christmas: webcams in San Francisco, Pacifica, Santa Cruz, Morro Bay, Venice Beach, Huntington Beach and San Diego, with the official flood warnings updated live.",
   "lede": "King tides are back on the California coast for Christmas, with bigger waves to follow from Saturday evening. Coastal Flood Warnings run until 3 pm on Saturday around San Francisco Bay and along Big Sur, and until 3 pm on Christmas Day around Humboldt Bay and in Orange and San Diego counties. The water is highest from mid-morning in the south to around midday in the north. These are the live cameras along that coast, with the warnings in force right now and the weather at each camera.",
+  "start": [
+   "trinidad-california-the-harbor-below-trinidad-head",
+   "pacifica-california-the-surf-at-sharp-park-beach",
+   "huntington-beach-california-the-sand-and-the-pier"
+  ],
   "facts": [
    {
     "t": "When to look: the morning high tide is the highest of the day. On Friday it comes at about 9:15 am in San Diego and Los Angeles, 10:20 am at Monterey and 11:30 am in San Francisco. That is 5:15 pm to 7:30 pm in Ireland and the UK. On Saturday it comes about 50 minutes later.",
@@ -1181,6 +1214,11 @@
   "metaTitle": "Sierra snow live cams: Donner Pass, Tahoe, Mammoth | Watch This Cam",
   "desc": "Watch the Christmas snow in the mountains of California live: webcams at Donner Pass, on Interstate 80 and Highway 50, around Lake Tahoe, at Mammoth Mountain and near Mount Shasta, with the official warnings updated live.",
   "lede": "Heavy snow is forecast for the Sierra Nevada from the afternoon of Christmas Eve until Sunday morning, with a lull from Christmas Day in the afternoon to early Saturday. Up to 3 ft (90 cm) could fall above 5,000 ft in the northern Sierra, and Interstate 80 and Highway 50 are both inside the Winter Storm Warning until 10 am on Sunday. These are the live cameras on those roads, around Lake Tahoe, at Mammoth and in the far north, with the warnings in force right now and the temperature, snow and wind at each camera.",
+  "start": [
+   "truckee-california-trains-by-the-railway-museum",
+   "palisades-tahoe-snowy-peaks-from-far-east-top",
+   "mammoth-mountain-the-summit"
+  ],
   "facts": [
    {
     "t": "Northern Sierra, including Interstate 80 and Highway 50: 1 to 3 ft (30 to 90 cm) of snow above 5,000 ft, and up to 1 ft (30 cm) between 4,000 and 5,000 ft. Gusts up to 60 mph (97 km/h). Travel could be very difficult to impossible. Winter Storm Warning from 4 pm Thursday to 10 am Sunday.",
