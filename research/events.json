@@ -1,5 +1,226 @@
 [
  {
+  "slug": "west-coast-big-surf-king-tides-december-2026",
+  "status": "live",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "until": "2026-12-27",
+  "short": "West Coast: big surf and king tides",
+  "title": "West Coast big surf and king tides, live: the Pacific coast cam by cam",
+  "metaTitle": "West Coast big surf and king tides live cams, December 2026 | Watch This Cam",
+  "desc": "Watch the big surf and king tides live on the US West Coast: webcams at Seaside, Depoe Bay, Coos Bay, Pacifica, San Francisco and Santa Cruz, with the official warnings updated live.",
+  "lede": "Very big waves and very high tides are arriving together on the Pacific coast of the United States this weekend. The US National Weather Service has High Surf Warnings out for the southern Oregon coast and part of the Washington coast, with surf advisories down to Big Sur in California. There are also Coastal Flood Warnings around Puget Sound, Humboldt Bay, San Francisco Bay and the southern part of Monterey Bay on Saturday. These are the live cameras along that coast, with the warnings in force right now and the weather at each camera.",
+  "asOf": "Friday 25 December 2026, late evening Pacific time",
+  "facts": [
+   {
+    "t": "Southern Oregon, in Douglas, Coos and Curry counties: breaking waves of 25 to 30 ft (8 to 9 m), with significant beach erosion and damage to infrastructure expected. High Surf Warning from 4 am Saturday to 10 am Sunday. King tides last through Saturday, with a Coastal Flood Advisory from 9 am to 3 pm.",
+    "src": "NWS Medford"
+   },
+   {
+    "t": "Northern and central Oregon and the south Washington coast: breakers up to 25 to 30 ft (8 to 9 m). High Surf Advisory, a step below a warning, from 10 am Saturday to 10 am Sunday. Minor flooding is expected in low places near bays and rivers from 11 am to 5 pm Saturday.",
+    "src": "NWS Portland"
+   },
+   {
+    "t": "Grays Harbor County and the northern Washington coast: dangerously large breaking waves, under a High Surf Warning from 10 am Saturday to 4 am Sunday. Water 3½ to 4 ft (107 to 122 cm) above ground level is possible along low shorelines. Coastal Flood Warning from 11 am to 5 pm Saturday.",
+    "src": "NWS Seattle"
+   },
+   {
+    "t": "Seattle and much of Puget Sound: water 3 to 3¾ ft (90 to 115 cm) above ground level is possible along low shorelines, with numerous road closures expected. This one is early: the Coastal Flood Warning runs from 4 am to 10 am Saturday, and from 5 am to 11 am in the San Juan Islands and around Bellingham.",
+    "src": "NWS Seattle"
+   },
+   {
+    "t": "California’s north coast, from Del Norte to Mendocino: breaking waves of 22 to 25 ft (7 to 8 m). High Surf Advisory from 1 pm Saturday to 1 pm Sunday. Moderate flooding is forecast around Humboldt Bay, with a Coastal Flood Warning from 11 am to 3 pm Saturday.",
+    "src": "NWS Eureka"
+   },
+   {
+    "t": "San Francisco, Point Reyes, Pacifica, Santa Cruz and Big Sur: breaking waves of 20 to 25 ft (6 to 8 m) on well exposed beaches. High Surf Advisory from 4 pm Saturday to 4 pm Sunday. San Francisco’s high tide is forecast at 2.3 ft (70 cm) above normal at 12:24 pm Saturday. Coastal Flood Warning for the city and the Bay shore until 3 pm.",
+    "src": "NWS San Francisco Bay Area"
+   }
+  ],
+  "alerts": {
+   "areas": [
+    "WA",
+    "OR",
+    "CA"
+   ],
+   "match": "High Surf Warning|High Surf Advisory|Coastal Flood Warning|Coastal Flood Advisory|Coastal Flood Watch"
+  },
+  "sections": [
+   {
+    "h": "Southern Oregon: Winchester Bay to Gold Beach",
+    "p": "This is the coast inside the High Surf Warning until Sunday morning. Winchester Bay and Charleston look out along the stone jetties to the open Pacific. Coos Bay and Gold Beach look over sheltered water, so watch the level of the tide there.",
+    "ids": [
+     "winchester-bay-jetty-and-open-pacific",
+     "coos-bay-bar-charleston",
+     "port-orford-rocks-and-headland-in-the-pacific",
+     "coos-bay-oregon-the-bay-from-the-waterfront",
+     "rogue-river-bridge-gold-beach"
+    ]
+   },
+   {
+    "h": "Northern and central Oregon: Seaside to Newport",
+    "p": "Breakers up to 25 to 30 ft (8 to 9 m) are forecast here from Saturday morning. At Depoe Bay, the camera looks at the narrow gap in the rocks where boats come in from the sea.",
+    "ids": [
+     "depoe-bay-harbour-entrance",
+     "lincoln-city-oregon-breakers-at-chinook-winds",
+     "seaside-oregon-the-beach",
+     "barview-jetty-tillamook-bay",
+     "yaquina-bay-jetty-newport",
+     "newport-oregon-yaquina-bay-and-its-bridge"
+    ]
+   },
+   {
+    "h": "Pacifica and the Northern California coast",
+    "p": "The biggest waves here are forecast from Saturday afternoon into Sunday. Pacifica has five cameras on the surf, and three of them are at the pier or right beside it. The Farallon Islands are out in the ocean, west of San Francisco.",
+    "ids": [
+     "pacifica-pier-surf-and-beach",
+     "pacifica-california-the-surf-at-sharp-park-beach",
+     "pacifica-pier-closeup-pacifica-ca",
+     "mori-point-pacifica-ca",
+     "pacifica-linda-mar-beach",
+     "farallon-islands",
+     "point-reyes-national-seashore",
+     "bodega-bay-california-horseshoe-cove",
+     "redwood-coast-the-pacific-from-the-kuchel-visitor-centre"
+    ]
+   },
+   {
+    "h": "San Francisco Bay, Santa Cruz and Monterey",
+    "p": "The Bay cameras do not see the open ocean. The high tide is the thing to watch there, a little after noon on Saturday. Santa Cruz and Monterey look out over Monterey Bay.",
+    "ids": [
+     "san-francisco-aquatic-park-from-the-dolp",
+     "san-francisco-bay-from-pier-23-cafe",
+     "mersea-restaurant-bay-view-san-francisco",
+     "santa-cruz-the-sea-and-west-cliff",
+     "santa-cruz-beach-and-wharf",
+     "monterey-bay"
+    ]
+   },
+   {
+    "h": "Washington: the coast and Puget Sound",
+    "p": "Graveyard Spit is on the open Pacific, and Aberdeen is on the tidal river at Grays Harbor. The others are sheltered harbors and bays, where the flooding is forecast for Saturday morning only.",
+    "ids": [
+     "graveyard-spit-pacific-waves-beside-the-road",
+     "aberdeen-drawbridge-over-the-chehalis-river",
+     "shilshole-bay-from-the-ballard-elks-padd",
+     "port-of-friday-harbor",
+     "orcas-island-the-yacht-club-from-west-so",
+     "bellingham-bay-from-zuanich-point-park-b",
+     "bellingham-bay-from-marine-park"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "National Weather Service Medford (southern Oregon)",
+    "https://www.weather.gov/mfr/"
+   ],
+   [
+    "National Weather Service Portland",
+    "https://www.weather.gov/pqr/"
+   ],
+   [
+    "National Weather Service Seattle",
+    "https://www.weather.gov/sew/"
+   ],
+   [
+    "National Weather Service Eureka",
+    "https://www.weather.gov/eka/"
+   ],
+   [
+    "National Weather Service San Francisco Bay Area",
+    "https://www.weather.gov/mtr/"
+   ]
+  ],
+  "safety": "This page is not a forecast. If you are on the coast, follow the National Weather Service and stay well back from the water: forecasters warn that waves can sweep people off beaches, rocks and jetties without warning. Never drive through a flooded road. Cameras can drop offline in a storm.",
+  "coords": {
+   "shilshole-bay-from-the-ballard-elks-padd": [
+    47.687,
+    -122.402
+   ],
+   "port-of-friday-harbor": [
+    48.537,
+    -123.014
+   ],
+   "orcas-island-the-yacht-club-from-west-so": [
+    48.63,
+    -122.958
+   ],
+   "bellingham-bay-from-zuanich-point-park-b": [
+    48.754,
+    -122.503
+   ],
+   "bellingham-bay-from-marine-park": [
+    48.719,
+    -122.516
+   ],
+   "seaside-oregon-the-beach": [
+    45.993,
+    -123.929
+   ],
+   "lincoln-city-oregon-breakers-at-chinook-winds": [
+    44.997,
+    -124.008
+   ],
+   "newport-oregon-yaquina-bay-and-its-bridge": [
+    44.624,
+    -124.044
+   ],
+   "coos-bay-oregon-the-bay-from-the-waterfront": [
+    43.402,
+    -124.219
+   ],
+   "bodega-bay-california-horseshoe-cove": [
+    38.316,
+    -123.07
+   ],
+   "point-reyes-national-seashore": [
+    38,
+    -122.98
+   ],
+   "farallon-islands": [
+    37.698,
+    -123.002
+   ],
+   "pacifica-california-the-surf-at-sharp-park-beach": [
+    37.632,
+    -122.494
+   ],
+   "pacifica-pier-surf-and-beach": [
+    37.633,
+    -122.495
+   ],
+   "pacifica-pier-closeup-pacifica-ca": [
+    37.634,
+    -122.496
+   ],
+   "mori-point-pacifica-ca": [
+    37.618,
+    -122.498
+   ],
+   "pacifica-linda-mar-beach": [
+    37.598,
+    -122.5
+   ],
+   "san-francisco-aquatic-park-from-the-dolp": [
+    37.808,
+    -122.422
+   ],
+   "san-francisco-bay-from-pier-23-cafe": [
+    37.803,
+    -122.401
+   ],
+   "mersea-restaurant-bay-view-san-francisco": [
+    37.824,
+    -122.371
+   ],
+   "monterey-bay": [
+    36.618,
+    -121.902
+   ]
+  }
+ },
+ {
   "slug": "california-christmas-snow-storm-december-2026",
   "status": "live",
   "published": "2026-12-25",
@@ -207,7 +428,7 @@
  },
  {
   "slug": "northeast-christmas-eve-storm-december-2026",
-  "status": "live",
+  "status": "ended",
   "published": "2026-12-24",
   "updated": "2026-12-24",
   "until": "2026-12-25",
