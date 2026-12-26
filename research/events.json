@@ -416,9 +416,9 @@
    ]
   },
   "start": [
-   "pacifica-california-the-surf-at-sharp-park-beach",
    "lincoln-city-oregon-breakers-at-chinook-winds",
-   "huntington-beach-california-the-sand-and-the-pier"
+   "huntington-beach-california-the-sand-and-the-pier",
+   "depoe-bay-harbour-entrance"
   ]
  },
  {
@@ -432,7 +432,7 @@
   "metaTitle": "Northeast floods live cams, Christmas 2026 | Watch This Cam",
   "desc": "Live webcams of the Christmas floods and storm in the US Northeast: the Passaic in New Jersey, the Connecticut River, the Kennebec in Maine and the coast, with the official warnings updated live.",
   "lede": "The Christmas storm has left rivers in flood from New Jersey to Maine, and the next storm is forecast to bring more heavy rain from Sunday night to Tuesday morning. The Passaic in New Jersey and two rivers in Rhode Island are in major flood, and the Connecticut River at Hartford is forecast to be highest early on Sunday morning. Flood Watches are already out for the new rain. These are the live cameras on the rivers, along the coast and inland, with the warnings in force right now and the weather at each camera.",
-  "asOf": "Saturday 26 December 2026, 3:15 am Eastern time",
+  "asOf": "Saturday 26 December 2026, 3:50 am Eastern time",
   "facts": [
    {
     "t": "The next storm, rain: 2 to 4 inches (5 to 10 cm) are possible in most of New Jersey, and 1 to 3 inches (3 to 8 cm) from New York City and Connecticut to Rhode Island and Massachusetts, between Sunday night and Tuesday morning. Many rivers are still high, so they could flood again. Flood Watches start on Sunday evening in most of New Jersey and on Monday morning in Rhode Island and Massachusetts.",
@@ -465,9 +465,9 @@
     "end": "2026-12-27T20:20:00Z"
    },
    {
-    "t": "Most other rivers in New Hampshire and Maine are going down. The Flood Warnings that are left for the Pemigewasset at Plymouth, the Androscoggin and the Piscataquis speak of minor flooding and end on Saturday. The one for the Saco at Conway has ended.",
+    "t": "Most other rivers in New Hampshire and Maine are going down. The Flood Warnings that are left for the Pemigewasset at Plymouth, the Androscoggin and the Piscataquis speak of minor flooding and end by the early hours of Sunday. The one for the Saco at Conway has ended.",
     "src": "NWS Gray and NWS Caribou",
-    "end": "2026-12-27T05:00:00Z"
+    "end": "2026-12-27T06:25:00Z"
    },
    {
     "t": "Southern Connecticut: the Yantic River near Norwich was in major flood on Christmas morning, close to its record, and people in some areas along it were ordered to leave. That Flood Warning has ended. The Quinebaug near Jewett City has one until early on Sunday.",
@@ -857,16 +857,12 @@
     -74.112
    ]
   },
-  "factsNote": "These figures are from the US National Weather Service warnings as they stood at 3:15 am Eastern time on Saturday 26 December 2026, and from earlier ones that had ended by then. Forecasts change, so the live box below is the one to trust.",
+  "factsNote": "These figures are from the US National Weather Service warnings as they stood at 3:50 am Eastern time on Saturday 26 December 2026, and from earlier ones that had ended by then. Forecasts change, so the live box below is the one to trust.",
   "pic": "/pics/northeast-floods-december-2026.jpg",
   "start": [
    [
     "hartford-connecticut-the-river-and-the-skyline",
     "The Connecticut River at Hartford was forecast to be highest early on Sunday morning."
-   ],
-   [
-    "vermont-covered-bridge-in-from-the-mad-r",
-    "The Mad River at Waitsfield in Vermont, under an old covered bridge that is lit up for Christmas."
    ],
    [
     "passaic-river-and-old-mill-little-falls",
@@ -887,7 +883,10 @@
   "desc": "Watch the Christmas snow in the mountains of California live: webcams at Donner Pass, on Interstate 80 and Highway 50, around Lake Tahoe, at Mammoth Mountain and near Mount Shasta, with the official warnings updated live.",
   "lede": "More heavy snow is forecast for the Sierra Nevada on Saturday 26 December: another 1 to 2 ft (30 to 60 cm) above 5,000 ft in the north. These are the live cameras on Interstate 80 and Highway 50, at Lake Tahoe and at Mammoth. This is the second and stronger round of the Christmas snow. Interstate 80 and Highway 50 are both inside the Winter Storm Warning until 10 pm that day.",
   "start": [
-   "truckee-california-trains-by-the-railway-museum",
+   [
+    "castle-peak-high-freeway-near-donner-summit",
+    "Interstate 80 near Donner Summit, where the freeway crosses the Sierra Nevada."
+   ],
    "palisades-tahoe-snowy-peaks-from-far-east-top",
    "mammoth-mountain-the-summit"
   ],
@@ -938,7 +937,6 @@
     "nav": "Donner Pass and I-80",
     "p": "The main road and the railroad over the Sierra. Kingvale and Soda Springs are on the climb from Sacramento to Donner Summit. Donner Lake and Truckee lie just below the summit on the far side, and Floriston is on the way down to Reno.",
     "ids": [
-     "donner-pass-california-trains-at-norden",
      "boreal-california-busy-slopes-on-donner-summit",
      "donner-ski-ranch-california-the-deck-and-the-slopes",
      "castle-peak-high-freeway-near-donner-summit",
@@ -948,10 +946,11 @@
      "tahoe-donner-california-the-meadow-and-the-pines",
      "donner-lake-california-the-beach-at-the-marina",
      "truckee-river-bridge-and-ski-slopes",
-     "truckee-california-trains-by-the-railway-museum",
      "hwy-80-at-hwy-89",
      "hwy-80-at-old-ag-sta",
-     "hwy-80-at-floriston"
+     "hwy-80-at-floriston",
+     "donner-pass-california-trains-at-norden",
+     "truckee-california-trains-by-the-railway-museum"
     ]
    },
    {
@@ -959,14 +958,14 @@
     "nav": "North Lake Tahoe",
     "p": "The ski area where the 1960 Winter Olympics were held, and the roads down to the north shore of the lake.",
     "ids": [
-     "palisades-tahoe-ski-slopes-and-mountain-views",
      "palisades-tahoe-ski-resort-palisades-bas",
      "palisades-tahoe-snow-at-high-camp",
      "palisades-tahoe-snowy-peaks-from-far-east-top",
      "palisades-tahoe-the-terrace-at-alpine-lodge",
      "brockway-summit-forest-pass-above-lake-tahoe",
      "hwy-28-at-hwy-267-kings-beach",
-     "hwy-89-at-hwy-28"
+     "hwy-89-at-hwy-28",
+     "palisades-tahoe-ski-slopes-and-mountain-views"
     ]
    },
    {
@@ -1005,7 +1004,6 @@
     "nav": "Mammoth and Highway 395",
     "p": "The eastern side of the range. Most of the snow here is forecast for Saturday. Conway Summit is the highest point on Highway 395.",
     "ids": [
-     "the-village",
      "main-lodge-woolly",
      "mammoth-mountain-the-summit",
      "mammoth-mountain-mccoy-station",
@@ -1022,7 +1020,8 @@
      "us-395-mcgee-creek-road",
      "us-395-tom-s-place",
      "us-395-bridgeport",
-     "us-395-sr-108-sonora-junction"
+     "us-395-sr-108-sonora-junction",
+     "the-village"
     ]
    },
    {
