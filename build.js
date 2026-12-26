@@ -3059,7 +3059,10 @@ const camById = {}; cams.forEach(c => camById[c.id] = c);
 const TODAY = new Date().toISOString().slice(0, 10);
 const longDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const eventCard = (c, at) => { let h = card(c).replace(/<\/span>(<\/div><\/a>|<\/a><\/div>)$/, '</span><span class="cond"></span>$1'); const p = c.loc === 'exact' ? [c.mla, c.mln] : at || (c.loc === 'city' ? [c.mla, c.mln] : null); if (p) h = h.replace(/^<(a|div) class="card"/, `<$1 class="card" data-la="${p[0]}" data-ln="${p[1]}"`); return h; };
-// Three cams right under the opening of a news page, because on a phone the groups only begin after the forecasts and the warnings. "start" in events.json names them (an id, or [id, sentence]), a resting one is passed over; any place left goes to the best looking video of another group.
+// The cams come first (the owner's wish, 26 December 2026: "prioritize the cams at the top of the article, not the bottom"): one or two short sentences, three cams to start with, all the cams by area,
+// and only then the rest of the opening, the forecasts, the warnings and the map. newsOpen cuts events.json's "lede" into the two parts.
+const newsOpen = t => { const m = /^(.{40,260}?[.!?])\s+(?=[A-Z])/.exec(t); if (!m) return [t, '']; let rest = t.slice(m[0].length); const c = /(?:^|\s)(These are the [^.]*?)(?:, with the warnings[^.]*)?\.(?=\s|$)/.exec(rest); if (c) rest = (rest.slice(0, c.index) + ' ' + rest.slice(c.index + c[0].length)).trim(); return [m[1] + (c ? ' ' + c[1] + '.' : ''), rest]; };
+// Above the areas come the three best cams of the whole page. "start" in events.json names them (an id, or [id, sentence]), a resting one is passed over; any place left goes to the best looking video of another group.
 const newsStart = (ev, secs) => { const own = (ev.start || []).map(x => [].concat(x)).map(([id, say]) => [camById[id], say]).filter(x => x[0] && awake(x[0]) && !isFW(x[0])).map(([c, say]) => [c, say || c.why || '']), used = secs.filter(s => s.cams.some(c => own.some(x => x[0] === c)));
   const best = secs.filter(s => !used.includes(s)).map(s => s.cams.filter(c => c.why && awake(c) && !isFW(c) && !isPhoto(c) && (LOOKS[c.id] || 0) >= 4).sort((a, b) => LOOKS[b.id] - LOOKS[a.id])[0]).filter(Boolean).sort((a, b) => LOOKS[b.id] - LOOKS[a.id]).map(c => [c, c.why]);
   const l = own.concat(best).slice(0, 3); return l.length === 3 && secs.reduce((n, s) => n + s.cams.length, 0) >= 12 ? startCards(l, () => '', cardWith) : ''; };
@@ -3070,13 +3073,16 @@ fs.mkdirSync(path.join(DIST, 'news'), { recursive: true });
 const newsUrls = [], liveEvents = [];
 for (const ev of EVENTS) {
   const p = `/news/${ev.slug}.html`, isLive = ev.status === 'live' && (!ev.until || ev.until >= TODAY), standing = ev.status === 'standing';
-  const secs = ev.sections.map(s => ({ ...s, cams: (s.ids || []).map(id => camById[id] || (console.log('  event', ev.slug, ': no cam with id', id), null)).filter(Boolean)
+  const secs = ev.sections.map(s => ({ ...s, cams: (s.ids || []).map(id => camById[id] || (console.log('  event', ev.slug, ': no cam with id', id), null)).filter(c => c && (!isLive || awake(c)))
     .concat(s.match ? cams.filter(c => new RegExp(s.match, 'i').test(c.was) && !(s.ids || []).includes(c.id)).sort((x, y) => (isPhoto(x) ? 1 : 0) - (isPhoto(y) ? 1 : 0)) : []) })).filter(s => s.cams.length);
+  secs.forEach(s => s.cams = [...s.cams.filter(c => !isPhoto(c)), ...s.cams.filter(isPhoto)]);   // in every area the live video comes before the still pictures
   const allCams = secs.flatMap(s => s.cams);
   if (allCams.length < 3) { console.log('  event', ev.slug, 'skipped: fewer than 3 of its cams exist'); continue; }
   ev.cams = allCams;   // for the picture in the menu pages
   newsUrls.push(p); if (isLive) liveEvents.push({ ...ev, p, n: allCams.length });
   const img = absUrl(ev.pic || bigThumb(allCams.find(isYT) || allCams[0]));   // pic: a picture of the event for sharing, one we may use (src/static/pics)
+  const [open, more] = newsOpen(ev.lede), hasFacts = !!(ev.facts && ev.facts.length);
+  const further = [(hasFacts || more) && ['#facts', ev.volcano ? 'what we know' : 'the forecasts'], ev.volcano && ['#level', 'the alert level'], ev.alerts && ['#warnings', 'the warnings in force'], ev.map !== false && ['#where', 'the map']].filter(Boolean);
   const ld = [
     { '@context': 'https://schema.org', '@type': 'Article', headline: ev.title, description: ev.desc, url: SITE_URL + cleanPath(p), image: [img],
       datePublished: ev.published + 'T00:00:00+00:00', dateModified: (ev.updated || ev.published) + 'T00:00:00+00:00',
@@ -3085,26 +3091,27 @@ for (const ev of EVENTS) {
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' }, { '@type': 'ListItem', position: 2, name: 'Happening now', item: SITE_URL + '/news/' }, { '@type': 'ListItem', position: 3, name: ev.short || ev.title }] }];
   fs.writeFileSync(path.join(DIST, 'news', ev.slug + '.html'), head(ev.metaTitle || ev.title, ev.desc, img, p, ld) + header + `
 ${ev.map !== false ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">' : ''}
-<main class="wrap article">
+<main class="wrap article news">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/news/">Happening now</a> › ${esc(ev.short || ev.title)}</nav>
 <div class="hubhead"><p class="dateline"><span id="evstate" data-until="${isLive ? ev.until || '' : ''}">${standing ? 'Always on · ' : isLive ? '<span class="livedot"></span>Happening now · ' : 'This event has passed · '}</span>Published ${longDate(ev.published)}${ev.updated && ev.updated !== ev.published ? ' · updated ' + longDate(ev.updated) : ''}</p>
-<h1>${esc(ev.title)}</h1><p class="lede">${esc(ev.lede)}</p></div>
-${secs.length > 2 ? `<nav class="hubchips" aria-label="Jump to the cams of an area"><span class="chipword">Go to the cams</span>${secs.map((s, i) => chip('#area' + (i + 1), s.nav || s.h.split(':')[0], s.cams.length)).join('')}</nav>` : ''}
+<h1>${esc(ev.title)}</h1><p class="lede">${esc(open)}</p>${further.length ? `<p class="further">Further down: ${further.map(([h, t]) => `<a href="${h}">${t}</a>`).join(', ')}.</p>` : ''}</div>
 ${newsStart(ev, secs)}
-${ev.facts && ev.facts.length ? `<h2 class="subhead">${esc(ev.factsHead || 'What the forecasters say')}</h2>
-${factRows(ev.facts)}
+${secs.length > 2 ? `<nav class="hubchips" aria-label="Jump to the cams of an area"><span class="chipword">Go to the cams</span>${secs.map((s, i) => chip('#area' + (i + 1), s.nav || s.h.split(':')[0], s.cams.length)).join('')}</nav>` : ''}
+${secs.map((s, i) => `<div class="section-head evarea" id="area${i + 1}"><h2>${esc(s.h)}</h2><span class="muted-h">${s.cams.length} cams, ${s.cams.filter(c => !isPhoto(c)).length} live video</span></div>
+<div class="grid">${s.cams.map(c => eventCard(c, (ev.coords || {})[c.id])).join('')}</div>
+${s.p ? `<p class="secnote">${esc(s.p)}</p>` : ''}
+${s.pair ? `<figure class="pair">${s.pair.pics.map(([src, when, alt]) => `<a href="/cam/${s.pair.cam}.html"><img src="${esc(src)}" width="960" height="540" loading="lazy" alt="${esc(alt)}"><span>${esc(when)}</span></a>`).join('')}<figcaption>${esc(s.pair.text)}</figcaption></figure>` : ''}`).join('\n')}
+<p class="note" style="margin-top:14px">Temperature, snow and wind under each camera are for its location right now, from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>.</p>
+${hasFacts || more ? `<h2 class="subhead" id="facts">${esc(ev.factsHead || 'What the forecasters say')}</h2>` : ''}
+${more ? `<p>${esc(more)}</p>` : ''}
+${hasFacts ? `${factRows(ev.facts)}
 ${ev.factsNote ? `<p class="note">${esc(ev.factsNote)}</p>` : ev.asOf ? `<p class="note">Figures as issued by the US National Weather Service on ${esc(ev.asOf)}. Forecasts change, so the live box below is the one to trust.</p>` : ''}` : ''}
-${ev.volcano ? `<h2 class="subhead">Alert level right now</h2>
+${ev.volcano ? `<h2 class="subhead" id="level">Alert level right now</h2>
 <div id="volcano"><p class="note">Asking the US Geological Survey…</p></div>` : ''}
-${ev.alerts ? `<h2 class="subhead">Warnings in force right now</h2>
+${ev.alerts ? `<h2 class="subhead" id="warnings">Warnings in force right now</h2>
 <div class="rank" id="alerts"><p class="note">Asking the National Weather Service…</p></div>
 <p class="note"><span id="alertstamp"></span> Live from the <a href="https://www.weather.gov/" target="_blank" rel="noopener">US National Weather Service</a>.</p>` : ''}
-${secs.map((s, i) => `<div class="section-head evarea" id="area${i + 1}"><h2>${esc(s.h)}</h2><span class="muted-h">${s.cams.length} cams, ${s.cams.filter(c => !isPhoto(c)).length} live video</span></div>
-${s.p ? `<p class="secnote">${esc(s.p)}</p>` : ''}
-${s.pair ? `<figure class="pair">${s.pair.pics.map(([src, when, alt]) => `<a href="/cam/${s.pair.cam}.html"><img src="${esc(src)}" width="960" height="540" loading="lazy" alt="${esc(alt)}"><span>${esc(when)}</span></a>`).join('')}<figcaption>${esc(s.pair.text)}</figcaption></figure>` : ''}
-<div class="grid">${s.cams.map(c => eventCard(c, (ev.coords || {})[c.id])).join('')}</div>`).join('\n')}
-<p class="note" style="margin-top:14px">Temperature, snow and wind under each camera are for its location right now, from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>.</p>
-${ev.map !== false ? '<h2 class="subhead">Where the cameras are</h2><div id="bigmap"></div><p class="mapnote">Use two fingers to move the map.</p>' : ''}
+${ev.map !== false ? '<h2 class="subhead" id="where">Where the cameras are</h2><div id="bigmap"></div><p class="mapnote">Use two fingers to move the map.</p>' : ''}
 ${ev.links && ev.links.length ? `<h2 class="subhead">Official information</h2><ul class="factlist">${ev.links.map(l => `<li><a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a></li>`).join('')}</ul>` : ''}
 ${ev.safety ? `<p class="note">${esc(ev.safety)}</p>` : ''}
 <div style="margin:18px 0 40px"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a> <a class="btn ghost" href="/news/">More happening now</a></div>

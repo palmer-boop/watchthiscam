@@ -1,71 +1,482 @@
 [
  {
+  "slug": "west-coast-big-surf-king-tides-december-2026",
+  "status": "live",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "until": "2026-12-28",
+  "short": "West Coast: big surf and king tides",
+  "title": "West Coast big surf and king tides, live: the Pacific coast cam by cam",
+  "metaTitle": "West Coast big surf and king tides live cams, December 2026 | Watch This Cam",
+  "desc": "Watch the big surf and king tides live on the US West Coast: webcams at Seaside, Depoe Bay, Coos Bay, San Francisco, Pacifica, Santa Cruz, Los Angeles and San Diego, with the official warnings updated live.",
+  "lede": "Very big waves and very high tides are arriving together on the Pacific coast of the United States this weekend. The US National Weather Service has High Surf Warnings out for the southern Oregon coast and part of the Washington coast, with surf advisories for most of the coast of California. There are also Coastal Flood Warnings around Puget Sound, Humboldt Bay, San Francisco Bay and the southern part of Monterey Bay on Saturday. These are the live cameras along that coast, with the warnings in force right now and the weather at each camera.",
+  "asOf": "Friday 25 December 2026, up to midnight Pacific time",
+  "facts": [
+   {
+    "t": "Southern Oregon, in Douglas, Coos and Curry counties: breaking waves of 25 to 30 ft (8 to 9 m), with significant beach erosion and damage to infrastructure expected. High Surf Warning from 4 am Saturday to 10 am Sunday. King tides last through Saturday, with a Coastal Flood Advisory from 9 am to 3 pm.",
+    "src": "NWS Medford",
+    "end": "2026-12-27T18:00:00Z"
+   },
+   {
+    "t": "Northern and central Oregon and the south Washington coast: breakers up to 25 to 30 ft (8 to 9 m). High Surf Advisory, a step below a warning, from 10 am Saturday to 10 am Sunday. Minor flooding is expected in low places near bays and rivers from 11 am to 5 pm Saturday.",
+    "src": "NWS Portland",
+    "end": "2026-12-27T18:00:00Z"
+   },
+   {
+    "t": "Grays Harbor County and the northern Washington coast: dangerously large breaking waves, under a High Surf Warning from 10 am Saturday to 4 am Sunday. Water 3½ to 4 ft (107 to 122 cm) above ground level is possible along low shorelines. Coastal Flood Warning from 11 am to 5 pm Saturday.",
+    "src": "NWS Seattle",
+    "end": "2026-12-27T12:00:00Z"
+   },
+   {
+    "t": "Seattle and much of Puget Sound: water 3 to 3¾ ft (90 to 115 cm) above ground level is possible along low shorelines, with numerous road closures expected. This one is early: the Coastal Flood Warning runs from 4 am to 10 am Saturday, and from 5 am to 11 am in the San Juan Islands and around Bellingham.",
+    "src": "NWS Seattle",
+    "end": "2026-12-26T19:00:00Z"
+   },
+   {
+    "t": "California’s north coast, from Del Norte to Mendocino: breaking waves of 22 to 25 ft (7 to 8 m). High Surf Advisory from 1 pm Saturday to 1 pm Sunday. Moderate flooding is forecast around Humboldt Bay, with a Coastal Flood Warning from 11 am to 3 pm Saturday.",
+    "src": "NWS Eureka",
+    "end": "2026-12-27T21:00:00Z"
+   },
+   {
+    "t": "San Francisco, Point Reyes, Pacifica, Santa Cruz and Big Sur: breaking waves of 20 to 25 ft (6 to 8 m) on well exposed beaches. High Surf Advisory from 4 pm Saturday to 4 pm Sunday. San Francisco’s high tide is forecast at 2.3 ft (70 cm) above normal at 12:24 pm Saturday. Coastal Flood Warning for the city and the Bay shore until 3 pm.",
+    "src": "NWS San Francisco Bay Area",
+    "end": "2026-12-28T00:00:00Z"
+   },
+   {
+    "t": "San Luis Obispo County and the Central Coast of Santa Barbara County: breaking waves of 12 to 16 ft (4 to 5 m). High Surf Advisory until 4 pm on Monday. There is also a Coastal Flood Advisory until 1 pm on Sunday, for minor to moderate flooding around the morning high tide, at about 11 am on Saturday.",
+    "src": "NWS Los Angeles/Oxnard",
+    "end": "2026-12-29T00:00:00Z"
+   },
+   {
+    "t": "Ventura County: breaking waves of 7 to 10 ft (2 to 3 m). High Surf Advisory until 4 pm on Monday, and Coastal Flood Advisory until 1 pm on Sunday. The high tide comes at about 10 am on Saturday.",
+    "src": "NWS Los Angeles/Oxnard",
+    "end": "2026-12-29T00:00:00Z"
+   },
+   {
+    "t": "Santa Barbara, Malibu and the Los Angeles County beaches: minor to moderate flooding around the morning high tide, between about 10 and 10:30 am on Saturday. Coastal Flood Advisory until noon on Saturday. For Malibu and the Los Angeles beaches a High Surf Advisory follows from 4 am on Sunday to 4 pm on Monday, for breaking waves of 5 to 7 ft (about 2 m).",
+    "src": "NWS Los Angeles/Oxnard",
+    "end": "2026-12-29T00:00:00Z"
+   },
+   {
+    "t": "Orange County and San Diego County: minor flooding around the high tides, with a Coastal Flood Advisory until 2 pm on Sunday. San Diego County also has a High Surf Advisory from 4 am on Sunday to 4 pm on Thursday, for breaking waves of 4 to 8 ft (1 to 2.5 m) and sets of up to 10 ft (3 m).",
+    "src": "NWS San Diego",
+    "end": "2027-01-01T00:00:00Z"
+   }
+  ],
+  "alerts": {
+   "areas": [
+    "WA",
+    "OR",
+    "CA"
+   ],
+   "match": "High Surf Warning|High Surf Advisory|Coastal Flood Warning|Coastal Flood Advisory|Coastal Flood Watch"
+  },
+  "sections": [
+   {
+    "h": "Southern Oregon: Winchester Bay to Gold Beach",
+    "p": "This is the coast inside the High Surf Warning until Sunday morning. Winchester Bay and Charleston look out along the stone jetties to the open Pacific. Coos Bay and Gold Beach look over sheltered water, so watch the level of the tide there.",
+    "ids": [
+     "winchester-bay-jetty-and-open-pacific",
+     "coos-bay-bar-charleston",
+     "port-orford-rocks-and-headland-in-the-pacific",
+     "coos-bay-oregon-the-bay-from-the-waterfront",
+     "rogue-river-bridge-gold-beach"
+    ]
+   },
+   {
+    "h": "Northern and central Oregon: Seaside to Newport",
+    "p": "Breakers up to 25 to 30 ft (8 to 9 m) are forecast here from Saturday morning. At Depoe Bay, the camera looks at the narrow gap in the rocks where boats come in from the sea.",
+    "ids": [
+     "depoe-bay-harbour-entrance",
+     "lincoln-city-oregon-breakers-at-chinook-winds",
+     "seaside-oregon-the-beach",
+     "barview-jetty-tillamook-bay",
+     "yaquina-bay-jetty-newport",
+     "newport-oregon-yaquina-bay-and-its-bridge"
+    ]
+   },
+   {
+    "h": "Pacifica and the Northern California coast",
+    "p": "The biggest waves here are forecast from Saturday afternoon into Sunday. Pacifica has five cameras on the surf, and three of them are at the pier or right beside it. The Farallon Islands are out in the ocean, west of San Francisco. Trinidad and Fort Bragg are much further up the coast.",
+    "ids": [
+     "pacifica-pier-surf-and-beach",
+     "pacifica-california-the-surf-at-sharp-park-beach",
+     "pacifica-pier-closeup-pacifica-ca",
+     "mori-point-pacifica-ca",
+     "pacifica-linda-mar-beach",
+     "farallon-islands",
+     "point-reyes-national-seashore",
+     "bodega-bay-california-horseshoe-cove",
+     "redwood-coast-the-pacific-from-the-kuchel-visitor-centre",
+     "trinidad-california-the-harbor-below-trinidad-head",
+     "fort-bragg-california-noyo-headlands"
+    ]
+   },
+   {
+    "h": "San Francisco Bay, Santa Cruz and Monterey",
+    "p": "The Bay cameras do not see the open ocean. The high tide is the thing to watch there, a little after noon on Saturday. Santa Cruz and Monterey look out over Monterey Bay. Sunset State Beach, near Watsonville, sends still pictures, only by day.",
+    "ids": [
+     "san-francisco-aquatic-park-from-the-dolp",
+     "san-francisco-bay-from-pier-23-cafe",
+     "mersea-restaurant-bay-view-san-francisco",
+     "santa-cruz-the-sea-and-west-cliff",
+     "santa-cruz-beach-and-wharf",
+     "monterey-bay",
+     "treasure-island-california",
+     "san-francisco-oakland-bay-bridge-camera",
+     "san-francisco-golden-gate-bridge-and-pal",
+     "ayala-cove",
+     "sunset-state-beach",
+     "sunset-state-beach-along-the-shore",
+     "monterey-highway-1-bends-past-the-lake-at-del-monte"
+    ]
+   },
+   {
+    "h": "Morro Bay, Pismo Beach and Santa Barbara",
+    "nav": "Morro Bay to Santa Barbara",
+    "p": "Morro Bay and Pismo Beach are in San Luis Obispo County, inside the High Surf Advisory until Monday afternoon. The Morro Bay camera looks over the sheltered harbor, not the open beach. Campus Point, Summerland and Carpinteria are further south, on the Santa Barbara coast.",
+    "ids": [
+     "morro-bay-yacht-club",
+     "pismo-beach-the-long-curve-of-the-bay",
+     "summerland-pacific-ocean-beside-the-freeway",
+     "carpinteria-highway-101-beside-the-pacific",
+     "santa-barbara-the-surf-at-campus-point"
+    ]
+   },
+   {
+    "h": "Los Angeles and Orange County",
+    "p": "The waves are smaller here, but the tides are high. Watch the water climb the beach around the morning high tide.",
+    "ids": [
+     "malibu-beach",
+     "santa-monica-beach-pier-california",
+     "venice-beach-surf",
+     "venice-beach-the-boardwalk",
+     "los-angeles-venice-beach-venice-v-hotel-",
+     "venice-beach-north-boardwalk",
+     "manhattan-beach-and-surf-report",
+     "redondo-beach-the-pier",
+     "redondo-beach-the-harbor",
+     "seal-beach-harbor-and-marina",
+     "huntington-beach-california-the-sand-and-the-pier",
+     "seal-beach-water-channel-in-the-los-cerritos-wetlands",
+     "huntington-beach-pier",
+     "catalina-island-west-end-overlook"
+    ]
+   },
+   {
+    "h": "Oceanside and San Diego",
+    "p": "Two views of the surf at Oceanside Pier, two road cameras where Interstate 5 passes a tidal lagoon, then the water around San Diego.",
+    "ids": [
+     "oceanside-pier-wide-view-from-the-roofto",
+     "the-rooftop-bar",
+     "carlsbad-interstate-5-across-batiquitos-lagoon",
+     "solana-beach-interstate-5-at-san-elijo-lagoon",
+     "san-diego-mission-bay",
+     "san-diego-point-loma",
+     "san-diego-shelter-island",
+     "san-diego-skyline-across-the-bay-from-shelter-island",
+     "san-diego-harbor-island",
+     "san-diego-bay-the-seaport-village-side",
+     "san-diego"
+    ]
+   },
+   {
+    "h": "Washington: the coast and Puget Sound",
+    "p": "Graveyard Spit is on the open Pacific, and Aberdeen is on the tidal river at Grays Harbor. The others are sheltered harbors and bays, where the flooding is forecast for Saturday morning only.",
+    "ids": [
+     "graveyard-spit-pacific-waves-beside-the-road",
+     "aberdeen-drawbridge-over-the-chehalis-river",
+     "shilshole-bay-from-the-ballard-elks-padd",
+     "port-of-friday-harbor",
+     "orcas-island-the-yacht-club-from-west-so",
+     "bellingham-bay-from-zuanich-point-park-b",
+     "bellingham-bay-from-marine-park"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "National Weather Service Medford (southern Oregon)",
+    "https://www.weather.gov/mfr/"
+   ],
+   [
+    "National Weather Service Portland",
+    "https://www.weather.gov/pqr/"
+   ],
+   [
+    "National Weather Service Seattle",
+    "https://www.weather.gov/sew/"
+   ],
+   [
+    "National Weather Service Eureka",
+    "https://www.weather.gov/eka/"
+   ],
+   [
+    "National Weather Service San Francisco Bay Area",
+    "https://www.weather.gov/mtr/"
+   ],
+   [
+    "National Weather Service Los Angeles/Oxnard",
+    "https://www.weather.gov/lox/"
+   ],
+   [
+    "National Weather Service San Diego",
+    "https://www.weather.gov/sgx/"
+   ],
+   [
+    "NOAA tides: San Francisco gauge",
+    "https://tidesandcurrents.noaa.gov/stationhome.html?id=9414290"
+   ],
+   [
+    "California King Tides Project (California Coastal Commission)",
+    "https://www.coastal.ca.gov/kingtides/"
+   ]
+  ],
+  "safety": "This page is not a forecast. If you are on the coast, follow the National Weather Service and stay well back from the water: forecasters warn that waves can sweep people off beaches, rocks and jetties without warning. Never drive through a flooded road. Cameras can drop offline in a storm.",
+  "coords": {
+   "san-francisco-aquatic-park-from-the-dolp": [
+    37.808,
+    -122.422
+   ],
+   "san-francisco-bay-from-pier-23-cafe": [
+    37.803,
+    -122.401
+   ],
+   "mersea-restaurant-bay-view-san-francisco": [
+    37.824,
+    -122.371
+   ],
+   "monterey-bay": [
+    36.618,
+    -121.902
+   ],
+   "morro-bay-yacht-club": [
+    35.369,
+    -120.854
+   ],
+   "malibu-beach": [
+    34.035,
+    -118.68
+   ],
+   "santa-monica-beach-pier-california": [
+    34.009,
+    -118.499
+   ],
+   "venice-beach-surf": [
+    33.985,
+    -118.473
+   ],
+   "venice-beach-north-boardwalk": [
+    33.99,
+    -118.476
+   ],
+   "manhattan-beach-and-surf-report": [
+    33.884,
+    -118.412
+   ],
+   "redondo-beach-the-harbor": [
+    33.845,
+    -118.396
+   ],
+   "seal-beach-harbor-and-marina": [
+    33.741,
+    -118.108
+   ],
+   "huntington-beach-pier": [
+    33.655,
+    -118.003
+   ],
+   "oceanside-pier-wide-view-from-the-roofto": [
+    33.194,
+    -117.384
+   ],
+   "the-rooftop-bar": [
+    33.194,
+    -117.384
+   ],
+   "san-diego-mission-bay": [
+    32.775,
+    -117.23
+   ],
+   "san-diego-point-loma": [
+    32.69,
+    -117.24
+   ],
+   "san-diego-shelter-island": [
+    32.714,
+    -117.226
+   ],
+   "san-diego-harbor-island": [
+    32.725,
+    -117.195
+   ],
+   "san-diego-bay-the-seaport-village-side": [
+    32.708,
+    -117.17
+   ],
+   "san-francisco-golden-gate-bridge-and-pal": [
+    37.803,
+    -122.448
+   ],
+   "san-francisco-oakland-bay-bridge-camera": [
+    37.798,
+    -122.378
+   ],
+   "treasure-island-california": [
+    37.8238,
+    -122.3704
+   ],
+   "pacifica-pier-closeup-pacifica-ca": [
+    37.634,
+    -122.496
+   ],
+   "pacifica-pier-surf-and-beach": [
+    37.633,
+    -122.495
+   ],
+   "pacifica-california-the-surf-at-sharp-park-beach": [
+    37.632,
+    -122.494
+   ],
+   "venice-beach-the-boardwalk": [
+    33.986,
+    -118.473
+   ],
+   "los-angeles-venice-beach-venice-v-hotel-": [
+    33.988,
+    -118.474
+   ],
+   "redondo-beach-the-pier": [
+    33.839,
+    -118.391
+   ],
+   "catalina-island-west-end-overlook": [
+    33.479,
+    -118.605
+   ],
+   "san-diego": [
+    32.7105,
+    -117.1735
+   ],
+   "shilshole-bay-from-the-ballard-elks-padd": [
+    47.687,
+    -122.402
+   ],
+   "port-of-friday-harbor": [
+    48.537,
+    -123.014
+   ],
+   "orcas-island-the-yacht-club-from-west-so": [
+    48.63,
+    -122.958
+   ],
+   "bellingham-bay-from-zuanich-point-park-b": [
+    48.754,
+    -122.503
+   ],
+   "bellingham-bay-from-marine-park": [
+    48.719,
+    -122.516
+   ],
+   "seaside-oregon-the-beach": [
+    45.993,
+    -123.929
+   ],
+   "lincoln-city-oregon-breakers-at-chinook-winds": [
+    44.997,
+    -124.008
+   ],
+   "newport-oregon-yaquina-bay-and-its-bridge": [
+    44.624,
+    -124.044
+   ],
+   "coos-bay-oregon-the-bay-from-the-waterfront": [
+    43.402,
+    -124.219
+   ],
+   "bodega-bay-california-horseshoe-cove": [
+    38.316,
+    -123.07
+   ],
+   "point-reyes-national-seashore": [
+    38,
+    -122.98
+   ],
+   "farallon-islands": [
+    37.698,
+    -123.002
+   ],
+   "mori-point-pacifica-ca": [
+    37.618,
+    -122.498
+   ],
+   "pacifica-linda-mar-beach": [
+    37.598,
+    -122.5
+   ]
+  },
+  "start": [
+   "pacifica-california-the-surf-at-sharp-park-beach",
+   "lincoln-city-oregon-breakers-at-chinook-winds",
+   "huntington-beach-california-the-sand-and-the-pier"
+  ]
+ },
+ {
   "slug": "northeast-christmas-eve-storm-december-2026",
   "status": "live",
   "published": "2026-12-24",
-  "updated": "2026-12-25",
-  "until": "2026-12-27",
+  "updated": "2026-12-26",
+  "until": "2026-12-29",
   "short": "Christmas storm and floods in the Northeast",
   "title": "Christmas storm and floods, live: the Northeast cam by cam",
   "metaTitle": "Northeast floods live cams, Christmas 2026 | Watch This Cam",
   "desc": "Live webcams of the Christmas floods and storm in the US Northeast: the Passaic in New Jersey, the Connecticut River, the Kennebec in Maine and the coast, with the official warnings updated live.",
-  "lede": "A storm with heavy rain, strong south winds and big waves hit the Northeast of the United States on Christmas Eve, and then the rivers rose. Major flooding was forecast in Connecticut, Rhode Island, New Hampshire and New Jersey, with the highest water between the first hours of Christmas Day and Saturday evening. These are the live cameras on the rivers, along the coast and inland, with the warnings in force right now and the weather at each camera.",
-  "asOf": "Friday 25 December 2026, 4:40 am Eastern time",
+  "lede": "The Christmas storm has left rivers in flood from New Jersey to Maine, and the next storm is forecast to bring more heavy rain from Sunday night to Tuesday morning. The Passaic in New Jersey and two rivers in Rhode Island are in major flood, and the Connecticut River at Hartford is forecast to be highest early on Sunday morning. Flood Watches are already out for the new rain. These are the live cameras on the rivers, along the coast and inland, with the warnings in force right now and the weather at each camera.",
+  "asOf": "Saturday 26 December 2026, 3:15 am Eastern time",
   "facts": [
    {
-    "t": "Rivers in New Hampshire and Maine: major flooding is forecast on the Pemigewasset at Plymouth and on the Saco at Conway, both in New Hampshire. At Conway it could be one of the ten highest floods on record, and people there were told to move to safety. Moderate flooding is forecast on the Androscoggin at Rumford and the Piscataquis at Dover-Foxcroft in Maine. The water is expected to be highest between the morning and the early afternoon of Christmas Day. The last of these four Flood Warnings runs until Saturday afternoon.",
-    "src": "NWS Gray and NWS Caribou",
-    "end": "2026-12-26T17:38:00Z"
+    "t": "The next storm, rain: 2 to 4 inches (5 to 10 cm) are possible in most of New Jersey, and 1 to 3 inches (3 to 8 cm) from New York City and Connecticut to Rhode Island and Massachusetts, between Sunday night and Tuesday morning. Many rivers are still high, so they could flood again. Flood Watches start on Sunday evening in most of New Jersey and on Monday morning in Rhode Island and Massachusetts.",
+    "src": "NWS Mount Holly, New York and Boston",
+    "end": "2026-12-29T12:00:00Z"
    },
    {
-    "t": "Rhode Island: major flooding is forecast on the Pawtuxet River at Cranston, with the highest water early on Friday afternoon, and moderate flooding on the Pawcatuck River at Westerly, highest on Saturday morning. Both Flood Warnings run until further notice.",
+    "t": "The next storm, wind and snow: gusts up to 60 mph (97 km/h) are possible on Monday from Boston to Cape Cod and the islands, and from the afternoon on the coast of New Hampshire and southern Maine. High Wind Watch. In northern New York and much of Vermont 6 to 16 inches (15 to 41 cm) of heavy, wet snow are possible from late Sunday night to Tuesday afternoon. Winter Storm Watch.",
+    "src": "NWS Boston, Gray and Burlington",
+    "end": "2026-12-29T18:00:00Z"
+   },
+   {
+    "t": "New Jersey: the Passaic River is in major flood at Pine Brook, and major flooding is forecast at Little Falls, with the highest water early on Saturday afternoon. Both Flood Warnings run until further notice, and at Pine Brook the water is expected to rise again by Monday evening. The Pompton at Pompton Plains is going down, and the Flood Warnings for the Ramapo at Pompton Lakes and the Raritan at Manville have ended.",
+    "src": "NWS Mount Holly",
+    "end": "2026-12-29T05:00:00Z"
+   },
+   {
+    "t": "Rhode Island: the Pawtuxet River at Cranston and the Wood River at Hope Valley are in major flood. The Pawtuxet is expected to go down slowly until Monday. Moderate flooding is forecast on the Pawcatuck at Westerly, highest on Saturday morning. All three Flood Warnings run until further notice.",
     "src": "NWS Boston",
-    "end": "2026-12-26T17:00:00Z"
+    "end": "2026-12-28T17:00:00Z"
    },
    {
-    "t": "Southern Connecticut: the Flash Flood Warnings of the night called the flooding life-threatening. The Yantic River near Norwich is in major flood, close to its record, with the highest water expected on Christmas morning. People in some areas along the Yantic were ordered to leave, and its Flood Warning runs until Saturday afternoon. The Still River at Brookfield was in major flood early on Christmas morning too.",
+    "t": "The Connecticut River: minor flooding is forecast from Northampton in Massachusetts down to Middle Haddam in Connecticut. The water is expected to be highest on Saturday morning at Northampton, early on Saturday afternoon at Thompsonville, early on Sunday morning at Hartford and on Sunday afternoon at Middle Haddam.",
+    "src": "NWS Boston",
+    "end": "2026-12-28T05:00:00Z"
+   },
+   {
+    "t": "The Kennebec River in Maine: moderate flooding at Augusta and Hallowell, with the highest water in the first hours of Saturday. At Augusta the river is expected to drop below its flood mark on Saturday afternoon. Both Flood Warnings run until Sunday afternoon.",
+    "src": "NWS Gray",
+    "end": "2026-12-27T20:20:00Z"
+   },
+   {
+    "t": "Most other rivers in New Hampshire and Maine are going down. The Flood Warnings that are left for the Pemigewasset at Plymouth, the Androscoggin and the Piscataquis speak of minor flooding and end on Saturday. The one for the Saco at Conway has ended.",
+    "src": "NWS Gray and NWS Caribou",
+    "end": "2026-12-27T05:00:00Z"
+   },
+   {
+    "t": "Southern Connecticut: the Yantic River near Norwich was in major flood on Christmas morning, close to its record, and people in some areas along it were ordered to leave. That Flood Warning has ended. The Quinebaug near Jewett City has one until early on Sunday.",
     "src": "NWS New York",
-    "end": "2026-12-26T20:48:00Z"
+    "end": "2026-12-27T05:15:00Z"
    },
    {
-    "t": "Northern New Jersey: major flooding is forecast on the Passaic River, with the highest water at Little Falls and Pine Brook in the course of Saturday. The Flood Warnings for both run until further notice. The Saddle River at Lodi was in major flood on Thursday evening and has been falling since. Moderate flooding is forecast on the Ramapo at Pompton Lakes, the Pompton at Pompton Plains and the Raritan at Manville and Bound Brook, with the highest water between midnight and the morning of Christmas Day.",
-    "src": "NWS Mount Holly and NWS New York",
-    "end": "2026-12-27T05:00:00Z"
-   },
-   {
-    "t": "The Connecticut River: minor flooding is forecast from Montague and Northampton in Massachusetts down to Hartford and Middle Haddam in Connecticut. The water is expected to be highest early on Saturday morning at Montague, on Saturday evening at Hartford and on Sunday afternoon at Middle Haddam.",
-    "src": "NWS Boston",
-    "end": "2026-12-27T05:00:00Z"
-   },
-   {
-    "t": "The Kennebec River in Maine: moderate flooding is forecast at North Sidney, Augusta and Hallowell, and minor flooding further up at Skowhegan, with the highest water on Friday evening. At Augusta the river could rise a little higher than in the flood of May 2023. The Flood Warning there runs until Sunday afternoon.",
-    "src": "NWS Gray and NOAA river forecasts",
-    "end": "2026-12-27T17:00:00Z"
-   },
-   {
-    "t": "Inland, in New Hampshire and western Maine: 2 to 5 inches (5 to 13 cm) of rain had fallen by Thursday evening, and melting snow added to it. Flash Flood Warnings followed, some of them calling the flooding life-threatening, and officials ordered evacuations in part of northern New Hampshire. Late that evening another one followed for southern Maine, with Portland, Lewiston and Augusta. Early on Christmas morning a Flood Warning took its place, until 12:45 pm: the small streams were starting to go down, but their water was still pushing the main rivers higher. Flood Watch until 7 pm on Christmas Day.",
-    "src": "NWS Gray",
-    "end": "2026-12-26T00:00:00Z"
-   },
-   {
-    "t": "Bar Harbor and the rest of the coast of Hancock and Washington counties: big waves could wash over exposed coastal roads, with up to 2 ft (60 cm) of water along the shoreline. Coastal Flood Warning from 9 am to 1 pm on Christmas Day.",
-    "src": "NWS Caribou",
-    "end": "2026-12-25T18:00:00Z"
-   },
-   {
-    "t": "The Maine coast from Scarborough and Portland to Belfast: up to 1 ft (30 cm) of water in some low-lying places near the waterfront around the high tide on Christmas Day. Coastal Flood Advisory from 9 am to 1 pm.",
-    "src": "NWS Gray",
-    "end": "2026-12-25T18:00:00Z"
-   },
-   {
-    "t": "Heavy rain: 2 to 5 inches (5 to 13 cm) had fallen in parts of southern Connecticut, New York City and Long Island by Thursday evening. Flash Flood Warnings were out in southern Connecticut from Thursday morning, and by the evening they reached from Long Island to Rhode Island and southeastern Massachusetts. Boston and Worcester have a Flood Warning until 9 am on Christmas Day.",
-    "src": "NWS New York and NWS Boston",
-    "end": "2026-12-25T14:00:00Z"
-   },
-   {
-    "t": "Maine coast: gusts up to 60 mph (97 km/h), and a few up to 65 mph (105 km/h) on the islands and exposed shores of Hancock and Washington counties. The wind is expected to peak on Thursday evening and overnight. High Wind Warning until 7 am on Friday, Christmas Day.",
-    "src": "NWS Gray and NWS Caribou",
-    "end": "2026-12-25T12:00:00Z"
+    "t": "How it began: by the evening of Christmas Eve 2 to 5 inches (5 to 13 cm) of rain had fallen in parts of southern Connecticut, New York City and Long Island, and also inland in New Hampshire and western Maine, where melting snow added to it. Flash Flood Warnings followed, some of them calling the flooding life-threatening, and officials ordered evacuations in part of northern New Hampshire.",
+    "src": "NWS New York and NWS Gray"
    }
   ],
   "alerts": {
@@ -79,14 +490,14 @@
     "ME",
     "VT"
    ],
-   "match": "Flood Warning|Coastal Flood Advisory|High Wind Warning|High Surf|Storm Surge",
+   "match": "Flood Warning|Coastal Flood Advisory|High Wind Warning|High Surf|Storm Surge|Flood Watch|High Wind Watch|Winter Storm",
    "from": "Gray|Caribou|Boston|Upton|Mount Holly|Burlington"
   },
   "sections": [
    {
     "h": "The rivers, from Connecticut to Maine",
     "nav": "Rivers",
-    "p": "The Connecticut River was forecast to be highest at Hartford on Saturday evening, and the Kennebec at Augusta on Friday evening. The dam is on the Mill River at Smith College in Northampton, and that river stood just above its flood mark on Thursday evening. The old covered bridge crosses the Mad River at Waitsfield in Vermont, where a Flood Warning runs until Friday morning. The three cameras of the US Geological Survey, at Thompsonville, at Old Lyme near the mouth of the Connecticut River and at Augusta on the Kennebec, send a new picture every 15 minutes to an hour, only by day.",
+    "p": "The Connecticut River is forecast to be highest at Hartford early on Sunday morning, and the Kennebec at Augusta was expected to be highest in the first hours of Saturday. The dam is on the Mill River at Smith College in Northampton. The old covered bridge crosses the Mad River at Waitsfield in Vermont. The three cameras of the US Geological Survey, at Thompsonville, at Old Lyme near the mouth of the Connecticut River and at Augusta on the Kennebec, send a new picture every 15 minutes to an hour, only by day.",
     "ids": [
      "hartford-connecticut-the-river-and-the-skyline",
      "connecticut-river-at-thompsonville",
@@ -99,7 +510,7 @@
    {
     "h": "New Jersey: rivers in flood",
     "nav": "New Jersey",
-    "p": "Little Falls is on the Passaic River, where major flooding was forecast. Pompton Lakes, Pompton Plains and Manville are on rivers with moderate flooding, and Hohokus Brook runs into the Saddle River, which was in major flood at Lodi on Thursday evening. That afternoon the dams at Pompton Lakes and Pompton Plains could no longer be seen under the water. All five are cameras of the US Geological Survey, and they send a new picture about every hour, at night too.",
+    "p": "Little Falls is on the Passaic River, where major flooding is forecast. Pompton Lakes, Pompton Plains and Manville are on rivers that had Flood Warnings on Christmas Day and are going down again, and Hohokus Brook runs into the Saddle River, which was in major flood at Lodi on Christmas Eve. That afternoon the dams at Pompton Lakes and Pompton Plains could no longer be seen under the water. All five are cameras of the US Geological Survey, and they send a new picture about every hour, at night too.",
     "ids": [
      "passaic-river-and-old-mill-little-falls",
      "ramapo-river-dam-at-pompton-lakes",
@@ -126,19 +537,20 @@
    },
    {
     "h": "The coast of Maine",
-    "p": "The storm was forecast to last longest here, with the strongest wind on Thursday evening and overnight into Christmas morning. Some cameras on this coast went dark during the storm, so a few are missing here until their owners have them running again.",
+    "p": "The Christmas storm was forecast to last longest here. The two cameras at Pemaquid Point went dark in it and came back on Christmas Day, with the lighthouse and the rocks below it. For Monday a High Wind Watch covers the southern end of this coast, around York and Kennebunk.",
     "ids": [
      "york-beach-maine-anchorage-inn-north-vie",
      "seaside-inn-kennebunk-beach-maine-us",
      "higgins-beach-scarborough-maine",
      "pemaquid-point-maine-the-lighthouse-park-and-surf",
+     "pemaquid-point-maine-the-lighthouse-above-the-waves",
      "rockport-maine-the-harbor",
      "bar-harbor-maine-shore-path-east-view"
     ]
    },
    {
     "h": "Inland: New Hampshire and western Maine",
-    "p": "Flash Flood Warnings were out here on the evening of Christmas Eve, and Flood Warnings for several rivers run through Christmas Day, some into Saturday. These cameras show the lakes, a town and the ski areas in that region, not the rivers themselves.",
+    "p": "Flash Flood Warnings were out here on the evening of Christmas Eve, and Flood Warnings for several rivers ran through Christmas Day. These cameras show the lakes, a town and the ski areas in that region, not the rivers themselves.",
     "ids": [
      "weirs-beach-new-hampshire-lake-winnipesaukee",
      "squam-lake-new-hampshire",
@@ -149,7 +561,7 @@
    },
    {
     "h": "Rhode Island, Martha’s Vineyard and Cape Cod",
-    "p": "On Christmas Eve all of these places were inside a High Wind Warning, for strong south winds. The ferry harbors at Woods Hole and Vineyard Haven are worth a look too.",
+    "p": "On Christmas Eve all of these places were inside a High Wind Warning, for strong south winds. For Monday a High Wind Watch is out for Cape Cod and Martha’s Vineyard, this time for wind from the east. The ferry harbors at Woods Hole and Vineyard Haven are worth a look too.",
     "ids": [
      "hill-lighthouse",
      "gomv-com-aquinnah-gay-head-beach-martha-",
@@ -163,7 +575,7 @@
    },
    {
     "h": "North of Boston",
-    "p": "Beaches from Nahant up to the New Hampshire line, where flooding was forecast on some coastal roads around the high tide on Christmas Eve.",
+    "p": "Beaches from Nahant up to the New Hampshire line, where flooding was forecast on some coastal roads around the high tide on Christmas Eve. This coast is in the High Wind Watch for Monday too.",
     "ids": [
      "nahant-massachusetts-waves-on-the-long-beach",
      "plum-island-beach-newburyport",
@@ -445,12 +857,12 @@
     -74.112
    ]
   },
-  "factsNote": "These figures are from the US National Weather Service warnings as they stood at 4:40 am Eastern time on Friday 25 December 2026, and from earlier ones that had ended by then. Forecasts change, so the live box below is the one to trust.",
+  "factsNote": "These figures are from the US National Weather Service warnings as they stood at 3:15 am Eastern time on Saturday 26 December 2026, and from earlier ones that had ended by then. Forecasts change, so the live box below is the one to trust.",
   "pic": "/pics/northeast-floods-december-2026.jpg",
   "start": [
    [
     "hartford-connecticut-the-river-and-the-skyline",
-    "The Connecticut River at Hartford was forecast to be highest on Saturday evening."
+    "The Connecticut River at Hartford was forecast to be highest early on Sunday morning."
    ],
    [
     "vermont-covered-bridge-in-from-the-mad-r",
@@ -460,769 +872,20 @@
     "passaic-river-and-old-mill-little-falls",
     "Major flooding was forecast on the Passaic here, highest on Saturday. A new picture about every hour."
    ],
-   [
-    "bar-harbor-maine-shore-path-east-view",
-    "The coast of Maine, where a Coastal Flood Warning covers the high tide on Christmas Day."
-   ]
+   "pemaquid-point-maine-the-lighthouse-above-the-waves"
   ]
- },
- {
-  "slug": "great-lakes-christmas-snow-december-2026",
-  "status": "live",
-  "published": "2026-12-24",
-  "updated": "2026-12-25",
-  "until": "2026-12-26",
-  "short": "Christmas snow on the Great Lakes",
-  "title": "Christmas snow on the Great Lakes, live: Buffalo, Michigan and Duluth, cam by cam",
-  "metaTitle": "Christmas snow live cams: Buffalo, Michigan, Duluth | Watch This Cam",
-  "desc": "Watch the Christmas snow on the Great Lakes live: cams in Buffalo, at the Peace Bridge, in Watertown, Petoskey, Grand Rapids and Duluth, with the official warnings updated live.",
-  "lede": "Buffalo has a Lake Effect Snow Warning from 7 pm on Christmas Eve to 7 am on Saturday 26 December. Canada’s snow squall warning for Fort Erie, across the river, runs until the evening of Christmas Day, and the snow warnings in northern Michigan run until that morning. These are live cameras in and around those areas, with the US warnings in force right now and the temperature, snow and wind at each camera.",
-  "facts": [
-   {
-    "t": "Buffalo and the counties of Erie, Genesee and Wyoming: 8 to 14 inches (20 to 36 cm) of lake effect snow where it snows longest, and 15 to 20 inches (38 to 51 cm) in a few spots. Gusts up to 50 mph (80 km/h). The most is expected from central Buffalo to Pembroke. Lake Effect Snow Warning from 7 pm on Christmas Eve to 7 am on Saturday 26 December.",
-    "src": "NWS Buffalo",
-    "end": "2026-12-26T12:00:00Z"
-   },
-   {
-    "t": "The New York side of Niagara Falls, and the rest of Niagara and Orleans counties: 5 to 10 inches (13 to 25 cm) of lake effect snow where it snows longest, most of it in the far south of both counties, with gusts up to 50 mph (80 km/h). Winter Weather Advisory from 7 pm on Christmas Eve to 7 am on Saturday 26 December.",
-    "src": "NWS Buffalo",
-    "end": "2026-12-26T12:00:00Z"
-   },
-   {
-    "t": "Fort Erie, Port Colborne, Welland and Niagara Falls in Ontario: snow squalls, most likely near Fort Erie, with 20 to 40 cm (8 to 16 inches) of snow, more in places, and gusts up to 80 km/h (50 mph). At its heaviest the snow could come down at more than 5 cm (2 inches) an hour. Snow squall warning from the night of Christmas Eve to the evening of Christmas Day.",
-    "src": "Environment Canada",
-    "end": "2026-12-26T04:10:00Z"
-   },
-   {
-    "t": "Oswego, Watertown and the Tug Hill, at the eastern end of Lake Ontario: 6 to 12 inches (15 to 30 cm) on the Tug Hill and 3 to 6 inches (8 to 15 cm) from Watertown to Fort Drum. Lake Effect Snow Warning from 10 pm on Christmas Eve to 7 am on Saturday 26 December.",
-    "src": "NWS Buffalo",
-    "end": "2026-12-26T12:00:00Z"
-   },
-   {
-    "t": "Northern Michigan around Petoskey, Cheboygan and Mackinac Island: 1 to 3 more inches (3 to 8 cm) of lake effect snow, with gusts up to 35 mph (56 km/h). Winter Storm Warning until 10 am on Christmas Day. Farther south, around Traverse City, Cadillac and Manistee, the last inch (3 cm) was due by 4 am.",
-    "src": "NWS Gaylord",
-    "end": "2026-12-25T15:00:00Z"
-   },
-   {
-    "t": "Charlevoix, Boyne Mountain and Beaver Island: up to 2 more inches (5 cm) of snow, with gusts up to 35 mph (56 km/h). Winter Weather Advisory until 10 am on Christmas Day.",
-    "src": "NWS Gaylord",
-    "end": "2026-12-25T15:00:00Z"
-   },
-   {
-    "t": "West Michigan, from Mason County down to Van Buren County and inland to Grand Rapids: the Winter Storm Warning was called off at 3:42 am on Christmas Day, about six hours early.",
-    "src": "NWS Grand Rapids",
-    "end": "2026-12-25T15:00:00Z"
-   },
-   {
-    "t": "Houghton, on the Keweenaw Peninsula: 1 to 3 more inches (3 to 8 cm) in the north of Houghton County, with gusts up to 45 mph (72 km/h) and blowing snow. Winter Storm Warning until 7 am on Christmas Day. In the south of the county up to 2 more inches (5 cm), with a Winter Weather Advisory.",
-    "src": "NWS Marquette",
-    "end": "2026-12-25T12:00:00Z"
-   },
-   {
-    "t": "Duluth and Superior: up to 2 more inches (5 cm) of snow and gusts up to 40 mph (64 km/h). Winter Weather Advisory until 6 pm Central time on Christmas Eve.",
-    "src": "NWS Duluth",
-    "end": "2026-12-25T00:00:00Z"
-   },
-   {
-    "t": "The North Shore, from Two Harbors to Grand Marais: up to 1 more inch (3 cm) and gusts up to 45 mph (72 km/h), with whiteouts possible along Highway 61. Winter Storm Warning until 6 pm Central time on Christmas Eve.",
-    "src": "NWS Duluth",
-    "end": "2026-12-25T00:00:00Z"
-   }
-  ],
-  "alerts": {
-   "areas": [
-    "NY",
-    "MI",
-    "MN",
-    "WI"
-   ],
-   "match": "Winter Storm|Blizzard|Lake Effect Snow|Winter Weather Advisory",
-   "from": "Buffalo|Gaylord|Grand Rapids|Marquette|Duluth"
-  },
-  "sections": [
-   {
-    "h": "Buffalo, Fort Erie and the Niagara River",
-    "p": "Lake effect snow comes in off Lake Erie in narrow bands, so one street can be white and the next one clear. The Peace Bridge cams show both ends of the bridge between Buffalo and Fort Erie in Canada. Port Colborne is further along the Canadian shore.",
-    "ids": [
-     "buffalo-toronto-public-media-roof",
-     "peace-bridge-canada-bound",
-     "peace-bridge-the-american-border-lanes-in-buffalo",
-     "peace-bridge-the-canadian-border-booths",
-     "peace-bridge-the-motorway-from-ontario",
-     "peace-bridge-lorries-at-the-canadian-customs",
-     "buffalo-naval-park",
-     "niagara-falls-3",
-     "port-colborne-ontario-canada-welland-can"
-    ],
-    "nav": "Buffalo and Niagara"
-   },
-   {
-    "h": "Oswego and Watertown",
-    "p": "The same kind of snow, this time off Lake Ontario. Oswego is on the shore, and Watertown is a few miles inland.",
-    "ids": [
-     "campus-lake-ontario-weather",
-     "watertown-new-york-public-square-from-above",
-     "public-square-watertown-ny-jake-johnson-",
-     "watertown-new-york-dry-hill-ski-slopes",
-     "watertown-international-airport"
-    ],
-    "nav": "Oswego and Watertown"
-   },
-   {
-    "h": "Northern Michigan: Mackinac, Petoskey, Charlevoix and Leelanau",
-    "p": "From the bridge at the top of Lake Michigan down to the fishing sheds at Leland. The snow stake at Boyne Mountain shows how much has come down.",
-    "ids": [
-     "freighter-ships-under-the-mackinac-bridg",
-     "mackinac-bridge-the-whole-bridge-from-mackinaw-city",
-     "little-traverse-bay",
-     "harbor-springs-michigan-main-street-from-the-steeple",
-     "harbor-springs-michigan-the-white-church",
-     "the-highlands-michigan-ski-runs-from-the-day-lodge",
-     "boyne-mountain-michigan-the-snow-stake",
-     "boyne-mountain-michigan-the-resort-from-the-hilltop",
-     "ferrycam",
-     "charlevoix-michigan-round-lake",
-     "beaver-island-michigan",
-     "soo-locks-sault-ste-marie-michigan-usa",
-     "the-cove-leland-fishtown",
-     "lake-leelanau-michigan"
-    ],
-    "nav": "Northern Michigan"
-   },
-   {
-    "h": "West Michigan",
-    "p": "Beaches on Lake Michigan and the towns behind them, from South Haven and Holland to Grand Rapids and White Cloud, plus the ski runs at Caberfae Peaks near Cadillac.",
-    "ids": [
-     "downtown-grand-rapids-michigan",
-     "south-beach-south-haven",
-     "north-beach-park-michigan-sunsets-on-lake-michigan",
-     "kollen-park-holland-michigan",
-     "white-cloud-michigan-the-town-from-the-water-tower",
-     "observatory-towercam",
-     "caberfae-peaks-east-peak-triple",
-     "caberfae-peaks-ski-runs-and-lifts-on-the-north-peak"
-    ],
-    "nav": "West Michigan"
-   },
-   {
-    "h": "Lake Superior: Duluth, the North Shore and Houghton",
-    "p": "Duluth stands at the western tip of the lake. Two Harbors, Silver Bay and Grand Marais are up the shore in Minnesota, and Houghton is across the water in Michigan.",
-    "ids": [
-     "duluth-the-lighthouse-cam",
-     "duluth-canal",
-     "duluth-the-aerial-lift-bridge-up-close",
-     "duluth-harbour-panorama-from-the-hillside",
-     "duluth-lake-superior-beach-at-the-solglimt-b-b",
-     "two-harbors-the-boat-launch-on-lake-superior",
-     "silver-bay-minnesota-marina-on-lake-superior",
-     "split-rock-lighthouse",
-     "grand-marais-minnesota-harbor",
-     "giants-ridge-minnesota-chairlift-on-sarajevo-hill",
-     "portage-lake-lift-bridge-keweenaw-waterw",
-     "mont-ripley-ski-area"
-    ],
-    "nav": "Duluth and Lake Superior"
-   }
-  ],
-  "links": [
-   [
-    "National Weather Service Buffalo",
-    "https://www.weather.gov/buf/"
-   ],
-   [
-    "Environment Canada: Fort Erie forecast and warnings",
-    "https://weather.gc.ca/en/location/index.html?coords=42.902,-78.933"
-   ],
-   [
-    "National Weather Service Gaylord (northern Michigan)",
-    "https://www.weather.gov/apx/"
-   ],
-   [
-    "National Weather Service Grand Rapids (west Michigan)",
-    "https://www.weather.gov/grr/"
-   ],
-   [
-    "National Weather Service Marquette (Houghton)",
-    "https://www.weather.gov/mqt/"
-   ],
-   [
-    "National Weather Service Duluth",
-    "https://www.weather.gov/dlh/"
-   ],
-   [
-    "New York roads: 511NY",
-    "https://511ny.org/"
-   ],
-   [
-    "Ontario roads: 511 Ontario",
-    "https://511on.ca/"
-   ],
-   [
-    "Michigan roads: Mi Drive",
-    "https://mdotjboss.state.mi.us/MiDrive/map"
-   ],
-   [
-    "Minnesota roads: 511MN",
-    "https://511mn.org/"
-   ]
-  ],
-  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service, or Environment Canada on the Canadian side, and check the roads before you drive: forecasters warn that travel will be very difficult inside the bands of snow, with very poor visibility. Cameras can drop offline in a storm.",
-  "coords": {
-   "buffalo-toronto-public-media-roof": [
-    42.886,
-    -78.878
-   ],
-   "peace-bridge-canada-bound": [
-    42.907,
-    -78.909
-   ],
-   "peace-bridge-the-american-border-lanes-in-buffalo": [
-    42.907,
-    -78.903
-   ],
-   "peace-bridge-the-canadian-border-booths": [
-    42.907,
-    -78.909
-   ],
-   "peace-bridge-the-motorway-from-ontario": [
-    42.907,
-    -78.909
-   ],
-   "peace-bridge-lorries-at-the-canadian-customs": [
-    42.907,
-    -78.909
-   ],
-   "buffalo-naval-park": [
-    42.877,
-    -78.879
-   ],
-   "niagara-falls-3": [
-    43.107,
-    -79.094
-   ],
-   "freighter-ships-under-the-mackinac-bridg": [
-    45.787,
-    -84.728
-   ],
-   "mackinac-bridge-the-whole-bridge-from-mackinaw-city": [
-    45.784,
-    -84.728
-   ],
-   "little-traverse-bay": [
-    45.369,
-    -85.016
-   ],
-   "harbor-springs-michigan-main-street-from-the-steeple": [
-    45.429,
-    -84.991
-   ],
-   "harbor-springs-michigan-the-white-church": [
-    45.429,
-    -84.991
-   ],
-   "the-highlands-michigan-ski-runs-from-the-day-lodge": [
-    45.479,
-    -84.925
-   ],
-   "boyne-mountain-michigan-the-snow-stake": [
-    45.159,
-    -84.939
-   ],
-   "boyne-mountain-michigan-the-resort-from-the-hilltop": [
-    45.159,
-    -84.939
-   ],
-   "ferrycam": [
-    45.334,
-    -85.266
-   ],
-   "charlevoix-michigan-round-lake": [
-    45.317,
-    -85.254
-   ],
-   "beaver-island-michigan": [
-    45.747,
-    -85.521
-   ],
-   "soo-locks-sault-ste-marie-michigan-usa": [
-    46.501,
-    -84.371
-   ],
-   "downtown-grand-rapids-michigan": [
-    42.963,
-    -85.668
-   ],
-   "south-beach-south-haven": [
-    42.399,
-    -86.284
-   ],
-   "north-beach-park-michigan-sunsets-on-lake-michigan": [
-    43.081,
-    -86.218
-   ],
-   "kollen-park-holland-michigan": [
-    42.786,
-    -86.125
-   ],
-   "white-cloud-michigan-the-town-from-the-water-tower": [
-    43.55,
-    -85.772
-   ],
-   "observatory-towercam": [
-    43.512,
-    -85.794
-   ],
-   "caberfae-peaks-east-peak-triple": [
-    44.242,
-    -85.717
-   ],
-   "caberfae-peaks-ski-runs-and-lifts-on-the-north-peak": [
-    44.242,
-    -85.717
-   ],
-   "duluth-the-lighthouse-cam": [
-    46.813,
-    -92.088
-   ],
-   "duluth-canal": [
-    46.799,
-    -92.094
-   ],
-   "duluth-the-aerial-lift-bridge-up-close": [
-    46.769,
-    -92.12
-   ],
-   "duluth-harbour-panorama-from-the-hillside": [
-    46.805,
-    -92.094
-   ],
-   "duluth-lake-superior-beach-at-the-solglimt-b-b": [
-    46.801,
-    -92.112
-   ],
-   "two-harbors-the-boat-launch-on-lake-superior": [
-    47.026,
-    -91.673
-   ],
-   "silver-bay-minnesota-marina-on-lake-superior": [
-    47.294,
-    -91.257
-   ],
-   "split-rock-lighthouse": [
-    47.2,
-    -91.367
-   ],
-   "grand-marais-minnesota-harbor": [
-    47.751,
-    -90.335
-   ],
-   "giants-ridge-minnesota-chairlift-on-sarajevo-hill": [
-    47.571,
-    -92.314
-   ],
-   "port-colborne-ontario-canada-welland-can": [
-    42.886,
-    -79.251
-   ],
-   "campus-lake-ontario-weather": [
-    43.453,
-    -76.545
-   ],
-   "watertown-new-york-public-square-from-above": [
-    43.975,
-    -75.91
-   ],
-   "public-square-watertown-ny-jake-johnson-": [
-    43.975,
-    -75.91
-   ],
-   "watertown-new-york-dry-hill-ski-slopes": [
-    43.975,
-    -75.911
-   ],
-   "watertown-international-airport": [
-    43.99,
-    -76.022
-   ],
-   "the-cove-leland-fishtown": [
-    45.024,
-    -85.762
-   ],
-   "lake-leelanau-michigan": [
-    44.981,
-    -85.715
-   ],
-   "portage-lake-lift-bridge-keweenaw-waterw": [
-    47.124,
-    -88.574
-   ],
-   "mont-ripley-ski-area": [
-    47.13,
-    -88.56
-   ]
-  },
-  "factsNote": "Figures as issued by the US National Weather Service and Environment Canada by 4:40 am on Friday 25 December 2026, Eastern time. Forecasts change, so for the American side the live box below is the one to trust.",
-  "front": "2026-12-26T12",
-  "start": [
-   [
-    "niagara-falls-3",
-    "The falls from the Canadian side, where snow squalls were forecast until the evening of Christmas Day."
-   ],
-   [
-    "peace-bridge-canada-bound",
-    "The long bridge between Buffalo and Fort Erie, with snow warnings on both sides of the river."
-   ],
-   [
-    "harbor-springs-michigan-main-street-from-the-steeple",
-    "A camera in a church steeple turns slowly over this small town in northern Michigan. A big Christmas tree stands in the middle of Main Street."
-   ]
-  ]
- },
- {
-  "slug": "california-big-surf-high-tides-december-2026",
-  "status": "live",
-  "published": "2026-12-20",
-  "updated": "2026-12-25",
-  "until": "2026-12-27",
-  "short": "California king tides at Christmas",
-  "title": "California king tides at Christmas, live: the coast cam by cam",
-  "metaTitle": "California king tides live cams, Christmas 2026 | Watch This Cam",
-  "desc": "Watch the king tides reach the California coast live at Christmas: webcams in San Francisco, Pacifica, Santa Cruz, Morro Bay, Venice Beach, Huntington Beach and San Diego, with the official flood warnings updated live.",
-  "lede": "King tides are back on the California coast for Christmas, with bigger waves to follow from Saturday afternoon. Coastal Flood Warnings run until 3 pm on Saturday around San Francisco Bay and along Big Sur, and until 3 pm on Christmas Day around Humboldt Bay and in Orange and San Diego counties. The water is highest from mid-morning in the south to around midday in the north. These are the live cameras along that coast, with the warnings in force right now and the weather at each camera.",
-  "start": [
-   "trinidad-california-the-harbor-below-trinidad-head",
-   "pacifica-california-the-surf-at-sharp-park-beach",
-   "huntington-beach-california-the-sand-and-the-pier"
-  ],
-  "facts": [
-   {
-    "t": "When to look: the morning high tide is the highest of the day. On Friday it comes at about 9:15 am in San Diego and Los Angeles, 10:20 am at Monterey and 11:30 am in San Francisco. That is 5:15 pm to 7:30 pm in Ireland and the UK. On Saturday it comes about 50 minutes later.",
-    "src": "NOAA tide predictions",
-    "end": "2026-12-26T21:00:00Z"
-   },
-   {
-    "t": "San Francisco and the Bay shoreline: up to 2.2 ft (0.7 m) of water above ground level is possible in low-lying areas near the water, with numerous road closures. Coastal Flood Warning until 3 pm on Saturday 26 December.",
-    "src": "NWS San Francisco Bay Area",
-    "end": "2026-12-26T23:00:00Z"
-   },
-   {
-    "t": "The San Francisco tide gauge is forecast to reach 8.0 ft at 11:30 am on Friday, Christmas Day, and 8.0 ft again at 12:24 pm on Saturday. That is 2.2 ft above normal.",
-    "src": "NWS San Francisco Bay Area",
-    "end": "2026-12-26T23:00:00Z"
-   },
-   {
-    "t": "Southern Monterey Bay and Big Sur: up to 2.2 ft (0.7 m) of water above ground level is possible in low-lying areas. Coastal Flood Warning until 3 pm on Saturday. The Sonoma and Marin coast, with Bodega Bay and Point Reyes, the San Francisco Peninsula coast and northern Monterey Bay have a Coastal Flood Advisory for the same hours.",
-    "src": "NWS San Francisco Bay Area",
-    "end": "2026-12-26T23:00:00Z"
-   },
-   {
-    "t": "Open coast from Sonoma County, with Bodega Bay, to Big Sur: breaking waves of 13 to 20 ft (4 to 6 m) and sneaker waves until 4 pm on Saturday, then 20 to 25 ft (6 to 8 m). High Surf Advisory from 4 pm Saturday to 4 pm Sunday.",
-    "src": "NWS San Francisco Bay Area",
-    "end": "2026-12-28T00:00:00Z"
-   },
-   {
-    "t": "Humboldt Bay, around Eureka: up to 1 ft (30 cm) of water above ground level is possible in low-lying areas around the high tide at 11:45 am on Christmas Day. Coastal Flood Warning from 9 am to 3 pm on Friday, then a Coastal Flood Watch until 3 pm on Saturday. The Mendocino coast has a Coastal Flood Advisory from 10 am to 1 pm on Friday.",
-    "src": "NWS Eureka",
-    "end": "2026-12-26T23:00:00Z"
-   },
-   {
-    "t": "The coast of Mendocino, Humboldt and Del Norte counties: breaking waves of 22 to 25 ft (about 7 m) from Saturday afternoon. High Surf Advisory from 1 pm on Saturday to 1 pm on Sunday.",
-    "src": "NWS Eureka",
-    "end": "2026-12-27T21:00:00Z"
-   },
-   {
-    "t": "San Luis Obispo County and the Central Coast of Santa Barbara County: breaking waves of 10 to 15 ft (3 to 5 m). High Surf Advisory from 9 am Thursday to 10 pm Saturday. There is also a Coastal Flood Advisory until noon on Saturday, for minor to moderate flooding around the high tide, at about 10 am on Friday and 11 am on Saturday.",
-    "src": "NWS Los Angeles/Oxnard",
-    "end": "2026-12-27T06:00:00Z"
-   },
-   {
-    "t": "Santa Barbara, Ventura, Malibu and the Los Angeles County beaches: minor to moderate flooding of beach parking lots, bike paths and harbor walkways around the morning high tide, with tides of up to 8.0 ft. Coastal Flood Advisory until noon on Saturday.",
-    "src": "NWS Los Angeles/Oxnard",
-    "end": "2026-12-26T20:00:00Z"
-   },
-   {
-    "t": "Ventura County: breaking waves of 7 to 10 ft (2 to 3 m) from Friday morning. High Surf Advisory from 6 am on Friday to 4 pm on Monday.",
-    "src": "NWS Los Angeles/Oxnard",
-    "end": "2026-12-29T00:00:00Z"
-   },
-   {
-    "t": "Orange County and San Diego County: moderate flooding around the high tide, at about 9 am on Friday, with tides of 7.5 to 7.75 ft. Roads may be closed. Coastal Flood Warning until 3 pm on Christmas Day, then a Coastal Flood Advisory until 2 pm on Sunday, when waves of 8 to 9 ft (about 2.5 m) are expected in San Diego County.",
-    "src": "NWS San Diego",
-    "end": "2026-12-27T22:00:00Z"
-   }
-  ],
-  "factsNote": "Figures as issued by the US National Weather Service up to 1:45 am on Friday 25 December 2026, Pacific time. Tide heights are measured from the usual zero of US tide tables, the average of the lower low tides. Forecasts change, so the live box below is the one to trust.",
-  "alerts": {
-   "areas": [
-    "CA"
-   ],
-   "match": "High Surf Warning|High Surf Advisory|Coastal Flood Warning|Coastal Flood Advisory|Coastal Flood Watch"
-  },
-  "sections": [
-   {
-    "h": "The open coast north of San Francisco",
-    "nav": "North coast",
-    "p": "Coves, cliffs and long beaches on the open ocean, from the redwood coast near Orick down to Point Reyes. The biggest waves are forecast for Saturday evening and Sunday.",
-    "ids": [
-     "redwood-coast-the-pacific-from-the-kuchel-visitor-centre",
-     "trinidad-california-the-harbor-below-trinidad-head",
-     "fort-bragg-california-noyo-headlands",
-     "bodega-bay-california-horseshoe-cove",
-     "point-reyes-national-seashore"
-    ]
-   },
-   {
-    "h": "San Francisco Bay",
-    "p": "These cameras look over the Bay, not the open ocean. The high tide is the thing to watch here, late in the morning on Friday and just after noon on Saturday.",
-    "ids": [
-     "san-francisco-aquatic-park-from-the-dolp",
-     "san-francisco-bay-from-pier-23-cafe",
-     "mersea-restaurant-bay-view-san-francisco",
-     "treasure-island-california",
-     "san-francisco-oakland-bay-bridge-camera",
-     "san-francisco-golden-gate-bridge-and-pal",
-     "ayala-cove"
-    ]
-   },
-   {
-    "h": "Pacifica",
-    "p": "Big waves and a king tide broke the end off Pacifica Pier on 25 November. The pier had been closed since the summer, after cracks were found.",
-    "ids": [
-     "pacifica-pier-closeup-pacifica-ca",
-     "pacifica-pier-surf-and-beach",
-     "pacifica-california-the-surf-at-sharp-park-beach",
-     "mori-point-pacifica-ca",
-     "pacifica-linda-mar-beach"
-    ]
-   },
-   {
-    "h": "Santa Cruz and Monterey Bay",
-    "nav": "Santa Cruz and Monterey",
-    "p": "Santa Cruz wharf is on the northern side of the bay, and Sunset State Beach is further round, near Watsonville. The Monterey camera looks out from the southern end, and the road camera shows Highway 1 a short way behind the beach.",
-    "ids": [
-     "santa-cruz-beach-and-wharf",
-     "santa-cruz-the-sea-and-west-cliff",
-     "sunset-state-beach",
-     "sunset-state-beach-along-the-shore",
-     "monterey-bay",
-     "monterey-highway-1-bends-past-the-lake-at-del-monte"
-    ]
-   },
-   {
-    "h": "Morro Bay, Pismo Beach and Santa Barbara",
-    "nav": "Morro Bay to Santa Barbara",
-    "p": "Morro Bay and Pismo Beach are in San Luis Obispo County, inside the High Surf Advisory until 10 pm on Saturday and a Coastal Flood Advisory until noon that day. The Morro Bay camera looks over the sheltered harbor, not the open beach. Campus Point, Summerland and Carpinteria are further south, on the Santa Barbara coast.",
-    "ids": [
-     "morro-bay-yacht-club",
-     "pismo-beach-the-long-curve-of-the-bay",
-     "summerland-pacific-ocean-beside-the-freeway",
-     "carpinteria-highway-101-beside-the-pacific",
-     "santa-barbara-the-surf-at-campus-point"
-    ]
-   },
-   {
-    "h": "Los Angeles and Orange County",
-    "p": "The waves are smaller here, but the tides are high. Watch the water climb the beach around the morning high tide.",
-    "ids": [
-     "malibu-beach",
-     "santa-monica-beach-pier-california",
-     "venice-beach-surf",
-     "venice-beach-the-boardwalk",
-     "los-angeles-venice-beach-venice-v-hotel-",
-     "venice-beach-north-boardwalk",
-     "manhattan-beach-and-surf-report",
-     "redondo-beach-the-pier",
-     "redondo-beach-the-harbor",
-     "seal-beach-harbor-and-marina",
-     "huntington-beach-california-the-sand-and-the-pier",
-     "seal-beach-water-channel-in-the-los-cerritos-wetlands",
-     "huntington-beach-pier",
-     "catalina-island-west-end-overlook"
-    ]
-   },
-   {
-    "h": "Oceanside and San Diego",
-    "p": "Two views of the surf at Oceanside Pier, two road cameras where Interstate 5 passes a tidal lagoon, then the water around San Diego.",
-    "ids": [
-     "oceanside-pier-wide-view-from-the-roofto",
-     "the-rooftop-bar",
-     "carlsbad-interstate-5-across-batiquitos-lagoon",
-     "solana-beach-interstate-5-at-san-elijo-lagoon",
-     "san-diego-mission-bay",
-     "san-diego-point-loma",
-     "san-diego-shelter-island",
-     "san-diego-skyline-across-the-bay-from-shelter-island",
-     "san-diego-harbor-island",
-     "san-diego-bay-the-seaport-village-side",
-     "san-diego"
-    ]
-   }
-  ],
-  "links": [
-   [
-    "National Weather Service San Francisco Bay Area",
-    "https://www.weather.gov/mtr/"
-   ],
-   [
-    "National Weather Service Eureka (far north)",
-    "https://www.weather.gov/eka/"
-   ],
-   [
-    "National Weather Service Los Angeles/Oxnard",
-    "https://www.weather.gov/lox/"
-   ],
-   [
-    "National Weather Service San Diego",
-    "https://www.weather.gov/sgx/"
-   ],
-   [
-    "NOAA tides: San Francisco gauge",
-    "https://tidesandcurrents.noaa.gov/stationhome.html?id=9414290"
-   ],
-   [
-    "California King Tides Project (California Coastal Commission)",
-    "https://www.coastal.ca.gov/kingtides/"
-   ]
-  ],
-  "safety": "This page is not a forecast. If you are on the coast, follow the National Weather Service and stay well back from the water: forecasters warn that large waves can sweep across the shore without warning and pull people into the sea from beaches, jetties and rocks. Cameras can drop offline in a storm.",
-  "coords": {
-   "san-francisco-aquatic-park-from-the-dolp": [
-    37.808,
-    -122.422
-   ],
-   "san-francisco-bay-from-pier-23-cafe": [
-    37.803,
-    -122.401
-   ],
-   "mersea-restaurant-bay-view-san-francisco": [
-    37.824,
-    -122.371
-   ],
-   "monterey-bay": [
-    36.618,
-    -121.902
-   ],
-   "morro-bay-yacht-club": [
-    35.369,
-    -120.854
-   ],
-   "malibu-beach": [
-    34.035,
-    -118.68
-   ],
-   "santa-monica-beach-pier-california": [
-    34.009,
-    -118.499
-   ],
-   "venice-beach-surf": [
-    33.985,
-    -118.473
-   ],
-   "venice-beach-north-boardwalk": [
-    33.99,
-    -118.476
-   ],
-   "manhattan-beach-and-surf-report": [
-    33.884,
-    -118.412
-   ],
-   "redondo-beach-the-harbor": [
-    33.845,
-    -118.396
-   ],
-   "seal-beach-harbor-and-marina": [
-    33.741,
-    -118.108
-   ],
-   "huntington-beach-pier": [
-    33.655,
-    -118.003
-   ],
-   "oceanside-pier-wide-view-from-the-roofto": [
-    33.194,
-    -117.384
-   ],
-   "the-rooftop-bar": [
-    33.194,
-    -117.384
-   ],
-   "san-diego-mission-bay": [
-    32.775,
-    -117.23
-   ],
-   "san-diego-point-loma": [
-    32.69,
-    -117.24
-   ],
-   "san-diego-shelter-island": [
-    32.714,
-    -117.226
-   ],
-   "san-diego-harbor-island": [
-    32.725,
-    -117.195
-   ],
-   "san-diego-bay-the-seaport-village-side": [
-    32.708,
-    -117.17
-   ],
-   "san-francisco-golden-gate-bridge-and-pal": [
-    37.803,
-    -122.448
-   ],
-   "san-francisco-oakland-bay-bridge-camera": [
-    37.798,
-    -122.378
-   ],
-   "treasure-island-california": [
-    37.8238,
-    -122.3704
-   ],
-   "pacifica-pier-closeup-pacifica-ca": [
-    37.6334,
-    -122.497
-   ],
-   "pacifica-pier-surf-and-beach": [
-    37.633,
-    -122.496
-   ],
-   "pacifica-california-the-surf-at-sharp-park-beach": [
-    37.631,
-    -122.494
-   ],
-   "venice-beach-the-boardwalk": [
-    33.986,
-    -118.473
-   ],
-   "los-angeles-venice-beach-venice-v-hotel-": [
-    33.988,
-    -118.474
-   ],
-   "redondo-beach-the-pier": [
-    33.839,
-    -118.391
-   ],
-   "catalina-island-west-end-overlook": [
-    33.479,
-    -118.605
-   ],
-   "san-diego": [
-    32.7105,
-    -117.1735
-   ]
-  }
  },
  {
   "slug": "california-christmas-snow-storm-december-2026",
   "status": "live",
   "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "until": "2026-12-27",
   "short": "Christmas snow in the Sierra Nevada",
   "title": "Christmas snow in the Sierra Nevada, live: Donner Pass, Lake Tahoe and Mammoth, cam by cam",
   "metaTitle": "Sierra snow live cams: Donner Pass, Tahoe, Mammoth | Watch This Cam",
   "desc": "Watch the Christmas snow in the mountains of California live: webcams at Donner Pass, on Interstate 80 and Highway 50, around Lake Tahoe, at Mammoth Mountain and near Mount Shasta, with the official warnings updated live.",
-  "lede": "Heavy snow is forecast for the Sierra Nevada from the afternoon of Christmas Eve until Sunday morning, with a lull from Christmas Day in the afternoon to early Saturday. Up to 3 ft (90 cm) could fall above 5,000 ft in the northern Sierra, and Interstate 80 and Highway 50 are both inside the Winter Storm Warning until 10 am on Sunday. These are the live cameras on those roads, around Lake Tahoe, at Mammoth and in the far north, with the warnings in force right now and the temperature, snow and wind at each camera.",
+  "lede": "More heavy snow is forecast for the Sierra Nevada on Saturday 26 December: another 1 to 2 ft (30 to 60 cm) above 5,000 ft in the north. These are the live cameras on Interstate 80 and Highway 50, at Lake Tahoe and at Mammoth. This is the second and stronger round of the Christmas snow. Interstate 80 and Highway 50 are both inside the Winter Storm Warning until 10 pm that day.",
   "start": [
    "truckee-california-trains-by-the-railway-museum",
    "palisades-tahoe-snowy-peaks-from-far-east-top",
@@ -1230,52 +893,37 @@
   ],
   "facts": [
    {
-    "t": "Northern Sierra, including Interstate 80 and Highway 50: 1 to 3 ft (30 to 90 cm) of snow above 5,000 ft, and up to 1 ft (30 cm) between 4,000 and 5,000 ft. Gusts up to 60 mph (97 km/h). Travel could be very difficult to impossible. Winter Storm Warning from 4 pm Thursday to 10 am Sunday.",
-    "src": "NWS Sacramento",
-    "end": "2026-12-27T18:00:00Z"
-   },
-   {
-    "t": "The first round of snow there was forecast to be heaviest on Thursday evening and overnight, at 1 to 2 inches (3 to 5 cm) an hour at times. After a lull on Friday, a second and stronger storm brings more heavy snow on Saturday.",
-    "src": "NWS Sacramento",
-    "end": "2026-12-27T08:00:00Z"
-   },
-   {
-    "t": "Lake Tahoe and Truckee, by Christmas morning: 2 to 6 inches (5 to 15 cm) of snow, 6 to 10 inches (15 to 25 cm) above 7,000 ft and up to 12 inches (30 cm) in places along the crest. Gusts could reach 55 mph (89 km/h), and 110 mph (177 km/h) on the ridge tops. Winter Weather Advisory from 4 pm Thursday to 10 am Friday.",
-    "src": "NWS Reno",
-    "end": "2026-12-25T18:00:00Z"
-   },
-   {
-    "t": "Lake Tahoe and Truckee, on Saturday: another 3 to 10 inches (8 to 25 cm), 10 to 20 inches (25 to 50 cm) above 7,000 ft and up to 2 ft (60 cm) in places along the crest. Gusts could reach 110 mph (177 km/h) on the ridge tops. Winter Storm Warning from 4 am to 10 pm on Saturday.",
-    "src": "NWS Reno",
-    "end": "2026-12-27T06:00:00Z"
-   },
-   {
-    "t": "Mammoth and the rest of Mono County, on Saturday: 3 to 8 inches (8 to 20 cm) along Highway 395 and west of it, and 10 to 18 inches (25 to 46 cm) near the crest, with gusts up to 55 mph (89 km/h), and up to 110 mph (177 km/h) on the ridge tops. Winter Weather Advisory from 4 am to 10 pm on Saturday.",
-    "src": "NWS Reno",
-    "end": "2026-12-27T06:00:00Z"
-   },
-   {
-    "t": "Interstate 5 and the mountains of Shasta County: up to 1 ft (30 cm) above 2,000 ft and up to 2 ft (60 cm) on the peaks. Winter Storm Warning from 10 am Thursday to 10 pm Saturday.",
+    "t": "Northern Sierra, including Interstate 80 and Highway 50: another 1 to 2 ft (30 to 60 cm) of snow above 5,000 ft, and up to 8 inches (20 cm) between 4,000 and 5,000 ft. Gusts up to 60 mph (97 km/h). Winter Storm Warning until 10 pm on Saturday.",
     "src": "NWS Sacramento",
     "end": "2026-12-27T06:00:00Z"
    },
    {
-    "t": "Mount Shasta City, Dunsmuir and Interstate 5 south of Weed: 2 to 8 more inches (5 to 20 cm) above 3,500 ft, with gusts up to 45 mph (72 km/h). Winter Storm Warning until 4 am on Friday.",
-    "src": "NWS Medford",
-    "end": "2026-12-25T12:00:00Z"
+    "t": "Lake Tahoe and Truckee: 3 to 10 inches (8 to 25 cm), 10 to 20 inches (25 to 50 cm) above 7,000 ft and up to 2 ft (60 cm) in places along the crest. Gusts could reach 55 mph (89 km/h), and 110 mph (177 km/h) on the ridge tops. Winter Storm Warning from 4 am to 10 pm on Saturday. High avalanche danger is expected in the backcountry on Saturday and in the night after it.",
+    "src": "NWS Reno",
+    "end": "2026-12-27T06:00:00Z"
    },
    {
-    "t": "The same area on Saturday: 4 to 12 inches (10 to 30 cm) above 3,000 ft, and 1 to 2 ft (30 to 60 cm) in the higher terrain, with gusts up to 55 mph (89 km/h). Winter Storm Warning from 1 am to 10 pm on Saturday.",
+    "t": "Mammoth and the rest of Mono County: 3 to 8 inches (8 to 20 cm) along Highway 395 and west of it, and 10 to 18 inches (25 to 46 cm) near the crest, with gusts up to 55 mph (89 km/h), and up to 110 mph (177 km/h) on the ridge tops. Winter Weather Advisory from 10 am to 10 pm on Saturday.",
+    "src": "NWS Reno",
+    "end": "2026-12-27T06:00:00Z"
+   },
+   {
+    "t": "Interstate 5 and the mountains of Shasta County: up to 8 more inches (20 cm) above 3,000 ft and up to 1½ ft (46 cm) on the peaks, with gusts up to 50 mph (80 km/h). Winter Storm Warning until 10 pm on Saturday.",
+    "src": "NWS Sacramento",
+    "end": "2026-12-27T06:00:00Z"
+   },
+   {
+    "t": "Mount Shasta City, Dunsmuir and Interstate 5 south of Weed: 6 to 16 inches (15 to 41 cm) above 3,000 ft, with gusts up to 50 mph (80 km/h). Winter Storm Warning from 1 am to 10 pm on Saturday.",
     "src": "NWS Medford",
     "end": "2026-12-27T06:00:00Z"
    },
    {
-    "t": "Lassen County west of Highway 395, with Highway 36 at Fredonyer Summit and Highway 44 at Bogard: 4 to 10 inches (10 to 25 cm) of snow above 5,000 ft by Christmas morning, then 6 to 12 inches (15 to 30 cm) above 5,500 ft on Saturday, and up to 18 inches (46 cm) in places. Winter Weather Advisory from 4 pm Thursday to 10 am Friday, and Winter Storm Warning from 4 am to 10 pm on Saturday.",
+    "t": "Lassen County west of Highway 395, with Highway 36 at Fredonyer Summit and Highway 44 at Bogard: 6 to 12 inches (15 to 30 cm) above 5,500 ft and up to 18 inches (46 cm) in places. Winter Storm Warning from 4 am to 10 pm on Saturday.",
     "src": "NWS Reno",
     "end": "2026-12-27T06:00:00Z"
    }
   ],
-  "factsNote": "Figures as issued by the US National Weather Service up to 1:45 am on Friday 25 December 2026, Pacific time. Forecasts change, so the live box below is the one to trust.",
+  "factsNote": "Figures as issued by the US National Weather Service up to 12:20 am on Saturday 26 December 2026, Pacific time. Forecasts change, so the live box below is the one to trust.",
   "alerts": {
    "areas": [
     "CA",
@@ -1472,6 +1120,199 @@
    "bear-valley-california-slopes-at-the-base-area": [
     38.492,
     -120.043
+   ]
+  },
+  "asOf": "Saturday 26 December 2026, 12:20 am Pacific time"
+ },
+ {
+  "slug": "california-big-surf-high-tides-december-2026",
+  "status": "ended",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "until": "2026-12-24",
+  "short": "California coast: big surf and high tides",
+  "title": "California big surf and high tides, live: the coast cam by cam",
+  "metaTitle": "California big surf and high tides live cams, December 2026 | Watch This Cam",
+  "desc": "Watch the California coast live as big surf meets very high tides before Christmas: webcams at San Francisco, Monterey, Morro Bay, Malibu, Huntington Beach, Oceanside and San Diego, with the official warnings updated live.",
+  "lede": "Big surf and very high tides are arriving together on the California coast in the days before Christmas. The US National Weather Service has a High Surf Warning and a Coastal Flood Warning out for Monday on the Central Coast, with lower-level surf and flood advisories around San Francisco, Los Angeles and San Diego. The tides keep climbing into Christmas week. These are the live cameras along that coast, with the warnings in force right now and the weather at each camera.",
+  "asOf": "Saturday 19 December 2026, Pacific time",
+  "facts": [
+   {
+    "t": "San Luis Obispo County and Santa Barbara County Central Coast beaches: breaking waves of 15 to 22 ft (5 to 7 m). High Surf Warning from 8 am to 10 pm Monday. Significant coastal flooding is expected around the morning high tide, with a Coastal Flood Warning from 3 am to 10 am Monday.",
+    "src": "NWS Los Angeles/Oxnard"
+   },
+   {
+    "t": "San Francisco, Point Reyes, the San Francisco Peninsula coast, Monterey Bay and Big Sur: breaking waves of 20 to 25 ft (6 to 8 m). High Surf Advisory from 9 pm Sunday to 9 pm Monday.",
+    "src": "NWS San Francisco Bay Area"
+   },
+   {
+    "t": "San Francisco and the Bay shoreline: up to 2.1 ft (0.6 m) of water above ground level is possible in low-lying areas. A Coastal Flood Watch for up to 2.8 ft (0.9 m) runs from Wednesday afternoon to Saturday afternoon.",
+    "src": "NWS San Francisco Bay Area"
+   },
+   {
+    "t": "The San Francisco tide gauge is forecast to reach 7.6 ft (MLLW) on Monday morning, rising to 8.5 ft at 11:30 am on Friday, Christmas Day. That is 2.7 ft above normal. Forecasters say this is a long-range forecast and it will change.",
+    "src": "NWS San Francisco Bay Area"
+   },
+   {
+    "t": "Ventura County beaches: breaking waves of 7 to 12 ft (2 to 4 m), with sets to 14 ft on Monday. Malibu and Los Angeles County beaches: 5 to 7 ft, with sets to 9 ft. High Surf Advisories until Tuesday, and minor to locally moderate coastal flooding is expected early on Monday.",
+    "src": "NWS Los Angeles/Oxnard"
+   },
+   {
+    "t": "San Diego County: breaking waves of 4 to 8 ft (1 to 2 m), with sets to around 10 ft, until 2 pm Tuesday. On the San Diego and Orange County coasts, tides over 8 ft (MLLW) are expected from Wednesday to Friday, peaking on Thursday, Christmas Eve. Coastal Flood Watch from early Tuesday to Thursday afternoon.",
+    "src": "NWS San Diego"
+   }
+  ],
+  "alerts": {
+   "areas": [
+    "CA"
+   ],
+   "match": "High Surf Warning|High Surf Advisory|Coastal Flood Warning|Coastal Flood Advisory|Coastal Flood Watch"
+  },
+  "sections": [
+   {
+    "h": "San Francisco Bay",
+    "p": "These cameras look over the Bay, not the open ocean. The high tide is the thing to watch here: the water is highest in the morning, and the level climbs through Christmas week.",
+    "ids": [
+     "san-francisco-aquatic-park-from-the-dolp",
+     "san-francisco-bay-from-pier-23-cafe",
+     "mersea-restaurant-bay-view-san-francisco"
+    ]
+   },
+   {
+    "h": "Monterey Bay and Morro Bay",
+    "p": "Morro Bay is in San Luis Obispo County, where the High Surf Warning is. This camera looks over the sheltered harbor, not the open beach. Monterey Bay is inside the High Surf Advisory.",
+    "ids": [
+     "monterey-bay",
+     "morro-bay-yacht-club"
+    ]
+   },
+   {
+    "h": "Los Angeles and Orange County",
+    "p": "The waves are smaller here, but the tides are high. Watch the water climb the beach around the morning high tide.",
+    "ids": [
+     "malibu-beach",
+     "santa-monica-beach-pier-california",
+     "venice-beach-surf",
+     "venice-beach-north-boardwalk",
+     "manhattan-beach-and-surf-report",
+     "redondo-beach-the-harbor",
+     "seal-beach-harbor-and-marina",
+     "huntington-beach-pier"
+    ]
+   },
+   {
+    "h": "Oceanside and San Diego",
+    "p": "Two views of the surf at Oceanside Pier, then the water around San Diego, where the highest tides are forecast for Christmas Eve.",
+    "ids": [
+     "oceanside-pier-wide-view-from-the-roofto",
+     "the-rooftop-bar",
+     "san-diego-mission-bay",
+     "san-diego-point-loma",
+     "san-diego-shelter-island",
+     "san-diego-harbor-island",
+     "san-diego-bay-the-seaport-village-side"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "National Weather Service San Francisco Bay Area",
+    "https://www.weather.gov/mtr/"
+   ],
+   [
+    "National Weather Service Los Angeles/Oxnard",
+    "https://www.weather.gov/lox/"
+   ],
+   [
+    "National Weather Service San Diego",
+    "https://www.weather.gov/sgx/"
+   ],
+   [
+    "NOAA tides: San Francisco gauge",
+    "https://tidesandcurrents.noaa.gov/stationhome.html?id=9414290"
+   ]
+  ],
+  "safety": "This page is not a forecast. If you are on the coast, follow the National Weather Service and stay well back from the water: forecasters warn that large waves can sweep across the shore without warning and pull people into the sea from beaches, jetties and rocks. Cameras can drop offline in a storm.",
+  "coords": {
+   "san-francisco-aquatic-park-from-the-dolp": [
+    37.808,
+    -122.422
+   ],
+   "san-francisco-bay-from-pier-23-cafe": [
+    37.803,
+    -122.401
+   ],
+   "mersea-restaurant-bay-view-san-francisco": [
+    37.824,
+    -122.371
+   ],
+   "monterey-bay": [
+    36.618,
+    -121.902
+   ],
+   "morro-bay-yacht-club": [
+    35.369,
+    -120.854
+   ],
+   "malibu-beach": [
+    34.035,
+    -118.68
+   ],
+   "santa-monica-beach-pier-california": [
+    34.009,
+    -118.499
+   ],
+   "venice-beach-surf": [
+    33.985,
+    -118.473
+   ],
+   "venice-beach-north-boardwalk": [
+    33.99,
+    -118.476
+   ],
+   "manhattan-beach-and-surf-report": [
+    33.884,
+    -118.412
+   ],
+   "redondo-beach-the-harbor": [
+    33.845,
+    -118.396
+   ],
+   "seal-beach-harbor-and-marina": [
+    33.741,
+    -118.108
+   ],
+   "huntington-beach-pier": [
+    33.655,
+    -118.003
+   ],
+   "oceanside-pier-wide-view-from-the-roofto": [
+    33.194,
+    -117.384
+   ],
+   "the-rooftop-bar": [
+    33.194,
+    -117.384
+   ],
+   "san-diego-mission-bay": [
+    32.775,
+    -117.23
+   ],
+   "san-diego-point-loma": [
+    32.69,
+    -117.24
+   ],
+   "san-diego-shelter-island": [
+    32.714,
+    -117.226
+   ],
+   "san-diego-harbor-island": [
+    32.725,
+    -117.195
+   ],
+   "san-diego-bay-the-seaport-village-side": [
+    32.708,
+    -117.17
    ]
   }
  },

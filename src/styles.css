@@ -324,6 +324,13 @@ body.ambient .wtile { aspect-ratio: auto; border: 0; border-radius: 0; }
 .factlist li { padding: 11px 0; border-bottom: 1px solid var(--line); color: #3c4657; }
 .factlist .src { color: var(--muted); font-size: 13px; white-space: nowrap; }
 .secnote { color: var(--muted); margin: -6px 0 14px; max-width: 52em; }
+.grid + .secnote { margin: 12px 0 0; }
+.hubhead .further { font-size: 16px; margin: 8px 0 0; }
+.article .hubhead + .section-head { margin-top: 18px; }
+.article .subhead[id] { scroll-margin-top: 84px; }
+/* News pages: no text under 16 px, the cards included */
+.news .note, .news .dateline, .news .crumbs, .news .mapnote, .news .factlist .src, .news .chip, .news .chip i, .news .chipword, .news .card .meta b, .news .card .meta span, .news .card .meta em, .news .card .meta .cond, .news .rankrow .nm b, .news .rankrow .nm i, .news .rankrow .val small, .news .pair span, .news .pair figcaption, .news summary, .news .btn, .news ~ footer, .news ~ footer * { font-size: 16px; }
+.news .factlist .src { white-space: normal; }
 .card .meta .cond { display: block; color: #3c4657; font-size: 13px; margin-top: 3px; }
 .nowstripe { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; margin: 0 0 -1px; color: var(--ink); }   /* one line between two of them */
 .nowstripe:hover { text-decoration: none; background: var(--panel); }

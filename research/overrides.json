@@ -12825,15 +12825,6 @@
   "area": "Barry, Wales",
   "hand": 1
  },
- "N9KjGbzIcjI": {
-  "note": "Pemaquid Point, Maine: the lighthouse park and surf",
-  "name": "Pemaquid Point, Maine: the lighthouse park and surf",
-  "country": "US",
-  "state": "Maine",
-  "category": "surf",
-  "area": "Bristol, Maine",
-  "hand": 1
- },
  "8PHA8Ti4ids": {
   "note": "Glaslyn, Snowdonia: the valley of the ospreys",
   "name": "Glaslyn, Snowdonia: the valley of the ospreys",
@@ -22400,15 +22391,6 @@
   "area": "Ciudad Acuña, Coahuila",
   "hand": 1
  },
- "88vORiNeX2I": {
-  "note": "Pemaquid Point, Maine: the lighthouse above the waves",
-  "name": "Pemaquid Point, Maine: the lighthouse above the waves",
-  "country": "US",
-  "state": "Maine",
-  "category": "landmark",
-  "area": "Bristol, Maine",
-  "hand": 1
- },
  "1wHvXwpc1Kk": {
   "note": "Copacabana beach, Rio de Janeiro: Posto 6",
   "name": "Copacabana beach, Rio de Janeiro: Posto 6",
@@ -22556,6 +22538,24 @@
   "country": "TR",
   "category": "mountain",
   "area": "Dereli, Giresun",
+  "hand": 1
+ },
+ "1q8UHwF904c": {
+  "note": "Pemaquid Point, Maine: the lighthouse park and surf",
+  "name": "Pemaquid Point, Maine: the lighthouse park and surf",
+  "country": "US",
+  "state": "Maine",
+  "category": "surf",
+  "area": "Bristol, Maine",
+  "hand": 1
+ },
+ "uRTf44NPRDg": {
+  "note": "Pemaquid Point, Maine: the lighthouse above the waves",
+  "name": "Pemaquid Point, Maine: the lighthouse above the waves",
+  "country": "US",
+  "state": "Maine",
+  "category": "landmark",
+  "area": "Bristol, Maine",
   "hand": 1
  }
 }

@@ -975,34 +975,6 @@
   "why": "The stream has ended and the channel shows nothing live today.",
   "until": "2026-12-28"
  },
- "hartford-connecticut-the-river-and-the-skyline": {
-  "last": "2026-12-25",
-  "seen": "2026-12-25",
-  "why": "Sends nothing since 24 December, 11:29 pm there (storm night); YouTube shows its \"technical difficulties\" noise. Look again before going live.",
-  "until": "2026-12-28",
-  "note": "It stopped sending late on 24 December 2026, while the Christmas storm was passing. We keep its page in case it comes back."
- },
- "falmouth-heights-beach-cape-cod": {
-  "last": "2026-12-25",
-  "seen": "2026-12-25",
-  "why": "Sends nothing since 24 December, 11:06 pm there (storm night). Look again before going live.",
-  "until": "2026-12-28",
-  "note": "It stopped sending late on 24 December 2026, while the Christmas storm was passing. We keep its page in case it comes back."
- },
- "pemaquid-point-maine-the-lighthouse-park-and-surf": {
-  "last": "2026-12-25",
-  "seen": "2026-12-25",
-  "why": "Offline since 24 December, 8:24 pm there (storm night). Look again before going live.",
-  "until": "2026-12-28",
-  "note": "It stopped sending late on 24 December 2026, while the Christmas storm was passing. We keep its page in case it comes back."
- },
- "pemaquid-point-maine-the-lighthouse-above-the-waves": {
-  "last": "2026-12-25",
-  "seen": "2026-12-25",
-  "why": "Offline since the evening of 24 December (storm night). Look again before going live.",
-  "until": "2026-12-28",
-  "note": "It stopped sending late on 24 December 2026, while the Christmas storm was passing. We keep its page in case it comes back."
- },
  "perugia-palazzo-dei-priori-and-the-fontana-maggiore": {
   "last": "2026-12-24",
   "seen": "2026-12-25",
@@ -1271,5 +1243,12 @@
   "seen": "2026-12-25",
   "why": "the moving camera ended on 24 December 13:58 UTC, and the owner's camera 2 there (xyYunZZBXRg, now in the list) shows no picture (played 25 December 09:24 UTC)",
   "until": "2026-12-28"
+ },
+ "bar-harbor-maine-shore-path-east-view": {
+  "last": "2026-12-25",
+  "seen": "2026-12-26",
+  "why": "The stream ended on 25 December, 18:30 UTC, and the owner has not started a new one yet (channel list read on 26 December, 08:22).",
+  "until": "2026-12-29",
+  "note": "It stopped sending on 25 December. We’ll look again in the next days."
  }
 }
