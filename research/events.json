@@ -1,5 +1,343 @@
 [
  {
+  "slug": "east-coast-noreaster-december-2026",
+  "status": "live",
+  "published": "2026-12-27",
+  "updated": "2026-12-27",
+  "until": "2026-12-29",
+  "short": "East Coast: nor’easter",
+  "title": "East Coast nor’easter, live: from the Jersey Shore to Maine, cam by cam",
+  "metaTitle": "Nor’easter live cams, East Coast, December 2026 | Watch This Cam",
+  "desc": "Watch the nor’easter live on the US East Coast: webcams in Boston, Cape Cod, New York Harbor, Long Island, the Jersey Shore, Maine and snowy Vermont, with the official warnings updated live.",
+  "lede": "A strong coastal storm is forecast to move up the East Coast of the United States from Sunday night, with high wind, heavy rain and coastal flooding on Monday. These are the live cameras along its way, from Maryland to Maine and up in the snow of Vermont, the Adirondacks and Virginia, with the warnings in force right now and the weather at each camera. The US National Weather Service has a High Wind Warning out for Boston, Cape Cod, Martha’s Vineyard and Nantucket, and Coastal Flood Watches from Delaware to southern Maine. Many rivers in New Jersey and New England are still high after the heavy rain of the last few days, so more rain could make them flood again.",
+  "asOf": "Sunday 27 December 2026, before 3 am Eastern time",
+  "facts": [
+   {
+    "t": "Boston and the east coast of Massachusetts, Cape Cod, Martha’s Vineyard, Nantucket and Block Island: gusts up to 65 mph (105 km/h) are expected, with trees and power lines blown down and power outages. High Wind Warning from 10 am to 10 pm Monday. Water 1 to 2 ft (30 to 60 cm) above ground level is possible in low places near the shore from the New Hampshire line to the Cape and the islands on Monday afternoon.",
+    "src": "NWS Boston"
+   },
+   {
+    "t": "New York City, Long Island and southern Connecticut: gusts up to 60 mph (97 km/h) are possible. High Wind Watch from 4 am to 7 pm Monday. 1.5 to 3 inches (4 to 8 cm) of rain are forecast from late Sunday night through late Monday night.",
+    "src": "NWS New York"
+   },
+   {
+    "t": "The ocean side of Long Island: breaking waves of 8 to 12 ft (2.4 to 3.7 m), with widespread beach flooding and dune erosion around high tide. Water 1½ to 2½ ft (45 to 75 cm) above ground level is possible in low places near the shore, and 3 ft (90 cm) in some spots. In Brooklyn, Manhattan and Staten Island it is 1 to 2 ft (30 to 60 cm). Coastal Flood Watch from 10 am Monday.",
+    "src": "NWS New York"
+   },
+   {
+    "t": "New Jersey, Delaware and the Philadelphia area: 1 to 3 inches (3 to 8 cm) of rain between Sunday night and Monday night, and gusts up to 60 mph (97 km/h) possible in most of the area on Monday. On the coast, water 1 to 2 ft (30 to 60 cm) above ground level is possible in low places from Monday morning, with significant beach erosion possible.",
+    "src": "NWS Mount Holly"
+   },
+   {
+    "t": "The coast of New Hampshire and southern Maine: around 2 ft (60 cm) of storm surge with large waves may lead to moderate flooding between noon and 4 pm Monday. Gusts up to 55 mph (89 km/h) are possible from Monday afternoon through late Monday night, as far up the coast as Knox County and coastal Waldo County.",
+    "src": "NWS Gray"
+   },
+   {
+    "t": "The Adirondacks and northern New York: 6 to 16 inches (15 to 41 cm) of heavy, wet snow in Franklin, western Clinton and western Essex counties. Winter Storm Warning from 10 am Monday to 1 pm Tuesday. Along the Green Mountains of Vermont 4 to 16 inches (10 to 41 cm) are possible, under a Winter Storm Watch until 1 pm Tuesday.",
+    "src": "NWS Burlington"
+   },
+   {
+    "t": "The Blue Ridge in northern and central Virginia: 3 to 6 inches (8 to 15 cm) of heavy, wet snow above 1,500 ft, 6 to 10 inches (15 to 25 cm) above 2,500 ft and 10 to 15 inches (25 to 38 cm) above 3,500 ft are possible. Gusts could reach 60 mph (97 km/h) on Monday morning. Winter Storm Warning from 6 pm Sunday to noon Monday.",
+    "src": "NWS Baltimore/Washington"
+   }
+  ],
+  "alerts": {
+   "areas": [
+    "MA",
+    "NY",
+    "NJ",
+    "CT",
+    "RI",
+    "DE",
+    "MD",
+    "NH",
+    "ME",
+    "VT",
+    "VA"
+   ],
+   "match": "High Wind Warning|High Wind Watch|Coastal Flood Warning|Coastal Flood Watch|Coastal Flood Advisory|Winter Storm|Blizzard|Flood Watch"
+  },
+  "sections": [
+   {
+    "h": "Boston, Cape Cod and the islands",
+    "p": "This is where the High Wind Warning is, from 10 am to 10 pm on Monday. Boston Light stands on a small island at the mouth of the harbor. Marconi Beach and Chatham are on the outer side of Cape Cod. The ferries to Martha’s Vineyard and Nantucket cross the water south of the Cape.",
+    "ids": [
+     "boston-harbor-massachusetts-hyatt-regenc",
+     "boston-light-the-open-atlantic",
+     "nahant-massachusetts-waves-on-the-long-beach",
+     "plum-island-beach-newburyport",
+     "newburyport-the-mouth-of-the-merrimack",
+     "salisbury-beach-massachusetts-north",
+     "provincetown-cape-cod-whale-watch-pier",
+     "marconi-beach-cape-cod-waves-on-the-sand",
+     "chatham-cape-cod-fish-pier",
+     "woods-hole-the-harbor-and-the-martha-s-v",
+     "martha-s-vineyard-ferry-cam",
+     "lower-main-street-nantucket"
+    ]
+   },
+   {
+    "h": "New York Harbor and Long Island",
+    "p": "Watch the height of the water in the harbor, and the waves on the ocean beaches from Westhampton to East Hampton. The high tide to watch is the one late on Monday morning or early on Monday afternoon. Gin Beach is by the inlet at Montauk.",
+    "ids": [
+     "new-york-city-harbor-brooklyn-new-york",
+     "new-york-city-new-york-harbor-brooklyn-m",
+     "nyc-brooklyn-bridge-lower-manhattan-new-",
+     "westhampton-pikes-beach",
+     "westhampton-rogers-beach",
+     "hamptons-com-surf-ponquogue-beach-pavili",
+     "southampton-coopers-beach",
+     "east-hampton-main-beach-surf-and-weather",
+     "montauk-gin-beach-and-the-inlet"
+    ]
+   },
+   {
+    "h": "The Jersey Shore, Delaware and Ocean City, Maryland",
+    "p": "The storm comes up from the south. The rain starts here on Sunday night, and the strongest wind is forecast for Monday. In New Jersey and Delaware, coastal flooding is possible on Monday, from the morning into the afternoon.",
+    "ids": [
+     "highlands-new-jersey-fishing-boats-at-bahrs-landing",
+     "shark-river-at-belmar-boats-at-the-docks",
+     "resorts-casino-hotel-beach-camera",
+     "margate-city-the-beach-view-to-the-north",
+     "ocean-city-nj-fishing-pier-and-castaway-",
+     "sea-isle-city-beach-patrol-cam",
+     "north-wildwood-wave-cam",
+     "cape-may-cove-and-the-cape-may-lighthous",
+     "lewes-yacht-club-delaware",
+     "rehoboth-beach-boardwalk-from-the-boardw",
+     "ocean-city-maryland-the-oceanfront"
+    ]
+   },
+   {
+    "h": "New Hampshire and Maine",
+    "p": "The wind gets here last, from Monday afternoon and into the night. Hampton Beach, York Beach, Ogunquit and Kennebunk are all inside the Coastal Flood Watch for Monday afternoon.",
+    "ids": [
+     "hampton-beach-new-hampshire",
+     "york-beach-maine-anchorage-inn-north-vie",
+     "marginal-way-ogunquit-maine-view",
+     "seaside-inn-kennebunk-beach-maine-us",
+     "higgins-beach-scarborough-maine",
+     "portland-head-light-view-of-casco-bay"
+    ]
+   },
+   {
+    "h": "The snow side: Vermont, the Adirondacks and the Blue Ridge",
+    "p": "Away from the coast and higher up, the same storm brings heavy, wet snow. In Virginia it is forecast for Sunday night and Monday morning. In the Adirondacks and Vermont it lasts until Tuesday. Staunton is down in the valley beside the Blue Ridge, where less snow is forecast than on the ridges.",
+    "ids": [
+     "staunton-virginia-historic-east-beverley-street",
+     "mirror-lake",
+     "tas-electronics-old-forge-hardware-camer",
+     "smugglers-notch-resort-base-lodge",
+     "bolton-valley-vermont-the-chairlift-at-vista-peak",
+     "middlebury-snowbowl-vermont-the-worth-mountain-lift",
+     "summit-at-stratton-mountain-resort",
+     "base-at-stratton-mountain-resort"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "National Weather Service Boston",
+    "https://www.weather.gov/box/"
+   ],
+   [
+    "National Weather Service New York",
+    "https://www.weather.gov/okx/"
+   ],
+   [
+    "National Weather Service Mount Holly (New Jersey, Delaware, Philadelphia)",
+    "https://www.weather.gov/phi/"
+   ],
+   [
+    "National Weather Service Gray (Maine and New Hampshire)",
+    "https://www.weather.gov/gyx/"
+   ],
+   [
+    "National Weather Service Burlington (Vermont and northern New York)",
+    "https://www.weather.gov/btv/"
+   ],
+   [
+    "National Weather Service Baltimore/Washington",
+    "https://www.weather.gov/lwx/"
+   ]
+  ],
+  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and your local officials. Stay well back from the water, and never drive through a flooded road. Cameras can drop offline in a storm.",
+  "coords": {
+   "boston-harbor-massachusetts-hyatt-regenc": [
+    42.36,
+    -71.027
+   ],
+   "nahant-massachusetts-waves-on-the-long-beach": [
+    42.446,
+    -70.939
+   ],
+   "plum-island-beach-newburyport": [
+    42.8,
+    -70.81
+   ],
+   "newburyport-the-mouth-of-the-merrimack": [
+    42.818,
+    -70.82
+   ],
+   "salisbury-beach-massachusetts-north": [
+    42.84,
+    -70.815
+   ],
+   "provincetown-cape-cod-whale-watch-pier": [
+    42.049,
+    -70.183
+   ],
+   "chatham-cape-cod-fish-pier": [
+    41.688,
+    -69.951
+   ],
+   "woods-hole-the-harbor-and-the-martha-s-v": [
+    41.523,
+    -70.669
+   ],
+   "martha-s-vineyard-ferry-cam": [
+    41.455,
+    -70.602
+   ],
+   "lower-main-street-nantucket": [
+    41.284,
+    -70.097
+   ],
+   "new-york-city-harbor-brooklyn-new-york": [
+    40.68,
+    -74.02
+   ],
+   "new-york-city-new-york-harbor-brooklyn-m": [
+    40.7,
+    -74
+   ],
+   "nyc-brooklyn-bridge-lower-manhattan-new-": [
+    40.704,
+    -73.99
+   ],
+   "westhampton-pikes-beach": [
+    40.785,
+    -72.69
+   ],
+   "westhampton-rogers-beach": [
+    40.796,
+    -72.64
+   ],
+   "hamptons-com-surf-ponquogue-beach-pavili": [
+    40.842,
+    -72.5
+   ],
+   "southampton-coopers-beach": [
+    40.867,
+    -72.41
+   ],
+   "east-hampton-main-beach-surf-and-weather": [
+    40.944,
+    -72.185
+   ],
+   "montauk-gin-beach-and-the-inlet": [
+    41.077,
+    -71.93
+   ],
+   "highlands-new-jersey-fishing-boats-at-bahrs-landing": [
+    40.404,
+    -73.992
+   ],
+   "resorts-casino-hotel-beach-camera": [
+    39.359,
+    -74.421
+   ],
+   "margate-city-the-beach-view-to-the-north": [
+    39.327,
+    -74.503
+   ],
+   "ocean-city-nj-fishing-pier-and-castaway-": [
+    39.275,
+    -74.568
+   ],
+   "sea-isle-city-beach-patrol-cam": [
+    39.153,
+    -74.692
+   ],
+   "north-wildwood-wave-cam": [
+    39.001,
+    -74.791
+   ],
+   "cape-may-cove-and-the-cape-may-lighthous": [
+    38.932,
+    -74.945
+   ],
+   "lewes-yacht-club-delaware": [
+    38.783,
+    -75.12
+   ],
+   "rehoboth-beach-boardwalk-from-the-boardw": [
+    38.717,
+    -75.076
+   ],
+   "ocean-city-maryland-the-oceanfront": [
+    38.33,
+    -75.085
+   ],
+   "hampton-beach-new-hampshire": [
+    42.908,
+    -70.811
+   ],
+   "york-beach-maine-anchorage-inn-north-vie": [
+    43.17,
+    -70.61
+   ],
+   "marginal-way-ogunquit-maine-view": [
+    43.244,
+    -70.59
+   ],
+   "seaside-inn-kennebunk-beach-maine-us": [
+    43.348,
+    -70.476
+   ],
+   "higgins-beach-scarborough-maine": [
+    43.561,
+    -70.273
+   ],
+   "portland-head-light-view-of-casco-bay": [
+    43.623,
+    -70.208
+   ],
+   "staunton-virginia-historic-east-beverley-street": [
+    38.15,
+    -79.073
+   ],
+   "mirror-lake": [
+    44.29,
+    -73.982
+   ],
+   "tas-electronics-old-forge-hardware-camer": [
+    43.71,
+    -74.973
+   ],
+   "smugglers-notch-resort-base-lodge": [
+    44.573,
+    -72.768
+   ],
+   "bolton-valley-vermont-the-chairlift-at-vista-peak": [
+    44.417,
+    -72.855
+   ],
+   "middlebury-snowbowl-vermont-the-worth-mountain-lift": [
+    43.935,
+    -72.957
+   ],
+   "summit-at-stratton-mountain-resort": [
+    43.086,
+    -72.925
+   ],
+   "base-at-stratton-mountain-resort": [
+    43.113,
+    -72.908
+   ]
+  }
+ },
+ {
   "slug": "west-coast-big-surf-king-tides-december-2026",
   "status": "live",
   "published": "2026-12-26",
