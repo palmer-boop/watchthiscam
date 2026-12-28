@@ -624,11 +624,6 @@
   "note": "barban",
   "country": "HR"
  },
- "nm7Ryt8-3SU": {
-  "note": "dunrovin-ranch",
-  "country": "US",
-  "state": "Montana"
- },
  "cK6y-SdxHew": {
   "note": "paradise-pond-spillway-view",
   "country": "US",
@@ -3657,13 +3652,6 @@
   "category": "landmark",
   "hand": 1
  },
- "Re7bQV5GJZA": {
-  "note": "Osaka: Itami airport sky cam",
-  "name": "Osaka: Itami airport sky cam",
-  "country": "JP",
-  "category": "transport",
-  "hand": 1
- },
  "96TRTCrb5GU": {
   "note": "Shiga Kogen: the mountain station",
   "name": "Shiga Kogen: the mountain station",
@@ -4423,13 +4411,6 @@
   "name": "Madeira airport: planes over the sea",
   "country": "PT",
   "category": "transport",
-  "hand": 1
- },
- "PAK2GoHG7Hs": {
-  "note": "Tinos: the port",
-  "name": "Tinos: the port",
-  "country": "GR",
-  "category": "harbour",
   "hand": 1
  },
  "LO2Fvujwc8M": {
@@ -5644,12 +5625,6 @@
   "name": "Inside Agdao Public Market, Davao City",
   "country": "PH",
   "category": "city"
- },
- "nRaCx6YahgY": {
-  "note": "Praia Grande, São Paulo Coast",
-  "name": "Praia Grande, São Paulo Coast",
-  "country": "BR",
-  "category": "beach"
  },
  "axLKjpzRcsI": {
   "note": "Alexandria Bay Docks, Thousand Islands",
@@ -13250,14 +13225,6 @@
   "area": "Chaweng, Koh Samui",
   "hand": 1
  },
- "EbeSG8N3eAc": {
-  "note": "San Juan, Puerto Rico: the lagoon bridges from above",
-  "name": "San Juan, Puerto Rico: the lagoon bridges from above",
-  "country": "CB",
-  "category": "city",
-  "area": "San Juan, Puerto Rico",
-  "hand": 1
- },
  "-g1qAvXyIyQ": {
   "note": "San Juan Capistrano: trains at the old station",
   "name": "San Juan Capistrano: trains at the old station",
@@ -16428,14 +16395,6 @@
   "area": "Ajaccio, Corsica",
   "hand": 1
  },
- "3jdp3Hw3zic": {
-  "note": "Tinos: the Aegean from the hillside",
-  "name": "Tinos: the Aegean from the hillside",
-  "country": "GR",
-  "category": "nature",
-  "area": "Tinos",
-  "hand": 1
- },
  "1laPYL8_k9c": {
   "note": "Dublin: the clock tower of Rathmines",
   "name": "Dublin: the clock tower of Rathmines",
@@ -16816,14 +16775,6 @@
   "country": "TR",
   "category": "mountain",
   "area": "Bulancak, Giresun",
-  "hand": 1
- },
- "TFqty0DZz6c": {
-  "note": "Eğrianbar: a green valley near the Black Sea",
-  "name": "Eğrianbar: a green valley near the Black Sea",
-  "country": "TR",
-  "category": "mountain",
-  "area": "Dereli, Giresun",
   "hand": 1
  },
  "6EUXe2Wn01A": {
@@ -22556,6 +22507,55 @@
   "state": "Maine",
   "category": "landmark",
   "area": "Bristol, Maine",
+  "hand": 1
+ },
+ "-DggsajndZs": {
+  "note": "Tinos: the port",
+  "name": "Tinos: the port",
+  "country": "GR",
+  "category": "harbour",
+  "hand": 1
+ },
+ "nFClIiAyvFs": {
+  "note": "Tinos: the Aegean from the hillside",
+  "name": "Tinos: the Aegean from the hillside",
+  "country": "GR",
+  "category": "nature",
+  "area": "Tinos",
+  "hand": 1
+ },
+ "BjBDXTxazws": {
+  "note": "dunrovin-ranch",
+  "country": "US",
+  "state": "Montana"
+ },
+ "Ggd3r1pn7uE": {
+  "note": "Osaka: Itami airport sky cam",
+  "name": "Osaka: Itami airport sky cam",
+  "country": "JP",
+  "category": "transport",
+  "hand": 1
+ },
+ "jZ6NSnAHJYk": {
+  "note": "San Juan, Puerto Rico: the lagoon bridges from above",
+  "name": "San Juan, Puerto Rico: the lagoon bridges from above",
+  "country": "CB",
+  "category": "city",
+  "area": "San Juan, Puerto Rico",
+  "hand": 1
+ },
+ "sTq51WHEpxU": {
+  "note": "Praia Grande, São Paulo Coast",
+  "name": "Praia Grande, São Paulo Coast",
+  "country": "BR",
+  "category": "beach"
+ },
+ "TJVhVbUWOqw": {
+  "note": "Eğrianbar: a green valley near the Black Sea",
+  "name": "Eğrianbar: a green valley near the Black Sea",
+  "country": "TR",
+  "category": "mountain",
+  "area": "Dereli, Giresun",
   "hand": 1
  }
 }

@@ -8,37 +8,49 @@
   "short": "California: New Year snow storm",
   "title": "California’s New Year snow storm, live: the Sierra cam by cam",
   "metaTitle": "California New Year snow storm live cams, December 2026 | Watch This Cam",
-  "desc": "Watch the New Year snow storm in California live: webcams on Interstate 80 at Donner Summit, Highway 50, Lake Tahoe, Palisades Tahoe, Mammoth Mountain and Big Bear, with the official warnings updated live.",
-  "lede": "A series of storms is forecast to bring several feet of snow to the mountains of California from Tuesday 29 December until late on Friday, New Year’s Day. These are the live cameras on the mountain roads and ski slopes in its path, with the warnings in force right now and the temperature, snow and wind at each camera. The US National Weather Service has Winter Storm Watches out for the Sierra Nevada, from Lassen past Lake Tahoe and Mammoth to Sequoia. A watch means that a big storm is possible, and it can be raised to a warning as the storm gets closer. A smaller round of snow comes first, on Monday afternoon and night. For the Lake Tahoe area, forecasters write: “Where you are by Tuesday evening is where you will stay for the new year.”",
-  "asOf": "Sunday 27 December 2026, late evening Pacific time",
+  "desc": "Watch the New Year snow storm in California live: webcams on Interstate 80 at Donner Summit, Highway 50, Lake Tahoe, Palisades Tahoe, Mammoth Mountain, Mount Shasta and Big Bear, with the official warnings updated live.",
+  "lede": "A series of storms is forecast to bring several feet of snow to the mountains of California from Tuesday 29 December until early on Saturday 2 January. These are the live cameras on the mountain roads and ski slopes in its path, with the warnings in force right now and the temperature, snow and wind at each camera. The US National Weather Service has Blizzard Warnings out for the Sierra Nevada above 5,000 ft, including Interstate 80 and Highway 50, for the Lake Tahoe area and for Mono County with Mammoth. Further north, Lassen and the mountains around Mount Shasta have Winter Storm Warnings. For the Lake Tahoe area, forecasters write: “Where you are by Tuesday evening is where you will stay for the new year.”",
+  "asOf": "Monday 28 December 2026, 10:21 am Pacific time",
   "facts": [
    {
-    "t": "Northern Sierra above 5,000 ft, including Interstate 80 and Highway 50: up to 8 ft (2.4 m) of snow is possible, and up to 11 ft (3.4 m) over the higher peaks. Winds could gust to 75 mph (121 km/h), and are strongest from Tuesday afternoon to Wednesday afternoon, when blizzard conditions are possible. Winter Storm Watch from 4 am Tuesday to 4 am Saturday.",
-    "src": "NWS Sacramento"
+    "t": "The Sierra Nevada above 5,000 ft, including Interstate 80 and Highway 50: 2 to 5 ft (0.6 to 1.5 m) of snow up to 7,000 ft, and 6 to 9 ft (1.8 to 2.7 m) above that. Along the crest it could be 10 to 11 ft (3 to 3.4 m) in places. Gusts up to 75 mph (121 km/h), with near zero visibility. Blizzard Warning from 4 am Tuesday to 4 am Saturday.",
+    "src": "NWS Sacramento",
+    "end": "2027-01-02T12:00:00Z"
    },
    {
-    "t": "Lake Tahoe area: 2 to 5 ft (0.6 to 1.5 m) of heavy, wet snow is possible below 7,000 ft, and 6 to 9 ft (1.8 to 2.7 m) above that. The heaviest snow is expected on Wednesday, at 3 to 4 inches (8 to 10 cm) an hour at times. Ridge top gusts could pass 100 mph (161 km/h). Winter Storm Watch from 10 am Tuesday to 4 am Saturday.",
-    "src": "NWS Reno"
+    "t": "Lake Tahoe area: 2 to 5 ft (0.6 to 1.5 m) of heavy, wet snow below 7,000 ft, and 6 to 9 ft (1.8 to 2.7 m) above that. The heaviest snow is expected on Wednesday, at 3 to 4 inches (8 to 10 cm) an hour at times. Ridge top gusts could pass 100 mph (161 km/h), and waves of 3 to 5 ft (0.9 to 1.5 m) are forecast on the lake. Blizzard Warning from 10 am Tuesday to 4 am Saturday.",
+    "src": "NWS Reno",
+    "end": "2027-01-02T12:00:00Z"
    },
    {
-    "t": "Mammoth, June Lake and Highway 395 in Mono County: 2 to 4 ft (0.6 to 1.2 m) of snow is possible along the highway, and up to 6 ft (1.8 m) in places between June Lake and Mammoth Lakes. Above 8,000 ft it is 6 to 9 ft (1.8 to 2.7 m). Winter Storm Watch from 10 am Tuesday to 4 am Saturday.",
-    "src": "NWS Reno"
+    "t": "Mammoth, June Lake and Highway 395 in Mono County: 2 to 4 ft (0.6 to 1.2 m) of snow along the highway, and up to 6 ft (1.8 m) in places between June Lake and Mammoth Lakes. Above 8,000 ft it is 6 to 9 ft (1.8 to 2.7 m), and up to 11 ft (3.4 m) on the highest peaks. Blizzard Warning from 10 am Tuesday to 4 am Saturday.",
+    "src": "NWS Reno",
+    "end": "2027-01-02T12:00:00Z"
+   },
+   {
+    "t": "Lassen Volcanic National Park: 2 to 5 ft (0.6 to 1.5 m) of snow between 5,000 and 7,000 ft, and 6 to 9 ft (1.8 to 2.7 m) above that. Winter Storm Warning from 4 am Tuesday to 4 am Saturday.",
+    "src": "NWS Sacramento",
+    "end": "2027-01-02T12:00:00Z"
+   },
+   {
+    "t": "Around Mount Shasta: 2 to 4 ft (0.6 to 1.2 m) of snow, down to the valley floors. Winter Storm Warning from 4 am Tuesday to 4 am Friday.",
+    "src": "NWS Medford",
+    "end": "2027-01-01T12:00:00Z"
    },
    {
     "t": "Southern Sierra, including Yosemite outside the valley, Kings Canyon and Sequoia: 5 to 11 ft (1.5 to 3.4 m) of snow is possible, with the heavy snow above 6,000 ft. Blizzard conditions are possible above 8,000 ft. Winter Storm Watch from 10 am Tuesday to 4 am Saturday.",
-    "src": "NWS Hanford"
+    "src": "NWS Hanford",
+    "end": "2027-01-02T12:00:00Z"
    },
    {
-    "t": "The first, smaller round: up to 12 inches (30 cm) of snow in the northern Sierra, under a Winter Weather Advisory from 10 am Monday to 4 am Tuesday.",
-    "src": "NWS Sacramento"
+    "t": "Reno and Carson City: 2 to 12 inches (5 to 30 cm) of snow below 5,500 ft, but forecasters are not sure whether it will be rain or snow there. Higher up, 18 to 36 inches (46 to 91 cm). Winter Storm Watch from 4 pm Tuesday to 4 am Friday.",
+    "src": "NWS Reno",
+    "end": "2027-01-01T12:00:00Z"
    },
    {
-    "t": "Reno and Carson City: 2 to 12 inches (5 to 30 cm) of snow is possible below 5,500 ft, but rain may take over on Wednesday, and forecasters say the totals are still very uncertain. Winter Storm Watch from 4 pm Tuesday to 4 am Friday.",
-    "src": "NWS Reno"
-   },
-   {
-    "t": "San Bernardino Mountains in Southern California: 5 to 30 inches (13 to 76 cm) of snow is possible above 6,000 ft. It comes later here, with a Winter Storm Watch from 4 pm Thursday to 10 am Saturday.",
-    "src": "NWS San Diego"
+    "t": "San Bernardino Mountains in Southern California: 10 to 16 inches (25 to 41 cm) of snow is possible above 6,000 to 6,500 ft, and 24 to 36 inches (61 to 91 cm) above 8,500 ft. It comes later here, with a Winter Storm Watch from 4 pm Thursday to 10 am Saturday.",
+    "src": "NWS San Diego",
+    "end": "2027-01-02T18:00:00Z"
    }
   ],
   "alerts": {
@@ -51,7 +63,7 @@
   "sections": [
    {
     "h": "Interstate 80 and Donner Summit",
-    "p": "The main road over the Sierra, inside the watch from early Tuesday. The road views come from Caltrans. Boreal and Donner Ski Ranch are ski areas right by the summit, and the Norden camera looks at the railway over the pass.",
+    "p": "The main road over the Sierra, inside the Blizzard Warning from early Tuesday. The road views come from Caltrans. Boreal and Donner Ski Ranch are ski areas right by the summit, and the Norden camera looks at the railway over the pass.",
     "ids": [
      "hwy-80-at-soda-springs-eb",
      "castle-peak-high-freeway-near-donner-summit",
@@ -64,7 +76,8 @@
      "hwy-80-at-old-ag-sta",
      "hwy-80-at-floriston",
      "truckee-california-trains-by-the-railway-museum"
-    ]
+    ],
+    "nav": "Donner Summit"
    },
    {
     "h": "Truckee, Palisades, Lake Tahoe and Reno",
@@ -84,7 +97,8 @@
      "reno-arch-camera",
      "palisades-tahoe-the-terrace-at-alpine-lodge",
      "palisades-tahoe-ski-slopes-and-mountain-views"
-    ]
+    ],
+    "nav": "Lake Tahoe and Reno"
    },
    {
     "h": "Highway 50 and the ski areas to the south",
@@ -107,7 +121,8 @@
      "sierra-at-tahoe-the-busy-plaza",
      "bear-valley-california-slopes-at-the-base-area",
      "dodge-ridge-california-skiers-at-the-waystation"
-    ]
+    ],
+    "nav": "Highway 50"
    },
    {
     "h": "Mammoth, June Mountain and Highway 395",
@@ -131,6 +146,22 @@
      "us-395-tom-s-place",
      "us-395-bridgeport",
      "us-395-sr-108-sonora-junction"
+    ],
+    "nav": "Mammoth and US 395"
+   },
+   {
+    "h": "Interstate 5, Mount Shasta and the far north",
+    "nav": "Mount Shasta and I-5",
+    "p": "Interstate 5 between Shasta Lake and Mount Shasta, and the mountain roads to the east of it.",
+    "ids": [
+     "abrams-lake-nb",
+     "la-moine",
+     "antlers-bridge",
+     "hatchet-mtn",
+     "grass-lake",
+     "bogard",
+     "fredonyer-smt",
+     "lassen-volcanic-national-park-snow-below-mount-diller"
     ]
    },
    {
@@ -141,7 +172,8 @@
      "bear-mountain-big-bear-the-base-area-and-the-slopes",
      "big-bear-lake",
      "snow-valley-california-the-view-from-slide-peak"
-    ]
+    ],
+    "nav": "Big Bear"
    }
   ],
   "links": [
@@ -164,6 +196,10 @@
    [
     "National Weather Service San Diego (San Bernardino Mountains)",
     "https://www.weather.gov/sgx/"
+   ],
+   [
+    "National Weather Service Medford (Mount Shasta)",
+    "https://www.weather.gov/mfr/"
    ]
   ],
   "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check Caltrans before you drive: forecasters warn that travel could be very difficult to impossible, and tell people around Lake Tahoe to be ready to stay where they are for several days. Cameras can drop offline in a storm.",
@@ -288,48 +324,68 @@
     37.757,
     -119.09
    ]
-  }
+  },
+  "start": [
+   [
+    "castle-peak-high-freeway-near-donner-summit",
+    "Interstate 80 near Donner Summit, where the freeway crosses the Sierra Nevada."
+   ],
+   "palisades-tahoe-snowy-peaks-from-far-east-top",
+   "mammoth-mountain-the-summit"
+  ]
  },
  {
   "slug": "east-coast-noreaster-december-2026",
   "status": "live",
   "published": "2026-12-27",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "until": "2026-12-29",
   "short": "East Coast: nor’easter",
   "title": "East Coast nor’easter, live: from the Jersey Shore to Maine, cam by cam",
   "metaTitle": "Nor’easter live cams, East Coast, December 2026 | Watch This Cam",
   "desc": "Watch the nor’easter live on the US East Coast: webcams in Boston, Cape Cod, New York Harbor, Long Island, the Jersey Shore, Maine and snowy Vermont, with the official warnings updated live.",
-  "lede": "A strong coastal storm is forecast to move up the East Coast of the United States from Sunday night, with high wind, heavy rain and coastal flooding on Monday. These are the live cameras along its way, from Maryland to Maine and up in the snow of Vermont, the Adirondacks and Virginia, with the warnings in force right now and the weather at each camera. The US National Weather Service has a High Wind Warning out for Boston, Cape Cod, Martha’s Vineyard and Nantucket, and Coastal Flood Watches from Delaware to southern Maine. Many rivers in New Jersey and New England are still high after the heavy rain of the last few days, so more rain could make them flood again.",
-  "asOf": "Sunday 27 December 2026, before 3 am Eastern time",
+  "lede": "A strong coastal storm is moving up the East Coast of the United States on Monday 28 December, with high wind, heavy rain and coastal flooding. These are the live cameras along its way, from Maryland to Maine and up in the snow of Vermont, the Adirondacks and Virginia, with the warnings in force right now and the weather at each camera. The US National Weather Service has High Wind Warnings out along the coast from Virginia to Maine, and Coastal Flood Warnings from Delaware to southern Maine. In the mountains of New York, Winter Storm Warnings last into Tuesday.",
+  "asOf": "Monday 28 December 2026, 1:50 pm Eastern time",
   "facts": [
    {
-    "t": "Boston and the east coast of Massachusetts, Cape Cod, Martha’s Vineyard, Nantucket and Block Island: gusts up to 65 mph (105 km/h) are expected, with trees and power lines blown down and power outages. High Wind Warning from 10 am to 10 pm Monday. Water 1 to 2 ft (30 to 60 cm) above ground level is possible in low places near the shore from the New Hampshire line to the Cape and the islands on Monday afternoon.",
-    "src": "NWS Boston"
+    "t": "Boston and the east coast of Massachusetts, Cape Cod, Martha’s Vineyard, Nantucket and Block Island: gusts up to 65 mph (105 km/h). High Wind Warning until 10 pm on Monday.",
+    "src": "NWS Boston",
+    "end": "2026-12-29T03:00:00Z"
    },
    {
-    "t": "New York City, Long Island and southern Connecticut: gusts up to 60 mph (97 km/h) are possible. High Wind Watch from 4 am to 7 pm Monday. 1.5 to 3 inches (4 to 8 cm) of rain are forecast from late Sunday night through late Monday night.",
-    "src": "NWS New York"
+    "t": "The Massachusetts shore, from the New Hampshire line to Cape Cod: water 1 to 2 ft (30 to 60 cm) above ground level in low places near the shore. Coastal Flood Warning until 6 pm on Monday.",
+    "src": "NWS Boston",
+    "end": "2026-12-28T23:00:00Z"
    },
    {
-    "t": "The ocean side of Long Island: breaking waves of 8 to 12 ft (2.4 to 3.7 m), with widespread beach flooding and dune erosion around high tide. Water 1½ to 2½ ft (45 to 75 cm) above ground level is possible in low places near the shore, and 3 ft (90 cm) in some spots. In Brooklyn, Manhattan and Staten Island it is 1 to 2 ft (30 to 60 cm). Coastal Flood Watch from 10 am Monday.",
-    "src": "NWS New York"
+    "t": "New York City, Long Island and southern Connecticut: gusts up to 60 mph (97 km/h). High Wind Warning until 7 pm on Monday.",
+    "src": "NWS New York",
+    "end": "2026-12-29T00:00:00Z"
    },
    {
-    "t": "New Jersey, Delaware and the Philadelphia area: 1 to 3 inches (3 to 8 cm) of rain between Sunday night and Monday night, and gusts up to 60 mph (97 km/h) possible in most of the area on Monday. On the coast, water 1 to 2 ft (30 to 60 cm) above ground level is possible in low places from Monday morning, with significant beach erosion possible.",
-    "src": "NWS Mount Holly"
+    "t": "The south shore of Long Island: water 1½ to 2½ ft (45 to 75 cm) above ground level in low places near the shore, and 3 ft (90 cm) in some spots. Coastal Flood Warning until 5 pm on Monday, and a smaller flood is expected again from 10 pm on Monday to 6 am on Tuesday.",
+    "src": "NWS New York",
+    "end": "2026-12-29T11:00:00Z"
    },
    {
-    "t": "The coast of New Hampshire and southern Maine: around 2 ft (60 cm) of storm surge with large waves may lead to moderate flooding between noon and 4 pm Monday. Gusts up to 55 mph (89 km/h) are possible from Monday afternoon through late Monday night, as far up the coast as Knox County and coastal Waldo County.",
-    "src": "NWS Gray"
+    "t": "The ocean shore of New Jersey and Delaware: gusts up to 60 mph (97 km/h) until 7 pm on Monday, and water 1 to 2 ft (30 to 60 cm) above ground level in low places. In Ocean County, New Jersey, the Coastal Flood Warning lasts until 5 am on Tuesday.",
+    "src": "NWS Mount Holly",
+    "end": "2026-12-29T10:00:00Z"
    },
    {
-    "t": "The Adirondacks and northern New York: 6 to 16 inches (15 to 41 cm) of heavy, wet snow in Franklin, western Clinton and western Essex counties. Winter Storm Warning from 10 am Monday to 1 pm Tuesday. Along the Green Mountains of Vermont 4 to 16 inches (10 to 41 cm) are possible, under a Winter Storm Watch until 1 pm Tuesday.",
-    "src": "NWS Burlington"
+    "t": "The coast of New Hampshire and southern Maine: gusts up to 65 mph (105 km/h), with a High Wind Warning until 1 am on Tuesday. Around 2 ft (60 cm) of storm surge with large waves may lead to minor to moderate flooding on Monday afternoon.",
+    "src": "NWS Gray",
+    "end": "2026-12-29T06:00:00Z"
    },
    {
-    "t": "The Blue Ridge in northern and central Virginia: 3 to 6 inches (8 to 15 cm) of heavy, wet snow above 1,500 ft, 6 to 10 inches (15 to 25 cm) above 2,500 ft and 10 to 15 inches (25 to 38 cm) above 3,500 ft are possible. Gusts could reach 60 mph (97 km/h) on Monday morning. Winter Storm Warning from 6 pm Sunday to noon Monday.",
-    "src": "NWS Baltimore/Washington"
+    "t": "The Adirondacks and northern New York: 6 to 16 inches (15 to 41 cm) of snow, and more in some places. Winter Storm Warning until 7 pm on Tuesday. Most of Vermont gets up to 6 inches (15 cm), and places above 1,500 ft in the Green Mountains closer to 10 inches (25 cm).",
+    "src": "NWS Burlington",
+    "end": "2026-12-30T00:00:00Z"
+   },
+   {
+    "t": "The Catskills, above 1,500 ft: 7 to 14 inches (18 to 36 cm) of heavy, wet snow. Winter Storm Warning until 1 pm on Tuesday.",
+    "src": "NWS Albany",
+    "end": "2026-12-29T18:00:00Z"
    }
   ],
   "alerts": {
@@ -351,7 +407,7 @@
   "sections": [
    {
     "h": "Boston, Cape Cod and the islands",
-    "p": "This is where the High Wind Warning is, from 10 am to 10 pm on Monday. Boston Light stands on a small island at the mouth of the harbor. Marconi Beach and Chatham are on the outer side of Cape Cod. The ferries to Martha’s Vineyard and Nantucket cross the water south of the Cape.",
+    "p": "The High Wind Warning here lasts until 10 pm on Monday. Boston Light stands on a small island at the mouth of the harbor. Marconi Beach and Chatham are on the outer side of Cape Cod. The ferries to Martha’s Vineyard and Nantucket cross the water south of the Cape.",
     "ids": [
      "boston-harbor-massachusetts-hyatt-regenc",
      "boston-light-the-open-atlantic",
@@ -369,7 +425,7 @@
    },
    {
     "h": "New York Harbor and Long Island",
-    "p": "Watch the height of the water in the harbor, and the waves on the ocean beaches from Westhampton to East Hampton. The high tide to watch is the one late on Monday morning or early on Monday afternoon. Gin Beach is by the inlet at Montauk.",
+    "p": "Watch the height of the water in the harbor, and the waves on the ocean beaches from Westhampton to East Hampton. The highest water is forecast for Monday between 10 am and 5 pm. Gin Beach is by the inlet at Montauk.",
     "ids": [
      "new-york-city-harbor-brooklyn-new-york",
      "new-york-city-new-york-harbor-brooklyn-m",
@@ -384,7 +440,7 @@
    },
    {
     "h": "The Jersey Shore, Delaware and Ocean City, Maryland",
-    "p": "The storm comes up from the south. The rain starts here on Sunday night, and the strongest wind is forecast for Monday. In New Jersey and Delaware, coastal flooding is possible on Monday, from the morning into the afternoon.",
+    "p": "The storm comes up from the south, so the rain was forecast to start here first, on Sunday night. The Coastal Flood Warnings for New Jersey and Delaware started at 9 am on Monday.",
     "ids": [
      "highlands-new-jersey-fishing-boats-at-bahrs-landing",
      "shark-river-at-belmar-boats-at-the-docks",
@@ -401,7 +457,7 @@
    },
    {
     "h": "New Hampshire and Maine",
-    "p": "The wind gets here last, from Monday afternoon and into the night. Hampton Beach, York Beach, Ogunquit and Kennebunk are all inside the Coastal Flood Watch for Monday afternoon.",
+    "p": "The wind gets here last, and the High Wind Warning runs until 1 am on Tuesday. Hampton Beach, York Beach, Ogunquit and Kennebunk are all inside the Coastal Flood Warning for Monday afternoon.",
     "ids": [
      "hampton-beach-new-hampshire",
      "york-beach-maine-anchorage-inn-north-vie",
@@ -413,7 +469,7 @@
    },
    {
     "h": "The snow side: Vermont, the Adirondacks and the Blue Ridge",
-    "p": "Away from the coast and higher up, the same storm brings heavy, wet snow. In Virginia it is forecast for Sunday night and Monday morning. In the Adirondacks and Vermont it lasts until Tuesday. Staunton is down in the valley beside the Blue Ridge, where less snow is forecast than on the ridges.",
+    "p": "Away from the coast and higher up, the same storm brings heavy, wet snow. In Virginia it was forecast for Sunday night and Monday morning. In the Adirondacks and Vermont it lasts until Tuesday evening. Staunton is down in the valley beside the Blue Ridge, where less snow was forecast than on the ridges.",
     "ids": [
      "staunton-virginia-historic-east-beverley-street",
      "mirror-lake",
