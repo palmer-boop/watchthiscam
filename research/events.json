@@ -1,66 +1,669 @@
 [
  {
-  "slug": "west-coast-big-surf-king-tides-december-2026",
+  "slug": "california-new-year-snow-storm-december-2026",
   "status": "live",
+  "published": "2026-12-28",
+  "updated": "2026-12-28",
+  "until": "2027-01-02",
+  "short": "California: New Year snow storm",
+  "title": "California’s New Year snow storm, live: the Sierra cam by cam",
+  "metaTitle": "California New Year snow storm live cams, December 2026 | Watch This Cam",
+  "desc": "Watch the New Year snow storm in California live: webcams on Interstate 80 at Donner Summit, Highway 50, Lake Tahoe, Palisades Tahoe, Mammoth Mountain and Big Bear, with the official warnings updated live.",
+  "lede": "A series of storms is forecast to bring several feet of snow to the mountains of California from Tuesday 29 December until late on Friday, New Year’s Day. These are the live cameras on the mountain roads and ski slopes in its path, with the warnings in force right now and the temperature, snow and wind at each camera. The US National Weather Service has Winter Storm Watches out for the Sierra Nevada, from Lassen past Lake Tahoe and Mammoth to Sequoia. A watch means that a big storm is possible, and it can be raised to a warning as the storm gets closer. A smaller round of snow comes first, on Monday afternoon and night. For the Lake Tahoe area, forecasters write: “Where you are by Tuesday evening is where you will stay for the new year.”",
+  "asOf": "Sunday 27 December 2026, late evening Pacific time",
+  "facts": [
+   {
+    "t": "Northern Sierra above 5,000 ft, including Interstate 80 and Highway 50: up to 8 ft (2.4 m) of snow is possible, and up to 11 ft (3.4 m) over the higher peaks. Winds could gust to 75 mph (121 km/h), and are strongest from Tuesday afternoon to Wednesday afternoon, when blizzard conditions are possible. Winter Storm Watch from 4 am Tuesday to 4 am Saturday.",
+    "src": "NWS Sacramento"
+   },
+   {
+    "t": "Lake Tahoe area: 2 to 5 ft (0.6 to 1.5 m) of heavy, wet snow is possible below 7,000 ft, and 6 to 9 ft (1.8 to 2.7 m) above that. The heaviest snow is expected on Wednesday, at 3 to 4 inches (8 to 10 cm) an hour at times. Ridge top gusts could pass 100 mph (161 km/h). Winter Storm Watch from 10 am Tuesday to 4 am Saturday.",
+    "src": "NWS Reno"
+   },
+   {
+    "t": "Mammoth, June Lake and Highway 395 in Mono County: 2 to 4 ft (0.6 to 1.2 m) of snow is possible along the highway, and up to 6 ft (1.8 m) in places between June Lake and Mammoth Lakes. Above 8,000 ft it is 6 to 9 ft (1.8 to 2.7 m). Winter Storm Watch from 10 am Tuesday to 4 am Saturday.",
+    "src": "NWS Reno"
+   },
+   {
+    "t": "Southern Sierra, including Yosemite outside the valley, Kings Canyon and Sequoia: 5 to 11 ft (1.5 to 3.4 m) of snow is possible, with the heavy snow above 6,000 ft. Blizzard conditions are possible above 8,000 ft. Winter Storm Watch from 10 am Tuesday to 4 am Saturday.",
+    "src": "NWS Hanford"
+   },
+   {
+    "t": "The first, smaller round: up to 12 inches (30 cm) of snow in the northern Sierra, under a Winter Weather Advisory from 10 am Monday to 4 am Tuesday.",
+    "src": "NWS Sacramento"
+   },
+   {
+    "t": "Reno and Carson City: 2 to 12 inches (5 to 30 cm) of snow is possible below 5,500 ft, but rain may take over on Wednesday, and forecasters say the totals are still very uncertain. Winter Storm Watch from 4 pm Tuesday to 4 am Friday.",
+    "src": "NWS Reno"
+   },
+   {
+    "t": "San Bernardino Mountains in Southern California: 5 to 30 inches (13 to 76 cm) of snow is possible above 6,000 ft. It comes later here, with a Winter Storm Watch from 4 pm Thursday to 10 am Saturday.",
+    "src": "NWS San Diego"
+   }
+  ],
+  "alerts": {
+   "areas": [
+    "CA",
+    "NV"
+   ],
+   "match": "Winter Storm|Blizzard|High Wind Warning|Avalanche|Winter Weather Advisory"
+  },
+  "sections": [
+   {
+    "h": "Interstate 80 and Donner Summit",
+    "p": "The main road over the Sierra, inside the watch from early Tuesday. The road views come from Caltrans. Boreal and Donner Ski Ranch are ski areas right by the summit, and the Norden camera looks at the railway over the pass.",
+    "ids": [
+     "hwy-80-at-soda-springs-eb",
+     "castle-peak-high-freeway-near-donner-summit",
+     "hwy-80-at-kingvale-wb",
+     "boreal-california-busy-slopes-on-donner-summit",
+     "donner-ski-ranch-california-the-deck-and-the-slopes",
+     "donner-pass-california-trains-at-norden",
+     "tahoe-donner-california-the-meadow-and-the-pines",
+     "donner-lake-california-the-beach-at-the-marina",
+     "hwy-80-at-old-ag-sta",
+     "hwy-80-at-floriston",
+     "truckee-california-trains-by-the-railway-museum"
+    ]
+   },
+   {
+    "h": "Truckee, Palisades, Lake Tahoe and Reno",
+    "p": "Forecasters expect the heaviest snow here on Wednesday. Palisades has a camera at High Camp, up on the mountain, and others lower down. Reno is on the dry side of the mountains, where it could be snow or rain.",
+    "ids": [
+     "palisades-tahoe-snow-at-high-camp",
+     "palisades-tahoe-ski-resort-palisades-bas",
+     "palisades-tahoe-snowy-peaks-from-far-east-top",
+     "tahoe-donner-california-the-top-of-the-snowbird-lift",
+     "truckee-river-bridge-and-ski-slopes",
+     "hwy-80-at-hwy-89",
+     "brockway-summit-forest-pass-above-lake-tahoe",
+     "hwy-28-at-hwy-267-kings-beach",
+     "hwy-89-at-hwy-28",
+     "hwy-50-at-ski-run",
+     "south-lake-tahoe-airport-the-runway-and-the-mountains",
+     "reno-arch-camera",
+     "palisades-tahoe-the-terrace-at-alpine-lodge",
+     "palisades-tahoe-ski-slopes-and-mountain-views"
+    ]
+   },
+   {
+    "h": "Highway 50 and the ski areas to the south",
+    "p": "Echo Summit is where Highway 50 crosses the top of the Sierra, and Sierra-at-Tahoe is just off the same road. Bear Valley, Dodge Ridge and Strawberry are further south, on the west side of the range. China Peak is further south again, above Huntington Lake.",
+    "ids": [
+     "hwy-50-at-echo-summit",
+     "hwy-50-at-twin-bridges",
+     "wrights-lake-turn-off-mountain-bend-in-the-forest",
+     "sierra-at-tahoe-grandview",
+     "sierra-at-tahoe-the-slopes-of-west-bowl",
+     "bear-valley-mountain-resort-summit",
+     "dodge-ridge-chairlift-at-the-summit",
+     "dodge-ridge-mountain-resort-base-area",
+     "strawberry-general-store-highway-108-cal",
+     "china-peak-california-the-summit-and-huntington-lake",
+     "south-lake-tahoe-california",
+     "south-lake-tahoe-johnson-meadow",
+     "hwy-50-at-hwy-89",
+     "hwy-50-at-meyers",
+     "sierra-at-tahoe-the-busy-plaza",
+     "bear-valley-california-slopes-at-the-base-area",
+     "dodge-ridge-california-skiers-at-the-waystation"
+    ]
+   },
+   {
+    "h": "Mammoth, June Mountain and Highway 395",
+    "p": "The east side of the range. Compare the summit of Mammoth Mountain with the Village down in the town. Conway Summit is the highest point on Highway 395.",
+    "ids": [
+     "mammoth-mountain-the-summit",
+     "main-lodge-woolly",
+     "mammoth-mountain-mccoy-station",
+     "mammoth-mountain-canyon-lodge",
+     "the-village",
+     "june-mountain-the-upper-slopes",
+     "us-395-conway-summit",
+     "us-395-crestview",
+     "mammoth-mountain-chair-14-outpost",
+     "mammoth-mountain-skiers-at-eagle-lodge",
+     "mammoth-lakes-woollys-snow-tubing-hill",
+     "mammoth-lakes-tamarack-lodge",
+     "june-mountain-by-the-chalet",
+     "sr-203-mammoth-mountain",
+     "us-395-mcgee-creek-road",
+     "us-395-tom-s-place",
+     "us-395-bridgeport",
+     "us-395-sr-108-sonora-junction"
+    ]
+   },
+   {
+    "h": "Big Bear and Snow Valley, Southern California",
+    "p": "These mountains are east of Los Angeles, and the snow is forecast to start here on Thursday, New Year’s Eve.",
+    "ids": [
+     "snow-summit-slopeside",
+     "bear-mountain-big-bear-the-base-area-and-the-slopes",
+     "big-bear-lake",
+     "snow-valley-california-the-view-from-slide-peak"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "Caltrans QuickMap: road closures and chain controls",
+    "https://quickmap.dot.ca.gov/"
+   ],
+   [
+    "National Weather Service Sacramento (Interstate 80, Highway 50)",
+    "https://www.weather.gov/sto/"
+   ],
+   [
+    "National Weather Service Reno (Lake Tahoe, Mono County)",
+    "https://www.weather.gov/rev/"
+   ],
+   [
+    "National Weather Service Hanford (Yosemite, Sequoia, Kings Canyon)",
+    "https://www.weather.gov/hnx/"
+   ],
+   [
+    "National Weather Service San Diego (San Bernardino Mountains)",
+    "https://www.weather.gov/sgx/"
+   ]
+  ],
+  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check Caltrans before you drive: forecasters warn that travel could be very difficult to impossible, and tell people around Lake Tahoe to be ready to stay where they are for several days. Cameras can drop offline in a storm.",
+  "coords": {
+   "boreal-california-busy-slopes-on-donner-summit": [
+    39.336,
+    -120.35
+   ],
+   "donner-ski-ranch-california-the-deck-and-the-slopes": [
+    39.318,
+    -120.33
+   ],
+   "donner-pass-california-trains-at-norden": [
+    39.318,
+    -120.358
+   ],
+   "palisades-tahoe-snow-at-high-camp": [
+    39.197,
+    -120.257
+   ],
+   "palisades-tahoe-ski-resort-palisades-bas": [
+    39.197,
+    -120.236
+   ],
+   "palisades-tahoe-snowy-peaks-from-far-east-top": [
+    39.199,
+    -120.231
+   ],
+   "tahoe-donner-california-the-top-of-the-snowbird-lift": [
+    39.353,
+    -120.26
+   ],
+   "south-lake-tahoe-airport-the-runway-and-the-mountains": [
+    38.894,
+    -119.995
+   ],
+   "reno-arch-camera": [
+    39.528,
+    -119.814
+   ],
+   "sierra-at-tahoe-grandview": [
+    38.8,
+    -120.081
+   ],
+   "sierra-at-tahoe-the-slopes-of-west-bowl": [
+    38.8,
+    -120.081
+   ],
+   "bear-valley-mountain-resort-summit": [
+    38.492,
+    -120.044
+   ],
+   "dodge-ridge-chairlift-at-the-summit": [
+    38.18,
+    -119.96
+   ],
+   "dodge-ridge-mountain-resort-base-area": [
+    38.19,
+    -119.956
+   ],
+   "strawberry-general-store-highway-108-cal": [
+    38.198,
+    -120.01
+   ],
+   "china-peak-california-the-summit-and-huntington-lake": [
+    37.237,
+    -119.157
+   ],
+   "mammoth-mountain-the-summit": [
+    37.631,
+    -119.033
+   ],
+   "main-lodge-woolly": [
+    37.651,
+    -119.037
+   ],
+   "mammoth-mountain-mccoy-station": [
+    37.642,
+    -119.033
+   ],
+   "mammoth-mountain-canyon-lodge": [
+    37.647,
+    -119.003
+   ],
+   "the-village": [
+    37.65,
+    -118.985
+   ],
+   "june-mountain-the-upper-slopes": [
+    37.747,
+    -119.09
+   ],
+   "snow-summit-slopeside": [
+    34.236,
+    -116.889
+   ],
+   "bear-mountain-big-bear-the-base-area-and-the-slopes": [
+    34.228,
+    -116.861
+   ],
+   "big-bear-lake": [
+    34.244,
+    -116.911
+   ],
+   "snow-valley-california-the-view-from-slide-peak": [
+    34.217,
+    -117.04
+   ],
+   "bear-valley-california-slopes-at-the-base-area": [
+    38.492,
+    -120.043
+   ],
+   "mammoth-mountain-chair-14-outpost": [
+    37.645,
+    -119.06
+   ],
+   "mammoth-lakes-tamarack-lodge": [
+    37.614,
+    -119.006
+   ],
+   "june-mountain-by-the-chalet": [
+    37.757,
+    -119.09
+   ]
+  }
+ },
+ {
+  "slug": "east-coast-noreaster-december-2026",
+  "status": "live",
+  "published": "2026-12-27",
+  "updated": "2026-12-27",
+  "until": "2026-12-29",
+  "short": "East Coast: nor’easter",
+  "title": "East Coast nor’easter, live: from the Jersey Shore to Maine, cam by cam",
+  "metaTitle": "Nor’easter live cams, East Coast, December 2026 | Watch This Cam",
+  "desc": "Watch the nor’easter live on the US East Coast: webcams in Boston, Cape Cod, New York Harbor, Long Island, the Jersey Shore, Maine and snowy Vermont, with the official warnings updated live.",
+  "lede": "A strong coastal storm is forecast to move up the East Coast of the United States from Sunday night, with high wind, heavy rain and coastal flooding on Monday. These are the live cameras along its way, from Maryland to Maine and up in the snow of Vermont, the Adirondacks and Virginia, with the warnings in force right now and the weather at each camera. The US National Weather Service has a High Wind Warning out for Boston, Cape Cod, Martha’s Vineyard and Nantucket, and Coastal Flood Watches from Delaware to southern Maine. Many rivers in New Jersey and New England are still high after the heavy rain of the last few days, so more rain could make them flood again.",
+  "asOf": "Sunday 27 December 2026, before 3 am Eastern time",
+  "facts": [
+   {
+    "t": "Boston and the east coast of Massachusetts, Cape Cod, Martha’s Vineyard, Nantucket and Block Island: gusts up to 65 mph (105 km/h) are expected, with trees and power lines blown down and power outages. High Wind Warning from 10 am to 10 pm Monday. Water 1 to 2 ft (30 to 60 cm) above ground level is possible in low places near the shore from the New Hampshire line to the Cape and the islands on Monday afternoon.",
+    "src": "NWS Boston"
+   },
+   {
+    "t": "New York City, Long Island and southern Connecticut: gusts up to 60 mph (97 km/h) are possible. High Wind Watch from 4 am to 7 pm Monday. 1.5 to 3 inches (4 to 8 cm) of rain are forecast from late Sunday night through late Monday night.",
+    "src": "NWS New York"
+   },
+   {
+    "t": "The ocean side of Long Island: breaking waves of 8 to 12 ft (2.4 to 3.7 m), with widespread beach flooding and dune erosion around high tide. Water 1½ to 2½ ft (45 to 75 cm) above ground level is possible in low places near the shore, and 3 ft (90 cm) in some spots. In Brooklyn, Manhattan and Staten Island it is 1 to 2 ft (30 to 60 cm). Coastal Flood Watch from 10 am Monday.",
+    "src": "NWS New York"
+   },
+   {
+    "t": "New Jersey, Delaware and the Philadelphia area: 1 to 3 inches (3 to 8 cm) of rain between Sunday night and Monday night, and gusts up to 60 mph (97 km/h) possible in most of the area on Monday. On the coast, water 1 to 2 ft (30 to 60 cm) above ground level is possible in low places from Monday morning, with significant beach erosion possible.",
+    "src": "NWS Mount Holly"
+   },
+   {
+    "t": "The coast of New Hampshire and southern Maine: around 2 ft (60 cm) of storm surge with large waves may lead to moderate flooding between noon and 4 pm Monday. Gusts up to 55 mph (89 km/h) are possible from Monday afternoon through late Monday night, as far up the coast as Knox County and coastal Waldo County.",
+    "src": "NWS Gray"
+   },
+   {
+    "t": "The Adirondacks and northern New York: 6 to 16 inches (15 to 41 cm) of heavy, wet snow in Franklin, western Clinton and western Essex counties. Winter Storm Warning from 10 am Monday to 1 pm Tuesday. Along the Green Mountains of Vermont 4 to 16 inches (10 to 41 cm) are possible, under a Winter Storm Watch until 1 pm Tuesday.",
+    "src": "NWS Burlington"
+   },
+   {
+    "t": "The Blue Ridge in northern and central Virginia: 3 to 6 inches (8 to 15 cm) of heavy, wet snow above 1,500 ft, 6 to 10 inches (15 to 25 cm) above 2,500 ft and 10 to 15 inches (25 to 38 cm) above 3,500 ft are possible. Gusts could reach 60 mph (97 km/h) on Monday morning. Winter Storm Warning from 6 pm Sunday to noon Monday.",
+    "src": "NWS Baltimore/Washington"
+   }
+  ],
+  "alerts": {
+   "areas": [
+    "MA",
+    "NY",
+    "NJ",
+    "CT",
+    "RI",
+    "DE",
+    "MD",
+    "NH",
+    "ME",
+    "VT",
+    "VA"
+   ],
+   "match": "High Wind Warning|High Wind Watch|Coastal Flood Warning|Coastal Flood Watch|Coastal Flood Advisory|Winter Storm|Blizzard|Flood Watch"
+  },
+  "sections": [
+   {
+    "h": "Boston, Cape Cod and the islands",
+    "p": "This is where the High Wind Warning is, from 10 am to 10 pm on Monday. Boston Light stands on a small island at the mouth of the harbor. Marconi Beach and Chatham are on the outer side of Cape Cod. The ferries to Martha’s Vineyard and Nantucket cross the water south of the Cape.",
+    "ids": [
+     "boston-harbor-massachusetts-hyatt-regenc",
+     "boston-light-the-open-atlantic",
+     "nahant-massachusetts-waves-on-the-long-beach",
+     "plum-island-beach-newburyport",
+     "newburyport-the-mouth-of-the-merrimack",
+     "salisbury-beach-massachusetts-north",
+     "provincetown-cape-cod-whale-watch-pier",
+     "marconi-beach-cape-cod-waves-on-the-sand",
+     "chatham-cape-cod-fish-pier",
+     "woods-hole-the-harbor-and-the-martha-s-v",
+     "martha-s-vineyard-ferry-cam",
+     "lower-main-street-nantucket"
+    ]
+   },
+   {
+    "h": "New York Harbor and Long Island",
+    "p": "Watch the height of the water in the harbor, and the waves on the ocean beaches from Westhampton to East Hampton. The high tide to watch is the one late on Monday morning or early on Monday afternoon. Gin Beach is by the inlet at Montauk.",
+    "ids": [
+     "new-york-city-harbor-brooklyn-new-york",
+     "new-york-city-new-york-harbor-brooklyn-m",
+     "nyc-brooklyn-bridge-lower-manhattan-new-",
+     "westhampton-pikes-beach",
+     "westhampton-rogers-beach",
+     "hamptons-com-surf-ponquogue-beach-pavili",
+     "southampton-coopers-beach",
+     "east-hampton-main-beach-surf-and-weather",
+     "montauk-gin-beach-and-the-inlet"
+    ]
+   },
+   {
+    "h": "The Jersey Shore, Delaware and Ocean City, Maryland",
+    "p": "The storm comes up from the south. The rain starts here on Sunday night, and the strongest wind is forecast for Monday. In New Jersey and Delaware, coastal flooding is possible on Monday, from the morning into the afternoon.",
+    "ids": [
+     "highlands-new-jersey-fishing-boats-at-bahrs-landing",
+     "shark-river-at-belmar-boats-at-the-docks",
+     "resorts-casino-hotel-beach-camera",
+     "margate-city-the-beach-view-to-the-north",
+     "ocean-city-nj-fishing-pier-and-castaway-",
+     "sea-isle-city-beach-patrol-cam",
+     "north-wildwood-wave-cam",
+     "cape-may-cove-and-the-cape-may-lighthous",
+     "lewes-yacht-club-delaware",
+     "rehoboth-beach-boardwalk-from-the-boardw",
+     "ocean-city-maryland-the-oceanfront"
+    ]
+   },
+   {
+    "h": "New Hampshire and Maine",
+    "p": "The wind gets here last, from Monday afternoon and into the night. Hampton Beach, York Beach, Ogunquit and Kennebunk are all inside the Coastal Flood Watch for Monday afternoon.",
+    "ids": [
+     "hampton-beach-new-hampshire",
+     "york-beach-maine-anchorage-inn-north-vie",
+     "marginal-way-ogunquit-maine-view",
+     "seaside-inn-kennebunk-beach-maine-us",
+     "higgins-beach-scarborough-maine",
+     "portland-head-light-view-of-casco-bay"
+    ]
+   },
+   {
+    "h": "The snow side: Vermont, the Adirondacks and the Blue Ridge",
+    "p": "Away from the coast and higher up, the same storm brings heavy, wet snow. In Virginia it is forecast for Sunday night and Monday morning. In the Adirondacks and Vermont it lasts until Tuesday. Staunton is down in the valley beside the Blue Ridge, where less snow is forecast than on the ridges.",
+    "ids": [
+     "staunton-virginia-historic-east-beverley-street",
+     "mirror-lake",
+     "tas-electronics-old-forge-hardware-camer",
+     "smugglers-notch-resort-base-lodge",
+     "bolton-valley-vermont-the-chairlift-at-vista-peak",
+     "middlebury-snowbowl-vermont-the-worth-mountain-lift",
+     "summit-at-stratton-mountain-resort",
+     "base-at-stratton-mountain-resort"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "National Weather Service Boston",
+    "https://www.weather.gov/box/"
+   ],
+   [
+    "National Weather Service New York",
+    "https://www.weather.gov/okx/"
+   ],
+   [
+    "National Weather Service Mount Holly (New Jersey, Delaware, Philadelphia)",
+    "https://www.weather.gov/phi/"
+   ],
+   [
+    "National Weather Service Gray (Maine and New Hampshire)",
+    "https://www.weather.gov/gyx/"
+   ],
+   [
+    "National Weather Service Burlington (Vermont and northern New York)",
+    "https://www.weather.gov/btv/"
+   ],
+   [
+    "National Weather Service Baltimore/Washington",
+    "https://www.weather.gov/lwx/"
+   ]
+  ],
+  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and your local officials. Stay well back from the water, and never drive through a flooded road. Cameras can drop offline in a storm.",
+  "coords": {
+   "boston-harbor-massachusetts-hyatt-regenc": [
+    42.36,
+    -71.027
+   ],
+   "nahant-massachusetts-waves-on-the-long-beach": [
+    42.446,
+    -70.939
+   ],
+   "plum-island-beach-newburyport": [
+    42.8,
+    -70.81
+   ],
+   "newburyport-the-mouth-of-the-merrimack": [
+    42.818,
+    -70.82
+   ],
+   "salisbury-beach-massachusetts-north": [
+    42.84,
+    -70.815
+   ],
+   "provincetown-cape-cod-whale-watch-pier": [
+    42.049,
+    -70.183
+   ],
+   "chatham-cape-cod-fish-pier": [
+    41.688,
+    -69.951
+   ],
+   "woods-hole-the-harbor-and-the-martha-s-v": [
+    41.523,
+    -70.669
+   ],
+   "martha-s-vineyard-ferry-cam": [
+    41.455,
+    -70.602
+   ],
+   "lower-main-street-nantucket": [
+    41.284,
+    -70.097
+   ],
+   "new-york-city-harbor-brooklyn-new-york": [
+    40.68,
+    -74.02
+   ],
+   "new-york-city-new-york-harbor-brooklyn-m": [
+    40.7,
+    -74
+   ],
+   "nyc-brooklyn-bridge-lower-manhattan-new-": [
+    40.704,
+    -73.99
+   ],
+   "westhampton-pikes-beach": [
+    40.785,
+    -72.69
+   ],
+   "westhampton-rogers-beach": [
+    40.796,
+    -72.64
+   ],
+   "hamptons-com-surf-ponquogue-beach-pavili": [
+    40.842,
+    -72.5
+   ],
+   "southampton-coopers-beach": [
+    40.867,
+    -72.41
+   ],
+   "east-hampton-main-beach-surf-and-weather": [
+    40.944,
+    -72.185
+   ],
+   "montauk-gin-beach-and-the-inlet": [
+    41.077,
+    -71.93
+   ],
+   "highlands-new-jersey-fishing-boats-at-bahrs-landing": [
+    40.404,
+    -73.992
+   ],
+   "resorts-casino-hotel-beach-camera": [
+    39.359,
+    -74.421
+   ],
+   "margate-city-the-beach-view-to-the-north": [
+    39.327,
+    -74.503
+   ],
+   "ocean-city-nj-fishing-pier-and-castaway-": [
+    39.275,
+    -74.568
+   ],
+   "sea-isle-city-beach-patrol-cam": [
+    39.153,
+    -74.692
+   ],
+   "north-wildwood-wave-cam": [
+    39.001,
+    -74.791
+   ],
+   "cape-may-cove-and-the-cape-may-lighthous": [
+    38.932,
+    -74.945
+   ],
+   "lewes-yacht-club-delaware": [
+    38.783,
+    -75.12
+   ],
+   "rehoboth-beach-boardwalk-from-the-boardw": [
+    38.717,
+    -75.076
+   ],
+   "ocean-city-maryland-the-oceanfront": [
+    38.33,
+    -75.085
+   ],
+   "hampton-beach-new-hampshire": [
+    42.908,
+    -70.811
+   ],
+   "york-beach-maine-anchorage-inn-north-vie": [
+    43.17,
+    -70.61
+   ],
+   "marginal-way-ogunquit-maine-view": [
+    43.244,
+    -70.59
+   ],
+   "seaside-inn-kennebunk-beach-maine-us": [
+    43.348,
+    -70.476
+   ],
+   "higgins-beach-scarborough-maine": [
+    43.561,
+    -70.273
+   ],
+   "portland-head-light-view-of-casco-bay": [
+    43.623,
+    -70.208
+   ],
+   "staunton-virginia-historic-east-beverley-street": [
+    38.15,
+    -79.073
+   ],
+   "mirror-lake": [
+    44.29,
+    -73.982
+   ],
+   "tas-electronics-old-forge-hardware-camer": [
+    43.71,
+    -74.973
+   ],
+   "smugglers-notch-resort-base-lodge": [
+    44.573,
+    -72.768
+   ],
+   "bolton-valley-vermont-the-chairlift-at-vista-peak": [
+    44.417,
+    -72.855
+   ],
+   "middlebury-snowbowl-vermont-the-worth-mountain-lift": [
+    43.935,
+    -72.957
+   ],
+   "summit-at-stratton-mountain-resort": [
+    43.086,
+    -72.925
+   ],
+   "base-at-stratton-mountain-resort": [
+    43.113,
+    -72.908
+   ]
+  }
+ },
+ {
+  "slug": "west-coast-big-surf-king-tides-december-2026",
+  "status": "ended",
   "published": "2026-12-26",
   "updated": "2026-12-26",
-  "until": "2026-12-28",
+  "until": "2026-12-27",
   "short": "West Coast: big surf and king tides",
   "title": "West Coast big surf and king tides, live: the Pacific coast cam by cam",
   "metaTitle": "West Coast big surf and king tides live cams, December 2026 | Watch This Cam",
-  "desc": "Watch the big surf and king tides live on the US West Coast: webcams at Seaside, Depoe Bay, Coos Bay, San Francisco, Pacifica, Santa Cruz, Los Angeles and San Diego, with the official warnings updated live.",
-  "lede": "Very big waves and very high tides are arriving together on the Pacific coast of the United States this weekend. The US National Weather Service has High Surf Warnings out for the southern Oregon coast and part of the Washington coast, with surf advisories for most of the coast of California. There are also Coastal Flood Warnings around Puget Sound, Humboldt Bay, San Francisco Bay and the southern part of Monterey Bay on Saturday. These are the live cameras along that coast, with the warnings in force right now and the weather at each camera.",
-  "asOf": "Friday 25 December 2026, up to midnight Pacific time",
+  "desc": "Watch the big surf and king tides live on the US West Coast: webcams at Seaside, Depoe Bay, Coos Bay, Pacifica, San Francisco and Santa Cruz, with the official warnings updated live.",
+  "lede": "Very big waves and very high tides are arriving together on the Pacific coast of the United States this weekend. The US National Weather Service has High Surf Warnings out for the southern Oregon coast and part of the Washington coast, with surf advisories down to Big Sur in California. There are also Coastal Flood Warnings around Puget Sound, Humboldt Bay, San Francisco Bay and the southern part of Monterey Bay on Saturday. These are the live cameras along that coast, with the warnings in force right now and the weather at each camera.",
+  "asOf": "Friday 25 December 2026, late evening Pacific time",
   "facts": [
    {
     "t": "Southern Oregon, in Douglas, Coos and Curry counties: breaking waves of 25 to 30 ft (8 to 9 m), with significant beach erosion and damage to infrastructure expected. High Surf Warning from 4 am Saturday to 10 am Sunday. King tides last through Saturday, with a Coastal Flood Advisory from 9 am to 3 pm.",
-    "src": "NWS Medford",
-    "end": "2026-12-27T18:00:00Z"
+    "src": "NWS Medford"
    },
    {
     "t": "Northern and central Oregon and the south Washington coast: breakers up to 25 to 30 ft (8 to 9 m). High Surf Advisory, a step below a warning, from 10 am Saturday to 10 am Sunday. Minor flooding is expected in low places near bays and rivers from 11 am to 5 pm Saturday.",
-    "src": "NWS Portland",
-    "end": "2026-12-27T18:00:00Z"
+    "src": "NWS Portland"
    },
    {
     "t": "Grays Harbor County and the northern Washington coast: dangerously large breaking waves, under a High Surf Warning from 10 am Saturday to 4 am Sunday. Water 3½ to 4 ft (107 to 122 cm) above ground level is possible along low shorelines. Coastal Flood Warning from 11 am to 5 pm Saturday.",
-    "src": "NWS Seattle",
-    "end": "2026-12-27T12:00:00Z"
+    "src": "NWS Seattle"
    },
    {
     "t": "Seattle and much of Puget Sound: water 3 to 3¾ ft (90 to 115 cm) above ground level is possible along low shorelines, with numerous road closures expected. This one is early: the Coastal Flood Warning runs from 4 am to 10 am Saturday, and from 5 am to 11 am in the San Juan Islands and around Bellingham.",
-    "src": "NWS Seattle",
-    "end": "2026-12-26T19:00:00Z"
+    "src": "NWS Seattle"
    },
    {
     "t": "California’s north coast, from Del Norte to Mendocino: breaking waves of 22 to 25 ft (7 to 8 m). High Surf Advisory from 1 pm Saturday to 1 pm Sunday. Moderate flooding is forecast around Humboldt Bay, with a Coastal Flood Warning from 11 am to 3 pm Saturday.",
-    "src": "NWS Eureka",
-    "end": "2026-12-27T21:00:00Z"
+    "src": "NWS Eureka"
    },
    {
     "t": "San Francisco, Point Reyes, Pacifica, Santa Cruz and Big Sur: breaking waves of 20 to 25 ft (6 to 8 m) on well exposed beaches. High Surf Advisory from 4 pm Saturday to 4 pm Sunday. San Francisco’s high tide is forecast at 2.3 ft (70 cm) above normal at 12:24 pm Saturday. Coastal Flood Warning for the city and the Bay shore until 3 pm.",
-    "src": "NWS San Francisco Bay Area",
-    "end": "2026-12-28T00:00:00Z"
-   },
-   {
-    "t": "San Luis Obispo County and the Central Coast of Santa Barbara County: breaking waves of 12 to 16 ft (4 to 5 m). High Surf Advisory until 4 pm on Monday. There is also a Coastal Flood Advisory until 1 pm on Sunday, for minor to moderate flooding around the morning high tide, at about 11 am on Saturday.",
-    "src": "NWS Los Angeles/Oxnard",
-    "end": "2026-12-29T00:00:00Z"
-   },
-   {
-    "t": "Ventura County: breaking waves of 7 to 10 ft (2 to 3 m). High Surf Advisory until 4 pm on Monday, and Coastal Flood Advisory until 1 pm on Sunday. The high tide comes at about 10 am on Saturday.",
-    "src": "NWS Los Angeles/Oxnard",
-    "end": "2026-12-29T00:00:00Z"
-   },
-   {
-    "t": "Santa Barbara, Malibu and the Los Angeles County beaches: minor to moderate flooding around the morning high tide, between about 10 and 10:30 am on Saturday. Coastal Flood Advisory until noon on Saturday. For Malibu and the Los Angeles beaches a High Surf Advisory follows from 4 am on Sunday to 4 pm on Monday, for breaking waves of 5 to 7 ft (about 2 m).",
-    "src": "NWS Los Angeles/Oxnard",
-    "end": "2026-12-29T00:00:00Z"
-   },
-   {
-    "t": "Orange County and San Diego County: minor flooding around the high tides, with a Coastal Flood Advisory until 2 pm on Sunday. San Diego County also has a High Surf Advisory from 4 am on Sunday to 4 pm on Thursday, for breaking waves of 4 to 8 ft (1 to 2.5 m) and sets of up to 10 ft (3 m).",
-    "src": "NWS San Diego",
-    "end": "2027-01-01T00:00:00Z"
+    "src": "NWS San Francisco Bay Area"
    }
   ],
   "alerts": {
@@ -97,7 +700,7 @@
    },
    {
     "h": "Pacifica and the Northern California coast",
-    "p": "The biggest waves here are forecast from Saturday afternoon into Sunday. Pacifica has five cameras on the surf, and three of them are at the pier or right beside it. The Farallon Islands are out in the ocean, west of San Francisco. Trinidad and Fort Bragg are much further up the coast.",
+    "p": "The biggest waves here are forecast from Saturday afternoon into Sunday. Pacifica has five cameras on the surf, and three of them are at the pier or right beside it. The Farallon Islands are out in the ocean, west of San Francisco.",
     "ids": [
      "pacifica-pier-surf-and-beach",
      "pacifica-california-the-surf-at-sharp-park-beach",
@@ -107,77 +710,19 @@
      "farallon-islands",
      "point-reyes-national-seashore",
      "bodega-bay-california-horseshoe-cove",
-     "redwood-coast-the-pacific-from-the-kuchel-visitor-centre",
-     "trinidad-california-the-harbor-below-trinidad-head",
-     "fort-bragg-california-noyo-headlands"
+     "redwood-coast-the-pacific-from-the-kuchel-visitor-centre"
     ]
    },
    {
     "h": "San Francisco Bay, Santa Cruz and Monterey",
-    "p": "The Bay cameras do not see the open ocean. The high tide is the thing to watch there, a little after noon on Saturday. Santa Cruz and Monterey look out over Monterey Bay. Sunset State Beach, near Watsonville, sends still pictures, only by day.",
+    "p": "The Bay cameras do not see the open ocean. The high tide is the thing to watch there, a little after noon on Saturday. Santa Cruz and Monterey look out over Monterey Bay.",
     "ids": [
      "san-francisco-aquatic-park-from-the-dolp",
      "san-francisco-bay-from-pier-23-cafe",
      "mersea-restaurant-bay-view-san-francisco",
      "santa-cruz-the-sea-and-west-cliff",
      "santa-cruz-beach-and-wharf",
-     "monterey-bay",
-     "treasure-island-california",
-     "san-francisco-oakland-bay-bridge-camera",
-     "san-francisco-golden-gate-bridge-and-pal",
-     "ayala-cove",
-     "sunset-state-beach",
-     "sunset-state-beach-along-the-shore",
-     "monterey-highway-1-bends-past-the-lake-at-del-monte"
-    ]
-   },
-   {
-    "h": "Morro Bay, Pismo Beach and Santa Barbara",
-    "nav": "Morro Bay to Santa Barbara",
-    "p": "Morro Bay and Pismo Beach are in San Luis Obispo County, inside the High Surf Advisory until Monday afternoon. The Morro Bay camera looks over the sheltered harbor, not the open beach. Campus Point, Summerland and Carpinteria are further south, on the Santa Barbara coast.",
-    "ids": [
-     "morro-bay-yacht-club",
-     "pismo-beach-the-long-curve-of-the-bay",
-     "summerland-pacific-ocean-beside-the-freeway",
-     "carpinteria-highway-101-beside-the-pacific",
-     "santa-barbara-the-surf-at-campus-point"
-    ]
-   },
-   {
-    "h": "Los Angeles and Orange County",
-    "p": "The waves are smaller here, but the tides are high. Watch the water climb the beach around the morning high tide.",
-    "ids": [
-     "malibu-beach",
-     "santa-monica-beach-pier-california",
-     "venice-beach-surf",
-     "venice-beach-the-boardwalk",
-     "los-angeles-venice-beach-venice-v-hotel-",
-     "venice-beach-north-boardwalk",
-     "manhattan-beach-and-surf-report",
-     "redondo-beach-the-pier",
-     "redondo-beach-the-harbor",
-     "seal-beach-harbor-and-marina",
-     "huntington-beach-california-the-sand-and-the-pier",
-     "seal-beach-water-channel-in-the-los-cerritos-wetlands",
-     "huntington-beach-pier",
-     "catalina-island-west-end-overlook"
-    ]
-   },
-   {
-    "h": "Oceanside and San Diego",
-    "p": "Two views of the surf at Oceanside Pier, two road cameras where Interstate 5 passes a tidal lagoon, then the water around San Diego.",
-    "ids": [
-     "oceanside-pier-wide-view-from-the-roofto",
-     "the-rooftop-bar",
-     "carlsbad-interstate-5-across-batiquitos-lagoon",
-     "solana-beach-interstate-5-at-san-elijo-lagoon",
-     "san-diego-mission-bay",
-     "san-diego-point-loma",
-     "san-diego-shelter-island",
-     "san-diego-skyline-across-the-bay-from-shelter-island",
-     "san-diego-harbor-island",
-     "san-diego-bay-the-seaport-village-side",
-     "san-diego"
+     "monterey-bay"
     ]
    },
    {
@@ -214,150 +759,10 @@
    [
     "National Weather Service San Francisco Bay Area",
     "https://www.weather.gov/mtr/"
-   ],
-   [
-    "National Weather Service Los Angeles/Oxnard",
-    "https://www.weather.gov/lox/"
-   ],
-   [
-    "National Weather Service San Diego",
-    "https://www.weather.gov/sgx/"
-   ],
-   [
-    "NOAA tides: San Francisco gauge",
-    "https://tidesandcurrents.noaa.gov/stationhome.html?id=9414290"
-   ],
-   [
-    "California King Tides Project (California Coastal Commission)",
-    "https://www.coastal.ca.gov/kingtides/"
    ]
   ],
   "safety": "This page is not a forecast. If you are on the coast, follow the National Weather Service and stay well back from the water: forecasters warn that waves can sweep people off beaches, rocks and jetties without warning. Never drive through a flooded road. Cameras can drop offline in a storm.",
   "coords": {
-   "san-francisco-aquatic-park-from-the-dolp": [
-    37.808,
-    -122.422
-   ],
-   "san-francisco-bay-from-pier-23-cafe": [
-    37.803,
-    -122.401
-   ],
-   "mersea-restaurant-bay-view-san-francisco": [
-    37.824,
-    -122.371
-   ],
-   "monterey-bay": [
-    36.618,
-    -121.902
-   ],
-   "morro-bay-yacht-club": [
-    35.369,
-    -120.854
-   ],
-   "malibu-beach": [
-    34.035,
-    -118.68
-   ],
-   "santa-monica-beach-pier-california": [
-    34.009,
-    -118.499
-   ],
-   "venice-beach-surf": [
-    33.985,
-    -118.473
-   ],
-   "venice-beach-north-boardwalk": [
-    33.99,
-    -118.476
-   ],
-   "manhattan-beach-and-surf-report": [
-    33.884,
-    -118.412
-   ],
-   "redondo-beach-the-harbor": [
-    33.845,
-    -118.396
-   ],
-   "seal-beach-harbor-and-marina": [
-    33.741,
-    -118.108
-   ],
-   "huntington-beach-pier": [
-    33.655,
-    -118.003
-   ],
-   "oceanside-pier-wide-view-from-the-roofto": [
-    33.194,
-    -117.384
-   ],
-   "the-rooftop-bar": [
-    33.194,
-    -117.384
-   ],
-   "san-diego-mission-bay": [
-    32.775,
-    -117.23
-   ],
-   "san-diego-point-loma": [
-    32.69,
-    -117.24
-   ],
-   "san-diego-shelter-island": [
-    32.714,
-    -117.226
-   ],
-   "san-diego-harbor-island": [
-    32.725,
-    -117.195
-   ],
-   "san-diego-bay-the-seaport-village-side": [
-    32.708,
-    -117.17
-   ],
-   "san-francisco-golden-gate-bridge-and-pal": [
-    37.803,
-    -122.448
-   ],
-   "san-francisco-oakland-bay-bridge-camera": [
-    37.798,
-    -122.378
-   ],
-   "treasure-island-california": [
-    37.8238,
-    -122.3704
-   ],
-   "pacifica-pier-closeup-pacifica-ca": [
-    37.634,
-    -122.496
-   ],
-   "pacifica-pier-surf-and-beach": [
-    37.633,
-    -122.495
-   ],
-   "pacifica-california-the-surf-at-sharp-park-beach": [
-    37.632,
-    -122.494
-   ],
-   "venice-beach-the-boardwalk": [
-    33.986,
-    -118.473
-   ],
-   "los-angeles-venice-beach-venice-v-hotel-": [
-    33.988,
-    -118.474
-   ],
-   "redondo-beach-the-pier": [
-    33.839,
-    -118.391
-   ],
-   "catalina-island-west-end-overlook": [
-    33.479,
-    -118.605
-   ],
-   "san-diego": [
-    32.7105,
-    -117.1735
-   ],
    "shilshole-bay-from-the-ballard-elks-padd": [
     47.687,
     -122.402
@@ -406,6 +811,18 @@
     37.698,
     -123.002
    ],
+   "pacifica-california-the-surf-at-sharp-park-beach": [
+    37.632,
+    -122.494
+   ],
+   "pacifica-pier-surf-and-beach": [
+    37.633,
+    -122.495
+   ],
+   "pacifica-pier-closeup-pacifica-ca": [
+    37.634,
+    -122.496
+   ],
    "mori-point-pacifica-ca": [
     37.618,
     -122.498
@@ -413,179 +830,292 @@
    "pacifica-linda-mar-beach": [
     37.598,
     -122.5
+   ],
+   "san-francisco-aquatic-park-from-the-dolp": [
+    37.808,
+    -122.422
+   ],
+   "san-francisco-bay-from-pier-23-cafe": [
+    37.803,
+    -122.401
+   ],
+   "mersea-restaurant-bay-view-san-francisco": [
+    37.824,
+    -122.371
+   ],
+   "monterey-bay": [
+    36.618,
+    -121.902
    ]
+  }
+ },
+ {
+  "slug": "california-christmas-snow-storm-december-2026",
+  "status": "ended",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "until": "2026-12-27",
+  "short": "California: Christmas snow storm",
+  "title": "California’s Christmas snow storm, live: the Sierra cam by cam",
+  "metaTitle": "California Christmas snow storm live cams, December 2026 | Watch This Cam",
+  "desc": "Watch the Christmas snow storm in California live: webcams on Interstate 80 at Donner Summit, Highway 50, Lake Tahoe, Palisades Tahoe, Mammoth Mountain and Mount Shasta, with the official warnings updated live.",
+  "lede": "Two storms are bringing heavy snow to the mountains of California over the Christmas weekend. The US National Weather Service has a Winter Storm Warning out for the northern Sierra until Sunday morning, including Interstate 80 and Highway 50, and a second round of heavy snow is forecast for Saturday. These are the live cameras on those roads and ski slopes, with the warnings in force right now and the temperature, snow and wind at each camera.",
+  "asOf": "Thursday 24 December 2026, late evening Pacific time",
+  "facts": [
+   {
+    "t": "Northern Sierra and southern Cascades, including Interstate 80 and Highway 50: 1 to 3 ft (30 to 90 cm) of snow above 5,000 ft, and up to 1 ft (30 cm) between 4,000 and 5,000 ft, by Sunday morning. Winter Storm Warning from 4 pm Thursday to 10 am Sunday.",
+    "src": "NWS Sacramento"
+   },
+   {
+    "t": "The snow comes in two rounds. The first is on Thursday evening and overnight, at 1 to 2 inches (3 to 5 cm) an hour at times. A brief lull is forecast from Friday afternoon, Christmas Day, into early Saturday. Heavy snow returns on Saturday, with the strongest winds.",
+    "src": "NWS Sacramento"
+   },
+   {
+    "t": "Lake Tahoe area on Saturday: 3 to 10 inches (8 to 25 cm) of snow, 10 to 20 inches (25 to 50 cm) above 7,000 ft, and up to 2 ft (60 cm) in places along the Sierra crest. Ridge top gusts up to 90 mph (145 km/h), and waves of 2 to 5 ft (0.6 to 1.5 m) on the lake. Winter Storm Warning from 4 am to 10 pm Saturday, after a lower-level snow advisory until 10 am on Christmas Day.",
+    "src": "NWS Reno"
+   },
+   {
+    "t": "Mammoth, June Mountain and Highway 395 in Mono County: 3 to 8 inches (8 to 20 cm) along and west of the highway on Saturday, and 10 to 15 inches (25 to 38 cm) near the Sierra crest. This is a Winter Weather Advisory, a step below a warning, from 4 am to 10 pm Saturday.",
+    "src": "NWS Reno"
+   },
+   {
+    "t": "Around Mount Shasta, including Interstate 5 south of Weed: 4 to 12 inches (10 to 30 cm) above 3,000 ft on Saturday, and 12 to 24 inches (30 to 60 cm) on higher ground, with gusts up to 55 mph (89 km/h). Winter Storm Warning from 1 am to 10 pm Saturday.",
+    "src": "NWS Medford"
+   },
+   {
+    "t": "Shasta County mountains: up to 1 ft (30 cm) of snow above 2,000 ft and up to 2 ft (60 cm) over the peaks by Sunday morning. Winter Storm Warning until 10 pm Saturday.",
+    "src": "NWS Sacramento"
+   }
+  ],
+  "alerts": {
+   "areas": [
+    "CA",
+    "NV"
+   ],
+   "match": "Winter Storm|Blizzard|High Wind Warning|Avalanche|Winter Weather Advisory"
   },
-  "start": [
-   "lincoln-city-oregon-breakers-at-chinook-winds",
-   "huntington-beach-california-the-sand-and-the-pier",
-   "depoe-bay-harbour-entrance"
-  ]
+  "sections": [
+   {
+    "h": "Interstate 80 and Donner Summit",
+    "p": "The main road over the Sierra, inside the Winter Storm Warning until Sunday morning. The road views come from Caltrans. Boreal and Donner Ski Ranch are ski areas right by the summit.",
+    "ids": [
+     "hwy-80-at-soda-springs-eb",
+     "castle-peak-high-freeway-near-donner-summit",
+     "hwy-80-at-kingvale-wb",
+     "boreal-california-busy-slopes-on-donner-summit",
+     "donner-ski-ranch-california-the-deck-and-the-slopes"
+    ]
+   },
+   {
+    "h": "Truckee, Palisades and Lake Tahoe",
+    "p": "The biggest snow here is forecast for Saturday. Palisades has a camera at High Camp, up on the mountain, and others lower down. Brockway Summit is the pass between Truckee and the north shore of the lake.",
+    "ids": [
+     "palisades-tahoe-snow-at-high-camp",
+     "palisades-tahoe-ski-resort-palisades-bas",
+     "palisades-tahoe-snowy-peaks-from-far-east-top",
+     "tahoe-donner-california-the-top-of-the-snowbird-lift",
+     "truckee-river-bridge-and-ski-slopes",
+     "hwy-80-at-hwy-89",
+     "hwy-80-at-old-ag-sta",
+     "brockway-summit-forest-pass-above-lake-tahoe",
+     "hwy-28-at-hwy-267-kings-beach",
+     "hwy-89-at-hwy-28",
+     "hwy-50-at-ski-run",
+     "hwy-50-at-meyers"
+    ]
+   },
+   {
+    "h": "Highway 50 and the ski areas to the south",
+    "p": "Echo Summit is where Highway 50 crosses the top of the Sierra. Sierra-at-Tahoe is just off the same road. Bear Valley, Dodge Ridge and Strawberry are further south, on the west side of the Sierra, and all of them are inside the warning until Sunday morning.",
+    "ids": [
+     "hwy-50-at-echo-summit",
+     "hwy-50-at-twin-bridges",
+     "wrights-lake-turn-off-mountain-bend-in-the-forest",
+     "sierra-at-tahoe-grandview",
+     "sierra-at-tahoe-the-slopes-of-west-bowl",
+     "bear-valley-mountain-resort-summit",
+     "dodge-ridge-chairlift-at-the-summit",
+     "dodge-ridge-mountain-resort-base-area",
+     "strawberry-general-store-highway-108-cal"
+    ]
+   },
+   {
+    "h": "Mammoth, June Mountain and Highway 395",
+    "p": "The east side of the range, where the snow is forecast for Saturday. Conway Summit is the highest point on Highway 395.",
+    "ids": [
+     "mammoth-mountain-the-summit",
+     "main-lodge-woolly",
+     "mammoth-mountain-mccoy-station",
+     "mammoth-mountain-canyon-lodge",
+     "june-mountain-the-upper-slopes",
+     "us-395-conway-summit",
+     "us-395-crestview"
+    ]
+   },
+   {
+    "h": "Mount Shasta and Lassen",
+    "p": "The far north of the state. Abrams Lake is on Interstate 5 near Mount Shasta, Hatchet Mountain is on Highway 299, and Fredonyer Summit is on Highway 36.",
+    "ids": [
+     "abrams-lake-nb",
+     "grass-lake",
+     "hatchet-mtn",
+     "lassen-volcanic-national-park-snow-below-mount-diller",
+     "fredonyer-smt",
+     "bogard"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "Caltrans QuickMap: road closures and chain controls",
+    "https://quickmap.dot.ca.gov/"
+   ],
+   [
+    "National Weather Service Sacramento (Interstate 80, Highway 50)",
+    "https://www.weather.gov/sto/"
+   ],
+   [
+    "National Weather Service Reno (Lake Tahoe, Mono County)",
+    "https://www.weather.gov/rev/"
+   ],
+   [
+    "National Weather Service Medford (Mount Shasta)",
+    "https://www.weather.gov/mfr/"
+   ]
+  ],
+  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check Caltrans before you drive: forecasters warn that travel could be very difficult to impossible, with chain controls and delays possible. Cameras can drop offline in a storm.",
+  "coords": {
+   "boreal-california-busy-slopes-on-donner-summit": [
+    39.336,
+    -120.35
+   ],
+   "donner-ski-ranch-california-the-deck-and-the-slopes": [
+    39.318,
+    -120.33
+   ],
+   "palisades-tahoe-snow-at-high-camp": [
+    39.197,
+    -120.257
+   ],
+   "palisades-tahoe-ski-resort-palisades-bas": [
+    39.197,
+    -120.236
+   ],
+   "palisades-tahoe-snowy-peaks-from-far-east-top": [
+    39.199,
+    -120.231
+   ],
+   "tahoe-donner-california-the-top-of-the-snowbird-lift": [
+    39.353,
+    -120.26
+   ],
+   "sierra-at-tahoe-grandview": [
+    38.8,
+    -120.081
+   ],
+   "sierra-at-tahoe-the-slopes-of-west-bowl": [
+    38.8,
+    -120.081
+   ],
+   "bear-valley-mountain-resort-summit": [
+    38.492,
+    -120.044
+   ],
+   "dodge-ridge-chairlift-at-the-summit": [
+    38.18,
+    -119.96
+   ],
+   "dodge-ridge-mountain-resort-base-area": [
+    38.19,
+    -119.956
+   ],
+   "strawberry-general-store-highway-108-cal": [
+    38.198,
+    -120.01
+   ],
+   "mammoth-mountain-the-summit": [
+    37.631,
+    -119.033
+   ],
+   "main-lodge-woolly": [
+    37.651,
+    -119.037
+   ],
+   "mammoth-mountain-mccoy-station": [
+    37.642,
+    -119.033
+   ],
+   "mammoth-mountain-canyon-lodge": [
+    37.647,
+    -119.003
+   ],
+   "june-mountain-the-upper-slopes": [
+    37.747,
+    -119.09
+   ]
+  }
  },
  {
   "slug": "northeast-christmas-eve-storm-december-2026",
-  "status": "live",
+  "status": "ended",
   "published": "2026-12-24",
-  "updated": "2026-12-26",
-  "until": "2026-12-29",
-  "short": "Christmas storm and floods in the Northeast",
-  "title": "Christmas storm and floods, live: the Northeast cam by cam",
-  "metaTitle": "Northeast floods live cams, Christmas 2026 | Watch This Cam",
-  "desc": "Live webcams of the Christmas floods and storm in the US Northeast: the Passaic in New Jersey, the Connecticut River, the Kennebec in Maine and the coast, with the official warnings updated live.",
-  "lede": "The Christmas storm has left rivers in flood from New Jersey to Maine, and the next storm is forecast to bring more heavy rain from Sunday night to Tuesday morning. The Passaic in New Jersey and two rivers in Rhode Island are in major flood, and the Connecticut River at Hartford is forecast to be highest early on Sunday morning. Flood Watches are already out for the new rain. These are the live cameras on the rivers, along the coast and inland, with the warnings in force right now and the weather at each camera.",
-  "asOf": "Saturday 26 December 2026, 3:50 am Eastern time",
+  "updated": "2026-12-24",
+  "until": "2026-12-25",
+  "short": "Northeast coast: Christmas Eve storm",
+  "title": "Christmas Eve storm, live: the Northeast coast cam by cam",
+  "metaTitle": "Christmas Eve storm live cams: New York to Maine, December 2026 | Watch This Cam",
+  "desc": "Watch the Christmas Eve storm live on the US Northeast coast: webcams at New York Harbor, the Hamptons, Montauk, Cape Cod, Martha’s Vineyard, Plum Island and Maine, with the official warnings updated live.",
+  "lede": "A storm is hitting the Northeast coast of the United States on Christmas Eve, with strong south winds, heavy rain and big waves arriving around the morning high tide. The US National Weather Service has Coastal Flood Warnings out for Brooklyn, Long Island and the Connecticut shore, and High Wind Warnings from eastern Long Island to Maine. These are the live cameras along that coast, with the warnings in force right now and the weather at each camera.",
+  "asOf": "Thursday 24 December 2026, 5 am Eastern time",
   "facts": [
    {
-    "t": "The next storm, rain: 2 to 4 inches (5 to 10 cm) are possible in most of New Jersey, and 1 to 3 inches (3 to 8 cm) from New York City and Connecticut to Rhode Island and Massachusetts, between Sunday night and Tuesday morning. Many rivers are still high, so they could flood again. Flood Watches start on Sunday evening in most of New Jersey and on Monday morning in Rhode Island and Massachusetts.",
-    "src": "NWS Mount Holly, New York and Boston",
-    "end": "2026-12-29T12:00:00Z"
+    "t": "Long Island oceanfront: large breaking waves of 15 to 20 ft (5 to 6 m), with widespread beach flooding and considerable dune erosion expected around high tide. In Suffolk County, which includes the Hamptons and Montauk, 1 to 2 ft (30 to 60 cm) of water above ground level is expected in vulnerable areas near the shore. Coastal Flood Warning there from 5 am to 2 pm Thursday.",
+    "src": "NWS New York"
    },
    {
-    "t": "The next storm, wind and snow: gusts up to 60 mph (97 km/h) are possible on Monday from Boston to Cape Cod and the islands, and from the afternoon on the coast of New Hampshire and southern Maine. High Wind Watch. In northern New York and much of Vermont 6 to 16 inches (15 to 41 cm) of heavy, wet snow are possible from late Sunday night to Tuesday afternoon. Winter Storm Watch.",
-    "src": "NWS Boston, Gray and Burlington",
-    "end": "2026-12-29T18:00:00Z"
+    "t": "Brooklyn and southern Queens: 1 to 2 ft (30 to 60 cm) of water above ground level, and 2½ ft (76 cm) in places, is expected in vulnerable areas near the waterfront. Numerous road closures are expected. Coastal Flood Warning from 5 am to 10 am Thursday.",
+    "src": "NWS New York"
    },
    {
-    "t": "New Jersey: the Passaic River is in major flood at Pine Brook, and major flooding is forecast at Little Falls, with the highest water early on Saturday afternoon. Both Flood Warnings run until further notice, and at Pine Brook the water is expected to rise again by Monday evening. The Pompton at Pompton Plains is going down, and the Flood Warnings for the Ramapo at Pompton Lakes and the Raritan at Manville have ended.",
-    "src": "NWS Mount Holly",
-    "end": "2026-12-29T05:00:00Z"
+    "t": "Suffolk County on Long Island and New London County in Connecticut: gusts up to 60 mph (97 km/h), with widespread power outages expected. High Wind Warning until midnight on Thursday night.",
+    "src": "NWS New York"
    },
    {
-    "t": "Rhode Island: the Pawtuxet River at Cranston and the Wood River at Hope Valley are in major flood. The Pawtuxet is expected to go down slowly until Monday. Moderate flooding is forecast on the Pawcatuck at Westerly, highest on Saturday morning. All three Flood Warnings run until further notice.",
-    "src": "NWS Boston",
-    "end": "2026-12-28T17:00:00Z"
+    "t": "Cape Cod, Martha’s Vineyard, Nantucket, Rhode Island and parts of eastern Massachusetts: gusts up to 60 mph (97 km/h). High Wind Warning from 7 am Thursday to 1 am Friday.",
+    "src": "NWS Boston"
    },
    {
-    "t": "The Connecticut River: minor flooding is forecast from Northampton in Massachusetts down to Middle Haddam in Connecticut. The water is expected to be highest on Saturday morning at Northampton, early on Saturday afternoon at Thompsonville, early on Sunday morning at Hartford and on Sunday afternoon at Middle Haddam.",
-    "src": "NWS Boston",
-    "end": "2026-12-28T05:00:00Z"
+    "t": "North of Boston, from Salem and Marblehead to Gloucester and Newburyport: flooding 1 to 2 ft (30 to 60 cm) deep on some roads around high tide, and rough surf that will wear away beaches. Coastal Flood Advisory from 8 am to 1 pm Thursday.",
+    "src": "NWS Boston"
    },
    {
-    "t": "The Kennebec River in Maine: moderate flooding at Augusta and Hallowell, with the highest water in the first hours of Saturday. At Augusta the river is expected to drop below its flood mark on Saturday afternoon. Both Flood Warnings run until Sunday afternoon.",
-    "src": "NWS Gray",
-    "end": "2026-12-27T20:20:00Z"
-   },
-   {
-    "t": "Most other rivers in New Hampshire and Maine are going down. The Flood Warnings that are left for the Pemigewasset at Plymouth, the Androscoggin and the Piscataquis speak of minor flooding and end by the early hours of Sunday. The one for the Saco at Conway has ended.",
-    "src": "NWS Gray and NWS Caribou",
-    "end": "2026-12-27T06:25:00Z"
-   },
-   {
-    "t": "Southern Connecticut: the Yantic River near Norwich was in major flood on Christmas morning, close to its record, and people in some areas along it were ordered to leave. That Flood Warning has ended. The Quinebaug near Jewett City has one until early on Sunday.",
-    "src": "NWS New York",
-    "end": "2026-12-27T05:15:00Z"
-   },
-   {
-    "t": "How it began: by the evening of Christmas Eve 2 to 5 inches (5 to 13 cm) of rain had fallen in parts of southern Connecticut, New York City and Long Island, and also inland in New Hampshire and western Maine, where melting snow added to it. Flash Flood Warnings followed, some of them calling the flooding life-threatening, and officials ordered evacuations in part of northern New Hampshire.",
-    "src": "NWS New York and NWS Gray"
+    "t": "Maine coast: gusts up to 60 mph (97 km/h) in York and Cumberland counties, and up to 65 mph (105 km/h) from Sagadahoc County to Waldo County. The wind is expected to peak on Thursday evening and overnight. High Wind Warning from 10 am Thursday to 7 am on Friday, Christmas Day.",
+    "src": "NWS Gray, Maine"
    }
   ],
   "alerts": {
    "areas": [
     "NY",
-    "NJ",
     "CT",
     "RI",
     "MA",
-    "NH",
-    "ME",
-    "VT"
+    "ME"
    ],
-   "match": "Flood Warning|Coastal Flood Advisory|High Wind Warning|High Surf|Storm Surge|Flood Watch|High Wind Watch|Winter Storm",
-   "from": "Gray|Caribou|Boston|Upton|Mount Holly|Burlington"
+   "match": "Coastal Flood Warning|Coastal Flood Advisory|High Wind Warning|High Surf|Storm Surge"
   },
   "sections": [
    {
-    "h": "The rivers, from Connecticut to Maine",
-    "nav": "Rivers",
-    "p": "The Connecticut River is forecast to be highest at Hartford early on Sunday morning, and the Kennebec at Augusta was expected to be highest in the first hours of Saturday. The dam is on the Mill River at Smith College in Northampton. The old covered bridge crosses the Mad River at Waitsfield in Vermont. The three cameras of the US Geological Survey, at Thompsonville, at Old Lyme near the mouth of the Connecticut River and at Augusta on the Kennebec, send a new picture every 15 minutes to an hour, only by day.",
+    "h": "New York Harbor",
+    "p": "The Brooklyn waterfront is inside the Coastal Flood Warning. These cameras look over the harbor, not the open ocean, so watch the height of the water and the wind on it.",
     "ids": [
-     "hartford-connecticut-the-river-and-the-skyline",
-     "connecticut-river-at-thompsonville",
-     "connecticut-river-at-old-lyme",
-     "paradise-pond-spillway-view",
-     "vermont-covered-bridge-in-from-the-mad-r",
-     "kennebec-river-at-augusta"
-    ]
-   },
-   {
-    "h": "New Jersey: rivers in flood",
-    "nav": "New Jersey",
-    "p": "Little Falls is on the Passaic River, where major flooding is forecast. Pompton Lakes, Pompton Plains and Manville are on rivers that had Flood Warnings on Christmas Day and are going down again, and Hohokus Brook runs into the Saddle River, which was in major flood at Lodi on Christmas Eve. That afternoon the dams at Pompton Lakes and Pompton Plains could no longer be seen under the water. All five are cameras of the US Geological Survey, and they send a new picture about every hour, at night too.",
-    "ids": [
-     "passaic-river-and-old-mill-little-falls",
-     "ramapo-river-dam-at-pompton-lakes",
-     "pompton-river-at-pompton-plains",
-     "raritan-river-bridge-at-manville",
-     "hohokus-brook-falls-at-ho-ho-kus"
-    ],
-    "pair": {
-     "cam": "ramapo-river-dam-at-pompton-lakes",
-     "pics": [
-      [
-       "/pics/pompton-lakes-19-december-2026.jpg",
-       "19 December, noon",
-       "The dam at Pompton Lakes on 19 December: clear water runs over it beside a road bridge"
-      ],
-      [
-       "/pics/pompton-lakes-24-december-2026.jpg",
-       "24 December, 3 pm",
-       "The same view on 24 December: brown flood water covers the whole dam"
-      ]
-     ],
-     "text": "The same camera at Pompton Lakes, before and during the flood. On Christmas Eve the dam was under the water. Pictures: US Geological Survey."
-    }
-   },
-   {
-    "h": "The coast of Maine",
-    "p": "The Christmas storm was forecast to last longest here. The two cameras at Pemaquid Point went dark in it and came back on Christmas Day, with the lighthouse and the rocks below it. For Monday a High Wind Watch covers the southern end of this coast, around York and Kennebunk.",
-    "ids": [
-     "york-beach-maine-anchorage-inn-north-vie",
-     "seaside-inn-kennebunk-beach-maine-us",
-     "higgins-beach-scarborough-maine",
-     "pemaquid-point-maine-the-lighthouse-park-and-surf",
-     "pemaquid-point-maine-the-lighthouse-above-the-waves",
-     "rockport-maine-the-harbor",
-     "bar-harbor-maine-shore-path-east-view"
-    ]
-   },
-   {
-    "h": "Inland: New Hampshire and western Maine",
-    "p": "Flash Flood Warnings were out here on the evening of Christmas Eve, and Flood Warnings for several rivers ran through Christmas Day. These cameras show the lakes, a town and the ski areas in that region, not the rivers themselves.",
-    "ids": [
-     "weirs-beach-new-hampshire-lake-winnipesaukee",
-     "squam-lake-new-hampshire",
-     "bretton-woods-new-hampshire-ski-area-view",
-     "hanover-new-hampshire-main-street-and-the-college-green",
-     "sunday-river-maine-the-red-barker-6-chairlift"
-    ]
-   },
-   {
-    "h": "Rhode Island, Martha’s Vineyard and Cape Cod",
-    "p": "On Christmas Eve all of these places were inside a High Wind Warning, for strong south winds. For Monday a High Wind Watch is out for Cape Cod and Martha’s Vineyard, this time for wind from the east. The ferry harbors at Woods Hole and Vineyard Haven are worth a look too.",
-    "ids": [
-     "hill-lighthouse",
-     "gomv-com-aquinnah-gay-head-beach-martha-",
-     "menemsha-the-harbor-and-fishing-dock",
-     "martha-s-vineyard-ferry-cam",
-     "woods-hole-the-harbor-and-the-martha-s-v",
-     "falmouth-heights-beach-cape-cod",
-     "harwich-port-cape-cod-winstead-inn-beach",
-     "chatham-cape-cod-fish-pier"
-    ]
-   },
-   {
-    "h": "North of Boston",
-    "p": "Beaches from Nahant up to the New Hampshire line, where flooding was forecast on some coastal roads around the high tide on Christmas Eve. This coast is in the High Wind Watch for Monday too.",
-    "ids": [
-     "nahant-massachusetts-waves-on-the-long-beach",
-     "plum-island-beach-newburyport",
-     "newburyport-the-mouth-of-the-merrimack",
-     "salisbury-beach-massachusetts-north"
+     "new-york-city-harbor-brooklyn-new-york",
+     "new-york-city-new-york-harbor-brooklyn-m",
+     "nyc-brooklyn-bridge-lower-manhattan-new-"
     ]
    },
    {
     "h": "Long Island: the Hamptons and Montauk",
-    "p": "Waves of 15 to 20 ft (5 to 6 m) were forecast on this oceanfront for Christmas Eve. Most of these cameras look straight at the ocean over the dunes, from Westhampton in the west to Amagansett. The Shinnecock dock is on the bay side, and Gin Beach is by the inlet at Montauk.",
+    "p": "Waves of 15 to 20 ft (5 to 6 m) are forecast on this oceanfront. Most of these cameras look straight at the ocean over the dunes, from Westhampton in the west to Amagansett. The Shinnecock dock is on the bay side, and Gin Beach is by the inlet at Montauk.",
     "ids": [
      "westhampton-pikes-beach",
      "westhampton-rogers-beach",
@@ -603,28 +1133,43 @@
     ]
    },
    {
-    "h": "New York Harbor",
-    "p": "The Brooklyn waterfront had a Coastal Flood Warning on the morning of Christmas Eve. These cameras look over the harbor, not the open ocean, so watch the height of the water and the wind on it.",
+    "h": "Rhode Island, Martha’s Vineyard and Cape Cod",
+    "p": "All of these places are inside the High Wind Warning, for strong south winds. The ferry harbors at Woods Hole and Vineyard Haven are worth a look too.",
     "ids": [
-     "new-york-city-harbor-brooklyn-new-york",
-     "new-york-city-new-york-harbor-brooklyn-m",
-     "nyc-brooklyn-bridge-lower-manhattan-new-"
+     "hill-lighthouse",
+     "gomv-com-aquinnah-gay-head-beach-martha-",
+     "menemsha-the-harbor-and-fishing-dock",
+     "martha-s-vineyard-ferry-cam",
+     "woods-hole-the-harbor-and-the-martha-s-v",
+     "falmouth-heights-beach-cape-cod",
+     "harwich-port-cape-cod-winstead-inn-beach",
+     "chatham-cape-cod-fish-pier"
+    ]
+   },
+   {
+    "h": "North of Boston",
+    "p": "Beaches from Nahant up to the New Hampshire line, where flooding is forecast on some coastal roads around high tide.",
+    "ids": [
+     "nahant-massachusetts-waves-on-the-long-beach",
+     "plum-island-beach-newburyport",
+     "newburyport-the-mouth-of-the-merrimack",
+     "salisbury-beach-massachusetts-north"
+    ]
+   },
+   {
+    "h": "The coast of Maine",
+    "p": "The storm lasts longest here, with the strongest wind expected on Thursday evening and overnight into Christmas morning. Pemaquid Point looks over bare rocks where the waves break.",
+    "ids": [
+     "york-beach-maine-anchorage-inn-north-vie",
+     "seaside-inn-kennebunk-beach-maine-us",
+     "higgins-beach-scarborough-maine",
+     "pemaquid-point-maine-the-lighthouse-park-and-surf",
+     "rockport-maine-the-harbor",
+     "bar-harbor-maine-shore-path-east-view"
     ]
    }
   ],
   "links": [
-   [
-    "National Weather Service: river levels and forecasts",
-    "https://water.noaa.gov/"
-   ],
-   [
-    "National Weather Service: the Connecticut River at Hartford",
-    "https://water.noaa.gov/gauges/hfdc3"
-   ],
-   [
-    "National Weather Service: the Passaic River at Little Falls",
-    "https://water.noaa.gov/gauges/ltfn4"
-   ],
    [
     "National Weather Service New York",
     "https://www.weather.gov/okx/"
@@ -640,21 +1185,9 @@
    [
     "National Weather Service Caribou (Bar Harbor)",
     "https://www.weather.gov/car/"
-   ],
-   [
-    "National Weather Service Mount Holly (New Jersey)",
-    "https://www.weather.gov/phi/"
-   ],
-   [
-    "National Park Service: the live camera at the Great Falls of the Passaic in Paterson",
-    "https://www.nps.gov/pagr/learn/photosmultimedia/webcams.htm"
-   ],
-   [
-    "Plymouth State University: webcams in Plymouth and along the highways of New Hampshire",
-    "https://vortex.plymouth.edu/webcam/"
    ]
   ],
-  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and your local officials, stay back from the water and never drive through a flooded road. Strong wind can bring down trees and power lines. Cameras can drop offline in a storm.",
+  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and your local officials, stay back from the water and never drive through a flooded road. Forecasters warn that the wind will blow down trees and power lines. Cameras can drop offline in a storm.",
   "coords": {
    "new-york-city-harbor-brooklyn-new-york": [
     40.68,
@@ -791,337 +1324,8 @@
    "bar-harbor-maine-shore-path-east-view": [
     44.39,
     -68.2
-   ],
-   "weirs-beach-new-hampshire-lake-winnipesaukee": [
-    43.608,
-    -71.46
-   ],
-   "squam-lake-new-hampshire": [
-    43.776,
-    -71.542
-   ],
-   "bretton-woods-new-hampshire-ski-area-view": [
-    44.26,
-    -71.443
-   ],
-   "hanover-new-hampshire-main-street-and-the-college-green": [
-    43.702,
-    -72.288
-   ],
-   "sunday-river-maine-the-red-barker-6-chairlift": [
-    44.472,
-    -70.867
-   ],
-   "hartford-connecticut-the-river-and-the-skyline": [
-    41.766,
-    -72.664
-   ],
-   "connecticut-river-at-thompsonville": [
-    41.987,
-    -72.605
-   ],
-   "connecticut-river-at-old-lyme": [
-    41.312,
-    -72.346
-   ],
-   "paradise-pond-spillway-view": [
-    42.318,
-    -72.642
-   ],
-   "vermont-covered-bridge-in-from-the-mad-r": [
-    44.19,
-    -72.823
-   ],
-   "kennebec-river-at-augusta": [
-    44.319,
-    -69.772
-   ],
-   "passaic-river-and-old-mill-little-falls": [
-    40.884,
-    -74.234
-   ],
-   "ramapo-river-dam-at-pompton-lakes": [
-    40.992,
-    -74.28
-   ],
-   "pompton-river-at-pompton-plains": [
-    40.97,
-    -74.282
-   ],
-   "raritan-river-bridge-at-manville": [
-    40.556,
-    -74.583
-   ],
-   "hohokus-brook-falls-at-ho-ho-kus": [
-    40.998,
-    -74.112
    ]
-  },
-  "factsNote": "These figures are from the US National Weather Service warnings as they stood at 3:50 am Eastern time on Saturday 26 December 2026, and from earlier ones that had ended by then. Forecasts change, so the live box below is the one to trust.",
-  "pic": "/pics/northeast-floods-december-2026.jpg",
-  "start": [
-   [
-    "hartford-connecticut-the-river-and-the-skyline",
-    "The Connecticut River at Hartford was forecast to be highest early on Sunday morning."
-   ],
-   [
-    "passaic-river-and-old-mill-little-falls",
-    "Major flooding was forecast on the Passaic here, highest on Saturday. A new picture about every hour."
-   ],
-   "pemaquid-point-maine-the-lighthouse-above-the-waves"
-  ]
- },
- {
-  "slug": "california-christmas-snow-storm-december-2026",
-  "status": "live",
-  "published": "2026-12-25",
-  "updated": "2026-12-26",
-  "until": "2026-12-27",
-  "short": "Christmas snow in the Sierra Nevada",
-  "title": "Christmas snow in the Sierra Nevada, live: Donner Pass, Lake Tahoe and Mammoth, cam by cam",
-  "metaTitle": "Sierra snow live cams: Donner Pass, Tahoe, Mammoth | Watch This Cam",
-  "desc": "Watch the Christmas snow in the mountains of California live: webcams at Donner Pass, on Interstate 80 and Highway 50, around Lake Tahoe, at Mammoth Mountain and near Mount Shasta, with the official warnings updated live.",
-  "lede": "More heavy snow is forecast for the Sierra Nevada on Saturday 26 December: another 1 to 2 ft (30 to 60 cm) above 5,000 ft in the north. These are the live cameras on Interstate 80 and Highway 50, at Lake Tahoe and at Mammoth. This is the second and stronger round of the Christmas snow. Interstate 80 and Highway 50 are both inside the Winter Storm Warning until 10 pm that day.",
-  "start": [
-   [
-    "castle-peak-high-freeway-near-donner-summit",
-    "Interstate 80 near Donner Summit, where the freeway crosses the Sierra Nevada."
-   ],
-   "palisades-tahoe-snowy-peaks-from-far-east-top",
-   "mammoth-mountain-the-summit"
-  ],
-  "facts": [
-   {
-    "t": "Northern Sierra, including Interstate 80 and Highway 50: another 1 to 2 ft (30 to 60 cm) of snow above 5,000 ft, and up to 8 inches (20 cm) between 4,000 and 5,000 ft. Gusts up to 60 mph (97 km/h). Winter Storm Warning until 10 pm on Saturday.",
-    "src": "NWS Sacramento",
-    "end": "2026-12-27T06:00:00Z"
-   },
-   {
-    "t": "Lake Tahoe and Truckee: 3 to 10 inches (8 to 25 cm), 10 to 20 inches (25 to 50 cm) above 7,000 ft and up to 2 ft (60 cm) in places along the crest. Gusts could reach 55 mph (89 km/h), and 110 mph (177 km/h) on the ridge tops. Winter Storm Warning from 4 am to 10 pm on Saturday. High avalanche danger is expected in the backcountry on Saturday and in the night after it.",
-    "src": "NWS Reno",
-    "end": "2026-12-27T06:00:00Z"
-   },
-   {
-    "t": "Mammoth and the rest of Mono County: 3 to 8 inches (8 to 20 cm) along Highway 395 and west of it, and 10 to 18 inches (25 to 46 cm) near the crest, with gusts up to 55 mph (89 km/h), and up to 110 mph (177 km/h) on the ridge tops. Winter Weather Advisory from 10 am to 10 pm on Saturday.",
-    "src": "NWS Reno",
-    "end": "2026-12-27T06:00:00Z"
-   },
-   {
-    "t": "Interstate 5 and the mountains of Shasta County: up to 8 more inches (20 cm) above 3,000 ft and up to 1½ ft (46 cm) on the peaks, with gusts up to 50 mph (80 km/h). Winter Storm Warning until 10 pm on Saturday.",
-    "src": "NWS Sacramento",
-    "end": "2026-12-27T06:00:00Z"
-   },
-   {
-    "t": "Mount Shasta City, Dunsmuir and Interstate 5 south of Weed: 6 to 16 inches (15 to 41 cm) above 3,000 ft, with gusts up to 50 mph (80 km/h). Winter Storm Warning from 1 am to 10 pm on Saturday.",
-    "src": "NWS Medford",
-    "end": "2026-12-27T06:00:00Z"
-   },
-   {
-    "t": "Lassen County west of Highway 395, with Highway 36 at Fredonyer Summit and Highway 44 at Bogard: 6 to 12 inches (15 to 30 cm) above 5,500 ft and up to 18 inches (46 cm) in places. Winter Storm Warning from 4 am to 10 pm on Saturday.",
-    "src": "NWS Reno",
-    "end": "2026-12-27T06:00:00Z"
-   }
-  ],
-  "factsNote": "Figures as issued by the US National Weather Service up to 12:20 am on Saturday 26 December 2026, Pacific time. Forecasts change, so the live box below is the one to trust.",
-  "alerts": {
-   "areas": [
-    "CA",
-    "NV"
-   ],
-   "match": "Winter Storm|Blizzard|Avalanche|Winter Weather Advisory",
-   "from": "Sacramento|Reno|Medford|Hanford|Eureka"
-  },
-  "sections": [
-   {
-    "h": "Interstate 80, Donner Pass and Truckee",
-    "nav": "Donner Pass and I-80",
-    "p": "The main road and the railroad over the Sierra. Kingvale and Soda Springs are on the climb from Sacramento to Donner Summit. Donner Lake and Truckee lie just below the summit on the far side, and Floriston is on the way down to Reno.",
-    "ids": [
-     "boreal-california-busy-slopes-on-donner-summit",
-     "donner-ski-ranch-california-the-deck-and-the-slopes",
-     "castle-peak-high-freeway-near-donner-summit",
-     "hwy-80-at-soda-springs-eb",
-     "hwy-80-at-kingvale-wb",
-     "tahoe-donner-california-the-top-of-the-snowbird-lift",
-     "tahoe-donner-california-the-meadow-and-the-pines",
-     "donner-lake-california-the-beach-at-the-marina",
-     "truckee-river-bridge-and-ski-slopes",
-     "hwy-80-at-hwy-89",
-     "hwy-80-at-old-ag-sta",
-     "hwy-80-at-floriston",
-     "donner-pass-california-trains-at-norden",
-     "truckee-california-trains-by-the-railway-museum"
-    ]
-   },
-   {
-    "h": "North Lake Tahoe and Palisades Tahoe",
-    "nav": "North Lake Tahoe",
-    "p": "The ski area where the 1960 Winter Olympics were held, and the roads down to the north shore of the lake.",
-    "ids": [
-     "palisades-tahoe-ski-resort-palisades-bas",
-     "palisades-tahoe-snow-at-high-camp",
-     "palisades-tahoe-snowy-peaks-from-far-east-top",
-     "palisades-tahoe-the-terrace-at-alpine-lodge",
-     "brockway-summit-forest-pass-above-lake-tahoe",
-     "hwy-28-at-hwy-267-kings-beach",
-     "hwy-89-at-hwy-28",
-     "palisades-tahoe-ski-slopes-and-mountain-views"
-    ]
-   },
-   {
-    "h": "South Lake Tahoe and Highway 50",
-    "nav": "South Lake Tahoe",
-    "p": "Echo Summit is the top of Highway 50, and Meyers is at the foot of it on the lake side. Sierra-at-Tahoe is the ski area just west of the pass.",
-    "ids": [
-     "south-lake-tahoe-california",
-     "south-lake-tahoe-johnson-meadow",
-     "hwy-50-at-ski-run",
-     "hwy-50-at-hwy-89",
-     "hwy-50-at-meyers",
-     "hwy-50-at-echo-summit",
-     "hwy-50-at-twin-bridges",
-     "sierra-at-tahoe-the-busy-plaza",
-     "sierra-at-tahoe-the-slopes-of-west-bowl",
-     "sierra-at-tahoe-grandview",
-     "wrights-lake-turn-off-mountain-bend-in-the-forest"
-    ]
-   },
-   {
-    "h": "Bear Valley, Dodge Ridge and Strawberry",
-    "nav": "Bear Valley and Dodge Ridge",
-    "p": "Further south on the western side: two ski areas and the old general store on Highway 108.",
-    "ids": [
-     "strawberry-general-store-highway-108-cal",
-     "bear-valley-mountain-resort-summit",
-     "bear-valley-california-slopes-at-the-base-area",
-     "dodge-ridge-mountain-resort-base-area",
-     "dodge-ridge-chairlift-at-the-summit",
-     "dodge-ridge-california-skiers-at-the-waystation"
-    ]
-   },
-   {
-    "h": "Mammoth, June Mountain and Highway 395",
-    "nav": "Mammoth and Highway 395",
-    "p": "The eastern side of the range. Most of the snow here is forecast for Saturday. Conway Summit is the highest point on Highway 395.",
-    "ids": [
-     "main-lodge-woolly",
-     "mammoth-mountain-the-summit",
-     "mammoth-mountain-mccoy-station",
-     "mammoth-mountain-canyon-lodge",
-     "mammoth-mountain-chair-14-outpost",
-     "mammoth-mountain-skiers-at-eagle-lodge",
-     "mammoth-lakes-woollys-snow-tubing-hill",
-     "mammoth-lakes-tamarack-lodge",
-     "june-mountain-the-upper-slopes",
-     "june-mountain-by-the-chalet",
-     "sr-203-mammoth-mountain",
-     "us-395-conway-summit",
-     "us-395-crestview",
-     "us-395-mcgee-creek-road",
-     "us-395-tom-s-place",
-     "us-395-bridgeport",
-     "us-395-sr-108-sonora-junction",
-     "the-village"
-    ]
-   },
-   {
-    "h": "Interstate 5, Mount Shasta and the far north",
-    "nav": "Mount Shasta and I-5",
-    "p": "Interstate 5 between Shasta Lake and Mount Shasta, and the mountain roads to the east of it.",
-    "ids": [
-     "abrams-lake-nb",
-     "la-moine",
-     "antlers-bridge",
-     "hatchet-mtn",
-     "grass-lake",
-     "bogard",
-     "fredonyer-smt",
-     "lassen-volcanic-national-park-snow-below-mount-diller"
-    ]
-   }
-  ],
-  "links": [
-   [
-    "Caltrans QuickMap: road closures and chain controls",
-    "https://quickmap.dot.ca.gov/"
-   ],
-   [
-    "Nevada roads",
-    "https://www.nvroads.com/"
-   ],
-   [
-    "National Weather Service Sacramento (Interstate 80 and Highway 50)",
-    "https://www.weather.gov/sto/"
-   ],
-   [
-    "National Weather Service Reno (Lake Tahoe, Mono County)",
-    "https://www.weather.gov/rev/"
-   ],
-   [
-    "National Weather Service Medford (Mount Shasta)",
-    "https://www.weather.gov/mfr/"
-   ],
-   [
-    "Sierra Avalanche Center",
-    "https://www.sierraavalanchecenter.org/"
-   ]
-  ],
-  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check Caltrans before you drive: forecasters warn that travel could be very difficult to impossible. Cameras can drop offline in a storm.",
-  "coords": {
-   "reno-arch-camera": [
-    39.528,
-    -119.814
-   ],
-   "palisades-tahoe-ski-resort-palisades-bas": [
-    39.197,
-    -120.236
-   ],
-   "sierra-at-tahoe-grandview": [
-    38.8,
-    -120.081
-   ],
-   "bear-valley-mountain-resort-summit": [
-    38.492,
-    -120.044
-   ],
-   "mammoth-mountain-the-summit": [
-    37.631,
-    -119.033
-   ],
-   "main-lodge-woolly": [
-    37.651,
-    -119.037
-   ],
-   "mammoth-mountain-mccoy-station": [
-    37.642,
-    -119.033
-   ],
-   "mammoth-mountain-canyon-lodge": [
-    37.647,
-    -119.003
-   ],
-   "mammoth-mountain-chair-14-outpost": [
-    37.645,
-    -119.06
-   ],
-   "mammoth-lakes-tamarack-lodge": [
-    37.614,
-    -119.006
-   ],
-   "june-mountain-the-upper-slopes": [
-    37.747,
-    -119.09
-   ],
-   "june-mountain-by-the-chalet": [
-    37.757,
-    -119.09
-   ],
-   "bear-valley-california-slopes-at-the-base-area": [
-    38.492,
-    -120.043
-   ]
-  },
-  "asOf": "Saturday 26 December 2026, 12:20 am Pacific time"
+  }
  },
  {
   "slug": "california-big-surf-high-tides-december-2026",
