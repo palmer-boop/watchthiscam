@@ -9,8 +9,8 @@
   "title": "California’s New Year snow storm, live: the Sierra cam by cam",
   "metaTitle": "California New Year snow storm live cams, December 2026 | Watch This Cam",
   "desc": "Watch the New Year snow storm in California live: webcams on Interstate 80 at Donner Summit, Highway 50, Lake Tahoe, Palisades Tahoe, Mammoth Mountain, Mount Shasta and Big Bear, with the official warnings updated live.",
-  "lede": "A series of storms is forecast to bring several feet of snow to the mountains of California from Tuesday 29 December until early on Saturday 2 January. These are the live cameras on the mountain roads and ski slopes in its path, with the warnings in force right now and the temperature, snow and wind at each camera. The US National Weather Service has Blizzard Warnings out for the Sierra Nevada above 5,000 ft, including Interstate 80 and Highway 50, for the Lake Tahoe area and for Mono County with Mammoth. Further north, Lassen and the mountains around Mount Shasta have Winter Storm Warnings. For the Lake Tahoe area, forecasters write: “Where you are by Tuesday evening is where you will stay for the new year.”",
-  "asOf": "Monday 28 December 2026, 10:21 am Pacific time",
+  "lede": "A series of storms is forecast to bring several feet of snow to the mountains of California from Tuesday 29 December until early on Saturday 2 January. These are the live cameras on the mountain roads and ski slopes in its path, with the warnings in force right now and the temperature, snow and wind at each camera. The US National Weather Service has Blizzard Warnings out for the Sierra Nevada above 5,000 ft, including Interstate 80 and Highway 50, for the Lake Tahoe area, for Mono County with Mammoth, and for the high country of Yosemite, Kings Canyon and Sequoia. Further north, Lassen and the mountains around Mount Shasta have Winter Storm Warnings. For the Lake Tahoe area, forecasters write: “Where you are by Tuesday evening is where you will stay for the new year.”",
+  "asOf": "Monday 28 December 2026, 1:35 pm Pacific time",
   "facts": [
    {
     "t": "The Sierra Nevada above 5,000 ft, including Interstate 80 and Highway 50: 2 to 5 ft (0.6 to 1.5 m) of snow up to 7,000 ft, and 6 to 9 ft (1.8 to 2.7 m) above that. Along the crest it could be 10 to 11 ft (3 to 3.4 m) in places. Gusts up to 75 mph (121 km/h), with near zero visibility. Blizzard Warning from 4 am Tuesday to 4 am Saturday.",
@@ -38,7 +38,7 @@
     "end": "2027-01-01T12:00:00Z"
    },
    {
-    "t": "Southern Sierra, including Yosemite outside the valley, Kings Canyon and Sequoia: 5 to 11 ft (1.5 to 3.4 m) of snow is possible, with the heavy snow above 6,000 ft. Blizzard conditions are possible above 8,000 ft. Winter Storm Watch from 10 am Tuesday to 4 am Saturday.",
+    "t": "Yosemite outside the valley, Kings Canyon and Sequoia: 2 to 4 ft (0.6 to 1.2 m) of snow above 6,000 ft, 4 to 7 ft (1.2 to 2.1 m) above 7,000 ft, and 7 to 10 ft (2.1 to 3 m) above 8,000 ft. The strongest gusts, up to 70 mph (113 km/h), are expected above 8,000 ft. Blizzard Warning from 10 am Tuesday to 4 am Saturday.",
     "src": "NWS Hanford",
     "end": "2027-01-02T12:00:00Z"
    },
@@ -48,7 +48,7 @@
     "end": "2027-01-01T12:00:00Z"
    },
    {
-    "t": "San Bernardino Mountains in Southern California: 10 to 16 inches (25 to 41 cm) of snow is possible above 6,000 to 6,500 ft, and 24 to 36 inches (61 to 91 cm) above 8,500 ft. It comes later here, with a Winter Storm Watch from 4 pm Thursday to 10 am Saturday.",
+    "t": "San Bernardino Mountains in Southern California: 10 to 20 inches (25 to 51 cm) of snow is possible between 6,000 and 8,500 ft, and 24 to 36 inches (61 to 91 cm) above that. It comes later here, with a Winter Storm Watch from 4 pm Thursday to 10 am Saturday.",
     "src": "NWS San Diego",
     "end": "2027-01-02T18:00:00Z"
    }
@@ -344,11 +344,11 @@
   "title": "East Coast nor’easter, live: from the Jersey Shore to Maine, cam by cam",
   "metaTitle": "Nor’easter live cams, East Coast, December 2026 | Watch This Cam",
   "desc": "Watch the nor’easter live on the US East Coast: webcams in Boston, Cape Cod, New York Harbor, Long Island, the Jersey Shore, Maine and snowy Vermont, with the official warnings updated live.",
-  "lede": "A strong coastal storm is moving up the East Coast of the United States on Monday 28 December, with high wind, heavy rain and coastal flooding. These are the live cameras along its way, from Maryland to Maine and up in the snow of Vermont, the Adirondacks and Virginia, with the warnings in force right now and the weather at each camera. The US National Weather Service has High Wind Warnings out along the coast from Virginia to Maine, and Coastal Flood Warnings from Delaware to southern Maine. In the mountains of New York, Winter Storm Warnings last into Tuesday.",
-  "asOf": "Monday 28 December 2026, 1:50 pm Eastern time",
+  "lede": "A strong coastal storm is moving up the East Coast of the United States on Monday 28 December, with high wind, heavy rain and coastal flooding. These are the live cameras along its way, from Maryland to Maine and up in the snow of Vermont, the Adirondacks and Virginia, with the warnings in force right now and the weather at each camera. The US National Weather Service has High Wind Warnings out along the coast from Delaware to Maine, and Coastal Flood Warnings from Delaware to Massachusetts. In the mountains of New York, Winter Storm Warnings last into Tuesday.",
+  "asOf": "Monday 28 December 2026, 4:35 pm Eastern time",
   "facts": [
    {
-    "t": "Boston and the east coast of Massachusetts, Cape Cod, Martha’s Vineyard, Nantucket and Block Island: gusts up to 65 mph (105 km/h). High Wind Warning until 10 pm on Monday.",
+    "t": "Boston and the east coast of Massachusetts, Cape Cod, Martha’s Vineyard, Nantucket and Block Island: gusts up to 55 mph (89 km/h). High Wind Warning until 10 pm on Monday.",
     "src": "NWS Boston",
     "end": "2026-12-29T03:00:00Z"
    },
@@ -363,19 +363,29 @@
     "end": "2026-12-29T00:00:00Z"
    },
    {
-    "t": "The south shore of Long Island: water 1½ to 2½ ft (45 to 75 cm) above ground level in low places near the shore, and 3 ft (90 cm) in some spots. Coastal Flood Warning until 5 pm on Monday, and a smaller flood is expected again from 10 pm on Monday to 6 am on Tuesday.",
+    "t": "The north shore of Long Island, the Bronx and the coast of Connecticut: water 2 to 3 ft (60 to 90 cm) above ground level in low places near the shore. Coastal Flood Warning until 6 pm on Monday.",
+    "src": "NWS New York",
+    "end": "2026-12-28T23:00:00Z"
+   },
+   {
+    "t": "The south shore of Long Island: a small flood is expected again, up to half a foot (15 cm) above ground level in low places near the shore, from 10 pm on Monday to 6 am on Tuesday.",
     "src": "NWS New York",
     "end": "2026-12-29T11:00:00Z"
    },
    {
-    "t": "The ocean shore of New Jersey and Delaware: gusts up to 60 mph (97 km/h) until 7 pm on Monday, and water 1 to 2 ft (30 to 60 cm) above ground level in low places. In Ocean County, New Jersey, the Coastal Flood Warning lasts until 5 am on Tuesday.",
+    "t": "The ocean shore of New Jersey and Delaware: gusts up to 60 mph (97 km/h) until 7 pm on Monday, and water that is slow to go down in low places. In Ocean County, New Jersey, the Coastal Flood Warning lasts until 5 am on Tuesday.",
     "src": "NWS Mount Holly",
     "end": "2026-12-29T10:00:00Z"
    },
    {
-    "t": "The coast of New Hampshire and southern Maine: gusts up to 65 mph (105 km/h), with a High Wind Warning until 1 am on Tuesday. Around 2 ft (60 cm) of storm surge with large waves may lead to minor to moderate flooding on Monday afternoon.",
+    "t": "The coast of New Hampshire, and of Maine as far as Belfast: gusts up to 65 mph (105 km/h), with a High Wind Warning until 1 am on Tuesday. From Portland on, about 2 ft (60 cm) of storm surge with large waves may flood some low places until 4 am.",
     "src": "NWS Gray",
-    "end": "2026-12-29T06:00:00Z"
+    "end": "2026-12-29T09:00:00Z"
+   },
+   {
+    "t": "The Maine coast around Bar Harbor and on to Canada: gusts up to 60 mph (97 km/h). High Wind Warning until 5 am on Tuesday.",
+    "src": "NWS Caribou",
+    "end": "2026-12-29T10:00:00Z"
    },
    {
     "t": "The Adirondacks and northern New York: 6 to 16 inches (15 to 41 cm) of snow, and more in some places. Winter Storm Warning until 7 pm on Tuesday. Most of Vermont gets up to 6 inches (15 cm), and places above 1,500 ft in the Green Mountains closer to 10 inches (25 cm).",
@@ -457,7 +467,7 @@
    },
    {
     "h": "New Hampshire and Maine",
-    "p": "The wind gets here last, and the High Wind Warning runs until 1 am on Tuesday. Hampton Beach, York Beach, Ogunquit and Kennebunk are all inside the Coastal Flood Warning for Monday afternoon.",
+    "p": "The wind gets here last, and the High Wind Warning runs until 1 am on Tuesday. Hampton Beach, York Beach, Ogunquit and Kennebunk all lie on the stretch of coast that had a Coastal Flood Warning on Monday afternoon.",
     "ids": [
      "hampton-beach-new-hampshire",
      "york-beach-maine-anchorage-inn-north-vie",
@@ -1917,22 +1927,26 @@
   "slug": "kilauea-live-cams",
   "status": "standing",
   "published": "2026-11-23",
-  "updated": "2026-11-23",
+  "updated": "2026-12-28",
   "short": "Kīlauea: Hawaii’s volcano, live",
   "title": "Kīlauea, live: watch Hawaii’s volcano, with today’s official update",
   "metaTitle": "Kilauea live cams: watch the Hawaii volcano, with the USGS alert",
   "desc": "Live Kilauea webcams from the US Geological Survey, pointed into Halemaʻumaʻu crater, with the official alert level and today’s eruption update pulled live from the Hawaiian Volcano Observatory.",
-  "lede": "Kīlauea, on the island of Hawaiʻi, has been erupting in bursts: lava fountains for hours at a time, then a pause while the volcano recharges. These are the US Geological Survey’s own cameras around the summit crater. The box below is the observatory’s latest word, so you can tell at a glance whether a fountain is on or how long it may be until the next one.",
+  "lede": "Kīlauea, on the island of Hawaiʻi, erupts in bursts: lava fountains for a few hours, then a pause while the volcano recharges. The last burst ended on the morning of 28 December, after two hours. These are the US Geological Survey’s own cameras around the summit crater. The box below is the observatory’s latest word, so you can tell at a glance whether a fountain is on.",
   "factsHead": "What we know",
   "factsNote": "The alert level and the update in the box below come straight from the US Geological Survey each time this page loads.",
   "facts": [
    {
-    "t": "The eruption is in Halemaʻumaʻu, the crater at Kīlauea’s summit, inside Hawaiʻi Volcanoes National Park.",
-    "src": "USGS Hawaiian Volcano Observatory"
+    "t": "Episode 59 of the eruption ended at 8:15 in the morning of 28 December, Hawaiʻi time, after two hours of lava fountains without a break.",
+    "src": "USGS Hawaiian Volcano Observatory notice, 28 December 2026, 8:32 am HST"
    },
    {
-    "t": "On 23 November 2026 the observatory reported the eruption paused after the fountaining of episode 57 that morning, with the summit inflating again and another episode likely in the coming weeks.",
-    "src": "USGS Hawaiian Volcano Observatory daily update, 23 November 2026"
+    "t": "Volcanic fragments as large as several inches were reported falling on Highway 11 between Volcano and Pāhala.",
+    "src": "USGS Hawaiian Volcano Observatory notice, 28 December 2026, 8:32 am HST"
+   },
+   {
+    "t": "The eruption is in Halemaʻumaʻu, the crater at Kīlauea’s summit, inside Hawaiʻi Volcanoes National Park. It has come in episodes since 23 December 2024.",
+    "src": "USGS Hawaiian Volcano Observatory"
    },
    {
     "t": "USGS alert levels run Normal, Advisory, Watch and Warning. The aviation colour codes run green, yellow, orange and red.",
@@ -1943,7 +1957,7 @@
   "sections": [
    {
     "h": "Kīlauea summit cameras",
-    "p": "Most of these are still pictures from US Geological Survey cameras around the crater, updated through the day. After dark, lava shows as an orange glow.",
+    "p": "The first ones are live video from the crater rim. The others are still pictures, updated through the day. After dark, lava shows as an orange glow.",
     "match": "kilauea|kīlauea|halema|uekahuna"
    }
   ],

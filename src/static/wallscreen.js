@@ -114,11 +114,13 @@
   function dayFirstIf(k, a) { return k === 'christmas' ? a : dayFirst(a); }
   // ---- follow midnight on New Year's Eve ----
   // Each entry of NY is one midnight: [when, places, cam ids]. A midnight keeps the wall until 15 minutes after it, then the next one gets it.
+  // Where the next one is closer than that (India is a quarter of an hour after Nepal), it gets the wall 8 minutes before its own.
   // On this computer only, ?at=2026-12-31T12:58:00Z pretends it is another time, for testing.
   var skew = 0, nyShown = -1, nyOpened = -1, party = false, AFTER = 900000, OPEN_FROM = 60000, OPEN_TO = 300000;
   if (SITE === location.origin && /^http:/.test(SITE)) { var tm = Date.parse((/[?&]at=([^&]+)/.exec(location.search) || [])[1]); if (tm) skew = tm - Date.now(); }
   function nyNow() { return Date.now() + skew; }
-  function nyAt() { for (var i = 0, t = nyNow(); i < NY.length; i++) if (t < NY[i][0] + AFTER) return i; return -1; }
+  function nyEnd(i) { var e = NY[i][0] + AFTER, n = NY[i + 1]; return n && n[0] - 480000 < e ? n[0] - 480000 : e; }
+  function nyAt() { for (var i = 0, t = nyNow(); i < NY.length; i++) if (t < nyEnd(i)) return i; return -1; }
   function cams(g) { return g[2].map(function (id) { return byId[id]; }).filter(Boolean); }
   // This midnight's cams, then the ones still to come, then the ones that have been, the latest first.
   function nyOrder(i) {

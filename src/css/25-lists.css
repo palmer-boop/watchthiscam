@@ -84,3 +84,26 @@
 .roads ul { columns: 3 280px; column-gap: 28px; margin: 4px 0 0; padding: 0; list-style: none; }
 .roads li { break-inside: avoid; }
 .roads li a { display: block; padding: 9px 0; font-size: 18px; line-height: 1.4; }
+/* The line "Happening now" above the pictures of a cam, a town, a state (build.js nowLines) */
+.nowstripe.here { margin: 0 0 16px; padding: 10px 0; }
+.nowstripe.here + .nowstripe.here { margin-top: -17px; }
+/* The cams of a place in words, at the end of its page */
+.inwords { margin: 46px 0 8px; }
+.inwords h2 { font-size: 26px; line-height: 1.25; margin: 0 0 4px; }
+.inwords > p { margin: 0 0 6px; color: var(--muted); font-size: 18px; }
+.inwords h3 { font-size: 20px; margin: 24px 0 10px; }
+.inwords ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 44px; }
+.inwords li { break-inside: avoid; padding: 0 0 14px; font-size: 18px; line-height: 1.5; color: #3c4657; }
+.inwords li a { display: block; font-weight: 600; }
+@media (max-width: 800px) { .inwords ul { columns: 1; } .inwords h2 { font-size: 23px; } }
+/* The New Year guide: the next midnight, and all of them in the visitor's own time */
+.article .lede + .actions { margin-top: 14px; }
+.nynext { margin-top: 20px !important; }
+.nynext span { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.nytimes { list-style: none; margin: 0 0 28px; padding: 0; columns: 2; column-gap: 40px; }
+.nytimes li { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 18px; line-height: 1.4; break-inside: avoid; }
+.nytimes time { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 800px) { .nytimes { columns: 1; } }
+/* A guide in groups: no empty list before the first heading */
+.picklist:empty { display: none; }
+.picklist + .section-head { margin-top: 34px; }

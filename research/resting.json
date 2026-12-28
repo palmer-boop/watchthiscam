@@ -402,11 +402,17 @@
  "izamal-yucatan-the-yellow-convent-and-the-park": {
   "since": "2026-12-24"
  },
+ "our-lady-of-guadalupe-church-doral-flori": {
+  "since": "2026-12-28"
+ },
  "balneario-camboriu-the-city-centre": {
   "since": "2026-12-22"
  },
  "sapporo-odori-park": {
   "since": "2026-12-24"
+ },
+ "saima-telecom": {
+  "since": "2026-12-28"
  },
  "vrijheidsplein-groningen": {
   "since": "2026-12-24"
@@ -419,6 +425,9 @@
  },
  "webcam-nl-2": {
   "since": "2026-12-24"
+ },
+ "the-paddocks-riding-centre-dublin-irelan": {
+  "since": "2026-12-28"
  },
  "casa-sissy-an-italian-couple-at-home-24-": {
   "own": "https://www.youtube.com/channel/UCZ6V2DJYoIabG4N77tO5R_A/streams",
@@ -652,10 +661,6 @@
   "own": "https://www.youtube.com/watch?v=FwBOqis5Yh8",
   "since": "2026-12-24"
  },
- "porto-ribeira-and-vila-nova-de-gaia": {
-  "last": "2026-12-21",
-  "since": "2026-12-24"
- },
  "mobile-the-uss-alabama-battleship": {
   "last": "2026-12-24",
   "since": "2026-12-24"
@@ -669,7 +674,7 @@
   "since": "2026-12-24"
  },
  "san-antonio-chile-fishing-boats-and-the-port": {
-  "own": "https://www.youtube.com/watch?v=fok9csghOsw",
+  "own": "https://www.youtube.com/watch?v=FZf56Pf7i2U",
   "since": "2026-12-24"
  },
  "pszczyna-market-square": {
@@ -1050,7 +1055,7 @@
   "since": "2026-12-24"
  },
  "el-quisco-the-beach-and-its-palm-trees": {
-  "own": "https://www.youtube.com/watch?v=-00O2v1c24A",
+  "own": "https://www.youtube.com/watch?v=rpPdDOQNoRE",
   "since": "2026-12-24"
  },
  "el-quisco-the-bay-with-the-fishermens-cove": {
@@ -1220,9 +1225,145 @@
   "last": "2026-12-24",
   "since": "2026-12-25"
  },
- "bar-harbor-maine-shore-path-east-view": {
-  "note": "It stopped sending on 25 December. We’ll look again in the next days.",
-  "since": "2026-12-26"
+ "fort-bragg-california-noyo-headlands": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "tulsa-international-airport-planes-on-the-apron": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "loveland-colorado-the-snow-stake": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "telluride-colorado-main-street-and-the-high-mountains": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "kakunodate-the-street-of-samurai-houses": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "winnisquam-marine-gas-dock": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "galveston-the-ship-channel": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "monroe-county-west-virginia-long-mountain-ridges": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "monroe-county-west-virginia-courthouse-and-main-street": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "jackson-wyoming-the-town-from-halfway-up-snow-king": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "kicking-horse-golden-the-steep-face-of-terminator": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "mexico-city-the-angel-of-independence": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "bulancak-people-crossing-the-round-town-square": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "lausanne-pont-bessi-res": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "north-vilano-beach-st-augustine-surf-sta": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "guadalupe-mexico-the-border-bridge-looking-north": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "oudenaarde-market-square": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "niikappu-horses-in-the-paddock": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "yllas-lapland-the-top-of-the-fell": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "penticton-okanagan-lake": {
+  "own": "https://cityofpenticton.panomax.com",
+  "since": "2026-12-28"
+ },
+ "romsdalsgondolen-panorama": {
+  "own": "https://webcam.romsdalen.no",
+  "since": "2026-12-28"
+ },
+ "turku-m-ntym-ki-skyline": {
+  "own": "https://tvt.panomax.com/turku-kunnallissairaalantie",
+  "since": "2026-12-28"
+ },
+ "shahdag-alpine-horizon": {
+  "own": "https://shahdag.panomax.com/alpine-horizon",
+  "since": "2026-12-28"
+ },
+ "caracol-state-park": {
+  "own": "https://parquedocaracol.panomax.com",
+  "since": "2026-12-28"
+ },
+ "goro-sky-tower": {
+  "own": "https://goroskytower.panomax.com",
+  "since": "2026-12-28"
+ },
+ "angra-do-hero-smo": {
+  "own": "https://angradoheroismo.panomax.com",
+  "since": "2026-12-28"
+ },
+ "north-cape-plateau": {
+  "own": "https://nordkapp.panomax.com",
+  "since": "2026-12-28"
+ },
+ "holzbergturm-lake-panorama": {
+  "own": "https://wildparkmalente.panomax.com",
+  "since": "2026-12-28"
+ },
+ "lohme-harbour-baltic": {
+  "own": "https://lohme.panomax.com",
+  "since": "2026-12-28"
+ },
+ "marina-monfalcone-beach": {
+  "own": "https://marinamonfalcone.panomax.com",
+  "since": "2026-12-28"
+ },
+ "bergeggi-island-reserve": {
+  "own": "https://isolabergeggi.panomax.com",
+  "since": "2026-12-28"
+ },
+ "finalborgo-panorama": {
+  "own": "https://finaleligure.panomax.com/finalborgo",
+  "since": "2026-12-28"
+ },
+ "nebel-and-the-wadden-sea": {
+  "own": "https://amrum.panomax.com/nebel",
+  "since": "2026-12-28"
+ },
+ "udine-from-the-castle": {
+  "own": "https://udine.panomax.com/castello",
+  "since": "2026-12-28"
+ },
+ "key-west-yachts-at-the-galleon-marina": {
+  "last": "2026-12-27",
+  "since": "2026-12-28"
  },
  "sr-20-at-sr-1-looking-east-c020": {
   "since": "2026-12-22"

@@ -47,6 +47,13 @@ export const SOURCES = {
   ingv: { key: /^[esv][a-z]{2,3}$/, page: k => 'https://www.ct.ingv.it/sezioniesterne/webcam/Webcam' + (k[0] === 'e' ? 'Etna' : 'Eolie') + '.php', ask: 240, old: 6 * 3600,
     find: (t, k) => { const K = k[0].toUpperCase() + k.slice(1); return (new RegExp('dati/webcams/' + K + '/\\d{8}/\\d{4}/' + K + '\\d{4}\\.jpg').exec(t) || [])[0]; }, base: 'https://www.ct.ingv.it/',
     ok: /^https:\/\/www\.ct\.ingv\.it\/dati\/webcams\/[A-Z][a-z]{2,3}\/\d{8}\/\d{4}\/[A-Z][a-z]{2,3}\d{4}\.jpg$/, time: u => { const m = /(\d{4})(\d\d)(\d\d)\/\d{4}\/\w+?(\d{4})\.jpg$/.exec(u); return m ? Date.UTC(+m[1], m[2] - 1, +m[3]) + m[4] * 180e3 : 0; } },
+  // Greater Wellington Regional Council: the mouth of Wellington Harbour, about every five minutes. The number in the name is the time (seconds since 1970).
+  wlg: { key: /^c4$/, page: () => 'https://www.gw.govt.nz/environment/harbours-and-coasts/wellington-harbour-entrance-webcams-and-radio/', ask: 300, old: 6 * 3600,
+    find: (t, k) => (new RegExp('assets/_webcam-captures-60/\\d{10}/snap_' + k + '-\\d{10}\\.jpg').exec(t) || [])[0], base: 'https://www.gw.govt.nz/',
+    ok: /^https:\/\/www\.gw\.govt\.nz\/assets\/_webcam-captures-60\/\d{10}\/snap_c4-\d{10}\.jpg$/, time: u => +/(\d{10})\.jpg$/.exec(u)[1] * 1000 },
+  // US Geological Survey, cameras in the canyon country of Utah: every half hour. Public domain. Their server has no working secure address, and a browser does not
+  // load an insecure picture into a secure page. So for these our own server asks for the picture and hands it on as it is (hand() below).
+  dsrt: { key: /^(Isky|RpeakUT|BaldMesa)$/, hand: k => 'http://eldesierto.org/' + k + '.jpg', ask: 600, old: 12 * 3600 },
 };
 export const split = id => { const m = /^([a-z]+)-(\w+)$/.exec(id || ''), s = m && Object.hasOwn(SOURCES, m[1]) && SOURCES[m[1]]; return s && s.key.test(m[2]) ? { src: m[1], s, k: m[2] } : null; };
 
@@ -55,6 +62,7 @@ const pages = new Map();   // several cameras can share one page: its text is ke
 export async function look(id, now = Date.now(), get = fetch) {
   const w = split(id); if (!w) return { u: '' };
   const ask = { headers: { 'User-Agent': 'webcam-picture-finder/1.0' }, signal: AbortSignal.timeout(9000) }, stop = r => r.status === 429 ? { stop: 300 } : r.status === 403 ? { stop: 3600 } : null;
+  if (w.s.hand) { const r = await get(w.s.hand(w.k), { ...ask, method: 'HEAD' }), t = Date.parse(r.headers.get('last-modified') || '') || 0; return stop(r) || (r.ok && t ? { u: w.s.hand(w.k), t } : { u: '' }); }   // one address for ever: only our own tools ask this way
   if (w.s.guess) {
     for (const u of w.s.guess(w.k, now)) { const r = await get(u, { ...ask, method: 'HEAD' }); if (stop(r)) return stop(r); if (r.ok && w.s.ok.test(u)) return { u, t: w.s.time(u) }; }
     return { u: '' };
@@ -92,4 +100,12 @@ export async function newest(id, { now = Date.now(), box = null, later = null, g
   });
   if (good(last) && later && age(last) < 6 * w.s.ask * 1000) { later(job); return last; }   // not long ago: that one at once, the new one for the next visitor
   return good(await job);
+}
+
+// For an owner without a secure address: the picture itself, { body, t }, or null when there is none, when it is old, or when it is not a picture of a sensible size.
+export async function hand(id, now = Date.now(), get = fetch) {
+  const w = split(id); if (!w || !w.s.hand) return null;
+  const r = await get(w.s.hand(w.k), { headers: { 'User-Agent': 'webcam-picture-finder/1.0' }, signal: AbortSignal.timeout(9000) });
+  const t = Date.parse(r.headers.get('last-modified') || '') || 0; if (!r.ok || !/^image\/jpeg/.test(r.headers.get('content-type') || '') || now - t > w.s.old * 1000) return null;
+  const body = await r.arrayBuffer(), b = new Uint8Array(body.slice(0, 3)); return body.byteLength > 5000 && body.byteLength < 3e6 && b[0] === 0xff && b[1] === 0xd8 ? { body, t } : null;
 }

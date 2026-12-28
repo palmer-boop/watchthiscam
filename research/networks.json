@@ -754,5 +754,32 @@
    "stream01.blickfix.com",
    "stream02.blickfix.com"
   ]
+ },
+ "gw-wellington": {
+  "name": "Greater Wellington Regional Council",
+  "home": "https://www.gw.govt.nz/environment/harbours-and-coasts/wellington-harbour-entrance-webcams-and-radio/",
+  "credit": "Image: Greater Wellington Regional Council",
+  "licence": "Licence CC BY 4.0.",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "host": "www.watchthiscam.com",
+  "match": "/pic/wlg-"
+ },
+ "usgs-desert": {
+  "name": "U.S. Geological Survey, desert cameras",
+  "home": "https://gec.cr.usgs.gov/gecsc/regwebcams/index.shtml",
+  "credit": "Picture: U.S. Geological Survey",
+  "licence": "US public domain.",
+  "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "host": "www.watchthiscam.com",
+  "match": "/pic/dsrt-"
+ },
+ "jcg": {
+  "name": "Japan Coast Guard",
+  "home": "https://www6.kaiho.mlit.go.jp/",
+  "credit": "Source: Japan Coast Guard website (出典：海上保安庁ホームページ)",
+  "licence": "Licence CC BY.",
+  "licenceUrl": "https://data.e-gov.go.jp/data/dataset/mlit_20140919_0598/resource/d5b86a1b-a026-4e99-9117-51227f0f2e8e",
+  "host": "camera.mics.kaiho.mlit.go.jp",
+  "ownTerms": true
  }
 }
