@@ -1,5 +1,256 @@
 [
  {
+  "slug": "california-new-year-snow-storm-december-2026",
+  "status": "live",
+  "published": "2026-12-28",
+  "updated": "2026-12-28",
+  "until": "2027-01-02",
+  "short": "California: New Year snow storm",
+  "title": "California’s New Year snow storm, live: the Sierra cam by cam",
+  "metaTitle": "California New Year snow storm live cams, December 2026 | Watch This Cam",
+  "desc": "Watch the New Year snow storm in California live: webcams on Interstate 80 at Donner Summit, Highway 50, Lake Tahoe, Palisades Tahoe, Mammoth Mountain and Big Bear, with the official warnings updated live.",
+  "lede": "A series of storms is forecast to bring several feet of snow to the mountains of California from Tuesday 29 December until late on Friday, New Year’s Day. These are the live cameras on the mountain roads and ski slopes in its path, with the warnings in force right now and the temperature, snow and wind at each camera. The US National Weather Service has Winter Storm Watches out for the Sierra Nevada, from Lassen past Lake Tahoe and Mammoth to Sequoia. A watch means that a big storm is possible, and it can be raised to a warning as the storm gets closer. A smaller round of snow comes first, on Monday afternoon and night. For the Lake Tahoe area, forecasters write: “Where you are by Tuesday evening is where you will stay for the new year.”",
+  "asOf": "Sunday 27 December 2026, late evening Pacific time",
+  "facts": [
+   {
+    "t": "Northern Sierra above 5,000 ft, including Interstate 80 and Highway 50: up to 8 ft (2.4 m) of snow is possible, and up to 11 ft (3.4 m) over the higher peaks. Winds could gust to 75 mph (121 km/h), and are strongest from Tuesday afternoon to Wednesday afternoon, when blizzard conditions are possible. Winter Storm Watch from 4 am Tuesday to 4 am Saturday.",
+    "src": "NWS Sacramento"
+   },
+   {
+    "t": "Lake Tahoe area: 2 to 5 ft (0.6 to 1.5 m) of heavy, wet snow is possible below 7,000 ft, and 6 to 9 ft (1.8 to 2.7 m) above that. The heaviest snow is expected on Wednesday, at 3 to 4 inches (8 to 10 cm) an hour at times. Ridge top gusts could pass 100 mph (161 km/h). Winter Storm Watch from 10 am Tuesday to 4 am Saturday.",
+    "src": "NWS Reno"
+   },
+   {
+    "t": "Mammoth, June Lake and Highway 395 in Mono County: 2 to 4 ft (0.6 to 1.2 m) of snow is possible along the highway, and up to 6 ft (1.8 m) in places between June Lake and Mammoth Lakes. Above 8,000 ft it is 6 to 9 ft (1.8 to 2.7 m). Winter Storm Watch from 10 am Tuesday to 4 am Saturday.",
+    "src": "NWS Reno"
+   },
+   {
+    "t": "Southern Sierra, including Yosemite outside the valley, Kings Canyon and Sequoia: 5 to 11 ft (1.5 to 3.4 m) of snow is possible, with the heavy snow above 6,000 ft. Blizzard conditions are possible above 8,000 ft. Winter Storm Watch from 10 am Tuesday to 4 am Saturday.",
+    "src": "NWS Hanford"
+   },
+   {
+    "t": "The first, smaller round: up to 12 inches (30 cm) of snow in the northern Sierra, under a Winter Weather Advisory from 10 am Monday to 4 am Tuesday.",
+    "src": "NWS Sacramento"
+   },
+   {
+    "t": "Reno and Carson City: 2 to 12 inches (5 to 30 cm) of snow is possible below 5,500 ft, but rain may take over on Wednesday, and forecasters say the totals are still very uncertain. Winter Storm Watch from 4 pm Tuesday to 4 am Friday.",
+    "src": "NWS Reno"
+   },
+   {
+    "t": "San Bernardino Mountains in Southern California: 5 to 30 inches (13 to 76 cm) of snow is possible above 6,000 ft. It comes later here, with a Winter Storm Watch from 4 pm Thursday to 10 am Saturday.",
+    "src": "NWS San Diego"
+   }
+  ],
+  "alerts": {
+   "areas": [
+    "CA",
+    "NV"
+   ],
+   "match": "Winter Storm|Blizzard|High Wind Warning|Avalanche|Winter Weather Advisory"
+  },
+  "sections": [
+   {
+    "h": "Interstate 80 and Donner Summit",
+    "p": "The main road over the Sierra, inside the watch from early Tuesday. The road views come from Caltrans. Boreal and Donner Ski Ranch are ski areas right by the summit, and the Norden camera looks at the railway over the pass.",
+    "ids": [
+     "hwy-80-at-soda-springs-eb",
+     "castle-peak-high-freeway-near-donner-summit",
+     "hwy-80-at-kingvale-wb",
+     "boreal-california-busy-slopes-on-donner-summit",
+     "donner-ski-ranch-california-the-deck-and-the-slopes",
+     "donner-pass-california-trains-at-norden"
+    ]
+   },
+   {
+    "h": "Truckee, Palisades, Lake Tahoe and Reno",
+    "p": "Forecasters expect the heaviest snow here on Wednesday. Palisades has a camera at High Camp, up on the mountain, and others lower down. Reno is on the dry side of the mountains, where it could be snow or rain.",
+    "ids": [
+     "palisades-tahoe-snow-at-high-camp",
+     "palisades-tahoe-ski-resort-palisades-bas",
+     "palisades-tahoe-snowy-peaks-from-far-east-top",
+     "tahoe-donner-california-the-top-of-the-snowbird-lift",
+     "truckee-river-bridge-and-ski-slopes",
+     "hwy-80-at-hwy-89",
+     "brockway-summit-forest-pass-above-lake-tahoe",
+     "hwy-28-at-hwy-267-kings-beach",
+     "hwy-89-at-hwy-28",
+     "hwy-50-at-ski-run",
+     "south-lake-tahoe-airport-the-runway-and-the-mountains",
+     "reno-arch-camera"
+    ]
+   },
+   {
+    "h": "Highway 50 and the ski areas to the south",
+    "p": "Echo Summit is where Highway 50 crosses the top of the Sierra, and Sierra-at-Tahoe is just off the same road. Bear Valley, Dodge Ridge and Strawberry are further south, on the west side of the range. China Peak is further south again, above Huntington Lake.",
+    "ids": [
+     "hwy-50-at-echo-summit",
+     "hwy-50-at-twin-bridges",
+     "wrights-lake-turn-off-mountain-bend-in-the-forest",
+     "sierra-at-tahoe-grandview",
+     "sierra-at-tahoe-the-slopes-of-west-bowl",
+     "bear-valley-mountain-resort-summit",
+     "dodge-ridge-chairlift-at-the-summit",
+     "dodge-ridge-mountain-resort-base-area",
+     "strawberry-general-store-highway-108-cal",
+     "china-peak-california-the-summit-and-huntington-lake"
+    ]
+   },
+   {
+    "h": "Mammoth, June Mountain and Highway 395",
+    "p": "The east side of the range. Compare the summit of Mammoth Mountain with the Village down in the town. Conway Summit is the highest point on Highway 395.",
+    "ids": [
+     "mammoth-mountain-the-summit",
+     "main-lodge-woolly",
+     "mammoth-mountain-mccoy-station",
+     "mammoth-mountain-canyon-lodge",
+     "the-village",
+     "june-mountain-the-upper-slopes",
+     "us-395-conway-summit",
+     "us-395-crestview"
+    ]
+   },
+   {
+    "h": "Big Bear and Snow Valley, Southern California",
+    "p": "These mountains are east of Los Angeles, and the snow is forecast to start here on Thursday, New Year’s Eve.",
+    "ids": [
+     "snow-summit-slopeside",
+     "bear-mountain-big-bear-the-base-area-and-the-slopes",
+     "big-bear-lake",
+     "snow-valley-california-the-view-from-slide-peak"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "Caltrans QuickMap: road closures and chain controls",
+    "https://quickmap.dot.ca.gov/"
+   ],
+   [
+    "National Weather Service Sacramento (Interstate 80, Highway 50)",
+    "https://www.weather.gov/sto/"
+   ],
+   [
+    "National Weather Service Reno (Lake Tahoe, Mono County)",
+    "https://www.weather.gov/rev/"
+   ],
+   [
+    "National Weather Service Hanford (Yosemite, Sequoia, Kings Canyon)",
+    "https://www.weather.gov/hnx/"
+   ],
+   [
+    "National Weather Service San Diego (San Bernardino Mountains)",
+    "https://www.weather.gov/sgx/"
+   ]
+  ],
+  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check Caltrans before you drive: forecasters warn that travel could be very difficult to impossible, and tell people around Lake Tahoe to be ready to stay where they are for several days. Cameras can drop offline in a storm.",
+  "coords": {
+   "boreal-california-busy-slopes-on-donner-summit": [
+    39.336,
+    -120.35
+   ],
+   "donner-ski-ranch-california-the-deck-and-the-slopes": [
+    39.318,
+    -120.33
+   ],
+   "donner-pass-california-trains-at-norden": [
+    39.318,
+    -120.358
+   ],
+   "palisades-tahoe-snow-at-high-camp": [
+    39.197,
+    -120.257
+   ],
+   "palisades-tahoe-ski-resort-palisades-bas": [
+    39.197,
+    -120.236
+   ],
+   "palisades-tahoe-snowy-peaks-from-far-east-top": [
+    39.199,
+    -120.231
+   ],
+   "tahoe-donner-california-the-top-of-the-snowbird-lift": [
+    39.353,
+    -120.26
+   ],
+   "south-lake-tahoe-airport-the-runway-and-the-mountains": [
+    38.894,
+    -119.995
+   ],
+   "reno-arch-camera": [
+    39.528,
+    -119.814
+   ],
+   "sierra-at-tahoe-grandview": [
+    38.8,
+    -120.081
+   ],
+   "sierra-at-tahoe-the-slopes-of-west-bowl": [
+    38.8,
+    -120.081
+   ],
+   "bear-valley-mountain-resort-summit": [
+    38.492,
+    -120.044
+   ],
+   "dodge-ridge-chairlift-at-the-summit": [
+    38.18,
+    -119.96
+   ],
+   "dodge-ridge-mountain-resort-base-area": [
+    38.19,
+    -119.956
+   ],
+   "strawberry-general-store-highway-108-cal": [
+    38.198,
+    -120.01
+   ],
+   "china-peak-california-the-summit-and-huntington-lake": [
+    37.237,
+    -119.157
+   ],
+   "mammoth-mountain-the-summit": [
+    37.631,
+    -119.033
+   ],
+   "main-lodge-woolly": [
+    37.651,
+    -119.037
+   ],
+   "mammoth-mountain-mccoy-station": [
+    37.642,
+    -119.033
+   ],
+   "mammoth-mountain-canyon-lodge": [
+    37.647,
+    -119.003
+   ],
+   "the-village": [
+    37.65,
+    -118.985
+   ],
+   "june-mountain-the-upper-slopes": [
+    37.747,
+    -119.09
+   ],
+   "snow-summit-slopeside": [
+    34.236,
+    -116.889
+   ],
+   "bear-mountain-big-bear-the-base-area-and-the-slopes": [
+    34.228,
+    -116.861
+   ],
+   "big-bear-lake": [
+    34.244,
+    -116.911
+   ],
+   "snow-valley-california-the-view-from-slide-peak": [
+    34.217,
+    -117.04
+   ]
+  }
+ },
+ {
   "slug": "east-coast-noreaster-december-2026",
   "status": "live",
   "published": "2026-12-27",
@@ -339,7 +590,7 @@
  },
  {
   "slug": "west-coast-big-surf-king-tides-december-2026",
-  "status": "live",
+  "status": "ended",
   "published": "2026-12-26",
   "updated": "2026-12-26",
   "until": "2026-12-27",
@@ -560,7 +811,7 @@
  },
  {
   "slug": "california-christmas-snow-storm-december-2026",
-  "status": "live",
+  "status": "ended",
   "published": "2026-12-25",
   "updated": "2026-12-25",
   "until": "2026-12-27",
