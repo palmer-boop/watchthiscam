@@ -297,9 +297,10 @@
   "until": "2027-01-04"
  },
  "san-antonio-chile-fishing-boats-and-the-port": {
-  "own": "https://www.youtube.com/watch?v=FZf56Pf7i2U",
+  "own": "https://www.youtube.com/@sanantonioimagen/streams",
   "seen": "2026-12-28",
-  "why": "The owner (sanantonioimagen) writes: \"prohibido su difusión publica sin contar con autorización expresa\". Link only until he says yes (canalsanantonioimagen@gmail.com)."
+  "why": "The owner (sanantonioimagen) writes: \"prohibido su difusión publica sin contar con autorización expresa\". Link only until he says yes (canalsanantonioimagen@gmail.com).",
+  "turn": 1
  },
  "pszczyna-market-square": {
   "last": "2026-12-24",
@@ -493,10 +494,6 @@
  "sapporo-odori-park": {
   "seen": "2026-12-24",
   "why": "The stream ended and the owner (Asahi Shimbun LIVE) has no new one of Sapporo."
- },
- "cannon-mountain-ski-area-new-hampshire": {
-  "seen": "2026-12-24",
-  "why": "Offline at 14:24 and at 14:36 UTC, though the owner still lists it as live. Look again on 28 December."
  },
  "sapporo-tanukikoji-shopping-street": {
   "own": "https://www.youtube.com/watch?v=-OQGljFAumI",
@@ -802,19 +799,22 @@
   "why": "The hotel (Ocean Hotel Iwato) writes under the stream that it wants to be contacted when its video is used. Ask first, then show it again."
  },
  "san-antonio-chile-the-mouth-of-the-maipo-river": {
-  "own": "https://www.youtube.com/watch?v=3xJf92yBv9E",
+  "own": "https://www.youtube.com/@sanantonioimagen/streams",
   "seen": "2026-12-28",
-  "why": "The owner (sanantonioimagen) writes: \"prohibido su difusión publica sin contar con autorización expresa\". Link only until he says yes (canalsanantonioimagen@gmail.com)."
+  "why": "The owner (sanantonioimagen) writes: \"prohibido su difusión publica sin contar con autorización expresa\". Link only until he says yes (canalsanantonioimagen@gmail.com).",
+  "turn": 1
  },
  "el-quisco-the-beach-and-its-palm-trees": {
-  "own": "https://www.youtube.com/watch?v=rpPdDOQNoRE",
+  "own": "https://www.youtube.com/@sanantonioimagen/streams",
   "seen": "2026-12-28",
-  "why": "The owner (sanantonioimagen) writes: \"prohibido su difusión publica sin contar con autorización expresa\". Link only until he says yes (canalsanantonioimagen@gmail.com)."
+  "why": "The owner (sanantonioimagen) writes: \"prohibido su difusión publica sin contar con autorización expresa\". Link only until he says yes (canalsanantonioimagen@gmail.com).",
+  "turn": 1
  },
  "el-quisco-the-bay-with-the-fishermens-cove": {
-  "own": "https://www.youtube.com/watch?v=TlMOG0cqVVc",
+  "own": "https://www.youtube.com/@sanantonioimagen/streams",
   "seen": "2026-12-28",
-  "why": "The owner (sanantonioimagen) writes: \"prohibido su difusión publica sin contar con autorización expresa\". Link only until he says yes (canalsanantonioimagen@gmail.com)."
+  "why": "The owner (sanantonioimagen) writes: \"prohibido su difusión publica sin contar con autorización expresa\". Link only until he says yes (canalsanantonioimagen@gmail.com).",
+  "turn": 1
  },
  "popocat-petl-volcano-from-tlamacas": {
   "own": "https://www.youtube.com/watch?v=xytHO8TgCBE",
@@ -1038,9 +1038,9 @@
   "until": "2027-01-04"
  },
  "san-pellegrino-in-alpe-garfagnana": {
-  "seen": "2026-12-25",
-  "why": "black by day (played by hand 25 December 09:08 UTC)",
-  "until": "2027-01-04"
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
  },
  "bass-rock-360": {
   "seen": "2026-12-25",
@@ -1127,12 +1127,6 @@
   "until": "2026-12-30"
  },
  "jackson-wyoming-the-town-from-halfway-up-snow-king": {
-  "last": "2026-12-28",
-  "seen": "2026-12-28",
-  "why": "The stream has stopped. The channel shows other cams live, not this one. Look again on 30 December.",
-  "until": "2026-12-30"
- },
- "kicking-horse-golden-the-steep-face-of-terminator": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
   "why": "The stream has stopped. The channel shows other cams live, not this one. Look again on 30 December.",
@@ -1266,5 +1260,309 @@
   "seen": "2026-12-28",
   "why": "The stream has ended (does not play, 28 Dec 21:24 UTC). The owner has a new one waiting: JR7f23PZzXU, listed as coming. Look again on 29 Dec.",
   "until": "2027-01-04"
+ },
+ "pietra-di-bismantova-the-great-rock": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "fiumalbo-the-old-village-in-the-apennines": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "san-candido-val-pusteria-the-town-and-monte-baranci": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "versciaco-val-pusteria-the-sesto-dolomites": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "cerreto-laghi-the-lake-in-the-apennines": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "sappada-ski-school-slope-below-the-peaks": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "monterosso-cinque-terre-the-village-and-the-sea": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "corniglia-cinque-terre-the-village-above-the-sea": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "san-terenzo-lerici-the-castle-and-the-gulf-of-poets": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "sarzana-piazza-matteotti": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "ponte-di-legno-the-village-and-the-adamello-peaks": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "val-di-luce-ski-area-abetone": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "abetone-piazza-europa": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "siena-piazza-del-campo": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "lerici-venere-azzurra-panorama-dall-hote": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "livigno-tea-al-planel-dal-ghet": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "trepalle-panorama": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "carrara-the-station-and-the-marble-mountains": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "manarola-italy-cinque-terre": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "riomaggiore-italy-cinque-terre": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "la-spezia-piazza-saint-bon-and-its-palm-tree": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "sappada-the-main-street-below-monte-siera": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "sappada-the-church-of-santa-margherita": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "castiglione-di-garfagnana-the-old-village": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "le-grazie-portovenere-boats-in-the-bay": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "monte-argegna-a-meadow-in-the-garfagnana": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "The owner (Paesaggi Digitali) switched off playing on other websites for all its cams (seen 28 December: \"Playback on other websites has been disabled by the video owner\", oEmbed 401)."
+ },
+ "enjoy-the-with-beautiful-sunsets-in-zand": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "Stream ended (seen 28 December). The channel shows a \"backup stream\" at night (xGzG6bLWrg4): look by day."
+ },
+ "zandvoort-the-beach-at-boulevard-de-favauge": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "Stream ended (seen 28 December). The channel shows a \"backup stream\" at night (xGzG6bLWrg4): look by day."
+ },
+ "santos-the-waves-and-the-seafront": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "Stream ended (seen 28 December), the channel shows only two others that we have."
+ },
+ "mount-washington-cog-railway-waumbek-station": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "Stream ended (seen 28 December), not among the eight live ones of the Mount Washington Observatory."
+ },
+ "mount-washington-cog-railway-up-the-track-to-the-summit": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "Stream ended (seen 28 December), not among the eight live ones of the Mount Washington Observatory."
+ },
+ "bitchu-matsuyama-castle-the-keep-on-the-ridge": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "Stream ended (seen 28 December), nothing live on the channel at 22:00 UTC."
+ },
+ "sun-moon-lake-the-cycle-path-over-the-water": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "Stream ended (seen 28 December), nothing live on the channel at 22:00 UTC."
+ },
+ "taketomi-red-tiled-roofs-on-a-tiny-island": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "Stream ended (seen 28 December), the channel shows only Ishigaki, under a new address every day."
+ },
+ "teotihuacan-mexico-the-great-pyramid": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "Stream ended (seen 28 December), not among the eight live ones of the channel."
+ },
+ "chiricahua-mountains-arizona-a-water-tank-for-wildlife": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "Stream ended (seen 28 December), nothing live on the channel."
+ },
+ "us-101-eureka-spruce-point-looking-north": {
+  "seen": "2026-12-28",
+  "why": "the road agency sends a fresh but black picture by day (28 December 22:19 UTC)",
+  "note": "It sends nothing but a black picture at the moment. We keep its page in case it comes back.",
+  "until": "2027-01-12"
+ },
+ "mount-rainier-national-park": {
+  "seen": "2026-12-28",
+  "why": "the park sends a fresh picture of grey noise by day (28 December 22:21 UTC)",
+  "note": "It sends nothing but grey noise at the moment. We keep its page in case it comes back.",
+  "until": "2027-01-12"
+ },
+ "tvb60-us-101-before-pajarro-river-br": {
+  "seen": "2026-12-28",
+  "why": "the camera looks into bushes, in false colours, by day (28 December 22:20 UTC)",
+  "note": "The camera has turned away from the road and shows only bushes at the moment.",
+  "until": "2027-01-12"
+ },
+ "torremolinos-bajondillo-beach": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "its owner switched showing it on other websites off (oEmbed 401 on 28 December 22:35 UTC)"
+ },
+ "ceuta-the-port-and-ships-in-the-strait-of-gibraltar": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "its owner switched showing it on other websites off (oEmbed 401 on 28 December 22:35 UTC)"
+ },
+ "the-best-western-in-jacksonville-beach-f": {
+  "yt": true,
+  "seen": "2026-12-28",
+  "why": "its owner switched showing it on other websites off (oEmbed 401 on 28 December 22:35 UTC)"
+ },
+ "highline-mast-aquarium-the-underwater-shark-cam": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "the stream has stopped and its owner shows no new one of this view (28 December 22:43 UTC)",
+  "until": "2027-01-05"
+ },
+ "old-fort-niagara-the-fort-on-lake-ontario": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "the stream has stopped and its owner shows no new one of this view (28 December 22:43 UTC)",
+  "until": "2027-01-05"
+ },
+ "port-angeles-harbor": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "the stream has stopped and its owner shows no new one of this view (28 December 22:43 UTC)",
+  "until": "2027-01-05"
+ },
+ "fairhope-pier-mobile-bay": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "the town shows its council meeting instead (28 December 22:43 UTC)",
+  "until": "2026-12-31"
+ },
+ "christmas-trees-at-the-south-dakota-capi": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "the stream has stopped, two others are only planned (28 December 22:43 UTC); the trees go in January"
+ },
+ "la-parva-the-mountains-from-3-100-metres": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "the stream has stopped; the ski area shows eight others (28 December 22:43 UTC)",
+  "until": "2027-01-12"
+ },
+ "plum-island-beach-newburyport": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "no picture from any of the owner’s cameras in the storm since about 21:30 UTC, though YouTube still lists them as live",
+  "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
+  "until": "2026-12-30"
+ },
+ "newburyport-the-mouth-of-the-merrimack": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "no picture from any of the owner’s cameras in the storm since about 21:30 UTC, though YouTube still lists them as live",
+  "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
+  "until": "2026-12-30"
+ },
+ "newburyport-boat-traffic-by-the-lighthou": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "no picture from any of the owner’s cameras in the storm since about 21:30 UTC, though YouTube still lists them as live",
+  "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
+  "until": "2026-12-30"
+ },
+ "newburyport-plum-island-point": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "no picture from any of the owner’s cameras in the storm since about 21:30 UTC, though YouTube still lists them as live",
+  "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
+  "until": "2026-12-30"
+ },
+ "newburyport-boating-on-the-riverfront": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "no picture from any of the owner’s cameras in the storm since about 21:30 UTC, though YouTube still lists them as live",
+  "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
+  "until": "2026-12-30"
+ },
+ "newburyport-state-street-north": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "no picture from any of the owner’s cameras in the storm since about 21:30 UTC, though YouTube still lists them as live",
+  "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
+  "until": "2026-12-30"
+ },
+ "inn-street-south": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "no picture from any of the owner’s cameras in the storm since about 21:30 UTC, though YouTube still lists them as live",
+  "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
+  "until": "2026-12-30"
+ },
+ "state-street-south-newburyport": {
+  "last": "2026-12-28",
+  "seen": "2026-12-28",
+  "why": "no picture from any of the owner’s cameras in the storm since about 21:30 UTC, though YouTube still lists them as live",
+  "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
+  "until": "2026-12-30"
  }
 }

@@ -526,7 +526,7 @@
  "mount-washington-observatory-deck": {"category":"mountain"},
  "mountain-village-colorado": {"category":"ski"},
  "movenpick-hotel-amsterdam": {"category":"harbour"},
- "mt-bachelor-mid-mountain": {"category":"ski"},
+ "mt-bachelor-mid-mountain": {"country":"US","state":"Oregon","category":"ski"},
  "mt-fuji-and-lake-ashinoko-camera-from-ha": {"category":"mountain"},
  "mt-fuji-camera": {"category":"mountain","area":"Fuji City, Shizuoka"},
  "mt-fuji-over-lake-kawaguchiko": {"area":"Lake Kawaguchiko, Yamanashi"},

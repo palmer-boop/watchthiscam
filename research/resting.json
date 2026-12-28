@@ -42,9 +42,6 @@
  "brodarica-croatia-panorama-view": {
   "since": "2026-12-22"
  },
- "kanazawa-kenrokuen-garden": {
-  "since": "2026-12-22"
- },
  "table-mountain": {
   "since": "2026-12-22"
  },
@@ -674,7 +671,8 @@
   "since": "2026-12-24"
  },
  "san-antonio-chile-fishing-boats-and-the-port": {
-  "own": "https://www.youtube.com/watch?v=FZf56Pf7i2U",
+  "own": "https://www.youtube.com/@sanantonioimagen/streams",
+  "turn": 1,
   "since": "2026-12-24"
  },
  "pszczyna-market-square": {
@@ -807,9 +805,6 @@
   "since": "2026-12-24"
  },
  "transmisi-n-en-vivo-puente-internacional-3": {
-  "since": "2026-12-24"
- },
- "cannon-mountain-ski-area-new-hampshire": {
   "since": "2026-12-24"
  },
  "sapporo-tanukikoji-shopping-street": {
@@ -1051,15 +1046,18 @@
   "since": "2026-12-24"
  },
  "san-antonio-chile-the-mouth-of-the-maipo-river": {
-  "own": "https://www.youtube.com/watch?v=3xJf92yBv9E",
+  "own": "https://www.youtube.com/@sanantonioimagen/streams",
+  "turn": 1,
   "since": "2026-12-24"
  },
  "el-quisco-the-beach-and-its-palm-trees": {
-  "own": "https://www.youtube.com/watch?v=rpPdDOQNoRE",
+  "own": "https://www.youtube.com/@sanantonioimagen/streams",
+  "turn": 1,
   "since": "2026-12-24"
  },
  "el-quisco-the-bay-with-the-fishermens-cove": {
-  "own": "https://www.youtube.com/watch?v=TlMOG0cqVVc",
+  "own": "https://www.youtube.com/@sanantonioimagen/streams",
+  "turn": 1,
   "since": "2026-12-24"
  },
  "popocat-petl-volcano-from-tlamacas": {
@@ -1215,6 +1213,7 @@
   "since": "2026-12-25"
  },
  "san-pellegrino-in-alpe-garfagnana": {
+  "yt": true,
   "since": "2026-12-25"
  },
  "bass-rock-360": {
@@ -1262,10 +1261,6 @@
   "since": "2026-12-28"
  },
  "jackson-wyoming-the-town-from-halfway-up-snow-king": {
-  "last": "2026-12-28",
-  "since": "2026-12-28"
- },
- "kicking-horse-golden-the-steep-face-of-terminator": {
   "last": "2026-12-28",
   "since": "2026-12-28"
  },
@@ -1363,6 +1358,230 @@
  },
  "key-west-yachts-at-the-galleon-marina": {
   "last": "2026-12-27",
+  "since": "2026-12-28"
+ },
+ "pietra-di-bismantova-the-great-rock": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "fiumalbo-the-old-village-in-the-apennines": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "san-candido-val-pusteria-the-town-and-monte-baranci": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "versciaco-val-pusteria-the-sesto-dolomites": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "cerreto-laghi-the-lake-in-the-apennines": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "sappada-ski-school-slope-below-the-peaks": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "monterosso-cinque-terre-the-village-and-the-sea": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "corniglia-cinque-terre-the-village-above-the-sea": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "san-terenzo-lerici-the-castle-and-the-gulf-of-poets": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "sarzana-piazza-matteotti": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "ponte-di-legno-the-village-and-the-adamello-peaks": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "val-di-luce-ski-area-abetone": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "abetone-piazza-europa": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "siena-piazza-del-campo": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "lerici-venere-azzurra-panorama-dall-hote": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "livigno-tea-al-planel-dal-ghet": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "trepalle-panorama": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "carrara-the-station-and-the-marble-mountains": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "manarola-italy-cinque-terre": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "riomaggiore-italy-cinque-terre": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "la-spezia-piazza-saint-bon-and-its-palm-tree": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "sappada-the-main-street-below-monte-siera": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "sappada-the-church-of-santa-margherita": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "castiglione-di-garfagnana-the-old-village": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "le-grazie-portovenere-boats-in-the-bay": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "monte-argegna-a-meadow-in-the-garfagnana": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "enjoy-the-with-beautiful-sunsets-in-zand": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "zandvoort-the-beach-at-boulevard-de-favauge": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "santos-the-waves-and-the-seafront": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "mount-washington-cog-railway-waumbek-station": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "mount-washington-cog-railway-up-the-track-to-the-summit": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "bitchu-matsuyama-castle-the-keep-on-the-ridge": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "sun-moon-lake-the-cycle-path-over-the-water": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "taketomi-red-tiled-roofs-on-a-tiny-island": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "teotihuacan-mexico-the-great-pyramid": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "chiricahua-mountains-arizona-a-water-tank-for-wildlife": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "us-101-eureka-spruce-point-looking-north": {
+  "note": "It sends nothing but a black picture at the moment. We keep its page in case it comes back.",
+  "since": "2026-12-28"
+ },
+ "mount-rainier-national-park": {
+  "note": "It sends nothing but grey noise at the moment. We keep its page in case it comes back.",
+  "since": "2026-12-28"
+ },
+ "tvb60-us-101-before-pajarro-river-br": {
+  "note": "The camera has turned away from the road and shows only bushes at the moment.",
+  "since": "2026-12-28"
+ },
+ "torremolinos-bajondillo-beach": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "ceuta-the-port-and-ships-in-the-strait-of-gibraltar": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "the-best-western-in-jacksonville-beach-f": {
+  "yt": true,
+  "since": "2026-12-28"
+ },
+ "highline-mast-aquarium-the-underwater-shark-cam": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "old-fort-niagara-the-fort-on-lake-ontario": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "port-angeles-harbor": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "fairhope-pier-mobile-bay": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "christmas-trees-at-the-south-dakota-capi": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "la-parva-the-mountains-from-3-100-metres": {
+  "last": "2026-12-28",
+  "since": "2026-12-28"
+ },
+ "plum-island-beach-newburyport": {
+  "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
+  "since": "2026-12-28"
+ },
+ "newburyport-the-mouth-of-the-merrimack": {
+  "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
+  "since": "2026-12-28"
+ },
+ "newburyport-boat-traffic-by-the-lighthou": {
+  "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
+  "since": "2026-12-28"
+ },
+ "newburyport-plum-island-point": {
+  "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
+  "since": "2026-12-28"
+ },
+ "newburyport-boating-on-the-riverfront": {
+  "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
+  "since": "2026-12-28"
+ },
+ "newburyport-state-street-north": {
+  "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
+  "since": "2026-12-28"
+ },
+ "inn-street-south": {
+  "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
+  "since": "2026-12-28"
+ },
+ "state-street-south-newburyport": {
+  "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
   "since": "2026-12-28"
  },
  "sr-20-at-sr-1-looking-east-c020": {

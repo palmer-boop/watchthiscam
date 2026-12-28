@@ -2428,7 +2428,7 @@ const ARTICLES = [
       { id: 'miami-skyline', why: 'The Miami skyline.' },
       { id: 'sloppy-joe-s-bar-key-west', tz: 'America/New_York', why: 'Sloppy Joe’s Bar on Duval Street in Key West, where a giant conch shell comes down at midnight instead of a ball.' },
       { id: 'nashville-lower-broadway', why: 'Lower Broadway in Nashville, where the honky-tonks are.' },
-      { id: 'denver-skyline-camera', tz: 'America/Denver', why: 'The Denver skyline. The fireworks at midnight go up from two rooftops downtown.' },
+      { id: 'denver-city-camera', tz: 'America/Denver', why: 'Denver on its plain, with the towers of downtown in the distance and the Rocky Mountains behind. The fireworks at midnight go up from two rooftops downtown.' },
       { id: 'fremont-street-camera-2-brand-new-view-o', why: 'Fremont Street in downtown Las Vegas, which throws a street party every New Year’s Eve.' },
       { id: 'san-francisco-oakland-bay-bridge-camera', why: 'The Bay Bridge in San Francisco. The city’s fireworks are fired from barges off the waterfront nearby.' },
       { id: 'waikiki-from-a-lanai', tz: 'Pacific/Honolulu', why: 'Waikiki in Honolulu, one of the last big cities to reach midnight.' },
@@ -2457,12 +2457,17 @@ const ARTICLES = [
       { id: 'nepal-katmandu-camera', tz: 'Asia/Kathmandu', why: 'Kathmandu. Nepal’s clocks run a quarter of an hour ahead of India’s, so it has a midnight all to itself.' },
       { id: 'takhat-sachkhand-sri-hazur-sahib-nanded', tz: 'Asia/Kolkata', why: 'Inside Hazur Sahib in Nanded, one of the holiest places of the Sikhs. Midnight in India is half past six in the evening in Ireland.' },
       { id: 'batumi-north-fountain', tz: 'Asia/Tbilisi', why: 'Batumi, the seaside city of Georgia, with its lit towers beside the Black Sea.' },
-      { id: 'angra-do-hero-smo', tz: 'Atlantic/Azores', why: 'Angra do Heroísmo, an old harbour town in the Azores. The islands are an hour behind Lisbon and Madeira.' },
+      { id: 'ribeira-do-meio-pico-island-mount-pico', tz: 'Atlantic/Azores', why: 'A small harbour on Pico in the Azores. The islands are an hour behind Lisbon and Madeira.' },
       { id: 'inner-port-nuuk', tz: 'America/Nuuk', why: 'The harbour of Nuuk, the capital of Greenland. People here see the new year in twice: first when it is midnight in Denmark, and again at their own midnight.' },
       { id: 'harbour-authority-of-portugal-cove-st-ph', tz: 'America/St_Johns', why: 'A small harbour close to St. John’s in Newfoundland, which has a time zone of its own, half an hour ahead of Nova Scotia.' },
       { id: 'sbh-port-de-gustavia', tz: 'America/St_Barthelemy', why: 'The harbour of Gustavia in St Barts. Big yachts gather here for the last night of the year, and the fireworks go up at midnight.' },
       { id: 'en-vivo-z-calo-de-la-ciudad-de-m-xico', tz: 'America/Mexico_City', why: 'The Zócalo, the great square of Mexico City. The city’s free New Year party is a few kilometres west, at the Angel of Independence.' },
       { id: 'fairbanks-aurora-camera', tz: 'America/Anchorage', why: 'Fairbanks in Alaska, looking up. With luck there are northern lights at midnight.' },
+      { vid: 'NkmczyP6qA8', tz: 'Asia/Seoul', why: 'The Lotte World Tower in Seoul, 555 metres high. The people who run this camera show a countdown to 2027 in the corner of the picture.' },
+      { vid: 'HjRZNBm1kms', tz: 'Asia/Tokyo', why: 'Senso-ji, the oldest temple in Tokyo. Stay after midnight: that is when the crowds come up this path for the first prayer of the year.' },
+      { vid: 'DeoJuSfhii4', tz: 'Asia/Tokyo', why: 'The street up to Yasaka Shrine in Kyoto. The city’s tourist office runs this camera over the holidays so that people can see how full it is.' },
+      { vid: 'orCBauPfINw', tz: 'America/Sao_Paulo', why: 'Copacabana again, right by the big New Year stage in front of the Copacabana Palace.' },
+      { vid: 'Z9OskLiTYMs', tz: 'America/Argentina/Buenos_Aires', why: 'The Obelisk in Buenos Aires, in the middle of one of the widest avenues in the world.' },
     ],
   },
   {
@@ -3053,8 +3058,8 @@ const XMAS_SET = [], XMAS_WHY = {}, NY_SET = [];
 // New Year's Eve: the places to name for every midnight, by the hour (UTC) it arrives there, with the minutes where it is not on the hour, and the cam that opens first at midnight. For the New Year guide and the New Year wall.
 const NY_AT = { 11: ['New Zealand', 'auckland-viaduct-harbour-and-the-harbour'], 12: ['Kamchatka', 'petropavlovsk-kamchatsky-west'], 14: ['Brisbane', 'brisbane-the-city-skyline'], 13: ['Sydney and Melbourne', 'sydney-harbour-bridge-and-opera-house-fr'], 15: ['Tokyo and Busan', 'tokyo-tower-live-camera'],
   16: ['Taipei, Hong Kong and Singapore', 'hongludi-new-taipei-the-skyline-with-taipei-101'], 17: ['Bangkok', 'bangkok-the-chao-phraya-river'], '18:15': ['Kathmandu', 'nepal-katmandu-camera'], '18:30': ['India', 'takhat-sachkhand-sri-hazur-sahib-nanded'], 20: ['Batumi', 'batumi-north-fountain'], 21: ['Istanbul', 'istanbul-the-maidens-tower-on-the-bosphorus'], 22: ['Cape Town and Helsinki', 'signal-hill-and-cape-town-city-centre'],
-  23: ['Paris, Berlin and Venice', 'berlin-stra-e-des-17-juni-and-the-skylin'], 0: ['London, Dublin and Madeira', 'funchal-city-from-s-o-roque-madeira-isla'], 1: ['the Azores', 'angra-do-hero-smo'], 2: ['Nuuk', 'inner-port-nuuk'], '3:30': ['Newfoundland', 'harbour-authority-of-portugal-cove-st-ph'], 4: ['St Barts', 'sbh-port-de-gustavia'], 3: ['Rio and Valparaíso', 'copacabana-beach-panorama-rio-de-janeiro'],
-  5: ['New York and Toronto', 'times-square-new-york-1560-broadway-view'], 6: ['Nashville and Mexico City', 'nashville-lower-broadway'], 9: ['Alaska', 'fairbanks-aurora-camera'], 7: ['Denver and Vancouver', 'denver-skyline-camera'], 8: ['Las Vegas and San Francisco', 'fremont-street-camera-2-brand-new-view-o'], 10: ['Hawaii', 'waikiki-from-a-lanai'] };
+  23: ['Paris, Berlin and Venice', 'berlin-stra-e-des-17-juni-and-the-skylin'], 0: ['London, Dublin and Madeira', 'funchal-city-from-s-o-roque-madeira-isla'], 1: ['the Azores', 'ribeira-do-meio-pico-island-mount-pico'], 2: ['Nuuk', 'inner-port-nuuk'], '3:30': ['Newfoundland', 'harbour-authority-of-portugal-cove-st-ph'], 4: ['St Barts', 'sbh-port-de-gustavia'], 3: ['Rio, Buenos Aires and Valparaíso', 'copacabana-beach-panorama-rio-de-janeiro'],
+  5: ['New York and Toronto', 'times-square-new-york-1560-broadway-view'], 6: ['Nashville and Mexico City', 'nashville-lower-broadway'], 9: ['Alaska', 'fairbanks-aurora-camera'], 7: ['Denver and Vancouver', 'denver-city-camera'], 8: ['Las Vegas and San Francisco', 'fremont-street-camera-2-brand-new-view-o'], 10: ['Hawaii', 'waikiki-from-a-lanai'] };
 const nyAt = t => { const d = new Date(t), m = d.getUTCMinutes(); return NY_AT[m ? d.getUTCHours() + ':' + String(m).padStart(2, '0') : d.getUTCHours()] || []; };
 const GUIDE_DATES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'guide-dates.json'))); } catch (e) { return {}; } })();
 const GUIDE_MISS = [], GUIDE_WHY = {};   // the line a guide wrote about a cam, for the find-a-cam tool (seasonal guides left out: their lines go stale)
