@@ -1,6 +1,6 @@
 // Local server for the preview folder: node serve.js [port]
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
-const root = path.join(__dirname, 'dist');
+const root = path.resolve(process.env.WTC_DIST || path.join(__dirname, 'dist'));
 const port = process.argv[2] || process.env.PORT || 5195;
 const types = {
   // No charset here: cam pages are Latin-1 and blog pages UTF-8, each page's own meta tag decides.

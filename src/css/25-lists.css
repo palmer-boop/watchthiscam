@@ -99,11 +99,21 @@
 /* The New Year guide: the next midnight, and all of them in the visitor's own time */
 .article .lede + .actions { margin-top: 14px; }
 .nynext { margin-top: 20px !important; }
+.hubhead + .nynext { margin-top: -21px !important; }
 .nynext span { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .nytimes { list-style: none; margin: 0 0 28px; padding: 0; columns: 2; column-gap: 40px; }
 .nytimes li { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 18px; line-height: 1.4; break-inside: avoid; }
 .nytimes time { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 800px) { .nytimes { columns: 1; } }
+.tip { margin: 22px 0 0; font-size: 18px; line-height: 1.55; color: #3c4657; }
+.tip + .tip { margin-top: 10px; }
+.tip + .note { margin-top: 18px; }
 /* A guide in groups: no empty list before the first heading */
 .picklist:empty { display: none; }
 .picklist + .section-head { margin-top: 34px; }
+/* Ski pages: the new snow on its way, for the whole page and under each resort (src/static/snow.js) */
+.snowtop { margin: 14px 0 0; font-size: 18px; line-height: 1.55; }
+.snowtop b { font-variant-numeric: tabular-nums; }
+.coast .snowline { margin: -6px 0 14px; font-size: 18px; line-height: 1.45; color: #3c4657; }
+.coast .snowline b { color: var(--ink); }
+#snownote { margin: 26px 0 0; }

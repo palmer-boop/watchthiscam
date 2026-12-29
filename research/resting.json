@@ -145,10 +145,6 @@
   "last": "2026-11-18",
   "since": "2026-12-22"
  },
- "gro-er-osser-panorama": {
-  "last": "2026-12-07",
-  "since": "2026-12-22"
- },
  "palma-de-mallorca-platja-de-palma": {
   "last": "2026-11-04",
   "since": "2026-12-22"
@@ -173,16 +169,8 @@
   "last": "2026-11-10",
   "since": "2026-12-22"
  },
- "palmeira-kite-beach-sal-cape-verde-sal": {
-  "last": "2026-12-07",
-  "since": "2026-12-22"
- },
  "dziwnow": {
   "last": "2026-11-19",
-  "since": "2026-12-22"
- },
- "constanta-savoy-hotel": {
-  "last": "2026-12-06",
   "since": "2026-12-22"
  },
  "dahab-na-lagunu": {
@@ -363,10 +351,6 @@
   "last": "2026-11-27",
   "since": "2026-12-22"
  },
- "nesebar-east-the-windmill-nessebar-port-": {
-  "last": "2026-11-25",
-  "since": "2026-12-22"
- },
  "hotar-west-sky-line": {
   "since": "2026-12-22"
  },
@@ -395,6 +379,171 @@
  },
  "rhodes-tourist-port": {
   "since": "2026-12-22"
+ },
+ "mt-hotham-snake-gully": {
+  "since": "2026-12-22"
+ },
+ "mt-hotham-big-d": {
+  "since": "2026-12-22"
+ },
+ "mt-hotham-golden-point": {
+  "since": "2026-12-22"
+ },
+ "mt-hotham-summit-trainer": {
+  "since": "2026-12-22"
+ },
+ "grossvenediger-kuersinger-hut": {
+  "last": "2026-12-25",
+  "since": "2026-12-29"
+ },
+ "east-along-sthn-mwy-from-aidanfield-dr-o": {
+  "since": "2026-12-29"
+ },
+ "north-along-sh1-cambridge-rd": {
+  "since": "2026-12-22"
+ },
+ "west-across-both-rakaia-gorge-bridges": {
+  "since": "2026-12-22"
+ },
+ "graz-city-panorama": {
+  "last": "2026-12-22",
+  "since": "2026-12-25"
+ },
+ "alandroal": {
+  "since": "2026-12-29"
+ },
+ "rhodes-west-surf-and-kite-theologos": {
+  "last": "2026-12-25",
+  "since": "2026-12-29"
+ },
+ "hessi-jerbi-north-zarziskite-sarl-hessi-": {
+  "since": "2026-12-29"
+ },
+ "zingst-north-sandstrand-zingst-seebr-cke": {
+  "last": "2026-12-22",
+  "since": "2026-12-29"
+ },
+ "kuznice-south-east-zone-de-ski-de-kaspro": {
+  "last": "2026-12-19",
+  "since": "2026-12-25"
+ },
+ "jetrichovice-north-east-swiss-court-gues": {
+  "last": "2026-12-26",
+  "since": "2026-12-29"
+ },
+ "litochoro": {
+  "last": "2026-12-25",
+  "since": "2026-12-25"
+ },
+ "jezerce-pri-dobjem-kredarica": {
+  "note": "The weather service shows a card instead of the picture: image not available. We keep its page in case it comes back.",
+  "since": "2026-12-25"
+ },
+ "fort-william-east": {
+  "last": "2026-12-25",
+  "since": "2026-12-29"
+ },
+ "tromso-south-east-fakultet-for-naturvite": {
+  "last": "2026-12-22",
+  "since": "2026-12-25"
+ },
+ "amaliada-palouki": {
+  "last": "2026-12-23",
+  "since": "2026-12-29"
+ },
+ "bobbio": {
+  "last": "2026-12-17",
+  "since": "2026-12-25"
+ },
+ "urbar-west-moselm-ndung-kaiser-wilhelm-m": {
+  "last": "2026-12-22",
+  "since": "2026-12-29"
+ },
+ "twenterand-renzo-vroomshoop": {
+  "last": "2026-12-25",
+  "since": "2026-12-29"
+ },
+ "rogil-south-west": {
+  "last": "2026-12-22",
+  "since": "2026-12-25"
+ },
+ "district-of-tren-n-brezina-tren-n-airpor": {
+  "last": "2026-12-24",
+  "since": "2026-12-29"
+ },
+ "alboraia-patacona-beach": {
+  "last": "2026-12-26",
+  "since": "2026-12-29"
+ },
+ "nordenskiold-land-sveagruva-braganzav-ge": {
+  "last": "2026-12-22",
+  "since": "2026-12-25"
+ },
+ "zermatt-west-wandfluehorn-t-te-blanche": {
+  "last": "2026-12-22",
+  "since": "2026-12-25"
+ },
+ "district-of-star-ubov-a-stara-lubovna-mi": {
+  "last": "2026-12-18",
+  "since": "2026-12-25"
+ },
+ "hamamlikizik-mahallesi-uluda": {
+  "last": "2026-12-24",
+  "since": "2026-12-29"
+ },
+ "london-south-parliament-square-westminst": {
+  "last": "2026-12-23",
+  "since": "2026-12-29"
+ },
+ "rosenheim": {
+  "last": "2026-12-17",
+  "since": "2026-12-25"
+ },
+ "north-along-marshland-rd-from-lake-tce-r": {
+  "since": "2026-12-22"
+ },
+ "south-along-sh1-cambridge-rd": {
+  "since": "2026-12-22"
+ },
+ "south-along-sh3-ohaupo-rd": {
+  "since": "2026-12-22"
+ },
+ "east-along-sh26-morrinsville-rd": {
+  "since": "2026-12-22"
+ },
+ "goldbergkees-glacier-below-the-hoher-sonnblick": {
+  "last": "2026-12-25",
+  "since": "2026-12-29"
+ },
+ "grosser-geiger-and-its-glacier-from-the-kursingerhutte": {
+  "last": "2026-12-25",
+  "since": "2026-12-29"
+ },
+ "st-anton-am-arlberg-across-to-the-ski-mountains": {
+  "last": "2026-12-23",
+  "since": "2026-12-29"
+ },
+ "kennebec-river-at-augusta": {
+  "last": "2026-12-25",
+  "since": "2026-12-29"
+ },
+ "wisconsin-river-at-wisconsin-rapids": {
+  "last": "2026-12-22",
+  "since": "2026-12-29"
+ },
+ "douglas-marina-yachts-below-the-harbour-houses": {
+  "since": "2026-12-29"
+ },
+ "biscuit-basin-hot-springs-yellowstone": {
+  "last": "2026-12-22",
+  "since": "2026-12-29"
+ },
+ "reno-nevada-the-city-from-the-hills": {
+  "last": "2026-12-23",
+  "since": "2026-12-29"
+ },
+ "manza-the-steaming-slope-above-the-hot-springs": {
+  "since": "2026-12-29"
  },
  "izamal-yucatan-the-yellow-convent-and-the-park": {
   "since": "2026-12-24"
@@ -463,9 +612,6 @@
  "groningen-traffic-on-the-southern-ring-road": {
   "since": "2026-12-24"
  },
- "tokyo-bullet-trains-on-the-yurakucho-curve": {
-  "since": "2026-12-24"
- },
  "pasikudah-beach-sri-lanka": {
   "since": "2026-12-24"
  },
@@ -477,22 +623,6 @@
  },
  "dun-laoghaire-east-pier-dublin-bay": {
   "last": "2026-09-13",
-  "since": "2026-12-22"
- },
- "mt-hotham-snake-gully": {
-  "last": "2026-12-11",
-  "since": "2026-12-22"
- },
- "mt-hotham-big-d": {
-  "last": "2026-12-11",
-  "since": "2026-12-22"
- },
- "mt-hotham-golden-point": {
-  "last": "2026-12-11",
-  "since": "2026-12-22"
- },
- "mt-hotham-summit-trainer": {
-  "last": "2026-12-11",
   "since": "2026-12-22"
  },
  "york-maine-long-sands-beach-and-nubble-l": {
@@ -1113,10 +1243,6 @@
   "note": "It sends nothing but a black picture at the moment. We keep its page in case it comes back.",
   "since": "2026-12-25"
  },
- "midway-atoll-nwr-wildlife-camera": {
-  "note": "Its owner shows a card instead: the camera is offline for the moment. We keep its page in case it comes back.",
-  "since": "2026-12-25"
- },
  "swakopmund-jetty-1905": {
   "note": "Its owner shows a card instead: the stream is off for now and will be back.",
   "since": "2026-12-25"
@@ -1159,6 +1285,7 @@
  },
  "hamburg-harbour": {
   "note": "Its player only starts for people who agree to all its adverts first, so we don’t show it.",
+  "noplay": 1,
   "since": "2026-12-25"
  },
  "westerland-sylt": {
@@ -1167,49 +1294,6 @@
  },
  "zihuatanejo-playa-la-ropa": {
   "note": "Its owner shows a card instead: technical difficulties, please stand by.",
-  "since": "2026-12-25"
- },
- "bobbio": {
-  "last": "2026-12-17",
-  "since": "2026-12-25"
- },
- "district-of-star-ubov-a-stara-lubovna-mi": {
-  "last": "2026-12-18",
-  "since": "2026-12-25"
- },
- "graz-city-panorama": {
-  "last": "2026-12-22",
-  "since": "2026-12-25"
- },
- "kuznice-south-east-zone-de-ski-de-kaspro": {
-  "last": "2026-12-19",
-  "since": "2026-12-25"
- },
- "nordenskiold-land-sveagruva-braganzav-ge": {
-  "last": "2026-12-21",
-  "since": "2026-12-25"
- },
- "rogil-south-west": {
-  "last": "2026-12-22",
-  "since": "2026-12-25"
- },
- "rosenheim": {
-  "last": "2026-12-17",
-  "since": "2026-12-25"
- },
- "tromso-south-east-fakultet-for-naturvite": {
-  "last": "2026-12-22",
-  "since": "2026-12-25"
- },
- "zermatt-west-wandfluehorn-t-te-blanche": {
-  "last": "2026-12-22",
-  "since": "2026-12-25"
- },
- "jezerce-pri-dobjem-kredarica": {
-  "note": "The weather service shows a card instead of the picture: image not available. We keep its page in case it comes back.",
-  "since": "2026-12-25"
- },
- "litochoro": {
   "since": "2026-12-25"
  },
  "san-pellegrino-in-alpe-garfagnana": {
@@ -1512,10 +1596,6 @@
   "note": "It sends nothing but grey noise at the moment. We keep its page in case it comes back.",
   "since": "2026-12-28"
  },
- "tvb60-us-101-before-pajarro-river-br": {
-  "note": "The camera has turned away from the road and shows only bushes at the moment.",
-  "since": "2026-12-28"
- },
  "torremolinos-bajondillo-beach": {
   "yt": true,
   "since": "2026-12-28"
@@ -1584,6 +1664,129 @@
   "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
   "since": "2026-12-28"
  },
+ "tacoma-washington-the-city-and-mount-rainier": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "reading-massachusetts-trains-at-the-old-station": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "ipswich-massachusetts-the-horses-at-goldys-farm": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "ocean-city-maryland-the-boardwalk-and-the-pier": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "ocean-city-maryland-the-beach-from-the-americana": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "ocean-city-maryland-the-boardwalk-and-the-shark": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "ocean-city-maryland-the-waves-at-the-carousel": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "changhua-baguashan-great-buddha-camera": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "baobab": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "dongyin-the-harbour-at-taiwans-northern-edge": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "sugarloaf-maine-view-from-the-top-of-the-skyline-lift": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "drnis-the-town-square": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "taipei-the-crossing-on-ruiguang-road-in-neihu": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "sebastopol-california-the-road-that-floods": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "ciudad-acuna-the-road-to-the-shopping-centres": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "gwangalli-beach-and-gwangan-bridge-busan": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "brighton-utah-the-snow-stake": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "ciudad-acuna-the-street-to-the-border-bridge": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "higgins-beach-scarborough-maine": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "pievepelago-village-square-in-the-apennines": {
+  "since": "2026-12-29"
+ },
+ "sant-joan-de-labritja-south-sant-llorenc": {
+  "since": "2026-12-29"
+ },
+ "kenting-a-coral-reef-two-metres-under-water": {
+  "since": "2026-12-29"
+ },
+ "kenting-fish-swimming-against-the-current": {
+  "since": "2026-12-29"
+ },
+ "kenting-a-block-of-flats-for-damselfish": {
+  "since": "2026-12-29"
+ },
+ "porto-de-galinhas-the-beach-at-la-proa-restaurant": {
+  "last": "2026-12-11",
+  "since": "2026-12-29"
+ },
+ "sheung-wan-towers-and-the-ferry-pier": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "central-walkways-between-the-towers": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "akkeshi-birds-of-prey-and-other-wild-animals": {
+  "last": "2026-12-27",
+  "since": "2026-12-29"
+ },
+ "bj-rkliden-and-lapporten-swedish-lapland": {
+  "last": "2026-12-28",
+  "since": "2026-12-29"
+ },
+ "chocorua-lake-new-hampshire-the-lake-and-the-peak": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "milan-new-hampshire-cedar-pond": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "greenville-maine-the-airfield-by-moosehead-lake": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
  "sr-20-at-sr-1-looking-east-c020": {
   "since": "2026-12-22"
  },
@@ -1594,12 +1797,6 @@
   "since": "2026-12-22"
  },
  "hwy-80-at-whitmore-grade": {
-  "since": "2026-12-22"
- },
- "north-along-sh1-cambridge-rd": {
-  "since": "2026-12-22"
- },
- "west-across-both-rakaia-gorge-bridges": {
   "since": "2026-12-22"
  },
  "us-101-s-of-sr-271-looking-north-c030": {
@@ -1663,18 +1860,6 @@
   "since": "2026-12-22"
  },
  "c220-i-8-lake-murray-b": {
-  "since": "2026-12-22"
- },
- "north-along-marshland-rd-from-lake-tce-r": {
-  "since": "2026-12-22"
- },
- "south-along-sh1-cambridge-rd": {
-  "since": "2026-12-22"
- },
- "south-along-sh3-ohaupo-rd": {
-  "since": "2026-12-22"
- },
- "east-along-sh26-morrinsville-rd": {
   "since": "2026-12-22"
  }
 }

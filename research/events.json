@@ -3,14 +3,14 @@
   "slug": "california-new-year-snow-storm-december-2026",
   "status": "live",
   "published": "2026-12-28",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "until": "2027-01-02",
-  "short": "California: New Year snow storm",
-  "title": "California’s New Year snow storm, live: the Sierra cam by cam",
-  "metaTitle": "California New Year snow storm live cams, December 2026 | Watch This Cam",
-  "desc": "Watch the New Year snow storm in California live: webcams on Interstate 80 at Donner Summit, Highway 50, Lake Tahoe, Palisades Tahoe, Mammoth Mountain, Mount Shasta and Big Bear, with the official warnings updated live.",
-  "lede": "A series of storms is forecast to bring several feet of snow to the mountains of California from Tuesday 29 December until early on Saturday 2 January. These are the live cameras on the mountain roads and ski slopes in its path, with the warnings in force right now and the temperature, snow and wind at each camera. The US National Weather Service has Blizzard Warnings out for the Sierra Nevada above 5,000 ft, including Interstate 80 and Highway 50, for the Lake Tahoe area, for Mono County with Mammoth, and for the high country of Yosemite, Kings Canyon and Sequoia. Further north, Lassen and the mountains around Mount Shasta have Winter Storm Warnings. For the Lake Tahoe area, forecasters write: “Where you are by Tuesday evening is where you will stay for the new year.”",
-  "asOf": "Monday 28 December 2026, 1:35 pm Pacific time",
+  "short": "California: New Year storm",
+  "title": "California’s New Year storm, live: snow in the Sierra, wind and big waves on the coast",
+  "metaTitle": "California New Year storm live cams, December 2026 | Watch This Cam",
+  "desc": "Watch the New Year storm in California live: webcams at Donner Summit, Lake Tahoe, Mammoth Mountain and Mount Shasta, and on the coast in San Francisco, Pacifica and Santa Cruz, with the official warnings updated live.",
+  "lede": "A series of storms is forecast to bring several feet of snow to the mountains of California from Tuesday 29 December until early on Saturday 2 January, and strong wind, heavy rain and very big waves to the coast. These are the live cameras in its path, from Lake Tahoe and Mammoth to San Francisco and Monterey Bay, with the warnings in force right now and the temperature, snow and wind at each camera. The US National Weather Service has Blizzard Warnings out for the Sierra Nevada above 5,000 ft, including Interstate 80 and Highway 50, for the Lake Tahoe area, for Mono County with Mammoth, and for the high country of Yosemite, Kings Canyon and Sequoia. Further north, Lassen and the mountains around Mount Shasta have Winter Storm Warnings. San Francisco, Monterey Bay and Big Sur have a High Wind Warning for Tuesday and a High Surf Warning over New Year. For the Lake Tahoe area, forecasters write: “Where you are by Tuesday evening is where you will stay for the new year.”",
+  "asOf": "Monday 28 December 2026, 9 pm Pacific time",
   "facts": [
    {
     "t": "The Sierra Nevada above 5,000 ft, including Interstate 80 and Highway 50: 2 to 5 ft (0.6 to 1.5 m) of snow up to 7,000 ft, and 6 to 9 ft (1.8 to 2.7 m) above that. Along the crest it could be 10 to 11 ft (3 to 3.4 m) in places. Gusts up to 75 mph (121 km/h), with near zero visibility. Blizzard Warning from 4 am Tuesday to 4 am Saturday.",
@@ -26,6 +26,36 @@
     "t": "Mammoth, June Lake and Highway 395 in Mono County: 2 to 4 ft (0.6 to 1.2 m) of snow along the highway, and up to 6 ft (1.8 m) in places between June Lake and Mammoth Lakes. Above 8,000 ft it is 6 to 9 ft (1.8 to 2.7 m), and up to 11 ft (3.4 m) on the highest peaks. Blizzard Warning from 10 am Tuesday to 4 am Saturday.",
     "src": "NWS Reno",
     "end": "2027-01-02T12:00:00Z"
+   },
+   {
+    "t": "San Francisco Bay Area, Monterey Bay and Big Sur: south winds with gusts of 60 to 70 mph (97 to 113 km/h), strong enough to bring down trees and power lines. High Wind Warning from 1 pm Tuesday to 1 am Wednesday.",
+    "src": "NWS San Francisco Bay Area",
+    "end": "2026-12-30T09:00:00Z"
+   },
+   {
+    "t": "The coast from Point Reyes to Big Sur: breaking waves of 20 to 25 ft (6 to 7.6 m) from early on Tuesday, then 25 to 28 ft (7.6 to 8.5 m). High Surf Warning from 10 am on New Year’s Eve to 10 am on New Year’s Day.",
+    "src": "NWS San Francisco Bay Area",
+    "end": "2027-01-01T18:00:00Z"
+   },
+   {
+    "t": "San Francisco Bay: the highest tides are expected early on Wednesday, Thursday and Friday morning, about 2.2 ft (0.7 m) above normal. Coastal Flood Watch from Tuesday evening to Friday morning.",
+    "src": "NWS San Francisco Bay Area",
+    "end": "2027-01-01T18:00:00Z"
+   },
+   {
+    "t": "Rain in the Bay Area and on the Central Coast: 5 to 8 inches (13 to 20 cm) are possible in many places by late on Friday, and 10 inches (25 cm) or more in the hills by the sea. Flood Watch from Tuesday afternoon.",
+    "src": "NWS San Francisco Bay Area",
+    "end": "2027-01-02T12:00:00Z"
+   },
+   {
+    "t": "The far north coast, around Eureka and Mendocino: gusts up to 60 mph (97 km/h). High Wind Warning from 7 am on Tuesday to 6 pm, and to 7 pm around Mendocino.",
+    "src": "NWS Eureka",
+    "end": "2026-12-30T03:00:00Z"
+   },
+   {
+    "t": "Sacramento, Redding, Stockton and Modesto: gusts of 50 to 60 mph (80 to 97 km/h). High Wind Warning from 1 pm Tuesday to 7 pm Wednesday.",
+    "src": "NWS Sacramento",
+    "end": "2026-12-31T03:00:00Z"
    },
    {
     "t": "Lassen Volcanic National Park: 2 to 5 ft (0.6 to 1.5 m) of snow between 5,000 and 7,000 ft, and 6 to 9 ft (1.8 to 2.7 m) above that. Winter Storm Warning from 4 am Tuesday to 4 am Saturday.",
@@ -58,7 +88,7 @@
     "CA",
     "NV"
    ],
-   "match": "Winter Storm|Blizzard|High Wind Warning|Avalanche|Winter Weather Advisory"
+   "match": "Winter Storm|Blizzard|High Wind Warning|Avalanche|Winter Weather Advisory|High Surf Warning|Flood Warning"
   },
   "sections": [
    {
@@ -150,6 +180,30 @@
     "nav": "Mammoth and US 395"
    },
    {
+    "h": "San Francisco and the coast",
+    "p": "Wind, rain and big waves instead of snow. The Farallon Islands are bare rocks far out in the ocean off San Francisco. Trinidad is up on the redwood coast in the north, and Morro Bay lies about halfway to Los Angeles.",
+    "ids": [
+     "san-francisco-golden-gate-bridge-and-pal",
+     "pacifica-pier-surf-and-beach",
+     "farallon-islands",
+     "san-francisco-over-lake-merced-to-the-pacific",
+     "mersea-restaurant-bay-view-san-francisco",
+     "oakland-bay-bridge-approach-with-palms-and-open-bay",
+     "richmond-san-rafael-bridge-road-across-the-bay",
+     "pacifica-california-the-surf-at-sharp-park-beach",
+     "pacifica-linda-mar-beach",
+     "bodega-bay-california-horseshoe-cove",
+     "monterey-bay",
+     "trinidad-california-the-harbor-below-trinidad-head",
+     "morro-bay-yacht-club",
+     "point-reyes-national-seashore",
+     "santa-cruz-beach-and-wharf",
+     "santa-cruz-the-sea-and-west-cliff",
+     "sunset-state-beach"
+    ],
+    "nav": "San Francisco and the coast"
+   },
+   {
     "h": "Interstate 5, Mount Shasta and the far north",
     "nav": "Mount Shasta and I-5",
     "p": "Interstate 5 between Shasta Lake and Mount Shasta, and the mountain roads to the east of it.",
@@ -182,6 +236,10 @@
     "https://quickmap.dot.ca.gov/"
    ],
    [
+    "National Weather Service San Francisco Bay Area (wind, waves, floods)",
+    "https://www.weather.gov/mtr/"
+   ],
+   [
     "National Weather Service Sacramento (Interstate 80, Highway 50)",
     "https://www.weather.gov/sto/"
    ],
@@ -202,7 +260,7 @@
     "https://www.weather.gov/mfr/"
    ]
   ],
-  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check Caltrans before you drive: forecasters warn that travel could be very difficult to impossible, and tell people around Lake Tahoe to be ready to stay where they are for several days. Cameras can drop offline in a storm.",
+  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check Caltrans before you drive: forecasters warn that travel could be very difficult to impossible, and tell people around Lake Tahoe to be ready to stay where they are for several days. On the coast, stay well back from the water: waves can sweep people off beaches, rocks and jetties without warning. Cameras can drop offline in a storm.",
   "coords": {
    "boreal-california-busy-slopes-on-donner-summit": [
     39.336,
@@ -331,61 +389,55 @@
     "Interstate 80 near Donner Summit, where the freeway crosses the Sierra Nevada."
    ],
    "palisades-tahoe-snowy-peaks-from-far-east-top",
-   "mammoth-mountain-the-summit"
+   [
+    "oakland-bay-bridge-approach-with-palms-and-open-bay",
+    "San Francisco Bay: the road from Oakland to the Bay Bridge, with the open water on the right."
+   ]
   ]
  },
  {
   "slug": "east-coast-noreaster-december-2026",
   "status": "live",
   "published": "2026-12-27",
-  "updated": "2026-12-28",
-  "until": "2026-12-29",
+  "updated": "2026-12-29",
+  "until": "2026-12-30",
   "short": "East Coast: nor’easter",
   "title": "East Coast nor’easter, live: from the Jersey Shore to Maine, cam by cam",
   "metaTitle": "Nor’easter live cams, East Coast, December 2026 | Watch This Cam",
-  "desc": "Watch the nor’easter live on the US East Coast: webcams in Boston, Cape Cod, New York Harbor, Long Island, the Jersey Shore, Maine and snowy Vermont, with the official warnings updated live.",
-  "lede": "A strong coastal storm is moving up the East Coast of the United States on Monday 28 December, with high wind, heavy rain and coastal flooding. These are the live cameras along its way, from Maryland to Maine and up in the snow of Vermont, the Adirondacks and Virginia, with the warnings in force right now and the weather at each camera. The US National Weather Service has High Wind Warnings out along the coast from Delaware to Maine, and Coastal Flood Warnings from Delaware to Massachusetts. In the mountains of New York, Winter Storm Warnings last into Tuesday.",
-  "asOf": "Monday 28 December 2026, 4:35 pm Eastern time",
+  "desc": "The nor’easter of 28 December 2026 on the US East Coast, live: webcams in Boston, Cape Cod, New York Harbor, the Jersey Shore, Maine and snowy Vermont, the rivers in flood in New Jersey, and the warnings still in force.",
+  "lede": "A strong coastal storm went up the East Coast of the United States on Monday 28 December, with high wind, heavy rain and coastal flooding. Logan Airport in Boston had a gust of 74 mph (119 km/h), and the top of Mount Washington in New Hampshire one of 132 mph (212 km/h). The storm leaves over Maine early on Tuesday 29 December. In New Jersey its rain has left rivers in flood, and major flooding is forecast on the Passaic River for Tuesday evening. In the mountains of New York and Vermont the snow is forecast to last until Tuesday evening. These are the live cameras along its way, with the warnings still in force and the weather at each camera.",
+  "asOf": "Monday 28 December 2026, just before midnight Eastern time",
   "facts": [
    {
-    "t": "Boston and the east coast of Massachusetts, Cape Cod, Martha’s Vineyard, Nantucket and Block Island: gusts up to 55 mph (89 km/h). High Wind Warning until 10 pm on Monday.",
-    "src": "NWS Boston",
-    "end": "2026-12-29T03:00:00Z"
-   },
-   {
-    "t": "The Massachusetts shore, from the New Hampshire line to Cape Cod: water 1 to 2 ft (30 to 60 cm) above ground level in low places near the shore. Coastal Flood Warning until 6 pm on Monday.",
-    "src": "NWS Boston",
-    "end": "2026-12-28T23:00:00Z"
-   },
-   {
-    "t": "New York City, Long Island and southern Connecticut: gusts up to 60 mph (97 km/h). High Wind Warning until 7 pm on Monday.",
-    "src": "NWS New York",
-    "end": "2026-12-29T00:00:00Z"
-   },
-   {
-    "t": "The north shore of Long Island, the Bronx and the coast of Connecticut: water 2 to 3 ft (60 to 90 cm) above ground level in low places near the shore. Coastal Flood Warning until 6 pm on Monday.",
-    "src": "NWS New York",
-    "end": "2026-12-28T23:00:00Z"
-   },
-   {
-    "t": "The south shore of Long Island: a small flood is expected again, up to half a foot (15 cm) above ground level in low places near the shore, from 10 pm on Monday to 6 am on Tuesday.",
-    "src": "NWS New York",
-    "end": "2026-12-29T11:00:00Z"
-   },
-   {
-    "t": "The ocean shore of New Jersey and Delaware: gusts up to 60 mph (97 km/h) until 7 pm on Monday, and water that is slow to go down in low places. In Ocean County, New Jersey, the Coastal Flood Warning lasts until 5 am on Tuesday.",
+    "t": "New Jersey: the Passaic River is in flood. At Little Falls it stood at 8.9 ft (2.7 m) late on Monday evening, and forecasters expect 9.3 ft (2.8 m) on Tuesday evening, which is major flooding. Flood stage there is 7 ft (2.1 m). The high water can last for several days.",
     "src": "NWS Mount Holly",
-    "end": "2026-12-29T10:00:00Z"
+    "end": "2026-12-31T05:00:00Z"
    },
    {
-    "t": "The coast of New Hampshire, and of Maine as far as Belfast: gusts up to 65 mph (105 km/h), with a High Wind Warning until 1 am on Tuesday. From Portland on, about 2 ft (60 cm) of storm surge with large waves may flood some low places until 4 am.",
-    "src": "NWS Gray",
-    "end": "2026-12-29T09:00:00Z"
+    "t": "Eastern Massachusetts: the strongest gusts reported on Monday were 78 mph (126 km/h) near Rockport and Ipswich, 74 mph (119 km/h) at Logan Airport in Boston, and 73 mph (117 km/h) near Wellfleet on Cape Cod.",
+    "src": "NWS Boston"
+   },
+   {
+    "t": "The Jersey Shore: 76 mph (122 km/h) near Island Beach State Park, 74 mph (119 km/h) by Barnegat Light, and 71 mph (114 km/h) at Atlantic City.",
+    "src": "NWS Mount Holly"
+   },
+   {
+    "t": "New York: 70 mph (113 km/h) at Eatons Neck on the north shore of Long Island, 61 mph (98 km/h) by Montauk, and 56 mph (90 km/h) at JFK Airport.",
+    "src": "NWS New York"
+   },
+   {
+    "t": "Mount Washington in New Hampshire, at 6,288 ft (1,917 m) the highest mountain in the Northeast: a gust of 132 mph (212 km/h) at 8:57 pm on Monday. On the coast of Maine it was 59 mph (95 km/h) near Cape Elizabeth.",
+    "src": "NWS Gray"
    },
    {
     "t": "The Maine coast around Bar Harbor and on to Canada: gusts up to 60 mph (97 km/h). High Wind Warning until 5 am on Tuesday.",
     "src": "NWS Caribou",
     "end": "2026-12-29T10:00:00Z"
+   },
+   {
+    "t": "Maine and the New Hampshire coast: after the heavy rain, more flooding is possible. Flood Watch until 1 pm on Tuesday, and until 7 pm in the east of Maine.",
+    "src": "NWS Gray and NWS Caribou",
+    "end": "2026-12-30T00:00:00Z"
    },
    {
     "t": "The Adirondacks and northern New York: 6 to 16 inches (15 to 41 cm) of snow, and more in some places. Winter Storm Warning until 7 pm on Tuesday. Most of Vermont gets up to 6 inches (15 cm), and places above 1,500 ft in the Green Mountains closer to 10 inches (25 cm).",
@@ -412,12 +464,27 @@
     "VT",
     "VA"
    ],
-   "match": "High Wind Warning|High Wind Watch|Coastal Flood Warning|Coastal Flood Watch|Coastal Flood Advisory|Winter Storm|Blizzard|Flood Watch"
+   "match": "High Wind Warning|High Wind Watch|Coastal Flood Warning|Coastal Flood Watch|Coastal Flood Advisory|Winter Storm|Blizzard|Flood Watch|Flood Warning"
   },
   "sections": [
    {
+    "h": "New Jersey: the rivers after the rain",
+    "p": "At Little Falls the Passaic River goes over the dam beside the old mill. Further up, the Ramapo runs into the Pompton, and the Pompton into the Passaic. These cameras belong to the US Geological Survey. They send pictures, not video, about once an hour, also at night.",
+    "ids": [
+     "passaic-river-and-old-mill-little-falls",
+     "pompton-river-at-pompton-plains",
+     "ramapo-river-dam-at-pompton-lakes",
+     "raritan-river-bridge-at-manville",
+     "hohokus-brook-falls-at-ho-ho-kus",
+     "stony-brook-and-stone-bridge-princeton",
+     "delaware-river-at-riegelsville",
+     "delaware-river-at-trenton"
+    ],
+    "nav": "New Jersey’s rivers"
+   },
+   {
     "h": "Boston, Cape Cod and the islands",
-    "p": "The High Wind Warning here lasts until 10 pm on Monday. Boston Light stands on a small island at the mouth of the harbor. Marconi Beach and Chatham are on the outer side of Cape Cod. The ferries to Martha’s Vineyard and Nantucket cross the water south of the Cape.",
+    "p": "The wind was at its strongest here on Monday afternoon and evening. Boston Light stands on a small island at the mouth of the harbor. Marconi Beach and Chatham are on the outer side of Cape Cod. The ferries to Martha’s Vineyard and Nantucket cross the water south of the Cape.",
     "ids": [
      "boston-harbor-massachusetts-hyatt-regenc",
      "boston-light-the-open-atlantic",
@@ -435,7 +502,7 @@
    },
    {
     "h": "New York Harbor and Long Island",
-    "p": "Watch the height of the water in the harbor, and the waves on the ocean beaches from Westhampton to East Hampton. The highest water is forecast for Monday between 10 am and 5 pm. Gin Beach is by the inlet at Montauk.",
+    "p": "The highest water here was forecast for Monday between 10 am and 5 pm. The beach cams look at the open ocean, from Westhampton to East Hampton. Gin Beach is by the inlet at Montauk.",
     "ids": [
      "new-york-city-harbor-brooklyn-new-york",
      "new-york-city-new-york-harbor-brooklyn-m",
@@ -450,7 +517,7 @@
    },
    {
     "h": "The Jersey Shore, Delaware and Ocean City, Maryland",
-    "p": "The storm comes up from the south, so the rain was forecast to start here first, on Sunday night. The Coastal Flood Warnings for New Jersey and Delaware started at 9 am on Monday.",
+    "p": "The storm came up from the south, so it was here first. At Atlantic City the strongest gust came at half past eight on Monday morning.",
     "ids": [
      "highlands-new-jersey-fishing-boats-at-bahrs-landing",
      "shark-river-at-belmar-boats-at-the-docks",
@@ -467,7 +534,7 @@
    },
    {
     "h": "New Hampshire and Maine",
-    "p": "The wind gets here last, and the High Wind Warning runs until 1 am on Tuesday. Hampton Beach, York Beach, Ogunquit and Kennebunk all lie on the stretch of coast that had a Coastal Flood Warning on Monday afternoon.",
+    "p": "The wind got here last, with a High Wind Warning until 1 am on Tuesday. Hampton Beach, York Beach, Ogunquit and Kennebunk all lie on the stretch of coast that had a Coastal Flood Warning on Monday afternoon.",
     "ids": [
      "hampton-beach-new-hampshire",
      "york-beach-maine-anchorage-inn-north-vie",
@@ -479,7 +546,7 @@
    },
    {
     "h": "The snow side: Vermont, the Adirondacks and the Blue Ridge",
-    "p": "Away from the coast and higher up, the same storm brings heavy, wet snow. In Virginia it was forecast for Sunday night and Monday morning. In the Adirondacks and Vermont it lasts until Tuesday evening. Staunton is down in the valley beside the Blue Ridge, where less snow was forecast than on the ridges.",
+    "p": "Away from the coast and higher up, the same storm brings heavy, wet snow. In the Adirondacks and Vermont it lasts until Tuesday evening. In Virginia it was forecast for Sunday night and Monday morning, with less of it in the valley at Staunton than up on the Blue Ridge.",
     "ids": [
      "staunton-virginia-historic-east-beverley-street",
      "mirror-lake",
@@ -692,7 +759,18 @@
     43.113,
     -72.908
    ]
-  }
+  },
+  "start": [
+   [
+    "passaic-river-and-old-mill-little-falls",
+    "The Passaic River at Little Falls, New Jersey, where major flooding is forecast for Tuesday evening."
+   ],
+   [
+    "salisbury-beach-massachusetts-north",
+    "Salisbury Beach in Massachusetts, where the waves roll in from the open Atlantic."
+   ],
+   "smugglers-notch-resort-base-lodge"
+  ]
  },
  {
   "slug": "west-coast-big-surf-king-tides-december-2026",
@@ -1939,6 +2017,10 @@
    {
     "t": "Episode 59 of the eruption ended at 8:15 in the morning of 28 December, Hawaiʻi time, after two hours of lava fountains without a break.",
     "src": "USGS Hawaiian Volcano Observatory notice, 28 December 2026, 8:32 am HST"
+   },
+   {
+    "t": "The lava fountains reached about 200 metres. The observatory expects the next burst in the coming weeks.",
+    "src": "USGS Hawaiian Volcano Observatory daily update, 28 December 2026, 10:55 am HST"
    },
    {
     "t": "Volcanic fragments as large as several inches were reported falling on Highway 11 between Volcano and Pāhala.",

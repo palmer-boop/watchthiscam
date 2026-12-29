@@ -59,7 +59,7 @@
    'planes trains|planes and trains>plane|planes|train|trains|airport|railway;cruise|cruises|cruise ship|cruise ships>bridge cam;castle|castles>schloss|burg|chateau|castello|castillo|castelo;' +
    'church|churches>cathedral|chapel|abbey|parish|basilica|kirche;cathedral|cathedrals>duomo|kathedrale|catedral|cattedrale|domkirche;western wall|wailing wall;lighthouse|lighthouses>faro|phare|leuchtturm|farol;' +
    'waterfall|waterfalls>falls|wasserfall|cascata;bridge|bridges>brucke|ponte|puente;square|squares>plaza|piazza|platz|marktplatz|praca|rynek;' +
-   'market|markets>markt|marktplatz|mercado|mercato;lake|lakes>lago|loch|lac;island|islands|isle>isla|insel|ilha;volcano|volcanoes|volcanos>volcan|vulkan')
+   'market|markets>markt|marktplatz|mercado|mercato;lake|lakes>lago|loch|lac;island|islands|isle>isla|insel|ilha;volcano|volcanoes|volcanos>volcan|vulkan;temple bar>dublin')
     .split(';').forEach(line => {
       const [ask, more] = line.split('>'), all = ask.split('|');
       all.forEach(w => SAME.set(w, (SAME.get(w) || []).concat(all.filter(x => x !== w), more ? more.split('|') : [])));

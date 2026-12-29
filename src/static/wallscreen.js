@@ -16,7 +16,7 @@
   var VID = W.filter(function (c) { return c.type === 'youtube'; });
   // b = one of the good-looking ones (the build marks them): the mix is made of those.
   var BEST = VID.filter(function (c) { return c.b; });
-  var S = { mode: 'mix', n: 6, rot: 0, zoom: 0, cams: [], screen: false };
+  var S = { mode: 'mix', n: 6, rot: 0, zoom: 0, cams: [], screen: false, up: false };   // up: on the sun wall, places where it is rising come before places where it is setting (the button on the sunrise guide)
   var order = [], ptr = 0, shown = [], rotTimer = null, ri = 0, sunReady = false, dead = 0, linkScreen = false, wl = null;
   function $(id) { return document.getElementById(id); }
   function esc(s) { return (s + '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
@@ -33,6 +33,7 @@
     if (o.rot != null && +o.rot >= 0) { r.rot = Math.min(3600, +o.rot | 0); if (r.rot && r.rot < 10) r.rot = 10; }
     if (o.zoom != null && +o.zoom >= 0) { r.zoom = Math.min(600, +o.zoom | 0); if (r.zoom && r.zoom < 10) r.zoom = 10; }
     if (o.screen) r.screen = true;
+    if (o.up && r.mode === 'sun') r.up = true;
     return r;
   }
   function parse(h) {
@@ -46,6 +47,7 @@
       else if (k === 'zoom') { o.zoom = v; any = true; }
       else if (k === 'mode') { o.mode = v; any = true; }
       else if (k === 'screen') { o.screen = v === '1'; any = true; }
+      else if (k === 'up') o.up = v === '1';
     });
     return any ? clean(o) : null;
   }
@@ -56,6 +58,7 @@
     if (S.n !== 6 || a.length || S.rot || S.zoom || scr) a.push('n=' + S.n);
     if (S.rot) a.push('rotate=' + S.rot);
     if (S.zoom) a.push('zoom=' + S.zoom);
+    if (S.up && S.mode === 'sun') a.push('up=1');
     if (scr) a.push('screen=1');
     return a.join('&');
   }
@@ -66,6 +69,7 @@
     if (o.n) S.n = o.n;
     if (o.rot != null) S.rot = o.rot;
     if (o.zoom != null) S.zoom = o.zoom;
+    S.up = !!o.up;
   }
   function save() {
     try { localStorage.setItem('wtc_wall', JSON.stringify({ mode: S.mode, n: S.n, rot: S.rot, zoom: S.zoom, cams: S.cams })); } catch (e) {}
@@ -87,10 +91,10 @@
     var now = Date.now(), near = [], far = [];
     (window.SUNPTS || []).forEach(function (p) {
       var c = byId[p[0]]; if (!c) return;
-      var d = Math.abs(sunAlt(p[4], p[5], now) - 1), x = { c: c, d: d, ph: c.type === 'image' ? 1 : 0 };
+      var h = sunAlt(p[4], p[5], now), d = Math.abs(h - 1), x = { c: c, d: d, ph: c.type === 'image' ? 1 : 0, set: S.up && sunAlt(p[4], p[5], now + 300000) < h ? 1 : 0 };
       if (d <= 7) near.push(x); else if (!x.ph) far.push(x);
     });
-    near.sort(function (a, b) { return a.ph - b.ph || a.d - b.d; });
+    near.sort(function (a, b) { return a.set - b.set || a.ph - b.ph || a.d - b.d; });
     far.sort(function (a, b) { return a.d - b.d; });
     var need = Math.max(S.n * 3, 12), out = near.slice(0, need);
     if (out.length < S.n) out = out.concat(far.slice(0, S.n - out.length));
@@ -636,7 +640,7 @@
     var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
     var a;
     if ((a = b.getAttribute('data-m'))) {
-      S.mode = a;
+      S.mode = a; S.up = false;
       if (a === 'sun' && !sunReady) return loadSun(change);
       change();
     } else if ((a = b.getAttribute('data-n'))) { S.n = +a; change(); }

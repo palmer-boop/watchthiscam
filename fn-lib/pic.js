@@ -25,7 +25,9 @@ export const SOURCES = {
     find: (t, k) => (t.match(new RegExp('photos/' + { reykjavik: 'cam1_rvk', manarbakki: 'camManarbakki', surtsey: 'camN_surt' }[k] + '/\\d{8}_\\d{4}\\.jpg', 'g')) || []).sort().pop(), base: 'https://en.vedur.is/',
     ok: /^https:\/\/en\.vedur\.is\/photos\/cam\w+\/\d{8}_\d{4}\.jpg$/, time: u => at(u.split('/').pop(), 0) },
   // Land Transport Authority, Singapore: about every five minutes. One open list (data.gov.sg) for all its cameras, with the time of each picture.
+  // On some days a list names only some of them, and the next list others. The service keeps its older lists, so a camera that is missing now is looked up a little further back.
   sg: { key: /^\d{4}$/, page: () => 'https://api.data.gov.sg/v1/transport/traffic-images', ask: 120, old: 3 * 3600,
+    back: now => [5, 10, 15, 25, 40, 60, 90].map(min => 'https://api.data.gov.sg/v1/transport/traffic-images?date_time=' + encodeURIComponent(new Date(now - min * 6e4 + 8 * 36e5).toISOString().slice(0, 19))),
     find: (t, k) => sgCam(t, k).image, base: 'https://images.data.gov.sg/',
     ok: /^https:\/\/images\.data\.gov\.sg\/api\/traffic-images\/\d{4}\/\d\d\/[\w-]{30,40}\.jpg$/, time: (u, t, k) => Date.parse(sgCam(t, k).timestamp) || 0 },
   // Ministry of Land, Infrastructure, Transport and Tourism of Japan, two river offices. A new picture every ten minutes, and a small file that names it.
@@ -74,7 +76,9 @@ export async function look(id, now = Date.now(), get = fetch) {
     if (!r.ok) throw new Error(page + ' ' + r.status);
     text = (await r.text()).slice(0, 4e5); pages.delete(page); pages.set(page, { at: now, text }); if (pages.size > 20) pages.delete(pages.keys().next().value);
   }
-  const f = w.s.find(text, w.k), u = f ? new URL(f, w.s.base).href : '';
+  let f = w.s.find(text, w.k);
+  if (!f && w.s.back) for (const p of w.s.back(now)) { const r = await get(p, ask); if (stop(r)) return stop(r); if (!r.ok) break; const t = (await r.text()).slice(0, 4e5); if (f = w.s.find(t, w.k)) { text = t; break; } }
+  const u = f ? new URL(f, w.s.base).href : '';
   if (!u || !w.s.ok.test(u)) return { u: '' };
   const t = w.s.time(u, text, w.k); return t && t < now + 36e5 ? { u, t } : { u: '' };
 }

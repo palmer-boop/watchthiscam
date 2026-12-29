@@ -376,10 +376,6 @@
   "note": "polzeath-beach-community",
   "country": "GB"
  },
- "L3iKvwoXZ38": {
-  "note": "midway-atoll-nwr-wildlife-camera",
-  "country": "US"
- },
  "0MlyBggb_Vo": {
   "note": "bahnhof-freilassing",
   "country": "DE"
@@ -5552,13 +5548,6 @@
   "name": "Piazza Venezia, Rome",
   "country": "IT",
   "category": "landmark"
- },
- "LYJGX3EQs3A": {
-  "note": "Nudie's Honky Tonk, Nashville",
-  "name": "Nudie's Honky Tonk, Nashville",
-  "country": "US",
-  "category": "bar",
-  "state": "Tennessee"
  },
  "eysgepDoqKI": {
   "note": "Gwangalli Beach and Gwangan Bridge, Busan",
@@ -12084,14 +12073,6 @@
   "area": "Cabo Frio",
   "hand": 1
  },
- "bNJsbSzjhXE": {
-  "note": "São Paulo: planes at Guarulhos airport",
-  "name": "São Paulo: planes at Guarulhos airport",
-  "country": "BR",
-  "category": "transport",
-  "area": "Guarulhos, São Paulo",
-  "hand": 1
- },
  "v5Y6WsD577M": {
   "note": "Guarujá: Enseada beach from Hotel Palmar",
   "name": "Guarujá: Enseada beach from Hotel Palmar",
@@ -16643,14 +16624,6 @@
   "area": "Corvallis",
   "hand": 1
  },
- "VAXy1eQpaow": {
-  "note": "Araranguá, Brazil: the ferry across the river",
-  "name": "Araranguá, Brazil: the ferry across the river",
-  "country": "BR",
-  "category": "transport",
-  "area": "Araranguá, Santa Catarina",
-  "hand": 1
- },
  "rV6JR-lvNQk": {
   "note": "La Parva, Chile: ski village in the Andes",
   "name": "La Parva, Chile: ski village in the Andes",
@@ -17997,14 +17970,6 @@
   "area": "Tottori",
   "hand": 1
  },
- "kZe-f4KrNFM": {
-  "note": "Hasaki: the long research pier in the Pacific surf",
-  "name": "Hasaki: the long research pier in the Pacific surf",
-  "country": "JP",
-  "category": "beach",
-  "area": "Kamisu, Ibaraki",
-  "hand": 1
- },
  "9eFB6hE72Ro": {
   "note": "Yawatahama: ferries to Kyushu from the terminal",
   "name": "Yawatahama: ferries to Kyushu from the terminal",
@@ -18349,30 +18314,6 @@
   "area": "Iida, Nagano",
   "hand": 1
  },
- "_ftiKvxM-VE": {
-  "note": "Omisaki Station: the platform by the sea",
-  "name": "Omisaki Station: the platform by the sea",
-  "country": "JP",
-  "category": "transport",
-  "area": "Shimabara, Nagasaki",
-  "hand": 1
- },
- "tvjMNjv06wc": {
-  "note": "Tokyo: bullet trains on the Yurakucho curve",
-  "name": "Tokyo: bullet trains on the Yurakucho curve",
-  "country": "JP",
-  "category": "transport",
-  "area": "Chiyoda, Tokyo",
-  "hand": 1
- },
- "0TTKSYTtc5s": {
-  "note": "Akabane, Tokyo: trains on the wide tracks",
-  "name": "Akabane, Tokyo: trains on the wide tracks",
-  "country": "JP",
-  "category": "transport",
-  "area": "Kita, Tokyo",
-  "hand": 1
- },
  "Jpe05aPuxpY": {
   "note": "Kansai Airport: the runway on the sea",
   "name": "Kansai Airport: the runway on the sea",
@@ -18437,14 +18378,6 @@
   "area": "Ishigaki, Okinawa",
   "hand": 1
  },
- "39lKibq1rQs": {
-  "note": "Kushiro: the river and Nusamai Bridge",
-  "name": "Kushiro: the river and Nusamai Bridge",
-  "country": "JP",
-  "category": "city",
-  "area": "Kushiro, Hokkaido",
-  "hand": 1
- },
  "iBwjkDhl9ys": {
   "note": "Rishiri Island: the ferry and Cape Peshi",
   "name": "Rishiri Island: the ferry and Cape Peshi",
@@ -18507,22 +18440,6 @@
   "country": "JP",
   "category": "harbour",
   "area": "Takamatsu, Kagawa",
-  "hand": 1
- },
- "JbYreNO6deY": {
-  "note": "Wai'ao Beach: the surf and Turtle Island",
-  "name": "Wai'ao Beach: the surf and Turtle Island",
-  "country": "TW",
-  "category": "beach",
-  "area": "Toucheng, Yilan",
-  "hand": 1
- },
- "SKUUWWR7cvU": {
-  "note": "Bitou: the coast road by the sea",
-  "name": "Bitou: the coast road by the sea",
-  "country": "TW",
-  "category": "nature",
-  "area": "Ruifang, New Taipei",
   "hand": 1
  },
  "uFWjCr5YbUg": {
@@ -18619,14 +18536,6 @@
   "country": "KR",
   "category": "wildlife",
   "area": "Ulleungdo",
-  "hand": 1
- },
- "vx_afjPZGwE": {
-  "note": "Bukhansan: a garden table for wild birds",
-  "name": "Bukhansan: a garden table for wild birds",
-  "country": "KR",
-  "category": "wildlife",
-  "area": "Seoul",
   "hand": 1
  },
  "mNElgJ0XYTU": {
@@ -18875,14 +18784,6 @@
   "country": "JP",
   "category": "mountain",
   "area": "Suwa, Nagano",
-  "hand": 1
- },
- "urphCGe20A4": {
-  "note": "Kuju: a ski run in the far south",
-  "name": "Kuju: a ski run in the far south",
-  "country": "JP",
-  "category": "ski",
-  "area": "Kokonoe, Oita",
   "hand": 1
  },
  "vDL-ziHbZas": {
@@ -20690,13 +20591,6 @@
   "category": "city",
   "hand": 1
  },
- "ojuPOnLhg-o": {
-  "note": "Broome Bird Observatory: Banjo's bower",
-  "name": "Broome Bird Observatory: Banjo's bower",
-  "country": "AU",
-  "category": "wildlife",
-  "hand": 1
- },
  "yWIHgMW2yVQ": {
   "note": "Charlevoix, Michigan: the drawbridge",
   "name": "Charlevoix, Michigan: the drawbridge",
@@ -21831,14 +21725,6 @@
   "area": "Gongliao, New Taipei",
   "hand": 1
  },
- "CgUoMcSdfBk": {
-  "note": "Dongyin: the harbour at Taiwan's northern edge",
-  "name": "Dongyin: the harbour at Taiwan's northern edge",
-  "country": "TW",
-  "category": "harbour",
-  "area": "Dongyin, Matsu Islands",
-  "hand": 1
- },
  "KwgZLW9_2jQ": {
   "note": "Corona, California: the great horned owls' nest",
   "name": "Corona, California: the great horned owls' nest",
@@ -21847,13 +21733,6 @@
   "category": "wildlife",
   "area": "Corona",
   "hand": 1
- },
- "zXJa6Z3nBHw": {
-  "note": "Aurora Camp, Moose Mountain, Fairbanks",
-  "name": "Aurora Camp, Moose Mountain, Fairbanks",
-  "country": "US",
-  "category": "nature",
-  "state": "Alaska"
  },
  "Lphei3ftzIc": {
   "note": "Arraial do Cabo: the beach",
@@ -21991,13 +21870,6 @@
   "name": "Inside Agdao Public Market, Davao City",
   "country": "PH",
   "category": "city"
- },
- "t4W5btSxVfY": {
-  "note": "Cartagena, Chile: Playa Chica",
-  "name": "Cartagena, Chile: Playa Chica",
-  "country": "CL",
-  "category": "beach",
-  "hand": 1
  },
  "wgGdtMnkV3c": {
   "note": "Puerto Vallarta: Los Muertos pier",
@@ -22703,8 +22575,8 @@
   "hand": 1
  },
  "PU6lB1H7Z8g": {
-  "note": "Pinamar: waves by the fishing pier",
-  "name": "Pinamar: waves by the fishing pier",
+  "note": "Pinamar: waves on the Atlantic beaches",
+  "name": "Pinamar: waves on the Atlantic beaches",
   "country": "AR",
   "category": "beach",
   "area": "Pinamar, Buenos Aires",
@@ -22933,15 +22805,6 @@
   "area": "Coeur d'Alene",
   "hand": 1
  },
- "OEOmXsP1vFQ": {
-  "note": "Chicago: the lakefront and the towers",
-  "name": "Chicago: the lakefront and the towers",
-  "country": "US",
-  "state": "Illinois",
-  "category": "city",
-  "area": "Chicago",
-  "hand": 1
- },
  "68s4VQM5Ku0": {
   "note": "Chicago: the trains at Oak Park",
   "name": "Chicago: the trains at Oak Park",
@@ -23015,8 +22878,8 @@
   "hand": 1
  },
  "Wy5Ag1F1_9w": {
-  "note": "Peruíbe: the road along the sea",
-  "name": "Peruíbe: the road along the sea",
+  "note": "Peruíbe: a tour of the town's cameras",
+  "name": "Peruíbe: a tour of the town's cameras",
   "country": "BR",
   "category": "beach",
   "area": "Peruíbe",
@@ -23149,8 +23012,8 @@
   "hand": 1
  },
  "yUZ01qLCNfo": {
-  "note": "Door County: a wooded headland in Green Bay",
-  "name": "Door County: a wooded headland in Green Bay",
+  "note": "Ephraim, Wisconsin: a wooded headland across the bay",
+  "name": "Ephraim, Wisconsin: a wooded headland across the bay",
   "country": "US",
   "state": "Wisconsin",
   "category": "nature",
@@ -23158,8 +23021,8 @@
   "hand": 1
  },
  "6ezJq4jqAGk": {
-  "note": "Summerside, Prince Edward Island: the town centre",
-  "name": "Summerside, Prince Edward Island: the town centre",
+  "note": "Summerside, Prince Edward Island: the city centre",
+  "name": "Summerside, Prince Edward Island: the city centre",
   "country": "CA",
   "category": "city",
   "area": "Summerside, Prince Edward Island",
@@ -23282,8 +23145,8 @@
   "hand": 1
  },
  "Gi37Ej-EaJI": {
-  "note": "Maketu: waves at the mouth of the Kaituna River",
-  "name": "Maketu: waves at the mouth of the Kaituna River",
+  "note": "Maketū: waves at the mouth of the Kaituna River",
+  "name": "Maketū: waves at the mouth of the Kaituna River",
   "country": "NZ",
   "category": "beach",
   "area": "Maketū, Bay of Plenty",
@@ -23639,8 +23502,8 @@
   "hand": 1
  },
  "JViQ_cai7aQ": {
-  "note": "Mad River Glen, Vermont: the lodges below the slopes",
-  "name": "Mad River Glen, Vermont: the lodges below the slopes",
+  "note": "Mad River Glen, Vermont: the view from the Birdcage",
+  "name": "Mad River Glen, Vermont: the view from the Birdcage",
   "country": "US",
   "state": "Vermont",
   "category": "ski",
@@ -23902,8 +23765,8 @@
   "hand": 1
  },
  "2JTaaZ0yYDU": {
-  "note": "Menaggio: Lake Como from the mountain hut",
-  "name": "Menaggio: Lake Como from the mountain hut",
+  "note": "Rifugio Menaggio, Lake Como: the camera that turns",
+  "name": "Rifugio Menaggio, Lake Como: the camera that turns",
   "country": "IT",
   "category": "mountain",
   "area": "Menaggio, Lake Como",
@@ -24417,6 +24280,2242 @@
   "country": "VN",
   "category": "city",
   "area": "Hanoi",
+  "hand": 1
+ },
+ "LGqZ9-HcgHY": {
+  "note": "Cartagena, Chile: Playa Chica",
+  "name": "Cartagena, Chile: Playa Chica",
+  "country": "CL",
+  "category": "beach",
+  "hand": 1
+ },
+ "m78UvY8HE-c": {
+  "note": "Aurora Camp, Moose Mountain, Fairbanks",
+  "name": "Aurora Camp, Moose Mountain, Fairbanks",
+  "country": "US",
+  "category": "nature",
+  "state": "Alaska"
+ },
+ "3CFwgZrdv8Y": {
+  "note": "Hasaki: the long research pier in the Pacific surf",
+  "name": "Hasaki: the long research pier in the Pacific surf",
+  "country": "JP",
+  "category": "beach",
+  "area": "Kamisu, Ibaraki",
+  "hand": 1
+ },
+ "wDNDQqMH_BE": {
+  "note": "Dongyin: the harbour at Taiwan's northern edge",
+  "name": "Dongyin: the harbour at Taiwan's northern edge",
+  "country": "TW",
+  "category": "harbour",
+  "area": "Dongyin, Matsu Islands",
+  "hand": 1
+ },
+ "vS2z4dgNiCA": {
+  "note": "midway-atoll-nwr-wildlife-camera",
+  "country": "US"
+ },
+ "PV4vi9JLxk8": {
+  "note": "Tokyo: bullet trains on the Yurakucho curve",
+  "name": "Tokyo: bullet trains on the Yurakucho curve",
+  "country": "JP",
+  "category": "transport",
+  "area": "Chiyoda, Tokyo",
+  "hand": 1
+ },
+ "nQs-B8SNcWQ": {
+  "note": "Cuxhaven: the Kugelbake at the mouth of the Elbe",
+  "name": "Cuxhaven: the Kugelbake at the mouth of the Elbe",
+  "country": "DE",
+  "category": "landmark",
+  "area": "Cuxhaven",
+  "hand": 1
+ },
+ "AkfKpkVwNEA": {
+  "note": "Sylt: dunes and beach at Rantum",
+  "name": "Sylt: dunes and beach at Rantum",
+  "country": "DE",
+  "category": "beach",
+  "area": "Rantum, Sylt",
+  "hand": 1
+ },
+ "jU4L9KwEaI0": {
+  "note": "Sylt: the sea off Westerland’s promenade",
+  "name": "Sylt: the sea off Westerland’s promenade",
+  "country": "DE",
+  "category": "beach",
+  "area": "Westerland, Sylt",
+  "hand": 1
+ },
+ "kiOefBj8Ju4": {
+  "note": "Sylt: the surf at Westerland from above",
+  "name": "Sylt: the surf at Westerland from above",
+  "country": "DE",
+  "category": "surf",
+  "area": "Westerland, Sylt",
+  "hand": 1
+ },
+ "4HFvQIxR7dk": {
+  "note": "Föhr: the beach by the Sandwall promenade",
+  "name": "Föhr: the beach by the Sandwall promenade",
+  "country": "DE",
+  "category": "beach",
+  "area": "Wyk auf Föhr",
+  "hand": 1
+ },
+ "JOh4duUK5J0": {
+  "note": "Hagen: the town between wooded hills",
+  "name": "Hagen: the town between wooded hills",
+  "country": "DE",
+  "category": "city",
+  "area": "Hagen",
+  "hand": 1
+ },
+ "aUqu7Po6rZg": {
+  "note": "Ratingen: the old square by St Peter and Paul",
+  "name": "Ratingen: the old square by St Peter and Paul",
+  "country": "DE",
+  "category": "city",
+  "area": "Ratingen",
+  "hand": 1
+ },
+ "YSlMTkpyEbw": {
+  "note": "Brienz/Brinzauls: the mountain on the move",
+  "name": "Brienz/Brinzauls: the mountain on the move",
+  "country": "CH",
+  "category": "mountain",
+  "area": "Albula/Alvra, Graubünden",
+  "hand": 1
+ },
+ "h7RChRwe2mM": {
+  "note": "Rhine Falls: the river crashing over the rocks",
+  "name": "Rhine Falls: the river crashing over the rocks",
+  "country": "CH",
+  "category": "landmark",
+  "area": "Neuhausen am Rheinfall",
+  "hand": 1
+ },
+ "-FxxQZXOKZk": {
+  "note": "Stein am Rhein: the valley from Hohenklingen castle",
+  "name": "Stein am Rhein: the valley from Hohenklingen castle",
+  "country": "CH",
+  "category": "landmark",
+  "area": "Stein am Rhein",
+  "hand": 1
+ },
+ "Du8kmgjsOew": {
+  "note": "Le Bouveret: the harbour on Lake Geneva",
+  "name": "Le Bouveret: the harbour on Lake Geneva",
+  "country": "CH",
+  "category": "harbour",
+  "area": "Le Bouveret, Valais",
+  "hand": 1
+ },
+ "nOT4beydYGY": {
+  "note": "Uhldingen-Mühlhofen: Lake Constance towards Mainau",
+  "name": "Uhldingen-Mühlhofen: Lake Constance towards Mainau",
+  "country": "DE",
+  "category": "harbour",
+  "area": "Uhldingen-Mühlhofen",
+  "hand": 1
+ },
+ "yF-W0uGq-pM": {
+  "note": "Frankfurt: the towers around Skyline Plaza",
+  "name": "Frankfurt: the towers around Skyline Plaza",
+  "country": "DE",
+  "category": "city",
+  "area": "Frankfurt am Main",
+  "hand": 1
+ },
+ "Z_KLxo6M3uE": {
+  "note": "Berlin: the Frankfurter Tor",
+  "name": "Berlin: the Frankfurter Tor",
+  "country": "DE",
+  "category": "city",
+  "area": "Berlin",
+  "hand": 1
+ },
+ "D7jxNJvJ6G0": {
+  "note": "Hahnenklee: the lake in the spa park",
+  "name": "Hahnenklee: the lake in the spa park",
+  "country": "DE",
+  "category": "nature",
+  "area": "Goslar-Hahnenklee",
+  "hand": 1
+ },
+ "3doKjQtOXmg": {
+  "note": "Bad Kissingen: the spa town from above",
+  "name": "Bad Kissingen: the spa town from above",
+  "country": "DE",
+  "category": "city",
+  "area": "Bad Kissingen",
+  "hand": 1
+ },
+ "P1A1b3R3Se4": {
+  "note": "Hamburg: the Elbe and the container cranes",
+  "name": "Hamburg: the Elbe and the container cranes",
+  "country": "DE",
+  "category": "harbour",
+  "area": "Hamburg",
+  "hand": 1
+ },
+ "GF1DYvxDq44": {
+  "note": "Hamburg: ships passing the cruise terminal in Altona",
+  "name": "Hamburg: ships passing the cruise terminal in Altona",
+  "country": "DE",
+  "category": "harbour",
+  "area": "Hamburg",
+  "hand": 1
+ },
+ "G_XHmIlff9A": {
+  "note": "Grauerort: ships on the lower Elbe",
+  "name": "Grauerort: ships on the lower Elbe",
+  "country": "DE",
+  "category": "harbour",
+  "area": "Stade, Lower Saxony",
+  "hand": 1
+ },
+ "sFCKinW4SZs": {
+  "note": "Grünendeich: the Elbe from the Lühe landing stage",
+  "name": "Grünendeich: the Elbe from the Lühe landing stage",
+  "country": "DE",
+  "category": "harbour",
+  "area": "Grünendeich, Lower Saxony",
+  "hand": 1
+ },
+ "voexm7WL60o": {
+  "note": "Balje: ships from the old lighthouse on the Elbe",
+  "name": "Balje: ships from the old lighthouse on the Elbe",
+  "country": "DE",
+  "category": "harbour",
+  "area": "Balje, Lower Saxony",
+  "hand": 1
+ },
+ "9mIvDOhj_yo": {
+  "note": "Zingst: the pier and the beach",
+  "name": "Zingst: the pier and the beach",
+  "country": "DE",
+  "category": "beach",
+  "area": "Zingst",
+  "hand": 1
+ },
+ "37jrRzEjGbc": {
+  "note": "Kühlungsborn: the promenade and the Baltic",
+  "name": "Kühlungsborn: the promenade and the Baltic",
+  "country": "DE",
+  "category": "beach",
+  "area": "Kühlungsborn",
+  "hand": 1
+ },
+ "3vf7JzqXOwE": {
+  "note": "Heiligenhafen: beach and Baltic from a balcony",
+  "name": "Heiligenhafen: beach and Baltic from a balcony",
+  "country": "DE",
+  "category": "beach",
+  "area": "Heiligenhafen",
+  "hand": 1
+ },
+ "rG2_-3WqiXA": {
+  "note": "Warnemünde: the beach and the harbour lights",
+  "name": "Warnemünde: the beach and the harbour lights",
+  "country": "DE",
+  "category": "beach",
+  "area": "Warnemünde",
+  "hand": 1
+ },
+ "MW_4HaVspb8": {
+  "note": "Munich: the Theresienwiese",
+  "name": "Munich: the Theresienwiese",
+  "country": "DE",
+  "category": "city",
+  "area": "Munich",
+  "hand": 1
+ },
+ "cwmVqeq9iqY": {
+  "note": "Dangast: the shore of the Jade Bay",
+  "name": "Dangast: the shore of the Jade Bay",
+  "country": "DE",
+  "category": "beach",
+  "area": "Dangast, Varel",
+  "hand": 1
+ },
+ "w9MXbiM1S-4": {
+  "note": "Wechsel: the start of the cross-country trails",
+  "name": "Wechsel: the start of the cross-country trails",
+  "country": "AT",
+  "category": "ski",
+  "area": "Wechsel, Lower Austria",
+  "hand": 1
+ },
+ "ajX5wOMF8ss": {
+  "note": "Texel: the red lighthouse in the dunes",
+  "name": "Texel: the red lighthouse in the dunes",
+  "country": "NL",
+  "category": "landmark",
+  "area": "De Cocksdorp, Texel",
+  "hand": 1
+ },
+ "AW9qfqH-uOQ": {
+  "note": "Rotterdam: the towers of the Kop van Zuid",
+  "name": "Rotterdam: the towers of the Kop van Zuid",
+  "country": "NL",
+  "category": "city",
+  "area": "Rotterdam",
+  "hand": 1
+ },
+ "i8wVIrn9SlU": {
+  "note": "Rotterdam: the Rijnhaven from high above",
+  "name": "Rotterdam: the Rijnhaven from high above",
+  "country": "NL",
+  "category": "city",
+  "area": "Rotterdam",
+  "hand": 1
+ },
+ "6BnkGdKdBD4": {
+  "note": "Vlieland: the harbour where the ferry comes in",
+  "name": "Vlieland: the harbour where the ferry comes in",
+  "country": "NL",
+  "category": "harbour",
+  "area": "Oost-Vlieland",
+  "hand": 1
+ },
+ "hvYf2hnVXYA": {
+  "note": "Vlieland: the seafront square",
+  "name": "Vlieland: the seafront square",
+  "country": "NL",
+  "category": "city",
+  "area": "Oost-Vlieland",
+  "hand": 1
+ },
+ "SjY9wJXBQP8": {
+  "note": "Leeuwarden: the Oldehove, a leaning tower",
+  "name": "Leeuwarden: the Oldehove, a leaning tower",
+  "country": "NL",
+  "category": "landmark",
+  "area": "Leeuwarden",
+  "hand": 1
+ },
+ "G4922_4kYsg": {
+  "note": "Sneek: boats and lights at De Kolk",
+  "name": "Sneek: boats and lights at De Kolk",
+  "country": "NL",
+  "category": "harbour",
+  "area": "Sneek",
+  "hand": 1
+ },
+ "2D20yxc6UgY": {
+  "note": "Domburg: walkers on the beach",
+  "name": "Domburg: walkers on the beach",
+  "country": "NL",
+  "category": "beach",
+  "area": "Domburg, Zeeland",
+  "hand": 1
+ },
+ "z_WfgJ8lnZA": {
+  "note": "Vrouwenpolder: the wide sand at Breezand",
+  "name": "Vrouwenpolder: the wide sand at Breezand",
+  "country": "NL",
+  "category": "beach",
+  "area": "Vrouwenpolder, Zeeland",
+  "hand": 1
+ },
+ "6EVvkTA5Qu4": {
+  "note": "Oostkapelle: the beach at Bij Karel",
+  "name": "Oostkapelle: the beach at Bij Karel",
+  "country": "NL",
+  "category": "beach",
+  "area": "Oostkapelle, Zeeland",
+  "hand": 1
+ },
+ "hh4leiAyaIc": {
+  "note": "Lemmer: boats on the canal through town",
+  "name": "Lemmer: boats on the canal through town",
+  "country": "NL",
+  "category": "harbour",
+  "area": "Lemmer",
+  "hand": 1
+ },
+ "JHSeVkq5ikE": {
+  "note": "Texel: the beach at Paal 17",
+  "name": "Texel: the beach at Paal 17",
+  "country": "NL",
+  "category": "beach",
+  "area": "De Koog, Texel",
+  "hand": 1
+ },
+ "HUeaYuBLNNQ": {
+  "note": "Lokeren: the market square from above",
+  "name": "Lokeren: the market square from above",
+  "country": "BE",
+  "category": "city",
+  "area": "Lokeren",
+  "hand": 1
+ },
+ "FqMuciLH_m0": {
+  "note": "Trieste: the city and the gulf from Monte Grisa",
+  "name": "Trieste: the city and the gulf from Monte Grisa",
+  "country": "IT",
+  "category": "city",
+  "area": "Trieste",
+  "hand": 1
+ },
+ "yCfDgISbKpo": {
+  "note": "Trieste: the waterfront from the old lighthouse",
+  "name": "Trieste: the waterfront from the old lighthouse",
+  "country": "IT",
+  "category": "harbour",
+  "area": "Trieste",
+  "hand": 1
+ },
+ "CE9gtZeDIUg": {
+  "note": "Treviso: Piazza dei Signori from above",
+  "name": "Treviso: Piazza dei Signori from above",
+  "country": "IT",
+  "category": "city",
+  "area": "Treviso",
+  "hand": 1
+ },
+ "vkWwxEaFZ8c": {
+  "note": "Pescul, Dolomites: the foot of the Fertazza slopes",
+  "name": "Pescul, Dolomites: the foot of the Fertazza slopes",
+  "country": "IT",
+  "category": "ski",
+  "area": "Selva di Cadore, Belluno",
+  "hand": 1
+ },
+ "nRelWmEPVCo": {
+  "note": "Selva di Val Gardena: the Sassolungo",
+  "name": "Selva di Val Gardena: the Sassolungo",
+  "country": "IT",
+  "category": "mountain",
+  "area": "Selva di Val Gardena, South Tyrol",
+  "hand": 1
+ },
+ "4Oyj4A7uUec": {
+  "note": "Acquasanta Terme: a street in the spa town",
+  "name": "Acquasanta Terme: a street in the spa town",
+  "country": "IT",
+  "category": "city",
+  "area": "Acquasanta Terme, Ascoli Piceno",
+  "hand": 1
+ },
+ "Xg4LL-MHXVk": {
+  "note": "Monte Nerone: the view from the Corsini mountain hut",
+  "name": "Monte Nerone: the view from the Corsini mountain hut",
+  "country": "IT",
+  "category": "mountain",
+  "area": "Monte Nerone, Marche",
+  "hand": 1
+ },
+ "4zc8DUXcyZY": {
+  "note": "Lido Adriano: pine trees and the sea",
+  "name": "Lido Adriano: pine trees and the sea",
+  "country": "IT",
+  "category": "nature",
+  "area": "Lido Adriano, Ravenna",
+  "hand": 1
+ },
+ "Kq_9wTO0dhU": {
+  "note": "Mers-les-Bains: the pebble beach and the esplanade",
+  "name": "Mers-les-Bains: the pebble beach and the esplanade",
+  "country": "FR",
+  "category": "beach",
+  "area": "Mers-les-Bains",
+  "hand": 1
+ },
+ "sr3VMDzgZoc": {
+  "note": "Athis-Mons: the square by the town hall",
+  "name": "Athis-Mons: the square by the town hall",
+  "country": "FR",
+  "category": "city",
+  "area": "Athis-Mons, Essonne",
+  "hand": 1
+ },
+ "J0B1L5OXxtU": {
+  "note": "Les Sables-d’Olonne: the long curve of the beach",
+  "name": "Les Sables-d’Olonne: the long curve of the beach",
+  "country": "FR",
+  "category": "beach",
+  "area": "Les Sables-d’Olonne",
+  "hand": 1
+ },
+ "kpzKmQUMh4E": {
+  "note": "Île d’Oléron: the shore below the Chassiron lighthouse",
+  "name": "Île d’Oléron: the shore below the Chassiron lighthouse",
+  "country": "FR",
+  "category": "nature",
+  "area": "Saint-Denis-d’Oléron",
+  "hand": 1
+ },
+ "oB7cQhDW2xs": {
+  "note": "Arc-sous-Cicon: a meadow at the edge of the village",
+  "name": "Arc-sous-Cicon: a meadow at the edge of the village",
+  "country": "FR",
+  "category": "nature",
+  "area": "Arc-sous-Cicon, Doubs",
+  "hand": 1
+ },
+ "-BX78IEUC98": {
+  "note": "Weymouth: Overcombe Beach from Café Oasis",
+  "name": "Weymouth: Overcombe Beach from Café Oasis",
+  "country": "GB",
+  "category": "beach",
+  "area": "Weymouth, Dorset",
+  "hand": 1
+ },
+ "-kEGYQcdeXQ": {
+  "note": "Weymouth: the beach by the bandstand",
+  "name": "Weymouth: the beach by the bandstand",
+  "country": "GB",
+  "category": "beach",
+  "area": "Weymouth, Dorset",
+  "hand": 1
+ },
+ "Eo87nKNvfIQ": {
+  "note": "Bournemouth: the beach at Alum Chine",
+  "name": "Bournemouth: the beach at Alum Chine",
+  "country": "GB",
+  "category": "beach",
+  "area": "Bournemouth, Dorset",
+  "hand": 1
+ },
+ "Tm61mTbU0vA": {
+  "note": "Seatown: the beach towards Doghouse Hill",
+  "name": "Seatown: the beach towards Doghouse Hill",
+  "country": "GB",
+  "category": "beach",
+  "area": "Seatown, Dorset",
+  "hand": 1
+ },
+ "zPyz2mKoYGo": {
+  "note": "Seatown: the beach and Golden Cap",
+  "name": "Seatown: the beach and Golden Cap",
+  "country": "GB",
+  "category": "landmark",
+  "area": "Seatown, Dorset",
+  "hand": 1
+ },
+ "VWmU0WFGK_c": {
+  "note": "Eype: the Jurassic Coast from the clifftop",
+  "name": "Eype: the Jurassic Coast from the clifftop",
+  "country": "GB",
+  "category": "beach",
+  "area": "Eype, Dorset",
+  "hand": 1
+ },
+ "MYeOK93smBw": {
+  "note": "Cresswell, Northumberland: the big northern sky",
+  "name": "Cresswell, Northumberland: the big northern sky",
+  "country": "GB",
+  "category": "weather",
+  "area": "Cresswell, Northumberland",
+  "hand": 1
+ },
+ "FLVgFAw0d1E": {
+  "note": "Port Erin: the bay and Bradda Head",
+  "name": "Port Erin: the bay and Bradda Head",
+  "country": "IM",
+  "category": "beach",
+  "area": "Port Erin, Isle of Man",
+  "hand": 1
+ },
+ "NRmOA39ptzQ": {
+  "note": "Guernsey: the sea off the east coast",
+  "name": "Guernsey: the sea off the east coast",
+  "country": "GG",
+  "category": "harbour",
+  "area": "St Peter Port, Guernsey",
+  "hand": 1
+ },
+ "eBNIe0_TceE": {
+  "note": "County Laois: a barn owl nest box",
+  "name": "County Laois: a barn owl nest box",
+  "country": "IE",
+  "category": "wildlife",
+  "area": "County Laois",
+  "hand": 1
+ },
+ "tEnrH_QvOTs": {
+  "note": "Millport: the seafront and the bay",
+  "name": "Millport: the seafront and the bay",
+  "country": "GB",
+  "category": "harbour",
+  "area": "Millport, Isle of Cumbrae",
+  "hand": 1
+ },
+ "W0hB9CXqPAc": {
+  "note": "Southampton: the busy corner at Town Quay",
+  "name": "Southampton: the busy corner at Town Quay",
+  "country": "GB",
+  "category": "city",
+  "area": "Southampton",
+  "hand": 1
+ },
+ "rUqBh7e4kug": {
+  "note": "Portrush: the waves on East Strand",
+  "name": "Portrush: the waves on East Strand",
+  "country": "GB",
+  "category": "surf",
+  "area": "Portrush, County Antrim",
+  "hand": 1
+ },
+ "18PW_-587ag": {
+  "note": "Taormina: Isola Bella",
+  "name": "Taormina: Isola Bella",
+  "country": "IT",
+  "category": "landmark",
+  "area": "Taormina, Sicily",
+  "hand": 1
+ },
+ "SPKZwTsIzt8": {
+  "note": "Torri del Benaco: boats on Lake Garda",
+  "name": "Torri del Benaco: boats on Lake Garda",
+  "country": "IT",
+  "category": "harbour",
+  "area": "Torri del Benaco",
+  "hand": 1
+ },
+ "Z5yXSTG81BU": {
+  "note": "Molini di Triora: a stony river bed in the hills",
+  "name": "Molini di Triora: a stony river bed in the hills",
+  "country": "IT",
+  "category": "nature",
+  "area": "Molini di Triora, Imperia",
+  "hand": 1
+ },
+ "HeaOogf3Lp8": {
+  "note": "Rifugio Menaggio, Lake Como: the lake from above",
+  "name": "Rifugio Menaggio, Lake Como: the lake from above",
+  "country": "IT",
+  "category": "mountain",
+  "area": "Plesio, Como",
+  "hand": 1
+ },
+ "xFosOPRSYDM": {
+  "note": "Alto Campoo: the slopes at Calgosa, 1,650 metres",
+  "name": "Alto Campoo: the slopes at Calgosa, 1,650 metres",
+  "country": "ES",
+  "category": "ski",
+  "area": "Alto Campoo, Cantabria",
+  "hand": 1
+ },
+ "6d6yK8f6qxs": {
+  "note": "Monfragüe: the river Tagus between the hills",
+  "name": "Monfragüe: the river Tagus between the hills",
+  "country": "ES",
+  "category": "nature",
+  "area": "Monfragüe National Park, Cáceres",
+  "hand": 1
+ },
+ "rHO-XQPMisI": {
+  "note": "Platja d’Aro: the street in the centre",
+  "name": "Platja d’Aro: the street in the centre",
+  "country": "ES",
+  "category": "city",
+  "area": "Platja d’Aro, Girona",
+  "hand": 1
+ },
+ "PUx_mf15bak": {
+  "note": "La Palma: the Tajogaite volcano and the valley",
+  "name": "La Palma: the Tajogaite volcano and the valley",
+  "country": "ES",
+  "category": "volcano",
+  "area": "La Palma, Canary Islands",
+  "hand": 1
+ },
+ "UvW59BEOoFY": {
+  "note": "La Palma: the Aridane valley and the Atlantic",
+  "name": "La Palma: the Aridane valley and the Atlantic",
+  "country": "ES",
+  "category": "nature",
+  "area": "La Palma, Canary Islands",
+  "hand": 1
+ },
+ "BP-N9mmX2sg": {
+  "note": "Pico, Azores: the volcano across the bay",
+  "name": "Pico, Azores: the volcano across the bay",
+  "country": "PT",
+  "category": "mountain",
+  "area": "Pico Island, Azores",
+  "hand": 1
+ },
+ "n_1aiQj67TA": {
+  "note": "Cabrera: an osprey nest on a sea cliff",
+  "name": "Cabrera: an osprey nest on a sea cliff",
+  "country": "ES",
+  "category": "wildlife",
+  "area": "Cabrera, Balearic Islands",
+  "hand": 1
+ },
+ "-cgrK4BlDAY": {
+  "note": "Ebro Delta: water birds on the Riet Vell lagoon",
+  "name": "Ebro Delta: water birds on the Riet Vell lagoon",
+  "country": "ES",
+  "category": "wildlife",
+  "area": "Riet Vell, Tarragona",
+  "hand": 1
+ },
+ "FFD2rjFhwOM": {
+  "note": "Rock Island: Lock 15 and the Government Bridge",
+  "name": "Rock Island: Lock 15 and the Government Bridge",
+  "country": "US",
+  "state": "Illinois",
+  "category": "harbour",
+  "area": "Rock Island",
+  "hand": 1
+ },
+ "9r4CJfpflmA": {
+  "note": "Venice: the Grand Canal by the Scalzi Bridge",
+  "name": "Venice: the Grand Canal by the Scalzi Bridge",
+  "country": "IT",
+  "category": "landmark",
+  "area": "Venice",
+  "hand": 1
+ },
+ "-wMWwWQiFgI": {
+  "note": "Venice: the northern lagoon from a boatyard",
+  "name": "Venice: the northern lagoon from a boatyard",
+  "country": "IT",
+  "category": "nature",
+  "area": "Venice",
+  "hand": 1
+ },
+ "ofyDg3_72-s": {
+  "note": "Venice: the canal by Ca’ Rezzonico",
+  "name": "Venice: the canal by Ca’ Rezzonico",
+  "country": "IT",
+  "category": "landmark",
+  "area": "Venice",
+  "hand": 1
+ },
+ "dMufmNEwXRc": {
+  "note": "Dublin: North Circular Road, looking north-east",
+  "name": "Dublin: North Circular Road, looking north-east",
+  "country": "IE",
+  "category": "city",
+  "area": "Dublin",
+  "hand": 1
+ },
+ "C3Ood13b4Sk": {
+  "note": "Iwakuni: the Kintai Bridge from the riverside road",
+  "name": "Iwakuni: the Kintai Bridge from the riverside road",
+  "country": "JP",
+  "category": "landmark",
+  "area": "Iwakuni, Yamaguchi",
+  "hand": 1
+ },
+ "GJuqIxomRhA": {
+  "note": "Iwakuni: a low bridge over the Nishiki river",
+  "name": "Iwakuni: a low bridge over the Nishiki river",
+  "country": "JP",
+  "category": "nature",
+  "area": "Iwakuni, Yamaguchi",
+  "hand": 1
+ },
+ "J80voBYNOcM": {
+  "note": "Taoyuan Airport: planes on the two runways",
+  "name": "Taoyuan Airport: planes on the two runways",
+  "country": "TW",
+  "category": "transport",
+  "area": "Taoyuan",
+  "hand": 1
+ },
+ "aJDnaNvrNxk": {
+  "note": "Fulong: the temple on the rocky point",
+  "name": "Fulong: the temple on the rocky point",
+  "country": "TW",
+  "category": "beach",
+  "area": "Gongliao, New Taipei",
+  "hand": 1
+ },
+ "LDsfYnxojn0": {
+  "note": "Longdong: waves below the sea cliffs",
+  "name": "Longdong: waves below the sea cliffs",
+  "country": "TW",
+  "category": "nature",
+  "area": "Gongliao, New Taipei",
+  "hand": 1
+ },
+ "98yB1wAFZKU": {
+  "note": "Keelung: the sea outside Bisha fishing harbour",
+  "name": "Keelung: the sea outside Bisha fishing harbour",
+  "country": "TW",
+  "category": "harbour",
+  "area": "Bisha, Keelung",
+  "hand": 1
+ },
+ "643hBRTEIEo": {
+  "note": "Tainan: egrets and ducks at Beishanwei",
+  "name": "Tainan: egrets and ducks at Beishanwei",
+  "country": "TW",
+  "category": "wildlife",
+  "area": "Beishanwei, Tainan",
+  "hand": 1
+ },
+ "kBwsZrEcfCo": {
+  "note": "Tainan: poles in the lagoon at Liukong",
+  "name": "Tainan: poles in the lagoon at Liukong",
+  "country": "TW",
+  "category": "nature",
+  "area": "Qigu, Tainan",
+  "hand": 1
+ },
+ "4pWoiCgcK8E": {
+  "note": "Songboling: the hills below Shoutian Temple",
+  "name": "Songboling: the hills below Shoutian Temple",
+  "country": "TW",
+  "category": "nature",
+  "area": "Mingjian, Nantou",
+  "hand": 1
+ },
+ "2GzIYf-I5kM": {
+  "note": "Kenting: a coral reef two metres under water",
+  "name": "Kenting: a coral reef two metres under water",
+  "country": "TW",
+  "category": "wildlife",
+  "area": "Hengchun, Pingtung",
+  "hand": 1
+ },
+ "oMlSukuxtHw": {
+  "note": "Kenting: fish swimming against the current",
+  "name": "Kenting: fish swimming against the current",
+  "country": "TW",
+  "category": "wildlife",
+  "area": "Hengchun, Pingtung",
+  "hand": 1
+ },
+ "BggLWTcLixM": {
+  "note": "Kenting: a block of flats for damselfish",
+  "name": "Kenting: a block of flats for damselfish",
+  "country": "TW",
+  "category": "wildlife",
+  "area": "Hengchun, Pingtung",
+  "hand": 1
+ },
+ "NA1hVcVgv74": {
+  "note": "Shiliu Station: look all the way round",
+  "name": "Shiliu Station: look all the way round",
+  "country": "TW",
+  "category": "transport",
+  "area": "Douliu, Yunlin",
+  "hand": 1
+ },
+ "n63yRhCRvHg": {
+  "note": "Yokosuka: the harbour from Verny Park",
+  "name": "Yokosuka: the harbour from Verny Park",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Yokosuka, Kanagawa",
+  "hand": 1
+ },
+ "klqiayelF5E": {
+  "note": "Yokosuka: Kurihama beach",
+  "name": "Yokosuka: Kurihama beach",
+  "country": "JP",
+  "category": "beach",
+  "area": "Yokosuka, Kanagawa",
+  "hand": 1
+ },
+ "K427DZ2lT7g": {
+  "note": "Yokosuka: the narrow harbour of Uraga",
+  "name": "Yokosuka: the narrow harbour of Uraga",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Yokosuka, Kanagawa",
+  "hand": 1
+ },
+ "FywhX-2zuMU": {
+  "note": "Yokosuka: the coast road at Nobi",
+  "name": "Yokosuka: the coast road at Nobi",
+  "country": "JP",
+  "category": "beach",
+  "area": "Yokosuka, Kanagawa",
+  "hand": 1
+ },
+ "xy2QeFcc8_A": {
+  "note": "Yokosuka: small boats in the cove at Nagai",
+  "name": "Yokosuka: small boats in the cove at Nagai",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Yokosuka, Kanagawa",
+  "hand": 1
+ },
+ "B23eUfMDnu0": {
+  "note": "Yokosuka: the sea wall at Sajima",
+  "name": "Yokosuka: the sea wall at Sajima",
+  "country": "JP",
+  "category": "nature",
+  "area": "Yokosuka, Kanagawa",
+  "hand": 1
+ },
+ "_s_M1EPmWuI": {
+  "note": "Yokosuka: the palm trees of the Mabori seafront",
+  "name": "Yokosuka: the palm trees of the Mabori seafront",
+  "country": "JP",
+  "category": "nature",
+  "area": "Yokosuka, Kanagawa",
+  "hand": 1
+ },
+ "RHfXwQ-rF24": {
+  "note": "Zao Onsen: the gentle slope at Yokokura",
+  "name": "Zao Onsen: the gentle slope at Yokokura",
+  "country": "JP",
+  "category": "ski",
+  "area": "Yamagata City, Yamagata",
+  "hand": 1
+ },
+ "rpHUbj-7pR0": {
+  "note": "Zao Onsen: the ropeway station at Juhyo Kogen",
+  "name": "Zao Onsen: the ropeway station at Juhyo Kogen",
+  "country": "JP",
+  "category": "ski",
+  "area": "Yamagata City, Yamagata",
+  "hand": 1
+ },
+ "xFeWZBySflU": {
+  "note": "Takamori: the cedars of Kamishikimi Kumanoimasu",
+  "name": "Takamori: the cedars of Kamishikimi Kumanoimasu",
+  "country": "JP",
+  "category": "nature",
+  "area": "Takamori, Kumamoto",
+  "hand": 1
+ },
+ "WxmFYvzZ05o": {
+  "note": "Minamiaso: the roadside station at Kugino",
+  "name": "Minamiaso: the roadside station at Kugino",
+  "country": "JP",
+  "category": "nature",
+  "area": "Minamiaso, Kumamoto",
+  "hand": 1
+ },
+ "LQNFwE2DoHY": {
+  "note": "Kyoto: the gate of Zuishin-in temple",
+  "name": "Kyoto: the gate of Zuishin-in temple",
+  "country": "JP",
+  "category": "landmark",
+  "area": "Kyoto",
+  "hand": 1
+ },
+ "W7kZdoqGfTg": {
+  "note": "Utsukushigahara: wind-bent trees on the high plateau",
+  "name": "Utsukushigahara: wind-bent trees on the high plateau",
+  "country": "JP",
+  "category": "nature",
+  "area": "Matsumoto, Nagano",
+  "hand": 1
+ },
+ "R9HdMjbAa_w": {
+  "note": "Minami Alps: the plain of Kofu from the hillside",
+  "name": "Minami Alps: the plain of Kofu from the hillside",
+  "country": "JP",
+  "category": "city",
+  "area": "Minami Alps City, Yamanashi",
+  "hand": 1
+ },
+ "pMCTRP8dtBY": {
+  "note": "Hokkaido: squirrels and birds at a feeder",
+  "name": "Hokkaido: squirrels and birds at a feeder",
+  "country": "JP",
+  "category": "wildlife",
+  "area": "Kitahiroshima, Hokkaido",
+  "hand": 1
+ },
+ "5ArnypGncmc": {
+  "note": "Ojika Island: rescued cats in their garden",
+  "name": "Ojika Island: rescued cats in their garden",
+  "country": "JP",
+  "category": "wildlife",
+  "area": "Ojika, Nagasaki",
+  "hand": 1
+ },
+ "HRPuSpah5Sw": {
+  "note": "Toba: boats at the marine terminal",
+  "name": "Toba: boats at the marine terminal",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Toba, Mie",
+  "hand": 1
+ },
+ "UR1SLIwFDdw": {
+  "note": "Osaka Station: trains and crowds from above",
+  "name": "Osaka Station: trains and crowds from above",
+  "country": "JP",
+  "category": "transport",
+  "area": "Osaka",
+  "hand": 1
+ },
+ "Vfghnt8gxzo": {
+  "note": "Matsuyama Airport: planes at the gates",
+  "name": "Matsuyama Airport: planes at the gates",
+  "country": "JP",
+  "category": "transport",
+  "area": "Matsuyama, Ehime",
+  "hand": 1
+ },
+ "dR38IfNLULA": {
+  "note": "Matsuyama: the domed prefectural hall and the city",
+  "name": "Matsuyama: the domed prefectural hall and the city",
+  "country": "JP",
+  "category": "city",
+  "area": "Matsuyama, Ehime",
+  "hand": 1
+ },
+ "jX46WOhWAFo": {
+  "note": "Kawazu: the cherry trees of Sasahara Park",
+  "name": "Kawazu: the cherry trees of Sasahara Park",
+  "country": "JP",
+  "category": "nature",
+  "area": "Kawazu, Shizuoka",
+  "hand": 1
+ },
+ "Tpxj6KwYAqE": {
+  "note": "Misato, Shimane: the rooftops of Kasubuchi",
+  "name": "Misato, Shimane: the rooftops of Kasubuchi",
+  "country": "JP",
+  "category": "city",
+  "area": "Misato, Shimane",
+  "hand": 1
+ },
+ "D1w7umb0ZqI": {
+  "note": "Maebashi: the blue bridge and the Tone River",
+  "name": "Maebashi: the blue bridge and the Tone River",
+  "country": "JP",
+  "category": "city",
+  "area": "Maebashi, Gunma",
+  "hand": 1
+ },
+ "8q0ZSXe7jPs": {
+  "note": "Lake Biwa: a strip of sand and trees",
+  "name": "Lake Biwa: a strip of sand and trees",
+  "country": "JP",
+  "category": "beach",
+  "area": "Shiga",
+  "hand": 1
+ },
+ "SHMSBw0rWbk": {
+  "note": "Yamaguchi: the city among its round hills",
+  "name": "Yamaguchi: the city among its round hills",
+  "country": "JP",
+  "category": "city",
+  "area": "Yamaguchi City, Yamaguchi",
+  "hand": 1
+ },
+ "7HQgSsTnkOE": {
+  "note": "Takamine Mountain Park: the long Diving course",
+  "name": "Takamine Mountain Park: the long Diving course",
+  "country": "JP",
+  "category": "ski",
+  "area": "Komoro, Nagano",
+  "hand": 1
+ },
+ "gJkI89hErsI": {
+  "note": "Niikappu: a field for mares and foals",
+  "name": "Niikappu: a field for mares and foals",
+  "country": "JP",
+  "category": "wildlife",
+  "area": "Niikappu, Hokkaido",
+  "hand": 1
+ },
+ "6wvrhy3RH6M": {
+  "note": "Yumigahama: the bay from the car park",
+  "name": "Yumigahama: the bay from the car park",
+  "country": "JP",
+  "category": "beach",
+  "area": "Minamiizu, Shizuoka",
+  "hand": 1
+ },
+ "6S4qvf97cbQ": {
+  "note": "Satta Pass: the road, the railway and the sea",
+  "name": "Satta Pass: the road, the railway and the sea",
+  "country": "JP",
+  "category": "transport",
+  "area": "Shizuoka City, Shizuoka",
+  "hand": 1
+ },
+ "-wb4G-nUT3E": {
+  "note": "Varanasi: the shrine of Kashi Vishwanath",
+  "name": "Varanasi: the shrine of Kashi Vishwanath",
+  "country": "IN",
+  "category": "landmark",
+  "area": "Varanasi, Uttar Pradesh",
+  "hand": 1
+ },
+ "qiW284EssQk": {
+  "note": "Mumbai: Ganesha in the Siddhivinayak temple",
+  "name": "Mumbai: Ganesha in the Siddhivinayak temple",
+  "country": "IN",
+  "category": "landmark",
+  "area": "Mumbai, Maharashtra",
+  "hand": 1
+ },
+ "KomUNKwJu6c": {
+  "note": "Salangpur: Hanuman in the Kashtabhanjan temple",
+  "name": "Salangpur: Hanuman in the Kashtabhanjan temple",
+  "country": "IN",
+  "category": "landmark",
+  "area": "Salangpur, Gujarat",
+  "hand": 1
+ },
+ "_WiZUxjyYNs": {
+  "note": "Bhurakhiya, Gujarat: Hanuman in his garlands",
+  "name": "Bhurakhiya, Gujarat: Hanuman in his garlands",
+  "country": "IN",
+  "category": "landmark",
+  "area": "Bhurakhiya, Gujarat",
+  "hand": 1
+ },
+ "IIuk2Y9dqHc": {
+  "note": "Vadtal: the gods in the Swaminarayan temple",
+  "name": "Vadtal: the gods in the Swaminarayan temple",
+  "country": "IN",
+  "category": "landmark",
+  "area": "Vadtal, Gujarat",
+  "hand": 1
+ },
+ "oJ8nu5DDRoc": {
+  "note": "Bhuj: the shrines and the hall of the great temple",
+  "name": "Bhuj: the shrines and the hall of the great temple",
+  "country": "IN",
+  "category": "landmark",
+  "area": "Bhuj, Gujarat",
+  "hand": 1
+ },
+ "KH9-7Wn_Afs": {
+  "note": "Vrindavan: Krishna and Radha in the Chandrodaya temple",
+  "name": "Vrindavan: Krishna and Radha in the Chandrodaya temple",
+  "country": "IN",
+  "category": "landmark",
+  "area": "Vrindavan, Uttar Pradesh",
+  "hand": 1
+ },
+ "8lllk7ivf0Y": {
+  "note": "Bangalore: the Srinivasa shrine on Hare Krishna Hill",
+  "name": "Bangalore: the Srinivasa shrine on Hare Krishna Hill",
+  "country": "IN",
+  "category": "landmark",
+  "area": "Bengaluru, Karnataka",
+  "hand": 1
+ },
+ "pq1fSKRlbc8": {
+  "note": "Bangalore: Radha and Krishna on Vaikuntha Hill",
+  "name": "Bangalore: Radha and Krishna on Vaikuntha Hill",
+  "country": "IN",
+  "category": "landmark",
+  "area": "Bengaluru, Karnataka",
+  "hand": 1
+ },
+ "5WQQXfnmgwk": {
+  "note": "Hyderabad: the Golden Temple in Banjara Hills",
+  "name": "Hyderabad: the Golden Temple in Banjara Hills",
+  "country": "IN",
+  "category": "landmark",
+  "area": "Hyderabad, Telangana",
+  "hand": 1
+ },
+ "5ppU7BqHdvs": {
+  "note": "Ahmedabad: the Swaminarayan temple of Kalupur",
+  "name": "Ahmedabad: the Swaminarayan temple of Kalupur",
+  "country": "IN",
+  "category": "landmark",
+  "area": "Ahmedabad, Gujarat",
+  "hand": 1
+ },
+ "fQg2DT8-rwQ": {
+  "note": "Gadhada: the Gopinathji temple",
+  "name": "Gadhada: the Gopinathji temple",
+  "country": "IN",
+  "category": "landmark",
+  "area": "Gadhada, Gujarat",
+  "hand": 1
+ },
+ "KgsoNkUC_7k": {
+  "note": "Pandharpur: Vitthal and Rukmini in their temple",
+  "name": "Pandharpur: Vitthal and Rukmini in their temple",
+  "country": "IN",
+  "category": "landmark",
+  "area": "Pandharpur, Maharashtra",
+  "hand": 1
+ },
+ "JO9P2sRMj6U": {
+  "note": "Cat Tien, Vietnam: a muddy pond in the grass",
+  "name": "Cat Tien, Vietnam: a muddy pond in the grass",
+  "country": "VN",
+  "category": "wildlife",
+  "area": "Cat Tien National Park",
+  "hand": 1
+ },
+ "Rn7rSw-QBjU": {
+  "note": "Cat Tien, Vietnam: the edge of the forest",
+  "name": "Cat Tien, Vietnam: the edge of the forest",
+  "country": "VN",
+  "category": "wildlife",
+  "area": "Cat Tien National Park",
+  "hand": 1
+ },
+ "rJPr9uyr0Aw": {
+  "note": "Cat Tien, Vietnam: the open grassland",
+  "name": "Cat Tien, Vietnam: the open grassland",
+  "country": "VN",
+  "category": "wildlife",
+  "area": "Cat Tien National Park",
+  "hand": 1
+ },
+ "7yjDFhhJdrY": {
+  "note": "Napier: a second nest box of the little penguins",
+  "name": "Napier: a second nest box of the little penguins",
+  "country": "NZ",
+  "category": "wildlife",
+  "area": "Napier",
+  "hand": 1
+ },
+ "gtSsnmLXJV4": {
+  "note": "Koh Tao: the beach and Koh Nang Yuan",
+  "name": "Koh Tao: the beach and Koh Nang Yuan",
+  "country": "TH",
+  "category": "beach",
+  "area": "Koh Tao",
+  "hand": 1
+ },
+ "PPJ55qdY3pw": {
+  "note": "Hua Hin: the sea from the old railway hotel",
+  "name": "Hua Hin: the sea from the old railway hotel",
+  "country": "TH",
+  "category": "beach",
+  "area": "Hua Hin",
+  "hand": 1
+ },
+ "aqXQI-SRigk": {
+  "note": "Rishiri Island: the strait towards Rebun",
+  "name": "Rishiri Island: the strait towards Rebun",
+  "country": "JP",
+  "category": "nature",
+  "area": "Rishiri, Hokkaido",
+  "hand": 1
+ },
+ "ag_nRE1jbXk": {
+  "note": "Rishiri Island: the sky over the little airport",
+  "name": "Rishiri Island: the sky over the little airport",
+  "country": "JP",
+  "category": "nature",
+  "area": "Rishiri, Hokkaido",
+  "hand": 1
+ },
+ "vTtMdsgn49w": {
+  "note": "Ono, Fukui: the castle town in its ring of fields",
+  "name": "Ono, Fukui: the castle town in its ring of fields",
+  "country": "JP",
+  "category": "city",
+  "area": "Ono, Fukui",
+  "hand": 1
+ },
+ "kdTzzqRh4LQ": {
+  "note": "Fukui: tram tracks at the Daimyomachi crossing",
+  "name": "Fukui: tram tracks at the Daimyomachi crossing",
+  "country": "JP",
+  "category": "city",
+  "area": "Fukui",
+  "hand": 1
+ },
+ "mWu0lcIsEX8": {
+  "note": "Shimoda: the middle of Shirahama beach",
+  "name": "Shimoda: the middle of Shirahama beach",
+  "country": "JP",
+  "category": "beach",
+  "area": "Shimoda, Shizuoka",
+  "hand": 1
+ },
+ "y2snSN1CIEg": {
+  "note": "Tsumekizaki: the cape and its white lighthouse",
+  "name": "Tsumekizaki: the cape and its white lighthouse",
+  "country": "JP",
+  "category": "nature",
+  "area": "Shimoda, Shizuoka",
+  "hand": 1
+ },
+ "sfY87r6YQSc": {
+  "note": "Shirahama, Wakayama: the bay and the white beach",
+  "name": "Shirahama, Wakayama: the bay and the white beach",
+  "country": "JP",
+  "category": "beach",
+  "area": "Shirahama, Wakayama",
+  "hand": 1
+ },
+ "75yfBnLKUzI": {
+  "note": "Kyoto: Shijo Bridge over the Kamo River",
+  "name": "Kyoto: Shijo Bridge over the Kamo River",
+  "country": "JP",
+  "category": "city",
+  "area": "Kyoto",
+  "hand": 1
+ },
+ "w-W02wp3TjY": {
+  "note": "Rajkot: Hanuman in the Balaji temple",
+  "name": "Rajkot: Hanuman in the Balaji temple",
+  "country": "IN",
+  "category": "landmark",
+  "area": "Rajkot, Gujarat",
+  "hand": 1
+ },
+ "Y5OA9z2YiJ4": {
+  "note": "Sasebo: the naval port and its shipyard cranes",
+  "name": "Sasebo: the naval port and its shipyard cranes",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Sasebo, Nagasaki",
+  "hand": 1
+ },
+ "ZAwOiSKL4Xc": {
+  "note": "Toyama: the city from the top of Tower 111",
+  "name": "Toyama: the city from the top of Tower 111",
+  "country": "JP",
+  "category": "city",
+  "area": "Toyama City, Toyama",
+  "hand": 1
+ },
+ "GgCIpcXuJ6E": {
+  "note": "Araranguá, Brazil: the ferry across the river",
+  "name": "Araranguá, Brazil: the ferry across the river",
+  "country": "BR",
+  "category": "transport",
+  "area": "Araranguá, Santa Catarina",
+  "hand": 1
+ },
+ "I8riVOVEb-4": {
+  "note": "Wai'ao Beach: the surf and Turtle Island",
+  "name": "Wai'ao Beach: the surf and Turtle Island",
+  "country": "TW",
+  "category": "beach",
+  "area": "Toucheng, Yilan",
+  "hand": 1
+ },
+ "H7nYO5ElyKE": {
+  "note": "Bitou: the coast road by the sea",
+  "name": "Bitou: the coast road by the sea",
+  "country": "TW",
+  "category": "nature",
+  "area": "Ruifang, New Taipei",
+  "hand": 1
+ },
+ "scYnfhS1diY": {
+  "note": "St. Thomas: a floating taco bar in the bay",
+  "name": "St. Thomas: a floating taco bar in the bay",
+  "country": "CB",
+  "category": "bar",
+  "area": "St. Thomas, US Virgin Islands",
+  "hand": 1
+ },
+ "kawl6kTUfaE": {
+  "note": "Praia Grande: sunshades on Boqueirão beach",
+  "name": "Praia Grande: sunshades on Boqueirão beach",
+  "country": "BR",
+  "category": "beach",
+  "area": "Praia Grande, São Paulo",
+  "hand": 1
+ },
+ "CkHrJQGVukI": {
+  "note": "Santos: the waves along the whole seafront",
+  "name": "Santos: the waves along the whole seafront",
+  "country": "BR",
+  "category": "surf",
+  "area": "Santos, São Paulo",
+  "hand": 1
+ },
+ "oDyk_-FQ3Ac": {
+  "note": "Balneário Camboriú: the crowded seafront avenue",
+  "name": "Balneário Camboriú: the crowded seafront avenue",
+  "country": "BR",
+  "category": "city",
+  "area": "Balneário Camboriú, Santa Catarina",
+  "hand": 1
+ },
+ "hj2J1krQFZc": {
+  "note": "Cancún: the hotel beach from the Solaris",
+  "name": "Cancún: the hotel beach from the Solaris",
+  "country": "MX",
+  "category": "beach",
+  "area": "Cancún, Quintana Roo",
+  "hand": 1
+ },
+ "451DseUWl48": {
+  "note": "Newport, Oregon: the pier of the research ships",
+  "name": "Newport, Oregon: the pier of the research ships",
+  "country": "US",
+  "state": "Oregon",
+  "category": "harbour",
+  "area": "Newport",
+  "hand": 1
+ },
+ "aq8s2lIbpCQ": {
+  "note": "Vancouver: the wide view over harbour and city",
+  "name": "Vancouver: the wide view over harbour and city",
+  "country": "CA",
+  "category": "city",
+  "area": "Vancouver, British Columbia",
+  "hand": 1
+ },
+ "tHrldu8CqCs": {
+  "note": "Kelly Canyon, Idaho: the top of the mountain",
+  "name": "Kelly Canyon, Idaho: the top of the mountain",
+  "country": "US",
+  "state": "Idaho",
+  "category": "ski",
+  "area": "Ririe",
+  "hand": 1
+ },
+ "vtvF24QRI5k": {
+  "note": "Afton, Wyoming: the runway, looking south-west",
+  "name": "Afton, Wyoming: the runway, looking south-west",
+  "country": "US",
+  "state": "Wyoming",
+  "category": "transport",
+  "area": "Afton",
+  "hand": 1
+ },
+ "-b5pqYeUu4o": {
+  "note": "Sugarbush, Vermont: skiers at the Green Mountain lift",
+  "name": "Sugarbush, Vermont: skiers at the Green Mountain lift",
+  "country": "US",
+  "state": "Vermont",
+  "category": "ski",
+  "area": "Warren",
+  "hand": 1
+ },
+ "2Kjx9cnxRXA": {
+  "note": "Sugarbush, Vermont: the snow stake by Allyn’s Lodge",
+  "name": "Sugarbush, Vermont: the snow stake by Allyn’s Lodge",
+  "country": "US",
+  "state": "Vermont",
+  "category": "ski",
+  "area": "Warren",
+  "hand": 1
+ },
+ "3vZcAlDHcHw": {
+  "note": "Mount St. Louis Moonstone: the busy base from above",
+  "name": "Mount St. Louis Moonstone: the busy base from above",
+  "country": "CA",
+  "category": "ski",
+  "area": "Coldwater, Ontario",
+  "hand": 1
+ },
+ "LQ0Ps5z1Y74": {
+  "note": "Mount St. Louis Moonstone: the finish of the race run",
+  "name": "Mount St. Louis Moonstone: the finish of the race run",
+  "country": "CA",
+  "category": "ski",
+  "area": "Coldwater, Ontario",
+  "hand": 1
+ },
+ "oCA59qUdDrE": {
+  "note": "La Parva: the base station and the village",
+  "name": "La Parva: the base station and the village",
+  "country": "CL",
+  "category": "ski",
+  "area": "La Parva",
+  "hand": 1
+ },
+ "JoUhTSdOH7I": {
+  "note": "Buzzards Bay: the pier of the maritime academy",
+  "name": "Buzzards Bay: the pier of the maritime academy",
+  "country": "US",
+  "state": "Massachusetts",
+  "category": "harbour",
+  "area": "Buzzards Bay",
+  "hand": 1
+ },
+ "oWaG8txpW1c": {
+  "note": "Solitude, Utah: the queue at the Eagle Express lift",
+  "name": "Solitude, Utah: the queue at the Eagle Express lift",
+  "country": "US",
+  "state": "Utah",
+  "category": "ski",
+  "area": "Solitude",
+  "hand": 1
+ },
+ "iZOzPQVBSkA": {
+  "note": "Running Springs, California: shops on the mountain road",
+  "name": "Running Springs, California: shops on the mountain road",
+  "country": "US",
+  "state": "California",
+  "category": "city",
+  "area": "Running Springs",
+  "hand": 1
+ },
+ "EdxcKSTl_94": {
+  "note": "Cincinnati: the freight yard from Union Terminal",
+  "name": "Cincinnati: the freight yard from Union Terminal",
+  "country": "US",
+  "state": "Ohio",
+  "category": "transport",
+  "area": "Cincinnati",
+  "hand": 1
+ },
+ "XRoYDYwoN3E": {
+  "note": "Reading, Pennsylvania: trains at the Outer Station",
+  "name": "Reading, Pennsylvania: trains at the Outer Station",
+  "country": "US",
+  "state": "Pennsylvania",
+  "category": "transport",
+  "area": "Reading",
+  "hand": 1
+ },
+ "XmLtwsTWUfI": {
+  "note": "Irwin, Colorado: a high ridge in the Elk Mountains",
+  "name": "Irwin, Colorado: a high ridge in the Elk Mountains",
+  "country": "US",
+  "state": "Colorado",
+  "category": "mountain",
+  "area": "Crested Butte",
+  "hand": 1
+ },
+ "f4Ma-tx708w": {
+  "note": "Old Forge, New York: the snowmobile yard",
+  "name": "Old Forge, New York: the snowmobile yard",
+  "country": "US",
+  "state": "New York",
+  "category": "other",
+  "area": "Old Forge",
+  "hand": 1
+ },
+ "8BqjxaC2fzg": {
+  "note": "Rikert, Vermont: the start of the ski trails",
+  "name": "Rikert, Vermont: the start of the ski trails",
+  "country": "US",
+  "state": "Vermont",
+  "category": "ski",
+  "area": "Ripton",
+  "hand": 1
+ },
+ "JUC2uLgzxLU": {
+  "note": "Moena, Val di Fassa: over the roofs of the village",
+  "name": "Moena, Val di Fassa: over the roofs of the village",
+  "country": "IT",
+  "category": "city",
+  "area": "Moena, Trentino",
+  "hand": 1
+ },
+ "o0ww2OnUw4M": {
+  "note": "Danta di Cadore: church towers and the Carnic Alps",
+  "name": "Danta di Cadore: church towers and the Carnic Alps",
+  "country": "IT",
+  "category": "mountain",
+  "area": "Danta di Cadore, Belluno",
+  "hand": 1
+ },
+ "Wrx1blSm-gs": {
+  "note": "Serra da Estrela: a boat at Vale do Rossim",
+  "name": "Serra da Estrela: a boat at Vale do Rossim",
+  "country": "PT",
+  "category": "nature",
+  "area": "Vale do Rossim, Gouveia",
+  "hand": 1
+ },
+ "H2Aj2kWUj4s": {
+  "note": "Forres: a small lake in the Scottish woods",
+  "name": "Forres: a small lake in the Scottish woods",
+  "country": "GB",
+  "category": "nature",
+  "area": "Forres, Moray",
+  "hand": 1
+ },
+ "dpzHQVuvMfs": {
+  "note": "Minamiaso: the New Aso Bridge from its lookout",
+  "name": "Minamiaso: the New Aso Bridge from its lookout",
+  "country": "JP",
+  "category": "landmark",
+  "area": "Minamiaso, Kumamoto",
+  "hand": 1
+ },
+ "YHmmwzN4wOs": {
+  "note": "Kiruna: the iron mine and the mountains",
+  "name": "Kiruna: the iron mine and the mountains",
+  "country": "SE",
+  "category": "city",
+  "area": "Kiruna",
+  "hand": 1
+ },
+ "H0adwjbi1Wo": {
+  "note": "Uusikaupunki, Finland: the market square",
+  "name": "Uusikaupunki, Finland: the market square",
+  "country": "FI",
+  "category": "city",
+  "area": "Uusikaupunki",
+  "hand": 1
+ },
+ "90gEv1GWLf4": {
+  "note": "Levi, Lapland: the ski slopes from across the forest",
+  "name": "Levi, Lapland: the ski slopes from across the forest",
+  "country": "FI",
+  "category": "mountain",
+  "area": "Kittilä",
+  "hand": 1
+ },
+ "_JoZmkFEDpQ": {
+  "note": "Levi, Lapland: the sky above the glass igloos",
+  "name": "Levi, Lapland: the sky above the glass igloos",
+  "country": "FI",
+  "category": "nature",
+  "area": "Levi",
+  "hand": 1
+ },
+ "HuCjMGI8fKg": {
+  "note": "Posio, Lapland: watching for the northern lights",
+  "name": "Posio, Lapland: watching for the northern lights",
+  "country": "FI",
+  "category": "nature",
+  "area": "Posio",
+  "hand": 1
+ },
+ "QmtaXJiOpKc": {
+  "note": "Kilpisjärvi: birch trees and northern lights",
+  "name": "Kilpisjärvi: birch trees and northern lights",
+  "country": "FI",
+  "category": "nature",
+  "area": "Kilpisjärvi",
+  "hand": 1
+ },
+ "85OM8_W_mag": {
+  "note": "Trelleborg: the city park and the town",
+  "name": "Trelleborg: the city park and the town",
+  "country": "SE",
+  "category": "city",
+  "area": "Trelleborg",
+  "hand": 1
+ },
+ "u8r_beXDilc": {
+  "note": "Warsaw: the skyline and the National Stadium",
+  "name": "Warsaw: the skyline and the National Stadium",
+  "country": "PL",
+  "category": "city",
+  "area": "Warsaw",
+  "hand": 1
+ },
+ "ieOQ3lbelow": {
+  "note": "Przehyba: the mountain hut among the firs",
+  "name": "Przehyba: the mountain hut among the firs",
+  "country": "PL",
+  "category": "mountain",
+  "area": "Przehyba, Beskid Sądecki",
+  "hand": 1
+ },
+ "bTBslPA0vE4": {
+  "note": "Kamień Krajeński: the little market square",
+  "name": "Kamień Krajeński: the little market square",
+  "country": "PL",
+  "category": "city",
+  "area": "Kamień Krajeński",
+  "hand": 1
+ },
+ "jDosKRQpUbk": {
+  "note": "Środa Śląska: the market square by day and night",
+  "name": "Środa Śląska: the market square by day and night",
+  "country": "PL",
+  "category": "city",
+  "area": "Środa Śląska",
+  "hand": 1
+ },
+ "HEqlJnhzSnY": {
+  "note": "Margonin: the square and its willow trees",
+  "name": "Margonin: the square and its willow trees",
+  "country": "PL",
+  "category": "city",
+  "area": "Margonin",
+  "hand": 1
+ },
+ "_dUioy1Jizc": {
+  "note": "Kazimierz Dolny: Senatorska street and the parish church",
+  "name": "Kazimierz Dolny: Senatorska street and the parish church",
+  "country": "PL",
+  "category": "city",
+  "area": "Kazimierz Dolny",
+  "hand": 1
+ },
+ "u-r8OyLEBbc": {
+  "note": "Czeladź: the wide old market square",
+  "name": "Czeladź: the wide old market square",
+  "country": "PL",
+  "category": "city",
+  "area": "Czeladź",
+  "hand": 1
+ },
+ "AH2DgVvfIwY": {
+  "note": "Pec pod Sněžkou: the village centre at night and day",
+  "name": "Pec pod Sněžkou: the village centre at night and day",
+  "country": "CZ",
+  "category": "ski",
+  "area": "Pec pod Sněžkou",
+  "hand": 1
+ },
+ "3sBvUltXT8M": {
+  "note": "Trutnov: over the town to the Giant Mountains",
+  "name": "Trutnov: over the town to the Giant Mountains",
+  "country": "CZ",
+  "category": "city",
+  "area": "Trutnov",
+  "hand": 1
+ },
+ "tJStk98-8KA": {
+  "note": "Trutnov: the old square from the church tower",
+  "name": "Trutnov: the old square from the church tower",
+  "country": "CZ",
+  "category": "city",
+  "area": "Trutnov",
+  "hand": 1
+ },
+ "vsXevNpyb5c": {
+  "note": "Černá hora: the top station of the Hofmanky lift",
+  "name": "Černá hora: the top station of the Hofmanky lift",
+  "country": "CZ",
+  "category": "ski",
+  "area": "Janské Lázně",
+  "hand": 1
+ },
+ "NtdJf7DVXZQ": {
+  "note": "Černý Důl: the ski slope and the valley",
+  "name": "Černý Důl: the ski slope and the valley",
+  "country": "CZ",
+  "category": "ski",
+  "area": "Černý Důl",
+  "hand": 1
+ },
+ "mIUkh-9BFUQ": {
+  "note": "Dvůr Králové: the old square with its arcades",
+  "name": "Dvůr Králové: the old square with its arcades",
+  "country": "CZ",
+  "category": "city",
+  "area": "Dvůr Králové nad Labem",
+  "hand": 1
+ },
+ "f5k7-sTPgSA": {
+  "note": "Chotěboř: the town hall and the square",
+  "name": "Chotěboř: the town hall and the square",
+  "country": "CZ",
+  "category": "city",
+  "area": "Chotěboř",
+  "hand": 1
+ },
+ "w2gG6XjN1qk": {
+  "note": "Volyně: the long sloping square",
+  "name": "Volyně: the long sloping square",
+  "country": "CZ",
+  "category": "city",
+  "area": "Volyně",
+  "hand": 1
+ },
+ "3FpeWLxjKo8": {
+  "note": "Písek: over the woods to the town",
+  "name": "Písek: over the woods to the town",
+  "country": "CZ",
+  "category": "city",
+  "area": "Písek",
+  "hand": 1
+ },
+ "lODOJMiVdmw": {
+  "note": "Lake Balaton: the flat-topped hill of Badacsony",
+  "name": "Lake Balaton: the flat-topped hill of Badacsony",
+  "country": "HU",
+  "category": "nature",
+  "area": "Fonyód",
+  "hand": 1
+ },
+ "WOpf64fPkEA": {
+  "note": "Lake Balaton: the lakeside lawns of Alsóörs",
+  "name": "Lake Balaton: the lakeside lawns of Alsóörs",
+  "country": "HU",
+  "category": "beach",
+  "area": "Alsóörs",
+  "hand": 1
+ },
+ "akeYBgt-AQ0": {
+  "note": "Veszprém: straight down from the twentieth floor",
+  "name": "Veszprém: straight down from the twentieth floor",
+  "country": "HU",
+  "category": "city",
+  "area": "Veszprém",
+  "hand": 1
+ },
+ "lfaJVhA55e4": {
+  "note": "Marcali, Hungary: the painted houses of the main street",
+  "name": "Marcali, Hungary: the painted houses of the main street",
+  "country": "HU",
+  "category": "city",
+  "area": "Marcali",
+  "hand": 1
+ },
+ "Df6Htbh8ZXE": {
+  "note": "Makó, Hungary: gardens on Széchenyi Square",
+  "name": "Makó, Hungary: gardens on Széchenyi Square",
+  "country": "HU",
+  "category": "city",
+  "area": "Makó",
+  "hand": 1
+ },
+ "5Li5DaNk-00": {
+  "note": "Trnava: the cathedral and University Square",
+  "name": "Trnava: the cathedral and University Square",
+  "country": "SK",
+  "category": "landmark",
+  "area": "Trnava",
+  "hand": 1
+ },
+ "EXbD3Ldlp3Y": {
+  "note": "Sibiu: the Large Square from above",
+  "name": "Sibiu: the Large Square from above",
+  "country": "RO",
+  "category": "city",
+  "area": "Sibiu",
+  "hand": 1
+ },
+ "qQh5na_o9qk": {
+  "note": "Azuga: the ski town in the Prahova Valley",
+  "name": "Azuga: the ski town in the Prahova Valley",
+  "country": "RO",
+  "category": "city",
+  "area": "Azuga",
+  "hand": 1
+ },
+ "fb2jGOsCOGw": {
+  "note": "Skopje: the Millennium Cross on Mount Vodno",
+  "name": "Skopje: the Millennium Cross on Mount Vodno",
+  "country": "MK",
+  "category": "landmark",
+  "area": "Skopje",
+  "hand": 1
+ },
+ "zy1_xMgnhmA": {
+  "note": "Vlorë: the bay and the seafront",
+  "name": "Vlorë: the bay and the seafront",
+  "country": "AL",
+  "category": "beach",
+  "area": "Vlorë",
+  "hand": 1
+ },
+ "jcJDnxc3ADk": {
+  "note": "Tinos: the new port and its long quay",
+  "name": "Tinos: the new port and its long quay",
+  "country": "GR",
+  "category": "harbour",
+  "area": "Tinos",
+  "hand": 1
+ },
+ "nl8Vt3leQPs": {
+  "note": "Yavuzkemal, Turkey: the round square in the hills",
+  "name": "Yavuzkemal, Turkey: the round square in the hills",
+  "country": "TR",
+  "category": "city",
+  "area": "Dereli, Giresun",
+  "hand": 1
+ },
+ "9RsM9wiTPuk": {
+  "note": "Güneyköy, Turkey: the village mosque and its yard",
+  "name": "Güneyköy, Turkey: the village mosque and its yard",
+  "country": "TR",
+  "category": "city",
+  "area": "Keşap, Giresun",
+  "hand": 1
+ },
+ "mXD-vMOz1bY": {
+  "note": "Gölyayla, Turkey: a high mountain village",
+  "name": "Gölyayla, Turkey: a high mountain village",
+  "country": "TR",
+  "category": "mountain",
+  "area": "İkizdere, Rize",
+  "hand": 1
+ },
+ "FdNYk69hj2s": {
+  "note": "Tsaghkadzor, Armenia: the second ski lift",
+  "name": "Tsaghkadzor, Armenia: the second ski lift",
+  "country": "AM",
+  "category": "ski",
+  "area": "Tsaghkadzor",
+  "hand": 1
+ },
+ "jc3NRsILvr4": {
+  "note": "St Petersburg: the cruiser Aurora on the river",
+  "name": "St Petersburg: the cruiser Aurora on the river",
+  "country": "RU",
+  "category": "landmark",
+  "area": "St Petersburg",
+  "hand": 1
+ },
+ "yuIm1V7Ne7I": {
+  "note": "Onguma, Namibia: birds and big animals at the water",
+  "name": "Onguma, Namibia: birds and big animals at the water",
+  "country": "NA",
+  "category": "wildlife",
+  "area": "Onguma, Etosha",
+  "hand": 1
+ },
+ "amm9woRzN4c": {
+  "note": "Trenčín: red roofs in the old town",
+  "name": "Trenčín: red roofs in the old town",
+  "country": "SK",
+  "category": "city",
+  "area": "Trenčín",
+  "hand": 1
+ },
+ "30LblSZfKV8": {
+  "note": "Alonissos: boats and cars at the little quay",
+  "name": "Alonissos: boats and cars at the little quay",
+  "country": "GR",
+  "category": "harbour",
+  "area": "Alonissos",
+  "hand": 1
+ },
+ "q5s233GZRXM": {
+  "note": "Berlin: over the trees of the Tiergarten",
+  "name": "Berlin: over the trees of the Tiergarten",
+  "country": "DE",
+  "category": "city",
+  "area": "Berlin",
+  "hand": 1
+ },
+ "tRQxRO8lN10": {
+  "note": "Bol, Brač: the little harbour",
+  "name": "Bol, Brač: the little harbour",
+  "country": "HR",
+  "category": "harbour",
+  "area": "Bol, Brač",
+  "hand": 1
+ },
+ "a2o6OL7SFgc": {
+  "note": "Vodnjan: the red town hall and the tall bell tower",
+  "name": "Vodnjan: the red town hall and the tall bell tower",
+  "country": "HR",
+  "category": "city",
+  "area": "Vodnjan",
+  "hand": 1
+ },
+ "Ro31VB4mhB4": {
+  "note": "Eifel, Germany: four eagle-owl cameras at once",
+  "name": "Eifel, Germany: four eagle-owl cameras at once",
+  "country": "DE",
+  "category": "wildlife",
+  "area": "Eifel",
+  "hand": 1
+ },
+ "KsMWO3l_pbM": {
+  "note": "Marburg: the eagle-owl box in the church tower",
+  "name": "Marburg: the eagle-owl box in the church tower",
+  "country": "DE",
+  "category": "wildlife",
+  "area": "Marburg, Hesse",
+  "hand": 1
+ },
+ "o5G7n-vp5Lo": {
+  "note": "Zurich: the peregrine falcons’ nest box",
+  "name": "Zurich: the peregrine falcons’ nest box",
+  "country": "CH",
+  "category": "wildlife",
+  "area": "Zurich",
+  "hand": 1
+ },
+ "BaEFc79IMCA": {
+  "note": "Maasai Mara: the main crossing of the Mara River",
+  "name": "Maasai Mara: the main crossing of the Mara River",
+  "country": "KE",
+  "category": "wildlife",
+  "area": "Maasai Mara",
+  "hand": 1
+ },
+ "1TMZwwjNJnY": {
+  "note": "Balneário Rincão: dunes, a walkway and the sea",
+  "name": "Balneário Rincão: dunes, a walkway and the sea",
+  "country": "BR",
+  "category": "beach",
+  "area": "Balneário Rincão, Santa Catarina",
+  "hand": 1
+ },
+ "31s3mIgeB6c": {
+  "note": "São Joaquim: a hill town where it can snow",
+  "name": "São Joaquim: a hill town where it can snow",
+  "country": "BR",
+  "category": "city",
+  "area": "São Joaquim, Santa Catarina",
+  "hand": 1
+ },
+ "faKBmRq0lYg": {
+  "note": "Oslo: the city from its best lookouts",
+  "name": "Oslo: the city from its best lookouts",
+  "country": "NO",
+  "category": "city",
+  "area": "Oslo",
+  "hand": 1
+ },
+ "jxRJVW-FRUI": {
+  "note": "Kuju: a ski run in the far south",
+  "name": "Kuju: a ski run in the far south",
+  "country": "JP",
+  "category": "ski",
+  "area": "Kokonoe, Oita",
+  "hand": 1
+ },
+ "LcMV5HP3U4Q": {
+  "note": "Egmond aan Zee: the old lighthouse in the dunes",
+  "name": "Egmond aan Zee: the old lighthouse in the dunes",
+  "country": "NL",
+  "category": "landmark",
+  "area": "Egmond aan Zee",
+  "hand": 1
+ },
+ "xGdrdz8229A": {
+  "note": "Valdastico: a deep valley between steep mountains",
+  "name": "Valdastico: a deep valley between steep mountains",
+  "country": "IT",
+  "category": "mountain",
+  "area": "Valdastico, Vicenza",
+  "hand": 1
+ },
+ "MgNUvJs7Ego": {
+  "note": "Marina di Pisa: the harbour mouth by the Arno",
+  "name": "Marina di Pisa: the harbour mouth by the Arno",
+  "country": "IT",
+  "category": "harbour",
+  "area": "Marina di Pisa, Pisa",
+  "hand": 1
+ },
+ "i9olBiWnmkA": {
+  "note": "Lido di Camaiore: the town and the Apuan Alps",
+  "name": "Lido di Camaiore: the town and the Apuan Alps",
+  "country": "IT",
+  "category": "city",
+  "area": "Lido di Camaiore, Lucca",
+  "hand": 1
+ },
+ "5aGDLh5rJBo": {
+  "note": "Lido di Camaiore: the beach and the long pier",
+  "name": "Lido di Camaiore: the beach and the long pier",
+  "country": "IT",
+  "category": "beach",
+  "area": "Lido di Camaiore, Lucca",
+  "hand": 1
+ },
+ "ZZrEQ2Y5kec": {
+  "note": "Rimini: the beach at Torre Pedrera",
+  "name": "Rimini: the beach at Torre Pedrera",
+  "country": "IT",
+  "category": "beach",
+  "area": "Rimini",
+  "hand": 1
+ },
+ "aXAsMcmtJTc": {
+  "note": "Lauwersoog: two outdoor pools for seals on the mend",
+  "name": "Lauwersoog: two outdoor pools for seals on the mend",
+  "country": "NL",
+  "category": "wildlife",
+  "area": "Lauwersoog, Groningen",
+  "hand": 1
+ },
+ "BrSRcPe8hoA": {
+  "note": "Vrouwenpolder: the Veerse Meer from the dam road",
+  "name": "Vrouwenpolder: the Veerse Meer from the dam road",
+  "country": "NL",
+  "category": "nature",
+  "area": "Vrouwenpolder, Zeeland",
+  "hand": 1
+ },
+ "cClqNwwEniM": {
+  "note": "Brouwersdam: the bay behind the breakwater",
+  "name": "Brouwersdam: the bay behind the breakwater",
+  "country": "NL",
+  "category": "surf",
+  "area": "Brouwersdam",
+  "hand": 1
+ },
+ "vtpms6arKBk": {
+  "note": "Het Zwin, Knokke-Heist: the view from the stork tower",
+  "name": "Het Zwin, Knokke-Heist: the view from the stork tower",
+  "country": "BE",
+  "category": "wildlife",
+  "area": "Knokke-Heist",
+  "hand": 1
+ },
+ "fGE4zmYnU30": {
+  "note": "Harstad: the harbour",
+  "name": "Harstad: the harbour",
+  "country": "NO",
+  "category": "harbour",
+  "area": "Harstad",
+  "hand": 1
+ },
+ "RK3qMhzILeA": {
+  "note": "St Petersburg: the Neva and the city from Hotel Indigo",
+  "name": "St Petersburg: the Neva and the city from Hotel Indigo",
+  "country": "RU",
+  "category": "city",
+  "area": "St Petersburg",
+  "hand": 1
+ },
+ "E1Ee27IczxY": {
+  "note": "Hamamatsu: the Magome river at Yozu bridge",
+  "name": "Hamamatsu: the Magome river at Yozu bridge",
+  "country": "JP",
+  "category": "nature",
+  "area": "Hamamatsu, Shizuoka",
+  "hand": 1
+ },
+ "372yduHx8dQ": {
+  "note": "Kyoto Station: the taxi rank at the Hachijo exit",
+  "name": "Kyoto Station: the taxi rank at the Hachijo exit",
+  "country": "JP",
+  "category": "transport",
+  "area": "Kyoto",
+  "hand": 1
+ },
+ "9UYFGM8CGt0": {
+  "note": "Kadoma, Osaka: the elevated road by the shopping centre",
+  "name": "Kadoma, Osaka: the elevated road by the shopping centre",
+  "country": "JP",
+  "category": "traffic",
+  "area": "Kadoma, Osaka",
+  "hand": 1
+ },
+ "fHG-8RlsR8c": {
+  "note": "Haruno: the clear Keta river in the hills",
+  "name": "Haruno: the clear Keta river in the hills",
+  "country": "JP",
+  "category": "nature",
+  "area": "Hamamatsu, Shizuoka",
+  "hand": 1
+ },
+ "mwtRjdv7tp8": {
+  "note": "Yogyakarta: the crossing at kilometre zero",
+  "name": "Yogyakarta: the crossing at kilometre zero",
+  "country": "ID",
+  "category": "city",
+  "area": "Yogyakarta",
+  "hand": 1
+ },
+ "gBdqOuhj2P4": {
+  "note": "Kitten Rescue, Los Angeles: the kitten nursery",
+  "name": "Kitten Rescue, Los Angeles: the kitten nursery",
+  "country": "US",
+  "state": "California",
+  "category": "wildlife",
+  "area": "Los Angeles",
+  "hand": 1
+ },
+ "85IzX2kG90o": {
+  "note": "La Parva, Chile: the foot of the Manzanito lift",
+  "name": "La Parva, Chile: the foot of the Manzanito lift",
+  "country": "CL",
+  "category": "ski",
+  "area": "La Parva",
+  "hand": 1
+ },
+ "3gJCE_sdXbk": {
+  "note": "Seymour, Indiana: trains, looking north",
+  "name": "Seymour, Indiana: trains, looking north",
+  "country": "US",
+  "state": "Indiana",
+  "category": "transport",
+  "area": "Seymour",
+  "hand": 1
+ },
+ "PfA1fCC7qT8": {
+  "note": "Hood Canal, Washington: Highway 106 on the south shore",
+  "name": "Hood Canal, Washington: Highway 106 on the south shore",
+  "country": "US",
+  "state": "Washington",
+  "category": "traffic",
+  "area": "Union",
+  "hand": 1
+ },
+ "NYodI9Tyqi8": {
+  "note": "China Peak, California: the top of chair 7",
+  "name": "China Peak, California: the top of chair 7",
+  "country": "US",
+  "state": "California",
+  "category": "ski",
+  "area": "China Peak",
+  "hand": 1
+ },
+ "Q1mIJCvtx-8": {
+  "note": "Mammoth Mountain: the wide run above Main Lodge",
+  "name": "Mammoth Mountain: the wide run above Main Lodge",
+  "country": "US",
+  "state": "California",
+  "category": "ski",
+  "area": "Mammoth Lakes",
+  "hand": 1
+ },
+ "_dKv9HyCtDI": {
+  "note": "Yanbaru: the forest stream from above",
+  "name": "Yanbaru: the forest stream from above",
+  "country": "JP",
+  "category": "wildlife",
+  "area": "Kunigami, Okinawa",
+  "hand": 1
+ },
+ "5-qf31pQ-c4": {
+  "note": "Yanbaru: the jungle floor at eye level",
+  "name": "Yanbaru: the jungle floor at eye level",
+  "country": "JP",
+  "category": "wildlife",
+  "area": "Kunigami, Okinawa",
+  "hand": 1
+ },
+ "GrAHSeIdlmA": {
+  "note": "Chicago: the lakefront and the towers",
+  "name": "Chicago: the lakefront and the towers",
+  "country": "US",
+  "state": "Illinois",
+  "category": "city",
+  "area": "Chicago",
+  "hand": 1
+ },
+ "bCLhzvwS2-g": {
+  "note": "Nudie's Honky Tonk, Nashville",
+  "name": "Nudie's Honky Tonk, Nashville",
+  "country": "US",
+  "category": "bar",
+  "state": "Tennessee"
+ },
+ "7ZwCl198hM8": {
+  "note": "Broome Bird Observatory: Banjo's bower",
+  "name": "Broome Bird Observatory: Banjo's bower",
+  "country": "AU",
+  "category": "wildlife",
+  "hand": 1
+ },
+ "VMBTlWcvhoI": {
+  "note": "São Paulo: planes at Guarulhos airport",
+  "name": "São Paulo: planes at Guarulhos airport",
+  "country": "BR",
+  "category": "transport",
+  "area": "Guarulhos, São Paulo",
+  "hand": 1
+ },
+ "3pF8dhyscFM": {
+  "note": "Omisaki Station: the platform by the sea",
+  "name": "Omisaki Station: the platform by the sea",
+  "country": "JP",
+  "category": "transport",
+  "area": "Shimabara, Nagasaki",
+  "hand": 1
+ },
+ "zN8GfJdIQYo": {
+  "note": "Akabane, Tokyo: trains on the wide tracks",
+  "name": "Akabane, Tokyo: trains on the wide tracks",
+  "country": "JP",
+  "category": "transport",
+  "area": "Kita, Tokyo",
+  "hand": 1
+ },
+ "3go8tJgjENY": {
+  "note": "Kushiro: the river and Nusamai Bridge",
+  "name": "Kushiro: the river and Nusamai Bridge",
+  "country": "JP",
+  "category": "city",
+  "area": "Kushiro, Hokkaido",
+  "hand": 1
+ },
+ "qubOrWFuGJs": {
+  "note": "Bukhansan: a garden table for wild birds",
+  "name": "Bukhansan: a garden table for wild birds",
+  "country": "KR",
+  "category": "wildlife",
+  "area": "Seoul",
   "hand": 1
  }
 }

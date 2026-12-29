@@ -1,6 +1,6 @@
 // Build the new Watch This Cam site into dist\ : node build.js
 const fs = require('fs'), path = require('path');
-const ROOT = __dirname, DIST = path.join(ROOT, 'dist');
+const ROOT = __dirname, DIST = process.env.WTC_DIST || path.join(ROOT, 'dist');   // WTC_DIST: a folder of its own for a build that is only for a look
 const dataFile = fs.existsSync(path.join(ROOT, 'research', 'all-cams.json')) ? 'all-cams.json' : 'curated.json';
 const cams = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', dataFile)));
 // Cams that have stopped (research/make-resting.js): they keep their page, go last in lists, and are left out of anything that picks a cam.
@@ -22,7 +22,7 @@ for (const c of cams) if (/dot\.ca\.gov/.test(c.imageUrl || '')) { c.name = road
 // Clean names for cams whose own name came messy from elsewhere (research/names.json, 22 Dec 2026). c.was keeps the old one: whatever picks a
 // cam by its name (guides, places, themes) still finds it.
 const NAMES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'names.json'))); } catch (e) { return {}; } })();
-for (const c of cams) { c.was = c.name || ''; if (NAMES[c.id]) c.name = NAMES[c.id]; }
+for (const c of cams) { c.was = c.name || ''; if (NAMES[c.id]) c.name = NAMES[c.id]; if (c.channel) c.channel = c.channel.replace(/[\u{1F1E6}-\u{1F1FF}\u{1F300}-\u{1FAFF}\uFE0F]/gu, ' ').replace(/\s+/g, ' ').trim(); }   // the pictures in the names of some YouTube channels stay out of our sentences
 // Photo cams whose operator also publishes live video (research/video.json, id -> [Caltrans stream, latitude, longitude]): shown in our own small player, /play.
 const VIDEO = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'video.json'))); } catch (e) { return {}; } })();
 for (const c of cams) if (VIDEO[c.id] && c.type === 'image') {
@@ -86,6 +86,7 @@ const isYT = c => c.type === 'youtube';
 const XMAS_ON = (d => (d.getMonth() === 10 && d.getDate() >= 15) || d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 8))(new Date());
 // "Follow midnight" (the New Year wall, its home page strip and the /midnight address): 15 to 31 December and New Year's Day.
 const NY_ON = (d => (d.getMonth() === 11 && d.getDate() >= 15) || (d.getMonth() === 0 && d.getDate() === 1))(new Date());
+const NYEAR = NY_ON ? new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0) : 0;   // the year that begins on that 1 January
 const isPlayer = c => c.type === 'player';
 const isPhoto = c => c.type === 'image' && !c.isMjpeg;
 // Networks we show under an open licence or with their operator's permission (research/networks.json): the credit line each one asks for.
@@ -129,6 +130,9 @@ const LICENCE_LINES = [
   [/weathercam\.digitraffic\.fi/, 'Source: Fintraffic / digitraffic.fi, licence CC BY 4.0.', 'https://creativecommons.org/licenses/by/4.0/'],
   [/drivebc\.ca\/images/, 'DriveBC (Government of British Columbia). Contains information licensed under the Open Government Licence – British Columbia.', 'https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61'],
   [/vegagerdin\.is\/vgdata/, 'Image: Icelandic Road and Coastal Administration (Vegagerðin), road camera, licence CC BY 4.0. Not endorsed by the IRCA.', 'https://creativecommons.org/licenses/by/4.0/'],
+  [/jamcams\.tfl\.gov\.uk/, 'Powered by TfL Open Data. Contains OS data © Crown copyright and database rights 2016 and Geomni UK Map data © and database rights 2019.', 'https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service'],
+  [/opendata\.dwd\.de/, 'Source: Deutscher Wetterdienst. Licence CC BY 4.0.', 'https://www.dwd.de/DE/service/rechtliche_hinweise/rechtliche_hinweise_node.html'],
+  [/meteo\.arso\.gov\.si/, 'Source: ARSO, Slovenian Environment Agency. Free to reuse with the source named.', 'https://meteo.arso.gov.si/uploads/meteo/help/sl/notice.html'],
   [/tripcheck\.com\/.*USCG|Coast Guard/i, 'Camera courtesy of the United States Coast Guard, shown via ODOT TripCheck.', 'https://www.tripcheck.com/'],
   [/tripcheck\.com/, 'Camera courtesy of ODOT (Oregon Department of Transportation), via TripCheck.', 'https://www.tripcheck.com/Pages/Frequently-Asked-Questions'],
 ];
@@ -193,7 +197,7 @@ function playerInner(c) {
 
 const REGION_NAMES = new Intl.DisplayNames(['en'], { type: 'region' });
 const regionName = cc => { try { const n = cc && cc !== 'XX' && cc !== 'CB' ? REGION_NAMES.of(cc) : ''; return n && n !== cc ? n.replace('Türkiye', 'Turkey').replace(' SAR China', '') : ''; } catch (e) { return ''; } };
-const NEEDS_THE = new Set(['Izu Peninsula', 'Shimanami Kaido', 'Woodlands and Tuas Checkpoints', 'Vancouver Border Crossings', 'Peace Bridge', 'Grand Canyon', 'Aleutian Islands', 'Great Smoky Mountains', 'U.S. Virgin Islands', 'Cayman Islands', 'Turks & Caicos Islands', 'USA', 'UK', 'Netherlands', 'Caribbean', 'Philippines', 'UAE', 'Maldives', 'Bahamas', 'Czech Republic', 'Faroe Islands', 'Cook Islands', 'Falkland Islands', 'British Virgin Islands', 'Dominican Republic', 'United States', 'United Kingdom',
+const NEEDS_THE = new Set(['Azores', 'Peloponnese', 'Western Cape', 'Eastern Cape', 'Northern Cape', 'Pacific Ocean', 'Atlantic Ocean', 'Caribbean Sea', 'Red Sea', 'Gulf of Mexico', 'Kermadec Islands', 'Westman Islands', 'Zillertal Alps', 'Chiricahua Mountains', 'Mad River Valley', 'Fraser Canyon', 'Bay of Plenty', 'Schober Group', 'Central Cross-Island Highway', 'Southern Cross-Island Highway', 'Little Miami River', 'Boteti River', 'Olifants River', 'Saginaw River', 'Tred Avon River', 'Bass Rock', 'District of Columbia', 'Ogasawara Islands', 'Scottish Highlands', 'Cíes Islands', 'Channel Islands', 'Balearic Islands', 'Aeolian Islands', 'Ionian Islands', 'Farallon Islands', 'Alaska Peninsula', 'Isle of Skye', 'Tatra Mountains', 'Chyulu Hills', 'Adelaide Hills', 'Berkeley Hills', 'Middle Rhine Valley', 'Hula Valley', 'Izu Peninsula', 'Izu Islands', 'Shimanami Kaido', 'Woodlands and Tuas Checkpoints', 'Vancouver Border Crossings', 'Peace Bridge', 'Grand Canyon', 'Aleutian Islands', 'Great Smoky Mountains', 'U.S. Virgin Islands', 'Cayman Islands', 'Turks & Caicos Islands', 'USA', 'UK', 'Netherlands', 'Caribbean', 'Philippines', 'UAE', 'Maldives', 'Bahamas', 'Czech Republic', 'Faroe Islands', 'Cook Islands', 'Falkland Islands', 'British Virgin Islands', 'Dominican Republic', 'United States', 'United Kingdom',
   'Isle of Man', 'Allgäu', 'Chiemgau', 'Kitzbühel Alps', 'Arlberg', 'Zillertal', 'Dolomites', 'Westfjords', 'Outer Banks', 'Florida Keys', 'San Juan Islands', 'High Tatras', 'Isle of Wight', 'Belgian Coast', 'Masai Mara', 'Noto Peninsula', 'Cinque Terre', 'Engadine', 'Italian Riviera', 'Slovenian Coast', 'Spanish Pyrenees', 'White Mountains', 'Kootenays', 'Oregon Coast']);
 // How often a photo cam changes, never more exactly than we know it. The road agencies in GUESS do not say it (London's cams took seven minutes when we watched them), and five minutes is only our own guess where an older list has no number.
 const GUESS = /dot\.ca\.gov|trafficnz\.info|s3-eu-west-1|ncl\.com|princess\.com/;
@@ -320,7 +324,7 @@ const CITIES = [
   ['Isle of Wight','GB',['isle of wight','ryde','cowes','ventnor'],50.69,-1.30,'Europe/London'],['Lanzarote','ES',['lanzarote'],29.04,-13.59,'Atlantic/Canary'],
   ['Big Bear Lake','US',['big bear'],34.24,-116.91,'America/Los_Angeles','California'],['Mount Etna','IT',['etna'],37.75,15.00,'Europe/Rome'],
   ['Maui','US',['maui'],20.80,-156.33,'Pacific/Honolulu','Hawaii'],['Kona','US',['kona'],19.64,-155.99,'Pacific/Honolulu','Hawaii'],
-  ['Port Huron','US',['port huron'],42.97,-82.42,'America/Detroit','Michigan'],['Lewes','US',['lewes'],38.77,-75.14,'America/New_York','Delaware'],['Masai Mara','KE',['masai mara'],-1.49,35.14,'Africa/Nairobi'],
+  ['Port Huron','US',['port huron'],42.97,-82.42,'America/Detroit','Michigan'],['Lewes','US',['lewes'],38.77,-75.14,'America/New_York','Delaware'],['Masai Mara','KE',['masai mara','maasai mara'],-1.49,35.14,'Africa/Nairobi'],
   // 14 Dec 2026 overnight, batch 4
   ['Sakurajima','JP',['sakurajima','kagoshima'],31.58,130.66,'Asia/Tokyo'],['Kanazawa','JP',['kanazawa','kenrokuen'],36.56,136.66,'Asia/Tokyo'],['Kusatsu Onsen','JP',['kusatsu'],36.62,138.60,'Asia/Tokyo'],
   ['Karuizawa','JP',['karuizawa'],36.35,138.60,'Asia/Tokyo'],['Nagasaki','JP',['nagasaki','gunkanjima'],32.75,129.87,'Asia/Tokyo'],['Hakuba','JP',['hakuba','hakuba47'],36.70,137.83,'Asia/Tokyo'],
@@ -358,7 +362,7 @@ const CITIES = [
   ['Dolomites','IT',['dolomit','dolomites','tre cime','sexten','sesto','toblach','cortina','alta badia','val gardena','monguelfo','taisten','seiser alm','marmolada','lagazuoi','faloria','drei zinnen','rosengarten','latemar','pordoi','sella','alpe di siusi','gröden','ortisei','corvara','arabba','carezza','karersee','kronplatz','prags','braies'],46.55,12.05,'Europe/Rome','',1],
  
   ['Šumava','CZ',['šumava','nicov','poledník','prášily','kvilda','filipova huť','lipno','železná ruda','churáňov','špičák','zadov','modrava','boubín'],49.05,13.55,'Europe/Prague','',1],
-  ['Krkonoše','CZ',['krkonoš','krkonoše','špindlerův mlýn','špindlerův','pec pod sněžkou','sněžka','harrachov','labská','vrchlabí','benecko','rokytnice','janské lázně','černá hora','luční bouda','žaly','žacléř','giant mountains'],50.7,15.62,'Europe/Prague','',1],
+  ['Krkonoše','CZ',['krkonoš','krkonoše','špindlerův mlýn','špindlerův','pec pod sněžkou','sněžka','harrachov','labská','vrchlabí','benecko','rokytnice','janské lázně','černá hora','luční bouda','žaly','žacléř','giant mountains','trutnov','černý důl'],50.7,15.62,'Europe/Prague','',1],
   ['Vigo','ES',['vigo','cíes'],42.24,-8.72,'Europe/Madrid','',2],
   ['Mallorca','ES',['mallorca','majorca','paguera','palmanova','calvià','sant elm','port de sóller','sóller','alcúdia','alcudia','pollença','magaluf','santa ponsa','son maties','cala fornells','cala millor','cala major','cala ratjada','cala bona'],39.6,2.9,'Europe/Madrid','',1],
   ['Torrevieja','ES',['torrevieja'],37.98,-0.68,'Europe/Madrid'], ['Carlow','IE',['carlow','bagenalstown','leighlin','leighlinbridge','bennekerry','graiguecullen','ballinabranna','tullow','borris'],52.84,-6.93,'Europe/Dublin','',1],
@@ -430,14 +434,14 @@ const CITIES = [
   ['Matsumoto and Kamikochi','JP',['matsumoto','kamikochi','norikura','yakedake','kamagafuchi'],36.19,137.75,'Asia/Tokyo','',2],['Izu Peninsula','JP',['izu peninsula','shimoda','minamiizu','minami-izu','kawazu','izoo','east izu','higashiizu','irozaki','yumigahama'],34.72,138.95,'Asia/Tokyo','',2],['Shimanami Kaido','JP',['shimanami','kurushima','onomichi','imabari'],34.2,133.05,'Asia/Tokyo','',2],['Miyazaki','JP',['miyazaki'],31.91,131.42,'Asia/Tokyo','',1],['Beppu and Oita','JP',['beppu','oita'],33.28,131.49,'Asia/Tokyo','',2],['Wakayama and Koyasan','JP',['wakayama','koyasan'],34.0,135.5,'Asia/Tokyo','',2],   // 24 Dec 2026: Japan, one search per prefecture
   ['Kruger and Sabi Sand','ZA',['kruger','sabi sand','sabi sands','klaserie','olifants river'],-24.6,31.4,'Africa/Johannesburg','',2],['Hakone','JP',['hakone'],35.23,139.02,'Asia/Tokyo'],
   // 28 Dec 2026: five or more good cams each now
-  ['Ocean City, MD','US',['ocean city, maryland'],38.34,-75.08,'America/New_York','Maryland'],['Zandvoort','NL',['zandvoort'],52.37,4.53,'Europe/Amsterdam'],['Cincinnati','US',['cincinnati'],39.11,-84.51,'America/New_York','Ohio'],
-  ['Kicking Horse and Golden','CA',['kicking horse','golden, british columbia'],51.29,-117.05,'America/Edmonton','',2],['Big Sky','US',['big sky'],45.28,-111.38,'America/Denver','Montana',2],['Boyne Mountain','US',['boyne'],45.16,-84.94,'America/Detroit','Michigan',2],
+  ['Zandvoort','NL',['zandvoort'],52.37,4.53,'Europe/Amsterdam'],['Cincinnati','US',['cincinnati'],39.11,-84.51,'America/New_York','Ohio'],
+  ['Kicking Horse and Golden','CA',['kicking horse','golden, british columbia'],51.29,-117.05,'America/Edmonton','',2],['Big Sky','US',['big sky'],45.28,-111.38,'America/Denver','Montana',2],['Boyne Mountain','US',['boyne mountain'],45.16,-84.94,'America/Detroit','Michigan',2],
   ['Izu Islands','JP',['izu islands','izu oshima','aogashima','hachijojima','mikurajima','niijima'],33.9,139.6,'Asia/Tokyo','',2],
 ];
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityDefs = CITIES.map(([name, ccs, terms, lat, lon, tz, st, region]) => ({ name, cc: ccs.split('|')[0], ccs: ccs.split('|'), lat, lon, tz, st, region: region || 0, slug: slugify(plainName(name)), re: new RegExp('(?<![\\p{L}\\p{N}_])(' + terms.map(reEsc).join('|') + ')(?![\\p{L}\\p{N}_])', 'iu') }));
 // Names that contain a city word but are somewhere else (unless the camera's own position says it is right there after all) (Porto Moniz is Madeira, Piazza Venezia is Rome).
-const CITY_NOT = { rome: /monte livata/i, istanbul: /istanbul airport/i, miami: /little miami/i, kumamoto: /aso\b|hitoyoshi|yushima|amakusa/i, 'mount-fuji': /hakone|kujukuri|hachijo/i, taipei: /new taipei|jiufen|tamsui|wulai/i, 'new-taipei': /taoyuan/i, munich: /f[uü]rstenfeld/i, 'morskie-oko': /przedni staw/i, honolulu: /wahiawa/i, vancouver: /vancouver island/i, madrid: /sierra de madrid/i, nashville: /nashville to chattanooga/i, 'grand-canyon': /snowbowl/i, split: /unije/i, chattanooga: /nashville to chattanooga/i, tokyo: /kiso observatory|izu islands|ogasawara|miura beach|futtsu/i, kyoto: /fukuchiyama|hiyoshi/i, fukuoka: /kitakyushu|ukiha/i, nagasaki: /unzen|shimabara|matsuura|\biki\b|ojika/i, hiroshima: /megahira/i, sakurajima: /amami|kirishima|shinmoedake|iojima|kuchinoerabu|nakanoshima|suwanosejima|yakushima|izumi|makurazaki|sogi falls|satsumasendai/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia|venezia giulia/i, yellowstone: /old faithful inn|miles city/i, dolomites: /sompdogna|sella nevea|friuli|monte cavallo/i, 'santos-and-guaruja': /santos.dumont/i, 'valparaiso-and-vina-del-mar': /san antonio/i, 'long-beach': /new york|washington|mississippi|island|carolina|\bN\.?Y\b|\bWA\b/i, vigo: /cangas de/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning|lyndonville/i };
+const CITY_NOT = { rome: /monte livata/i, istanbul: /istanbul airport/i, miami: /little miami/i, kumamoto: /takamori|aso\b|hitoyoshi|yushima|amakusa/i, 'mount-fuji': /hakone|kujukuri|hachijo/i, taipei: /new taipei|jiufen|tamsui|wulai/i, 'new-taipei': /taoyuan/i, munich: /f[uü]rstenfeld/i, 'morskie-oko': /przedni staw/i, honolulu: /wahiawa/i, vancouver: /vancouver island/i, madrid: /sierra de madrid/i, nashville: /nashville to chattanooga/i, 'grand-canyon': /snowbowl/i, split: /unije/i, chattanooga: /nashville to chattanooga/i, tokyo: /kiso observatory|izu islands|ogasawara|miura beach|futtsu|cape tsurugi/i, kyoto: /fukuchiyama|hiyoshi/i, fukuoka: /kitakyushu|ukiha/i, nagasaki: /sasebo|unzen|shimabara|matsuura|\biki\b|ojika|tsushima|goto islands|fukue/i, hiroshima: /megahira|takano|ondo strait/i, geneva: /bouveret/i, sakurajima: /amami|kirishima|shinmoedake|iojima|kuchinoerabu|nakanoshima|suwanosejima|yakushima|izumi|makurazaki|sogi falls|satsumasendai|tanegashima/i, porto: /porto (moniz|da cruz|santo|alegre|seguro|de santos)|madeira/i, venice: /piazza venezia|venezia giulia/i, yellowstone: /old faithful inn|miles city/i, dolomites: /sompdogna|sella nevea|friuli|monte cavallo/i, 'santos-and-guaruja': /santos.dumont/i, 'valparaiso-and-vina-del-mar': /san antonio/i, 'long-beach': /new york|washington|mississippi|island|carolina|\bN\.?Y\b|\bWA\b/i, vigo: /cangas de/i, 'new-york': /manhattan beach|hampton|sag harbor|horseheads|corning|lyndonville/i };
 // "Ithaca, New York: the hawks" means the state, not the city, unless the place named is a part of the city.
 const nyState = x => { const m = /^([^:]+), New York\b(?! City)/.exec(x) || /^([^:]+), N\.?Y\.?\b/.exec(x); return !!m && !/times square|bryant park|brooklyn|manhattan|queens|bronx|staten|harlem|central park|coney|broadway|sixth avenue|fifth avenue|long island city|rockaway|nyc|new york/i.test(m[1]); };
 // A cam belongs to a town when its title, its name here or its area says so (and, in the USA, its state agrees).
@@ -477,7 +481,7 @@ for (const c of cams) if (OWNSITE(c)) { const last = ownTurn(c) && c.videoId; c.
 // is showing live" always finds the running one (research/channel-live.json: { "<cam id>": { ch: the channel, pic: a small picture from one of its recordings, seen: when we looked } }).
 // (YouTube's list of a channel's live streams, videoseries?list=UULV…, is no help for channels with several at once: it often begins with an old recording.)
 const CHLIVE = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'channel-live.json'))); } catch (e) { return {}; } })();
-for (const c of cams) { const l = CHLIVE[c.id]; if (!l || !isYT(c)) continue; delete c.videoId;
+for (const c of cams) { const l = CHLIVE[c.id]; if (!l || !isYT(c)) continue; c.vid0 = c.videoId; delete c.videoId;
   Object.assign(c, { type: 'player', ytch: l.ch, network: 'YouTube', thumbUrl: l.pic, source: `https://www.youtube.com/channel/${l.ch}/live`, embedUrl: `https://www.youtube-nocookie.com/embed/live_stream?channel=${l.ch}&autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1` }); }
 const ytSrc = c => c.ytch ? c.embedUrl : embed(c), onYT = c => isYT(c) || !!c.ytch;
 // The channels of the other YouTube cams (research/channels.json: { "<cam id>": [the channel, 1 when it shows only this one stream] }).
@@ -547,8 +551,8 @@ const THEMES = [
   ['squares-and-markets', 'Squares & markets', '⛲', /\bmarket\b|\bsquare\b|\bplaza\b|piazza|\bplatz\b|\bplace d[eu]\b|\bpra[cç]a\b|rynek/i],
   ['piers-and-boardwalks', 'Piers & boardwalks', '🎡', /\bpier\b|boardwalk|promenade|seafront/i],
   ['castles', 'Castles', '🏰', /\bcastle\b|\bschloss\b|\bburg\b|ch[aâ]teau|\bcastello\b|\bcastillo\b/i],
-  ['churches', 'Churches & shrines', '⛪', /\bchurch\b(?! st(?:reet)?\b| road\b| lane\b)|cathedral(?! peak| rock| city| cove| range| valley)|\bchapel\b(?! hill)|\bparish\b|\babbey\b(?! road)|monastery|\bshrine\b|\bbasilica\b|\bconvent\b|medjugorje|St Bridget's Baillieston/i],
-  ['temples', 'Temples & mosques', '🛕', /\btemples?\b(?! bar\b| basin\b| street\b)|\bmosque\b|gurdwara|\bpagoda\b|\bkaaba\b|senso-?ji\b|naritasan/i],
+  ['churches', 'Churches & shrines', '⛪', /\bchurch\b(?! st(?:reet)?\b| road\b| lane\b)|cathedral(?! peak| rock| city| cove| range| valley)|\bchapel\b(?! hill)|\bparish\b|\babbey\b(?! road)|monastery|\bshrine\b|\bbasilica\b|\bconvent\b|medjugorje|sanctuary of st\b|\btomb of St\b|\bHoly Cave\b|St Bridget's Baillieston/i],
+  ['temples', 'Temples, shrines & mosques', '🛕', /\btemples?\b(?! bar\b| basin\b| street\b)|\bmosque\b|gurdwara|\bpagoda\b|\bkaaba\b|senso-?ji\b|naritasan/i],
   ['indoors', 'Indoors', '🚪', /Jazzle House|Puppy Playroom|Full House Puppy/i],
   ['eagle-cams', 'Eagle cams', '🦅', /\beagles?\b(?! beach| river| pass| lake| harbor| creek| point| mountain| ridge)/i],
   ['osprey-cams', 'Osprey cams', '🪶', /\bospreys?\b/i],
@@ -571,14 +575,14 @@ const THEME_TAG = { 'river-cams': 'river', 'ocean-buoys': 'buoy', 'observatories
 for (const c of cams) c.themes = THEMES.filter(t => (THEME_TAG[t.slug] && (c.tags || []).includes(THEME_TAG[t.slug])) || ((t.re.test(c.was) || t.re.test(c.name || '')) && !(c.category === 'traffic' && NOT_FOR_ROADS.has(t.slug))) || (t.slug === 'national-parks' && /nps\.gov/.test(c.imageUrl || ''))).map(t => t.slug);
 // A word in a name is not always the thing itself: Lourdes is a sanctuary but no zoo, Ponte di Legno is a village, Goat's Eye is a ski lift. Found by reading every theme page on 22 December 2026.
 const THEME_NOT = {
-  'osprey-cams': /Osprey Meadows/, 'eagle-cams': /eagle-owl|eagle owl|Eagle.s Eye/i,
-  'airports': /Ferris wheel/, 'birds': /Osprey Meadows|bee nest|Crow.s Nest|Heron Point|Eagle.s Eye/i, 'bridges': /Ponte di Legno|Ponte de Sor|Brückenau|Twin Bridges|Spences Bridge|near Fishing Bridge|Southwark Bridge Road|beach and pier|: Bridge Street/i,
-  'castles': /Corfe Castle [Ss]tation|Castle Peak|Castle Beach|^Lenk:|^Krk:/, 'cat-cams': /Cat Tien|Cat Eye|cat screen|leopard cat/i, 'churches': /nest box|falcon nest/i, 'temples': /Restless Temple|Roman temple/i, 'dog-cams': /Dog Canyon|prairie dog/i, 'farm-cams': /Goat.s Eye|Sheep Rock|Cow Canyon|^Kicking Horse/,
-  'glaciers': /Glacier (NP|National Park|Bay|Basin)|West Glacier/, 'indoors': /the road outside/, 'lakes-and-rivers': /Snake River Brewing|^Sunday River|Lake Tahoe Airport|Johnson Meadow|^Grand Lake, Colorado|above Rock Isle Lake|Mad River Glen|Insel Hiddensee|Hiddensee island|^Nashville: the saloons|trains at|Santo Stefano church|River City|fish tank|Duffey Lake Road|Diamond Lake junction/, 'lighthouses': /Kalapaki Beach/, 'mountain-huts': /wildlife refuge|round hut under the snow/i,
-  'national-parks': /^Tacoma|Grand Canyon Express|Charlestown|^Boston|Rendezvous Ski|Miles City|Okama crater/, 'observatories': /underwater|bird observatory/i, 'ports-and-ships': /^Bar Harbor|^Harbor Springs|Bay Harbor|Blue Harbor Resort|Porto de Galinhas|underwater|osprey nest|Harwich Port|Sag Harbor$|^Sag Harbor|City Airport|^Albissola|Key West: Schooner Wharf Bar|golf course|Harbor Freeway|Harbor Boulevard|Harbour Motorway|Upper Harbour Bridge|Highway \d|^Ferry Lane|open Baltic|on the Seine|on the Danube|canal beside|Via Marina|Monfalcone beach|^Port Ainé|Lees Ferry|^Port Orford|airfield|Port Jervis/i,
-  'railways': /near a railway overpass|^Romanshorn/, 'squares-and-markets': /Market Street Bridge|Boardwalk Plaza|plaza and the slopes|base plaza/, 'underwater': /above (the )?water|Sharky|Reef Resorts|REEF Surf|Green Reef|Shark River|Aquarium Resort|the beach (by|at)|Bay from the aquarium|Spring Bayou|African penguins|and open sea/i,
-  'universities': /Lourdes Hill|hospital|airport|nest|construction site/i, 'waterfalls': /Little Falls|Wasserfallboden|Turners Falls|Red Lake Falls|Franklin Falls|Ribbon Falls|Cooks Falls/,
-  'zoos-and-aquariums': /^Lourdes|F[áa]tima|cat sanctuary|kitten|bird sanctuary|Rowe Sanctuary|whale sanctuary|condor sanctuary|farm sanctuary|the beach (by|at)|Bay from the aquarium/i,
+  'osprey-cams': /Osprey Meadows/, 'eagle-cams': /eagle-owl|eagle owl|Eagle.s Eye|Eagle Express|Eagle Lodge/i,
+  'airports': /Ferris wheel|^Fairport/, 'birds': /Osprey Meadows|bee nest|Crow.s Nest|Heron Point|Eagle.s Eye|Eagle Express|Eagle Lodge/i, 'bridges': /Ponte di Legno|Ponte de Sor|Brückenau|Twin Bridges|Spences Bridge|near Fishing Bridge|Southwark Bridge Road|beach and pier|: Bridge Street|south of the bridge|shopping street/i,
+  'castles': /Corfe Castle [Ss]tation|Castle Peak|Castle Beach|^Lenk:|^Krk:|^Castle Rock|^Castle Junction/, 'cat-cams': /Cat Tien|Cat Eye|cat screen|leopard cat/i, 'churches': /nest box|falcon nest|owl box|Kashi Vishwanath|Srinivasa shrine/i, 'temples': /Restless Temple|Roman temple/i, 'dog-cams': /Dog Canyon|prairie dog/i, 'farm-cams': /Goat.s Eye|Sheep Rock|Cow Canyon|^Kicking Horse/,
+  'glaciers': /Glacier (NP|National Park|Bay|Basin)|West Glacier/, 'indoors': /the road outside/, 'lakes-and-rivers': /Snake River Brewing|^Sunday River|Lake Tahoe Airport|Johnson Meadow|^Grand Lake, Colorado|above Rock Isle Lake|Mad River Glen|Insel Hiddensee|Hiddensee island|^Nashville: the saloons|trains at|Santo Stefano church|River City|fish tank|Duffey Lake Road|Diamond Lake junction|inside a dog daycare|baby turtles|Snow Summit|Silver Lake Lodge|East River valley|red squirrels|RSPB osprey nest|Leelanau: the crossing|^Red River, New Mexico|^Wrights Lake|Hoher Göll|^Puerto Natales: the airport|park headquarters|^Sun River|^Good Hope Lake|^Devil Lake|^Sutten|^Redoubt|^Fall River Entrance/, 'lighthouses': /Kalapaki Beach|^Vitt/, 'mountain-huts': /wildlife refuge|elk refuge|round hut under the snow|Miss Ann hut/i,
+  'national-parks': /^Tacoma|Grand Canyon Express|Charlestown|^Boston|Rendezvous Ski|Miles City|Okama crater/, 'observatories': /underwater|bird observatory/i, 'ports-and-ships': /^Bar Harbor|^Harbor Springs|Bay Harbor|Blue Harbor Resort|Porto de Galinhas|underwater|osprey nest|Harwich Port|Sag Harbor$|^Sag Harbor|City Airport|^Albissola|Key West: Schooner Wharf Bar|golf course|Harbor Freeway|Harbor Boulevard|Harbour Motorway|Upper Harbour Bridge|Highway \d|^Ferry Lane|open Baltic|on the Seine|on the Danube|canal beside|San Carlos canal|beach at Canal 3|under an old dock|Via Marina|Monfalcone beach|^Port Ainé|Lees Ferry|^Port Orford|airfield|Port Jervis/i,
+  'railways': /near a railway overpass|^Romanshorn|old railway hotel|^Railway Avenue|ski slope/, 'northern-lights': /cruiser Aurora/i, 'squares-and-markets': /Market Street Bridge|Skyline Plaza|Boardwalk Plaza|plaza and the slopes|base plaza/, 'underwater': /above (the )?water|Sharky|Reef Resorts|REEF Surf|Green Reef|Shark River|Aquarium Resort|the beach (by|at)|Bay from the aquarium|Spring Bayou|African penguins|(?:and|by|in) (?:the )?open sea|open sea (?:at|from)|Alligator Reef|the boardwalk and the shark|the reef and the jetty|in the aviary|bridge and the reef|Bridge from the aquarium/i,
+  'universities': /Lourdes Hill|hospital|airport|nest|construction site/i, 'waterfalls': /Little Falls|^Iowa Falls|Safari Lodge|Wasserfallboden|Turners Falls|Red Lake Falls|Franklin Falls|Ribbon Falls|Cooks Falls/,
+  'zoos-and-aquariums': /^Lourdes|F[áa]tima|cat sanctuary|kitten|bird sanctuary|Rowe Sanctuary|whale sanctuary|condor sanctuary|farm sanctuary|the beach (by|at)|Bay from the aquarium|sanctuary of St\b|Bridge from the aquarium/i,
 };
 for (const c of cams) c.themes = c.themes.filter(t => !(THEME_NOT[t] && THEME_NOT[t].test(c.name || '')));
 // A pick made by YouTube video id follows the cam when its stream restarts under a new id (research/heal.json: old id -> new id).
@@ -586,14 +590,19 @@ const HEAL = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'r
 const healed = v => { for (let n = 0; HEAL[v] && n < 8; n++) v = HEAL[v]; return v; };
 // Hand-picked members of a themed page, by YouTube video id (research/theme-picks.json): the name alone does not say "this is indoors".
 { let TP = {}; try { TP = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'theme-picks.json'))); } catch (e) {}
-  for (const t of THEMES) { const ids = new Set((Array.isArray(TP[t.slug]) ? TP[t.slug] : []).map(healed)); if (ids.size) for (const c of cams) if (c.videoId && ids.has(c.videoId) && !c.themes.includes(t.slug)) c.themes.push(t.slug); } }
-const AT_PLACE = /^(Lake|Mount) | Zoo$|^(June Mountain|Mammoth Mountain|Kilauea|Sakurajima|Morskie Oko|Cape Canaveral|Starbase|Woodlands and Tuas Checkpoints|Vancouver Border Crossings|Peace Bridge|Mobile Bay|Snoqualmie Pass)$/, ON_PLACE = / Island$|^Isle of |^(Oregon|Belgian|Slovenian) Coast$|^(Martha.s Vineyard|Cape Cod|Outer Banks|Italian Riviera|Mauna Kea and Mauna Loa|Izu Peninsula|Shimanami Kaido)$/;
-const inWord = name => AT_PLACE.test(name) ? 'at' : ON_PLACE.test(name) ? 'on' : 'in';
+  for (const t of THEMES) { const ids = new Set((Array.isArray(TP[t.slug]) ? TP[t.slug] : []).map(healed)); if (ids.size) for (const c of cams) if (ids.has(c.videoId || c.vid0) && !c.themes.includes(t.slug)) c.themes.push(t.slug); } }
+// In India and Japan a shrine is a temple and not a church.
+for (const c of cams) if (/^(IN|JP)$/.test(c.country) && /\bshrine\b|\bashram\b|Hazur Sahib/i.test(c.name || '') && !/church|cathedral|chapel|basilica/i.test(c.name || '')) c.themes = [...new Set(c.themes.filter(t => t !== 'churches').concat('temples'))];
+const AT_PLACE = /^(Lake|Mount) | Zoo$|^(June Mountain|Boyne Mountain|Mammoth Mountain|Kilauea|Sakurajima|Morskie Oko|Cape Canaveral|Starbase|Woodlands and Tuas Checkpoints|Vancouver Border Crossings|Peace Bridge|Mobile Bay|Snoqualmie Pass)$/, ON_PLACE = / Island$|^Isle of |^(Oregon|Belgian|Slovenian) Coast$|^(Martha.s Vineyard|Cape Cod|Outer Banks|Italian Riviera|Mauna Kea and Mauna Loa|Izu Peninsula|Izu Islands|Shimanami Kaido)$/;
+const AT_MORE = / (Station|Airport|Pass|Summit|Peak|[Vv]olcano|Reservoir|Ranch|Resort|Sanctuary)$|^(Loch|Lac|Monte|Volcán) |^(Stratton|Lava|Pomerelle|Moose|Rössing|Blue|Loon|Pine|Apex) Mountain$|^(Chocorua|Mooselookmeguntic|Bâlea|Table Rock|Rainy|Crescent|East Grand|Sun Moon|Huntington|Bass|Daisy|Crater) Lake$|^(Schweitzer|Devils Tower|Look Rock|Gullfoss|North Cape|Dodge Ridge|Giants Ridge|Mission Ridge|Hurricane Ridge|Zambezi Mubala Camp)$/, ON_MORE = / Highway$|^(Little Miami|Boteti|Olifants|Saginaw|Tred Avon) River$|^(Isle Royale|Isla Tova|Bass Rock|Hood Canal|Red Sea|Palomar Mountain)$/;
+const inWord = name => /^(Aransas Pass|Lake (County|Country|Forest|Placid|Leelanau)|Mount (Pleasant|Desert|Horeb)|(Rock|Grand|Blue|Rhode) Island)$/.test(name) ? 'in' : AT_PLACE.test(name) || AT_MORE.test(name) ? 'at' : ON_PLACE.test(name) || ON_MORE.test(name) ? 'on' : 'in';
+// The name of an office at the head of a sentence: "The Icelandic Meteorological Office runs it", "The Highway Bureau, Taiwan, runs it". Our own word behind the Geological Survey (volcanoes, desert) stays out.
+const headName = n => { const x = n.replace(/^(U\.S\. Geological Survey), .*/, '$1'); return (/^(U\.S\. |US National|NOAA |PhenoCam Network|Icelandic|Swedish Institute|Slovenian|Czech|City of|National Park Service|European Southern|Croatian|Oregon Department|Washington State|International Gemini|Max Planck|Norwegian Polar|Japan |Biodiversity Center|Ministry|Highway Bureau|Transport Department|Land Transport|Greater Wellington|Isle of Man Government|Montana Mesonet)/.test(x) ? 'The ' : '') + x + (x.includes(', ') ? ',' : ''); };
 const inThe = name => (NEEDS_THE.has(name) ? 'the ' : '') + name, many = n => n.toLocaleString('en-US');
-for (const c of cams) if (!awake(c)) c.blurb = `This camera${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''} ${OWN_PAGE[c.id] ? 'cannot be played here at the moment, but you can watch it on YouTube' : OWNSITE(c) ? ownYT(c) ? 'is shown by its owner on YouTube only' : 'is shown by its owner on its own website only' : RESTING[c.id].yt ? 'can only be watched on YouTube at the moment' : 'is having a rest: it had stopped when we last checked'}. ${OWNSITE(c) ? 'We link to it there.' : 'We keep its page in case it comes back.'}`;
+for (const c of cams) if (!awake(c)) c.blurb = `This camera${c.countryLabel ? ` in ${NEEDS_THE.has(c.countryLabel) ? 'the ' : ''}${c.countryLabel}` : ''} ${OWN_PAGE[c.id] ? 'cannot be played here at the moment, but you can watch it on YouTube' : OWNSITE(c) ? ownYT(c) ? 'is shown by its owner on YouTube only' : 'is shown by its owner on its own website only' : RESTING[c.id].yt ? 'can only be watched on YouTube at the moment' : RESTING[c.id].note ? 'is having a rest at the moment' : 'is having a rest: it had stopped when we last checked'}. ${OWNSITE(c) ? 'We link to it there.' : 'We keep its page in case it comes back.'}`;
 for (const c of cams) if (awake(c) && !c.why) c.blurb = blurb(c);
 // Cams inside a church: people pray, marry and mourn there.
-const IN_CHURCH = new Set(('niepokalan-w-adoration-chapel st-benedict-s-church-burwood-melbourne-a tyburn-convent-london-adoration cathedral-of-the-good-shepherd-singapore our-lady-of-guadalupe-church-doral-flori san-ignacio-chapel-manresa-spain-adorati divine-mercy-shrine-vilnius-lithuania basilica-of-the-sacred-heart-krak-w lourdes-leigh sacred-heart-and-holy-souls-church-acock st-clare-s-church-graiguecullen-carlow st-clare-s-church-carlow-back-camera st-bruno-church-chicago st-brigid-s-church-dunleer-co-louth our-lady-and-st-joseph-church-matlock-de st-bridget-s-baillieston bagenalstown-parish-church oranmore-parish-church-co-galway leighlin-parish-church-co-carlow sacred-heart-church-borris-co-carlow st-peter-s-church-leamington-spa sacred-heart-church-southend-on-sea st-mary-s-church-bennekerry holy-cross-church-myshall-co-carlow st-brigid-s-church-suncroft-co-kildare church-of-the-assumption-sooey-co-sligo st-fintan-s-church-ballinabranna-co-carl church-of-the-blessed-trinity-moone-co-k menaggio-lake-como-inside-santo-stefano-church st-james-church-medjugorje f-tima-chapel-of-the-apparitions jasna-g-ra-monastery-cz-stochowa').split(' '));
+const IN_CHURCH = new Set(('wadowice-the-carmelite-church-on-the-hill notre-dame-du-cap-inside-the-great-basilica nettuno-the-shrine-of-st-maria-goretti lisbon-st-anthonys-church trzebnica-the-sanctuary-of-st-hedwig niepokalan-w-adoration-chapel st-benedict-s-church-burwood-melbourne-a tyburn-convent-london-adoration cathedral-of-the-good-shepherd-singapore our-lady-of-guadalupe-church-doral-flori san-ignacio-chapel-manresa-spain-adorati divine-mercy-shrine-vilnius-lithuania basilica-of-the-sacred-heart-krak-w lourdes-leigh sacred-heart-and-holy-souls-church-acock st-clare-s-church-graiguecullen-carlow st-clare-s-church-carlow-back-camera st-bruno-church-chicago st-brigid-s-church-dunleer-co-louth our-lady-and-st-joseph-church-matlock-de st-bridget-s-baillieston bagenalstown-parish-church oranmore-parish-church-co-galway leighlin-parish-church-co-carlow sacred-heart-church-borris-co-carlow st-peter-s-church-leamington-spa sacred-heart-church-southend-on-sea st-mary-s-church-bennekerry holy-cross-church-myshall-co-carlow st-brigid-s-church-suncroft-co-kildare church-of-the-assumption-sooey-co-sligo st-fintan-s-church-ballinabranna-co-carl church-of-the-blessed-trinity-moone-co-k menaggio-lake-como-inside-santo-stefano-church st-james-church-medjugorje f-tima-chapel-of-the-apparitions jasna-g-ra-monastery-cz-stochowa').split(' '));
 for (const c of cams) if (awake(c) && IN_CHURCH.has(c.id)) c.blurb = `${c.why || `Inside a church in ${inThe(c.place || c.countryLabel)}, live.`} A service, a wedding or a funeral may be on camera, so please be respectful.`;
 // WTC_DUMP=<file> node build.js: only writes the list of cams with their places, for the tools in research/, and builds nothing.
 if (process.env.WTC_DUMP) { fs.writeFileSync(process.env.WTC_DUMP, JSON.stringify(cams.map(c => ({ id: c.id, name: c.name, was: c.was, area: c.area, state: c.state, country: c.country, label: c.countryLabel, lat: c.lat, lon: c.lon, exact: c.exact, tz: c.tz, city: c.city && c.city.name, place: c.place, cat: c.category, loc: c.loc, themes: c.themes, blurb: c.blurb })))); process.exit(0); }
@@ -666,7 +675,8 @@ const ADDED = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, '
 const addedAt = c => (ADDED[c.id] || BUILD_DATE.slice(0, 10)) + 'T00:00:00+00:00';
 function camJsonLd(c) {
   const url = `${SITE_URL}/cam/${c.id}`;
-  const main = isPlayer(c)
+  const main = (RESTING[c.id] || {}).yt || (RESTING[c.id] || {}).noplay ? null   // no player on the page, so no video to declare
+    : isPlayer(c)
     ? (c.thumbUrl ? {
         '@context': 'https://schema.org', '@type': 'VideoObject',
         name: `${c.name}, live cam`, description: c.blurb,
@@ -775,7 +785,7 @@ const cleanLinksIn = s => s.replace(/(["'`=])(\/(?!\/)[^"'`\s<>?#]*)\.html(?=["'
 const NCOUNTRY = new Set(cams.filter(awake).map(c => c.countryLabel).filter(Boolean)).size;
 const PIC_NET = {}; cams.forEach(c => { if (c.net && NETS[c.net]) for (const u of [c.imageUrl, c.thumbUrl, thumb(c)]) if (u) PIC_NET[u] = c.net; });
 const listed = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0] || '';
-const netCredits = html => { if (html.includes('class="netcredit"')) return html; const n = new Set(); for (const m of html.matchAll(/<img[^>]+?src="((?:https?:|\/thumbs\/)[^"]+)"/g)) { const k = PIC_NET[m[1].replace(/&amp;/g, '&')]; if (k) n.add(k); }
+const netCredits = html => { if (html.includes('class="netcredit"')) return html; const n = new Set(); for (const m of html.matchAll(/<img\b[^>]*?\ssrc="((?:https?:|\/thumbs\/)[^"]+)"/g)) { const k = PIC_NET[m[1].replace(/&amp;/g, '&')]; if (k) n.add(k); }
   return n.size ? html.replace(/<\/main>(?![\s\S]*<\/main>)/, () => `<p class="netcredit">Pictures from open sources on this page: ${listed([...n].map(k => `<a href="${esc(NETS[k].home)}" target="_blank" rel="noopener">${esc(NETS[k].name)}</a>`))}. The full credit and licence are on each cam’s own page.</p>\n</main>`) : html; };
 function put(rel, text) {
   const html = /\.html$/.test(rel), t = html ? cleanLinksIn(/^cam\//.test(rel) ? netCredits(text) : text) : text, f = path.join(DIST, rel);
@@ -850,7 +860,7 @@ var q=new URLSearchParams(location.search),v=q.get('v')||'',s=q.get('s')||'',el=
 var H=${JSON.stringify(PLAY_HOSTS)},ours=function(x){try{x=new URL(x);return x.protocol==='https:'&&H.indexOf(x.host)>=0;}catch(e){return false;}},full=ours(v);
 if(!full&&!/^D[0-9]{1,2}[/][A-Za-z0-9_.-]+[.]stream$/.test(v))v='';if(s.indexOf('https://cwwp2.dot.ca.gov/data/')!==0&&!ours(s))s='';
 var u=full?v:'https://wzmedia.dot.ca.gov/'+v+'/playlist.m3u8';
-function still(){if(photo)return;photo=true;if(h){h.destroy();h=null;}if(s){var i=new Image();i.alt='';i.src=s;el.style.display='none';document.body.insertBefore(i,el);document.getElementById('n').hidden=false;setInterval(function(){i.src=s+(s.indexOf('?')<0?'?':'&')+'_t='+Date.now();},60000);}}
+function still(){if(photo)return;photo=true;if(h){h.destroy();h=null;}if(s){var i=new Image();i.alt='';i.src=s;el.style.display='none';document.body.insertBefore(i,el);document.getElementById('n').hidden=false;setInterval(function(){i.src=s+(s.indexOf('?')<0?'?':'&')+'_t='+Date.now();},60000);}else{var n=document.getElementById('n');n.textContent='Not running right now. Please look again later.';n.hidden=false;}}
 function go(){quiet=0;if(h){h.destroy();h=null;}
  if(window.Hls&&Hls.isSupported()){h=new Hls({liveSyncDurationCount:2,maxBufferLength:20,backBufferLength:10});h.on(Hls.Events.ERROR,function(e,d){if(d.fatal)again();});h.loadSource(u);h.attachMedia(el);h.on(Hls.Events.MANIFEST_PARSED,function(){el.play().catch(function(){});});}
  else if(el.canPlayType('application/vnd.apple.mpegurl')){el.src=u;el.play().catch(function(){});}else still();}
@@ -980,9 +990,9 @@ const BOOKING_PAGES = (() => { try { return JSON.parse(fs.readFileSync(path.join
 const TRIP_CATS = new Set(['city', 'beach', 'surf', 'harbour', 'landmark', 'ski', 'mountain', 'nature', 'bar', 'volcano']);
 function tripLinks(name, keys) {
   if (!AFF.on || !name) return '';
-  const bp = keys.map(k => BOOKING_PAGES[k]).find(Boolean), rel = 'rel="sponsored nofollow noopener" target="_blank"';
-  return `${bp ? `<a class="triplink" ${rel} href="https://www.booking.com/${bp}.html?aid=${AFF.booking}&label=watchthiscam">Places to stay in ${esc(name)} <span>Booking.com →</span></a>` : ''}
-<a class="triplink" ${rel} href="https://www.getyourguide.com/s/?q=${encodeURIComponent(name)}&partner_id=${AFF.gyg}&cmp=watchthiscam">Things to do in ${esc(name)} <span>GetYourGuide →</span></a>
+  const bp = keys.map(k => BOOKING_PAGES[k]).find(Boolean), rel = 'rel="sponsored nofollow noopener" target="_blank"', w = inWord(name).replace(/^at$/, 'near');   // nobody stays at a bridge or a zoo
+  return `${bp ? `<a class="triplink" ${rel} href="https://www.booking.com/${bp}.html?aid=${AFF.booking}&label=watchthiscam">Places to stay ${w} ${esc(inThe(name))} <span>Booking.com →</span></a>` : ''}
+<a class="triplink" ${rel} href="https://www.getyourguide.com/s/?q=${encodeURIComponent(name)}&partner_id=${AFF.gyg}&cmp=watchthiscam">Things to do ${w} ${esc(inThe(name))} <span>GetYourGuide →</span></a>
 <p class="credit">If you book through these links we may earn a small commission. It costs you nothing extra.</p>`;
 }
 // Country and city pages: Booking's own page for that exact place where one has been checked, otherwise a Booking search by name
@@ -992,7 +1002,7 @@ const NO_BOOKING_SEARCH = new Set(['Caribbean']);
 const NO_TRIP = new Set(['AQ', 'RU', 'UA', 'BY', 'CD']);
 function hubTrip(name, key, where, at) {
   if (!AFF.on || !name) return '';
-  const bp = BOOKING_PAGES[key], rel = 'rel="sponsored nofollow noopener" target="_blank"', q = encodeURIComponent(where || name), nm = esc(at || 'in ' + inThe(name));
+  const bp = BOOKING_PAGES[key], rel = 'rel="sponsored nofollow noopener" target="_blank"', q = encodeURIComponent(where || name), nm = esc((at || inWord(name) + ' ' + inThe(name)).replace(/^at /, 'near '));
   const bUrl = bp ? `https://www.booking.com/${bp}.html?aid=${AFF.booking}&label=watchthiscam` : NO_BOOKING_SEARCH.has(name) ? '' : `https://www.booking.com/searchresults.html?ss=${q}&aid=${AFF.booking}&label=watchthiscam`;
   return `<div class="section-head"><h2>Planning to go?</h2></div><div class="triprow">${bUrl ? `<a class="triplink" ${rel} href="${bUrl}">Places to stay ${nm} <span>Booking.com →</span></a>
 ` : ''}<a class="triplink" ${rel} href="https://www.getyourguide.com/s/?q=${q}&partner_id=${AFF.gyg}&cmp=watchthiscam">Things to do ${nm} <span>GetYourGuide →</span></a>
@@ -1002,7 +1012,7 @@ function hubTrip(name, key, where, at) {
 const tripKeys = c => [c.city && 'city:' + c.city.slug, c.state && 'state:' + slugify(c.state), c.country && 'country:' + c.country].filter(Boolean);
 const tripName = c => (c.city && c.city.name) || c.state || c.countryLabel || '';
 // Thrills: the dramatic ones.
-const THRILL = /\bvolcano|\bnazar|\baurora\b|\b(?:mount|mt\.?) fuji\b|\bmatterhorn\b(?! over)|\bjungfrau|\btimes square\b|\blas vegas\b(?!,? new mexico)|\bbourbon\b|\bnightlife\b|\bsafari\b|\bwaterhole\b|\blions?\b(?!s? (?:gate|head|chair)| helicop)|\bstorm\b|\bwaterfalls?\b|\b(?:niagara|horseshoe|victoria|iguazu|yosemite|snoqualmie|multnomah) falls\b|\bpiccadilly\b|\brockets?\b|\bstarship\b|\bshibuya\b|\bbig ?waves?\b|\bpipeline\b|\bbanzai\b/i;
+const THRILL = /\bvolcano|\bnazar|(?<!cruiser )\baurora\b|\b(?:mount|mt\.?) fuji\b|\bmatterhorn\b(?! over)|\bjungfrau|\btimes square\b|\blas vegas\b(?!,? new mexico)|\bbourbon\b|\bnightlife\b|\bsafari\b|\bwaterhole\b|(?<!bridge of |sea )\blions?\b(?!s? (?:gate|head|chair|bay)| helicop)|\bstorm\b|\bwaterfalls?\b|\b(?:niagara|horseshoe|victoria|iguazu|yosemite|snoqualmie|multnomah) falls\b|\bpiccadilly\b|\brockets?\b|\bstarship\b|\bshibuya\b|\bbig ?waves?\b|\bpipeline\b|\bbanzai\b/i;
 // "Closer to home" on the home page: the best cams of every time zone, in /near/<zone>.json. The visitor's own clock says which one to fetch, so nobody is asked where they are.
 const NEAR = {};
 for (const c of ORDER) if (c.tz && awake(c) && !isFW(c) && !c.strip && !c.tour && !['traffic', 'other', 'space'].includes(c.category) && (LOOKS[c.id] || 3) >= 3 && c.loc !== 'country' && c.mla != null) (NEAR[c.tz] = NEAR[c.tz] || []).push(c);
@@ -1046,8 +1056,10 @@ fs.writeFileSync(path.join(DIST, 'index.html'), head('Watch This Cam: live camer
 </div>
 </section>
 <!--HAPPENING-->${NY_ON ? `<a class="nowstripe" id="nye" href="/wall#mode=newyear&amp;n=6&amp;zoom=60"><b>🎆 Follow midnight</b><span>New Year’s Eve live, city by city, from New Zealand to Hawaii</span><em>Watch →</em></a>
-<script>if(Date.now()>Date.UTC(2027,0,1,10,15))document.getElementById('nye').style.display='none';</script>
-` : ''}${XMAS_ON ? `<a class="nowstripe" id="xmas" href="/guide/christmas-live-cams.html"><b>🎄 Christmas markets</b><span>Market squares, Santa’s village and the lights, live</span><em>Watch →</em></a>
+<script>if(Date.now()>Date.UTC(${NYEAR},0,1,10,15))document.getElementById('nye').style.display='none';</script>
+<a class="nowstripe" id="sun1" href="/guide/sunrise-live-cams.html" style="display:none"><b>🌅 First sunrise of ${NYEAR}</b><span>In the order the sun gets there, from New Zealand to Alaska</span><em>Watch →</em></a>
+<script>(function(){var n=Date.now();if(n>Date.UTC(${NYEAR - 1},11,31,16)&&n<Date.UTC(${NYEAR},0,1,20,30))document.getElementById('sun1').style.display='';})();</script>
+` : ''}${XMAS_ON ? `<a class="nowstripe" id="xmas" href="/guide/christmas-live-cams.html"><b>🎄 Christmas lights</b><span>Santa’s village, the trees and the last of the markets, live</span><em>Watch →</em></a>
 <script>(function(){var d=new Date();if(d.getMonth()===0&&d.getDate()>6)document.getElementById('xmas').style.display='none';})();</script>` : ''}
 <div class="section-head"><h2>Good to watch now <span class="muted-h">it is daytime there</span></h2><a href="/browse.html">Browse all <span class="roomy">${cams.filter(awake).length.toLocaleString('en')} </span>→</a></div>
 <div class="grid" id="goodgrid">${strip}</div>
@@ -1323,7 +1335,7 @@ function camFaq(c) {
   const qa = [], op = c.channel || 'its operator', k = feedKind(c);
   qa.push({ q: `Is ${c.name} live right now?`, a:
     ownTurn(c) ? `Usually yes, on YouTube. ${op} starts a new stream ${turnOften(c)} under a new address, so we link to the channel instead of showing you an old recording.` : OWNSITE(c) ? ownYT(c) ? `Yes, on YouTube. ${op} asks other websites not to show the stream without permission, so we only link to it.` : `Yes, on its owner’s website. ${op} does not let other websites show the picture, so we only link to it.` : ONYT(c) ? OWN_PAGE[c.id] ? `Yes, but you need to watch it on YouTube. ${op} has turned off showing that stream on other websites, so it cannot play here. ${op} also has a webcam page of its own.` : `Yes, but only on YouTube. ${op} has turned off showing it on other websites, so it cannot play here.`
-    : !awake(c) ? 'Not when we last checked. The camera had stopped, so it is having a rest. We keep its page in case it comes back.'
+    : !awake(c) ? RESTING[c.id].note ? 'Not right now. ' + RESTING[c.id].note : 'Not when we last checked. The camera had stopped, so it is having a rest. We keep its page in case it comes back.'
     : onYT(c) ? `Yes. It is a live video stream that ${op} broadcasts on YouTube, and it plays here as it happens. If the player shows an error, the operator has taken the stream offline for now.`
     : c.moving ? `Yes. It comes straight from the camera, published by ${op}: one picture after the other, usually one to three every second, so everything moves along in little steps. If it stops, you see the camera's latest picture instead.`
     : c.direct ? `Yes. It is live video straight from the camera, published by ${op}. If the video stops, you see the camera's latest picture instead.`
@@ -1335,17 +1347,17 @@ function camFaq(c) {
     : c.isMjpeg ? `Yes. It is a live motion stream straight from the camera, published by ${op}.`
     : `It is a live photo cam, not moving video. ${op} publishes a fresh still from the camera, updated ${every(c)}, and this page reloads it for you.${c.replayUrl ? ' You can also play a short film of about the last 24 hours.' : ''}` });
   if (c.tour) qa.push({ q: 'Where is this camera?', a: 'There is more than one. The stream moves from one camera to the next, so the view keeps changing.' });
-  else if (c.place) qa.push({ q: 'Where is this camera?', a: `It is ${/^near /.test(c.place) ? '' : 'in '}${NEEDS_THE.has(c.place.split(', ')[0]) ? 'the ' : ''}${c.place.replace(/, (USA|UK|Netherlands|Philippines|UAE|Maldives|Bahamas|Faroe Islands|Dominican Republic)$/, ', the $1')}.${c.loc === 'exact' ? ` The camera sits at about ${fmtCoord(c.lat, c.lon)}, and the map on this page shows the spot.` : ''}` });
-  if (c.tz) qa.push({ q: 'What time is it there?', a: `The camera is in the ${c.tz.replace(/_/g, ' ')} time zone. The local time is shown under the player${c.loc === 'exact' || c.loc === 'city' ? ', along with the weather, sunrise and sunset' : ''}.` });
+  else if (c.place) qa.push({ q: 'Where is this camera?', a: `It is ${/^near /.test(c.place) ? '' : inWord(c.place.split(', ')[0]) + ' '}${NEEDS_THE.has(c.place.split(', ')[0]) ? 'the ' : ''}${c.place.replace(/, (USA|UK|Netherlands|Philippines|UAE|Maldives|Bahamas|Faroe Islands|Dominican Republic)$/, ', the $1')}.${c.loc === 'exact' ? ` The camera sits at about ${fmtCoord(c.lat, c.lon)}, and the map on this page shows the spot.` : ''}` });
+  if (c.tz) qa.push({ q: 'What time is it there?', a: `The camera is in the ${c.tz.replace(/_/g, ' ')} time zone. The local time is shown on this page${c.loc === 'exact' || c.loc === 'city' ? ', along with the weather, sunrise and sunset' : ''}.` });
   qa.push({ q: 'Who runs this camera?', a: c.direct
     ? `${op} runs it and publishes the live video. Watch This Cam plays it and links back to the source.`
     : isPlayer(c) && !c.ytch
-    ? `The camera's own operator streams it through ${c.network || op}, a camera hosting service. Watch This Cam shows that network's player and links back to it.`
+    ? `The camera's own operator streams it through ${c.network || op}, a camera hosting service. ${(RESTING[c.id] || {}).noplay ? 'Watch This Cam only links to it.' : "Watch This Cam shows that network's player and links back to it."}`
     : netOf(c)
-    ? `${netOf(c).name} runs it and publishes the pictures. Watch This Cam shows them and links back to the source.`
+    ? `${headName(netOf(c).name)} runs it and publishes the pictures. Watch This Cam shows them and links back to the source.`
     : k === 'windy'
     ? `It is listed in the public webcam directory on windy.com, which credits the original operator. Watch This Cam shows windy.com's own player and links back to it.`
-    : `${op} runs it and publishes it for anyone to watch. Watch This Cam does not host the feed. ${RESTING[c.id] && RESTING[c.id].own ? 'It only links to it.' : 'It shows the public stream and links back to the source.'}` });
+    : `${op} runs it and publishes it for anyone to watch. Watch This Cam does not host the feed. ${RESTING[c.id] && (RESTING[c.id].own || RESTING[c.id].yt) ? 'It only links to it.' : 'It shows the public stream and links back to the source.'}` });
   if (OWNSITE(c) || noEmbed(c)) qa.push({ q: 'Can I put this cam on my own website?', a: ownTurn(c) ? `Not this one. Its stream gets a new address ${turnOften(c)}, so the code would soon stop working.` : OWNSITE(c) ? ownYT(c) ? `No. ${op} asks other websites not to show this stream without permission. You are welcome to share the link to it.` : `No. ${op} shows this camera only on its own website.` : noEmbed(c) ? `Not at the moment. ${op} has turned off showing its YouTube stream on other websites.` : '' });
   return qa;
 }
@@ -1447,7 +1459,7 @@ cams.forEach((c, i) => {
   const countryLink = (c.country && c.country !== 'XX' && countrySlug[c.country]) ? `<a href="/place/${countrySlug[c.country]}.html">${esc(c.countryLabel)}</a>` : (c.countryLabel ? esc(c.countryLabel) : '');
   const bare = h => h.replace(/<[^>]+>/g, ''), spots = [cityLink, regionLink, stateLink, countryLink].filter((h, i, l) => h && !l.slice(0, i).some(o => bare(o) === bare(h)));
   const themeLinks = (skiOf[c.id] ? [`<a href="/ski/${skiOf[c.id].slug}.html">Ski cams ${esc(skiOf[c.id].at)}</a>`] : []).concat(c.themes.filter(t => hubThemeSet.has(t)).map(t => `<a href="/theme/${t}.html">${esc(themeBySlug[t].name)}</a>`));
-  const trip = TRIP_CATS.has(c.category) && c.country && c.country !== 'XX' ? tripLinks(tripName(c), tripKeys(c)) : '';
+  const trip = TRIP_CATS.has(c.category) && c.country && c.country !== 'XX' && !NO_TRIP.has(c.country) ? tripLinks(tripName(c), tripKeys(c)) : '';
   put(`embed/${c.id}.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(c.name)} | Watch This Cam</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${SITE_URL}/cam/${c.id}">
 <style>html,body{margin:0;height:100%;background:#000;font:16px/28px system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
@@ -1476,7 +1488,7 @@ cams.forEach((c, i) => {
 <h1>${esc(seoName(c))}</h1>
 <p class="where">${liveTag(c)}${[...spots, c.catLabel ? `<a href="/kind/${c.category}.html">${esc(c.catLabel)}</a>` : ''].filter(Boolean).join(' · ')}${hasNow ? '' : '<span id="localtime" class="localtime"></span>'}</p>${nowOfCam(c)}
 <div class="player${framed(c) ? ' fw' : c.strip ? ' wide' : ''}" id="player">
-${ONYT(c) ? `<style>.ytonly { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-decoration: none; color: #fff; } .ytonly img { filter: brightness(.55); } .ytonly .ytgo { position: relative; background: #e62117; color: #fff; font-weight: 700; font-size: 20px; padding: 14px 26px; border-radius: 999px; box-shadow: 0 4px 18px rgba(0, 0, 0, .4); } .ytonly:hover .ytgo, .ytonly:focus .ytgo { background: #c4170f; } .ytonly .ytwhy { position: relative; font-size: 16px; text-shadow: 0 1px 4px rgba(0, 0, 0, .8); padding: 0 16px; text-align: center; }</style><a class="ytonly" href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg" alt="${esc(c.name)}" onerror="this.style.visibility='hidden'"><span class="ytgo">▶ Watch it live on YouTube</span><span class="ytwhy">${esc(c.channel || 'Its owner')} only lets this stream play on YouTube</span></a>` : OWNSITE(c) ? `<a class="ownsite" href="${OWNSITE(c)}" target="_blank" rel="noopener"><img src="${c.thumbUrl ? c.thumbUrl.replace('mqdefault', 'hq720') + `" onerror="this.onerror=null;this.src='${c.thumbUrl}'` : '/mountain.svg'}" alt=""><span class="goto">${ownYT(c) ? 'Watch it on YouTube' : 'See it on its owner’s website'} ↗</span><span class="why">${esc(c.channel)} ${ownTurn(c) ? `starts a new stream there ${turnOften(c)}` : ownYT(c) ? 'asks other websites not to show this stream' : 'shows this camera only there'}</span></a>` : playerInner(c)}
+${ONYT(c) ? `<style>.ytonly { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-decoration: none; color: #fff; } .ytonly img { filter: brightness(.55); } .ytonly .ytgo { position: relative; background: #e62117; color: #fff; font-weight: 700; font-size: 20px; padding: 14px 26px; border-radius: 999px; box-shadow: 0 4px 18px rgba(0, 0, 0, .4); } .ytonly:hover .ytgo, .ytonly:focus .ytgo { background: #c4170f; } .ytonly .ytwhy { position: relative; font-size: 16px; text-shadow: 0 1px 4px rgba(0, 0, 0, .8); padding: 0 16px; text-align: center; }</style><a class="ytonly" href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg" alt="${esc(c.name)}" onerror="this.style.visibility='hidden'"><span class="ytgo">▶ Watch it live on YouTube</span><span class="ytwhy">${esc(c.channel || 'Its owner')} only lets this stream play on YouTube</span></a>` : OWNSITE(c) ? `<a class="ownsite" href="${OWNSITE(c)}" target="_blank" rel="noopener"><img src="${c.thumbUrl ? c.thumbUrl.replace('mqdefault', 'hq720') + `" onerror="this.onerror=null;this.src='${c.thumbUrl}'` : '/mountain.svg'}" alt=""><span class="goto">${ownYT(c) ? 'Watch it on YouTube' : 'See it on its owner’s website'} ↗</span><span class="why">${esc(c.channel)} ${ownTurn(c) ? `starts a new stream there ${turnOften(c)}` : ownYT(c) ? 'asks other websites not to show this stream' : 'shows this camera only there'}</span></a>` : (RESTING[c.id] || {}).noplay ? '<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 20px;text-align:center;font-size:20px;background:#e6ebf3;color:#46506a">Not shown here at the moment</span>' : playerInner(c)}
 </div>${mustSay(c) ? `\n<p class="ownsay">${sayLine(c)}</p>` : ''}
 <div class="cam-actions">
 <button class="iconbtn" id="fav" data-id="${c.id}">♡ Save</button>
@@ -1484,10 +1496,10 @@ ${isYT(c) && !ONYT(c) || c.ytch ? `<button class="iconbtn" id="sound" data-mute=
 ${c.replayUrl && awake(c) ? `<button class="iconbtn" id="replay" data-src="${esc(c.replayUrl)}">▶ Play the last 24 hours</button>` : ''}
 <button class="iconbtn" id="fs">⛶ Fullscreen</button>
 <button class="iconbtn" id="share">🔗 Share</button>
-${noEmbed(c) ? '' : `<button class="iconbtn" id="embedbtn" aria-expanded="false" aria-controls="embedbox">&lt;/&gt; Embed</button>`}
+${noEmbed(c) || !awake(c) ? '' : `<button class="iconbtn" id="embedbtn" aria-expanded="false" aria-controls="embedbox">&lt;/&gt; Embed</button>`}
 <button class="iconbtn" id="report" title="Tell us this camera is offline or broken">⚑ Not working?</button>
 </div>
-${c.strip || pano(c) ? '<p class="turnhint">This is a wide view. Drag the picture to look around.</p>\n' : isFW(c) && !framed(c) && awake(c) ? `<p class="turnhint">Click the picture to open this camera on ${esc(ownSay(c))}. There you can look back through the day.</p>\n` : ''}${noEmbed(c) ? '' : `<div class="embedbox" id="embedbox" hidden>
+${c.strip || pano(c) ? '<p class="turnhint">This is a wide view. Drag the picture to look around.</p>\n' : isFW(c) && !framed(c) && awake(c) ? `<p class="turnhint">Click the picture to open this camera on ${esc(ownSay(c))}. There you can look back through the day.</p>\n` : ''}${noEmbed(c) || !awake(c) ? '' : `<div class="embedbox" id="embedbox" hidden>
 <h2>Put this cam on your site</h2>
 <p>Copy this code into any web page. It is free to use and it stays live.</p>
 <textarea id="embedcode" readonly rows="4" spellcheck="false">${esc(embedCode(c))}</textarea>
@@ -1519,7 +1531,6 @@ ${spots.length ? `<dt>Where</dt><dd>${spots.join(', ')}</dd>` : ''}
 ${c.loc === 'exact' ? `<dt>Position</dt><dd>${fmtCoord(c.lat, c.lon)}</dd>` : ''}
 ${c.tz ? `<dt>Time zone</dt><dd>${esc(/^Etc\/GMT[+-]\d/.test(c.tz) ? 'UTC' + (c.tz[7] === '+' ? '−' : '+') + c.tz.slice(8) : c.tz.replace(/_/g, ' '))}</dd>` : ''}
 ${themeLinks.length ? `<dt>Also in</dt><dd>${themeLinks.join(', ')}</dd>` : ''}
-${isYT(c) && watchers(c) > 0 ? `<dt>Watching</dt><dd>👁 ${watchers(c) >= 1000 ? (watchers(c) / 1000).toFixed(1) + 'k' : watchers(c)} on YouTube</dd>` : ''}
 ${(() => { const t = tideFor(c); return t ? `<dt>Tides</dt><dd><a href="https://tides.watch/spots/${t.slug}" rel="noopener">Tide times →</a></dd>` : ''; })()}
 <dt>Source</dt><dd><a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.channel || (isYT(c) ? 'YouTube' : 'Operator'))}</a></dd>
 </dl>
@@ -1531,7 +1542,7 @@ ${(() => { const t = tideFor(c); return t ? `<dt>Tides</dt><dd><a href="https://
   : c.direct
   ? `Live ${c.moving ? 'pictures' : 'video'} published by ${esc(c.channel || 'its operator')}. Watch This Cam ${c.moving ? 'shows' : 'plays'} it straight from them and links back to the source.`
   : isPlayer(c) && !c.ytch
-  ? `Streamed live by its operator through ${esc(c.network || c.channel || 'a camera network')}. Watch This Cam embeds that player and links back to it.`
+  ? `Streamed live by its operator through ${esc(c.network || c.channel || 'a camera network')}. Watch This Cam ${(RESTING[c.id] || {}).noplay ? 'only links to it' : 'embeds that player and links back to it'}.`
   : `Streamed live by ${esc(c.channel || 'its operator')} on YouTube. Watch This Cam just points you at it.`}</p>
 ${licenceLine(c)}
 </div>
@@ -1558,7 +1569,7 @@ fs.writeFileSync(path.join(DIST, 'about.html'), head('About | Watch This Cam', '
 <h2 id="sources">Where the pictures come from</h2>
 <p>${many(awakeIn(cams.filter(isYT)))} of the cams are live streams that their owners run on YouTube. The other ${many(awakeIn(cams.filter(c => !isYT(c))))} come from the owners' own sites and players: road, weather and river services, national parks, observatories, ski resorts, harbours and hotels. Some also come through windy.com.</p>
 <p>These share their pictures under open terms or let other sites show them. Thank you to all of them:</p>
-<ul class="sources">${Object.entries(NETS).map(([k, N]) => [N, cams.filter(c => c.net === k).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(([N, n]) => `<li><a href="${esc(N.home)}" target="_blank" rel="noopener">${esc(N.name)}</a>, ${n} ${n === 1 ? 'cam' : 'cams'}. ${esc(N.licence)}</li>`).join('')}</ul>
+<ul class="sources">${Object.values(NETS).filter((N, i, l) => l.findIndex(o => o.name === N.name) === i).map(N => [N, cams.filter(c => c.net && NETS[c.net] && NETS[c.net].name === N.name).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(([N, n]) => `<li><a href="${esc(N.home)}" target="_blank" rel="noopener">${esc(N.name)}</a>, ${n} ${n === 1 ? 'cam' : 'cams'}. ${esc(N.licence)}</li>`).join('')}</ul>
 <p>Our map is made with OpenFreeMap and OpenMapTiles, from data by OpenStreetMap contributors.</p>
 <p class="credit">Not affiliated with any of the camera operators. If you run one of these cams and would like it removed, get in touch.</p>
 </div></main>` + footer);
@@ -1619,7 +1630,7 @@ const mapButton = (kind, slug, list) => list.some(c => ON_MAP.has(c)) ? `<a clas
 <section class="wrap mv-lands" id="mv-lands">
 <h2>Cams by country</h2>
 <ul class="mv-list">${byCount.slice(0, 20).map(land).join('')}</ul>
-<details id="mv-rest"><summary>All ${hubCountries.length} countries, from A to Z</summary><ul class="mv-list">${hubCountries.map(land).join('')}</ul></details>
+<details id="mv-rest"><summary>All countries, from A to Z</summary><ul class="mv-list">${hubCountries.map(land).join('')}</ul></details>
 </section>
 <section class="wrap mv-words">
 <h2>Cams by kind</h2>
@@ -1712,7 +1723,10 @@ const hubFooter = moreLinks(['Cams by kind', allKinds()], ['Countries with the m
 // The middle of a country, state or region: half of its cams lie further north, half further east.
 const middleOf = list => { const l = list.filter(c => c.lat != null && c.loc !== 'country'), mid = k => l.map(c => c[k]).sort((a, b) => a - b)[l.length >> 1]; return l.length ? [mid('lat'), mid('lon')] : null; };
 const middles = {}; for (const co of hubCountries) middles[co] = middleOf(cams.filter(c => c.country === co)) || (GEO[co] ? [GEO[co].lat, GEO[co].lng] : null); for (const st of hubStates) middles['state ' + st] = middleOf(stateCams[st]);
-const nearest = (key, l, k, max) => { const m = middles[key]; return m ? l.map(x => [x, middles[k(x)]]).filter(x => x[1] && k(x[0]) !== key).map(([x, p]) => [x, kmBetween(m[0], m[1], p[0], p[1])]).sort((a, b) => a[1] - b[1]).slice(0, max).map(x => x[0]) : []; };
+const BORDER = { DE: 'DK,PL,CZ,AT,CH,FR,LU,BE,NL', FR: 'ES,AD,MC,IT,CH,DE,LU,BE', IT: 'FR,MC,CH,AT,SI,SM,VA', AT: 'DE,CZ,SK,HU,SI,IT,CH,LI', GR: 'AL,MK,BG,TR', RU: 'NO,FI,EE,LV,LT,PL,KZ,GE', CN: 'HK,MO,KG,KZ,NP,RU,VN,IN,PK', GL: 'CA,IS', 'state Arkansas': 'Missouri,Tennessee,Mississippi,Louisiana,Texas,Oklahoma', 'state Colorado': 'Wyoming,Nebraska,Kansas,Oklahoma,New Mexico,Utah', 'state Georgia': 'Florida,Alabama,Tennessee,North Carolina,South Carolina', 'state Iowa': 'Minnesota,Wisconsin,Illinois,Missouri,Nebraska,South Dakota', 'state Kentucky': 'Indiana,Ohio,West Virginia,Virginia,Tennessee,Missouri,Illinois', 'state Missouri': 'Iowa,Illinois,Kentucky,Tennessee,Arkansas,Oklahoma,Kansas,Nebraska', 'state Nebraska': 'South Dakota,Iowa,Missouri,Kansas,Colorado,Wyoming', 'state New Mexico': 'Colorado,Oklahoma,Texas,Arizona', 'state New York': 'Vermont,Massachusetts,Connecticut,New Jersey,Pennsylvania', 'state North Carolina': 'Virginia,Tennessee,Georgia,South Carolina', 'state Ohio': 'Pennsylvania,West Virginia,Kentucky,Indiana,Michigan', 'state Oklahoma': 'Kansas,Missouri,Arkansas,Texas,New Mexico,Colorado', 'state Pennsylvania': 'New York,New Jersey,Delaware,Maryland,West Virginia,Ohio', 'state South Dakota': 'North Dakota,Minnesota,Iowa,Nebraska,Wyoming,Montana', 'state Tennessee': 'Kentucky,Virginia,North Carolina,Georgia,Alabama,Mississippi,Arkansas,Missouri', 'state Virginia': 'Maryland,District of Columbia,North Carolina,Tennessee,Kentucky,West Virginia', 'state Wyoming': 'Montana,South Dakota,Nebraska,Colorado,Utah,Idaho' };   // where the middle of the cams misleads: the real neighbours come first
+if (!middles.PE) middles.PE = [-9.2, -75];   // Peru: its only cam has no position
+Object.assign(BORDER, { IN: 'NP,CN,LK', PL: 'DE,CZ,SK,LT,RU', NO: 'SE,FI,RU,DK', RU: 'NO,FI,EE,LV,LT,PL,GE,AZ,KZ,CN', GE: 'RU,TR,AM,AZ', AZ: 'RU,GE,AM,TR', BG: 'RO,RS,MK,GR,TR', KG: 'KZ,CN', CO: 'PA,EC,PE,BR', BR: 'AR,CO,PE', PE: 'EC,CO,BR,CL' });
+const nearest = (key, l, k, max) => { const m = middles[key], b = (BORDER[key] || '').split(','); return m ? l.map(x => [x, middles[k(x)]]).filter(x => x[1] && k(x[0]) !== key).map(([x, p]) => [x, kmBetween(m[0], m[1], p[0], p[1]) / (b.includes(x) ? 1e5 : 1)]).sort((a, b) => a[1] - b[1]).slice(0, max).filter((x, i) => i < 2 || x[1] < 4000).map(x => x[0]) : []; };
 // The town and region pages in one country, most cams first.
 const placesIn = co => co === 'US' ? hubStates.map(goState) : byNumber([...hubRegions.filter(r => r.cc === co).map(goRegion), ...hubCities.filter(d => d.ccs.includes(co) && d.name !== countryName[co]).map(goCity)]);
 
@@ -1765,7 +1779,7 @@ function clockLine(where, list, spot) {   // where: "in Vienna", "on the Rhine a
 const ONE = { city: 'city', beach: 'beach', surf: 'surf', harbour: 'harbour', transport: 'plane or train', traffic: 'road', wildlife: 'animal', nature: 'nature', mountain: 'mountain', ski: 'snow', volcano: 'volcano', weather: 'weather', landmark: 'landmark', bar: 'bar', space: 'space',
   airports: 'airport', lighthouses: 'lighthouse', 'ports-and-ships': 'port or ship', 'cruise-ship-cams': 'cruise ship', railways: 'railway', 'lakes-and-rivers': 'lake or river', 'zoos-and-aquariums': 'zoo or aquarium', birds: 'bird', underwater: 'underwater', 'northern-lights': 'northern lights', bridges: 'bridge',
   waterfalls: 'waterfall', 'national-parks': 'national park', universities: 'university', 'river-cams': 'river', 'ocean-buoys': 'ocean buoy', observatories: 'observatory', 'mountain-huts': 'mountain hut', glaciers: 'glacier', 'squares-and-markets': 'square or market', 'piers-and-boardwalks': 'pier or boardwalk',
-  castles: 'castle', churches: 'church', temples: 'temple or mosque', indoors: 'indoor', 'eagle-cams': 'eagle', 'osprey-cams': 'osprey', 'stork-cams': 'stork', 'falcon-cams': 'falcon', 'owl-cams': 'owl', 'penguin-cams': 'penguin', 'manatee-cams': 'manatee', 'safari-cams': 'safari', 'cat-cams': 'cat', 'dog-cams': 'dog', 'farm-cams': 'farm animal', 'seal-and-otter-cams': 'seal or otter', 'snow-stake-cams': 'snow stake', 'border-crossings': 'border crossing' };
+  castles: 'castle', churches: 'church', temples: 'temple, shrine or mosque', indoors: 'indoor', 'eagle-cams': 'eagle', 'osprey-cams': 'osprey', 'stork-cams': 'stork', 'falcon-cams': 'falcon', 'owl-cams': 'owl', 'penguin-cams': 'penguin', 'manatee-cams': 'manatee', 'safari-cams': 'safari', 'cat-cams': 'cat', 'dog-cams': 'dog', 'farm-cams': 'farm animal', 'seal-and-otter-cams': 'seal or otter', 'snow-stake-cams': 'snow stake', 'border-crossings': 'border crossing' };
 const oneOf = k => ROAD_COPY[k] ? '' : ONE[k] || (themeBySlug[k] ? themeBySlug[k].name.toLowerCase().replace(/ cams$/, '') : k), manyOf = k => oneOf(k).replace(' or ', ' and '), onRoad = k => ROAD_COPY[k] ? 'on ' + themeBySlug[k].name : '';
 const oneCam = k => k === 'other' ? 'cam from this page' : [oneOf(k), 'cam', onRoad(k)].filter(Boolean).join(' ');
 // The big button at the top of a list page says what it opens: one of the cams of this page. hub.js picks it, in daylight if it can; without scripts it is always the first one.
@@ -1859,7 +1873,7 @@ for (const co of hubCountries) {
   const partOf = c => c.region ? goRegion(c.region) : co === 'US' ? c.state && hubStateSet.has(c.state) && goState(c.state) : c.city && hubCitySet.has(c.city) && c.city.name !== name && goCity(c.city);
   const grid = inParts(others, sub, partOf, 'More of ' + inThe(name)), left = list.filter(c => !grid.includes(`/cam/${c.id}.html`) && !first.includes(c)).length;
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Live webcams in ${name}`, description: gb.desc || desc, url: SITE_URL + cleanPath(p), isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Live webcams in ${inThe(name)}`, description: gb.desc || desc, url: SITE_URL + cleanPath(p), isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' },
       { '@type': 'ListItem', position: 2, name: 'Browse', item: SITE_URL + '/browse' },
@@ -1872,7 +1886,7 @@ for (const co of hubCountries) {
 ${hubButtons(list, say, mapButton('country', countrySlug[co], list))}</div>${nowOfHub(list)}
 ${startIn(hubChips('in ' + inThe(name), 'country=' + countrySlug[co], list, placesIn(co), co === 'US' ? 'States' : 'Regions and towns'), start)}${grid}
 ${left ? `<p class="seeall"><a class="btn ghost" href="/browse?country=${countrySlug[co]}">See all ${many(n)} cams in ${esc(inThe(name))}</a></p>` : ''}
-${gb.bottom}${inWords(list, 'in ' + inThe(name))}${NO_TRIP.has(co) ? '' : hubTrip(name, 'country:' + co)}${moreLinks([co === 'US' ? 'Cams by state' : 'Regions and towns', placesIn(co).length > 14 ? placesIn(co) : []], ['Ski cams, resort by resort', skiHere(list)], ['Countries nearby', nearest(co, hubCountries, x => x, 10).map(goCountry)], ['The same kinds of cam around the world', kindsIn(list)])}
+${gb.bottom}${inWords(list, 'in ' + inThe(name))}${NO_TRIP.has(co) ? '' : hubTrip(name, 'country:' + co)}${moreLinks([co === 'US' ? 'Cams by state' : 'Regions and towns', placesIn(co).length > 14 ? placesIn(co) : []], ['Ski cams, resort by resort', skiHere(list)], ['The closest countries', nearest(co, hubCountries, x => x, 10).map(goCountry)], ['The same kinds of cam around the world', kindsIn(list)])}
 </main>${HUBJS}` + footer);
 }
 
@@ -1951,7 +1965,7 @@ for (const d of hubCities) {
   const intro = countLine(list, inLand, topCats) + (roads.length ? ` ${roads.length === 1 ? 'One more road cam is' : roads.length + ' more road cams are'} listed at the end.` : '') + pickLine(list, say);
   const gb = guideBits('city:' + d.slug, list), sub = subIn(name, country), [start, first, next] = startWith(gb.picks, list, sub), region = !cross && cityRegion[d.slug], others = [...next, ...list.filter(c => !first.includes(c) && !next.includes(c))];
   // in a big region page (the Dolomites, North Iceland) or a town: what else there is close by, in the same state, region or country
-  const home = d.st && hubStateSet.has(d.st) ? [goState(d.st)] : region ? [goRegion(region)] : [], kin = hubCities.filter(o => o !== d && (d.st ? o.st === d.st : o.ccs.some(x => d.ccs.includes(x)))).map(o => [o, kmBetween(d.lat, d.lon, o.lat, o.lon)]).sort((a, b) => a[1] - b[1]).slice(0, 14).map(x => goCity(x[0]));
+  const home = d.st && hubStateSet.has(d.st) ? [goState(d.st)] : region ? [goRegion(region)] : [], kin = hubCities.filter(o => o !== d && (d.st ? o.st === d.st : o.ccs.some(x => d.ccs.includes(x)))).map(o => [o, kmBetween(d.lat, d.lon, o.lat, o.lon)]).filter(x => d.st || !region || cityRegion[x[0].slug] === region || x[1] <= 400).sort((a, b) => a[1] - b[1]).slice(0, 14).map(x => goCity(x[0]));
   const ld = [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Live webcams ${inWord(name)} ${inName}`, description: gb.desc || desc, url: SITE_URL + cleanPath(p), isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -1994,19 +2008,19 @@ ${links}
 fs.mkdirSync(path.join(DIST, 'state'), { recursive: true });
 const STATE_SAID = { Georgia: 'Georgia, USA', 'New York': 'New York State', Washington: 'Washington State' };   // these names also belong to a country, a city and a capital
 for (const st of hubStates) {
-  const list = videoFirst(stateCams[st]), n = awakeIn(list), topCats = topKinds(list, 3), say = `Surprise me in ${st}`, towns = byNumber(hubCities.filter(d => d.st === st && d.name !== st).map(goCity)), id = 'state=' + slugify(st);
+  const list = videoFirst(stateCams[st]), n = awakeIn(list), topCats = topKinds(list, 3), sn = inThe(st), say = `Surprise me in ${sn}`, towns = byNumber(hubCities.filter(d => d.st === st && d.name !== st).map(goCity)), id = 'state=' + slugify(st);
   const trip = tripLinks(st, ['state:' + slugify(st)]);
-  writeHub({ dir: 'state', slug: slugify(st), list, say, where: 'in ' + st, chips: n > LONG ? hubChips('in ' + st, id, list, towns, 'Towns and places') : '',
+  writeHub({ dir: 'state', slug: slugify(st), list, say, where: 'in ' + sn, chips: n > LONG ? hubChips('in ' + sn, id, list, towns, 'Towns and places') : '',
     title: (STATE_SAID[st] || st) + ' Live Webcams' + watchNow(n),
-    desc: hubDesc(n, st + ', USA', topCats),
-    h1: `Live webcams in ${STATE_SAID[st] || st}`,
-    intro: countLine(list, st, topCats) + pickLine(list, say),
+    desc: hubDesc(n, sn + ', USA', topCats),
+    h1: `Live webcams in ${STATE_SAID[st] || sn}`,
+    intro: countLine(list, sn, topCats) + pickLine(list, say),
     crumbsHtml: `<a href="/">Home</a> › ${countrySlug.US ? `<a href="/place/${countrySlug.US}.html">USA</a>` : 'USA'} › ${esc(st)}`,
     crumbLd: [['Home', '/'], ['USA', countrySlug.US ? '/place/' + countrySlug.US : '/browse'], [st]],
-    clock: clockLine('in ' + st, list), buttons: mapButton('state', slugify(st), list), sub: subIn(st), all: '/browse?' + id,
+    clock: clockLine('in ' + sn, list), buttons: mapButton('state', slugify(st), list), sub: subIn(st), all: '/browse?' + id,
     partOf: c => c.city && hubCitySet.has(c.city) && c.city.name !== st && goCity(c.city), restName: 'More of ' + st,
-    links: moreLinks([`Towns and places in ${st}`, towns], ['Ski cams, resort by resort', skiHere(list)], ['States nearby', nearest('state ' + st, hubStates, x => 'state ' + x, 8).map(goState)], ['The same kinds of cam around the world', kindsIn(list)]),
-    after: trip ? `<div class="section-head"><h2>Plan a trip to ${esc(st)}</h2></div><div class="triprow">${trip}</div>` : '' });
+    links: moreLinks([`Towns and places in ${sn}`, towns], ['Ski cams, resort by resort', skiHere(list)], ['The closest states', nearest('state ' + st, hubStates, x => 'state ' + x, 8).map(goState)], ['The same kinds of cam around the world', kindsIn(list)]),
+    after: trip ? `<div class="section-head"><h2>Plan a trip to ${esc(sn)}</h2></div><div class="triprow">${trip}</div>` : '' });
 }
 const THEME_COPY = {
   'border-crossings': ['Live Border Crossing Webcams', 'The queues at border crossings between the USA, Canada and Mexico, and on the two roads from Singapore to Malaysia', 'See the queue itself, with the official waiting time next to it.'],
@@ -2022,7 +2036,7 @@ const THEME_COPY = {
   'lakes-and-rivers': ['Live Lake & River Webcams', 'Lakes, rivers, lochs and fjords'],
   'zoos-and-aquariums': ['Live Zoo & Aquarium Webcams', 'Zoos, aquariums and sanctuaries'],
   'birds': ['Live Bird Cams', 'Nests, feeders and birds of prey'],
-  'underwater': ['Live Underwater Webcams', 'Reefs, springs and tanks, seen from below the surface'],
+  'underwater': ['Live Underwater Webcams', 'Reefs, springs and tanks, most of them seen from below the surface'],
   'northern-lights': ['Northern Lights Webcams', 'Cameras pointed at the aurora'],
   'bridges': ['Live Bridge Webcams', 'Famous bridges and the traffic over them'],
   'waterfalls': ['Live Waterfall Webcams', 'Waterfalls, big and small'],
@@ -2046,7 +2060,7 @@ const THEME_COPY = {
   'seal-and-otter-cams': ['Live Seal & Otter Cams', 'Seal colonies, sea lions and sea otters'],
   'snow-stake-cams': ['Live Snow Stake Cams', 'Rulers in the snow at ski resorts, to see how much came down overnight', 'A snow stake is a ruler that shows how deep the new snow is. Most of them stand on a small board that is wiped clean once a day, so what lies on it is fresh. Where there are two boards, one is for the last 24 hours and the other for the whole storm. In the USA they count in inches, in Canada in centimetres.'],
   'churches': ['Live Church Webcams', 'Parish churches, cathedrals, chapels and shrines from around the world'],
-  'temples': ['Live Temple & Mosque Webcams', 'Temples in Japan and Taiwan, the great mosques of Mecca and Medina, and Sikh temples in India, Canada and Australia'],
+  'temples': ['Live Temple, Shrine & Mosque Webcams', 'Hindu temples in India, shrines and temples in Japan, temples in Taiwan, the great mosques of Mecca and Medina, and Sikh temples in India, Canada and Australia'],
   'indoors': ['Live Indoor Webcams', 'Houses, bars, barns, cat rooms and workshops, streamed in the open by the people who run the cameras'],
 };
 // The border cams stand in groups, one for each pair of towns, with the official waiting times above the pictures.
@@ -2071,23 +2085,28 @@ for (const t of hubThemes) {
 }
 // ---- Ski pages by area: the cams of one resort together, with a button to watch them side by side, as on the surf page ----
 fs.mkdirSync(path.join(DIST, 'ski'), { recursive: true });
+// Under each resort: the new snow in the forecast for the next three days, for one spot (src/static/snow.js fills the lines in the browser). SNOWNEXT: the same spots for the page "Is it snowing".
+const SNOWNEXT = [], SNOWNOTE = '<p class="note" id="snownote" hidden>The snow forecast comes from weather models, for one spot at each resort. High up it can be a good deal more, and lower down it can fall as rain. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>.</p>\n';
 for (const a of SKI) {
   const list = a.cams, n = awakeIn(list), live = livecount(list), say = 'Random ski cam', by = new Map();
   for (const c of list) { const words = [c.name, c.was, c.place].join(' | '), r = a.resorts.find(x => x[1].test(words)); if (r) by.set(r[0], [...(by.get(r[0]) || []), c]); }
   const groups = [...by].filter(g => awakeIn(g[1]) > 1).sort((x, y) => awakeIn(y[1]) - awakeIn(x[1])), rest = list.filter(c => !groups.some(g => g[1].includes(c)));
   const wall = l => { const v = l.filter(c => awake(c) && onWall(c)).sort((x, y) => (isPhoto(x) ? 1 : 0) - (isPhoto(y) ? 1 : 0)).slice(0, 9); return v.length < 2 ? '' : `<a class="btn ghost" href="/wall#cams=${v.map(c => c.id).join(',')}&amp;n=${wallSize(v.length)}&amp;screen=1">📺 Watch them together</a>`; };
-  const part = (name, l, sub, btn) => `<section class="coast" id="${coastSlug(name)}"><div class="section-head"><h2>${esc(name)}</h2>${btn}</div>${toldGrid(l, sub)}</section>`, more = 'More ski cams ' + a.at, land = a.at.slice(3), near = c => spotOf(c, []) || c.state || c.countryLabel;
+  const spot = l => { const c = l.find(c => awake(c) && c.loc === 'exact') || l.find(c => c.loc === 'exact' || c.loc === 'city'); return c && c.mla != null ? [+c.mla.toFixed(3), +c.mln.toFixed(3)] : null; };
+  for (const [name, l] of groups) { const s = spot(l); if (s) SNOWNEXT.push([name.split(': ')[0], a.short, `/ski/${a.slug}#${coastSlug(name)}`, thumb(l.find(awake)), ...s]); }
+  const part = (name, l, sub, btn, s) => `<section class="coast" id="${coastSlug(name)}"><div class="section-head"><h2>${esc(name)}</h2>${btn}</div>${s ? `<p class="snowline" data-p="${s.join(',')}" hidden></p>` : ''}${toldGrid(l, sub)}</section>`, more = 'More ski cams ' + a.at, land = a.at.slice(3), near = c => spotOf(c, []) || c.state || c.countryLabel;
   const states = [...new Set(list.filter(awake).map(c => c.state).filter(st => hubStateSet.has(st)))].map(goState), regions = [...new Set(list.map(c => c.region).filter(r => r && r.cc === 'CA'))].map(goRegion), lands = [...new Set(list.map(c => c.country))].filter(co => countrySlug[co]).map(goCountry);
   writeHub({ dir: 'ski', slug: a.slug, list, say, lede: a.text, all: '/browse?kind=ski',
     title: a.title + (a.title.length > 42 ? '' : `: watch ${n} now`) + ' | Watch This Cam',
-    desc: `Live ski cams ${a.at}: ${groups.slice(0, 5).map(g => g[0].split(': ')[0]).join(', ')} and more. See the slopes, the lifts and the snow right now, resort by resort. ${n} cams, free, no sign-up.`,
+    desc: `Live ski cams ${a.at}: ${groups.slice(0, 5).map(g => g[0].split(': ')[0]).join(', ')} and more. See the slopes and the lifts right now, and the new snow in the forecast, resort by resort. ${n} cams, free, no sign-up.`,
     h1: 'Live ski cams ' + a.at,
     intro: `${many(n)} live ski cams${live ? `, ${live === n ? 'all' : live} of them live video` : ''}.${restLine(list)}${pickLine(list, say)}`,
     crumbsHtml: `<a href="/">Home</a> › <a href="/kind/ski.html">${esc(CATS.ski)}</a> › ${esc(a.short)}`,
     crumbLd: [['Home', '/'], [CATS.ski, '/kind/ski'], [a.short]],
     clock: clockLine(a.at, list), buttons: '<a class="btn ghost" href="/live/snowing.html"><span class="roomy">Where is it snowing now?</span><span class="tight">Snowing now</span></a>',
-    chips: `<nav class="coasts" aria-label="Resorts">${groups.map(([name, l]) => `<a class="chip" href="#${coastSlug(name)}">${esc(name.split(': ')[0])} <span class="n">${awakeIn(l)}</span></a>`).join('')}${rest.length ? `<a class="chip" href="#${coastSlug(more)}">More <span class="n">${awakeIn(rest)}</span></a>` : ''}</nav>`,
-    body: groups.map(([name, l]) => part(name, l, () => '', wall(l))).join('\n') + (rest.length ? '\n' + part(more, rest, near, '') : ''),
+    chips: `<nav class="coasts" aria-label="Resorts">${groups.map(([name, l]) => `<a class="chip" href="#${coastSlug(name)}">${esc(name.split(': ')[0])} <span class="n">${awakeIn(l)}</span></a>`).join('')}${rest.length ? `<a class="chip" href="#${coastSlug(more)}">More <span class="n">${awakeIn(rest)}</span></a>` : ''}</nav><p class="snowtop" id="snowtop"${list.filter(c => c.country === 'US').length * 2 > list.length ? ' data-in="1"' : ''} hidden></p>`,
+    after: SNOWNOTE + `<script src="/snow.js?v=${versionOf('snow.js')}" defer></script>`,
+    body: groups.map(([name, l]) => part(name, l, () => '', wall(l), spot(l))).join('\n') + (rest.length ? '\n' + part(more, rest, near, '') : ''),
     links: moreLinks(['Ski cams in other places', SKI.filter(o => o !== a).map(goSki).concat(themeCams['snow-stake-cams'] ? [goTheme(themeBySlug['snow-stake-cams'])] : [])], ['Every kind of cam ' + a.at, states.length ? states : regions.length ? regions : lands]) });
 }
 // ---- Region pages (Bavaria, the Canary Islands, British Columbia...) ----
@@ -2117,7 +2136,7 @@ for (const r of hubRegions) {
   const link = ([t, h, n]) => `<a href="${h}">${esc(t)}${nTag(n)}</a>`, inUS = st => byNumber(hubCities.filter(d => d.st === st && d.name !== st).map(goCity));
   const land = co => `<div class="landrow"><h3>${link(goCountry(co))}</h3><p>${placesIn(co).map(link).join(' ')}</p></div>`;   // a country with regions or towns of its own gets a row, the others share one
   const lands = (l, more) => { const own = l.filter(co => placesIn(co).length), bare = l.filter(co => !placesIn(co).length); return own.map(land).join('') + (more || '') + (bare.length ? `<div class="landrow bare"><p>${bare.map(goCountry).map(link).join(' ')}</p></div>` : ''); };
-  const total = hubCountries.length + hubRegions.length + hubCities.length + hubStates.length, desc = `Every place with live webcams on Watch This Cam: ${hubCountries.length} countries and territories, ${hubStates.length} US states, and ${hubRegions.length + hubCities.length} regions, towns and national parks. Pick a place to see its cams.`;
+  const total = hubCountries.length + hubRegions.length + hubCities.length + hubStates.length, desc = `Every place with live webcams on Watch This Cam: ${hubCountries.length} countries and territories, ${hubStates.length > 50 && hubStates.includes('District of Columbia') ? 'all 50 US states and Washington, D.C.' : hubStates.length + ' US states'}, and ${hubRegions.length + hubCities.length} regions, towns and national parks. Pick a place to see its cams.`;
   hubUrls.push('/places.html');
   fs.writeFileSync(path.join(DIST, 'places.html'), head('All places with live webcams: countries, regions and towns | Watch This Cam', desc, null, '/places.html', [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'All places with live webcams', description: desc, url: SITE_URL + '/places', isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
@@ -2185,7 +2204,7 @@ const snowPts = (() => {
 fs.writeFileSync(path.join(DIST, 'snowpts.js'), 'window.SNOWPTS=' + JSON.stringify(snowPts) + ';');
 // Sun pages: every outdoor cam whose spot is known, one per quarter-degree square, a YouTube cam first so the page can play it.
 const SUN_KINDS = new Set(['beach', 'surf', 'harbour', 'city', 'mountain', 'ski', 'nature', 'landmark', 'volcano', 'weather', 'other']);
-const SUN_NOT = /(nest|feeder|kitten|pupp|\bdogs?\b|\bcats?\b|inside|indoor|\broom\b|studio|\bbar\b|\bpub\b|saloon|aquarium|\bzoo\b|barn|church|chapel|cathedral|shrine|\bmass\b|altar|office|museum|warehouse|stable|hive|tank)/i;
+const SUN_NOT = /(nest|feeder|kitten|pupp|\bdogs?\b|\bcats?\b|inside|indoor|\broom\b|studio|\bbar\b|\bpub\b|saloon|aquarium|\bzoo\b|barn|church|chapel|cathedral|shrine|\bmass\b|altar|gurdwara|sikh temple|golden temple|ganesha|hanuman|vitthal|krishna|gopinathji|swaminarayan|candles|holy cave|sanctuary of st\b|office|museum|warehouse|stable|hive|tank)/i;
 const sunPts = (() => {
   const rank = c => (c.type === 'youtube' ? 0 : isPhoto(c) ? 2 : 1);
   const src = cams.filter(c => awake(c) && (c.loc === 'exact' || c.loc === 'city') && SUN_KINDS.has(c.category) && !SUN_NOT.test(c.was + ' ' + c.name) && !c.themes.includes('indoors') && !c.themes.includes('churches')).sort((a, b) => rank(a) - rank(b));
@@ -2236,14 +2255,16 @@ const LIVE_PAGES = [
     desc: 'The coldest live webcam locations in the world right now, ranked by the current temperature. Click through and watch the snow and ice live.',
     intro: 'Where is it properly cold right now? We check the temperature at our camera locations around the world and rank them, coldest first. Click any one to watch it live.' },
   { slug: 'snowing', mode: 'snow', nav: 'Where it is snowing now', sub: 'Live snow, heaviest first', title: 'Is it snowing right now? Live cams where snow is falling', metaTitle: 'Where is it snowing right now? Live snow webcams | Watch This Cam',
-    desc: 'Live webcams where snow is falling right now, heaviest first. We check the current weather at our camera locations around the world every time you load the page.',
+    desc: 'Live webcams where snow is falling right now, heaviest first, checked every time you load the page. Plus the ski resorts with the most new snow in the forecast.',
     intro: 'Want to watch it snow? We check the weather at our ski and mountain cams and in the colder towns, and list the ones where snow is falling right now. The ones in daylight come first, with the heaviest snow on top. Click any one to watch it live.' },
 ];
 const liveNav = cur => `<nav class="linkrow" style="margin:0 0 18px">${[...LIVE_PAGES.map(l => [l.slug, l.nav]), ['northern-lights', 'Northern lights tonight'], ['earthquakes', 'Earthquakes this week']].filter(x => x[0] !== cur).map(x => `<a href="/live/${x[0]}.html">${x[1]}</a>`).join('')}<a href="/new.html">Newest cams</a></nav>`;
+// "8 cams, 3 live video", counted without the resting ones (area headings of the storm pages)
+const evCount = l => { const on = l.filter(awake), v = on.filter(c => !isPhoto(c)).length; return !on.length ? 'resting at the moment' : `${on.length} ${on.length === 1 ? 'cam' : 'cams'}, ${!v ? 'pictures that refresh' : v < on.length ? v + ' live video' : v === 1 ? 'live video' : 'all live video'}`; };
 const liveLd = (title, desc, p) => [
   { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url: SITE_URL + cleanPath(p), isPartOf: { '@type': 'WebSite', name: 'Watch This Cam', url: SITE_URL + '/' } },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' }, { '@type': 'ListItem', position: 2, name: 'Right now', item: SITE_URL + '/live/' }, { '@type': 'ListItem', position: 3, name: title }] }];
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' }, { '@type': 'ListItem', position: 2, name: 'Right now', item: SITE_URL + '/live/' }, ...(p === '/live/' ? [] : [{ '@type': 'ListItem', position: 3, name: title }])] }];
 const bodyLive = (html, mode) => html.replace('<body>', `<body data-live="${mode}">`);
 const liveUrls = [];
 for (const l of LIVE_PAGES) {
@@ -2251,13 +2272,13 @@ for (const l of LIVE_PAGES) {
   fs.writeFileSync(path.join(DIST, 'live', l.slug + '.html'), bodyLive(head(l.metaTitle, l.desc, null, p, liveLd(l.title, l.desc, p)), l.mode) + header + `
 <main class="wrap article">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/live/">Right now</a> › ${esc(l.nav)}</nav>
-<div class="hubhead"><h1>${esc(l.title)}</h1><p class="lede">${esc(l.intro)}</p></div>
+<div class="hubhead"><h1>${esc(l.title)}</h1><p class="lede">${esc(l.intro)}</p>${l.slug === 'sunrise' ? `<p>Too early or too late? <a href="/guide/sunrise-live-cams">These cams face the morning</a>, in the order the sun reaches them, with a countdown to the next one.</p>` : ''}</div>
 <div class="bignum"><b id="big">…</b><span id="bigtxt">${l.sun ? `Working out where the sun is at ${sunPts.length} camera locations…` : l.mode === 'snow' ? `Checking the weather at ${snowPts.length} places…` : `Checking the temperature at ${nowPts.length} camera locations…`}</span></div>
 ${l.sun ? '<div id="sunplay"></div>\n' : ''}<div class="rank" id="rank"></div>
 ${l.sun ? `<p class="note"><span id="stamp"></span> We work out the sun's position at ${sunPts.length} outdoor camera locations as the page loads. Cloud cover is from the nearest forecast point, so the picture on a cam can differ a little, and not every camera faces the sun. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>.</p>` : `<p class="note"><span id="stamp"></span> ${l.mode === 'snow' ? `We check ${snowPts.length} places each time: ski areas first, then mountains, then towns in the cold parts of the world. It can snow at our other cams too. The weather is from the nearest forecast point, so the picture on a cam can differ a little` : `We check one camera location in each part of the world we cover (${nowPts.length} in all), so this is the ${l.mode === 'warm' ? 'warmest' : 'coldest'} of our cams, not of every place on earth`}. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>.</p>`}
-${liveNav(l.slug)}
+${l.mode === 'snow' && SNOWNEXT.length ? `<div id="snowmark"></div><section id="snownext" hidden><h2 class="subhead">Where the most new snow is on the way</h2><div class="rank" id="nextrank"></div><p class="note">New snow in the forecast for the next three days, at ${SNOWNEXT.length} ski resorts with cams. It comes from weather models, for one spot at each resort. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>.</p></section>\n` : ''}${liveNav(l.slug)}
 </main>
-${l.sun ? YTNOW() : ''}<script src="/${l.sun ? 'sunpts' : l.mode === 'snow' ? 'snowpts' : 'nowpts'}.js?v=${DATAV}"></script><script src="/live.js?v=${versionOf('live.js')}"></script>` + footer);
+${l.sun ? YTNOW() : ''}<script src="/${l.sun ? 'sunpts' : l.mode === 'snow' ? 'snowpts' : 'nowpts'}.js?v=${DATAV}"></script><script src="/live.js?v=${versionOf('live.js')}"></script>${l.mode === 'snow' && SNOWNEXT.length ? `<script>window.SNOWNEXT=${JSON.stringify(SNOWNEXT).replace(/</g, '\\u003c')}</script><script src="/snow.js?v=${versionOf('snow.js')}" defer></script>` : ''}` + footer);
 }
 // Northern lights: NOAA's Kp index + the cams far enough north to see them.
 {
@@ -2332,14 +2353,19 @@ function zonedInstant(local, tz) {
   for (let i = 0; i < 3; i++) { const o = {}; new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(new Date(guess)).forEach(x => o[x.type] = +x.value); guess -= Date.UTC(o.year, o.month - 1, o.day, o.hour % 24, o.minute) - target; }
   return guess;
 }
+// When the sun comes up at a place on a calendar day: its upper edge on a flat horizon, with the usual allowance for the air (0.833 degrees below), by the NOAA formula. Within a minute of the tables of Japan's National Astronomical Observatory.
+// null where it does not come up that day. src/static/sunup.js has the same sums for the browser.
+const sunHigh = (t, la, ln) => { const R = Math.PI / 180, n = t / 864e5 - 10957.5, g = (357.528 + 0.9856003 * n) * R, l = (280.46 + 0.9856474 * n + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * R, e = (23.439 - 4e-7 * n) * R, d = Math.asin(Math.sin(e) * Math.sin(l)), h = ((18.697374558 + 24.06570982441908 * n) % 24 * 15 + ln) * R - Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l)); return Math.asin(Math.sin(la * R) * Math.sin(d) + Math.cos(la * R) * Math.cos(d) * Math.cos(h)) / R; };
+const sunriseOn = (day, la, ln) => { const mid = Date.parse(day + 'T00:00:00Z') - ln / 15 * 36e5, up = t => sunHigh(t, la, ln) >= -0.833; if (up(mid)) return null; for (let m = 4; m <= 720; m += 4) { let b = mid + m * 6e4, a = b - 24e4; if (!up(b)) continue; while (b - a > 5e3) { const k = (a + b) / 2; up(k) ? b = k : a = k; } return Math.round(b / 6e4) * 6e4; } return null; };
+const clock12 = (t, tz) => new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz }).replace(/\s?([AP])M/, (_, x) => ' ' + x.toLowerCase() + 'm');
 const utcStamp = ms => { const d = new Date(ms); return `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')} UTC on ${d.getUTCDate()} ${d.toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' })}`; };
 const pickCam = (m, cat, country) => { const ok = c => m.test(c.was) && (!cat || c.category === cat) && (!country || c.country === country); return cams.find(c => ok(c) && !isPhoto(c)) || cams.find(ok); };
 const ARTICLES = [
   {
-    slug: 'christmas-live-cams', keepOrder: true, title: "Santa's village is live right now, and so are these Christmas markets",
+    slug: 'christmas-live-cams', keepOrder: true, title: "Santa's village is live right now, and so are the squares of these Christmas markets",
     metaTitle: 'Christmas live cams: Santa Claus Village, Christmas markets and lights | Watch This Cam',
     desc: 'Live Christmas webcams: Santa Claus Village in Lapland, the Christmas markets of Vienna, Augsburg, Rothenburg, Krakow and Berlin, the ice rink at Bryant Park and the lights of Leavenworth.',
-    lede: 'December looks good on camera. These are places that go all in: Santa’s own village on the Arctic Circle, the old market squares of Germany, a Bavarian-style town in the American mountains and an ice rink in the middle of Manhattan. They are at their best after dark, local time. We last went through the market pictures on 21 December. Some markets pack up before Christmas Day, so a square can look empty if you come late. The small ones marked as photos refresh every few minutes, the rest are live video.',
+    lede: 'December looks good on camera. These are places that go all in: Santa’s own village on the Arctic Circle, the old market squares of Germany, a Bavarian-style town in the American mountains and an ice rink in the middle of Manhattan. They are at their best after dark, local time. Most of the German markets closed by Christmas Eve, so many of these squares are quiet again, and the lines below tell you what stood there in Advent. Still open: Berlin by the Neptune Fountain until 3 January, Prague and Bolzano until 6 January, and Zagreb until 7 January. The small ones marked as photos refresh every few minutes, the rest are live video.',
     picks: [
       { id: 'santa-claus-village', why: 'Santa Claus Village in Rovaniemi, Finland, right on the Arctic Circle. In December it gets only a couple of hours of daylight.' },
       { id: 'vienna-rathausplatz', why: "The Christmas market on Rathausplatz in Vienna, from above, with part of the ice rink." },
@@ -2440,7 +2466,7 @@ const ARTICLES = [
       { vid: 'VXo0VqVcbK4', tz: 'America/New_York', why: "Times Square in New York, where the ball drops at midnight." },
       { vid: '0r5sNl5MTj8', tz: 'America/Toronto', why: "Toronto and the CN Tower." },
       { id: 'lyall-bay-wellington', tz: 'Pacific/Auckland', why: 'Lyall Bay in Wellington, the capital of New Zealand, from the hills above. New Zealand is one of the first countries to see the new year.' },
-      { id: 'gwangalli-beach-and-gwangan-bridge-busan', tz: 'Asia/Seoul', why: 'Gwangalli Beach and the Gwangan Bridge in Busan, South Korea.' },
+      { id: 'busan-the-gwangan-bridge-from-the-beach', tz: 'Asia/Seoul', why: 'Gwangalli Beach and the Gwangan Bridge in Busan, South Korea.' },
       { id: 'signal-hill-and-cape-town-city-centre', tz: 'Africa/Johannesburg', why: 'Signal Hill and the centre of Cape Town.' },
       { id: 'erasmus-bridge-and-kop-van-zuid-rotterda', tz: 'Europe/Amsterdam', why: 'The Erasmus Bridge in Rotterdam, the traditional setting for the Netherlands’ national New Year fireworks.' },
       { id: 'auckland-viaduct-harbour-and-the-harbour', tz: 'Pacific/Auckland', why: 'Viaduct Harbour in Auckland, one of the first big cities to see the new year. Its midnight fireworks go up from the Sky Tower.' },
@@ -2450,7 +2476,7 @@ const ARTICLES = [
       { id: 'sacr-c-ur-de-montmartre', tz: 'Europe/Paris', why: 'The Sacré-Cœur on the hill of Montmartre. Paris holds its countdown on the Champs-Élysées, with fireworks at the Arc de Triomphe.' },
       { vid: 'P-NlDyi02LM', tz: 'Europe/London', why: 'London Bridge and the Thames, with the towers of the City behind. The fireworks are upriver from here, at the London Eye.' },
       { vid: 'q-_5Nu01tl8', tz: 'America/Santiago', why: 'Valparaíso bay in Chile, from the hill of Cerro Barón. The New Year fireworks here are fired from barges along the bay, one of the biggest displays in South America.' },
-      { vid: 'DhkGXCgqWjg', tz: 'America/Vancouver', why: 'Vancouver Harbour and the white sails of Canada Place.' },
+      { vid: 'DhkGXCgqWjg', tz: 'America/Vancouver', why: 'Vancouver Harbour from above the rooftops. The camera moves: you may get the lit-up sails of Canada Place, or the cranes of the port.' },
       { id: 'petropavlovsk-kamchatsky-west', tz: 'Asia/Kamchatka', why: 'A lit New Year tree on the square by the bay in Petropavlovsk-Kamchatsky, on the Pacific side of Russia. Midnight gets here an hour after New Zealand.' },
       { id: 'brisbane-the-city-skyline', tz: 'Australia/Brisbane', why: 'The Brisbane skyline. Queensland does not put its clocks forward in summer, so its midnight comes an hour after Sydney’s.' },
       { id: 'bangkok-the-chao-phraya-river', tz: 'Asia/Bangkok', why: 'The Chao Phraya, the big river through Bangkok. This year’s fireworks at the Iconsiam centre are to stretch along 1.4 kilometres of it. The camera’s own clock is a year behind.' },
@@ -2471,6 +2497,68 @@ const ARTICLES = [
     ],
   },
   {
+    // Until 1 January: the first sunrise of the new year. After that the same page shows where the sun comes up next, on any day (src/static/sunup.js). The times are worked out from the place of each cam.
+    slug: 'sunrise-live-cams', sun: true, keepOrder: true,
+    title: NYEAR ? `The first sunrise of ${NYEAR}, live` : 'Sunrise, live: where the sun comes up next',
+    metaTitle: NYEAR ? `First sunrise of ${NYEAR}, live: watch it go round the world | Watch This Cam` : 'Sunrise live cams: where the sun comes up next | Watch This Cam',
+    desc: NYEAR ? `Follow the first sunrise of ${NYEAR} round the world on {n} live cams, from New Zealand and Japan to Dublin, New York and Hawaii, with a countdown and every time in your own time zone.` : '{n} live cams that look into the morning, in the order the sun reaches them: New Zealand, Japan, Kenya, Dublin, New York, Hawaii. With a countdown to the next sunrise and the times in your own time zone.',
+    lede: NYEAR ? `The first morning of ${NYEAR} takes a little over a day to get round the world. These {n} cams are in the order the sun reaches them, from a lighthouse in New Zealand to the ski trails of Fairbanks in Alaska.` : 'The sun is always coming up somewhere. These {n} cams look into the morning, and the ones where it happens next are at the top.',
+    picks: [
+      { vid: 't0nYqriNf-w', place: 'Castlepoint, New Zealand', why: 'New Zealand has the new day before almost anybody else. This lighthouse has stood on its rock since 1913, and if you set sail due east from here the next land you meet is Chile.' },
+      { vid: 'Mm_zVDDUeNA', place: 'Dunedin, New Zealand', why: 'A royal albatross on its nest, on a windy headland near Dunedin. The parents take turns on the egg for about eleven weeks, and the chicks usually begin to hatch in January.' },
+      { vid: '5uZa3-RMFos', place: 'Sydney, Australia', why: 'The Opera House and the bridge at first light. On New Year’s Day the sun is up here less than six hours after the midnight fireworks.' },
+      { vid: 'I7OY3JC15EE', place: 'Brisbane, Australia', why: 'The first sun turns the towers of Brisbane orange. Queensland does not put its clocks forward for the summer, so around New Year that is before five in the morning.' },
+      { vid: 'poluvhrt6Dk', place: 'Chichijima, Japan', why: 'A small island far out in the Pacific that belongs to Tokyo. The ship from the city takes 24 hours to get here, and around New Year the sun arrives half an hour before the city sees it.' },
+      { vid: 'Zef3_DjzaLw', place: 'Otake beach, Japan', why: 'A long beach on the east coast, looking straight out over the Pacific. On a clear morning the sun comes right up out of the water.' },
+      { vid: '_Upz1dlQgpg', place: 'Shimoda, Japan', why: 'The name of this beach, Shirahama, means white beach. In winter the sun climbs out of the sea right in front of the camera.' },
+      { vid: 'F2NbYrc-gBU', place: 'Mount Fuji, Japan', why: 'The sun comes up behind you here, so watch the mountain. On a clear winter morning its snow turns pink before the lake gets any sun at all. The Japanese call that beni-fuji, crimson Fuji.' },
+      { vid: 'jJ4Juhl8Iq0', place: 'Omaezaki, Japan', why: 'A white lighthouse on a cape, with the open Pacific beside it. In winter the sun comes up to the left of the tower.' },
+      { vid: 'r06QHbh05qM', place: 'Homigot, South Korea', why: 'This is Sunrise Square, on the east coast of Korea. There is a festival here at New Year, and about 50,000 people came to see the first sunrise of 2026.' },
+      { vid: 'X_fchztvqI0', place: 'Sanxiantai, Taiwan', why: 'Black rocks in the Pacific and a footbridge with eight arches. The bridge is shut for repairs until the end of 2027, but the shore stays open for the sunrise.' },
+      { vid: 'xbojeDKjcaM', place: 'Erliao, Taiwan', why: 'A lookout over bare, pale hills in the south of Taiwan. People drive up here in the dark just to see the sun rise, and New Year’s morning is a favourite day for it.' },
+      { vid: 'n8lmPY3dEfA', place: 'Nha Trang, Vietnam', why: 'Palm trees along the beach road, and a wide bay that faces the morning.' },
+      { vid: 'OGf_z2UwFFY', place: 'Koh Samui, Thailand', why: 'Chaweng Noi, a bay on the east side of the island, seen from the hill above it.' },
+      { vid: 'GNoIvcevusg', place: 'Phuket, Thailand', why: 'Most of Phuket’s famous beaches face the sunset. Cape Panwa looks the other way, and the sun comes up over open sea with ships waiting on the horizon.' },
+      { id: 'khumjung-north-east-mount-everest', place: 'Khumjung, Nepal', why: 'Everest stands at the far end of this valley. On a clear morning the highest peaks have the sun long before the red roofs do. It is a still picture, with a new one every ten minutes.' },
+      { vid: 'XyPU5-pNg5E', place: 'Amboseli, Kenya', why: 'A waterhole near Kilimanjaro, the highest mountain in Africa. Look early, for later in the day the mountain often hides in cloud. Elephants, giraffes and zebras come here to drink.' },
+      { vid: 'v8RhfWqPDl8', place: 'Gonubie, South Africa', why: 'A beach near East London that looks out over the Indian Ocean. It is high summer here at New Year, and the sun is up at five.' },
+      { vid: 'sXWLXNSGX68', place: 'Plettenberg Bay, South Africa', why: 'The bay curves round so far here that in midsummer the sun rises over the sea, beside the hotel on the rocks at the end of the beach.' },
+      { vid: 'Y3v2WGY-SDc', place: 'Jerusalem', why: 'The dawn prayers at the Western Wall have gone on for decades. When Pope Francis came in 2014, his visit had to be planned around them.' },
+      { vid: 'kOzNBWZlfHk', place: 'Rhodes, Greece', why: 'A dark beach on the east side of the island, with nothing but sea and sky in front of it.' },
+      { vid: 'yifiJNYlRMI', place: 'Santa Cesarea Terme, Italy', why: 'Close to the easternmost point of Italy, so the country’s day begins about here. At New Year the town of Otranto, up the coast, greets the first sunrise with a concert on the seafront.' },
+      { vid: 'KzCLTPAFvs0', place: 'Canyamel, Mallorca', why: 'A sandy cove on the east coast of Mallorca. In the middle of winter the sun takes until eight in the morning to get here.' },
+      { vid: 'aayN5gdk1O0', place: 'Puerto Williams, Chile', why: 'A small town on the Beagle Channel, not far from Cape Horn. Around New Year the night lasts less than seven hours, and the sun is up again before five.' },
+      { vid: 'I0A2zRu1R0Q', place: 'Sandown, Isle of Wight', why: 'A camera right above the beach, looking out over the open sea. Around New Year the sun comes up out of the English Channel just after eight.' },
+      { vid: 'orCBauPfINw', place: 'Copacabana, Rio de Janeiro', why: 'On New Year’s morning the sun comes up over a beach that has been dancing all night. On any other day the early swimmers have it to themselves.' },
+      { vid: 'oxx7MqjhOpw', place: 'Dublin Bay, Ireland', why: 'Dublin Bay looks east, so the city gets its sun straight from the Irish Sea. Around New Year that is not until twenty to nine. The two tall chimneys are at Poolbeg.' },
+      { vid: 'd2Ii5ybhbQY', place: 'Edinburgh, Scotland', why: 'Arthur’s Seat and the cliffs of Salisbury Crags, what is left of an old volcano in the middle of the city. Around New Year the sun does not get over the horizon until a quarter to nine.' },
+      { vid: 'BVKRAzTSnB0', place: 'Atacama Desert, Chile', why: 'The white dishes of the ALMA observatory on a high, bare desert plain. By night this camera is one of the best places on the site to look at the stars.' },
+      { vid: '79yBWYzMkeg', place: 'Manaus, Brazil', why: 'The Amazon, so wide here that it looks like a lake. Not far away the dark water of the Rio Negro meets the pale water of the Solimões, and the two run side by side for miles.' },
+      { vid: '2IQmpCXbOmM', place: 'Maho Beach, Sint Maarten', why: 'The runway beside the beach where jets come in just above people’s heads. The sun comes up behind the airport.' },
+      { vid: 'SGCQH39LHi0', place: 'St. John, US Virgin Islands', why: 'The owner of this camera has written the names of the islands into the picture: Jost Van Dyke, Thatch, Tortola. Everything on the far side of the water is British.' },
+      { vid: 'VR_kwFbDHZY', place: 'Nonsuch Island, Bermuda', why: 'An island kept for nature. The cahow breeds here, a seabird that everybody thought had died out, until 18 pairs were found in 1951.' },
+      { vid: '6U3WSsDAtEY', place: 'Akureyri, Iceland', why: 'In the north of Iceland the sun is in no hurry in winter. Around New Year it comes up at about half past eleven, and by three it has gone again.' },
+      { vid: 'rdeoEeJ00xA', place: 'Deerfield Beach, Florida', why: 'The fishing pier on the left and, in winter, the sun coming up out of the Atlantic just to the right of it.' },
+      { vid: 'bADuEmp3ZMw', place: 'Bar Harbor, Maine', why: 'The National Park Service says the top of Cadillac Mountain, just behind this shore, is the first place in the country to see the sun from early October to early March. Down here by the water it shows a few minutes later.' },
+      { vid: 'GKOyGoRE0Tg', place: 'Myrtle Beach, South Carolina', why: 'This one looks straight out to sea from a hotel. In winter the sun lands right in the middle of the picture.' },
+      { vid: '1kvGNR_A3DY', place: 'New York', why: 'Lower Manhattan seen from Brooklyn, across the East River. The sun is behind the camera, so it is the towers that light up first.' },
+      { id: 'chicago-the-lakefront-and-the-towers', place: 'Chicago', why: 'There is nothing east of these towers but Lake Michigan. On a clear morning the whole front row turns gold.' },
+      { vid: 'EbVlhVeD3jA', place: 'Duluth, Minnesota', why: 'The Aerial Lift Bridge stands out against the morning sky, with Lake Superior behind it.' },
+      { vid: 'QiSW5YHmdx4', place: 'Monument Valley', why: 'The great red rocks on the border of Utah and Arizona. The first sun picks them out one by one.' },
+      { vid: 'OUB8NDFSmFI', place: 'San Diego, California', why: 'The sun comes up over the hills across the bay and lays a strip of gold on the water.' },
+      { vid: '0oBe5v9g2ok', place: 'Grand Teton, Wyoming', why: 'The sun is behind you here. The jagged peaks of the Tetons catch it first and turn pink while the valley is still in the shade.' },
+      { vid: 'awxz_oIlJE0', place: 'Mammoth Mountain, California', why: 'This one stands by the top lift station. The jagged peaks across the valley catch the sun before anything else does.' },
+      { vid: 'CXYr04BWvmc', place: 'San Francisco, California', why: 'The Bay Bridge leaves the city towards the east, so in the morning the light comes from behind it.' },
+      { vid: 'GHEmhcWjiTE', place: 'Vancouver, Canada', why: 'The towers of downtown across the harbour, often with their lights still on when the day begins. In the middle of winter that is not before nine in the morning.' },
+      { vid: 'OVcVOJYXUsc', place: 'Mauna Kea, Hawaii', why: 'Telescope domes on top of a volcano, more than four thousand metres up and usually above the clouds. When the sun comes up, the astronomers can go to bed.' },
+      { vid: 'cU5qRVlQVOs', place: 'Waikiki, Hawaii', why: 'In winter the sun comes up beside Diamond Head, behind the hotel towers of Waikiki.' },
+      { vid: 'tuj4OvU6UZI', place: 'Kauai, Hawaii', why: 'Palm trees and black rocks on the south coast of Kauai, which gets the morning a few minutes after Honolulu.' },
+      { vid: '61pi8UjLOlo', place: 'Anchorage, Alaska', why: 'Small planes park on this lake, on floats in summer and on skis in winter. Around New Year the sun does not get up before ten in the morning.' },
+      { vid: 'Q9gXthAMBaM', place: 'Fairbanks, Alaska', why: 'On New Year’s Day this is the last sunrise on the page. The sun comes up shortly before eleven, and four hours later it is gone again.' },
+    ],
+    foot: 'The times are for a flat horizon. Behind hills, houses or clouds the sun shows itself later, and high up on a mountain a little earlier. On New Year’s Day it does not come up at all in the far north: <a href="/city/tromso">Tromsø</a> has to wait until the middle of January, and Utqiaġvik in Alaska until late January. For every cam where the sun is rising this minute, see <a href="/live/sunrise">sunrises happening now</a>.',
+  },
+  {
     slug: 'holy-places-live-cams', keepOrder: true,
     title: 'Holy places around the world, live',
     metaTitle: 'Holy places live: Mecca, Lourdes, the Western Wall and more | Watch This Cam',
@@ -2487,7 +2575,7 @@ const ARTICLES = [
       { vid: 'agwPooMFe7o', why: 'Carlo Acutis died of leukaemia at fifteen and was made a saint in September 2025. He lies here in jeans and trainers.' },
       { id: 'jasna-g-ra-monastery-cz-stochowa', why: 'Poland’s best loved picture, the Black Madonna. People come at nine every evening to pray before it for their country.' },
       { id: 'medjugorje-apparition-hill', why: 'In 1981 six young people said they had seen Our Lady on this hill. Pilgrims have climbed over its stones ever since.' },
-      { vid: 'NRwTZljh_MU', why: 'A chapel in a cave, in the green mountains of the north of Spain. The statue is a copy: the first one was lost in a fire in 1777.' },
+      { vid: 'NRwTZljh_MU', why: 'A chapel in a cave, in the green mountains of the north of Spain. The first statue was lost in a fire in 1777. The one there now is centuries old too, and was given by the cathedral in Oviedo.' },
       { id: 'mexico-city-bas-lica-de-guadalupe', why: 'In the days around 12 December more than twelve million people come here. At midnight they sing Las Mañanitas to Our Lady, as Mexicans do on a birthday.' },
       { vid: 'YxEy7X5gfMA', why: 'A church with eight sides beside the St Lawrence river, where pilgrims come from all over Canada.' },
       { h: 'The Western Wall in Jerusalem', id: 'jerusalem-the-western-wall', why: 'Open day and night, all year. People leave their prayers on slips of paper between the stones. Twice a year they are taken out to make room for new ones.' },
@@ -3065,10 +3153,11 @@ const GUIDE_DATES = (() => { try { return JSON.parse(fs.readFileSync(path.join(R
 const GUIDE_MISS = [], GUIDE_WHY = {};   // the line a guide wrote about a cam, for the find-a-cam tool (seasonal guides left out: their lines go stale)
 for (const a of ARTICLES) {
   const resolved = [], seen = new Set(); let group = '';   // a pick with h starts a new group, with that as its heading
-  for (const pk of a.picks) { if (pk.h) group = pk.h; const c = pk.vid ? cams.find(x => x.videoId === healed(pk.vid)) : pk.id ? cams.find(x => x.id === pk.id) : pickCam(pk.m, pk.cat, pk.country); if (!c && pk.id) GUIDE_MISS.push(a.slug + ': ' + pk.id); if (c && !seen.has(c.id)) { seen.add(c.id); resolved.push({ c, why: pk.why, tz: pk.tz, h: group }); } }
+  for (const pk of a.picks) { if (pk.h) group = pk.h; const c = pk.vid ? cams.find(x => (x.videoId || x.vid0) === healed(pk.vid)) : pk.id ? cams.find(x => x.id === pk.id) : pickCam(pk.m, pk.cat, pk.country); if (!c && pk.id) GUIDE_MISS.push(a.slug + ': ' + pk.id); if (c && !seen.has(c.id)) { seen.add(c.id); resolved.push({ c, why: pk.why, tz: pk.tz, h: group, place: pk.place }); } }
   { const up = resolved.filter(r => awake(r.c)); if (up.length >= 3) resolved.splice(0, resolved.length, ...up); }   // a stopped cam comes back to the guide when it wakes
   if (resolved.length < 3) continue;
   if (a.moment) { for (const r of resolved) r.at = (r.c.tz || r.tz) ? zonedInstant(a.moment, clockOf(r.c.tz || r.tz)) : null; resolved.sort((x, y) => (x.at || 9e15) - (y.at || 9e15)); }
+  if (a.sun) { for (const r of resolved) r.at = r.c.mla == null ? null : sunriseOn(NYEAR ? NYEAR + '-01-01' : TODAY, r.c.mla, r.c.mln); resolved.splice(0, resolved.length, ...resolved.filter(r => r.at).sort((x, y) => x.at - y.at)); a.lede = a.lede.replace('{n}', resolved.length); a.desc = a.desc.replace('{n}', resolved.length); }
   if (a.lede.includes('{midnights}')) a.lede = a.lede.replace('{midnights}', new Set(resolved.map(r => r.at).filter(Boolean)).size);
   if (!a.moment && !a.keepOrder) resolved.sort((x, y) => (x.c.type === 'image' ? 1 : 0) - (y.c.type === 'image' ? 1 : 0)); // live video first (list order otherwise kept)
   if (a.slug === 'christmas-live-cams') resolved.forEach(r => { XMAS_WHY[r.c.id] = r.why; });
@@ -3076,7 +3165,7 @@ for (const a of ARTICLES) {
   if (a.slug === 'new-years-eve-live-cams') NY_SET.push(...resolved.filter(r => r.at).map(r => [r.at, r.c.id]));
   const p = `/guide/${a.slug}.html`;
   articleUrls.push({ p, slug: a.slug, title: a.title, desc: a.desc, n: resolved.length, cams: resolved.map(r => r.c) });
-  if (!/christmas|new-year|halloween|december|winter|santa/.test(a.slug) || (XMAS_ON && a.slug === 'christmas-live-cams')) for (const r of resolved) if (r.why && !GUIDE_WHY[r.c.id]) GUIDE_WHY[r.c.id] = r.why;
+  if (!/christmas|new-year|halloween|december|winter|santa|sunrise/.test(a.slug) || (XMAS_ON && a.slug === 'christmas-live-cams')) for (const r of resolved) if (r.why && !GUIDE_WHY[r.c.id]) GUIDE_WHY[r.c.id] = r.why;
   for (const r of resolved) (FEATURED[r.c.id] = FEATURED[r.c.id] || []).push({ p, title: a.title });
   // Share/OG image: prefer a YouTube thumbnail (stable, daytime) over a live image-cam snapshot (can be dark/flaky).
   const ogPick = resolved.find(r => isYT(r.c)) || resolved[0];
@@ -3092,24 +3181,28 @@ for (const a of ARTICLES) {
       { '@type': 'ListItem', position: 3, name: a.title }] },
   ];
   const nyGuide = a.slug === 'new-years-eve-live-cams' && NY_ON, nights = nyGuide ? [...new Set(resolved.map(r => r.at).filter(Boolean))].map(t => { const l = resolved.filter(r => r.at === t), star = l.find(r => r.c.id === nyAt(t)[1]) || l[0]; return [t, nyAt(t)[0] || star.c.countryLabel, star.c.id]; }) : [];
-  const picksHtml = resolved.map(({ c, why, at, h }, i) => `${h && h !== (resolved[i - 1] || {}).h ? `</div>\n<div class="section-head"><h2>${esc(h)}</h2></div>\n<div class="picklist">` : ''}<article class="pick"${at && nyGuide ? ` data-t="${at}"` : ''}>
+  const picksHtml = resolved.map(({ c, why, at, h }, i) => `${h && h !== (resolved[i - 1] || {}).h ? `</div>\n<div class="section-head"><h2>${esc(h)}</h2></div>\n<div class="picklist">` : ''}<article class="pick"${at && nyGuide ? ` data-t="${at}"` : a.sun ? ` data-id="${c.id}"` : ''}>
 <a class="pthumb" href="/cam/${c.id}.html">${livePill(c)}<img loading="lazy" ${ONERR} src="${thumb(c)}" alt="${esc(c.name)}"></a>
 <div class="pbody"><h3><a href="/cam/${c.id}.html">${esc(c.name)}</a></h3>
-<p class="pwhere">${esc([c.countryLabel, c.catLabel].filter(Boolean).join(' · '))}</p>${at ? `\n<p class="pwhen" data-t="${new Date(at).toISOString()}">${esc(a.momentLabel || 'It happens')} there at ${utcStamp(at)}</p>` : ''}
+<p class="pwhere">${esc([c.countryLabel, c.catLabel].filter(Boolean).join(' · '))}</p>${a.sun ? `\n<p class="pwhen">${NYEAR ? `First sunrise of ${NYEAR}: ${clock12(at, clockOf(c.tz))} on 1 January there (${utcStamp(at)})` : `Sunrise there these days: about ${clock12(at, clockOf(c.tz))}`}</p>` : at ? `\n<p class="pwhen" data-t="${new Date(at).toISOString()}">${esc(a.momentLabel || 'It happens')} there at ${utcStamp(at)}</p>` : ''}
 <p>${esc(why)}</p><a class="plink" href="/cam/${c.id}.html">${isPhoto(c) ? 'Open the camera' : 'Watch live'} →</a></div></article>`).join('');
   fs.writeFileSync(path.join(DIST, 'guide', a.slug + '.html'), head(a.metaTitle || a.title, a.desc, img, p, ld) + header + `
 <main class="wrap article">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/guide/">Guides</a> › ${esc(a.title)}</nav>
-<div class="hubhead"><h1>${esc(a.title)}</h1><p class="lede">${esc(a.lede)}</p>${a.slug === 'christmas-live-cams' && XMAS_ON ? '<div class="actions"><a class="btn" href="/wall#mode=christmas&amp;n=6&amp;zoom=60">🎄 Watch the squares on your TV</a></div>' : ''}${a.slug === 'new-years-eve-live-cams' && NY_ON ? '<div class="actions"><a class="btn" href="/wall#mode=newyear&amp;n=6&amp;zoom=60">🎆 Follow midnight on your TV</a></div><p style="margin-top:12px">One wall that moves from city to city as midnight arrives. On a TV, type <b>watchthiscam.com/midnight</b>.</p>' : ''}</div>
-${nyGuide ? `<a class="nowstripe here nynext" id="nynext" href="/cam/${nights[0][2]}.html"><b>🎆 Next midnight</b> <span>${esc(nights[0][1])}</span><em>Watch →</em></a>\n` : ''}<div class="picklist">${picksHtml}</div>${a.foot ? `\n<p class="note">${a.foot}</p>` : ''}${nyGuide ? `
-<div class="section-head"><h2>All ${nights.length} midnights, in your own time</h2></div>
-<ul class="nytimes">${nights.map(([t, n, id]) => `<li><a href="/cam/${id}.html">${esc(n[0].toUpperCase() + n.slice(1))}</a><time datetime="${new Date(t).toISOString()}">${utcStamp(t)}</time></li>`).join('')}</ul>` : ''}
+<div class="hubhead"><h1>${esc(a.title)}</h1><p class="lede">${esc(a.lede)}</p>${a.slug === 'christmas-live-cams' && XMAS_ON ? '<div class="actions"><a class="btn" href="/wall#mode=christmas&amp;n=6&amp;zoom=60">🎄 Watch the squares on your TV</a></div>' : ''}${a.slug === 'new-years-eve-live-cams' && NY_ON ? '<div class="actions"><a class="btn" href="/wall#mode=newyear&amp;n=6&amp;zoom=60">🎆 Follow midnight on your TV</a></div><p style="margin-top:12px">One wall that moves from city to city as midnight arrives. On a TV, type <b>watchthiscam.com/midnight</b>.</p>' : ''}${a.sun ? `<div class="actions"><a class="btn" href="/wall#mode=sun&amp;up=1&amp;n=6&amp;zoom=60">🌅 Put the sunrise on your TV</a></div>` : ''}</div>
+${nyGuide ? `<a class="nowstripe here nynext" id="nynext" href="/cam/${nights[0][2]}.html"><b>🎆 Next midnight</b> <span>${esc(nights[0][1])}</span><em>Watch →</em></a>\n` : a.sun ? `<a class="nowstripe here nynext" id="nynext" href="/cam/${resolved[0].c.id}.html"><b>🌅 ${NYEAR ? 'First sunrise of ' + NYEAR : 'Next sunrise'}</b> <span>${esc(resolved[0].place)}</span><em>Watch →</em></a>\n` : ''}<div class="picklist">${picksHtml}</div>${nyGuide ? `\n<p class="tip"><b>Missed a midnight?</b> On most of these players you can pull the red bar back, as far as twelve hours. And when the last party is over, <a href="/guide/sunrise-live-cams">follow the first sunrise of ${NYEAR}</a>.</p>` : a.sun ? `\n<p class="tip"><b>Slept through one?</b> On most of these players you can pull the red bar back, as far as twelve hours, and watch the sun come up after all.</p>\n<p class="tip"><b>On a TV:</b> type watchthiscam.com/tv/sun for a wall of cams where the sun is coming up or going down at that moment.${NYEAR ? ` On New Year’s Eve that means the last sunsets of ${NYEAR - 1} next to the first sunrises of ${NYEAR}.` : ''}</p>` : ''}${a.foot ? `\n<p class="note">${a.foot}</p>` : ''}${nyGuide ? `
+<div class="section-head"><h2>The ${nights.length} midnights on this page, in your own time</h2></div>
+<ul class="nytimes">${nights.map(([t, n, id]) => `<li><a href="/cam/${id}.html">${esc(n[0].toUpperCase() + n.slice(1))}</a><time datetime="${new Date(t).toISOString()}">${utcStamp(t)}</time></li>`).join('')}</ul>` : ''}${a.sun ? `
+<div class="section-head"><h2>All ${resolved.length} places, in your own time</h2></div>
+<ul class="nytimes">${resolved.map(r => `<li data-id="${r.c.id}"><a href="/cam/${r.c.id}.html">${esc(r.place)}</a><time>${utcStamp(r.at)}</time></li>`).join('')}</ul>` : ''}
 ${guideTrips(a.slug)}
 <div style="margin:8px 0 40px"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a> <a class="btn ghost" href="/guide/">More guides</a></div>
 </main>${a.moment ? `
 <script>(function(){[].forEach.call(document.querySelectorAll('.pwhen'),function(e){var d=new Date(e.dataset.t);if(isNaN(d))return;e.textContent=${inlineJson(a.momentLabel || 'It happens')}+' there: '+d.toLocaleString([], {weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})+' your time';});})();</script>` : ''}${nyGuide ? `
 <script>window.NYT=${inlineJson(nights)};</script>
-<script src="/newyear.js?v=${versionOf('newyear.js')}" defer></script>` : ''}` + footer);
+<script src="/newyear.js?v=${versionOf('newyear.js')}" defer></script>` : ''}${a.sun ? `
+<script>window.SUNUP=${inlineJson({ y: NYEAR, c: Object.fromEntries(resolved.map(r => [r.c.id, [+r.c.mla.toFixed(4), +r.c.mln.toFixed(4), clockOf(r.c.tz), NYEAR ? r.at : 0, r.place]])) })};</script>
+<script src="/sunup.js?v=${versionOf('sunup.js')}" defer></script>` : ''}` + footer);
 }
 // "Featured in": a cam that a guide picks links back to that guide.
 settle();
@@ -3140,14 +3233,15 @@ ${MENUPICK}
 // conditions at each camera. An event stops being advertised on the homepage after its "until" date.
 const camById = {}; cams.forEach(c => camById[c.id] = c);
 const longDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const eventCard = (c, at) => { let h = card(c).replace(/<\/span>(<\/div><\/a>|<\/a><\/div>)$/, '</span><span class="cond"></span>$1'); const p = c.loc === 'exact' ? [c.mla, c.mln] : at || (c.loc === 'city' ? [c.mla, c.mln] : null); if (p) h = h.replace(/^<(a|div) class="card"/, `<$1 class="card" data-la="${p[0]}" data-ln="${p[1]}"`); return h; };
+const newestOnly = h => h.replace(/ data-day="[^"]*" data-src="\/thumbs\/[^"]*"/g, '');   // a storm page keeps the newest picture after dark, never our stored one by daylight
+const eventCard = (c, at) => { let h = newestOnly(card(c)).replace(/<\/span>(<\/div><\/a>|<\/a><\/div>)$/, '</span><span class="cond"></span>$1'); const p = c.loc === 'exact' ? [c.mla, c.mln] : at || (c.loc === 'city' ? [c.mla, c.mln] : null); if (p) h = h.replace(/^<(a|div) class="card"/, `<$1 class="card" data-la="${p[0]}" data-ln="${p[1]}"`); return h; };
 // The cams come first (the owner's wish, 26 December 2026: "prioritize the cams at the top of the article, not the bottom"): one or two short sentences, three cams to start with, all the cams by area,
 // and only then the rest of the opening, the forecasts, the warnings and the map. newsOpen cuts events.json's "lede" into the two parts.
 const newsOpen = t => { const m = /^(.{40,260}?[.!?])\s+(?=[A-Z])/.exec(t); if (!m) return [t, '']; let rest = t.slice(m[0].length); const c = /(?:^|\s)(These are the [^.]*?)(?:, with the warnings[^.]*)?\.(?=\s|$)/.exec(rest); if (c) rest = (rest.slice(0, c.index) + ' ' + rest.slice(c.index + c[0].length)).trim(); return [m[1] + (c ? ' ' + c[1] + '.' : ''), rest]; };
 // Above the areas come the three best cams of the whole page. "start" in events.json names them (an id, or [id, sentence]), a resting one is passed over, and so is one whose card only shows an old picture its owner uploaded instead of the view right now; any place left goes to the best looking video of another group.
 const newsStart = (ev, secs) => { const own = (ev.start || []).map(x => [].concat(x)).map(([id, say]) => [camById[id], say]).filter(x => x[0] && awake(x[0]) && !isFW(x[0]) && realFrame(x[0])).map(([c, say]) => [c, say || c.why || '']), used = secs.filter(s => s.cams.some(c => own.some(x => x[0] === c)));
   const nowFirst = (a, b) => realFrame(b) - realFrame(a) || LOOKS[b.id] - LOOKS[a.id], best = secs.filter(s => !used.includes(s)).map(s => s.cams.filter(c => c.why && awake(c) && !isFW(c) && !isPhoto(c) && (LOOKS[c.id] || 0) >= 4).sort(nowFirst)[0]).filter(Boolean).sort(nowFirst).map(c => [c, c.why]);
-  const l = own.concat(best).slice(0, 3); return l.length === 3 && secs.reduce((n, s) => n + s.cams.length, 0) >= 12 ? startCards(l, () => '', cardWith) : ''; };
+  const l = own.concat(best).slice(0, 3); return l.length === 3 && secs.reduce((n, s) => n + s.cams.length, 0) >= 12 ? newestOnly(startCards(l, () => '', cardWith)) : ''; };
 // What the forecasters say: the place in bold; a long list shows six lines and opens with a tap.
 const factRow = f => { const m = /^([^:]+): /.exec(f.t), lead = m && m[1].split(' ').length <= 20 ? m : null; return `<li${f.end ? ` data-end="${esc(f.end)}"` : ''}>${lead ? `<strong>${esc(lead[1])}:</strong> ` : ''}${esc(lead ? f.t.slice(lead[0].length) : f.t)} <span class="src">Source: ${esc(f.src)}.</span></li>`; };
 const factRows = l => { const n = l.length > 8 ? 6 : l.length; return `<ul class="factlist">${l.slice(0, n).map(factRow).join('')}</ul>${l.length > n ? `\n<details class="morewarn"><summary>Show the other ${l.length - n}</summary><ul class="factlist">${l.slice(n).map(factRow).join('')}</ul></details>` : ''}`; };
@@ -3178,8 +3272,8 @@ ${ev.map !== false ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/
 <div class="hubhead"><p class="dateline"><span id="evstate" data-until="${isLive ? ev.until || '' : ''}">${standing ? 'Always on · ' : isLive ? '<span class="livedot"></span>Happening now · ' : 'This event has passed · '}</span>Published ${longDate(ev.published)}${ev.updated && ev.updated !== ev.published ? ' · updated ' + longDate(ev.updated) : ''}</p>
 <h1>${esc(ev.title)}</h1><p class="lede">${esc(open)}</p>${further.length ? `<p class="further">Further down: ${further.map(([h, t]) => `<a href="${h}">${t}</a>`).join(', ')}.</p>` : ''}</div>
 ${newsStart(ev, secs)}
-${secs.length > 2 ? `<nav class="hubchips" aria-label="Jump to the cams of an area"><span class="chipword">Go to the cams</span>${secs.map((s, i) => chip('#area' + (i + 1), s.nav || s.h.split(':')[0], s.cams.length)).join('')}</nav>` : ''}
-${secs.map((s, i) => `<div class="section-head evarea" id="area${i + 1}"><h2>${esc(s.h)}</h2><span class="muted-h">${s.cams.length} cams, ${s.cams.filter(c => !isPhoto(c)).length} live video</span></div>
+${secs.length > 2 ? `<nav class="hubchips" aria-label="Jump to the cams of an area"><span class="chipword">Go to the cams</span>${secs.map((s, i) => chip('#area' + (i + 1), s.nav || s.h.split(':')[0], awakeIn(s.cams))).join('')}</nav>` : ''}
+${secs.map((s, i) => `<div class="section-head evarea" id="area${i + 1}"><h2>${esc(s.h)}</h2><span class="muted-h">${evCount(s.cams)}</span></div>
 <div class="grid">${s.cams.map(c => eventCard(c, (ev.coords || {})[c.id])).join('')}</div>
 ${s.p ? `<p class="secnote">${esc(s.p)}</p>` : ''}
 ${s.pair ? `<figure class="pair">${s.pair.pics.map(([src, when, alt]) => `<a href="/cam/${s.pair.cam}.html"><img src="${esc(src)}" width="960" height="540" loading="lazy" alt="${esc(alt)}"><span>${esc(when)}</span></a>`).join('')}<figcaption>${esc(s.pair.text)}</figcaption></figure>` : ''}`).join('\n')}
@@ -3239,7 +3333,7 @@ ${MENUPICK}
   fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('<!--HAPPENING-->', () => strip)); }
 
 // Homepage guide cards (see the marker in the homepage template).
-const GUIDE_TAGS = {"holy-places-live-cams":"Mecca, Lourdes, the Western Wall","irish-church-webcams":"☘️ Parish churches, live","nosy-live-cams":"Bars, barns and cat rooms","christmas-live-cams":"Santa, markets and lights","new-years-eve-live-cams":"Follow midnight round the world","ireland-live-cams":"☘️ For the Irish abroad","wildest-live-cams":"The wild &amp; weird","best-live-cams":"Our pick of the lot","live-volcano-cams":"Active &amp; erupting","northern-lights-live-cams":"Aurora webcams","best-beach-cams":"Borrow some sun","live-ski-resort-cams":"Check the snow"};
+const GUIDE_TAGS = {"sunrise-live-cams":"Where the sun comes up next","holy-places-live-cams":"Mecca, Lourdes, the Western Wall","irish-church-webcams":"☘️ Parish churches, live","nosy-live-cams":"Bars, barns and cat rooms","christmas-live-cams":"Santa, markets and lights","new-years-eve-live-cams":"Follow midnight round the world","ireland-live-cams":"☘️ For the Irish abroad","wildest-live-cams":"The wild &amp; weird","best-live-cams":"Our pick of the lot","live-volcano-cams":"Active &amp; erupting","northern-lights-live-cams":"Aurora webcams","best-beach-cams":"Borrow some sun","live-ski-resort-cams":"Check the snow"};
 { const f = path.join(DIST, 'index.html');
   fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('<!--HOME_GUIDES-->', articleUrls.slice(0, 12).map(a => `<a class="guidecard" href="${a.p}"><b>${esc(a.title)}</b><span>${GUIDE_TAGS[a.slug] || a.n + ' cams'}</span></a>`).join('\n'))); }
 
@@ -3254,7 +3348,7 @@ const GUIDE_TAGS = {"holy-places-live-cams":"Mecca, Lourdes, the Western Wall","
     '/tag/* /browse 301', '/category/* /browse 301', '/webcams/* /browse 301', '/uncategorized/* /browse 301',
     '/tv /wall#n=6&zoom=60&screen=1 302', '/tv/* /wall#n=6&zoom=60&screen=1 302', ...Object.entries(TV_WALLS).map(([a, m]) => `/tv/${a} /wall#mode=${m}&n=6&zoom=60&screen=1 302`),   // TV_WALLS; the part after # may stand in a redirect
     '/page/* / 301', '/feed/* / 301', '/comments/* / 301', '/author/* /about 301',
-    '/surf /kind/surf 301', '/beach /kind/beach 301', '/beaches /kind/beach 301', '/animals /kind/wildlife 301', '/volcanoes /kind/volcano 301', '/trains /theme/railways 301', '/airports /theme/airports 301', '/ships /theme/ports-and-ships 301', '/eagles /theme/eagle-cams 301', '/churches /theme/churches 301', '/guides /guide/ 301', '/christmas /guide/christmas-live-cams 301', '/newyear /guide/new-years-eve-live-cams 301', '/new-year /guide/new-years-eve-live-cams 301', '/search /browse 301', '/cams /browse 301', '/webcams /browse 301', '/countries /places 301',   // short addresses people may type
+    '/surf /kind/surf 301', '/beach /kind/beach 301', '/beaches /kind/beach 301', '/animals /kind/wildlife 301', '/volcanoes /kind/volcano 301', '/trains /theme/railways 301', '/airports /theme/airports 301', '/ships /theme/ports-and-ships 301', '/eagles /theme/eagle-cams 301', '/churches /theme/churches 301', '/guides /guide/ 301', '/christmas /guide/christmas-live-cams 301', '/newyear /guide/new-years-eve-live-cams 301', '/sunrise /guide/sunrise-live-cams 301', '/first-sunrise /guide/sunrise-live-cams 301', '/new-year /guide/new-years-eve-live-cams 301', ...(NY_ON ? [] : ['/midnight /guide/new-years-eve-live-cams 302']), '/search /browse 301', '/cams /browse 301', '/webcams /browse 301', '/countries /places 301',   // short addresses people may type
     '/now /live/ 301', '/right-now /live/ 301', '/ski /kind/ski 301', '/ski/ /kind/ski 301',   // what people type for the Right now pages
     ...[2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018].map(y => '/' + y + '/* /guide/ 301'),
     // the old numbered camera pages (/10/10.php ...): back to the button
@@ -3364,7 +3458,7 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   for (let n = 0; n < 8; n++) fs.writeFileSync(path.join(DIST, 'pool', n + '.json'), JSON.stringify(pool.filter((c, i) => i % 8 === n).map(c => [c.id, isPhoto(c) ? 0 : 1, c.mla == null ? null : Math.round(c.mla), c.mln == null ? null : Math.round(c.mln)])));
   // The home page: the best scenic cams whose card shows the real view, enough for some to be in daylight, at sunrise or at sunset at any hour.
   // [id, name, place, 0 / 1 / 2 as above, card picture, latitude, longitude, kind of place, time zone, 1 = just added + 2 = one of the thrills + 4 = belongs to a road agency + 8 = marked 4 or 5 + 16 = marked 5]
-  const HOME_NOT = /\b(inside|indoor|studio|nest|feeder|kitten|pupp|office|church|chapel|cathedral|shrine|mass)\b/i;
+  const HOME_NOT = /\b(inside|indoor|studio|nest|feeder|kitten|pupp|office|church|chapel|cathedral|shrine|mass|ganesha|vitthal|hanuman|krishna|gurdwara|sikh temple|gopinathji|swaminarayan|golden temple|candles|holy cave)\b/i;
   // The best 520, and for the picture tiles at least three of every kind from each side of the world, so that a tile always finds one in daylight.
   const BARS = new Set((() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'bars.json'))); } catch (e) { return []; } })());   // pictures with black bars round them (research/net/home/bars.py)
   // a picture we saved ourselves (/thumbs/) never changes, so it cannot say what is there now
@@ -3394,14 +3488,14 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   const ALSO = { US: 'united states america usa', GB: 'united kingdom great britain england scotland wales northern ireland', AE: 'united arab emirates dubai', NL: 'holland', CZ: 'czech republic', TR: 'turkiye', CD: 'congo', BL: 'saint barthelemy', KR: 'korea', AQ: 'south pole', CH: 'swiss alps', AT: 'austrian alps', IE: 'irish eire', DE: 'deutschland', ES: 'espana', IT: 'italia', NO: 'norge', SE: 'sverige', FI: 'suomi', PT: 'portuguese', FR: 'french', JP: 'nippon' };
   const KIND_ALSO = { city: 'town street people square downtown', beach: 'sea seaside coast sand', surf: 'waves surfing swell', harbour: 'harbor port boats ships marina', transport: 'airport plane train railway', traffic: 'road highway motorway cars', wildlife: 'animal animals birds zoo', nature: 'river lake forest view', mountain: 'mountains peak alps', ski: 'snow skiing slopes resort', volcano: 'volcanoes eruption lava', weather: 'sky clouds storm thunder thunderstorm lightning rain fog wind', landmark: 'famous monument', bar: 'pub nightlife', space: 'earth iss nasa' };
   // What people type for the subject of a guide, when its title does not have the word. With one of these the guide is the first answer (find.js).
-  const GUIDE_ALSO = { 'new-years-eve-live-cams': 'new year|fireworks|firework|countdown|ball drop|midnight', 'christmas-live-cams': 'christmas|santa|santa claus|christmas lights|christmas tree|christmas market|north pole', 'holy-places-live-cams': 'church|mass|prayer|pilgrimage|shrine|mosque|temple|kaaba|mecca|makkah|medina|lourdes|fatima|vatican|western wall|rosary|sanctuary' };
+  const GUIDE_ALSO = { 'sunrise-live-cams': 'sunrise|first sunrise|new year sunrise|dawn|daybreak|sun rise|sunup|hatsuhinode|初日の出', 'new-years-eve-live-cams': 'new year|fireworks|firework|countdown|ball drop|midnight', 'christmas-live-cams': 'christmas|santa|santa claus|christmas lights|christmas tree|christmas market|north pole', 'holy-places-live-cams': 'prayer|pilgrimage|shrine|mosque|temple|kaaba|mecca|makkah|medina|lourdes|fatima|vatican|western wall|rosary', 'irish-church-webcams': 'mass|sunday mass|live mass|parish church|irish church' };
   const P = [];
   for (const co of hubCountries) P.push([countryName[co], '/place/' + countrySlug[co], nByCountry[co], 'Country', ALSO[co] || '']);
   for (const st of hubStates) P.push([st, '/state/' + slugify(st), awakeIn(stateCams[st]), 'State', 'usa']);
   for (const r of hubRegions) P.push([r.name, '/region/' + r.slug, awakeIn(regionCams[r.slug]), 'Region', [COUNTRIES[r.cc] || '', r.also].filter(Boolean).join(' ')]);
   for (const d of hubCities) P.push([d.name, '/city/' + d.slug, awakeIn(cityCams[d.slug]), 'Place', COUNTRIES[d.cc] || '']);
   for (const k of hubCats) P.push([CATS[k], '/kind/' + k, nByCat[k], 'Kind of cam', KIND_ALSO[k] || '']);
-  for (const t of hubThemes) P.push([t.name, '/theme/' + t.slug, awakeIn(themeCams[t.slug]), 'Theme', '']);
+  for (const t of hubThemes) P.push([t.name, '/theme/' + t.slug, awakeIn(themeCams[t.slug]), 'Theme', { temples: 'hindu mandir buddhist buddha sikh gurdwara masjid muslim islam' }[t.slug] || '']);
   for (const a of SKI) P.push(['Ski cams ' + a.at, '/ski/' + a.slug, awakeIn(a.cams), 'Theme', ['ski skiing snow slopes resort', a.also, ...a.resorts.map(r => r[0].toLowerCase())].join(' ')]);
   for (const a of ARTICLES) if (articleUrls.some(u => u.p === `/guide/${a.slug}.html`)) P.push([a.title, '/guide/' + a.slug, 0, 'Guide', GUIDE_ALSO[a.slug] || '']);
   for (const l of LIVE_PAGES) P.push([l.title, '/live/' + l.slug, 0, 'Right now', '']);

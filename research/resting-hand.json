@@ -886,12 +886,6 @@
   "until": "2027-01-04",
   "note": "It sends nothing but a black picture at the moment. We keep its page in case it comes back."
  },
- "midway-atoll-nwr-wildlife-camera": {
-  "seen": "2026-12-25",
-  "why": "the owner shows a card: Camera Is Temporarily Offline (played 25 December 07:58 UTC)",
-  "note": "Its owner shows a card instead: the camera is offline for the moment. We keep its page in case it comes back.",
-  "until": "2027-01-04"
- },
  "swakopmund-jetty-1905": {
   "seen": "2026-12-25",
   "why": "the owner shows a card: Stream currently offline, we'll be right back (played 25 December 07:59 and 08:04 UTC)",
@@ -958,7 +952,8 @@
   "seen": "2026-12-25",
   "why": "The player asks visitors to agree to all advertising first (28 December).",
   "note": "Its player only starts for people who agree to all its adverts first, so we don’t show it.",
-  "until": "2027-01-04"
+  "until": "2027-01-04",
+  "noplay": 1
  },
  "westerland-sylt": {
   "seen": "2026-12-25",
@@ -1057,86 +1052,86 @@
  "our-lady-of-guadalupe-church-doral-flori": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
-  "why": "The stream has stopped and the channel shows nothing live. Look again on 30 December.",
-  "until": "2026-12-30"
+  "why": "The stream has stopped and the channel shows nothing live. Still nothing on 29 December 04:00 UTC. Look again on 4 January.",
+  "until": "2027-01-04"
  },
  "saima-telecom": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
-  "why": "The stream has stopped and the channel shows nothing live. Look again on 30 December.",
-  "until": "2026-12-30"
+  "why": "The stream has stopped and the channel shows nothing live. Still nothing on 29 December 04:00 UTC. Look again on 4 January.",
+  "until": "2027-01-04"
  },
  "fort-bragg-california-noyo-headlands": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
-  "why": "The stream has stopped and the channel shows nothing live. Look again on 30 December.",
-  "until": "2026-12-30"
+  "why": "The stream has stopped and the channel shows nothing live. Still nothing on 29 December 04:00 UTC. Look again on 4 January.",
+  "until": "2027-01-04"
  },
  "tulsa-international-airport-planes-on-the-apron": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
-  "why": "The stream has stopped and the channel shows nothing live. Look again on 30 December.",
-  "until": "2026-12-30"
+  "why": "The stream has stopped and the channel shows nothing live. Still nothing on 29 December 04:00 UTC. Look again on 4 January.",
+  "until": "2027-01-04"
  },
  "loveland-colorado-the-snow-stake": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
-  "why": "The stream has stopped and the channel shows nothing live. Look again on 30 December.",
-  "until": "2026-12-30"
+  "why": "The stream has stopped and the channel shows nothing live. Still nothing on 29 December 04:00 UTC. Look again on 4 January.",
+  "until": "2027-01-04"
  },
  "telluride-colorado-main-street-and-the-high-mountains": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
-  "why": "The stream has stopped and the channel shows nothing live. Look again on 30 December.",
-  "until": "2026-12-30"
+  "why": "The stream has stopped and the channel shows nothing live. Still nothing on 29 December 04:00 UTC. Look again on 4 January.",
+  "until": "2027-01-04"
  },
  "kakunodate-the-street-of-samurai-houses": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
-  "why": "The stream has stopped and the channel shows nothing live. Look again on 30 December.",
-  "until": "2026-12-30"
+  "why": "The stream has stopped and the channel shows nothing live. Still nothing on 29 December 04:00 UTC. Look again on 4 January.",
+  "until": "2027-01-04"
  },
  "the-paddocks-riding-centre-dublin-irelan": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
-  "why": "The stream has stopped. The channel shows other cams live, not this one. Look again on 30 December.",
-  "until": "2026-12-30"
+  "why": "The stream has stopped. The channel shows other cams live, not this one. Still nothing on 29 December 04:00 UTC. Look again on 4 January.",
+  "until": "2027-01-04"
  },
  "winnisquam-marine-gas-dock": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
-  "why": "The stream has stopped. The channel shows other cams live, not this one. Look again on 30 December.",
-  "until": "2026-12-30"
+  "why": "The stream has stopped. The channel shows other cams live, not this one. Still nothing on 29 December 04:00 UTC. Look again on 4 January.",
+  "until": "2027-01-04"
  },
  "galveston-the-ship-channel": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
-  "why": "The stream has stopped. The channel shows other cams live, not this one. Look again on 30 December.",
-  "until": "2026-12-30"
+  "why": "The stream has stopped. The channel shows other cams live, not this one. Still nothing on 29 December 04:00 UTC. Look again on 4 January.",
+  "until": "2027-01-04"
  },
  "monroe-county-west-virginia-long-mountain-ridges": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
-  "why": "The stream has stopped. The channel shows other cams live, not this one. Look again on 30 December.",
-  "until": "2026-12-30"
+  "why": "The stream has stopped. The channel shows other cams live, not this one. Still nothing on 29 December 04:00 UTC. Look again on 4 January.",
+  "until": "2027-01-04"
  },
  "monroe-county-west-virginia-courthouse-and-main-street": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
-  "why": "The stream has stopped. The channel shows other cams live, not this one. Look again on 30 December.",
-  "until": "2026-12-30"
+  "why": "The stream has stopped. The channel shows other cams live, not this one. Still nothing on 29 December 04:00 UTC. Look again on 4 January.",
+  "until": "2027-01-04"
  },
  "jackson-wyoming-the-town-from-halfway-up-snow-king": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
-  "why": "The stream has stopped. The channel shows other cams live, not this one. Look again on 30 December.",
-  "until": "2026-12-30"
+  "why": "The stream has stopped. The channel shows other cams live, not this one. Still nothing on 29 December 04:00 UTC. Look again on 4 January.",
+  "until": "2027-01-04"
  },
  "mexico-city-the-angel-of-independence": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
-  "why": "The stream has stopped. The channel shows other cams live, not this one. Look again on 30 December.",
-  "until": "2026-12-30"
+  "why": "The stream has stopped. The channel shows other cams live, not this one. Still nothing on 29 December 04:00 UTC. Look again on 4 January.",
+  "until": "2027-01-04"
  },
  "bulancak-people-crossing-the-round-town-square": {
   "last": "2026-12-28",
@@ -1147,32 +1142,32 @@
  "lausanne-pont-bessi-res": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
-  "why": "YouTube still has it as live, but the player says \"Live stream offline\". Look again on 30 December.",
-  "until": "2026-12-30"
+  "why": "YouTube still has it as live, but the player says \"Live stream offline\". Still nothing on 29 December 04:00 UTC. Look again on 4 January.",
+  "until": "2027-01-04"
  },
  "north-vilano-beach-st-augustine-surf-sta": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
-  "why": "YouTube still has it as live, but the player says \"Live stream offline\". Look again on 30 December.",
-  "until": "2026-12-30"
+  "why": "YouTube still has it as live, but the player says \"Live stream offline\". Still nothing on 29 December 04:00 UTC. Look again on 4 January.",
+  "until": "2027-01-04"
  },
  "guadalupe-mexico-the-border-bridge-looking-north": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
-  "why": "YouTube still has it as live, but the player says \"Live stream offline\". Look again on 30 December.",
-  "until": "2026-12-30"
+  "why": "YouTube still has it as live, but the player says \"Live stream offline\". Still nothing on 29 December 04:00 UTC. Look again on 4 January.",
+  "until": "2027-01-04"
  },
  "oudenaarde-market-square": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
-  "why": "YouTube still has it as live, but the player says \"Live stream offline\". Look again on 30 December.",
-  "until": "2026-12-30"
+  "why": "YouTube still has it as live, but the player says \"Live stream offline\". Still nothing on 29 December 04:00 UTC. Look again on 4 January.",
+  "until": "2027-01-04"
  },
  "niikappu-horses-in-the-paddock": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
-  "why": "YouTube still has it as live, but the player says \"Live stream offline\". Look again on 30 December.",
-  "until": "2026-12-30"
+  "why": "YouTube still has it as live, but the player says \"Live stream offline\". Still nothing on 29 December 04:00 UTC. Look again on 4 January.",
+  "until": "2027-01-04"
  },
  "yllas-lapland-the-top-of-the-fell": {
   "last": "2026-12-28",
@@ -1453,12 +1448,6 @@
   "note": "It sends nothing but grey noise at the moment. We keep its page in case it comes back.",
   "until": "2027-01-12"
  },
- "tvb60-us-101-before-pajarro-river-br": {
-  "seen": "2026-12-28",
-  "why": "the camera looks into bushes, in false colours, by day (28 December 22:20 UTC)",
-  "note": "The camera has turned away from the road and shows only bushes at the moment.",
-  "until": "2027-01-12"
- },
  "torremolinos-bajondillo-beach": {
   "yt": true,
   "seen": "2026-12-28",
@@ -1496,7 +1485,7 @@
   "last": "2026-12-28",
   "seen": "2026-12-28",
   "why": "the town shows its council meeting instead (28 December 22:43 UTC)",
-  "until": "2026-12-31"
+  "until": "2027-01-04"
  },
  "christmas-trees-at-the-south-dakota-capi": {
   "last": "2026-12-28",
@@ -1514,55 +1503,250 @@
   "seen": "2026-12-28",
   "why": "no picture from any of the owner’s cameras in the storm since about 21:30 UTC, though YouTube still lists them as live",
   "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
-  "until": "2026-12-30"
+  "until": "2027-01-04"
  },
  "newburyport-the-mouth-of-the-merrimack": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
   "why": "no picture from any of the owner’s cameras in the storm since about 21:30 UTC, though YouTube still lists them as live",
   "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
-  "until": "2026-12-30"
+  "until": "2027-01-04"
  },
  "newburyport-boat-traffic-by-the-lighthou": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
   "why": "no picture from any of the owner’s cameras in the storm since about 21:30 UTC, though YouTube still lists them as live",
   "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
-  "until": "2026-12-30"
+  "until": "2027-01-04"
  },
  "newburyport-plum-island-point": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
   "why": "no picture from any of the owner’s cameras in the storm since about 21:30 UTC, though YouTube still lists them as live",
   "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
-  "until": "2026-12-30"
+  "until": "2027-01-04"
  },
  "newburyport-boating-on-the-riverfront": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
   "why": "no picture from any of the owner’s cameras in the storm since about 21:30 UTC, though YouTube still lists them as live",
   "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
-  "until": "2026-12-30"
+  "until": "2027-01-04"
  },
  "newburyport-state-street-north": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
   "why": "no picture from any of the owner’s cameras in the storm since about 21:30 UTC, though YouTube still lists them as live",
   "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
-  "until": "2026-12-30"
+  "until": "2027-01-04"
  },
  "inn-street-south": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
   "why": "no picture from any of the owner’s cameras in the storm since about 21:30 UTC, though YouTube still lists them as live",
   "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
-  "until": "2026-12-30"
+  "until": "2027-01-04"
  },
  "state-street-south-newburyport": {
   "last": "2026-12-28",
   "seen": "2026-12-28",
   "why": "no picture from any of the owner’s cameras in the storm since about 21:30 UTC, though YouTube still lists them as live",
   "note": "No picture at the moment. Most of this owner’s cameras went off during the storm of 28 December.",
-  "until": "2026-12-30"
+  "until": "2027-01-04"
+ },
+ "tacoma-washington-the-city-and-mount-rainier": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the stream has ended and its owner shows no new one (played on 28 December 23:45 and 29 December 02:52 UTC)"
+ },
+ "reading-massachusetts-trains-at-the-old-station": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the stream has ended and its owner shows no new one (played on 28 December 23:45 and 29 December 02:52 UTC)"
+ },
+ "ipswich-massachusetts-the-horses-at-goldys-farm": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the stream has ended and its owner shows no new one (played on 28 December 23:45 and 29 December 02:52 UTC)"
+ },
+ "ocean-city-maryland-the-boardwalk-and-the-pier": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the stream has ended and its owner shows no new one (played on 29 December 03:55 UTC)"
+ },
+ "ocean-city-maryland-the-beach-from-the-americana": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the stream has ended and its owner shows no new one (played on 29 December 03:55 UTC)"
+ },
+ "ocean-city-maryland-the-boardwalk-and-the-shark": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the stream has ended and its owner shows no new one (played on 29 December 03:55 UTC)"
+ },
+ "ocean-city-maryland-the-waves-at-the-carousel": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the stream has ended and its owner shows no new one (played on 29 December 03:55 UTC)"
+ },
+ "changhua-baguashan-great-buddha-camera": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the stream never starts, also not in half a minute on our own page (28 December 23:35, 29 December 02:52 UTC)"
+ },
+ "baobab": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the owner shows a board since 28 December 23:47 UTC: We are experiencing technical difficulties",
+  "until": "2027-01-04"
+ },
+ "dongyin-the-harbour-at-taiwans-northern-edge": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the harbour's newest stream (wDNDQqMH_BE) ended in the night of 29 December; the channel starts a new one every few days",
+  "until": "2027-01-04"
+ },
+ "sugarloaf-maine-view-from-the-top-of-the-skyline-lift": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the stream has ended and its owner shows no new one (played on 29 December 03:19 UTC)"
+ },
+ "drnis-the-town-square": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the stream has ended and its owner shows no new one (played on 29 December 03:19 UTC)"
+ },
+ "taipei-the-crossing-on-ruiguang-road-in-neihu": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the stream has ended and its owner shows no new one (played on 29 December 03:19 UTC)"
+ },
+ "sebastopol-california-the-road-that-floods": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the stream has ended and its owner shows no new one (played on 29 December 03:19 UTC)"
+ },
+ "ciudad-acuna-the-road-to-the-shopping-centres": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the stream has ended and its owner shows no new one (played on 29 December 03:19 UTC)"
+ },
+ "gwangalli-beach-and-gwangan-bridge-busan": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the stream has ended and its owner shows no new one (played on 29 December 03:45 UTC)"
+ },
+ "brighton-utah-the-snow-stake": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the stream has ended and its owner shows no new one (played on 29 December 03:55 UTC)"
+ },
+ "ciudad-acuna-the-street-to-the-border-bridge": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the stream has ended and its owner shows no new one (played on 29 December 03:55 UTC)"
+ },
+ "higgins-beach-scarborough-maine": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the stream does not play and its channel shows nothing live (played on 29 December 03:55 UTC)"
+ },
+ "east-along-sthn-mwy-from-aidanfield-dr-o": {
+  "seen": "2026-12-29",
+  "why": "only a card since 25 December or before: \"This webcam is temporarily unavailable\"",
+  "until": "2027-01-04"
+ },
+ "hessi-jerbi-north-zarziskite-sarl-hessi-": {
+  "seen": "2026-12-29",
+  "why": "the owner writes over the old picture that it is not up to date and the camera has no connection",
+  "until": "2027-01-04"
+ },
+ "london-south-parliament-square-westminst": {
+  "seen": "2026-12-29",
+  "why": "only a card since 23 December: \"Camera offline\"",
+  "until": "2027-01-04"
+ },
+ "douglas-marina-yachts-below-the-harbour-houses": {
+  "seen": "2026-12-29",
+  "why": "the same picture, byte for byte, on 25 and on 29 December",
+  "until": "2027-01-04"
+ },
+ "manza-the-steaming-slope-above-the-hot-springs": {
+  "seen": "2026-12-29",
+  "why": "the same picture, byte for byte, on 25 and on 29 December, though its file gets a new name every hour",
+  "until": "2027-01-04"
+ },
+ "pievepelago-village-square-in-the-apennines": {
+  "seen": "2026-12-29",
+  "why": "no connection to the picture server of the municipality (three tries between 04:00 and 04:09 UTC on 29 December)",
+  "until": "2027-01-04"
+ },
+ "sant-joan-de-labritja-south-sant-llorenc": {
+  "seen": "2026-12-29",
+  "why": "only a card since 28 December: \"Cámara en mantenimiento\"",
+  "until": "2027-01-04"
+ },
+ "kenting-a-coral-reef-two-metres-under-water": {
+  "seen": "2026-12-29",
+  "why": "the stream runs, but shows only a black picture with the words \"No video\" (12:12 in Taiwan, by day)",
+  "until": "2027-01-04"
+ },
+ "kenting-fish-swimming-against-the-current": {
+  "seen": "2026-12-29",
+  "why": "the stream runs, but shows only a black picture with the words \"No video\" (12:12 in Taiwan, by day)",
+  "until": "2027-01-04"
+ },
+ "kenting-a-block-of-flats-for-damselfish": {
+  "seen": "2026-12-29",
+  "why": "the stream runs, but shows only a black picture with the words \"No video\" (12:12 in Taiwan, by day)",
+  "until": "2027-01-04"
+ },
+ "porto-de-galinhas-the-beach-at-la-proa-restaurant": {
+  "last": "2026-12-11",
+  "seen": "2026-12-29",
+  "why": "the stream shows only a maintenance card (Em manutenção, Voltamos em breve) with a picture of 11 December",
+  "until": "2027-01-04"
+ },
+ "sheung-wan-towers-and-the-ferry-pier": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the city's camera sends only a yellow No Service card",
+  "until": "2027-01-04"
+ },
+ "central-walkways-between-the-towers": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "the city's camera sends only a yellow No Service card",
+  "until": "2027-01-04"
+ },
+ "akkeshi-birds-of-prey-and-other-wild-animals": {
+  "last": "2026-12-27",
+  "seen": "2026-12-29",
+  "why": "It has sent no new picture since 27 December.",
+  "until": "2027-01-04"
+ },
+ "bj-rkliden-and-lapporten-swedish-lapland": {
+  "last": "2026-12-28",
+  "seen": "2026-12-29",
+  "why": "Its picture has stood still since 01:47 on 28 December, and the player only shows a turning wheel.",
+  "until": "2027-01-04"
+ },
+ "chocorua-lake-new-hampshire-the-lake-and-the-peak": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "Its live stream has ended, and no new one has started yet.",
+  "until": "2027-01-04"
+ },
+ "milan-new-hampshire-cedar-pond": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "Its live stream has ended, and no new one has started yet.",
+  "until": "2027-01-04"
+ },
+ "greenville-maine-the-airfield-by-moosehead-lake": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "Its live stream is offline at the moment.",
+  "until": "2027-01-02"
  }
 }
