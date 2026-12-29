@@ -10,7 +10,7 @@
   "metaTitle": "California New Year storm live cams, December 2026 | Watch This Cam",
   "desc": "Watch the New Year storm in California live: webcams at Donner Summit, Lake Tahoe, Mammoth Mountain and Mount Shasta, and on the coast in San Francisco, Pacifica and Santa Cruz, with the official warnings updated live.",
   "lede": "A series of storms is forecast to bring several feet of snow to the mountains of California from Tuesday 29 December until early on Saturday 2 January, and strong wind, heavy rain and very big waves to the coast. These are the live cameras in its path, from Lake Tahoe and Mammoth to San Francisco and Monterey Bay, with the warnings in force right now and the temperature, snow and wind at each camera. The US National Weather Service has Blizzard Warnings out for the Sierra Nevada above 5,000 ft, including Interstate 80 and Highway 50, for the Lake Tahoe area, for Mono County with Mammoth, and for the high country of Yosemite, Kings Canyon and Sequoia. Further north, Lassen and the mountains around Mount Shasta have Winter Storm Warnings. San Francisco, Monterey Bay and Big Sur have a High Wind Warning for Tuesday and a High Surf Warning over New Year. For the Lake Tahoe area, forecasters write: “Where you are by Tuesday evening is where you will stay for the new year.”",
-  "asOf": "Monday 28 December 2026, 9 pm Pacific time",
+  "asOf": "Tuesday 29 December 2026, just after midnight Pacific time",
   "facts": [
    {
     "t": "The Sierra Nevada above 5,000 ft, including Interstate 80 and Highway 50: 2 to 5 ft (0.6 to 1.5 m) of snow up to 7,000 ft, and 6 to 9 ft (1.8 to 2.7 m) above that. Along the crest it could be 10 to 11 ft (3 to 3.4 m) in places. Gusts up to 75 mph (121 km/h), with near zero visibility. Blizzard Warning from 4 am Tuesday to 4 am Saturday.",
@@ -63,7 +63,7 @@
     "end": "2027-01-02T12:00:00Z"
    },
    {
-    "t": "Around Mount Shasta: 2 to 4 ft (0.6 to 1.2 m) of snow, down to the valley floors. Winter Storm Warning from 4 am Tuesday to 4 am Friday.",
+    "t": "Around Mount Shasta: 2 to 4 ft (0.6 to 1.2 m) of snow, down to the valley floors. Winter Storm Warning from 4 am Tuesday to 4 am Friday. By Weed and Yreka, along Interstate 5, gusts of 60 to 75 mph (97 to 121 km/h) are forecast, with a High Wind Warning from 7 am Tuesday to 7 am Wednesday.",
     "src": "NWS Medford",
     "end": "2027-01-01T12:00:00Z"
    },
@@ -406,7 +406,7 @@
   "metaTitle": "Nor’easter live cams, East Coast, December 2026 | Watch This Cam",
   "desc": "The nor’easter of 28 December 2026 on the US East Coast, live: webcams in Boston, Cape Cod, New York Harbor, the Jersey Shore, Maine and snowy Vermont, the rivers in flood in New Jersey, and the warnings still in force.",
   "lede": "A strong coastal storm went up the East Coast of the United States on Monday 28 December, with high wind, heavy rain and coastal flooding. Logan Airport in Boston had a gust of 74 mph (119 km/h), and the top of Mount Washington in New Hampshire one of 132 mph (212 km/h). The storm leaves over Maine early on Tuesday 29 December. In New Jersey its rain has left rivers in flood, and major flooding is forecast on the Passaic River for Tuesday evening. In the mountains of New York and Vermont the snow is forecast to last until Tuesday evening. These are the live cameras along its way, with the warnings still in force and the weather at each camera.",
-  "asOf": "Monday 28 December 2026, just before midnight Eastern time",
+  "asOf": "Tuesday 29 December 2026, 3 am Eastern time",
   "facts": [
    {
     "t": "New Jersey: the Passaic River is in flood. At Little Falls it stood at 8.9 ft (2.7 m) late on Monday evening, and forecasters expect 9.3 ft (2.8 m) on Tuesday evening, which is major flooding. Flood stage there is 7 ft (2.1 m). The high water can last for several days.",
@@ -416,6 +416,11 @@
    {
     "t": "Eastern Massachusetts: the strongest gusts reported on Monday were 78 mph (126 km/h) near Rockport and Ipswich, 74 mph (119 km/h) at Logan Airport in Boston, and 73 mph (117 km/h) near Wellfleet on Cape Cod.",
     "src": "NWS Boston"
+   },
+   {
+    "t": "West of Boston the rivers are in flood too. The Sudbury River at Saxonville stood at 12.1 ft (3.7 m) at 2:15 am on Tuesday and was still rising a little. Flood stage there is 10 ft (3 m).",
+    "src": "NWS Boston",
+    "end": "2026-12-30T05:00:00Z"
    },
    {
     "t": "The Jersey Shore: 76 mph (122 km/h) near Island Beach State Park, 74 mph (119 km/h) by Barnegat Light, and 71 mph (114 km/h) at Atlantic City.",
@@ -430,22 +435,22 @@
     "src": "NWS Gray"
    },
    {
-    "t": "The Maine coast around Bar Harbor and on to Canada: gusts up to 60 mph (97 km/h). High Wind Warning until 5 am on Tuesday.",
+    "t": "The Maine coast around Bar Harbor and on to Canada: gusts up to 50 mph (80 km/h). High Wind Warning until 5 am on Tuesday.",
     "src": "NWS Caribou",
     "end": "2026-12-29T10:00:00Z"
    },
    {
-    "t": "Maine and the New Hampshire coast: after the heavy rain, more flooding is possible. Flood Watch until 1 pm on Tuesday, and until 7 pm in the east of Maine.",
+    "t": "Maine and New Hampshire: after the heavy rain, more flooding is possible. Flood Watch until 1 pm on Tuesday, and until 7 pm in the east of Maine.",
     "src": "NWS Gray and NWS Caribou",
     "end": "2026-12-30T00:00:00Z"
    },
    {
-    "t": "The Adirondacks and northern New York: 6 to 16 inches (15 to 41 cm) of snow, and more in some places. Winter Storm Warning until 7 pm on Tuesday. Most of Vermont gets up to 6 inches (15 cm), and places above 1,500 ft in the Green Mountains closer to 10 inches (25 cm).",
+    "t": "The Adirondacks and northern New York: 4 to 18 inches (10 to 46 cm) of snow in all. More than a foot (30 cm) is most likely on the eastern slopes of the Adirondacks. Near Lake Placid about 9 inches (23 cm) had fallen by just after midnight. Winter Storm Warning until 7 pm on Tuesday. Along the Green Mountains of Vermont it is 2 to 8 inches (5 to 20 cm).",
     "src": "NWS Burlington",
     "end": "2026-12-30T00:00:00Z"
    },
    {
-    "t": "The Catskills, above 1,500 ft: 7 to 14 inches (18 to 36 cm) of heavy, wet snow. Winter Storm Warning until 1 pm on Tuesday.",
+    "t": "The Catskills, above 1,500 ft: another 2 to 4 inches (5 to 10 cm) of snow, and 12 to 16 inches (30 to 41 cm) in all on the highest peaks. Near Tannersville 8.3 inches (21 cm) had fallen by 2:42 am on Tuesday. Winter Storm Warning until 1 pm on Tuesday.",
     "src": "NWS Albany",
     "end": "2026-12-29T18:00:00Z"
    }
