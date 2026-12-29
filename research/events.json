@@ -10,7 +10,7 @@
   "metaTitle": "California New Year storm live cams, December 2026 | Watch This Cam",
   "desc": "Watch the New Year storm in California live: webcams at Donner Summit, Lake Tahoe, Mammoth Mountain and Mount Shasta, and on the coast in San Francisco, Pacifica and Santa Cruz, with the official warnings updated live.",
   "lede": "A series of storms is forecast to bring several feet of snow to the mountains of California from Tuesday 29 December until early on Saturday 2 January, and strong wind, heavy rain and very big waves to the coast. These are the live cameras in its path, from Lake Tahoe and Mammoth to San Francisco and Monterey Bay, with the warnings in force right now and the temperature, snow and wind at each camera. The US National Weather Service has Blizzard Warnings out for the Sierra Nevada above 5,000 ft, including Interstate 80 and Highway 50, for the Lake Tahoe area, for Mono County with Mammoth, and for the high country of Yosemite, Kings Canyon and Sequoia. Further north, Lassen and the mountains around Mount Shasta have Winter Storm Warnings. San Francisco, Monterey Bay and Big Sur have a High Wind Warning for Tuesday and a High Surf Warning over New Year. For the Lake Tahoe area, forecasters wrote early on Tuesday: “Where you are by this evening is where you will need to stay into the start of the new year.”",
-  "asOf": "Tuesday 29 December 2026, 2:35 am Pacific time",
+  "asOf": "Tuesday 29 December 2026, 2:55 am Pacific time",
   "facts": [
    {
     "t": "The Sierra Nevada above 5,000 ft, including Interstate 80 and Highway 50: 2 to 5 ft (0.6 to 1.5 m) of snow up to 7,000 ft, and 6 to 9 ft (1.8 to 2.7 m) above that. Along the crest it could be 10 to 11 ft (3 to 3.4 m) in places. Gusts up to 75 mph (121 km/h), with near zero visibility. Blizzard Warning from 4 am Tuesday to 4 am Saturday.",
@@ -411,11 +411,11 @@
   "title": "East Coast nor’easter, live: from the Jersey Shore to Maine, cam by cam",
   "metaTitle": "Nor’easter live cams, East Coast, December 2026 | Watch This Cam",
   "desc": "The nor’easter of 28 December 2026 on the US East Coast, live: webcams in Boston, Cape Cod, New York Harbor, the Jersey Shore, Maine and snowy Vermont, the rivers in flood in New Jersey, and the warnings still in force.",
-  "lede": "A strong coastal storm went up the East Coast of the United States on Monday 28 December, with high wind, heavy rain and coastal flooding. Logan Airport in Boston had a gust of 74 mph (119 km/h), and the top of Mount Washington in New Hampshire one of 132 mph (212 km/h). On Tuesday 29 December the storm moves north over Maine. In New Jersey its rain came on top of the rain at Christmas: the Passaic River has been above flood stage since Christmas Day, and major flooding is forecast again for Tuesday evening. In the north of New York State Lake Placid had 20.5 inches (52 cm) of snow by 5:15 am on Tuesday. There and in most of Vermont the snow is forecast to last until the evening. Further south, in the Catskills, it ends in the morning. These are the live cameras along its way, with the warnings still in force and the weather at each camera.",
-  "asOf": "Tuesday 29 December 2026, 5:40 am Eastern time",
+  "lede": "A strong coastal storm went up the East Coast of the United States on Monday 28 December, with high wind, heavy rain and coastal flooding. Logan Airport in Boston had a gust of 74 mph (119 km/h), and the top of Mount Washington in New Hampshire one of 132 mph (212 km/h). On Tuesday 29 December the storm moves north over Maine. In New Jersey its rain came on top of the rain at Christmas: the Passaic River has been above flood stage since Christmas Day, and major flooding is forecast again for the night to Wednesday. In the north of New York State Lake Placid had 20.5 inches (52 cm) of snow by 5:15 am on Tuesday. There and in most of Vermont the snow is forecast to last until the evening. Further south, in the Catskills, it ends in the morning. These are the live cameras along its way, with the warnings still in force and the weather at each camera.",
+  "asOf": "Tuesday 29 December 2026, 5:55 am Eastern time",
   "facts": [
    {
-    "t": "New Jersey: the Passaic River at Little Falls has been above flood stage since Christmas Day, and the new rain keeps it high. It stood at 8.9 ft (2.7 m) at 4:30 am on Tuesday, and forecasters expect 9.3 ft (2.8 m) on Tuesday evening, which is major flooding. Flood stage there is 7 ft (2.1 m). The high water can last for several days.",
+    "t": "New Jersey: the Passaic River at Little Falls has been above flood stage since Christmas Day, and the new rain keeps it high. It stood at 8.9 ft (2.7 m) at 4:30 am on Tuesday, and forecasters expect 9.1 ft (2.8 m) in the night to Wednesday, which is major flooding. Flood stage there is 7 ft (2.1 m). The high water can last for several days.",
     "src": "NWS Mount Holly",
     "end": "2027-01-01T05:00:00Z"
    },
@@ -772,7 +772,7 @@
   "start": [
    [
     "passaic-river-and-old-mill-little-falls",
-    "The Passaic River at Little Falls, New Jersey, where major flooding is forecast for Tuesday evening."
+    "The Passaic River at Little Falls, New Jersey, where major flooding is forecast for the night to Wednesday."
    ],
    [
     "hampton-beach-new-hampshire",

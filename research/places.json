@@ -3847,7 +3847,6 @@
 "roanoke-virginia-trains-below-the-hotel-roanoke":[37.2747,-79.9395,"Roanoke","America/New_York","Virginia"],
 "petoskey-michigan-the-harbour-on-little-traverse-bay":[45.376,-84.96,"Petoskey","America/Detroit","Michigan"],
 "raleigh-the-memorial-belltower-of-nc-state-university":[35.7861,-78.6635,"Raleigh","America/New_York","North Carolina"],
-"cary-north-carolina-downtown-cary-park":[35.783,-78.779,"Cary","America/New_York","North Carolina"],
 "asheville-downtown-and-the-mountains":[35.5958,-82.5486,"Asheville","America/New_York","North Carolina"],
 "reidsville-north-carolina-the-roundabout-downtown":[36.3582,-79.6645,"Reidsville","America/New_York","North Carolina"],
 "lake-hickory-north-carolina-boats-at-the-marina":[35.7944,-81.3439,"Lake Hickory","America/New_York","North Carolina"],
@@ -3920,7 +3919,7 @@
 "sodus-point-new-york-lake-ontario-by-the-lighthouse":[43.2737,-76.9864,"Sodus Point","America/New_York","New York"],
 "stone-mills-new-york-the-highland-cows-field":[44.16,-75.97,"LaFargeville","America/New_York","New York"],
 "lake-havasu-arizona-palms-and-desert-hills":[34.45,-114.37,"Lake Havasu City","America/Phoenix","Arizona"],
-"lake-havasu-arizona-boats-at-havasu-riviera-marina":[34.43,-114.35,"Lake Havasu City","America/Los_Angeles","Arizona"],
+"lake-havasu-arizona-boats-at-havasu-riviera-marina":[34.43,-114.32,"Lake Havasu City","America/Los_Angeles","Arizona"],
 "whitehall-michigan-white-lake":[43.41,-86.3486,"Whitehall","America/Detroit","Michigan"],
 "springfield-tennessee-old-shops-in-the-centre":[36.5092,-86.885,"Springfield","America/Chicago","Tennessee"],
 "guttenberg-iowa-trains-beside-the-mississippi":[42.7883,-91.1058,"Guttenberg","America/Chicago","Iowa"],
@@ -3947,5 +3946,6 @@
 "pella-iowa-central-park-from-the-scholte-house":[41.408,-92.9163,"Pella","America/Chicago","Iowa"],
 "verndale-minnesota-main-street":[46.3969,-95.0122,"Verndale","America/Chicago","Minnesota"],
 "cloudcroft-new-mexico-burro-street":[32.9573,-105.7425,"Cloudcroft","America/Denver","New Mexico"],
-"auburn-university-samford-lawn":[32.606,-85.4808,"Auburn","America/Chicago","Alabama"]
+"auburn-university-samford-lawn":[32.606,-85.4808,"Auburn","America/Chicago","Alabama"],
+"eustis-maine-the-bigelow-range-from-caldwell-farm":[45.2,-70.46,"Eustis","America/New_York","Maine"]
 }
