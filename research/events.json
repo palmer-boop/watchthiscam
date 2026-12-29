@@ -33,7 +33,7 @@
     "end": "2026-12-30T09:00:00Z"
    },
    {
-    "t": "The coast from Point Reyes to Big Sur: breaking waves of 20 to 25 ft (6 to 7.6 m) from early on Tuesday, then 25 to 28 ft (7.6 to 8.5 m). High Surf Warning from 10 am on New Year’s Eve to 10 am on New Year’s Day.",
+    "t": "The coast from Bodega Bay and Point Reyes to Big Sur: breaking waves of 20 to 25 ft (6 to 7.6 m) from early on Tuesday, then 25 to 28 ft (7.6 to 8.5 m). High Surf Warning from 10 am on New Year’s Eve to 10 am on New Year’s Day.",
     "src": "NWS San Francisco Bay Area",
     "end": "2027-01-01T18:00:00Z"
    },
@@ -220,7 +220,7 @@
    },
    {
     "h": "Big Bear and Snow Valley, Southern California",
-    "p": "These mountains are east of Los Angeles, and the snow is forecast to start here on Thursday, New Year’s Eve.",
+    "p": "These mountains are east of Los Angeles. A Winter Storm Watch starts here on Thursday afternoon, New Year’s Eve, but around Big Bear and Snow Valley the forecast is for rain first. Most of the snow is expected on Friday and in the night to Saturday.",
     "ids": [
      "snow-summit-slopeside",
      "bear-mountain-big-bear-the-base-area-and-the-slopes",
@@ -405,13 +405,13 @@
   "title": "East Coast nor’easter, live: from the Jersey Shore to Maine, cam by cam",
   "metaTitle": "Nor’easter live cams, East Coast, December 2026 | Watch This Cam",
   "desc": "The nor’easter of 28 December 2026 on the US East Coast, live: webcams in Boston, Cape Cod, New York Harbor, the Jersey Shore, Maine and snowy Vermont, the rivers in flood in New Jersey, and the warnings still in force.",
-  "lede": "A strong coastal storm went up the East Coast of the United States on Monday 28 December, with high wind, heavy rain and coastal flooding. Logan Airport in Boston had a gust of 74 mph (119 km/h), and the top of Mount Washington in New Hampshire one of 132 mph (212 km/h). The storm leaves over Maine early on Tuesday 29 December. In New Jersey its rain has left rivers in flood, and major flooding is forecast on the Passaic River for Tuesday evening. In the mountains of New York and Vermont the snow is forecast to last until Tuesday evening. These are the live cameras along its way, with the warnings still in force and the weather at each camera.",
+  "lede": "A strong coastal storm went up the East Coast of the United States on Monday 28 December, with high wind, heavy rain and coastal flooding. Logan Airport in Boston had a gust of 74 mph (119 km/h), and the top of Mount Washington in New Hampshire one of 132 mph (212 km/h). On Tuesday 29 December the storm moves north over Maine. In New Jersey its rain came on top of the rain at Christmas: the Passaic River has been above flood stage since Christmas Day, and major flooding is forecast again for Tuesday evening. In the north of New York State and most of Vermont the snow is forecast to last until Tuesday evening. Further south, in the Catskills, it ends in the morning. These are the live cameras along its way, with the warnings still in force and the weather at each camera.",
   "asOf": "Tuesday 29 December 2026, 3 am Eastern time",
   "facts": [
    {
-    "t": "New Jersey: the Passaic River is in flood. At Little Falls it stood at 8.9 ft (2.7 m) late on Monday evening, and forecasters expect 9.3 ft (2.8 m) on Tuesday evening, which is major flooding. Flood stage there is 7 ft (2.1 m). The high water can last for several days.",
+    "t": "New Jersey: the Passaic River at Little Falls has been above flood stage since Christmas Day, and the new rain keeps it high. It stood at 8.9 ft (2.7 m) at 2:30 am on Tuesday, and forecasters expect 9.3 ft (2.8 m) on Tuesday evening, which is major flooding. Flood stage there is 7 ft (2.1 m). The high water can last for several days.",
     "src": "NWS Mount Holly",
-    "end": "2026-12-31T05:00:00Z"
+    "end": "2027-01-01T05:00:00Z"
    },
    {
     "t": "Eastern Massachusetts: the strongest gusts reported on Monday were 78 mph (126 km/h) near Rockport and Ipswich, 74 mph (119 km/h) at Logan Airport in Boston, and 73 mph (117 km/h) near Wellfleet on Cape Cod.",
@@ -420,7 +420,7 @@
    {
     "t": "West of Boston the rivers are in flood too. The Sudbury River at Saxonville stood at 12.1 ft (3.7 m) at 2:15 am on Tuesday and was still rising a little. Flood stage there is 10 ft (3 m).",
     "src": "NWS Boston",
-    "end": "2026-12-30T05:00:00Z"
+    "end": "2027-01-01T05:00:00Z"
    },
    {
     "t": "The Jersey Shore: 76 mph (122 km/h) near Island Beach State Park, 74 mph (119 km/h) by Barnegat Light, and 71 mph (114 km/h) at Atlantic City.",
@@ -435,7 +435,7 @@
     "src": "NWS Gray"
    },
    {
-    "t": "The Maine coast around Bar Harbor and on to Canada: gusts up to 50 mph (80 km/h). High Wind Warning until 5 am on Tuesday.",
+    "t": "The Maine coast around Bar Harbor and on to Canada: Eastport had a gust of 55 mph (89 km/h) at 10:24 pm on Monday, and gusts up to 50 mph (80 km/h) were still forecast after that. High Wind Warning until 5 am on Tuesday.",
     "src": "NWS Caribou",
     "end": "2026-12-29T10:00:00Z"
    },
@@ -445,7 +445,7 @@
     "end": "2026-12-30T00:00:00Z"
    },
    {
-    "t": "The Adirondacks and northern New York: 4 to 18 inches (10 to 46 cm) of snow in all. More than a foot (30 cm) is most likely on the eastern slopes of the Adirondacks. Near Lake Placid about 9 inches (23 cm) had fallen by just after midnight. Winter Storm Warning until 7 pm on Tuesday. Along the Green Mountains of Vermont it is 2 to 8 inches (5 to 20 cm).",
+    "t": "The Adirondacks and northern New York: 4 to 18 inches (10 to 46 cm) of snow in all. More than a foot (30 cm) is most likely on the eastern slopes of the Adirondacks. Near Lake Placid about 9 inches (23 cm) had fallen by just after midnight. Winter Storm Warning until 7 pm on Tuesday, in the southern Adirondacks until 1 pm. Along the Green Mountains of Vermont it is 2 to 8 inches (5 to 20 cm).",
     "src": "NWS Burlington",
     "end": "2026-12-30T00:00:00Z"
    },
@@ -539,7 +539,7 @@
    },
    {
     "h": "New Hampshire and Maine",
-    "p": "The wind got here last, with a High Wind Warning until 1 am on Tuesday. Hampton Beach, York Beach, Ogunquit and Kennebunk all lie on the stretch of coast that had a Coastal Flood Warning on Monday afternoon.",
+    "p": "The wind got here last, with a High Wind Warning until 1 am on Tuesday, and until 5 am in the far east of Maine. Hampton Beach, York Beach, Ogunquit and Kennebunk all lie on the stretch of coast that had a Coastal Flood Warning on Monday afternoon.",
     "ids": [
      "hampton-beach-new-hampshire",
      "york-beach-maine-anchorage-inn-north-vie",
@@ -551,7 +551,7 @@
    },
    {
     "h": "The snow side: Vermont, the Adirondacks and the Blue Ridge",
-    "p": "Away from the coast and higher up, the same storm brings heavy, wet snow. In the Adirondacks and Vermont it lasts until Tuesday evening. In Virginia it was forecast for Sunday night and Monday morning, with less of it in the valley at Staunton than up on the Blue Ridge.",
+    "p": "Away from the coast and higher up, the same storm brings heavy, wet snow. In the northern Adirondacks and most of Vermont it lasts until Tuesday evening, in the Catskills and the south of Vermont only until the morning. In Virginia it was forecast for Sunday night and Monday morning, with less of it in the valley at Staunton than up on the Blue Ridge.",
     "ids": [
      "staunton-virginia-historic-east-beverley-street",
      "mirror-lake",
