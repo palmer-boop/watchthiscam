@@ -2500,7 +2500,7 @@ const ARTICLES = [
       { vid: 'fUzGMf6ij1g', tz: 'Europe/Malta', why: 'Valletta, the walled capital of Malta, from across the harbour.' },
       { vid: 'ZGdeN8bJAog', tz: 'Europe/Madrid', why: 'Barcelona, from a rooftop in the Guinardó quarter. In Spain people eat twelve grapes at midnight, one for each stroke of the bell.' },
       { vid: '61ahmhZoeKY', tz: 'Asia/Bangkok', why: 'Chiang Mai, in the north of Thailand, from high above. There are fireworks around the city, and at seven royal temples people chant the new year in.' },
-      { id: 'am-himmel', tz: 'Europe/Vienna', why: 'Vienna from the vineyards above it. At midnight the great bell of St Stephen’s rings, and people dance into the new year to the Blue Danube.' },
+      { id: 'am-himmel', tz: 'Europe/Vienna', why: 'Vienna from the vineyards above it. The camera turns from view to view, so give it a moment when it is dark. At midnight the great bell of St Stephen’s rings, and people dance into the new year to the Blue Danube.' },
       { id: 'rome-st-peter-s-dome-prati-district', tz: 'Europe/Rome', why: 'Rome, over the rooftops of the Prati quarter, with the dome of St Peter’s lit up on the skyline.' },
       { id: 'athens-from-kaisariani', tz: 'Europe/Athens', why: 'Athens from the foot of Mount Hymettus. The pointed hill in the middle is Lycabettus, and the Acropolis is to the left of it.' },
     ],
