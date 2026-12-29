@@ -94,5 +94,25 @@
   "say": "Fuente (source): Canal 2 Televisión San Antonio.",
   "link": "Canal 2 Televisión San Antonio",
   "seen": "2026-12-29"
+ },
+ "LAS Vegas Airport LIVE": {
+  "say": "This video was captured by an automatic tracking camera streaming live by LAS Vegas Airport LIVE YouTube channel.",
+  "link": "LAS Vegas Airport LIVE YouTube channel",
+  "url": "https://www.youtube.com/channel/UCYDCnc3YBEqxfuhvQ4rxqSA",
+  "seen": "2026-12-29"
+ },
+ "osaka-trains-on-the-way-to-shin-osaka": {
+  "say": "【鉄道】大阪ライブカメラ https://www.youtube.com/channel/UCVw-HgO1ivfBtvxZ3x9pbDA (CC BY-SA 4.0)",
+  "links": [
+   [
+    "https://www.youtube.com/channel/UCVw-HgO1ivfBtvxZ3x9pbDA",
+    "https://www.youtube.com/channel/UCVw-HgO1ivfBtvxZ3x9pbDA"
+   ],
+   [
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+   ]
+  ],
+  "seen": "2026-12-29"
  }
 }

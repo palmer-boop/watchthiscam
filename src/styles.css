@@ -326,6 +326,10 @@ body.ambient .wtile { aspect-ratio: auto; border: 0; border-radius: 0; }
 .secnote { color: var(--muted); margin: -6px 0 14px; max-width: 52em; }
 .grid + .secnote { margin: 12px 0 0; }
 .hubhead .further { font-size: 16px; margin: 8px 0 0; }
+.sharelink { background: none; border: 0; padding: 0 0 0 6px; font: inherit; color: var(--blue-2); cursor: pointer; white-space: nowrap; }
+.sharelink:hover { text-decoration: underline; }
+[data-share][hidden] { display: none; }
+.btn[data-share][hidden] { display: none; }
 .article .hubhead + .section-head { margin-top: 18px; }
 .article .subhead[id] { scroll-margin-top: 84px; }
 /* News pages: no text under 16 px, the cards included */

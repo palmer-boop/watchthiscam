@@ -578,10 +578,10 @@ const THEME_NOT = {
   'osprey-cams': /Osprey Meadows/, 'eagle-cams': /eagle-owl|eagle owl|Eagle.s Eye|Eagle Express|Eagle Lodge/i,
   'airports': /Ferris wheel|^Fairport/, 'birds': /Osprey Meadows|bee nest|Crow.s Nest|Heron Point|Eagle.s Eye|Eagle Express|Eagle Lodge/i, 'bridges': /Ponte di Legno|Ponte de Sor|Brückenau|Twin Bridges|Spences Bridge|near Fishing Bridge|Southwark Bridge Road|beach and pier|: Bridge Street|south of the bridge|shopping street/i,
   'castles': /Corfe Castle [Ss]tation|Castle Peak|Castle Beach|^Lenk:|^Krk:|^Castle Rock|^Castle Junction/, 'cat-cams': /Cat Tien|Cat Eye|cat screen|leopard cat/i, 'churches': /nest box|falcon nest|owl box|Kashi Vishwanath|Srinivasa shrine/i, 'temples': /Restless Temple|Roman temple/i, 'dog-cams': /Dog Canyon|prairie dog/i, 'farm-cams': /Goat.s Eye|Sheep Rock|Cow Canyon|^Kicking Horse/,
-  'glaciers': /Glacier (NP|National Park|Bay|Basin)|West Glacier/, 'indoors': /the road outside/, 'lakes-and-rivers': /Snake River Brewing|^Sunday River|Lake Tahoe Airport|Johnson Meadow|^Grand Lake, Colorado|above Rock Isle Lake|Mad River Glen|Insel Hiddensee|Hiddensee island|^Nashville: the saloons|trains at|Santo Stefano church|River City|fish tank|Duffey Lake Road|Diamond Lake junction|inside a dog daycare|baby turtles|Snow Summit|Silver Lake Lodge|East River valley|red squirrels|RSPB osprey nest|Leelanau: the crossing|^Red River, New Mexico|^Wrights Lake|Hoher Göll|^Puerto Natales: the airport|park headquarters|^Sun River|^Good Hope Lake|^Devil Lake|^Sutten|^Redoubt|^Fall River Entrance/, 'lighthouses': /Kalapaki Beach|^Vitt/, 'mountain-huts': /wildlife refuge|elk refuge|round hut under the snow|Miss Ann hut/i,
-  'national-parks': /^Tacoma|Grand Canyon Express|Charlestown|^Boston|Rendezvous Ski|Miles City|Okama crater/, 'observatories': /underwater|bird observatory/i, 'ports-and-ships': /^Bar Harbor|^Harbor Springs|Bay Harbor|Blue Harbor Resort|Porto de Galinhas|underwater|osprey nest|Harwich Port|Sag Harbor$|^Sag Harbor|City Airport|^Albissola|Key West: Schooner Wharf Bar|golf course|Harbor Freeway|Harbor Boulevard|Harbour Motorway|Upper Harbour Bridge|Highway \d|^Ferry Lane|open Baltic|on the Seine|on the Danube|canal beside|San Carlos canal|beach at Canal 3|under an old dock|Via Marina|Monfalcone beach|^Port Ainé|Lees Ferry|^Port Orford|airfield|Port Jervis/i,
+  'glaciers': /Glacier (NP|National Park|Bay|Basin)|West Glacier/, 'indoors': /the road outside/, 'lakes-and-rivers': /^Boyne City|Snake River Brewing|^Sunday River|Lake Tahoe Airport|Johnson Meadow|^Grand Lake, Colorado|above Rock Isle Lake|Mad River Glen|Insel Hiddensee|Hiddensee island|^Nashville: the saloons|trains at|Santo Stefano church|River City|fish tank|Duffey Lake Road|Diamond Lake junction|inside a dog daycare|baby turtles|Snow Summit|Silver Lake Lodge|East River valley|red squirrels|RSPB osprey nest|Leelanau: the crossing|^Red River, New Mexico|^Wrights Lake|Hoher Göll|^Puerto Natales: the airport|park headquarters|^Sun River|^Good Hope Lake|^Devil Lake|^Sutten|^Redoubt|^Fall River Entrance/, 'lighthouses': /Kalapaki Beach|^Vitt/, 'mountain-huts': /wildlife refuge|elk refuge|round hut under the snow|Miss Ann hut/i,
+  'national-parks': /^Tacoma|Grand Canyon Express|Charlestown|^Boston|Rendezvous Ski|Miles City|Okama crater/, 'observatories': /underwater|bird observatory/i, 'ports-and-ships': /^Union, Washington|^Albion, New York|^Bar Harbor|^Harbor Springs|Bay Harbor|Blue Harbor Resort|Porto de Galinhas|underwater|osprey nest|Harwich Port|Sag Harbor$|^Sag Harbor|City Airport|^Albissola|Key West: Schooner Wharf Bar|golf course|Harbor Freeway|Harbor Boulevard|Harbour Motorway|Upper Harbour Bridge|Highway \d|^Ferry Lane|open Baltic|on the Seine|on the Danube|canal beside|San Carlos canal|beach at Canal 3|under an old dock|Via Marina|Monfalcone beach|^Port Ainé|Lees Ferry|^Port Orford|airfield|Port Jervis/i,
   'railways': /near a railway overpass|^Romanshorn|old railway hotel|^Railway Avenue|ski slope/, 'northern-lights': /cruiser Aurora/i, 'squares-and-markets': /Market Street Bridge|Skyline Plaza|Boardwalk Plaza|plaza and the slopes|base plaza/, 'underwater': /above (the )?water|Sharky|Reef Resorts|REEF Surf|Green Reef|Shark River|Aquarium Resort|the beach (by|at)|Bay from the aquarium|Spring Bayou|African penguins|(?:and|by|in) (?:the )?open sea|open sea (?:at|from)|Alligator Reef|the boardwalk and the shark|the reef and the jetty|in the aviary|bridge and the reef|Bridge from the aquarium/i,
-  'universities': /Lourdes Hill|hospital|airport|nest|construction site/i, 'waterfalls': /Little Falls|^Iowa Falls|Safari Lodge|Wasserfallboden|Turners Falls|Red Lake Falls|Franklin Falls|Ribbon Falls|Cooks Falls/,
+  'universities': /Lourdes Hill|hospital|airport|nest|construction site/i, 'waterfalls': /Little Falls|^Cedar Falls|^Iowa Falls|Safari Lodge|Wasserfallboden|Turners Falls|Red Lake Falls|Franklin Falls|Ribbon Falls|Cooks Falls/,
   'zoos-and-aquariums': /^Lourdes|F[áa]tima|cat sanctuary|kitten|bird sanctuary|Rowe Sanctuary|whale sanctuary|condor sanctuary|farm sanctuary|the beach (by|at)|Bay from the aquarium|sanctuary of St\b|Bridge from the aquarium/i,
 };
 for (const c of cams) c.themes = c.themes.filter(t => !(THEME_NOT[t] && THEME_NOT[t].test(c.name || '')));
@@ -726,7 +726,8 @@ ${GA_TAG}
 <link rel="canonical" href="${SITE_URL}${cleanPath(pagePath)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Watch This Cam">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${esc(absUrl(image || DEFAULT_OG))}">${pagePath ? `
+<meta property="og:image" content="${esc(absUrl(image || DEFAULT_OG))}">${/\/share[\w-]*\.jpg$/.test(image || DEFAULT_OG) ? `
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">` : ''}${pagePath ? `
 <meta property="og:url" content="${SITE_URL}${cleanPath(pagePath)}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}">
@@ -1595,7 +1596,7 @@ const mapButton = (kind, slug, list) => list.some(c => ON_MAP.has(c)) ? `<a clas
   // Well-known towns with no cam on the map yet. The map can still go there and show the closest cams.
   const bareTowns = cityDefs.filter(d => !(cityCams[d.slug] || []).some(c => ON_MAP.has(c))).map(d => [d.name, d.lat, d.lon]);
   const icon = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  fs.writeFileSync(path.join(DIST, 'map.html'), head('Live webcam map of the world | Watch This Cam', `Find live webcams on a world map: ${num(ON_MAP.size)} cams in ${nations} countries. Zoom in to a town or a coast, see where it is daylight now and press a dot to watch. Free.`, null, '/map.html') + header + `
+  fs.writeFileSync(path.join(DIST, 'map.html'), head('Live webcam map of the world | Watch This Cam', `Find live webcams on a world map: ${num(ON_MAP.size)} cams in ${nations} countries. Zoom in to a town or a coast, see where it is daylight now and press a dot to watch. Free.`, '/share-map.jpg', '/map.html') + header + `
 <main class="mv" id="mv">
 <section class="mv-app" id="mv-app" aria-label="Map of webcams" data-towns="${esc(JSON.stringify(bareTowns))}">
 <form class="mv-bar" id="mv-bar" action="/browse">
@@ -1648,7 +1649,7 @@ const TV_WALLS = { beach: 'beach', animals: 'animals', snow: 'ski', surf: 'surf'
 const WALL_LD = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Watch This Cam cam wall', url: SITE_URL + '/wall', applicationCategory: 'MultimediaApplication', operatingSystem: 'Any device with a web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   description: 'A free wall of live webcams for a TV, tablet or spare screen. Shows 1 to 24 cameras at once, with a slideshow, your own choice of cameras and a link to open the same wall on another screen.',
   featureList: ['Up to 24 live cams on one screen', 'Pick your own cams and share the wall as a link', 'Ready-made walls: beaches, surf, ski, animals, city streets, sunrise and sunset', 'Slideshow that opens each cam full size', 'Works with a TV remote', 'Embed code for other websites'] };
-fs.writeFileSync(path.join(DIST, 'wall.html'), head('Live webcam wall for your TV, tablet or spare screen | Watch This Cam', 'Make a free wall of live webcams for a TV, tablet or spare screen. Show up to 24 cams at once, pick your own and share the link, or follow the sunrise and sunset around the planet.', null, '/wall.html', [WALL_LD]) + header + `
+fs.writeFileSync(path.join(DIST, 'wall.html'), head('Live webcam wall for your TV, tablet or spare screen | Watch This Cam', 'Make a free wall of live webcams for a TV, tablet or spare screen. Show up to 24 cams at once, pick your own and share the link, or follow the sunrise and sunset around the planet.', '/share-wall.jpg', '/wall.html', [WALL_LD]) + header + `
 <link rel="stylesheet" href="/wallscreen.css?v=${versionOf('wallscreen.css')}">
 <main class="wrap">
 <div class="section-head cw-hide"><h1>📺 Cam wall <span class="muted-h">live cams for a TV, tablet or spare screen</span></h1></div>
@@ -2431,7 +2432,7 @@ const ARTICLES = [
     ],
   },
   {
-    slug: 'new-years-eve-live-cams', moment: '2027-01-01T00:00', momentLabel: 'Midnight',
+    slug: 'new-years-eve-live-cams', share: 'new-year', moment: '2027-01-01T00:00', momentLabel: 'Midnight',
     title: "Watch the new year arrive, city by city: New Year's Eve live",
     metaTitle: 'New Year’s Eve 2026 live cams: watch midnight around the world | Watch This Cam',
     desc: 'Watch New Year’s Eve live as midnight moves round the world: Sydney Harbour, Tokyo, Taipei, Venice, Madeira, London, New York, Key West, Las Vegas and more, with the time each one strikes twelve.',
@@ -2472,14 +2473,13 @@ const ARTICLES = [
       { id: 'auckland-viaduct-harbour-and-the-harbour', tz: 'Pacific/Auckland', why: 'Viaduct Harbour in Auckland, one of the first big cities to see the new year. Its midnight fireworks go up from the Sky Tower.' },
       { vid: '6FLSjlQhiKo', tz: 'Australia/Sydney', why: 'The Sydney Harbour Bridge from McMahons Point, with the Opera House showing under the arch.' },
       { id: 'melbourne-from-platinum-apartments', tz: 'Australia/Melbourne', why: 'Melbourne from high up in the city centre. Its midnight fireworks are fired from rooftops across the city.' },
-      { id: 'el-gaucho', tz: 'Asia/Bangkok', why: 'Soi 11 in Bangkok, a side street off Sukhumvit Road, with its tuk-tuks, taxis and food carts.' },
+      { id: 'el-gaucho', tz: 'Asia/Bangkok', why: 'Soi 11 in Bangkok, a side street off Sukhumvit Road, with its tuk-tuks, taxis and food carts. The big fireworks are over on the river, at the Iconsiam centre.' },
       { id: 'sacr-c-ur-de-montmartre', tz: 'Europe/Paris', why: 'The Sacré-Cœur on the hill of Montmartre. Paris holds its countdown on the Champs-Élysées, with fireworks at the Arc de Triomphe.' },
       { vid: 'P-NlDyi02LM', tz: 'Europe/London', why: 'London Bridge and the Thames, with the towers of the City behind. The fireworks are upriver from here, at the London Eye.' },
       { vid: 'q-_5Nu01tl8', tz: 'America/Santiago', why: 'Valparaíso bay in Chile, from the hill of Cerro Barón. The New Year fireworks here are fired from barges along the bay, one of the biggest displays in South America.' },
       { vid: 'DhkGXCgqWjg', tz: 'America/Vancouver', why: 'Vancouver Harbour from above the rooftops. The camera moves: you may get the lit-up sails of Canada Place, or the cranes of the port.' },
       { id: 'petropavlovsk-kamchatsky-west', tz: 'Asia/Kamchatka', why: 'A lit New Year tree on the square by the bay in Petropavlovsk-Kamchatsky, on the Pacific side of Russia. Midnight gets here an hour after New Zealand.' },
       { id: 'brisbane-the-city-skyline', tz: 'Australia/Brisbane', why: 'The Brisbane skyline. Queensland does not put its clocks forward in summer, so its midnight comes an hour after Sydney’s.' },
-      { id: 'bangkok-the-chao-phraya-river', tz: 'Asia/Bangkok', why: 'The Chao Phraya, the big river through Bangkok. This year’s fireworks at the Iconsiam centre are to stretch along 1.4 kilometres of it. The camera’s own clock is a year behind.' },
       { id: 'nepal-katmandu-camera', tz: 'Asia/Kathmandu', why: 'Kathmandu. Nepal’s clocks run a quarter of an hour ahead of India’s, so it has a midnight all to itself.' },
       { id: 'takhat-sachkhand-sri-hazur-sahib-nanded', tz: 'Asia/Kolkata', why: 'Inside Hazur Sahib in Nanded, one of the holiest places of the Sikhs. Midnight in India is half past six in the evening in Ireland.' },
       { id: 'batumi-north-fountain', tz: 'Asia/Tbilisi', why: 'Batumi, the seaside city of Georgia, with its lit towers beside the Black Sea.' },
@@ -2494,11 +2494,20 @@ const ARTICLES = [
       { vid: 'DeoJuSfhii4', tz: 'Asia/Tokyo', why: 'The street up to Yasaka Shrine in Kyoto. The city’s tourist office runs this camera over the holidays so that people can see how full it is.' },
       { vid: 'orCBauPfINw', tz: 'America/Sao_Paulo', why: 'Copacabana again, right by the big New Year stage in front of the Copacabana Palace.' },
       { vid: 'Z9OskLiTYMs', tz: 'America/Argentina/Buenos_Aires', why: 'The Obelisk in Buenos Aires, in the middle of one of the widest avenues in the world.' },
+      { vid: 'WK6MoQ-Wwnc', tz: 'America/Chicago', why: 'Chicago, where the river bends past the Wrigley Building. At midnight there are fireworks along the river here, and more over the lake at Navy Pier.' },
+      { vid: '5OQkDgsIhHk', tz: 'America/Los_Angeles', why: 'Los Angeles from the 57th floor of a downtown tower, with the lights of the city running out to the far hills.' },
+      { vid: 'kvYMIaXclIE', tz: 'Europe/Prague', why: 'Prague: the Charles Bridge, the river and the castle on its hill. The camera turns from one view to the next.' },
+      { vid: 'fUzGMf6ij1g', tz: 'Europe/Malta', why: 'Valletta, the walled capital of Malta, from across the harbour.' },
+      { vid: 'ZGdeN8bJAog', tz: 'Europe/Madrid', why: 'Barcelona, from a rooftop in the Guinardó quarter. In Spain people eat twelve grapes at midnight, one for each stroke of the bell.' },
+      { vid: '61ahmhZoeKY', tz: 'Asia/Bangkok', why: 'Chiang Mai, in the north of Thailand, from high above. There are fireworks around the city, and at seven royal temples people chant the new year in.' },
+      { id: 'am-himmel', tz: 'Europe/Vienna', why: 'Vienna from the vineyards above it. At midnight the great bell of St Stephen’s rings, and people dance into the new year to the Blue Danube.' },
+      { id: 'rome-st-peter-s-dome-prati-district', tz: 'Europe/Rome', why: 'Rome, over the rooftops of the Prati quarter, with the dome of St Peter’s lit up on the skyline.' },
+      { id: 'athens-from-kaisariani', tz: 'Europe/Athens', why: 'Athens from the foot of Mount Hymettus. The pointed hill in the middle is Lycabettus, and the Acropolis is to the left of it.' },
     ],
   },
   {
     // Until 1 January: the first sunrise of the new year. After that the same page shows where the sun comes up next, on any day (src/static/sunup.js). The times are worked out from the place of each cam.
-    slug: 'sunrise-live-cams', sun: true, keepOrder: true,
+    slug: 'sunrise-live-cams', share: NYEAR === 2027 ? 'first-sunrise' : 'sunrise', sun: true, keepOrder: true,
     title: NYEAR ? `The first sunrise of ${NYEAR}, live` : 'Sunrise, live: where the sun comes up next',
     metaTitle: NYEAR ? `First sunrise of ${NYEAR}, live: watch it go round the world | Watch This Cam` : 'Sunrise live cams: where the sun comes up next | Watch This Cam',
     desc: NYEAR ? `Follow the first sunrise of ${NYEAR} round the world on {n} live cams, from New Zealand and Japan to Dublin, New York and Hawaii, with a countdown and every time in your own time zone.` : '{n} live cams that look into the morning, in the order the sun reaches them: New Zealand, Japan, Kenya, Dublin, New York, Hawaii. With a countdown to the next sunrise and the times in your own time zone.',
@@ -3145,9 +3154,9 @@ const guideTrips = slug => { const t = GUIDE_TRIPS[slug]; if (!t || !AFF.on) ret
 const XMAS_SET = [], XMAS_WHY = {}, NY_SET = [];
 // New Year's Eve: the places to name for every midnight, by the hour (UTC) it arrives there, with the minutes where it is not on the hour, and the cam that opens first at midnight. For the New Year guide and the New Year wall.
 const NY_AT = { 11: ['New Zealand', 'auckland-viaduct-harbour-and-the-harbour'], 12: ['Kamchatka', 'petropavlovsk-kamchatsky-west'], 14: ['Brisbane', 'brisbane-the-city-skyline'], 13: ['Sydney and Melbourne', 'sydney-harbour-bridge-and-opera-house-fr'], 15: ['Tokyo and Busan', 'tokyo-tower-live-camera'],
-  16: ['Taipei, Hong Kong and Singapore', 'hongludi-new-taipei-the-skyline-with-taipei-101'], 17: ['Bangkok', 'bangkok-the-chao-phraya-river'], '18:15': ['Kathmandu', 'nepal-katmandu-camera'], '18:30': ['India', 'takhat-sachkhand-sri-hazur-sahib-nanded'], 20: ['Batumi', 'batumi-north-fountain'], 21: ['Istanbul', 'istanbul-the-maidens-tower-on-the-bosphorus'], 22: ['Cape Town and Helsinki', 'signal-hill-and-cape-town-city-centre'],
+  16: ['Taipei, Hong Kong and Singapore', 'hongludi-new-taipei-the-skyline-with-taipei-101'], 17: ['Bangkok and Chiang Mai', 'chiang-mai-over-the-rooftops-to-the-eastern-hills'], '18:15': ['Kathmandu', 'nepal-katmandu-camera'], '18:30': ['India', 'takhat-sachkhand-sri-hazur-sahib-nanded'], 20: ['Batumi', 'batumi-north-fountain'], 21: ['Istanbul', 'istanbul-the-maidens-tower-on-the-bosphorus'], 22: ['Athens, Cape Town and Helsinki', 'signal-hill-and-cape-town-city-centre'],
   23: ['Paris, Berlin and Venice', 'berlin-stra-e-des-17-juni-and-the-skylin'], 0: ['London, Dublin and Madeira', 'funchal-city-from-s-o-roque-madeira-isla'], 1: ['the Azores', 'ribeira-do-meio-pico-island-mount-pico'], 2: ['Nuuk', 'inner-port-nuuk'], '3:30': ['Newfoundland', 'harbour-authority-of-portugal-cove-st-ph'], 4: ['St Barts', 'sbh-port-de-gustavia'], 3: ['Rio, Buenos Aires and Valparaíso', 'copacabana-beach-panorama-rio-de-janeiro'],
-  5: ['New York and Toronto', 'times-square-new-york-1560-broadway-view'], 6: ['Nashville and Mexico City', 'nashville-lower-broadway'], 9: ['Alaska', 'fairbanks-aurora-camera'], 7: ['Denver and Vancouver', 'denver-city-camera'], 8: ['Las Vegas and San Francisco', 'fremont-street-camera-2-brand-new-view-o'], 10: ['Hawaii', 'waikiki-from-a-lanai'] };
+  5: ['New York and Toronto', 'times-square-new-york-1560-broadway-view'], 6: ['Chicago, Nashville and Mexico City', 'chicago-the-river-and-the-wrigley-building-clock-tower'], 9: ['Alaska', 'fairbanks-aurora-camera'], 7: ['Denver and Vancouver', 'denver-city-camera'], 8: ['Las Vegas, Los Angeles and San Francisco', 'fremont-street-camera-2-brand-new-view-o'], 10: ['Hawaii', 'waikiki-from-a-lanai'] };
 const nyAt = t => { const d = new Date(t), m = d.getUTCMinutes(); return NY_AT[m ? d.getUTCHours() + ':' + String(m).padStart(2, '0') : d.getUTCHours()] || []; };
 const GUIDE_DATES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'guide-dates.json'))); } catch (e) { return {}; } })();
 const GUIDE_MISS = [], GUIDE_WHY = {};   // the line a guide wrote about a cam, for the find-a-cam tool (seasonal guides left out: their lines go stale)
@@ -3169,7 +3178,7 @@ for (const a of ARTICLES) {
   for (const r of resolved) (FEATURED[r.c.id] = FEATURED[r.c.id] || []).push({ p, title: a.title });
   // Share/OG image: prefer a YouTube thumbnail (stable, daytime) over a live image-cam snapshot (can be dark/flaky).
   const ogPick = resolved.find(r => isYT(r.c)) || resolved[0];
-  const img = absUrl(bigThumb(ogPick.c));
+  const img = absUrl(a.share ? '/share-' + a.share + '.jpg' : bigThumb(ogPick.c));   // share: a picture of our own for the people who pass the page on (research/share-cards.py)
   // research/guide-dates.json: { slug: [first published, last changed, mark of its text and cams] }
   const gsig = hash([a.title, a.desc, a.lede, ...resolved.map(r => r.c.id + r.why)].join('|')).toString(36), today = BUILD_DATE.slice(0, 10), GD = GUIDE_DATES[a.slug] = GUIDE_DATES[a.slug] || [today, today, gsig];
   if (GD[2] !== gsig) { if (GD[2]) GD[1] = today; GD[2] = gsig; }
@@ -3189,14 +3198,14 @@ for (const a of ARTICLES) {
   fs.writeFileSync(path.join(DIST, 'guide', a.slug + '.html'), head(a.metaTitle || a.title, a.desc, img, p, ld) + header + `
 <main class="wrap article">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/guide/">Guides</a> › ${esc(a.title)}</nav>
-<div class="hubhead"><h1>${esc(a.title)}</h1><p class="lede">${esc(a.lede)}</p>${a.slug === 'christmas-live-cams' && XMAS_ON ? '<div class="actions"><a class="btn" href="/wall#mode=christmas&amp;n=6&amp;zoom=60">🎄 Watch the squares on your TV</a></div>' : ''}${a.slug === 'new-years-eve-live-cams' && NY_ON ? '<div class="actions"><a class="btn" href="/wall#mode=newyear&amp;n=6&amp;zoom=60">🎆 Follow midnight on your TV</a></div><p style="margin-top:12px">One wall that moves from city to city as midnight arrives. On a TV, type <b>watchthiscam.com/midnight</b>.</p>' : ''}${a.sun ? `<div class="actions"><a class="btn" href="/wall#mode=sun&amp;up=1&amp;n=6&amp;zoom=60">🌅 Put the sunrise on your TV</a></div>` : ''}</div>
+<div class="hubhead"><h1>${esc(a.title)}</h1><p class="lede">${esc(a.lede)}</p>${a.slug === 'christmas-live-cams' && XMAS_ON ? '<div class="actions"><a class="btn" href="/wall#mode=christmas&amp;n=6&amp;zoom=60">🎄 Watch the squares on your TV</a></div>' : ''}${a.slug === 'new-years-eve-live-cams' && NY_ON ? '<div class="actions"><a class="btn" href="/wall#mode=newyear&amp;n=6&amp;zoom=60">🎆 Follow midnight on your TV</a><button class="btn ghost" type="button" data-share hidden>🔗 Share this page</button></div><p style="margin-top:12px">One wall that moves from city to city as midnight arrives. On a TV, type <b>watchthiscam.com/midnight</b>.</p>' : ''}${a.sun ? `<div class="actions"><a class="btn" href="/wall#mode=sun&amp;up=1&amp;n=6&amp;zoom=60">🌅 Put the sunrise on your TV</a><button class="btn ghost" type="button" data-share hidden>🔗 Share this page</button></div>` : ''}</div>
 ${nyGuide ? `<a class="nowstripe here nynext" id="nynext" href="/cam/${nights[0][2]}.html"><b>🎆 Next midnight</b> <span>${esc(nights[0][1])}</span><em>Watch →</em></a>\n` : a.sun ? `<a class="nowstripe here nynext" id="nynext" href="/cam/${resolved[0].c.id}.html"><b>🌅 ${NYEAR ? 'First sunrise of ' + NYEAR : 'Next sunrise'}</b> <span>${esc(resolved[0].place)}</span><em>Watch →</em></a>\n` : ''}<div class="picklist">${picksHtml}</div>${nyGuide ? `\n<p class="tip"><b>Missed a midnight?</b> On most of these players you can pull the red bar back, as far as twelve hours. And when the last party is over, <a href="/guide/sunrise-live-cams">follow the first sunrise of ${NYEAR}</a>.</p>` : a.sun ? `\n<p class="tip"><b>Slept through one?</b> On most of these players you can pull the red bar back, as far as twelve hours, and watch the sun come up after all.</p>\n<p class="tip"><b>On a TV:</b> type watchthiscam.com/tv/sun for a wall of cams where the sun is coming up or going down at that moment.${NYEAR ? ` On New Year’s Eve that means the last sunsets of ${NYEAR - 1} next to the first sunrises of ${NYEAR}.` : ''}</p>` : ''}${a.foot ? `\n<p class="note">${a.foot}</p>` : ''}${nyGuide ? `
 <div class="section-head"><h2>The ${nights.length} midnights on this page, in your own time</h2></div>
 <ul class="nytimes">${nights.map(([t, n, id]) => `<li><a href="/cam/${id}.html">${esc(n[0].toUpperCase() + n.slice(1))}</a><time datetime="${new Date(t).toISOString()}">${utcStamp(t)}</time></li>`).join('')}</ul>` : ''}${a.sun ? `
 <div class="section-head"><h2>All ${resolved.length} places, in your own time</h2></div>
 <ul class="nytimes">${resolved.map(r => `<li data-id="${r.c.id}"><a href="/cam/${r.c.id}.html">${esc(r.place)}</a><time>${utcStamp(r.at)}</time></li>`).join('')}</ul>` : ''}
 ${guideTrips(a.slug)}
-<div style="margin:8px 0 40px"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a> <a class="btn ghost" href="/guide/">More guides</a></div>
+<div style="margin:8px 0 40px"><a class="btn" href="/random.html"><span class="dice">🎲</span> Surprise me</a> <a class="btn ghost" href="/guide/">More guides</a>${a.sun || nyGuide ? '' : ' <button class="btn ghost" type="button" data-share hidden>🔗 Share this page</button>'}</div>
 </main>${a.moment ? `
 <script>(function(){[].forEach.call(document.querySelectorAll('.pwhen'),function(e){var d=new Date(e.dataset.t);if(isNaN(d))return;e.textContent=${inlineJson(a.momentLabel || 'It happens')}+' there: '+d.toLocaleString([], {weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})+' your time';});})();</script>` : ''}${nyGuide ? `
 <script>window.NYT=${inlineJson(nights)};</script>
@@ -3270,7 +3279,7 @@ ${ev.map !== false ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/
 <main class="wrap article news">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/news/">Happening now</a> › ${esc(ev.short || ev.title)}</nav>
 <div class="hubhead"><p class="dateline"><span id="evstate" data-until="${isLive ? ev.until || '' : ''}">${standing ? 'Always on · ' : isLive ? '<span class="livedot"></span>Happening now · ' : 'This event has passed · '}</span>Published ${longDate(ev.published)}${ev.updated && ev.updated !== ev.published ? ' · updated ' + longDate(ev.updated) : ''}</p>
-<h1>${esc(ev.title)}</h1><p class="lede">${esc(open)}</p>${further.length ? `<p class="further">Further down: ${further.map(([h, t]) => `<a href="${h}">${t}</a>`).join(', ')}.</p>` : ''}</div>
+<h1>${esc(ev.title)}</h1><p class="lede">${esc(open)}</p>${further.length ? `<p class="further">Further down: ${further.map(([h, t]) => `<a href="${h}">${t}</a>`).join(', ')}. <button class="sharelink" type="button" data-share hidden>🔗 Share this page</button></p>` : ''}</div>
 ${newsStart(ev, secs)}
 ${secs.length > 2 ? `<nav class="hubchips" aria-label="Jump to the cams of an area"><span class="chipword">Go to the cams</span>${secs.map((s, i) => chip('#area' + (i + 1), s.nav || s.h.split(':')[0], awakeIn(s.cams))).join('')}</nav>` : ''}
 ${secs.map((s, i) => `<div class="section-head evarea" id="area${i + 1}"><h2>${esc(s.h)}</h2><span class="muted-h">${evCount(s.cams)}</span></div>

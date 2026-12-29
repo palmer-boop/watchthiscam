@@ -367,12 +367,6 @@
   "why": "The channel has made this stream private.",
   "until": "2027-01-04"
  },
- "shichirigahama-kamakura-enoshima-and-mount-fuji": {
-  "own": "https://www.youtube.com/channel/UC_9dgNP8GvfhUURELouR3Dg/streams",
-  "turn": 1,
-  "seen": "2026-12-24",
-  "why": "The owner starts a new stream with a new address about every twelve hours and shows more than one at a time, so YouTube has no fixed address for it. Our page links to the channel."
- },
  "kamakura-the-coast-road-at-inamuragasaki": {
   "own": "https://www.youtube.com/channel/UC_9dgNP8GvfhUURELouR3Dg/streams",
   "turn": 1,
@@ -1748,5 +1742,155 @@
   "seen": "2026-12-29",
   "why": "Its live stream is offline at the moment.",
   "until": "2027-01-02"
+ },
+ "arroio-do-silva": {
+  "own": "https://www.youtube.com/channel/UCkeTESRiAY8OcsgvNTKQU0Q/streams",
+  "turn": 1,
+  "seen": "2026-12-29",
+  "why": "The owner starts a new stream with a new address about every eight hours and shows four places at once, so YouTube has no fixed address for it. Our page links to the channel."
+ },
+ "balneario-rincao-camera-ao-vivo-brazil": {
+  "own": "https://www.youtube.com/channel/UCkeTESRiAY8OcsgvNTKQU0Q/streams",
+  "turn": 1,
+  "seen": "2026-12-29",
+  "why": "The owner starts a new stream with a new address about every eight hours and shows four places at once, so YouTube has no fixed address for it. Our page links to the channel."
+ },
+ "ararangua-brazil-the-ferry-across-the-river": {
+  "own": "https://www.youtube.com/channel/UCkeTESRiAY8OcsgvNTKQU0Q/streams",
+  "turn": 1,
+  "seen": "2026-12-29",
+  "why": "The owner starts a new stream with a new address about every eight hours and shows four places at once, so YouTube has no fixed address for it. Our page links to the channel."
+ },
+ "balneario-rincao-dunes-a-walkway-and-the-sea": {
+  "own": "https://www.youtube.com/channel/UCkeTESRiAY8OcsgvNTKQU0Q/streams",
+  "turn": 1,
+  "seen": "2026-12-29",
+  "why": "The owner starts a new stream with a new address about every eight hours and shows four places at once, so YouTube has no fixed address for it. Our page links to the channel."
+ },
+ "sao-joaquim-a-hill-town-where-it-can-snow": {
+  "own": "https://www.youtube.com/channel/UCkeTESRiAY8OcsgvNTKQU0Q/streams",
+  "turn": 1,
+  "seen": "2026-12-29",
+  "why": "The owner starts a new stream with a new address about every eight hours and shows four places at once, so YouTube has no fixed address for it. Our page links to the channel."
+ },
+ "sant-joan-de-labritja-west-sant-llorenc-": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The picture says that the camera is being serviced.",
+  "until": "2027-01-04"
+ },
+ "coos-bay-bar-charleston": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The picture says: This image is currently unavailable.",
+  "until": "2027-01-04"
+ },
+ "santa-fe-do-sul-brazil-the-railway-station": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The stream has ended, and the owner shows other cams of the town now.",
+  "until": "2027-01-04"
+ },
+ "east-riverside": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The picture says: Temporarily Unavailable.",
+  "until": "2027-01-04"
+ },
+ "hwy-80-at-riverside": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The picture says: Temporarily Unavailable.",
+  "until": "2027-01-04"
+ },
+ "san-francisco-downtown-skyline-over-the-freeway": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The state road office’s server has had no video for it since 28 December.",
+  "until": "2027-01-04"
+ },
+ "market-square-west": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The stream has sent no picture since this morning: only the loading circle.",
+  "until": "2027-01-04"
+ },
+ "salisbury-beach-massachusetts-south": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The stream has sent no picture since this morning: only the loading circle.",
+  "until": "2027-01-04"
+ },
+ "salisbury-beach-massachusetts-north": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The stream has sent no picture since this morning: only the loading circle.",
+  "until": "2027-01-04"
+ },
+ "squam-lake-new-hampshire": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The stream has sent no picture since this morning: only the loading circle.",
+  "until": "2027-01-04"
+ },
+ "bermuda-the-rocky-shore-of-nonsuch-island": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The stream has sent no picture since this morning: only the loading circle.",
+  "until": "2027-01-04"
+ },
+ "sunday-river-maine-the-red-barker-6-chairlift": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The stream has sent no picture since this morning: only the loading circle.",
+  "until": "2027-01-04"
+ },
+ "villasur-de-herreros-the-village-in-its-valley": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The stream has sent no picture since this morning: only the loading circle.",
+  "until": "2027-01-04"
+ },
+ "platja-daro-the-street-in-the-centre": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The stream has sent no picture since this morning: only the loading circle.",
+  "until": "2027-01-04"
+ },
+ "bangkok-the-chao-phraya-river": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The camera has a fault: its picture is full of green and purple stripes.",
+  "until": "2027-01-04"
+ },
+ "craftsbury-vermont-the-lower-ski-trails": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The stream has sent no picture since this morning: only the loading circle.",
+  "until": "2027-01-04"
+ },
+ "craftsbury-vermont-the-pond-by-the-boathouse": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The stream has sent no picture since this morning: only the loading circle.",
+  "until": "2027-01-04"
+ },
+ "rockwood-maine-mount-kineo-and-moosehead-lake": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The stream has sent no picture since this morning: only the loading circle.",
+  "until": "2027-01-04"
+ },
+ "keelung-cruise-ships-and-the-maritime-plaza": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The stream has sent no picture since this morning: only the loading circle.",
+  "until": "2027-01-04"
+ },
+ "la-parva-the-chairlift-at-cima-tortolas": {
+  "last": "2026-12-29",
+  "seen": "2026-12-29",
+  "why": "The stream has sent no picture since this morning: only the loading circle.",
+  "until": "2027-01-04"
  }
 }

@@ -50,7 +50,7 @@ export const SOURCES = {
     find: (t, k) => { const K = k[0].toUpperCase() + k.slice(1); return (new RegExp('dati/webcams/' + K + '/\\d{8}/\\d{4}/' + K + '\\d{4}\\.jpg').exec(t) || [])[0]; }, base: 'https://www.ct.ingv.it/',
     ok: /^https:\/\/www\.ct\.ingv\.it\/dati\/webcams\/[A-Z][a-z]{2,3}\/\d{8}\/\d{4}\/[A-Z][a-z]{2,3}\d{4}\.jpg$/, time: u => { const m = /(\d{4})(\d\d)(\d\d)\/\d{4}\/\w+?(\d{4})\.jpg$/.exec(u); return m ? Date.UTC(+m[1], m[2] - 1, +m[3]) + m[4] * 180e3 : 0; } },
   // Greater Wellington Regional Council: the mouth of Wellington Harbour, about every five minutes. The number in the name is the time (seconds since 1970).
-  wlg: { key: /^c4$/, page: () => 'https://www.gw.govt.nz/environment/harbours-and-coasts/wellington-harbour-entrance-webcams-and-radio/', ask: 300, old: 6 * 3600,
+  wlg: { key: /^c4$/, page: () => 'https://www.gw.govt.nz/environment/harbours-and-coasts/wellington-harbour-entrance-webcams-and-radio/', ask: 300, old: 6 * 3600, keep: 1,   // their picture files are gone after a few minutes, so an address from before is never handed out while we look
     find: (t, k) => (new RegExp('assets/_webcam-captures-60/\\d{10}/snap_' + k + '-\\d{10}\\.jpg').exec(t) || [])[0], base: 'https://www.gw.govt.nz/',
     ok: /^https:\/\/www\.gw\.govt\.nz\/assets\/_webcam-captures-60\/\d{10}\/snap_c4-\d{10}\.jpg$/, time: u => +/(\d{10})\.jpg$/.exec(u)[1] * 1000 },
   // US Geological Survey, cameras in the canyon country of Utah: every half hour. Public domain. Their server has no working secure address, and a browser does not
@@ -102,7 +102,7 @@ export async function newest(id, { now = Date.now(), box = null, later = null, g
       if (box) await box.put(id, x, 86400).catch(() => {});
       return x;
   });
-  if (good(last) && later && age(last) < 6 * w.s.ask * 1000) { later(job); return last; }   // not long ago: that one at once, the new one for the next visitor
+  if (good(last) && later && age(last) < (w.s.keep || 6 * w.s.ask) * 1000) { later(job); return last; }   // not long ago: that one at once, the new one for the next visitor
   return good(await job);
 }
 

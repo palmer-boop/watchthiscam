@@ -8212,14 +8212,6 @@
   "area": "Oita",
   "hand": 1
  },
- "Tyxdz8PrzPE": {
-  "note": "Shichirigahama, Kamakura: Enoshima and Mount Fuji",
-  "name": "Shichirigahama, Kamakura: Enoshima and Mount Fuji",
-  "country": "JP",
-  "category": "beach",
-  "area": "Kamakura",
-  "hand": 1
- },
  "j7EOBT3PNBo": {
   "note": "Shimogo, Fukushima: Kannon-numa pond and the hills",
   "name": "Shimogo, Fukushima: Kannon-numa pond and the hills",
@@ -26516,6 +26508,1771 @@
   "country": "KR",
   "category": "wildlife",
   "area": "Seoul",
+  "hand": 1
+ },
+ "YW4ecyf1U1k": {
+  "note": "Shichirigahama, Kamakura: Enoshima and Mount Fuji",
+  "name": "Shichirigahama, Kamakura: Enoshima and Mount Fuji",
+  "country": "JP",
+  "category": "beach",
+  "area": "Kamakura",
+  "hand": 1
+ },
+ "6T-uM2uRyGg": {
+  "note": "Dalmore Beach, Isle of Lewis: Atlantic waves",
+  "name": "Dalmore Beach, Isle of Lewis: Atlantic waves",
+  "country": "GB",
+  "category": "beach",
+  "area": "Dalmore, Isle of Lewis",
+  "hand": 1
+ },
+ "RA3bO0Fih5o": {
+  "note": "Helgoland: the harbour and the open North Sea",
+  "name": "Helgoland: the harbour and the open North Sea",
+  "country": "DE",
+  "category": "harbour",
+  "area": "Helgoland",
+  "hand": 1
+ },
+ "iMYgYh4hCko": {
+  "note": "Katwijk aan Zee: the dunes and the seafront",
+  "name": "Katwijk aan Zee: the dunes and the seafront",
+  "country": "NL",
+  "category": "beach",
+  "area": "Katwijk aan Zee",
+  "hand": 1
+ },
+ "EjEmf1TLXVk": {
+  "note": "Gourette: the foot of the ski slopes",
+  "name": "Gourette: the foot of the ski slopes",
+  "country": "FR",
+  "category": "ski",
+  "area": "Gourette",
+  "hand": 1
+ },
+ "tPyuZmiVW2U": {
+  "note": "Costa da Caparica: the waves at Santo António",
+  "name": "Costa da Caparica: the waves at Santo António",
+  "country": "PT",
+  "category": "beach",
+  "area": "Costa da Caparica",
+  "hand": 1
+ },
+ "ATHpeRj8DnQ": {
+  "note": "Saint-Hilaire-de-Riez: the bay of Sion",
+  "name": "Saint-Hilaire-de-Riez: the bay of Sion",
+  "country": "FR",
+  "category": "beach",
+  "area": "Saint-Hilaire-de-Riez, Vendée",
+  "hand": 1
+ },
+ "pp4bPhidE6w": {
+  "note": "Hovden: the lift at the foot of the slopes",
+  "name": "Hovden: the lift at the foot of the slopes",
+  "country": "NO",
+  "category": "ski",
+  "area": "Hovden",
+  "hand": 1
+ },
+ "j88xuh4LBEc": {
+  "note": "Koli: Lake Pielinen from the hotel roof",
+  "name": "Koli: Lake Pielinen from the hotel roof",
+  "country": "FI",
+  "category": "nature",
+  "area": "Koli",
+  "hand": 1
+ },
+ "EbckOT0HIQk": {
+  "note": "Săcele: village roofs below the Carpathians",
+  "name": "Săcele: village roofs below the Carpathians",
+  "country": "RO",
+  "category": "city",
+  "area": "Săcele, Brașov",
+  "hand": 1
+ },
+ "Kycpb3_xCeo": {
+  "note": "Bratislava: the castle from Zochova Street",
+  "name": "Bratislava: the castle from Zochova Street",
+  "country": "SK",
+  "category": "landmark",
+  "area": "Bratislava",
+  "hand": 1
+ },
+ "ZH9d--HrFlo": {
+  "note": "Albissola Marina: the beach at Rio Sodino",
+  "name": "Albissola Marina: the beach at Rio Sodino",
+  "country": "IT",
+  "category": "beach",
+  "area": "Albissola Marina, Liguria",
+  "hand": 1
+ },
+ "j4Ze7fxsOxo": {
+  "note": "Pula: motorboats along the quay in Marina Veruda",
+  "name": "Pula: motorboats along the quay in Marina Veruda",
+  "country": "HR",
+  "category": "harbour",
+  "area": "Pula, Istria",
+  "hand": 1
+ },
+ "61ahmhZoeKY": {
+  "note": "Chiang Mai: over the rooftops to the eastern hills",
+  "name": "Chiang Mai: over the rooftops to the eastern hills",
+  "country": "TH",
+  "category": "city",
+  "area": "Chiang Mai",
+  "hand": 1
+ },
+ "WK6MoQ-Wwnc": {
+  "note": "Chicago: the river and the Wrigley Building clock tower",
+  "name": "Chicago: the river and the Wrigley Building clock tower",
+  "country": "US",
+  "state": "Illinois",
+  "category": "city",
+  "area": "Chicago",
+  "hand": 1
+ },
+ "5OQkDgsIhHk": {
+  "note": "Los Angeles: the city from the 57th floor downtown",
+  "name": "Los Angeles: the city from the 57th floor downtown",
+  "country": "US",
+  "state": "California",
+  "category": "city",
+  "area": "Los Angeles",
+  "hand": 1
+ },
+ "kvYMIaXclIE": {
+  "note": "Prague: the Charles Bridge and the castle above it",
+  "name": "Prague: the Charles Bridge and the castle above it",
+  "country": "CZ",
+  "category": "landmark",
+  "area": "Prague",
+  "hand": 1
+ },
+ "fUzGMf6ij1g": {
+  "note": "Valletta, Malta: the old city across the harbour",
+  "name": "Valletta, Malta: the old city across the harbour",
+  "country": "MT",
+  "category": "city",
+  "area": "Valletta",
+  "hand": 1
+ },
+ "YIjxwMxWzgE": {
+  "note": "Osaka: the city from above with the Abeno Harukas tower",
+  "name": "Osaka: the city from above with the Abeno Harukas tower",
+  "country": "JP",
+  "category": "city",
+  "area": "Osaka",
+  "hand": 1
+ },
+ "iy8A4LMT_TU": {
+  "note": "Fukuoka: the main street of Nakasu",
+  "name": "Fukuoka: the main street of Nakasu",
+  "country": "JP",
+  "category": "city",
+  "area": "Fukuoka",
+  "hand": 1
+ },
+ "ZGdeN8bJAog": {
+  "note": "Barcelona: rooftops and the top of the Sagrada Família",
+  "name": "Barcelona: rooftops and the top of the Sagrada Família",
+  "country": "ES",
+  "category": "city",
+  "area": "Barcelona",
+  "hand": 1
+ },
+ "OTE8imkhouM": {
+  "note": "Stillwater, Minnesota: the old lift bridge",
+  "name": "Stillwater, Minnesota: the old lift bridge",
+  "country": "US",
+  "state": "Minnesota",
+  "category": "landmark",
+  "area": "Stillwater",
+  "hand": 1
+ },
+ "Yw8CZCEOdXE": {
+  "note": "Alexandria, Minnesota: Big Ole, the giant Viking",
+  "name": "Alexandria, Minnesota: Big Ole, the giant Viking",
+  "country": "US",
+  "state": "Minnesota",
+  "category": "landmark",
+  "area": "Alexandria",
+  "hand": 1
+ },
+ "FG8aj5k4WFw": {
+  "note": "Istanbul: the Golden Horn from the Arise Hotel",
+  "name": "Istanbul: the Golden Horn from the Arise Hotel",
+  "country": "TR",
+  "category": "city",
+  "area": "Istanbul",
+  "hand": 1
+ },
+ "7BZp9mivXR8": {
+  "note": "Cleveland: Lake Erie from the Public Library roof",
+  "name": "Cleveland: Lake Erie from the Public Library roof",
+  "country": "US",
+  "state": "Ohio",
+  "category": "city",
+  "area": "Cleveland",
+  "hand": 1
+ },
+ "n13VsvLabDg": {
+  "note": "Ohio River: barges and boats from the Indiana bank",
+  "name": "Ohio River: barges and boats from the Indiana bank",
+  "country": "US",
+  "state": "Indiana",
+  "category": "nature",
+  "area": "Ohio River",
+  "hand": 1
+ },
+ "maJessq4rMU": {
+  "note": "Wilson, North Carolina: the Whirligig Park",
+  "name": "Wilson, North Carolina: the Whirligig Park",
+  "country": "US",
+  "state": "North Carolina",
+  "category": "landmark",
+  "area": "Wilson",
+  "hand": 1
+ },
+ "Mf_4c_8uVoI": {
+  "note": "Charleston: St Matthew’s Church and the old rooftops",
+  "name": "Charleston: St Matthew’s Church and the old rooftops",
+  "country": "US",
+  "state": "South Carolina",
+  "category": "city",
+  "area": "Charleston",
+  "hand": 1
+ },
+ "ukJdF27YDVg": {
+  "note": "Charleston: the college campus from above",
+  "name": "Charleston: the college campus from above",
+  "country": "US",
+  "state": "South Carolina",
+  "category": "city",
+  "area": "Charleston",
+  "hand": 1
+ },
+ "9G7k0C8E9PQ": {
+  "note": "Savanna, Illinois: trains at the junction",
+  "name": "Savanna, Illinois: trains at the junction",
+  "country": "US",
+  "state": "Illinois",
+  "category": "transport",
+  "area": "Savanna",
+  "hand": 1
+ },
+ "NDeeYpmuGmI": {
+  "note": "Slinger, Wisconsin: trains by the old depot",
+  "name": "Slinger, Wisconsin: trains by the old depot",
+  "country": "US",
+  "state": "Wisconsin",
+  "category": "transport",
+  "area": "Slinger",
+  "hand": 1
+ },
+ "GG24CK-cGUE": {
+  "note": "Whiting, Indiana: trains between Chicago and the east",
+  "name": "Whiting, Indiana: trains between Chicago and the east",
+  "country": "US",
+  "state": "Indiana",
+  "category": "transport",
+  "area": "Whiting",
+  "hand": 1
+ },
+ "Z8FSWpaaPC4": {
+  "note": "Columbus, Wisconsin: the old Amtrak station",
+  "name": "Columbus, Wisconsin: the old Amtrak station",
+  "country": "US",
+  "state": "Wisconsin",
+  "category": "transport",
+  "area": "Columbus",
+  "hand": 1
+ },
+ "mexGMd6-8ik": {
+  "note": "Fort Madison, Iowa: trains by the Mississippi bridge",
+  "name": "Fort Madison, Iowa: trains by the Mississippi bridge",
+  "country": "US",
+  "state": "Iowa",
+  "category": "transport",
+  "area": "Fort Madison",
+  "hand": 1
+ },
+ "n4iPSUt5p9A": {
+  "note": "Hammond, Kansas: freight trains on the open prairie",
+  "name": "Hammond, Kansas: freight trains on the open prairie",
+  "country": "US",
+  "state": "Kansas",
+  "category": "transport",
+  "area": "Hammond",
+  "hand": 1
+ },
+ "5F7Z5Ck9L5M": {
+  "note": "Waikiki: Lewers Street and its palm trees",
+  "name": "Waikiki: Lewers Street and its palm trees",
+  "country": "US",
+  "state": "Hawaii",
+  "category": "city",
+  "area": "Honolulu",
+  "hand": 1
+ },
+ "XXVhs4XkLm0": {
+  "note": "Waikiki: the sea from the Elks Lodge",
+  "name": "Waikiki: the sea from the Elks Lodge",
+  "country": "US",
+  "state": "Hawaii",
+  "category": "surf",
+  "area": "Honolulu",
+  "hand": 1
+ },
+ "9hD9jXXacCs": {
+  "note": "Honolulu Zoo: the sloth",
+  "name": "Honolulu Zoo: the sloth",
+  "country": "US",
+  "state": "Hawaii",
+  "category": "wildlife",
+  "area": "Honolulu",
+  "hand": 1
+ },
+ "A-aYQjV2AJ4": {
+  "note": "Vancouver: Yaletown and False Creek",
+  "name": "Vancouver: Yaletown and False Creek",
+  "country": "CA",
+  "state": "British Columbia",
+  "category": "city",
+  "area": "Vancouver",
+  "hand": 1
+ },
+ "LosHr1bonAA": {
+  "note": "Canmore: the Three Sisters from the Bear & Bison Inn",
+  "name": "Canmore: the Three Sisters from the Bear & Bison Inn",
+  "country": "CA",
+  "state": "Alberta",
+  "category": "mountain",
+  "area": "Canmore",
+  "hand": 1
+ },
+ "WsQmdIAnEEY": {
+  "note": "Canmore: the courtyard of the Shops of Canmore",
+  "name": "Canmore: the courtyard of the Shops of Canmore",
+  "country": "CA",
+  "state": "Alberta",
+  "category": "city",
+  "area": "Canmore",
+  "hand": 1
+ },
+ "FvitQksgKTg": {
+  "note": "Germantown, New York: the Hudson River",
+  "name": "Germantown, New York: the Hudson River",
+  "country": "US",
+  "state": "New York",
+  "category": "nature",
+  "area": "Germantown",
+  "hand": 1
+ },
+ "gIw1wBIfQJ8": {
+  "note": "Athens, Ohio: the College Green of Ohio University",
+  "name": "Athens, Ohio: the College Green of Ohio University",
+  "country": "US",
+  "state": "Ohio",
+  "category": "city",
+  "area": "Athens",
+  "hand": 1
+ },
+ "DZMtBcuS890": {
+  "note": "Lake Erie: the beach just south of Buffalo",
+  "name": "Lake Erie: the beach just south of Buffalo",
+  "country": "US",
+  "state": "New York",
+  "category": "beach",
+  "area": "Lake Erie",
+  "hand": 1
+ },
+ "XYYGyNQ445U": {
+  "note": "Albion, New York: Main Street and the Erie Canal bridge",
+  "name": "Albion, New York: Main Street and the Erie Canal bridge",
+  "country": "US",
+  "state": "New York",
+  "category": "city",
+  "area": "Albion",
+  "hand": 1
+ },
+ "3Pczyt7y1Gw": {
+  "note": "Llandudno: the bay and the Little Orme",
+  "name": "Llandudno: the bay and the Little Orme",
+  "country": "GB",
+  "category": "beach",
+  "area": "Llandudno",
+  "hand": 1
+ },
+ "HmbFeeFHuvg": {
+  "note": "Hastings: the pier, the beach and the old town",
+  "name": "Hastings: the pier, the beach and the old town",
+  "country": "GB",
+  "category": "beach",
+  "area": "Hastings",
+  "hand": 1
+ },
+ "fjmds8N08eE": {
+  "note": "Ramsgate: yachts in the Royal Harbour",
+  "name": "Ramsgate: yachts in the Royal Harbour",
+  "country": "GB",
+  "category": "harbour",
+  "area": "Ramsgate",
+  "hand": 1
+ },
+ "HPxjctViDeU": {
+  "note": "Ramsgate: the East Pier and the lighthouse",
+  "name": "Ramsgate: the East Pier and the lighthouse",
+  "country": "GB",
+  "category": "harbour",
+  "area": "Ramsgate",
+  "hand": 1
+ },
+ "mT8UOZuyx1k": {
+  "note": "Greenock: the Firth of Clyde and the harbour cranes",
+  "name": "Greenock: the Firth of Clyde and the harbour cranes",
+  "country": "GB",
+  "category": "city",
+  "area": "Greenock",
+  "hand": 1
+ },
+ "thjl8FC21fY": {
+  "note": "Rochdale Town Hall: the peregrine falcons’ nest",
+  "name": "Rochdale Town Hall: the peregrine falcons’ nest",
+  "country": "GB",
+  "category": "wildlife",
+  "area": "Rochdale",
+  "hand": 1
+ },
+ "hyly8V_Jgx4": {
+  "note": "Manchester, New Hampshire: the peregrine falcons",
+  "name": "Manchester, New Hampshire: the peregrine falcons",
+  "country": "US",
+  "state": "New Hampshire",
+  "category": "wildlife",
+  "area": "Manchester",
+  "hand": 1
+ },
+ "o6obskJPWdw": {
+  "note": "Flåm: the fjord from the cruise pier",
+  "name": "Flåm: the fjord from the cruise pier",
+  "country": "NO",
+  "category": "harbour",
+  "area": "Flåm",
+  "hand": 1
+ },
+ "dDfN6dbf-Gs": {
+  "note": "Lake Ohrid: the water’s edge at Ohrid",
+  "name": "Lake Ohrid: the water’s edge at Ohrid",
+  "country": "MK",
+  "category": "nature",
+  "area": "Ohrid",
+  "hand": 1
+ },
+ "4SFg8vah_1M": {
+  "note": "Yerevan: the highway to Lake Sevan",
+  "name": "Yerevan: the highway to Lake Sevan",
+  "country": "AM",
+  "category": "traffic",
+  "area": "Yerevan",
+  "hand": 1
+ },
+ "1C4QviGdInQ": {
+  "note": "Berlin: a new motorway bridge on the A 100",
+  "name": "Berlin: a new motorway bridge on the A 100",
+  "country": "DE",
+  "category": "city",
+  "area": "Berlin",
+  "hand": 1
+ },
+ "6hFMvsmbZfk": {
+  "note": "Fredericton: Officers’ Square and its skating rink",
+  "name": "Fredericton: Officers’ Square and its skating rink",
+  "country": "CA",
+  "state": "New Brunswick",
+  "category": "city",
+  "area": "Fredericton",
+  "hand": 1
+ },
+ "LgnElOfoSPQ": {
+  "note": "Tokyo: the Rainbow Bridge seen from Odaiba",
+  "name": "Tokyo: the Rainbow Bridge seen from Odaiba",
+  "country": "JP",
+  "category": "landmark",
+  "area": "Tokyo",
+  "hand": 1
+ },
+ "1-BvymAcuMM": {
+  "note": "Odaiba, Tokyo: the bay at the beach park",
+  "name": "Odaiba, Tokyo: the bay at the beach park",
+  "country": "JP",
+  "category": "harbour",
+  "area": "Tokyo",
+  "hand": 1
+ },
+ "nVeVH2ssSYI": {
+  "note": "Osaka: Itami airport and the whole city from a hill",
+  "name": "Osaka: Itami airport and the whole city from a hill",
+  "country": "JP",
+  "category": "transport",
+  "area": "Osaka",
+  "hand": 1
+ },
+ "Q8YyWooqj94": {
+  "note": "Osaka: looking west over Fukushima ward",
+  "name": "Osaka: looking west over Fukushima ward",
+  "country": "JP",
+  "category": "city",
+  "area": "Osaka",
+  "hand": 1
+ },
+ "l_JqrgyyXXA": {
+  "note": "Osaka: trains on the way to Shin-Osaka",
+  "name": "Osaka: trains on the way to Shin-Osaka",
+  "country": "JP",
+  "category": "transport",
+  "area": "Osaka",
+  "hand": 1
+ },
+ "i9LRwkZCGtU": {
+  "note": "Minoh, Osaka: the crossing below the hills",
+  "name": "Minoh, Osaka: the crossing below the hills",
+  "country": "JP",
+  "category": "traffic",
+  "area": "Minoh",
+  "hand": 1
+ },
+ "FV17da94F7Q": {
+  "note": "Sapporo: the crossing at South 1 East 4",
+  "name": "Sapporo: the crossing at South 1 East 4",
+  "country": "JP",
+  "category": "traffic",
+  "area": "Sapporo",
+  "hand": 1
+ },
+ "G0CS22WltjI": {
+  "note": "Sapporo: the little Tongu shrine",
+  "name": "Sapporo: the little Tongu shrine",
+  "country": "JP",
+  "category": "landmark",
+  "area": "Sapporo",
+  "hand": 1
+ },
+ "WRFxBWoOzb8": {
+  "note": "Sapporo: the street beside Nakajima Park",
+  "name": "Sapporo: the street beside Nakajima Park",
+  "country": "JP",
+  "category": "traffic",
+  "area": "Sapporo",
+  "hand": 1
+ },
+ "6DhFMy_i8bg": {
+  "note": "Sapporo: Route 36 and the Sosei River",
+  "name": "Sapporo: Route 36 and the Sosei River",
+  "country": "JP",
+  "category": "traffic",
+  "area": "Sapporo",
+  "hand": 1
+ },
+ "ZK4Nhbgt29o": {
+  "note": "Near Sapporo: a bird table with a red roof",
+  "name": "Near Sapporo: a bird table with a red roof",
+  "country": "JP",
+  "category": "wildlife",
+  "area": "Sapporo",
+  "hand": 1
+ },
+ "hDsTsT_FGVM": {
+  "note": "Niseko: the slope outside the Chairman’s Lounge",
+  "name": "Niseko: the slope outside the Chairman’s Lounge",
+  "country": "JP",
+  "category": "ski",
+  "area": "Niseko",
+  "hand": 1
+ },
+ "lpuU3IY0DWk": {
+  "note": "Fukuoka: the city expressway and Hakata port",
+  "name": "Fukuoka: the city expressway and Hakata port",
+  "country": "JP",
+  "category": "city",
+  "area": "Fukuoka",
+  "hand": 1
+ },
+ "iIUCaiiMmNs": {
+  "note": "Las Vegas airport: planes close up",
+  "name": "Las Vegas airport: planes close up",
+  "country": "US",
+  "state": "Nevada",
+  "category": "transport",
+  "area": "Las Vegas",
+  "hand": 1
+ },
+ "syCOyXBdXZw": {
+  "note": "Reading: the River Thames at Caversham Bridge",
+  "name": "Reading: the River Thames at Caversham Bridge",
+  "country": "GB",
+  "category": "nature",
+  "area": "Reading",
+  "hand": 1
+ },
+ "wSkNa6-VNMw": {
+  "note": "Hala Lipowska: the firs at the mountain hut",
+  "name": "Hala Lipowska: the firs at the mountain hut",
+  "country": "PL",
+  "category": "mountain",
+  "area": "Hala Lipowska",
+  "hand": 1
+ },
+ "o6nvwYPsDy0": {
+  "note": "Włodawa: the old market halls on the square",
+  "name": "Włodawa: the old market halls on the square",
+  "country": "PL",
+  "category": "city",
+  "area": "Włodawa",
+  "hand": 1
+ },
+ "Lw8fjG2yk78": {
+  "note": "Gadog, West Java: the junction on the way to Puncak",
+  "name": "Gadog, West Java: the junction on the way to Puncak",
+  "country": "ID",
+  "category": "traffic",
+  "area": "Gadog, Bogor",
+  "hand": 1
+ },
+ "yOovd4U8f8c": {
+  "note": "Cisarua, West Java: the road up to Puncak",
+  "name": "Cisarua, West Java: the road up to Puncak",
+  "country": "ID",
+  "category": "traffic",
+  "area": "Cisarua, Bogor",
+  "hand": 1
+ },
+ "5cI7trXrLoM": {
+  "note": "Batsi, Andros: the bay and its long beach",
+  "name": "Batsi, Andros: the bay and its long beach",
+  "country": "GR",
+  "category": "beach",
+  "area": "Batsi, Andros",
+  "hand": 1
+ },
+ "JBfaZmbobr8": {
+  "note": "London: Notting Hill Gate, outside the Tube station",
+  "name": "London: Notting Hill Gate, outside the Tube station",
+  "country": "GB",
+  "category": "city",
+  "area": "London",
+  "hand": 1
+ },
+ "2bFF8HrWKdg": {
+  "note": "Westerly, Rhode Island: Dixon Square",
+  "name": "Westerly, Rhode Island: Dixon Square",
+  "country": "US",
+  "state": "Rhode Island",
+  "category": "city",
+  "area": "Westerly",
+  "hand": 1
+ },
+ "0nHBtKyTYSc": {
+  "note": "Virginia Tech: the Drillfield from Burruss Hall",
+  "name": "Virginia Tech: the Drillfield from Burruss Hall",
+  "country": "US",
+  "state": "Virginia",
+  "category": "city",
+  "area": "Blacksburg",
+  "hand": 1
+ },
+ "S8nja1Bq0t4": {
+  "note": "Hesperia, Michigan: the dam on the White River",
+  "name": "Hesperia, Michigan: the dam on the White River",
+  "country": "US",
+  "state": "Michigan",
+  "category": "nature",
+  "area": "Hesperia",
+  "hand": 1
+ },
+ "4KWnS5D1umo": {
+  "note": "Schroon Lake, New York: the church on Main Street",
+  "name": "Schroon Lake, New York: the church on Main Street",
+  "country": "US",
+  "state": "New York",
+  "category": "city",
+  "area": "Schroon Lake",
+  "hand": 1
+ },
+ "JVknJ-Ui8xQ": {
+  "note": "Jackson, Wyoming: the main street and the ski hills",
+  "name": "Jackson, Wyoming: the main street and the ski hills",
+  "country": "US",
+  "state": "Wyoming",
+  "category": "city",
+  "area": "Jackson",
+  "hand": 1
+ },
+ "bAgWbixtvYo": {
+  "note": "Milwaukee: the falcon box at the Miller brewery",
+  "name": "Milwaukee: the falcon box at the Miller brewery",
+  "country": "US",
+  "state": "Wisconsin",
+  "category": "wildlife",
+  "area": "Milwaukee",
+  "hand": 1
+ },
+ "WKKNAyl4eI8": {
+  "note": "Orchard Park, New York: the Buffalo Bills’ new stadium",
+  "name": "Orchard Park, New York: the Buffalo Bills’ new stadium",
+  "country": "US",
+  "state": "New York",
+  "category": "landmark",
+  "area": "Orchard Park",
+  "hand": 1
+ },
+ "bE7RF2x9-5c": {
+  "note": "Arnold, California: Highway 4 in the Sierra Nevada",
+  "name": "Arnold, California: Highway 4 in the Sierra Nevada",
+  "country": "US",
+  "state": "California",
+  "category": "mountain",
+  "area": "Arnold",
+  "hand": 1
+ },
+ "VzHrMfArVzw": {
+  "note": "Hope, Alaska: a cabin yard by Turnagain Arm",
+  "name": "Hope, Alaska: a cabin yard by Turnagain Arm",
+  "country": "US",
+  "state": "Alaska",
+  "category": "nature",
+  "area": "Hope",
+  "hand": 1
+ },
+ "LP80DT6DyR4": {
+  "note": "Daytona Beach: the Halifax River",
+  "name": "Daytona Beach: the Halifax River",
+  "country": "US",
+  "state": "Florida",
+  "category": "nature",
+  "area": "Daytona Beach",
+  "hand": 1
+ },
+ "1rkyPayjyFc": {
+  "note": "Houston: the downtown skyline",
+  "name": "Houston: the downtown skyline",
+  "country": "US",
+  "state": "Texas",
+  "category": "city",
+  "area": "Houston",
+  "hand": 1
+ },
+ "hDKZJG-Z6zU": {
+  "note": "Los Angeles: the skyline from the east",
+  "name": "Los Angeles: the skyline from the east",
+  "country": "US",
+  "state": "California",
+  "category": "city",
+  "area": "Los Angeles",
+  "hand": 1
+ },
+ "pXPVFYzxe3s": {
+  "note": "Elk City, Oklahoma: Main Street downtown",
+  "name": "Elk City, Oklahoma: Main Street downtown",
+  "country": "US",
+  "state": "Oklahoma",
+  "category": "city",
+  "area": "Elk City",
+  "hand": 1
+ },
+ "cV3kP5FSUDk": {
+  "note": "Roanoke, Virginia: trains below the Hotel Roanoke",
+  "name": "Roanoke, Virginia: trains below the Hotel Roanoke",
+  "country": "US",
+  "state": "Virginia",
+  "category": "transport",
+  "area": "Roanoke",
+  "hand": 1
+ },
+ "MSgc4eKzLhk": {
+  "note": "Petoskey, Michigan: the harbour on Little Traverse Bay",
+  "name": "Petoskey, Michigan: the harbour on Little Traverse Bay",
+  "country": "US",
+  "state": "Michigan",
+  "category": "harbour",
+  "area": "Petoskey",
+  "hand": 1
+ },
+ "D9nujG0PUTQ": {
+  "note": "Raleigh: the Memorial Belltower of NC State University",
+  "name": "Raleigh: the Memorial Belltower of NC State University",
+  "country": "US",
+  "state": "North Carolina",
+  "category": "landmark",
+  "area": "Raleigh",
+  "hand": 1
+ },
+ "YVXZk3-kzcI": {
+  "note": "Cary, North Carolina: Downtown Cary Park",
+  "name": "Cary, North Carolina: Downtown Cary Park",
+  "country": "US",
+  "state": "North Carolina",
+  "category": "city",
+  "area": "Cary",
+  "hand": 1
+ },
+ "UxUU3Fc1vBw": {
+  "note": "Asheville: downtown and the mountains",
+  "name": "Asheville: downtown and the mountains",
+  "country": "US",
+  "state": "North Carolina",
+  "category": "city",
+  "area": "Asheville",
+  "hand": 1
+ },
+ "KIb7d3akMsI": {
+  "note": "Reidsville, North Carolina: the roundabout downtown",
+  "name": "Reidsville, North Carolina: the roundabout downtown",
+  "country": "US",
+  "state": "North Carolina",
+  "category": "city",
+  "area": "Reidsville",
+  "hand": 1
+ },
+ "1OKeSXducZc": {
+  "note": "Lake Hickory, North Carolina: boats at the marina",
+  "name": "Lake Hickory, North Carolina: boats at the marina",
+  "country": "US",
+  "state": "North Carolina",
+  "category": "harbour",
+  "area": "Taylorsville",
+  "hand": 1
+ },
+ "fPYW1E2SeBc": {
+  "note": "Valdese, North Carolina: downtown",
+  "name": "Valdese, North Carolina: downtown",
+  "country": "US",
+  "state": "North Carolina",
+  "category": "city",
+  "area": "Valdese",
+  "hand": 1
+ },
+ "TXgZnRu1yOY": {
+  "note": "Jefferson, Georgia: downtown and its weather",
+  "name": "Jefferson, Georgia: downtown and its weather",
+  "country": "US",
+  "state": "Georgia",
+  "category": "city",
+  "area": "Jefferson",
+  "hand": 1
+ },
+ "uWk6lWUwFjo": {
+  "note": "Auburn, Alabama: Toomer's Corner",
+  "name": "Auburn, Alabama: Toomer's Corner",
+  "country": "US",
+  "state": "Alabama",
+  "category": "landmark",
+  "area": "Auburn",
+  "hand": 1
+ },
+ "R_G65RNOH6k": {
+  "note": "Meridian, Mississippi: downtown from above",
+  "name": "Meridian, Mississippi: downtown from above",
+  "country": "US",
+  "state": "Mississippi",
+  "category": "city",
+  "area": "Meridian",
+  "hand": 1
+ },
+ "oof25KtUIKs": {
+  "note": "Water Valley, Mississippi: Main Street",
+  "name": "Water Valley, Mississippi: Main Street",
+  "country": "US",
+  "state": "Mississippi",
+  "category": "city",
+  "area": "Water Valley",
+  "hand": 1
+ },
+ "JzQrXoGDk_Y": {
+  "note": "Fayetteville, Arkansas: the Downtown Square",
+  "name": "Fayetteville, Arkansas: the Downtown Square",
+  "country": "US",
+  "state": "Arkansas",
+  "category": "city",
+  "area": "Fayetteville",
+  "hand": 1
+ },
+ "bBhZoLZBmNs": {
+  "note": "Woodward, Oklahoma: downtown",
+  "name": "Woodward, Oklahoma: downtown",
+  "country": "US",
+  "state": "Oklahoma",
+  "category": "city",
+  "area": "Woodward",
+  "hand": 1
+ },
+ "CCqtoAxZFF0": {
+  "note": "Waynesville, Missouri: Route 66 through town",
+  "name": "Waynesville, Missouri: Route 66 through town",
+  "country": "US",
+  "state": "Missouri",
+  "category": "city",
+  "area": "Waynesville",
+  "hand": 1
+ },
+ "6WZcy07GsGc": {
+  "note": "Bangor, Michigan: downtown",
+  "name": "Bangor, Michigan: downtown",
+  "country": "US",
+  "state": "Michigan",
+  "category": "city",
+  "area": "Bangor",
+  "hand": 1
+ },
+ "AShvF9ILGkc": {
+  "note": "Orange, California: the Plaza and its roundabout",
+  "name": "Orange, California: the Plaza and its roundabout",
+  "country": "US",
+  "state": "California",
+  "category": "city",
+  "area": "Orange",
+  "hand": 1
+ },
+ "mbRCkg-G_vU": {
+  "note": "Traverse City, Michigan: Front Street from above",
+  "name": "Traverse City, Michigan: Front Street from above",
+  "country": "US",
+  "state": "Michigan",
+  "category": "city",
+  "area": "Traverse City",
+  "hand": 1
+ },
+ "jlVScWHEV1s": {
+  "note": "Terre Haute, Indiana: downtown",
+  "name": "Terre Haute, Indiana: downtown",
+  "country": "US",
+  "state": "Indiana",
+  "category": "city",
+  "area": "Terre Haute",
+  "hand": 1
+ },
+ "iJMmRwg_u6Y": {
+  "note": "Lewiston, Michigan: a street corner up north",
+  "name": "Lewiston, Michigan: a street corner up north",
+  "country": "US",
+  "state": "Michigan",
+  "category": "city",
+  "area": "Lewiston",
+  "hand": 1
+ },
+ "Ss2qPBniGfM": {
+  "note": "Houghton Lake, Michigan: the lake from the saloon",
+  "name": "Houghton Lake, Michigan: the lake from the saloon",
+  "country": "US",
+  "state": "Michigan",
+  "category": "nature",
+  "area": "Houghton Lake",
+  "hand": 1
+ },
+ "-oRNn8SRn08": {
+  "note": "Boyne City, Michigan: Lake Street",
+  "name": "Boyne City, Michigan: Lake Street",
+  "country": "US",
+  "state": "Michigan",
+  "category": "city",
+  "area": "Boyne City",
+  "hand": 1
+ },
+ "PduE4p0YzTo": {
+  "note": "Neenah, Wisconsin: the boat launch on Lake Winnebago",
+  "name": "Neenah, Wisconsin: the boat launch on Lake Winnebago",
+  "country": "US",
+  "state": "Wisconsin",
+  "category": "harbour",
+  "area": "Neenah",
+  "hand": 1
+ },
+ "GSL6ltzi5vE": {
+  "note": "Duluth, Minnesota: the city from the WDIO tower",
+  "name": "Duluth, Minnesota: the city from the WDIO tower",
+  "country": "US",
+  "state": "Minnesota",
+  "category": "city",
+  "area": "Duluth",
+  "hand": 1
+ },
+ "kftWkGLh1Bw": {
+  "note": "Somerset, Kentucky: the town from the hospital",
+  "name": "Somerset, Kentucky: the town from the hospital",
+  "country": "US",
+  "state": "Kentucky",
+  "category": "city",
+  "area": "Somerset",
+  "hand": 1
+ },
+ "eLB5xRR67Oc": {
+  "note": "Oklahoma City: freight trains beside the highway",
+  "name": "Oklahoma City: freight trains beside the highway",
+  "country": "US",
+  "state": "Oklahoma",
+  "category": "transport",
+  "area": "Oklahoma City",
+  "hand": 1
+ },
+ "JK1MSt_8xBg": {
+  "note": "Pacific, Missouri: two railways side by side",
+  "name": "Pacific, Missouri: two railways side by side",
+  "country": "US",
+  "state": "Missouri",
+  "category": "transport",
+  "area": "Pacific",
+  "hand": 1
+ },
+ "qJ0ADUNfEhM": {
+  "note": "Springfield, Missouri: trains by Commercial Street",
+  "name": "Springfield, Missouri: trains by Commercial Street",
+  "country": "US",
+  "state": "Missouri",
+  "category": "transport",
+  "area": "Springfield",
+  "hand": 1
+ },
+ "iAUH8Cy5kVQ": {
+  "note": "St. Cloud, Minnesota: trains at Lincoln Depot",
+  "name": "St. Cloud, Minnesota: trains at Lincoln Depot",
+  "country": "US",
+  "state": "Minnesota",
+  "category": "transport",
+  "area": "St. Cloud",
+  "hand": 1
+ },
+ "LlJjXwCHNUw": {
+  "note": "Charlotte, Michigan: a railway line that counts trains",
+  "name": "Charlotte, Michigan: a railway line that counts trains",
+  "country": "US",
+  "state": "Michigan",
+  "category": "transport",
+  "area": "Charlotte",
+  "hand": 1
+ },
+ "R168_-P5PQw": {
+  "note": "Santa Fe, New Mexico: the railway into town",
+  "name": "Santa Fe, New Mexico: the railway into town",
+  "country": "US",
+  "state": "New Mexico",
+  "category": "transport",
+  "area": "Santa Fe",
+  "hand": 1
+ },
+ "dLGK2Hi1vVo": {
+  "note": "Flathead Lake, Montana: Yellow Bay Point",
+  "name": "Flathead Lake, Montana: Yellow Bay Point",
+  "country": "US",
+  "state": "Montana",
+  "category": "nature",
+  "area": "Flathead Lake",
+  "hand": 1
+ },
+ "Aea4taIIVPE": {
+  "note": "Reno: City Plaza and the Truckee River",
+  "name": "Reno: City Plaza and the Truckee River",
+  "country": "US",
+  "state": "Nevada",
+  "category": "city",
+  "area": "Reno",
+  "hand": 1
+ },
+ "V-ERTb6JXrc": {
+  "note": "Reno: Greater Nevada Field, home of the Aces",
+  "name": "Reno: Greater Nevada Field, home of the Aces",
+  "country": "US",
+  "state": "Nevada",
+  "category": "landmark",
+  "area": "Reno",
+  "hand": 1
+ },
+ "664D0xxTqRc": {
+  "note": "Reno: the Truckee River at Whitewater Park",
+  "name": "Reno: the Truckee River at Whitewater Park",
+  "country": "US",
+  "state": "Nevada",
+  "category": "nature",
+  "area": "Reno",
+  "hand": 1
+ },
+ "T4-d271kEXM": {
+  "note": "Lake Chelan, Washington: looking up the lake",
+  "name": "Lake Chelan, Washington: looking up the lake",
+  "country": "US",
+  "state": "Washington",
+  "category": "nature",
+  "area": "Chelan",
+  "hand": 1
+ },
+ "mbJoGzY3KR8": {
+  "note": "Wenatchee, Washington: the Columbia River",
+  "name": "Wenatchee, Washington: the Columbia River",
+  "country": "US",
+  "state": "Washington",
+  "category": "nature",
+  "area": "Wenatchee",
+  "hand": 1
+ },
+ "bJ9BhGfqtEw": {
+  "note": "Bangor, Maine: Main Street",
+  "name": "Bangor, Maine: Main Street",
+  "country": "US",
+  "state": "Maine",
+  "category": "city",
+  "area": "Bangor",
+  "hand": 1
+ },
+ "liNviF0C_Bc": {
+  "note": "Fitchburg, Massachusetts: downtown from the steeple",
+  "name": "Fitchburg, Massachusetts: downtown from the steeple",
+  "country": "US",
+  "state": "Massachusetts",
+  "category": "city",
+  "area": "Fitchburg",
+  "hand": 1
+ },
+ "-xH-9TxpRY8": {
+  "note": "Marlborough, Massachusetts: a green at the crossroads",
+  "name": "Marlborough, Massachusetts: a green at the crossroads",
+  "country": "US",
+  "state": "Massachusetts",
+  "category": "city",
+  "area": "Marlborough",
+  "hand": 1
+ },
+ "RYSbw1kVXPU": {
+  "note": "Salisbury, Maryland: downtown from the hospital",
+  "name": "Salisbury, Maryland: downtown from the hospital",
+  "country": "US",
+  "state": "Maryland",
+  "category": "city",
+  "area": "Salisbury",
+  "hand": 1
+ },
+ "YSXbPSID9Zk": {
+  "note": "Sunny Isles Beach, Florida: Collins Avenue and the bay",
+  "name": "Sunny Isles Beach, Florida: Collins Avenue and the bay",
+  "country": "US",
+  "state": "Florida",
+  "category": "city",
+  "area": "Sunny Isles Beach",
+  "hand": 1
+ },
+ "xoT5GvMYQhc": {
+  "note": "Sunny Isles Beach, Florida: the beach and the Atlantic",
+  "name": "Sunny Isles Beach, Florida: the beach and the Atlantic",
+  "country": "US",
+  "state": "Florida",
+  "category": "beach",
+  "area": "Sunny Isles Beach",
+  "hand": 1
+ },
+ "G9T99T97gJ8": {
+  "note": "Fort Lauderdale: the railway drawbridge, New River",
+  "name": "Fort Lauderdale: the railway drawbridge, New River",
+  "country": "US",
+  "state": "Florida",
+  "category": "harbour",
+  "area": "Fort Lauderdale",
+  "hand": 1
+ },
+ "dyY6zOHlcZ0": {
+  "note": "Victoria, British Columbia: the harbour",
+  "name": "Victoria, British Columbia: the harbour",
+  "country": "CA",
+  "state": "British Columbia",
+  "category": "harbour",
+  "area": "Victoria",
+  "hand": 1
+ },
+ "q0tSrSt80jg": {
+  "note": "Nanaimo, British Columbia: the harbour",
+  "name": "Nanaimo, British Columbia: the harbour",
+  "country": "CA",
+  "state": "British Columbia",
+  "category": "harbour",
+  "area": "Nanaimo",
+  "hand": 1
+ },
+ "aByyCUuaI0Q": {
+  "note": "Vancouver: the Cambie Bridge and False Creek",
+  "name": "Vancouver: the Cambie Bridge and False Creek",
+  "country": "CA",
+  "state": "British Columbia",
+  "category": "city",
+  "area": "Vancouver",
+  "hand": 1
+ },
+ "DgvSeqGQ9ZY": {
+  "note": "Vancouver: Science World and BC Place on False Creek",
+  "name": "Vancouver: Science World and BC Place on False Creek",
+  "country": "CA",
+  "state": "British Columbia",
+  "category": "city",
+  "area": "Vancouver",
+  "hand": 1
+ },
+ "wfxpziLab8g": {
+  "note": "Quinnipiac University: the library tower and the hills",
+  "name": "Quinnipiac University: the library tower and the hills",
+  "country": "US",
+  "state": "Connecticut",
+  "category": "landmark",
+  "area": "Hamden",
+  "hand": 1
+ },
+ "ag9dxkFXUt0": {
+  "note": "Quinnipiac University: the west lawn and the pond",
+  "name": "Quinnipiac University: the west lawn and the pond",
+  "country": "US",
+  "state": "Connecticut",
+  "category": "landmark",
+  "area": "Hamden",
+  "hand": 1
+ },
+ "VuaBJpMLkRc": {
+  "note": "Ithaca College: the Dillingham Fountains",
+  "name": "Ithaca College: the Dillingham Fountains",
+  "country": "US",
+  "state": "New York",
+  "category": "landmark",
+  "area": "Ithaca",
+  "hand": 1
+ },
+ "sOOPey_HCWo": {
+  "note": "San Diego: red trolleys and Coaster trains",
+  "name": "San Diego: red trolleys and Coaster trains",
+  "country": "US",
+  "state": "California",
+  "category": "transport",
+  "area": "San Diego",
+  "hand": 1
+ },
+ "j7R2NxYpGZ8": {
+  "note": "Ellsworth, Maine: Main Street from the City Hall tower",
+  "name": "Ellsworth, Maine: Main Street from the City Hall tower",
+  "country": "US",
+  "state": "Maine",
+  "category": "city",
+  "area": "Ellsworth",
+  "hand": 1
+ },
+ "MGDeMEhzwKI": {
+  "note": "Mendocino, California: Mendocino Bay",
+  "name": "Mendocino, California: Mendocino Bay",
+  "country": "US",
+  "state": "California",
+  "category": "nature",
+  "area": "Mendocino",
+  "hand": 1
+ },
+ "zIs9v7SET1E": {
+  "note": "Fort Bragg, California: the airport and the Pacific",
+  "name": "Fort Bragg, California: the airport and the Pacific",
+  "country": "US",
+  "state": "California",
+  "category": "other",
+  "area": "Fort Bragg",
+  "hand": 1
+ },
+ "jmWZy59tBbk": {
+  "note": "Elyria, Ohio: the fountain in Ely Park",
+  "name": "Elyria, Ohio: the fountain in Ely Park",
+  "country": "US",
+  "state": "Ohio",
+  "category": "city",
+  "area": "Elyria",
+  "hand": 1
+ },
+ "PmBdn-tLxHU": {
+  "note": "New York: ferries on the East River at 34th Street",
+  "name": "New York: ferries on the East River at 34th Street",
+  "country": "US",
+  "state": "New York",
+  "category": "harbour",
+  "area": "New York City",
+  "hand": 1
+ },
+ "Nz36LpujCIU": {
+  "note": "Clayton, New York: the St. Lawrence River at Frink Park",
+  "name": "Clayton, New York: the St. Lawrence River at Frink Park",
+  "country": "US",
+  "state": "New York",
+  "category": "nature",
+  "area": "Clayton",
+  "hand": 1
+ },
+ "nYf3gt9BI3Q": {
+  "note": "Tucson: the city below the Santa Catalina Mountains",
+  "name": "Tucson: the city below the Santa Catalina Mountains",
+  "country": "US",
+  "state": "Arizona",
+  "category": "mountain",
+  "area": "Tucson",
+  "hand": 1
+ },
+ "IgpX-u9fen0": {
+  "note": "Lake Powell: red cliffs at the Antelope Point marina",
+  "name": "Lake Powell: red cliffs at the Antelope Point marina",
+  "country": "US",
+  "state": "Arizona",
+  "category": "harbour",
+  "area": "Page",
+  "hand": 1
+ },
+ "Ir7PRptC27w": {
+  "note": "Sturgis, South Dakota: Lazelle Street",
+  "name": "Sturgis, South Dakota: Lazelle Street",
+  "country": "US",
+  "state": "South Dakota",
+  "category": "city",
+  "area": "Sturgis",
+  "hand": 1
+ },
+ "xmpArJmdeSs": {
+  "note": "Bemidji, Minnesota: Paul Bunyan and Babe the Blue Ox",
+  "name": "Bemidji, Minnesota: Paul Bunyan and Babe the Blue Ox",
+  "country": "US",
+  "state": "Minnesota",
+  "category": "landmark",
+  "area": "Bemidji",
+  "hand": 1
+ },
+ "zI3RHc2hTPs": {
+  "note": "Kailua-Kona, Hawaii: palms and shops in the town",
+  "name": "Kailua-Kona, Hawaii: palms and shops in the town",
+  "country": "US",
+  "state": "Hawaii",
+  "category": "city",
+  "area": "Kailua-Kona",
+  "hand": 1
+ },
+ "kiShobiWq7g": {
+  "note": "Hilo Bay, Hawaii: waves on the black rocks",
+  "name": "Hilo Bay, Hawaii: waves on the black rocks",
+  "country": "US",
+  "state": "Hawaii",
+  "category": "nature",
+  "area": "Hilo",
+  "hand": 1
+ },
+ "5qXHnlRdAKI": {
+  "note": "Manchester: the pavement on Deansgate",
+  "name": "Manchester: the pavement on Deansgate",
+  "country": "GB",
+  "category": "city",
+  "area": "Manchester",
+  "hand": 1
+ },
+ "-oVegQdoPLk": {
+  "note": "Alton, Illinois: the Clark Bridge over the Mississippi",
+  "name": "Alton, Illinois: the Clark Bridge over the Mississippi",
+  "country": "US",
+  "state": "Illinois",
+  "category": "landmark",
+  "area": "Alton",
+  "hand": 1
+ },
+ "-WppGCCiQ7Q": {
+  "note": "Choptank, Maryland: boats at the marina",
+  "name": "Choptank, Maryland: boats at the marina",
+  "country": "US",
+  "state": "Maryland",
+  "category": "harbour",
+  "area": "Choptank",
+  "hand": 1
+ },
+ "2GlyYNmrp5k": {
+  "note": "Marathon, Florida Keys: boats in Boot Key Harbor",
+  "name": "Marathon, Florida Keys: boats in Boot Key Harbor",
+  "country": "US",
+  "state": "Florida",
+  "category": "harbour",
+  "area": "Marathon",
+  "hand": 1
+ },
+ "lty-_xS_xWA": {
+  "note": "Manitowoc, Wisconsin: the harbour",
+  "name": "Manitowoc, Wisconsin: the harbour",
+  "country": "US",
+  "state": "Wisconsin",
+  "category": "harbour",
+  "area": "Manitowoc",
+  "hand": 1
+ },
+ "KYxUtgc-_Og": {
+  "note": "Duluth: the old pier at Glensheen",
+  "name": "Duluth: the old pier at Glensheen",
+  "country": "US",
+  "state": "Minnesota",
+  "category": "nature",
+  "area": "Duluth",
+  "hand": 1
+ },
+ "H6cm5Hf-yFY": {
+  "note": "Duluth: ships and the lift bridge from Canal Park",
+  "name": "Duluth: ships and the lift bridge from Canal Park",
+  "country": "US",
+  "state": "Minnesota",
+  "category": "harbour",
+  "area": "Duluth",
+  "hand": 1
+ },
+ "fiqulGB7TIU": {
+  "note": "Detroit Lakes, Minnesota: a roundabout in the town",
+  "name": "Detroit Lakes, Minnesota: a roundabout in the town",
+  "country": "US",
+  "state": "Minnesota",
+  "category": "traffic",
+  "area": "Detroit Lakes",
+  "hand": 1
+ },
+ "Wb763UMrNxo": {
+  "note": "Neenah, Wisconsin: the harbour at Riverside Park",
+  "name": "Neenah, Wisconsin: the harbour at Riverside Park",
+  "country": "US",
+  "state": "Wisconsin",
+  "category": "harbour",
+  "area": "Neenah",
+  "hand": 1
+ },
+ "-ABRlviA4bc": {
+  "note": "Tomahawk, Wisconsin: Lake Mohawksin",
+  "name": "Tomahawk, Wisconsin: Lake Mohawksin",
+  "country": "US",
+  "state": "Wisconsin",
+  "category": "nature",
+  "area": "Tomahawk",
+  "hand": 1
+ },
+ "-P1eKWBVk7k": {
+  "note": "Glen Arbor, Michigan: the garden at Cherry Republic",
+  "name": "Glen Arbor, Michigan: the garden at Cherry Republic",
+  "country": "US",
+  "state": "Michigan",
+  "category": "city",
+  "area": "Glen Arbor",
+  "hand": 1
+ },
+ "fKnJf2X2k_Y": {
+  "note": "Lake St. Clair: the view from Fair Haven, Michigan",
+  "name": "Lake St. Clair: the view from Fair Haven, Michigan",
+  "country": "US",
+  "state": "Michigan",
+  "category": "nature",
+  "area": "Fair Haven",
+  "hand": 1
+ },
+ "dWxWQlAPY9Y": {
+  "note": "Torbole: Lake Garda from the windsurfing club",
+  "name": "Torbole: Lake Garda from the windsurfing club",
+  "country": "IT",
+  "category": "nature",
+  "area": "Torbole, Lake Garda",
+  "hand": 1
+ },
+ "O4GOdXlhYkA": {
+  "note": "Lake Norman, North Carolina: the yacht club",
+  "name": "Lake Norman, North Carolina: the yacht club",
+  "country": "US",
+  "state": "North Carolina",
+  "category": "harbour",
+  "area": "Lake Norman",
+  "hand": 1
+ },
+ "68XVh5TcgBk": {
+  "note": "Sodus Point, New York: Lake Ontario by the lighthouse",
+  "name": "Sodus Point, New York: Lake Ontario by the lighthouse",
+  "country": "US",
+  "state": "New York",
+  "category": "nature",
+  "area": "Sodus Point",
+  "hand": 1
+ },
+ "oKztOwb9qfI": {
+  "note": "Stone Mills, New York: the Highland cows' field",
+  "name": "Stone Mills, New York: the Highland cows' field",
+  "country": "US",
+  "state": "New York",
+  "category": "wildlife",
+  "area": "LaFargeville",
+  "hand": 1
+ },
+ "pUOLmcEMwcc": {
+  "note": "Lake Havasu, Arizona: palms and desert hills",
+  "name": "Lake Havasu, Arizona: palms and desert hills",
+  "country": "US",
+  "state": "Arizona",
+  "category": "nature",
+  "area": "Lake Havasu City",
+  "hand": 1
+ },
+ "qQqJ0G-r4Ag": {
+  "note": "Lake Havasu, Arizona: boats at Havasu Riviera Marina",
+  "name": "Lake Havasu, Arizona: boats at Havasu Riviera Marina",
+  "country": "US",
+  "state": "Arizona",
+  "category": "harbour",
+  "area": "Lake Havasu City",
+  "hand": 1
+ },
+ "J3BCrC1KnDk": {
+  "note": "Whitehall, Michigan: White Lake",
+  "name": "Whitehall, Michigan: White Lake",
+  "country": "US",
+  "state": "Michigan",
+  "category": "nature",
+  "area": "Whitehall",
+  "hand": 1
+ },
+ "6zatGKz2BKk": {
+  "note": "Springfield, Tennessee: old shops in the centre",
+  "name": "Springfield, Tennessee: old shops in the centre",
+  "country": "US",
+  "state": "Tennessee",
+  "category": "city",
+  "area": "Springfield",
+  "hand": 1
+ },
+ "DV2ADV6XbmA": {
+  "note": "Guttenberg, Iowa: trains beside the Mississippi",
+  "name": "Guttenberg, Iowa: trains beside the Mississippi",
+  "country": "US",
+  "state": "Iowa",
+  "category": "transport",
+  "area": "Guttenberg",
+  "hand": 1
+ },
+ "jezOtndOTLk": {
+  "note": "Flossmoor, Illinois: trains at the old station",
+  "name": "Flossmoor, Illinois: trains at the old station",
+  "country": "US",
+  "state": "Illinois",
+  "category": "transport",
+  "area": "Flossmoor",
+  "hand": 1
+ },
+ "mBaIa2kIP9w": {
+  "note": "Fridley, Minnesota: the rail yard behind the brewery",
+  "name": "Fridley, Minnesota: the rail yard behind the brewery",
+  "country": "US",
+  "state": "Minnesota",
+  "category": "transport",
+  "area": "Fridley",
+  "hand": 1
+ },
+ "5vsOc_X2XKA": {
+  "note": "Reno: the Quad at the University of Nevada",
+  "name": "Reno: the Quad at the University of Nevada",
+  "country": "US",
+  "state": "Nevada",
+  "category": "landmark",
+  "area": "Reno",
+  "hand": 1
+ },
+ "EfncjHQVFgg": {
+  "note": "Corvallis, Oregon: the library lawn at Oregon State",
+  "name": "Corvallis, Oregon: the library lawn at Oregon State",
+  "country": "US",
+  "state": "Oregon",
+  "category": "landmark",
+  "area": "Corvallis",
+  "hand": 1
+ },
+ "y15FNSWxOvU": {
+  "note": "Paul Smith's College, New York: the Adirondacks",
+  "name": "Paul Smith's College, New York: the Adirondacks",
+  "country": "US",
+  "state": "New York",
+  "category": "nature",
+  "area": "Paul Smiths",
+  "hand": 1
+ },
+ "66ZSIwFTiHE": {
+  "note": "Tampa: the waterfront from Harbour Island",
+  "name": "Tampa: the waterfront from Harbour Island",
+  "country": "US",
+  "state": "Florida",
+  "category": "city",
+  "area": "Tampa",
+  "hand": 1
+ },
+ "yL0UnfOD4LE": {
+  "note": "Beer, Devon: the beach and the fishing boats",
+  "name": "Beer, Devon: the beach and the fishing boats",
+  "country": "GB",
+  "category": "beach",
+  "area": "Beer, Devon",
+  "hand": 1
+ },
+ "r4ZqHEGLWZg": {
+  "note": "Islamorada, Florida Keys: the docks at Bud N' Mary's",
+  "name": "Islamorada, Florida Keys: the docks at Bud N' Mary's",
+  "country": "US",
+  "state": "Florida",
+  "category": "harbour",
+  "area": "Islamorada",
+  "hand": 1
+ },
+ "ihyYMkboyHE": {
+  "note": "Rangeley, Maine: Rangeley Lake from the marina",
+  "name": "Rangeley, Maine: Rangeley Lake from the marina",
+  "country": "US",
+  "state": "Maine",
+  "category": "nature",
+  "area": "Rangeley",
+  "hand": 1
+ },
+ "n7PAMWMMC2o": {
+  "note": "Mount Martha, Victoria: the beach at the yacht club",
+  "name": "Mount Martha, Victoria: the beach at the yacht club",
+  "country": "AU",
+  "state": "Victoria",
+  "category": "beach",
+  "area": "Mount Martha",
+  "hand": 1
+ },
+ "l_PAXshd87g": {
+  "note": "Pentwater, Michigan: the channel to Lake Michigan",
+  "name": "Pentwater, Michigan: the channel to Lake Michigan",
+  "country": "US",
+  "state": "Michigan",
+  "category": "harbour",
+  "area": "Pentwater",
+  "hand": 1
+ },
+ "MaYMrtIXxvA": {
+  "note": "Victoria, British Columbia: Cadboro Bay",
+  "name": "Victoria, British Columbia: Cadboro Bay",
+  "country": "CA",
+  "state": "British Columbia",
+  "category": "harbour",
+  "area": "Victoria",
+  "hand": 1
+ },
+ "lBAWCjcRFYA": {
+  "note": "Glamis, California: dune buggies in the desert",
+  "name": "Glamis, California: dune buggies in the desert",
+  "country": "US",
+  "state": "California",
+  "category": "other",
+  "area": "Glamis",
+  "hand": 1
+ },
+ "W-GisdZvfG4": {
+  "note": "Miami: cruise ships and yachts on Biscayne Bay",
+  "name": "Miami: cruise ships and yachts on Biscayne Bay",
+  "country": "US",
+  "state": "Florida",
+  "category": "harbour",
+  "area": "Miami",
+  "hand": 1
+ },
+ "DNz4t_CRxuI": {
+  "note": "Union, Washington: Hood Canal and the mountains",
+  "name": "Union, Washington: Hood Canal and the mountains",
+  "country": "US",
+  "state": "Washington",
+  "category": "nature",
+  "area": "Union",
+  "hand": 1
+ },
+ "ZvYQYFavaIs": {
+  "note": "Eustis, Maine: the Bigelow Range from Caldwell Farm",
+  "name": "Eustis, Maine: the Bigelow Range from Caldwell Farm",
+  "country": "US",
+  "state": "Maine",
+  "category": "mountain",
+  "area": "Eustis",
+  "hand": 1
+ },
+ "mYXToi9g62c": {
+  "note": "Woodbine, Iowa: two railways past the town",
+  "name": "Woodbine, Iowa: two railways past the town",
+  "country": "US",
+  "state": "Iowa",
+  "category": "transport",
+  "area": "Woodbine",
+  "hand": 1
+ },
+ "f8u6iNqQ8u8": {
+  "note": "Mendota, Illinois: trains at the Union Depot",
+  "name": "Mendota, Illinois: trains at the Union Depot",
+  "country": "US",
+  "state": "Illinois",
+  "category": "transport",
+  "area": "Mendota",
+  "hand": 1
+ },
+ "kDAIDQILFMw": {
+  "note": "Genoa, Illinois: trains at the old depot",
+  "name": "Genoa, Illinois: trains at the old depot",
+  "country": "US",
+  "state": "Illinois",
+  "category": "transport",
+  "area": "Genoa",
+  "hand": 1
+ },
+ "RuX0VyPT7d4": {
+  "note": "Fruitland, Iowa: trains at North Street",
+  "name": "Fruitland, Iowa: trains at North Street",
+  "country": "US",
+  "state": "Iowa",
+  "category": "transport",
+  "area": "Fruitland",
+  "hand": 1
+ },
+ "LRSenubMCdo": {
+  "note": "Cedar Falls, Iowa: trains at the junction",
+  "name": "Cedar Falls, Iowa: trains at the junction",
+  "country": "US",
+  "state": "Iowa",
+  "category": "transport",
+  "area": "Cedar Falls",
+  "hand": 1
+ },
+ "Xkex_e5zun0": {
+  "note": "Steinbach, Manitoba: the clock tower downtown",
+  "name": "Steinbach, Manitoba: the clock tower downtown",
+  "country": "CA",
+  "state": "Manitoba",
+  "category": "city",
+  "area": "Steinbach",
+  "hand": 1
+ },
+ "fQzavrWibtc": {
+  "note": "Pella, Iowa: Central Park from the Scholte House",
+  "name": "Pella, Iowa: Central Park from the Scholte House",
+  "country": "US",
+  "state": "Iowa",
+  "category": "city",
+  "area": "Pella",
+  "hand": 1
+ },
+ "GGVuIzgy7uw": {
+  "note": "Verndale, Minnesota: Main Street",
+  "name": "Verndale, Minnesota: Main Street",
+  "country": "US",
+  "state": "Minnesota",
+  "category": "city",
+  "area": "Verndale",
+  "hand": 1
+ },
+ "1frqdTXV-e4": {
+  "note": "Cloudcroft, New Mexico: Burro Street",
+  "name": "Cloudcroft, New Mexico: Burro Street",
+  "country": "US",
+  "state": "New Mexico",
+  "category": "city",
+  "area": "Cloudcroft",
+  "hand": 1
+ },
+ "u3wKvDCh3tg": {
+  "note": "Auburn University: Samford Lawn",
+  "name": "Auburn University: Samford Lawn",
+  "country": "US",
+  "state": "Alabama",
+  "category": "landmark",
+  "area": "Auburn",
   "hand": 1
  }
 }

@@ -138,7 +138,7 @@
   "since": "2026-12-22"
  },
  "esk-krumlov-historic-centre": {
-  "last": "2026-11-24",
+  "last": "2026-11-23",
   "since": "2026-12-22"
  },
  "two-medicine-lake-sinopah-mountain": {
@@ -324,7 +324,7 @@
   "since": "2026-12-22"
  },
  "gizycko": {
-  "last": "2026-12-01",
+  "last": "2026-11-30",
   "since": "2026-12-22"
  },
  "ares": {
@@ -344,7 +344,7 @@
   "since": "2026-12-22"
  },
  "transtrand-north-west-kl-ppen-ski-resort": {
-  "last": "2026-11-25",
+  "last": "2026-11-24",
   "since": "2026-12-22"
  },
  "chlum-u-trebone-north-west-rybn-k-hejtma": {
@@ -396,9 +396,6 @@
   "last": "2026-12-25",
   "since": "2026-12-29"
  },
- "east-along-sthn-mwy-from-aidanfield-dr-o": {
-  "since": "2026-12-29"
- },
  "north-along-sh1-cambridge-rd": {
   "since": "2026-12-22"
  },
@@ -414,9 +411,6 @@
  },
  "rhodes-west-surf-and-kite-theologos": {
   "last": "2026-12-25",
-  "since": "2026-12-29"
- },
- "hessi-jerbi-north-zarziskite-sarl-hessi-": {
   "since": "2026-12-29"
  },
  "zingst-north-sandstrand-zingst-seebr-cke": {
@@ -476,7 +470,7 @@
   "since": "2026-12-29"
  },
  "nordenskiold-land-sveagruva-braganzav-ge": {
-  "last": "2026-12-22",
+  "last": "2026-12-21",
   "since": "2026-12-25"
  },
  "zermatt-west-wandfluehorn-t-te-blanche": {
@@ -845,11 +839,6 @@
  },
  "shibuya-scramble-crossing-camera": {
   "last": "2026-12-23",
-  "since": "2026-12-24"
- },
- "shichirigahama-kamakura-enoshima-and-mount-fuji": {
-  "own": "https://www.youtube.com/channel/UC_9dgNP8GvfhUURELouR3Dg/streams",
-  "turn": 1,
   "since": "2026-12-24"
  },
  "kamakura-the-coast-road-at-inamuragasaki": {
@@ -1740,6 +1729,12 @@
   "last": "2026-12-29",
   "since": "2026-12-29"
  },
+ "east-along-sthn-mwy-from-aidanfield-dr-o": {
+  "since": "2026-12-29"
+ },
+ "hessi-jerbi-north-zarziskite-sarl-hessi-": {
+  "since": "2026-12-29"
+ },
  "pievepelago-village-square-in-the-apennines": {
   "since": "2026-12-29"
  },
@@ -1784,6 +1779,111 @@
   "since": "2026-12-29"
  },
  "greenville-maine-the-airfield-by-moosehead-lake": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "arroio-do-silva": {
+  "own": "https://www.youtube.com/channel/UCkeTESRiAY8OcsgvNTKQU0Q/streams",
+  "turn": 1,
+  "since": "2026-12-29"
+ },
+ "balneario-rincao-camera-ao-vivo-brazil": {
+  "own": "https://www.youtube.com/channel/UCkeTESRiAY8OcsgvNTKQU0Q/streams",
+  "turn": 1,
+  "since": "2026-12-29"
+ },
+ "ararangua-brazil-the-ferry-across-the-river": {
+  "own": "https://www.youtube.com/channel/UCkeTESRiAY8OcsgvNTKQU0Q/streams",
+  "turn": 1,
+  "since": "2026-12-29"
+ },
+ "balneario-rincao-dunes-a-walkway-and-the-sea": {
+  "own": "https://www.youtube.com/channel/UCkeTESRiAY8OcsgvNTKQU0Q/streams",
+  "turn": 1,
+  "since": "2026-12-29"
+ },
+ "sao-joaquim-a-hill-town-where-it-can-snow": {
+  "own": "https://www.youtube.com/channel/UCkeTESRiAY8OcsgvNTKQU0Q/streams",
+  "turn": 1,
+  "since": "2026-12-29"
+ },
+ "sant-joan-de-labritja-west-sant-llorenc-": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "coos-bay-bar-charleston": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "santa-fe-do-sul-brazil-the-railway-station": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "east-riverside": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "hwy-80-at-riverside": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "san-francisco-downtown-skyline-over-the-freeway": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "market-square-west": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "salisbury-beach-massachusetts-south": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "salisbury-beach-massachusetts-north": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "squam-lake-new-hampshire": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "bermuda-the-rocky-shore-of-nonsuch-island": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "sunday-river-maine-the-red-barker-6-chairlift": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "villasur-de-herreros-the-village-in-its-valley": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "platja-daro-the-street-in-the-centre": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "bangkok-the-chao-phraya-river": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "craftsbury-vermont-the-lower-ski-trails": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "craftsbury-vermont-the-pond-by-the-boathouse": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "rockwood-maine-mount-kineo-and-moosehead-lake": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "keelung-cruise-ships-and-the-maritime-plaza": {
+  "last": "2026-12-29",
+  "since": "2026-12-29"
+ },
+ "la-parva-the-chairlift-at-cima-tortolas": {
   "last": "2026-12-29",
   "since": "2026-12-29"
  },

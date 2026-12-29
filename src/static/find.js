@@ -954,6 +954,16 @@
       if (a) { a.classList.toggle('on', n > 0); a.setAttribute('aria-label', n ? 'Favourites, ' + n + ' saved' : 'Favourites'); }
     };
     heart();
+    // Share buttons on guides and storm pages (data-share): the phone's own share sheet, or else the link is copied.
+    const paste = navigator.clipboard && navigator.clipboard.writeText;
+    if (navigator.share || paste) doc.querySelectorAll('[data-share]').forEach(b => {
+      const was = b.textContent; b.hidden = false;
+      b.addEventListener('click', () => {
+        const u = (doc.querySelector('link[rel=canonical]') || location).href;
+        if (navigator.share) navigator.share({ title: doc.title.replace(/ \| Watch This Cam$/, ''), url: u }).catch(() => {});
+        else navigator.clipboard.writeText(u).then(() => { b.textContent = '✓ Link copied'; setTimeout(() => { b.textContent = was; }, 2200); }, () => {});
+      });
+    });
     doc.addEventListener('click', () => setTimeout(heart, 60)); window.addEventListener('storage', heart); window.addEventListener('pageshow', heart);
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
