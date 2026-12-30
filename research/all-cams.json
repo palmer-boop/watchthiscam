@@ -96487,5 +96487,198 @@
   "lon": 140.869,
   "why": "The shore by the famous lighthouse at Cape Inubo: a sandy bay, rocks and the open Pacific.",
   "credit": "Source: Japan Coast Guard website, https://www6.kaiho.mlit.go.jp/03kanku/choshi/inubosaki_lt/livecamera/index.html (出典：海上保安庁ホームページ)"
+ },
+ {
+  "id": "guadalupe-river-at-san-jose",
+  "name": "Guadalupe River at San Jose",
+  "country": "US",
+  "category": "nature",
+  "type": "image",
+  "net": "usgs",
+  "state": "California",
+  "area": "San Jose",
+  "imageUrl": "https://usgs-nims-images.s3.amazonaws.com/overlay/CA_GUADALUPE_R_ABV_HWY_101_A_SAN_JOSE_CA/CA_GUADALUPE_R_ABV_HWY_101_A_SAN_JOSE_CA_newest.jpg",
+  "refreshSeconds": 1800,
+  "thumbUrl": "https://usgs-nims-images.s3.amazonaws.com/720/CA_GUADALUPE_R_ABV_HWY_101_A_SAN_JOSE_CA/CA_GUADALUPE_R_ABV_HWY_101_A_SAN_JOSE_CA_newest.jpg",
+  "channel": "U.S. Geological Survey (USGS)",
+  "source": "https://apps.usgs.gov/hivis/camera/CA_GUADALUPE_R_ABV_HWY_101_A_SAN_JOSE_CA",
+  "lat": 37.37383,
+  "lon": -121.93301,
+  "tags": [
+   "river",
+   "bridge"
+  ],
+  "why": "The river slides under a concrete road bridge, with a big multi-storey car park on the far bank."
+ },
+ {
+  "id": "arroyo-de-la-laguna-at-sunol",
+  "name": "Arroyo de la Laguna at Sunol",
+  "country": "US",
+  "category": "nature",
+  "type": "image",
+  "net": "usgs",
+  "state": "California",
+  "area": "Sunol",
+  "imageUrl": "https://usgs-nims-images.s3.amazonaws.com/overlay/CA_Arroyo_De_La_Laguna_at_Highway_84_at_Sunol_CA/CA_Arroyo_De_La_Laguna_at_Highway_84_at_Sunol_CA_newest.jpg",
+  "refreshSeconds": 900,
+  "thumbUrl": "https://usgs-nims-images.s3.amazonaws.com/720/CA_Arroyo_De_La_Laguna_at_Highway_84_at_Sunol_CA/CA_Arroyo_De_La_Laguna_at_Highway_84_at_Sunol_CA_newest.jpg",
+  "channel": "U.S. Geological Survey (USGS)",
+  "source": "https://apps.usgs.gov/hivis/camera/CA_Arroyo_De_La_Laguna_at_Highway_84_at_Sunol_CA",
+  "lat": 37.59321,
+  "lon": -121.88357,
+  "tags": [
+   "river",
+   "bridge"
+  ],
+  "why": "A bend of the river by the Highway 84 bridge, with wide stony banks that vanish when it rises."
+ },
+ {
+  "id": "arroyo-de-la-laguna-near-pleasanton",
+  "name": "Arroyo de la Laguna near Pleasanton",
+  "country": "US",
+  "category": "nature",
+  "type": "image",
+  "net": "usgs",
+  "state": "California",
+  "area": "Pleasanton",
+  "imageUrl": "https://usgs-nims-images.s3.amazonaws.com/overlay/CA_Arroyo_DE_LA_Laguna_A_Corte_Madrid_nr_Pleasanton/CA_Arroyo_DE_LA_Laguna_A_Corte_Madrid_nr_Pleasanton_newest.jpg",
+  "refreshSeconds": 1800,
+  "thumbUrl": "https://usgs-nims-images.s3.amazonaws.com/720/CA_Arroyo_DE_LA_Laguna_A_Corte_Madrid_nr_Pleasanton/CA_Arroyo_DE_LA_Laguna_A_Corte_Madrid_nr_Pleasanton_newest.jpg",
+  "channel": "U.S. Geological Survey (USGS)",
+  "source": "https://apps.usgs.gov/hivis/camera/CA_Arroyo_DE_LA_Laguna_A_Corte_Madrid_nr_Pleasanton",
+  "lat": 37.66831,
+  "lon": -121.90942,
+  "tags": [
+   "river"
+  ],
+  "why": "A river between two grassy slopes, with a line of marked posts running down into the water."
+ },
+ {
+  "id": "san-francisquito-creek-at-stanford",
+  "name": "San Francisquito Creek at Stanford",
+  "country": "US",
+  "category": "nature",
+  "type": "image",
+  "net": "usgs",
+  "state": "California",
+  "area": "Stanford",
+  "imageUrl": "https://usgs-nims-images.s3.amazonaws.com/overlay/CA_San_Francisquito_C_A_Stanford_University/CA_San_Francisquito_C_A_Stanford_University_newest.jpg",
+  "refreshSeconds": 1800,
+  "thumbUrl": "https://usgs-nims-images.s3.amazonaws.com/720/CA_San_Francisquito_C_A_Stanford_University/CA_San_Francisquito_C_A_Stanford_University_newest.jpg",
+  "channel": "U.S. Geological Survey (USGS)",
+  "source": "https://apps.usgs.gov/hivis/camera/CA_San_Francisquito_C_A_Stanford_University",
+  "lat": 37.42327,
+  "lon": -122.18941,
+  "tags": [
+   "river"
+  ],
+  "why": "A narrow creek under old trees, with a green tower on the bank that measures the water. By day only."
+ },
+ {
+  "id": "san-antonio-creek-near-sunol",
+  "name": "San Antonio Creek near Sunol",
+  "country": "US",
+  "category": "nature",
+  "type": "image",
+  "net": "usgs",
+  "state": "California",
+  "area": "Sunol",
+  "imageUrl": "https://usgs-nims-images.s3.amazonaws.com/overlay/CA_San_Antonio_C_A_Indian_Creek_Road_nr_Sunol/CA_San_Antonio_C_A_Indian_Creek_Road_nr_Sunol_newest.jpg",
+  "refreshSeconds": 900,
+  "thumbUrl": "https://usgs-nims-images.s3.amazonaws.com/720/CA_San_Antonio_C_A_Indian_Creek_Road_nr_Sunol/CA_San_Antonio_C_A_Indian_Creek_Road_nr_Sunol_newest.jpg",
+  "channel": "U.S. Geological Survey (USGS)",
+  "source": "https://apps.usgs.gov/hivis/camera/CA_San_Antonio_C_A_Indian_Creek_Road_nr_Sunol",
+  "lat": 37.58528,
+  "lon": -121.78917,
+  "tags": [
+   "river",
+   "bridge"
+  ],
+  "why": "A small creek below grassy hills, beside a rust-red steel bridge. By day only."
+ },
+ {
+  "id": "salinas-river-near-bradley",
+  "name": "Salinas River near Bradley",
+  "country": "US",
+  "category": "nature",
+  "type": "image",
+  "net": "usgs",
+  "state": "California",
+  "area": "Bradley",
+  "imageUrl": "https://usgs-nims-images.s3.amazonaws.com/overlay/CA_SALINAS_R_NR_BRADLEY_CA/CA_SALINAS_R_NR_BRADLEY_CA_newest.jpg",
+  "refreshSeconds": 900,
+  "thumbUrl": "https://usgs-nims-images.s3.amazonaws.com/720/CA_SALINAS_R_NR_BRADLEY_CA/CA_SALINAS_R_NR_BRADLEY_CA_newest.jpg",
+  "channel": "U.S. Geological Survey (USGS)",
+  "source": "https://apps.usgs.gov/hivis/camera/CA_SALINAS_R_NR_BRADLEY_CA",
+  "lat": 35.93024,
+  "lon": -120.86879,
+  "tags": [
+   "river"
+  ],
+  "why": "A wide bend of the river between sandy banks and low hills dotted with trees. By day only."
+ },
+ {
+  "id": "santa-ana-river-below-prado-dam",
+  "name": "Santa Ana River below Prado Dam",
+  "country": "US",
+  "category": "nature",
+  "type": "image",
+  "net": "usgs",
+  "state": "California",
+  "area": "Corona",
+  "imageUrl": "https://usgs-nims-images.s3.amazonaws.com/overlay/CA_Santa_Ana_R_bl_Prado_Dam/CA_Santa_Ana_R_bl_Prado_Dam_newest.jpg",
+  "refreshSeconds": 3600,
+  "thumbUrl": "https://usgs-nims-images.s3.amazonaws.com/720/CA_Santa_Ana_R_bl_Prado_Dam/CA_Santa_Ana_R_bl_Prado_Dam_newest.jpg",
+  "channel": "U.S. Geological Survey (USGS)",
+  "source": "https://apps.usgs.gov/hivis/camera/CA_Santa_Ana_R_bl_Prado_Dam",
+  "lat": 33.88335,
+  "lon": -117.64533,
+  "tags": [
+   "river",
+   "dam"
+  ],
+  "why": "Water rushing out of a concrete channel below the dam, with woods and bare hills beyond."
+ },
+ {
+  "id": "murrieta-creek-at-temecula",
+  "name": "Murrieta Creek at Temecula",
+  "country": "US",
+  "category": "nature",
+  "type": "image",
+  "net": "usgs",
+  "state": "California",
+  "area": "Temecula",
+  "imageUrl": "https://usgs-nims-images.s3.amazonaws.com/overlay/CA_Murrieta_C_A_Temecula/CA_Murrieta_C_A_Temecula_newest.jpg",
+  "refreshSeconds": 3600,
+  "thumbUrl": "https://usgs-nims-images.s3.amazonaws.com/720/CA_Murrieta_C_A_Temecula/CA_Murrieta_C_A_Temecula_newest.jpg",
+  "channel": "U.S. Geological Survey (USGS)",
+  "source": "https://apps.usgs.gov/hivis/camera/CA_Murrieta_C_A_Temecula",
+  "lat": 33.47975,
+  "lon": -117.14392,
+  "tags": [
+   "river"
+  ],
+  "why": "A low weir and one big pale boulder in the creek, with tall reeds on both sides."
+ },
+ {
+  "id": "atascadero-creek-near-goleta",
+  "name": "Atascadero Creek near Goleta",
+  "country": "US",
+  "category": "nature",
+  "type": "image",
+  "net": "usgs",
+  "state": "California",
+  "area": "Goleta",
+  "imageUrl": "https://usgs-nims-images.s3.amazonaws.com/overlay/CA_Atascadero_C_nr_Goleta/CA_Atascadero_C_nr_Goleta_newest.jpg",
+  "refreshSeconds": 900,
+  "thumbUrl": "https://usgs-nims-images.s3.amazonaws.com/720/CA_Atascadero_C_nr_Goleta/CA_Atascadero_C_nr_Goleta_newest.jpg",
+  "channel": "U.S. Geological Survey (USGS)",
+  "source": "https://apps.usgs.gov/hivis/camera/CA_Atascadero_C_nr_Goleta",
+  "lat": 34.42471,
+  "lon": -119.81177,
+  "tags": [
+   "river"
+  ],
+  "why": "A small creek lined with boulders and thick trees. By day only."
  }
 ]

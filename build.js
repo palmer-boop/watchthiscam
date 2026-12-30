@@ -2453,7 +2453,7 @@ const ARTICLES = [
       { id: 'niagara-falls-3', why: 'Niagara Falls, lit up at night.' },
       { id: 'nyc-brooklyn-bridge-lower-manhattan-new-', why: 'Lower Manhattan and the Brooklyn Bridge. The ball drops in Times Square, a few miles uptown.' },
       { id: 'miami-skyline', why: 'The Miami skyline.' },
-      { id: 'sloppy-joe-s-bar-key-west', tz: 'America/New_York', why: 'Sloppy Joe’s Bar on Duval Street in Key West, where a giant conch shell comes down at midnight instead of a ball.' },
+      { id: 'irish-kevin-s-bar-duval-street-key-west', tz: 'America/New_York', why: 'Duval Street in Key West, seen from Irish Kevin’s Bar. A few doors along, at Sloppy Joe’s, a giant conch shell comes down at midnight instead of a ball.' },
       { id: 'nashville-lower-broadway', why: 'Lower Broadway in Nashville, where the honky-tonks are.' },
       { id: 'denver-city-camera', tz: 'America/Denver', why: 'Denver on its plain, with the towers of downtown in the distance and the Rocky Mountains behind. The fireworks at midnight go up from two rooftops downtown.' },
       { id: 'fremont-street-camera-2-brand-new-view-o', why: 'Fremont Street in downtown Las Vegas, which throws a street party every New Year’s Eve.' },

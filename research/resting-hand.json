@@ -1934,5 +1934,11 @@
   "seen": "2026-12-29",
   "why": "Its video was taken down on 29 December (404), the channel United Globe has only its Collins Avenue stream running.",
   "until": "2027-01-04"
+ },
+ "sloppy-joe-s-bar-key-west": {
+  "last": "2026-12-30",
+  "seen": "2026-12-30",
+  "why": "Its live stream (rbMK4p6zUwI) ended in the night to 30 December: the player says not available at 08:41 and 08:44 UTC. The channel (SloppyJoesBar) has no live stream now, it goes live for its events, so look again on New Year's Eve.",
+  "until": "2027-01-04"
  }
 }

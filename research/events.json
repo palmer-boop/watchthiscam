@@ -3,19 +3,44 @@
   "slug": "california-new-year-snow-storm-december-2026",
   "status": "live",
   "published": "2026-12-28",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "until": "2027-01-02",
   "short": "California: New Year storm",
-  "title": "California’s New Year storm, live: snow in the Sierra, wind and big waves on the coast",
+  "title": "California’s New Year storm, live: floods around San Francisco Bay, heavy snow in the Sierra",
   "metaTitle": "California New Year storm live cams, December 2026 | Watch This Cam",
-  "desc": "Watch the New Year storm in California live: webcams at Donner Summit, Lake Tahoe, Mammoth Mountain and Mount Shasta, and on the coast in San Francisco, Pacifica and Santa Cruz, with the official warnings updated live.",
-  "lede": "The first of a series of storms has reached California. By early on Saturday 2 January several feet of snow are forecast for the mountains, and very strong wind, heavy rain and very big waves for the coast. These are the live cameras in their path, from Lake Tahoe and Mammoth to San Francisco and Monterey Bay, with the warnings in force right now and the temperature, snow and wind at each camera. The US National Weather Service has Blizzard Warnings out for the Sierra Nevada above 5,000 ft, including Interstate 80 and Highway 50, for the Lake Tahoe area, for Mono County with Mammoth, and for the high country of Yosemite, Kings Canyon and Sequoia. Further north, Lassen and the mountains around Mount Shasta have Winter Storm Warnings, and so do Reno and Carson City in Nevada. San Francisco, Monterey Bay and Big Sur have a High Wind Warning until 1 am on Wednesday, with gusts of 80 to 90 mph (129 to 145 km/h) expected, and a High Surf Warning over New Year. For the Lake Tahoe area, forecasters wrote on Tuesday morning: “Where you are by this evening is where you will need to stay into the start of the new year.”",
-  "asOf": "Tuesday 29 December 2026, 1:10 pm Pacific time",
+  "desc": "The New Year storm in California, live: webcams at Donner Summit, Lake Tahoe and Mammoth, the high rivers around San Francisco Bay, and the coast from Mendocino to San Diego, with the official warnings updated live.",
+  "lede": "Heavy rain flooded roads and creeks around San Francisco Bay on Tuesday night, and the Sierra Nevada has a Blizzard Warning until early on Saturday. These are the live cameras in the path of the storms, from Lake Tahoe and Mammoth to the rivers of the Bay Area and the beaches of Southern California, with the warnings in force right now and the temperature, snow and wind at each camera. In Kentfield, north of San Francisco, firefighters in boats rescued residents, and in San Jose the Guadalupe River reached major flood level around midnight. The rain and snow go on until early on Saturday 2 January. For Southern California the worst is still to come. Forecasters in Los Angeles expect the peak from late on New Year’s Eve through New Year’s Day, and say it would be a good idea to change or cancel travel and outdoor plans for those two days. For the Lake Tahoe area, forecasters wrote on Tuesday morning: “Where you are by this evening is where you will need to stay into the start of the new year.”",
+  "asOf": "Wednesday 30 December 2026, 1 am Pacific time",
   "facts": [
    {
-    "t": "New snow in the 24 hours to Tuesday morning: 6 inches (15 cm) at the base of Mammoth Mountain and 10 inches (25 cm) at the top, 6 inches (15 cm) at June Mountain, 5.5 inches (14 cm) at the snow lab near Donner Summit, and 4 inches (10 cm) at Palisades Tahoe and at Heavenly.",
-    "src": "NWS Reno",
-    "end": "2026-12-30T18:00:00Z"
+    "t": "San Jose: at midnight on Tuesday night the Guadalupe River stood at 12.2 ft (3.7 m) by Almaden Expressway. Major flooding starts there at 12 ft, and forecasters say this comes close to the highest level on record. The water is forecast to fall below flood stage early on Wednesday.",
+    "src": "NWS San Francisco Bay Area",
+    "end": "2026-12-31T02:00:00Z"
+   },
+   {
+    "t": "Near Santa Cruz: the San Lorenzo River by Felton stood at 21.6 ft (6.6 m) at 12:15 am on Wednesday, just below the level where major flooding starts. Flood stage there is 16.5 ft (5 m). The water is forecast to go down from 2 am. Flood Warning until 5 pm on Wednesday.",
+    "src": "NWS San Francisco Bay Area",
+    "end": "2026-12-31T01:00:00Z"
+   },
+   {
+    "t": "Marin County, north of San Francisco: Corte Madera Creek went over its banks on Tuesday evening, and in Kentfield firefighters in boats rescued residents. On Mount Tamalpais 1.8 inches (4.6 cm) of rain fell in one hour.",
+    "src": "NWS San Francisco Bay Area",
+    "end": "2027-01-01T08:00:00Z"
+   },
+   {
+    "t": "Roads around the Bay on Tuesday night: two vehicles were in the water on Interstate 880 near Newark, ramps were flooded in Oakland, Hayward, San Jose and Milpitas, and a landslide 50 ft (15 m) long came down beside Highway 17 near Summit Road.",
+    "src": "NWS San Francisco Bay Area",
+    "end": "2027-01-01T08:00:00Z"
+   },
+   {
+    "t": "What comes next for the Bay Area: another band of rain from about 5 am on Wednesday, with half an inch to an inch (1.3 to 2.5 cm) in an hour, so more flooding is expected. Gusts of up to 50 mph (80 km/h) are forecast until 1 pm. The next storm, from Thursday to Saturday, brings less rain here. Flood Watch until 4 am on Saturday.",
+    "src": "NWS San Francisco Bay Area",
+    "end": "2026-12-31T02:00:00Z"
+   },
+   {
+    "t": "Los Angeles, Ventura and Santa Barbara: 3 to 10 inches (8 to 25 cm) of rain by early on Saturday, and 8 to 16 inches (20 to 41 cm) on hillsides that face south. The heaviest is expected on Thursday and Friday, with thunderstorms and 1 to 2 inches (2.5 to 5 cm) in an hour at times. Flood Watch until 4 am on Saturday.",
+    "src": "NWS Los Angeles",
+    "end": "2027-01-02T12:00:00Z"
    },
    {
     "t": "The Sierra Nevada above 5,000 ft, including Interstate 80 and Highway 50: 2 to 5 ft (0.6 to 1.5 m) of snow up to 7,000 ft, and 6 to 9 ft (1.8 to 2.7 m) above that. Along the crest it could be 10 to 11 ft (3 to 3.4 m) in places. Gusts of 70 to 80 mph (113 to 129 km/h), with near zero visibility. Blizzard Warning until 4 am on Saturday.",
@@ -23,7 +48,7 @@
     "end": "2027-01-02T12:00:00Z"
    },
    {
-    "t": "Lake Tahoe area: 2 to 5 ft (0.6 to 1.5 m) of heavy, wet snow below 7,000 ft, and 6 to 9 ft (1.8 to 2.7 m) above that, with up to 10 ft (3 m) on the highest peaks. The heaviest snow is expected from Tuesday evening to Wednesday night, at 2 to 4 inches (5 to 10 cm) an hour at times. Ridge top gusts could pass 100 mph (161 km/h), and waves of 3 to 5 ft (0.9 to 1.5 m) are forecast on the lake. Blizzard Warning until 4 am on Saturday.",
+    "t": "Lake Tahoe area: 2 to 5 ft (0.6 to 1.5 m) of heavy, wet snow below 7,000 ft, and 6 to 9 ft (1.8 to 2.7 m) above that, with up to 10 ft (3 m) on the highest peaks. The heaviest snow is expected from Tuesday evening to Wednesday night, at 2 to 4 inches (5 to 10 cm) an hour at times. Ridge top gusts could pass 100 mph (161 km/h), and waves of 3 to 5 ft (0.9 to 1.5 m) are forecast on the lake. A short break in the snow is possible around midnight on New Year’s Eve. Blizzard Warning until 4 am on Saturday.",
     "src": "NWS Reno",
     "end": "2027-01-02T12:00:00Z"
    },
@@ -33,9 +58,14 @@
     "end": "2027-01-02T12:00:00Z"
    },
    {
-    "t": "San Francisco Bay Area, Monterey Bay and Big Sur: forecasters raised their figures on Tuesday morning. They now expect south winds with gusts of 80 to 90 mph (129 to 145 km/h), strong enough to bring down trees and power lines, and long power cuts in many places. High Wind Warning from 1 pm Tuesday to 1 am Wednesday.",
+    "t": "Big Sur, the Salinas Valley and the south of Monterey Bay: gusts of 80 to 90 mph (129 to 145 km/h) are forecast, most of all on high ground. High Wind Warning until 4 am on Wednesday.",
     "src": "NWS San Francisco Bay Area",
-    "end": "2026-12-30T09:00:00Z"
+    "end": "2026-12-30T12:00:00Z"
+   },
+   {
+    "t": "The mountains north of Los Angeles, with Interstate 5 on the way to the Grapevine: gusts of 60 to 70 mph (97 to 113 km/h). High Wind Warning until 10 am on Thursday, and strong wind is possible again from Thursday evening.",
+    "src": "NWS Los Angeles",
+    "end": "2027-01-02T17:00:00Z"
    },
    {
     "t": "The coast from Bodega Bay and Point Reyes to Big Sur: breaking waves of 20 to 30 ft (6 to 9 m) until Thursday, then 25 to 30 ft (7.6 to 9.1 m). High Surf Warning from 10 am on New Year’s Eve to 10 am on New Year’s Day.",
@@ -43,7 +73,12 @@
     "end": "2027-01-01T18:00:00Z"
    },
    {
-    "t": "Further south, around Morro Bay and San Luis Obispo: breaking waves of 15 to 22 ft (4.6 to 6.7 m), at their highest on Friday and Saturday. High Surf Warning from 3 am Wednesday to 2 pm Saturday.",
+    "t": "Further south, around Morro Bay and San Luis Obispo: breaking waves of 15 to 22 ft (4.6 to 6.7 m), at their highest on Friday and Saturday. High Surf Warning until 2 pm on Saturday.",
+    "src": "NWS Los Angeles",
+    "end": "2027-01-02T22:00:00Z"
+   },
+   {
+    "t": "The beaches of Malibu, Los Angeles and Ventura: breaking waves of 9 to 14 ft (2.7 to 4.3 m) on Friday and Saturday. High Surf Advisory until 2 pm on Saturday.",
     "src": "NWS Los Angeles",
     "end": "2027-01-02T22:00:00Z"
    },
@@ -51,16 +86,6 @@
     "t": "San Francisco Bay: the highest tide is expected at about 4:50 am on Wednesday, some 2.2 ft (0.7 m) above normal, and low ground along the shore can flood. Coastal Flood Warning from 1 am to 9 am on Wednesday. On Thursday and Friday morning the tide is forecast to be about 2 ft (0.6 m) above normal.",
     "src": "NWS San Francisco Bay Area",
     "end": "2027-01-01T18:00:00Z"
-   },
-   {
-    "t": "Rain in the Bay Area and on the Central Coast: 5 to 8 inches (13 to 20 cm) are possible in many places by late on Friday, and 10 inches (25 cm) or more in the hills by the sea. By Tuesday morning small landslides had blocked lanes of Highway 1 in Sonoma County and of Highway 9 near Felton. Flood Watch from Tuesday afternoon.",
-    "src": "NWS San Francisco Bay Area",
-    "end": "2027-01-02T12:00:00Z"
-   },
-   {
-    "t": "The far north coast, around Eureka and Mendocino: gusts up to 60 mph (97 km/h). High Wind Warning from 7 am on Tuesday to 6 pm, and to 7 pm around Mendocino.",
-    "src": "NWS Eureka",
-    "end": "2026-12-30T03:00:00Z"
    },
    {
     "t": "Sacramento, Redding, Stockton and Modesto: gusts of 50 to 60 mph (80 to 97 km/h). High Wind Warning from 1 pm Tuesday to 7 pm Wednesday.",
@@ -88,9 +113,19 @@
     "end": "2027-01-02T00:00:00Z"
    },
    {
+    "t": "San Gabriel Mountains above Los Angeles, with Mountain High: 1 to 2 ft (30 to 61 cm) of snow or more is possible, most of it above 6,000 to 7,000 ft, with gusts of 60 to 70 mph (97 to 113 km/h). Winter Storm Watch from 4 pm Thursday to 10 am Saturday.",
+    "src": "NWS Los Angeles",
+    "end": "2027-01-02T18:00:00Z"
+   },
+   {
     "t": "San Bernardino Mountains in Southern California: 10 to 20 inches (25 to 51 cm) of snow is possible above about 6,000 to 6,500 ft, and 2 to 6 ft (0.6 to 1.8 m) above 8,000 ft, with gusts up to 60 mph (97 km/h). It comes later here, with a Winter Storm Watch from 4 pm Thursday to 10 am Saturday. A lot of rain comes first, with a Flood Watch from late on Wednesday.",
     "src": "NWS San Diego",
     "end": "2027-01-02T18:00:00Z"
+   },
+   {
+    "t": "San Diego: 2 to 6 inches (5 to 15 cm) of rain on the coast and in the valleys, and 3 to 7 inches (8 to 18 cm) in the mountains. Flood Watch from 2 am Friday to 8 am Saturday.",
+    "src": "NWS San Diego",
+    "end": "2027-01-02T16:00:00Z"
    }
   ],
   "alerts": {
@@ -101,6 +136,60 @@
    "match": "Winter Storm|Blizzard|High Wind Warning|Avalanche|Winter Weather Advisory|High Surf Warning|Flood Warning"
   },
   "sections": [
+   {
+    "h": "The rivers around San Francisco Bay",
+    "nav": "Bay Area rivers",
+    "p": "These cameras belong to the US Geological Survey. They send pictures, not video. The first three work at night too, with a new picture every 15 to 30 minutes. The other three are best by day.",
+    "ids": [
+     "guadalupe-river-at-san-jose",
+     "arroyo-de-la-laguna-at-sunol",
+     "arroyo-de-la-laguna-near-pleasanton",
+     "san-francisquito-creek-at-stanford",
+     "san-antonio-creek-near-sunol",
+     "salinas-river-near-bradley"
+    ],
+    "pair": {
+     "cam": "guadalupe-river-at-san-jose",
+     "pics": [
+      [
+       "/pics/guadalupe-river-28-december-2026.jpg",
+       "Monday, noon",
+       "The Guadalupe River in San Jose on Monday 28 December at noon: a narrow river behind a wide bank of grass and bushes"
+      ],
+      [
+       "/pics/guadalupe-river-30-december-2026.jpg",
+       "Wednesday, 1 am",
+       "The same view on Wednesday 30 December at 1 am: the river covers nearly the whole bank"
+      ]
+     ],
+     "text": "The same camera in San Jose, before and during the flood. By 1 am on Wednesday the river had covered nearly the whole bank. Pictures: US Geological Survey."
+    }
+   },
+   {
+    "h": "San Francisco and the coast",
+    "p": "Wind, rain and big waves instead of snow. The Farallon Islands are bare rocks far out in the ocean off San Francisco. Mendocino, Fort Bragg and Trinidad are up in the north, and Morro Bay lies about halfway to Los Angeles.",
+    "ids": [
+     "san-francisco-golden-gate-bridge-and-pal",
+     "pacifica-pier-surf-and-beach",
+     "farallon-islands",
+     "san-francisco-over-lake-merced-to-the-pacific",
+     "oakland-bay-bridge-approach-with-palms-and-open-bay",
+     "richmond-san-rafael-bridge-road-across-the-bay",
+     "pacifica-california-the-surf-at-sharp-park-beach",
+     "pacifica-linda-mar-beach",
+     "bodega-bay-california-horseshoe-cove",
+     "mendocino-california-mendocino-bay",
+     "fort-bragg-california-the-airport-and-the-pacific",
+     "monterey-bay",
+     "trinidad-california-the-harbor-below-trinidad-head",
+     "morro-bay-yacht-club",
+     "point-reyes-national-seashore",
+     "santa-cruz-beach-and-wharf",
+     "santa-cruz-the-sea-and-west-cliff",
+     "sunset-state-beach"
+    ],
+    "nav": "San Francisco and the coast"
+   },
    {
     "h": "Interstate 80 and Donner Summit",
     "p": "The main road over the Sierra, with a Blizzard Warning until early on Saturday. The road views come from Caltrans. Boreal and Donner Ski Ranch are ski areas right by the summit, and the Norden camera looks at the railway over the pass.",
@@ -193,30 +282,44 @@
     "nav": "Mammoth and US 395"
    },
    {
-    "h": "San Francisco and the coast",
-    "p": "Wind, rain and big waves instead of snow. The Farallon Islands are bare rocks far out in the ocean off San Francisco. Mendocino, Fort Bragg and Trinidad are up in the north, and Morro Bay lies about halfway to Los Angeles.",
+    "h": "Los Angeles, Santa Barbara and San Diego",
+    "nav": "Los Angeles and the south",
+    "p": "The worst of the storm is forecast here from late on New Year’s Eve through New Year’s Day. The Grapevine is where Interstate 5 crosses the mountains north of Los Angeles. Pasadena’s Rose Parade is on New Year’s Day, and ABC7 reports that it goes ahead rain or shine.",
     "ids": [
-     "san-francisco-golden-gate-bridge-and-pal",
-     "pacifica-pier-surf-and-beach",
-     "farallon-islands",
-     "san-francisco-over-lake-merced-to-the-pacific",
-     "mersea-restaurant-bay-view-san-francisco",
-     "oakland-bay-bridge-approach-with-palms-and-open-bay",
-     "richmond-san-rafael-bridge-road-across-the-bay",
-     "pacifica-california-the-surf-at-sharp-park-beach",
-     "pacifica-linda-mar-beach",
-     "bodega-bay-california-horseshoe-cove",
-     "mendocino-california-mendocino-bay",
-     "fort-bragg-california-the-airport-and-the-pacific",
-     "monterey-bay",
-     "trinidad-california-the-harbor-below-trinidad-head",
-     "morro-bay-yacht-club",
-     "point-reyes-national-seashore",
-     "santa-cruz-beach-and-wharf",
-     "santa-cruz-the-sea-and-west-cliff",
-     "sunset-state-beach"
+     "santa-monica-beach-pier-california",
+     "malibu-beach",
+     "venice-beach-the-boardwalk",
+     "huntington-beach-pier",
+     "manhattan-beach-and-surf-report",
+     "redondo-beach-the-pier",
+     "santa-barbara-the-surf-at-campus-point",
+     "los-angeles-the-city-from-the-57th-floor-downtown",
+     "los-angeles-the-skyline-from-the-east",
+     "los-angeles-lax-airport",
+     "oceanside-pier-wide-view-from-the-roofto",
+     "san-diego-skyline-across-the-bay-from-shelter-island",
+     "grapevine-steep-mountains-of-tejon-pass",
+     "i-210-449-lake-ave",
+     "carpinteria-highway-101-beside-the-pacific",
+     "pismo-beach-the-long-curve-of-the-bay",
+     "santa-ana-river-below-prado-dam",
+     "murrieta-creek-at-temecula",
+     "atascadero-creek-near-goleta"
+    ]
+   },
+   {
+    "h": "Big Bear, Snow Valley and Mountain High",
+    "p": "These mountains are east of Los Angeles. A Winter Storm Watch starts here on Thursday afternoon, New Year’s Eve, but around Big Bear and Snow Valley the forecast is for rain first. Most of the snow is expected on Friday and in the night to Saturday. Mountain High is a little further west, above the Mojave Desert, and Running Springs is a small town on the road up.",
+    "ids": [
+     "snow-summit-slopeside",
+     "bear-mountain-big-bear-the-base-area-and-the-slopes",
+     "big-bear-lake",
+     "snow-valley-california-the-view-from-slide-peak",
+     "mountain-high-california-skiers-at-the-west-base",
+     "mountain-high-california-the-upper-chisolm-run",
+     "running-springs-california-shops-on-the-mountain-road"
     ],
-    "nav": "San Francisco and the coast"
+    "nav": "Big Bear"
    },
    {
     "h": "Interstate 5, Mount Shasta and the far north",
@@ -232,23 +335,16 @@
      "fredonyer-smt",
      "lassen-volcanic-national-park-snow-below-mount-diller"
     ]
-   },
-   {
-    "h": "Big Bear and Snow Valley, Southern California",
-    "p": "These mountains are east of Los Angeles. A Winter Storm Watch starts here on Thursday afternoon, New Year’s Eve, but around Big Bear and Snow Valley the forecast is for rain first. Most of the snow is expected on Friday and in the night to Saturday.",
-    "ids": [
-     "snow-summit-slopeside",
-     "bear-mountain-big-bear-the-base-area-and-the-slopes",
-     "big-bear-lake",
-     "snow-valley-california-the-view-from-slide-peak"
-    ],
-    "nav": "Big Bear"
    }
   ],
   "links": [
    [
     "Caltrans QuickMap: road closures and chain controls",
     "https://quickmap.dot.ca.gov/"
+   ],
+   [
+    "River levels and forecasts from the National Weather Service",
+    "https://water.noaa.gov/"
    ],
    [
     "National Weather Service San Francisco Bay Area (wind, waves, floods)",
@@ -267,6 +363,10 @@
     "https://www.weather.gov/hnx/"
    ],
    [
+    "National Weather Service Los Angeles (Santa Barbara, Ventura, Los Angeles)",
+    "https://www.weather.gov/lox/"
+   ],
+   [
     "National Weather Service San Diego (San Bernardino Mountains)",
     "https://www.weather.gov/sgx/"
    ],
@@ -275,7 +375,7 @@
     "https://www.weather.gov/mfr/"
    ]
   ],
-  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check Caltrans before you drive: forecasters warn that travel could be very difficult to impossible, and tell people around Lake Tahoe to be ready to stay where they are for several days. On the coast, stay well back from the water: waves can sweep people off beaches, rocks and jetties without warning. Cameras can drop offline in a storm.",
+  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check Caltrans before you drive: forecasters warn that travel could be very difficult to impossible, and tell people around Lake Tahoe to be ready to stay where they are for several days. Never drive through a flooded road. On the coast, stay well back from the water: waves can sweep people off beaches, rocks and jetties without warning. Cameras can drop offline in a storm.",
   "coords": {
    "boreal-california-busy-slopes-on-donner-summit": [
     39.336,
@@ -400,14 +500,14 @@
   },
   "start": [
    [
+    "guadalupe-river-at-san-jose",
+    "The Guadalupe River in San Jose. Further up, it reached major flood level on Tuesday night."
+   ],
+   [
     "castle-peak-high-freeway-near-donner-summit",
     "Interstate 80 near Donner Summit, where the freeway crosses the Sierra Nevada."
    ],
-   "palisades-tahoe-snowy-peaks-from-far-east-top",
-   [
-    "oakland-bay-bridge-approach-with-palms-and-open-bay",
-    "San Francisco Bay: the road from Oakland to the Bay Bridge, with the open water on the right."
-   ]
+   "palisades-tahoe-snowy-peaks-from-far-east-top"
   ],
   "pic": "/share-california-storm.jpg"
  },
@@ -415,22 +515,22 @@
   "slug": "east-coast-noreaster-december-2026",
   "status": "live",
   "published": "2026-12-27",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "until": "2026-12-31",
   "short": "East Coast: nor’easter",
   "title": "East Coast nor’easter, live: from the Jersey Shore to Maine, cam by cam",
   "metaTitle": "Nor’easter live cams, East Coast, December 2026 | Watch This Cam",
   "desc": "The nor’easter of 28 December 2026 on the US East Coast, live: webcams in Boston, Cape Cod, New York Harbor, the Jersey Shore, Maine and snowy Vermont, the rivers in flood in New Jersey, and the warnings still in force.",
-  "lede": "A strong coastal storm went up the East Coast of the United States on Monday 28 December, with high wind, heavy rain and coastal flooding. Logan Airport in Boston had a gust of 74 mph (119 km/h), and the top of Mount Washington in New Hampshire one of 134 mph (216 km/h). On Tuesday 29 December the storm moved north over Maine. In New Jersey its rain came on top of the rain at Christmas: the Passaic River has been above flood stage since Christmas Day, and major flooding is forecast again for the night to Wednesday. In Rhode Island the Pawtuxet River at Cranston is in major flood. In the north of New York State 24 inches (61 cm) of snow had fallen near Keene Valley by 8 am on Tuesday. These are the live cameras along its way, with the warnings still in force and the weather at each camera.",
-  "asOf": "Tuesday 29 December 2026, 4 pm Eastern time",
+  "lede": "A strong coastal storm went up the East Coast of the United States on Monday 28 December, with high wind, heavy rain and coastal flooding. Logan Airport in Boston had a gust of 74 mph (119 km/h), and the top of Mount Washington in New Hampshire one of 134 mph (216 km/h). On Tuesday 29 December the storm moved north over Maine. In New Jersey its rain came on top of the rain at Christmas: the Passaic River has been above flood stage since Christmas Day, and early on Wednesday it reached the level where major flooding begins. In Rhode Island the Pawtuxet River at Cranston is in major flood. In the north of New York State 24 inches (61 cm) of snow had fallen near Keene Valley by 8 am on Tuesday. These are the live cameras along its way, with the warnings still in force and the weather at each camera.",
+  "asOf": "Wednesday 30 December 2026, 4 am Eastern time",
   "facts": [
    {
-    "t": "New Jersey: the Passaic River at Little Falls has been above flood stage since Christmas Day, and the new rain keeps it high. It stood at 8.9 ft (2.7 m) at 2:30 pm on Tuesday, and forecasters expect 9 ft (2.7 m) in the night to Wednesday, the level where major flooding begins. Flood stage there is 7 ft (2.1 m). After that the water goes down slowly, and on Friday it is still forecast to be above flood stage.",
+    "t": "New Jersey: the Passaic River at Little Falls has been above flood stage since Christmas Day, and the new rain keeps it high. At about 1 am on Wednesday it reached 9 ft (2.7 m), the level where major flooding begins, and it is forecast to stay close to that until the afternoon. Flood stage there is 7 ft (2.1 m). After that the water goes down slowly, and on Friday it is still forecast to be above flood stage.",
     "src": "NWS Mount Holly",
     "end": "2027-01-01T05:00:00Z"
    },
    {
-    "t": "Rhode Island: the Pawtuxet River at Cranston is in major flood. It stood at 14.6 ft (4.4 m) at 2:45 pm on Tuesday. Flood stage there is 9 ft (2.7 m), and on Friday morning the river is still forecast to be above it.",
+    "t": "Rhode Island: the Pawtuxet River at Cranston is still in major flood, but slowly going down. It was at its highest on Tuesday at 5:45 pm, with 14.7 ft (4.5 m), and stood at 14.4 ft (4.4 m) at 2:45 am on Wednesday. Flood stage there is 9 ft (2.7 m), and on Friday the river is still forecast to be above it.",
     "src": "NWS Boston",
     "end": "2027-01-01T05:00:00Z"
    },
@@ -439,7 +539,7 @@
     "src": "NWS Boston"
    },
    {
-    "t": "West of Boston the rivers are in flood too. The Sudbury River at Saxonville stood at 12.3 ft (3.7 m) at 2:30 pm on Tuesday. Flood stage there is 10 ft (3 m), and the highest on record is 14 ft (4.3 m), in March 2010.",
+    "t": "West of Boston the rivers are in flood too. The Sudbury River at Saxonville was at its highest on Tuesday morning, with 12.5 ft (3.8 m), and stood at 12.2 ft (3.7 m) at 2:15 am on Wednesday. Flood stage there is 10 ft (3 m), and the highest on record is 14 ft (4.3 m), in March 2010.",
     "src": "NWS Boston",
     "end": "2027-01-01T05:00:00Z"
    },
@@ -456,14 +556,9 @@
     "src": "NWS Gray and NWS Caribou"
    },
    {
-    "t": "New Hampshire: the Suncook River at North Chichester stood at 9.7 ft (3 m) at 3:15 pm on Tuesday. Flood stage there is 7 ft (2.1 m), and the Flood Warning runs until Friday afternoon.",
+    "t": "New Hampshire: the Suncook River at North Chichester stood at 9.1 ft (2.8 m) at 3:15 am on Wednesday, after 9.7 ft (3 m) on Tuesday afternoon. Flood stage there is 7 ft (2.1 m), and the Flood Warning runs until Friday afternoon.",
     "src": "NWS Gray",
     "end": "2027-01-01T05:00:00Z"
-   },
-   {
-    "t": "The east of Maine: after the heavy rain, more flooding is possible. Flood Watch until 7 pm on Tuesday.",
-    "src": "NWS Caribou",
-    "end": "2026-12-30T00:00:00Z"
    },
    {
     "t": "The Adirondacks and northern New York: 24 inches (61 cm) of snow near Keene Valley by 8 am on Tuesday, 22 inches (56 cm) near Keene, and 20.5 inches (52 cm) at Lake Placid by 5:15 am. The forecast for the whole storm was 4 to 18 inches (10 to 46 cm). In Vermont 11 inches (28 cm) were reported near Killington, and 6 inches (15 cm) near Smugglers’ Notch.",
@@ -790,7 +885,7 @@
   "start": [
    [
     "passaic-river-and-old-mill-little-falls",
-    "The Passaic River at Little Falls, New Jersey, where major flooding is forecast for the night to Wednesday."
+    "The Passaic River at Little Falls, New Jersey, where the water reached major flood level early on Wednesday."
    ],
    [
     "hampton-beach-new-hampshire",
