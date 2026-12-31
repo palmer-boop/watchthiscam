@@ -1,5 +1,5 @@
 // Watch This Cam on a TV with Google Cast. This page (/tvcast, the "Custom Receiver" of our Cast app) is opened by the Chromecast or the TV itself, never by a visitor.
-// It shows the wall full screen, six cams together or one at a time, and does what the phone says: another wall ("hash") or the next cams ("next"). The phone's side is in ontv.js.
+// It shows the wall full screen, twelve cams together (or 6, 24, or one at a time), and does what the phone says: another wall ("hash") or the next cams ("next"). The phone's side is in ontv.js.
 (function () {
   var NS = 'urn:x-cast:com.watchthiscam.wall', w = document.getElementById('w'), was = '';
   function show(h) {
@@ -23,5 +23,5 @@
     var o = new cast.framework.CastReceiverOptions(); o.disableIdleTimeout = true; o.skipPlayersLoad = true; c.start(o);
   }
   // If the phone says nothing within five seconds, show a mix from everywhere
-  setTimeout(function () { if (!was) show('n=6&rotate=60'); }, 5000);
+  setTimeout(function () { if (!was) show('n=12&rotate=60'); }, 5000);
 })();
