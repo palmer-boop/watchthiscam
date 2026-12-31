@@ -94,7 +94,8 @@
     why(); c.querySelector('[data-tv]').parentNode.hidden = c.querySelector('[data-c=next]').hidden = single(now || opt.hash || '');
   }
   // The same cams, as many together as was chosen. A cam page sends one cam: there is nothing to put beside it.
-  function view(h) { h = h.replace(/(^|&)(n|rotate|zoom)=\d+/g, '').replace(/^&/, ''); return (h ? h + '&' : '') + 'n=' + many + '&rotate=60'; }
+  // On a TV the wall opens one cam full size for 30 seconds, goes back to all of them, then opens the next (or keeps the time that was chosen on the wall).
+  function view(h) { var z = (/(?:^|&)zoom=([1-9]\d*)/.exec(h) || [0, 30])[1]; h = h.replace(/(^|&)(n|rotate|zoom)=\d+/g, '').replace(/^&/, ''); return (h ? h + '&' : '') + 'n=' + many + '&rotate=60' + (many > 1 ? '&zoom=' + z : ''); }
   function single(h) { return /^cams=[^,&]+(&|$)/.test(h); }
   // The page on the TV may still be opening: try again for a few seconds
   function first(n) { return tell({ hash: now }).catch(function (e) { if (n < 2 || ctx.getCastState() !== 'CONNECTED') throw e; return new Promise(function (r) { setTimeout(r, 900); }).then(function () { return first(n - 1); }); }); }
@@ -102,7 +103,7 @@
   function start() {
     if (APP) {
       var q = box.querySelector('.ot-c p'); q.textContent = '';
-      return ctx.requestSession().then(function () { now = opt.hash; loud = false; many = single(now) ? 12 : +(/(?:^|&)n=(\d+)/.exec(now) || [0, 12])[1]; return first(8); }).then(function () { q.textContent = 'It is on your TV. You can use your phone for other things now.'; paint(); }, function (e) { if (e !== 'cancel') q.textContent = ctx.getCastState() === 'CONNECTED' ? 'The TV did not answer. Press one of the buttons below.' : 'That did not work. Try once more, or use the steps below.'; });
+      return ctx.requestSession().then(function () { now = opt.hash; loud = false; many = single(now) ? 12 : +(/(?:^|&)n=(\d+)/.exec(now) || [0, 12])[1]; if (!single(now)) now = view(now); return first(8); }).then(function () { q.textContent = 'It is on your TV. You can use your phone for other things now.'; paint(); }, function (e) { if (e !== 'cancel') q.textContent = ctx.getCastState() === 'CONNECTED' ? 'The TV did not answer. Press one of the buttons below.' : 'That did not work. Try once more, or use the steps below.'; });
     }
     var p = box.querySelector('.ot-c p');
     p.textContent = 'Pick your TV in the list your browser shows.';

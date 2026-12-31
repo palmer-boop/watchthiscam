@@ -17,6 +17,16 @@
   }
   // Nobody can press anything on a cast TV: leave out the buttons
   w.addEventListener('load', function () { try { var s = w.contentDocument.createElement('style'); s.textContent = '.cw-acts{display:none!important}body{cursor:none}'; w.contentDocument.head.appendChild(s); } catch (e) {} });
+  // The TV's own remote: arrows, OK and Back belong to the wall inside, but a TV may give them to this outer page. So the wall gets the focus, and any key that still lands here is passed on.
+  function aim() { try { w.focus(); w.contentWindow.focus(); } catch (e) {} }
+  w.addEventListener('load', aim); addEventListener('focus', aim);
+  addEventListener('keydown', function (e) {
+    var d = w.contentDocument, at = d && (d.activeElement || d.body); if (!at) return;
+    var on = at.dispatchEvent(new w.contentWindow.KeyboardEvent('keydown', { key: e.key, code: e.code, keyCode: e.keyCode, which: e.keyCode, repeat: e.repeat, bubbles: true, cancelable: true }));
+    if (on && (e.key === 'Enter' || e.keyCode === 13) && !e.repeat && /^(A|BUTTON)$/.test(at.tagName)) at.click();
+    if (!on || e.key === 'Enter') e.preventDefault();
+    aim();
+  });
   function hum() { try { w.contentWindow.wtcWallSound(loud); } catch (e) {} }
   w.addEventListener('load', hum);
   function obey(d) {
@@ -32,5 +42,5 @@
     var o = new cast.framework.CastReceiverOptions(); o.disableIdleTimeout = true; o.skipPlayersLoad = true; c.start(o);
   }
   // If the phone says nothing within five seconds, show a mix from everywhere
-  setTimeout(function () { if (!was) show('n=12&rotate=60'); }, 5000);
+  setTimeout(function () { if (!was) show('n=12&rotate=60&zoom=30'); }, 5000);
 })();
