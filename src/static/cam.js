@@ -81,6 +81,10 @@ $('fs').onclick=function(){full(false);};
 var shBtn=$('share');
 shBtn.onclick=function(){var u=location.href;if(navigator.share){navigator.share({title:CAM.n||document.title,url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){var t=shBtn.innerHTML;shBtn.innerHTML='✓ Copied';setTimeout(function(){shBtn.innerHTML=t;},1500);});}};
 
+// "Put it on your TV": steps for the phone or laptop in your hand (ontv.js, fetched at the first press). Not on a television.
+if(!/\bTV\b|SmartTV|Web0S|Tizen|BRAVIA|\bAFT/i.test(navigator.userAgent)){var tvb=document.createElement('button');tvb.type='button';tvb.className='iconbtn';tvb.id='ontv';tvb.textContent='📺 On your TV';shBtn.parentNode.insertBefore(tvb,shBtn);
+ tvb.onclick=function(){if(window.wtcOnTv)return window.wtcOnTv({});var j=document.createElement('script');j.src='/ontv.js';j.onload=function(){if(window.wtcOnTv)window.wtcOnTv({});};document.head.appendChild(j);};}
+
 // Embed: show the copy-paste code
 var eb=$('embedbtn'),ebox=$('embedbox');
 if(eb&&ebox){eb.onclick=function(){ebox.hidden=!ebox.hidden;eb.classList.toggle('on',!ebox.hidden);eb.setAttribute('aria-expanded',String(!ebox.hidden));if(!ebox.hidden){var ta=$('embedcode');ta.focus();ta.select();}};

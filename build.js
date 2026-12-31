@@ -748,6 +748,7 @@ ${GA_TAG}
 const textOf = (...p) => { try { return fs.readFileSync(path.join(ROOT, ...p), 'utf8').replace(/\r/g, ''); } catch (e) { return ''; } };
 const DATAV = hash([textOf('build.js'), ...['see-words.js', 'regions.js', 'provinces.js'].map(f => textOf('src', f)), ...['all-cams', 'resting', 'sees', 'names', 'looks', 'geo', 'places', 'regions', 'areas', 'video', 'thumbs', 'thumbkind', 'fixes', 'moved', 'surf-spots', 'events'].map(f => textOf('research', f + '.json'))].join('')).toString(36);
 const versionOf = f => hash(textOf('src', 'static', f) + DATAV).toString(36);
+const ONTV = () => `<script src="/ontv.js?v=${versionOf('ontv.js')}" defer></script>`;   // the box "Put it on your TV"
 // One stylesheet for the whole site: src/styles.css, then every file in src/css in name order.
 const CSS = [textOf('src', 'styles.css'), ...fs.readdirSync(path.join(ROOT, 'src', 'css')).filter(f => f.endsWith('.css')).sort().map(f => textOf('src', 'css', f))].join('\n'), CSSV = hash(CSS).toString(36);
 const ICON = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
@@ -1667,7 +1668,7 @@ fs.writeFileSync(path.join(DIST, 'wall.html'), head('Live webcam wall for your T
 <div class="cw-row" id="cwres"></div>
 <div class="cw-row"><b>On your wall</b><span id="cwmine"></span><button type="button" class="chip" id="cwkeep">Keep the cams on the wall now</button></div>
 </div>
-<div class="cw-row"><button type="button" class="btn big" id="cwgo">Full screen</button><button type="button" class="btn ghost" id="cwshuffle"><span class="dice">🎲</span> Shuffle</button><button type="button" class="btn ghost" id="cwlink">Copy link for a TV or tablet</button><button type="button" class="btn ghost" id="cwembed">Copy embed code</button></div>
+<div class="cw-row"><button type="button" class="btn big" id="cwgo">Full screen</button><button type="button" class="btn big" data-ontv hidden>📺 Put it on your TV</button><button type="button" class="btn ghost" id="cwshuffle"><span class="dice">🎲</span> Shuffle</button><button type="button" class="btn ghost" id="cwlink">Copy link for a TV or tablet</button><button type="button" class="btn ghost" id="cwembed">Copy embed code</button></div>
 <div id="cwlinkbox" hidden><input id="cwlinkurl" type="text" readonly aria-label="Link to this wall"><span id="cwlinkmsg"></span></div>
 <div id="cwembedbox" hidden><textarea id="cwembedcode" readonly rows="4" spellcheck="false" aria-label="Embed code for this wall"></textarea><span id="cwembedmsg"></span></div>
 </div>
@@ -1678,7 +1679,7 @@ fs.writeFileSync(path.join(DIST, 'wall.html'), head('Live webcam wall for your T
 <h2>What is the cam wall?</h2>
 <p>It is a free page that shows several live webcams on one screen, up to 24 at a time. There is nothing to install and no account. It makes a nice moving picture for the TV or a spare monitor at home.</p>
 <h2>Put it on a TV or tablet</h2>
-<p>Press Full screen and leave it running. The cams play without sound.</p>
+<p>Press Put it on your TV, and you get the steps for the phone or laptop you are holding. On the TV itself, press Full screen and leave it running. The cams play without sound.</p>
 <p>To set up another screen, press Copy link and open that link on the TV or tablet. It opens straight into your wall, and one more tap makes it full screen.</p>
 <p>There are short addresses too, because typing with a remote is no fun: <b>watchthiscam.com/tv</b> for a mix from everywhere, <b>watchthiscam.com/tv/beach</b> for beaches, and in the same way ${listed(Object.keys(TV_WALLS).filter(k => k !== 'beach' && (k !== 'christmas' || XMAS_ON)).map(k => `<b>/tv/${k}</b>`))}. They all start with the slideshow on.</p>
 <h2>Slideshow and remote control</h2>
@@ -1698,7 +1699,7 @@ ${NY_ON ? `<h2>Follow midnight on New Year’s Eve</h2>
 <p>On this page, tap the name under any cam to open it on its own page.</p>
 </section>
 </main>
-${YTNOW()}<script src="/wall.js?v=${DATAV}"></script><script src="/wallsets.js?v=${DATAV}"></script><script src="/wallscreen.js?v=${versionOf('wallscreen.js')}"></script>` + footer);
+${YTNOW()}<script src="/wall.js?v=${DATAV}"></script><script src="/wallsets.js?v=${DATAV}"></script><script src="/wallscreen.js?v=${versionOf('wallscreen.js')}"></script>${ONTV()}` + footer);
 
 // ---- Location & category landing pages (SEO hubs) ----
 fs.mkdirSync(path.join(DIST, 'place'), { recursive: true });
@@ -3198,7 +3199,7 @@ for (const a of ARTICLES) {
   fs.writeFileSync(path.join(DIST, 'guide', a.slug + '.html'), head(a.metaTitle || a.title, a.desc, img, p, ld) + header + `
 <main class="wrap article">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/guide/">Guides</a> › ${esc(a.title)}</nav>
-<div class="hubhead"><h1>${esc(a.title)}</h1><p class="lede">${esc(a.lede)}</p>${a.slug === 'christmas-live-cams' && XMAS_ON ? '<div class="actions"><a class="btn" href="/wall#mode=christmas&amp;n=6&amp;zoom=60">🎄 Watch the squares on your TV</a></div>' : ''}${a.slug === 'new-years-eve-live-cams' && NY_ON ? '<div class="actions"><a class="btn" href="/wall#mode=newyear&amp;n=6&amp;zoom=60">🎆 Follow midnight on your TV</a><button class="btn ghost" type="button" data-share hidden>🔗 Share this page</button></div><p style="margin-top:12px">One wall that moves from city to city as midnight arrives. On a TV, type <b>watchthiscam.com/midnight</b>.</p>' : ''}${a.sun ? `<div class="actions"><a class="btn" href="/wall#mode=sun&amp;up=1&amp;n=6&amp;zoom=60">🌅 Put the sunrise on your TV</a><button class="btn ghost" type="button" data-share hidden>🔗 Share this page</button></div>` : ''}</div>
+<div class="hubhead"><h1>${esc(a.title)}</h1><p class="lede">${esc(a.lede)}</p>${a.slug === 'christmas-live-cams' && XMAS_ON ? '<div class="actions"><a class="btn" href="/wall#mode=christmas&amp;n=6&amp;zoom=60">🎄 Watch the squares live</a><button class="btn ghost" type="button" data-ontv="/wall#mode=christmas&amp;n=6&amp;zoom=60" data-type="watchthiscam.com/tv/christmas" hidden>📺 How to put it on your TV</button></div>' : ''}${a.slug === 'new-years-eve-live-cams' && NY_ON ? '<div class="actions"><a class="btn" href="/wall#mode=newyear&amp;n=6&amp;zoom=60">🎆 Follow midnight live</a><button class="btn ghost" type="button" data-ontv="/wall#mode=newyear&amp;n=6&amp;zoom=60" data-type="watchthiscam.com/midnight" hidden>📺 How to put it on your TV</button><button class="btn ghost" type="button" data-share hidden>🔗 Share this page</button></div><p style="margin-top:12px">One wall that moves from city to city as midnight arrives. On a TV, type <b>watchthiscam.com/midnight</b>.</p>' : ''}${a.sun ? `<div class="actions"><a class="btn" href="/wall#mode=sun&amp;up=1&amp;n=6&amp;zoom=60">🌅 Watch the sunrise wall</a><button class="btn ghost" type="button" data-ontv="/wall#mode=sun&amp;n=6&amp;zoom=60" data-type="watchthiscam.com/tv/sun" hidden>📺 How to put it on your TV</button><button class="btn ghost" type="button" data-share hidden>🔗 Share this page</button></div>` : ''}</div>
 ${nyGuide ? `<a class="nowstripe here nynext" id="nynext" href="/cam/${nights[0][2]}.html"><b>🎆 Next midnight</b> <span>${esc(nights[0][1])}</span><em>Watch →</em></a>\n` : a.sun ? `<a class="nowstripe here nynext" id="nynext" href="/cam/${resolved[0].c.id}.html"><b>🌅 ${NYEAR ? 'First sunrise of ' + NYEAR : 'Next sunrise'}</b> <span>${esc(resolved[0].place)}</span><em>Watch →</em></a>\n` : ''}<div class="picklist">${picksHtml}</div>${nyGuide ? `\n<p class="tip"><b>Missed a midnight?</b> On most of these players you can pull the red bar back, as far as twelve hours. And when the last party is over, <a href="/guide/sunrise-live-cams">follow the first sunrise of ${NYEAR}</a>.</p>` : a.sun ? `\n<p class="tip"><b>Slept through one?</b> On most of these players you can pull the red bar back, as far as twelve hours, and watch the sun come up after all.</p>\n<p class="tip"><b>On a TV:</b> type watchthiscam.com/tv/sun for a wall of cams where the sun is coming up or going down at that moment.${NYEAR ? ` On New Year’s Eve that means the last sunsets of ${NYEAR - 1} next to the first sunrises of ${NYEAR}.` : ''}</p>` : ''}${a.foot ? `\n<p class="note">${a.foot}</p>` : ''}${nyGuide ? `
 <div class="section-head"><h2>The ${nights.length} midnights on this page, in your own time</h2></div>
 <ul class="nytimes">${nights.map(([t, n, id]) => `<li><a href="/cam/${id}.html">${esc(n[0].toUpperCase() + n.slice(1))}</a><time datetime="${new Date(t).toISOString()}">${utcStamp(t)}</time></li>`).join('')}</ul>` : ''}${a.sun ? `
@@ -3211,7 +3212,7 @@ ${guideTrips(a.slug)}
 <script>window.NYT=${inlineJson(nights)};</script>
 <script src="/newyear.js?v=${versionOf('newyear.js')}" defer></script>` : ''}${a.sun ? `
 <script>window.SUNUP=${inlineJson({ y: NYEAR, c: Object.fromEntries(resolved.map(r => [r.c.id, [+r.c.mla.toFixed(4), +r.c.mln.toFixed(4), clockOf(r.c.tz), NYEAR ? r.at : 0, r.place]])) })};</script>
-<script src="/sunup.js?v=${versionOf('sunup.js')}" defer></script>` : ''}` + footer);
+<script src="/sunup.js?v=${versionOf('sunup.js')}" defer></script>` : ''}${nyGuide || a.sun || a.slug === 'christmas-live-cams' && XMAS_ON ? '\n' + ONTV() : ''}` + footer);
 }
 // "Featured in": a cam that a guide picks links back to that guide.
 settle();

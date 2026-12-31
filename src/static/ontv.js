@@ -1,0 +1,76 @@
+// Watch This Cam: the button "Put it on your TV" and its box, on the wall, on the guides that open the wall, and on the cam pages (cam.js fetches this file at the first press).
+// The box shows the steps for the phone or computer in your hand. A web page cannot press "Screen Mirroring" on a phone for you; only Chrome and Edge on a computer let a page do the
+// casting itself (Presentation API), so the real "Cast" button shows only there, and only when the browser has found a TV.
+(function () {
+  if (window.wtcOnTv) return;
+  var ua = navigator.userAgent, TV = /\bTV\b|SmartTV|Web0S|Tizen|BRAVIA|\bAFT/i.test(ua);
+  var MINE = /iPhone|iPod|iPad/.test(ua) || /Macintosh/.test(ua) && navigator.maxTouchPoints > 1 ? 'ios' : /Android/.test(ua) ? 'android' : 'pc';
+  var NAMES = { ios: 'iPhone', android: 'Android', pc: 'Laptop' }, box, cast, opt = {}, chosen = MINE;
+  // What to do once the picture of the phone or laptop is on the TV
+  function last() {
+    var go = chosen === 'pc' ? '' : ' Then turn your phone sideways.';
+    if (!opt.cast) return 'Come back to this page, turn your phone sideways and make the video full screen.';
+    return opt.wall ? '<a class="btn" href="' + opt.wall + '">Open the live wall</a><br>Press <b>Full screen</b> there.' + go : 'Come back to this page and press <b>Full screen</b>.' + go;
+  }
+  function steps() {
+    var L = chosen === 'ios' ? ['Check that your phone and your TV are on the <b>same Wi-Fi</b>.', 'Swipe down from the <b>top right corner</b> of the screen. On an older iPhone with a round button, swipe up from the bottom.', 'Tap <b>Screen Mirroring</b> (two overlapping screens) and pick your TV. If the TV shows a code, type it in.', last()]
+      : chosen === 'android' ? ['Check that your phone and your TV are on the <b>same Wi-Fi</b>.', 'Swipe down <b>twice</b> from the top of the screen, to see all the quick buttons.', 'Tap <b>Smart View</b> on a Samsung, or <b>Cast</b> or <b>Screen Cast</b> on other phones, and pick your TV.', last()]
+      : ['Check that your laptop and your TV are on the <b>same Wi-Fi</b>.', opt.wall ? '<a class="btn" href="' + opt.wall + '">Open the live wall</a>' : 'Stay on this page.', 'In <b>Chrome</b>, press the three dots at the top right, then <b>Cast, save and share</b>, then <b>Cast</b>, and pick your TV.', 'Press <b>Full screen</b> on the page.'];
+    var no = chosen === 'ios' ? 'Your TV is not in the list? This way needs an Apple TV, or a TV with AirPlay.' : chosen === 'android' ? 'Your TV is not in the list? This way needs a TV that can show a phone screen, or a Chromecast.' : 'Your TV is not in the list? This way needs a Chromecast, or a TV with Google Cast. A plain HDMI cable from the laptop to the TV works too.';
+    box.querySelector('ol').innerHTML = L.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+    box.querySelector('.ot-no').textContent = no;
+    [].forEach.call(box.querySelectorAll('[data-d]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.d === chosen)); });
+  }
+  function make() {
+    var css = document.createElement('style');
+    css.textContent = '.ot{border:0;border-radius:18px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;color:var(--ink,#18212f);background:var(--panel,#fff);box-shadow:0 20px 60px rgba(0,0,0,.35);font-size:18px;line-height:1.5}.ot::backdrop{background:rgba(12,18,28,.6)}.ot-in{padding:20px 22px 24px}.ot h2{margin:0;font-size:25px;line-height:1.25}.ot-top{display:flex;gap:12px;align-items:center;justify-content:space-between}.ot-x{border:0;background:var(--panel-2,#f1f5fb);color:inherit;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer;flex:none}.ot-d{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.ot-d button{font:inherit;font-weight:700;border:1px solid var(--line,#e2e7ef);background:var(--panel-2,#f1f5fb);color:inherit;border-radius:999px;padding:9px 16px;cursor:pointer}.ot-d [aria-pressed=true]{background:var(--blue-2,#1666c9);border-color:var(--blue-2,#1666c9);color:#fff}.ot ol{margin:14px 0 10px;padding-left:26px}.ot li b{white-space:nowrap}.ot li{margin:0 0 12px;padding-left:4px}.ot-no{color:var(--muted,#5d6879);margin:0}@media(max-width:480px){.ot-in{padding:16px 18px 18px}.ot-d button{padding:8px 14px}.ot-a{padding:12px 14px}}.ot-or{font-weight:700;margin:16px 0 0}.ot-a{margin-top:14px;background:var(--panel-2,#f1f5fb);border-radius:14px;padding:14px 16px}.ot-a p{margin:0}.ot-a b.ot-u{display:block;font-size:clamp(18px,5.1vw,26px);line-height:1.3;margin-top:4px;overflow-wrap:anywhere}.ot-c{margin:14px 0 0}.ot-c p{margin:8px 0 0}';
+    document.head.appendChild(css);
+    box = document.createElement('dialog'); box.className = 'ot'; box.setAttribute('aria-labelledby', 'ot-h');
+    box.innerHTML = '<div class="ot-in"><div class="ot-top"><h2 id="ot-h">Put it on your TV</h2><button type="button" class="ot-x" aria-label="Close">✕</button></div>'
+      + '<div class="ot-a"><p>Does your TV have an internet browser? Open it and type:<b class="ot-u"></b></p></div><p class="ot-or">Or send it from here:</p>'
+      + '<div class="ot-c" hidden><button type="button" class="btn big">📺 Cast to your TV</button><p role="status"></p></div>'
+      + '<div class="ot-d" role="group" aria-label="What are you holding?">' + Object.keys(NAMES).map(function (k) { return '<button type="button" data-d="' + k + '">' + NAMES[k] + '</button>'; }).join('') + '</div><ol></ol><p class="ot-no"></p></div>';
+    document.body.appendChild(box);
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button,a');
+      if (e.target === box || b && b.className === 'ot-x') return shut();
+      if (b && b.tagName === 'A') { shut(); return; }
+      if (b && b.dataset.d) { chosen = b.dataset.d; steps(); }
+      else if (b && b.closest('.ot-c')) start();
+    });
+    // The page behind must not act on keys pressed in the box
+    box.addEventListener('keydown', function (e) { e.stopPropagation(); });
+  }
+  function shut() { if (box.close) box.close(); else box.removeAttribute('open'); }
+  // Chrome and Edge on a computer: the browser opens the wall by itself and sends it to the TV
+  function ready() {
+    var c = box.querySelector('.ot-c'); c.hidden = true; cast = null; c.querySelector('p').textContent = '';
+    if (!opt.cast || MINE !== 'pc' || !window.PresentationRequest) return;
+    try {
+      var r = new PresentationRequest([opt.cast]);
+      r.getAvailability().then(function (a) { function show() { if (r === cast) c.hidden = !a.value; } a.onchange = show; show(); }).catch(function () {});
+      cast = r;
+    } catch (e) {}
+  }
+  function start() {
+    var p = box.querySelector('.ot-c p');
+    p.textContent = 'Pick your TV in the list your browser shows.';
+    try { cast.start().then(function () { p.textContent = 'It is on its way to your TV. Keep this computer on.'; }, function (e) { p.textContent = e && e.name === 'NotAllowedError' ? '' : 'That did not work. Try the steps below.'; }); } catch (e) { p.textContent = 'That did not work. Try the steps below.'; }
+  }
+  // o: wall = address of the wall to open first, cast = full address to send to the TV, type = the short address to type on the TV
+  window.wtcOnTv = function (o) {
+    if (!box) make();
+    opt = o || {}; chosen = MINE; steps(); ready();
+    var a = box.querySelector('.ot-a'); a.hidden = box.querySelector('.ot-or').hidden = !opt.type; a.querySelector('.ot-u').textContent = opt.type || '';
+    if (box.showModal) { if (!box.open) box.showModal(); } else box.setAttribute('open', '');
+    box.scrollTop = 0;
+  };
+  [].forEach.call(document.querySelectorAll('[data-ontv]'), function (b) {
+    if (TV) return;
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      if (window.wtcWallNow) return window.wtcOnTv(window.wtcWallNow());
+      var w = b.getAttribute('data-ontv'); window.wtcOnTv({ wall: w, cast: location.origin + w + '&screen=1', type: b.getAttribute('data-type') });
+    });
+  });
+})();

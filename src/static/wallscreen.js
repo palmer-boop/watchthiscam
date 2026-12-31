@@ -667,12 +667,15 @@
     else if (b.id === 'cwlink') copyLink();
     else if (b.id === 'cwembed') copyEmbed();
   });
+  // the short addresses (TV_WALLS in build.js)
+  function shortTv() { return { mix: 'tv', beach: 'tv/beach', animals: 'tv/animals', ski: 'tv/snow', surf: 'tv/surf', city: 'tv/city', sun: 'tv/sun', christmas: 'tv/christmas', newyear: 'midnight' }[S.mode]; }
+  // For the box "Put it on your TV" (ontv.js)
+  window.wtcWallNow = function () { return { cast: location.origin + '/wall#' + enc(true), type: 'watchthiscam.com/' + (shortTv() || 'tv') }; };
   function copyLink() {
     var u = SITE + '/wall#' + enc(true), box = $('cwlinkbox'), inp = $('cwlinkurl'), msg = $('cwlinkmsg');
     box.hidden = false; inp.value = u; inp.focus(); inp.select();
     var extra = S.mode === 'mix' ? ' It shows a fresh mix of cams each time.' : '';
-    // the short addresses (TV_WALLS in build.js)
-    var tv = { mix: 'tv', beach: 'tv/beach', animals: 'tv/animals', ski: 'tv/snow', surf: 'tv/surf', city: 'tv/city', sun: 'tv/sun', christmas: 'tv/christmas', newyear: 'midnight' }[S.mode];
+    var tv = shortTv();
     if (tv) extra += ' Easier to type on a TV: watchthiscam.com/' + tv + ' (6 cams and the slideshow).';
     function done(ok) { msg.textContent = (ok ? 'Link copied. Open it on your TV or tablet and it goes straight to this wall.' : 'Copy this link and open it on your TV or tablet.') + extra; }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { done(true); }, function () { done(false); });
