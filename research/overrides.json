@@ -18546,14 +18546,6 @@
   "area": "Causeway Bay",
   "hand": 1
  },
- "tn07-5zWlug": {
-  "note": "Hong Kong: the skyline from the Peak",
-  "name": "Hong Kong: the skyline from the Peak",
-  "country": "HK",
-  "category": "city",
-  "area": "Victoria Peak",
-  "hand": 1
- },
  "ZoTc5tNCFKo": {
   "note": "Singapore: the container port at Tanjong Pagar",
   "name": "Singapore: the container port at Tanjong Pagar",
@@ -25333,14 +25325,6 @@
   "area": "Varanasi, Uttar Pradesh",
   "hand": 1
  },
- "qiW284EssQk": {
-  "note": "Mumbai: Ganesha in the Siddhivinayak temple",
-  "name": "Mumbai: Ganesha in the Siddhivinayak temple",
-  "country": "IN",
-  "category": "landmark",
-  "area": "Mumbai, Maharashtra",
-  "hand": 1
- },
  "KomUNKwJu6c": {
   "note": "Salangpur: Hanuman in the Kashtabhanjan temple",
   "name": "Salangpur: Hanuman in the Kashtabhanjan temple",
@@ -28273,6 +28257,22 @@
   "state": "Alabama",
   "category": "landmark",
   "area": "Auburn",
+  "hand": 1
+ },
+ "9XTwQdsWyZY": {
+  "note": "Hong Kong: the skyline from the Peak",
+  "name": "Hong Kong: the skyline from the Peak",
+  "country": "HK",
+  "category": "city",
+  "area": "Victoria Peak",
+  "hand": 1
+ },
+ "KwsVIGdB560": {
+  "note": "Mumbai: Ganesha in the Siddhivinayak temple",
+  "name": "Mumbai: Ganesha in the Siddhivinayak temple",
+  "country": "IN",
+  "category": "landmark",
+  "area": "Mumbai, Maharashtra",
   "hand": 1
  }
 }
