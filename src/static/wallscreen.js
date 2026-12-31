@@ -16,12 +16,14 @@
   var VID = W.filter(function (c) { return c.type === 'youtube'; });
   // b = one of the good-looking ones (the build marks them): the mix is made of those.
   var BEST = VID.filter(function (c) { return c.b; });
-  var S = { mode: 'mix', n: 6, rot: 0, zoom: 0, cams: [], screen: false, up: false };   // up: on the sun wall, places where it is rising come before places where it is setting (the button on the sunrise guide)
+  var S = { mode: 'mix', n: 6, rot: 0, zoom: 0, cams: [], name: '', screen: false, up: false };   // up: on the sun wall, places where it is rising come before places where it is setting (the button on the sunrise guide)
   var order = [], ptr = 0, shown = [], rotTimer = null, ri = 0, sunReady = false, dead = 0, linkScreen = false, wl = null;
   function $(id) { return document.getElementById(id); }
   function esc(s) { return (s + '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.random() * (i + 1) | 0, t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
+  // A wall somebody made can have a name ("Granny’s favourites"). It comes from the address, so nothing that looks like a link or code gets through.
+  function tidy(s) { return String(s || '').replace(/[<>"\/\\.:;@#%?=&()\[\]{}|\x00-\x1f\u200b-\u200f\u2028-\u202e\u2066-\u2069]/g, '').replace(/\s+/g, ' ').slice(0, 30); }
   // ---- state in the address ----
   function clean(o) {
     var r = {};
@@ -34,6 +36,7 @@
     if (o.zoom != null && +o.zoom >= 0) { r.zoom = Math.min(600, +o.zoom | 0); if (r.zoom && r.zoom < 10) r.zoom = 10; }
     if (o.screen) r.screen = true;
     if (o.up && r.mode === 'sun') r.up = true;
+    if (o.name && r.cams) r.name = tidy(o.name).trim();
     return r;
   }
   function parse(h) {
@@ -48,6 +51,7 @@
       else if (k === 'mode') { o.mode = v; any = true; }
       else if (k === 'screen') { o.screen = v === '1'; any = true; }
       else if (k === 'up') o.up = v === '1';
+      else if (k === 'name') o.name = v;
     });
     return any ? clean(o) : null;
   }
@@ -58,6 +62,7 @@
     if (S.n !== 6 || a.length || S.rot || S.zoom || scr) a.push('n=' + S.n);
     if (S.rot) a.push('rotate=' + S.rot);
     if (S.zoom) a.push('zoom=' + S.zoom);
+    if (S.mode === 'mine' && S.cams.length && S.name.trim()) a.push('name=' + encodeURIComponent(S.name.trim()));
     if (S.up && S.mode === 'sun') a.push('up=1');
     if (scr) a.push('screen=1');
     return a.join('&');
@@ -69,10 +74,10 @@
     if (o.n) S.n = o.n;
     if (o.rot != null) S.rot = o.rot;
     if (o.zoom != null) S.zoom = o.zoom;
-    S.up = !!o.up;
+    S.up = !!o.up; S.name = o.name || '';
   }
   function save() {
-    try { localStorage.setItem('wtc_wall', JSON.stringify({ mode: S.mode, n: S.n, rot: S.rot, zoom: S.zoom, cams: S.cams })); } catch (e) {}
+    try { localStorage.setItem('wtc_wall', JSON.stringify({ mode: S.mode, n: S.n, rot: S.rot, zoom: S.zoom, cams: S.cams, name: S.name })); } catch (e) {}
     var h = enc(linkScreen && S.screen);
     try { history.replaceState(history.state, '', location.pathname + location.search + (h ? '#' + h : '')); } catch (e) {}
   }
@@ -335,9 +340,10 @@
   function sched() {
     clearInterval(rotTimer);
     var r = S.rot || (S.screen && order.length > shown.length && S.mode === 'mine' ? 30 : 0);
-    if (r && order.length > shown.length && S.mode !== 'newyear') rotTimer = setInterval(function () {
+    if (r && order.length > shown.length && (S.mode !== 'newyear' || S.n === 1)) rotTimer = setInterval(function () {
       if (document.hidden || !shown.length || big >= 0) return;
-      var c = next(); if (!c) return;
+      // One cam at a time on New Year's Eve: go round the cams of the midnight that is coming
+      var g = S.mode === 'newyear' && nyShown >= 0 ? cams(NY[nyShown]) : [], c = g.length > 1 ? g[(g.indexOf(shown[0]) + 1) % g.length] : next(); if (!c) return;
       swapAt(ri % shown.length, c); ri++;
     }, r * 1000);
   }
@@ -532,7 +538,7 @@
   // next line. Where there is none, or when it is far away, the page scrolls as it always does.
   function walk(k) {
     var main = wall.parentNode, at = document.activeElement, H = window.innerHeight, go = $('cwgo'), to = null, r = at.getBoundingClientRect(), up = k === 'ArrowUp', line = 1e9, far = 1e9;
-    var L = [].filter.call(main.querySelectorAll('button, a[href], input, textarea'), function (b) { return b.offsetWidth; }), i = L.indexOf(at);
+    var L = [].filter.call(main.querySelectorAll('button, a[href], input, textarea, summary'), function (b) { var d = b.closest && b.closest('details'); return b.offsetWidth && (!d || d.open || b.tagName === 'SUMMARY'); }), i = L.indexOf(at);
     if (i < 0) { r = go.getBoundingClientRect(); to = r.top >= 0 && r.bottom <= H ? go : null; }
     else if (up ? r.bottom < 0 : k === 'ArrowDown' && r.top > H) return false;   // the frame is out of sight on that side: scroll there first
     else if (!up && k !== 'ArrowDown') to = L[k === 'ArrowLeft' ? i - 1 : i + 1] || at;
@@ -600,6 +606,7 @@
     if (real) goFull();
   }
   function leave() {
+    guest(false);
     S.screen = false; sound = false; clearInterval(tick); phase = ''; linkScreen = false; document.body.classList.remove('cw-on');
     exitFs(); if (wl) { try { wl.release(); } catch (e) {} wl = null; }
     render(); save();
@@ -625,6 +632,10 @@
     [].forEach.call(document.querySelectorAll('[data-n]'), function (b) { b.classList.toggle('on', +b.getAttribute('data-n') === S.n); });
     [].forEach.call(document.querySelectorAll('[data-z]'), function (b) { b.classList.toggle('on', +b.getAttribute('data-z') === S.zoom); });
     [].forEach.call(document.querySelectorAll('[data-r]'), function (b) { b.classList.toggle('on', +b.getAttribute('data-r') === S.rot); });
+    [].forEach.call(document.querySelectorAll('[data-one]'), function (b) { b.classList.toggle('on', S.n === 1); });
+    var zs = $('cwzooms'); if (zs) zs.hidden = S.n === 1;   // one cam is full size already
+    var sm = $('cwsum'); if (sm) sm.textContent = (S.n === 1 ? 'one cam at a time' : S.n + ' cams') + (S.rot ? ', a new one every ' + (S.rot < 60 ? S.rot + ' seconds' : S.rot < 120 ? 'minute' : Math.round(S.rot / 60) + ' minutes') : '') + (S.zoom && S.n > 1 ? ', slideshow on' : '');
+    title();
     var bld = $('cwbuild'); if (bld) bld.hidden = S.mode !== 'mine';
     var lb = $('cwlinkbox'); if (lb) lb.hidden = true;
     var eb = $('cwembedbox'); if (eb) eb.hidden = true;
@@ -638,6 +649,23 @@
     var kp = $('cwkeep'); if (kp) kp.hidden = mine().length > 0;
   }
   function change() { setUI(); render(); save(); }
+  function named() { return S.mode === 'mine' && S.cams.length ? S.name.trim() : ''; }
+  function title() {
+    var h = $('cwname'), t = named(), nm = $('cwnm'), by = document.querySelector('#cwbrand > span');
+    if (h) h.textContent = t ? '⭐ ' + t : '📺 Cam wall';
+    if (nm && nm !== document.activeElement) nm.value = S.name;
+    if (by) { var o = by.querySelector('.cw-nm'); if (!o) { o = document.createElement('b'); o.className = 'cw-nm'; by.insertBefore(o, by.firstChild); } o.textContent = t ? t + '  ·  ' : ''; }
+  }
+  // The link somebody gets opens this page with the wall on it, so "Put it on your TV" is there for them too.
+  function share() {
+    var h = enc(false), u = SITE + '/wall' + (h ? '#' + h : ''), t = named() || { mix: 'Live cams from all over the world', newyear: 'Follow midnight around the world, live', christmas: 'Christmas squares, live', sun: 'Where the sun is rising and setting right now', beach: 'Beaches, live', surf: 'Surf, live', ski: 'Snow, live', animals: 'Animals, live', city: 'City streets, live', mine: 'My wall of live cams' }[S.mode];
+    if (navigator.share) { navigator.share({ title: t, text: t, url: u }).catch(function () {}); return; }
+    var box = $('cwlinkbox'), inp = $('cwlinkurl'), msg = $('cwlinkmsg'), ok = false;
+    box.hidden = false; inp.value = u; inp.focus(); inp.select();
+    function done(ok) { msg.textContent = ok ? 'Link copied. Paste it in a message.' : 'Copy this link and paste it in a message.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { done(true); }, function () { done(false); });
+    else { try { ok = document.execCommand('copy'); } catch (e) {} done(ok); }
+  }
   document.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
     var a;
@@ -645,7 +673,8 @@
       S.mode = a; S.up = false;
       if (a === 'sun' && !sunReady) return loadSun(change);
       change();
-    } else if ((a = b.getAttribute('data-n'))) { S.n = +a; change(); }
+    } else if (b.hasAttribute('data-one')) { S.n = 1; S.zoom = 0; if (!S.rot) S.rot = 60; change(); }
+    else if ((a = b.getAttribute('data-n'))) { if (S.n === 1) S.rot = 0; S.n = +a; change(); }
     else if ((a = b.getAttribute('data-r')) != null) { S.rot = +a; change(); }
     else if ((a = b.getAttribute('data-z')) != null) { S.zoom = +a; setUI(); save(); show(); }
     else if (b.id === 'cwsnd') toggleSound();
@@ -666,6 +695,8 @@
     else if (b.id === 'cwgo') enter(true);
     else if (b.id === 'cwfs') { if (fsEl()) exitFs(); else goFull(); }
     else if (b.id === 'cwedit') leave();
+    else if (b.id === 'cwshare') share();
+    else if (b.id === 'cwown') { guest(false); var own = null; try { own = clean(JSON.parse(localStorage.getItem('wtc_wall') || 'null')); } catch (x) {} S.cams = own && own.cams || []; S.name = own && own.name || ''; S.mode = 'mine'; change(); $('cwq').focus(); }
     else if (b.id === 'cwlink') copyLink();
     else if (b.id === 'cwembed') copyEmbed();
   });
@@ -756,6 +787,7 @@
     search(true);
     b = had && res.querySelector('[data-add="' + id + '"], [data-del="' + id + '"]'); if (b) b.focus({ preventScroll: true });
   }
+  if ($('cwnm')) $('cwnm').addEventListener('input', function () { S.name = tidy(this.value); title(); save(); });
   if (q) { q.addEventListener('input', search); q.addEventListener('focus', lists); }
 
   // ---- start ----
@@ -763,12 +795,17 @@
   if (!fromLink) { try { stored = clean(JSON.parse(localStorage.getItem('wtc_wall') || 'null')); } catch (e) {} }
   apply(fromLink || stored);
   linkScreen = !!(fromLink && fromLink.screen);
+  // Somebody else's wall: only the wall, and a button to make one yourself. Your own wall (this browser has it saved) keeps all its buttons.
+  function guest(on) { document.body.classList.toggle('cw-guest', on); }
+  function theirs(o) { if (!o || !o.cams || !o.cams.length) return false; try { var m = JSON.parse(localStorage.getItem('wtc_wall') || '{}'); return (m.cams || []).join() !== o.cams.join(); } catch (e) { return true; } }
+  guest(theirs(fromLink));
   function go() { setUI(); if (linkScreen) enter(false); else render(); }
   if (S.mode === 'sun') loadSun(go); else go();
   window.addEventListener('hashchange', function () {
     if (location.hash === '#' + enc(linkScreen && S.screen)) return;   // Back, and nothing else has changed
     var o = parse(location.hash); if (!o) return;
-    S.rot = 0; S.zoom = 0; S.cams = []; S.mode = 'mix'; apply(o);
+    guest(theirs(o));
+    S.rot = 0; S.zoom = 0; S.cams = []; S.name = ''; S.mode = 'mix'; apply(o);
     var scr = !!o.screen;
     function re() { setUI(); if (scr && !S.screen) { linkScreen = true; enter(false); } else render(); }
     if (S.mode === 'sun' && !sunReady) loadSun(re); else re();

@@ -4,6 +4,21 @@
 .cw-row > b { min-width: 170px; font-size: 17px; }
 .cw-ctl .chip { font-size: 16px; padding: 8px 14px; }
 .cw-ctl .btn { font-size: 17px; }
+/* The channels: a tile for each, three beside each other on a phone. */
+.cw-chs { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; margin: 6px 0 14px; }
+.cw-chb { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 82px; padding: 8px 4px; border: 2px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; line-height: 1.2; cursor: pointer; }
+.cw-chb i { font-style: normal; font-size: 28px; line-height: 1.1; }
+.cw-chb:hover { border-color: var(--blue); }
+.cw-chb.on { border-color: var(--blue); background: #e8f1fd; box-shadow: 0 0 0 1px var(--blue); }
+.cw-go { gap: 10px; }
+#cwown { display: none; }
+body.cw-guest #cwown { display: inline-flex; }
+body.cw-guest .cw-chs, body.cw-guest #cwbuild, body.cw-guest .cw-more, body.cw-guest #cwshuffle { display: none; }
+@media (max-width: 1199px) { .cw-chs { grid-template-columns: repeat(5, 1fr); } }
+.cw-more { border-top: 1px solid var(--line); margin-top: 14px; }
+.cw-more summary { cursor: pointer; padding: 12px 0 6px; font-size: 17px; font-weight: 600; }
+.cw-more summary span { color: var(--muted); font-weight: 400; margin-left: 6px; }
+.cw-nm { white-space: pre; }
 .cw-note { font-size: 16px; color: var(--muted); }
 /* The cams that "Add a cam" finds: the same lines as under the search in the header. */
 #cwres .cw-note { width: 100%; }
@@ -17,7 +32,7 @@ body.cw-keys:not(.cw-on) main button:focus, body.cw-keys:not(.cw-on) main a:focu
 body.cw-keys:not(.cw-on) main .cw-t:focus-within .cw-c:focus { outline: 0; box-shadow: none; }   /* the whole tile has the frame; browsers that do not know :focus-within keep it at the name */
 body.cw-keys:not(.cw-on) .cw-t:focus-within { box-shadow: 0 0 0 4px #ffc83d, 0 0 0 7px #16202f; }
 #cwbuild { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 4px; }
-#cwq, #cwlinkurl { font: inherit; font-size: 17px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); width: min(100%, 520px); }
+#cwq, #cwnm, #cwlinkurl { font: inherit; font-size: 17px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); width: min(100%, 520px); }
 #cwlinkurl { width: min(100%, 720px); }
 #cwres, #cwmine { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 #cwlinkbox { margin: 10px 0 4px; }
@@ -39,6 +54,8 @@ body.cw-keys:not(.cw-on) .cw-t:focus-within { box-shadow: 0 0 0 4px #ffc83d, 0 0
 #cwbrand { display: none; }
 .cw-about { max-width: 780px; margin: 34px 0 10px; }
 .cw-about h2 { font-size: 22px; margin: 26px 0 6px; }
+.cw-about summary h2 { font-size: 19px; margin: 0; }
+.cw-about summary { padding: 14px 0; }
 .cw-about p { font-size: 18px; margin: 0 0 10px; }
 
 /* Screen mode: the wall fills the window, with the credit strip along the bottom. */
@@ -70,8 +87,10 @@ body.cw-on #cwbrand { display: flex; position: fixed; left: 0; right: 0; bottom:
 body.cw-timer #cwbrand .cw-x:not(button) { display: none; }
 #cwbrand button { font: inherit; font-size: .85em; font-size: max(16px, .85em); font-weight: 600; color: #e8edf6; background: #1b2434; border: 1px solid #33415a; border-radius: 8px; padding: .2em .7em; cursor: pointer; }
 #cwbrand button:hover, #cwbrand button:focus-visible { background: #1666c9; border-color: #1666c9; color: #fff; outline: 0; }
-@media (max-width: 760px) { #cwbrand .cw-x { display: none; } .cw-row > b { min-width: 100%; } }
-@media (max-width: 520px) { #cwres .fd-row { padding-left: 0; padding-right: 0; } body.cw-on { --cwb: 80px; } body.cw-on #cwbrand { flex-direction: column; justify-content: center; gap: 4px; } }
+@media (max-width: 760px) { #cwbrand .cw-x { display: none; } .cw-row > b { min-width: 100%; } .cw-go { gap: 8px; } .cw-go .btn { flex: 1 1 28%; justify-content: center; padding: 14px 6px; font-size: 16px; white-space: nowrap; } .cw-go .dice { display: none; } .cw-go [data-ontv] { flex-basis: 100%; font-size: 18px; } #cwbrand > span:first-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  /* On a phone the channels are one line to swipe through, so the cams come sooner. */
+  .cw-chs { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 12px; padding: 4px 16px 8px; -webkit-overflow-scrolling: touch; } .cw-chb { flex: 0 0 92px; } }
+@media (max-width: 520px) { #cwres .fd-row { padding-left: 0; padding-right: 0; } body.cw-on { --cwb: 80px; } body.cw-on #cwbrand { flex-direction: column; justify-content: center; gap: 4px; } #cwbrand .cw-acts { gap: 4px; } #cwbrand .cw-acts button { padding: .2em .4em; } #cwbrand #cwshow { display: none; } }
 #cwembedbox { margin: 10px 0 4px; }
 #cwembedcode { display: block; box-sizing: border-box; width: min(100%, 720px); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: 16px/1.4 ui-monospace, Consolas, monospace; resize: vertical; }
 #cwembedmsg { display: block; margin-top: 6px; font-size: 16px; color: var(--muted); }

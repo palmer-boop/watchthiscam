@@ -1653,50 +1653,60 @@ const WALL_LD = { '@context': 'https://schema.org', '@type': 'WebApplication', n
 fs.writeFileSync(path.join(DIST, 'wall.html'), head('Live webcam wall for your TV, tablet or spare screen | Watch This Cam', 'Make a free wall of live webcams for a TV, tablet or spare screen. Show up to 24 cams at once, pick your own and share the link, or follow the sunrise and sunset around the planet.', '/share-wall.jpg', '/wall.html', [WALL_LD]) + header + `
 <link rel="stylesheet" href="/wallscreen.css?v=${versionOf('wallscreen.css')}">
 <main class="wrap">
-<div class="section-head cw-hide"><h1>📺 Cam wall <span class="muted-h">live cams for a TV, tablet or spare screen</span></h1></div>
+<div class="section-head cw-hide"><h1><span id="cwname">📺 Cam wall</span> <span class="muted-h">live cams from all over the world, on any screen</span></h1></div>
 <div class="cw-ctl cw-hide">
-<div class="cw-row"><b>What to show</b>
-<button type="button" class="chip on" data-m="mix">A mix from everywhere</button>${XMAS_ON ? '<button type="button" class="chip" data-m="christmas">🎄 Christmas markets and squares</button>' : ''}${NY_ON ? '<button type="button" class="chip" data-m="newyear">🎆 Follow midnight on New Year’s Eve</button>' : ''}<button type="button" class="chip" data-m="sun">Sunrise and sunset</button><button type="button" class="chip" data-m="beach">Beaches</button><button type="button" class="chip" data-m="surf">Surf</button><button type="button" class="chip" data-m="ski">Ski and snow</button><button type="button" class="chip" data-m="animals">Animals</button><button type="button" class="chip" data-m="city">City streets</button><button type="button" class="chip" data-m="mine">My own wall</button></div>
-<div class="cw-row"><b>How many at once</b>
-<button type="button" class="chip" data-n="1">1</button><button type="button" class="chip" data-n="4">4</button><button type="button" class="chip on" data-n="6">6</button><button type="button" class="chip" data-n="9">9</button><button type="button" class="chip" data-n="12">12</button><button type="button" class="chip" data-n="16">16</button><button type="button" class="chip" data-n="24">24</button></div>
-<div class="cw-row"><b>Slideshow in full screen</b>
-<button type="button" class="chip on" data-z="0">Off</button><button type="button" class="chip" data-z="30">Open each cam for 30 seconds</button><button type="button" class="chip" data-z="60">1 minute</button><button type="button" class="chip" data-z="120">2 minutes</button><button type="button" class="chip" data-z="300">5 minutes</button></div>
-<div class="cw-row"><b>Swap in a new cam</b>
-<button type="button" class="chip on" data-r="0">Never</button><button type="button" class="chip" data-r="30">Every 30 seconds</button><button type="button" class="chip" data-r="60">Every minute</button><button type="button" class="chip" data-r="300">Every 5 minutes</button><button type="button" class="chip" data-r="900">Every 15 minutes</button></div>
+<div class="cw-chs" role="group" aria-label="What to show">
+<button type="button" class="cw-chb on" data-m="mix"><i>🌍</i>A mix</button>${NY_ON ? '<button type="button" class="cw-chb" data-m="newyear"><i>🎆</i>New Year</button>' : ''}${XMAS_ON ? '<button type="button" class="cw-chb" data-m="christmas"><i>🎄</i>Christmas</button>' : ''}<button type="button" class="cw-chb" data-m="sun"><i>🌅</i>Sunrise, sunset</button><button type="button" class="cw-chb" data-m="beach"><i>🏖️</i>Beaches</button><button type="button" class="cw-chb" data-m="surf"><i>🏄</i>Surf</button><button type="button" class="cw-chb" data-m="ski"><i>⛷️</i>Snow</button><button type="button" class="cw-chb" data-m="animals"><i>🐘</i>Animals</button><button type="button" class="cw-chb" data-m="city"><i>🏙️</i>Cities</button><button type="button" class="cw-chb" data-m="mine"><i>⭐</i>My own</button></div>
 <div id="cwbuild" hidden>
-<div class="cw-row"><b><label for="cwq">Add a cam</label></b><input id="cwq" type="search" autocomplete="off" placeholder="Search by place or name, like Bondi or Tokyo"></div>
+<div class="cw-row"><b><label for="cwq">Add a cam</label></b><input id="cwq" type="search" autocomplete="off" placeholder="A place or name, like Bondi"></div>
 <div class="cw-row" id="cwres"></div>
 <div class="cw-row"><b>On your wall</b><span id="cwmine"></span><button type="button" class="chip" id="cwkeep">Keep the cams on the wall now</button></div>
+<div class="cw-row"><b><label for="cwnm">Give it a name</label></b><input id="cwnm" type="text" maxlength="30" autocomplete="off" placeholder="Granny’s favourites"></div>
 </div>
-<div class="cw-row"><button type="button" class="btn big" id="cwgo">Full screen</button><button type="button" class="btn big" data-ontv hidden>📺 Put it on your TV</button><button type="button" class="btn ghost" id="cwshuffle"><span class="dice">🎲</span> Shuffle</button><button type="button" class="btn ghost" id="cwlink">Copy link for a TV or tablet</button><button type="button" class="btn ghost" id="cwembed">Copy embed code</button></div>
-<div id="cwlinkbox" hidden><input id="cwlinkurl" type="text" readonly aria-label="Link to this wall"><span id="cwlinkmsg"></span></div>
+<div class="cw-row cw-go"><button type="button" class="btn big" data-ontv hidden>📺 Put it on your TV</button><button type="button" class="btn big" id="cwgo">Full screen</button><button type="button" class="btn big ghost" id="cwshare">Share</button><button type="button" class="btn big ghost" id="cwown">⭐ Make your own</button><button type="button" class="btn big ghost" id="cwshuffle"><span class="dice">🎲</span> Shuffle</button></div>
+<div id="cwlinkbox" hidden><input id="cwlinkurl" type="text" readonly aria-label="Link to this wall"><span id="cwlinkmsg" role="status"></span></div>
+<details class="cw-more"><summary>More choices <span id="cwsum"></span></summary>
+<div class="cw-row"><b>How many cams</b>
+<button type="button" class="chip" data-one="1">One at a time</button><button type="button" class="chip" data-n="4">4</button><button type="button" class="chip on" data-n="6">6</button><button type="button" class="chip" data-n="9">9</button><button type="button" class="chip" data-n="12">12</button><button type="button" class="chip" data-n="16">16</button><button type="button" class="chip" data-n="24">24</button></div>
+<div class="cw-row"><b>Show a new cam</b>
+<button type="button" class="chip on" data-r="0">Never</button><button type="button" class="chip" data-r="30">Every 30 seconds</button><button type="button" class="chip" data-r="60">Every minute</button><button type="button" class="chip" data-r="300">Every 5 minutes</button><button type="button" class="chip" data-r="900">Every 15 minutes</button></div>
+<div class="cw-row" id="cwzooms"><b>Slideshow in full screen</b>
+<button type="button" class="chip on" data-z="0">Off</button><button type="button" class="chip" data-z="30">Open each cam for 30 seconds</button><button type="button" class="chip" data-z="60">1 minute</button><button type="button" class="chip" data-z="120">2 minutes</button><button type="button" class="chip" data-z="300">5 minutes</button></div>
+<div class="cw-row"><b>For another screen</b><button type="button" class="chip" id="cwlink">Copy link for a TV or tablet</button><button type="button" class="chip" id="cwembed">Copy code for your website</button></div>
 <div id="cwembedbox" hidden><textarea id="cwembedcode" readonly rows="4" spellcheck="false" aria-label="Embed code for this wall"></textarea><span id="cwembedmsg"></span></div>
+</details>
 </div>
 <p id="cwny" class="cw-hide" hidden></p>
 <div class="cw" id="cw"></div>
 <div id="cwbrand"><span>Live cams via <b>Watch This Cam</b><span class="cw-x"> · watchthiscam.com</span></span><span id="cwtimer"></span><i id="cwbar" hidden></i><span class="cw-acts"><button type="button" id="cwsnd">🔇 Sound off</button><button type="button" id="cwshow">Slideshow</button><button type="button" id="cwlong" title="How long each cam stays open" hidden>1 min</button><button type="button" id="cwfs">Full screen</button><button type="button" id="cwshuf2" class="cw-x">Shuffle</button><button type="button" id="cwedit">Change wall</button></span></div>
-<section class="cw-about cw-hide">
+<section class="cw-about faq cw-hide">
 <h2>What is the cam wall?</h2>
 <p>It is a free page that shows several live webcams on one screen, up to 24 at a time. There is nothing to install and no account. It makes a nice moving picture for the TV or a spare monitor at home.</p>
-<h2>Put it on a TV or tablet</h2>
+<details><summary><h2>Put it on a TV or tablet</h2></summary>
 <p>Press Put it on your TV, and you get the steps for the phone or laptop you are holding. On the TV itself, press Full screen and leave it running. The cams play without sound.</p>
-<p>To set up another screen, press Copy link and open that link on the TV or tablet. It opens straight into your wall, and one more tap makes it full screen.</p>
+<p>To set up another screen, open More choices, press Copy link and open that link on the TV or tablet. It opens straight into your wall, and one more tap makes it full screen.</p>
 <p>There are short addresses too, because typing with a remote is no fun: <b>watchthiscam.com/tv</b> for a mix from everywhere, <b>watchthiscam.com/tv/beach</b> for beaches, and in the same way ${listed(Object.keys(TV_WALLS).filter(k => k !== 'beach' && (k !== 'christmas' || XMAS_ON)).map(k => `<b>/tv/${k}</b>`))}. They all start with the slideshow on.</p>
-<h2>Slideshow and remote control</h2>
-<p>With the slideshow on, the wall shows all the cams, then opens one full size, then goes back. A timer along the bottom tells you what is coming next, and the cam it is about to open gets a yellow frame. The ⏱ button sets how long each cam stays open, from 30 seconds to 5 minutes.</p>
+</details>
+<details><summary><h2>Slideshow and remote control</h2></summary>
+<p>Under More choices you can turn on the slideshow. The wall then shows all the cams, then opens one full size, then goes back. A timer along the bottom tells you what is coming next, and the cam it is about to open gets a yellow frame. The ⏱ button sets how long each cam stays open, from 30 seconds to 5 minutes.</p>
 <p>You can open a cam yourself too. Use the arrows on the remote or keyboard to pick one, press OK or Enter to open it, and press Back or OK to see them all again. With a mouse or a finger, tap the name under the cam.</p>
 <p>On a TV box, 6 cams or fewer run best. With more, the box can struggle and the YouTube symbols keep popping up while the cams reload.</p>
 <p>For birds, trains or the sea, press the Sound button. You then hear the cam that is open full size, and the wall itself stays quiet. Plenty of cams have no sound at all.</p>
-<h2>Make your own wall</h2>
-<p>Choose My own wall, search for the cams you like and add them. You can pick up to 24. If you pick more than fit on the screen, the wall swaps through them.</p>
-<h2>Put it on your own website</h2>
-<p>Set the wall up the way you like it, then press Copy embed code and paste the code into your page. The wall plays without sound, shows up to 9 cams at once and fewer on a phone, and keeps a small link back to Watch This Cam.</p>
-${NY_ON ? `<h2>Follow midnight on New Year’s Eve</h2>
+</details>
+<details><summary><h2>Make your own wall</h2></summary>
+<p>Choose My own, search for the cams you like and add them. Give the wall a name if you like, then press Share to send it to somebody. You can pick up to 24. If you pick more than fit on the screen, the wall swaps through them.</p>
+</details>
+<details><summary><h2>Put it on your own website</h2></summary>
+<p>Set the wall up the way you like it, then open More choices, press Copy code for your website and paste the code into your page. The wall plays without sound, shows up to 9 cams at once and fewer on a phone, and keeps a small link back to Watch This Cam.</p>
+</details>
+${NY_ON ? `<details><summary><h2>Follow midnight on New Year’s Eve</h2></summary>
 <p>This wall counts down to the next midnight. It opens one cam full size a minute before twelve, shows the rest of that time zone after that, and then moves on to the next one, from New Zealand to Hawaii. On a TV, the short address is <b>watchthiscam.com/midnight</b>.</p>
 <p>Not every camera points at fireworks, and some cities do not hold any.</p>
-` : ''}<h2>Follow the sun</h2>
-<p>Sunrise and sunset shows cams in places where the sun is coming up or going down right now. It moves round the world as the day goes on. Not every camera faces the sun, so some will just show the light changing.</p>
+</details>
+` : ''}<details><summary><h2>Follow the sun</h2></summary>
+<p>The sunrise and sunset wall shows cams in places where the sun is coming up or going down right now. It moves round the world as the day goes on. Not every camera faces the sun, so some will just show the light changing.</p>
 <p>On this page, tap the name under any cam to open it on its own page.</p>
+</details>
 </section>
 </main>
 ${YTNOW()}<script src="/wall.js?v=${DATAV}"></script><script src="/wallsets.js?v=${DATAV}"></script><script src="/wallscreen.js?v=${versionOf('wallscreen.js')}"></script>${ONTV()}` + footer);
