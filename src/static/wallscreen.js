@@ -196,7 +196,7 @@
     return null;
   }
   // For the phone as a remote control (tvcast.js)
-  window.wtcWallNext = function () { if (big >= 0) { back(); return; } var c = next(); if (c) swapAt(0, c); };
+  window.wtcWallNext = function () { if (big >= 0) { back(); return; } for (var i = 0, c; i < shown.length && (c = next()); i++) swapAt(i, c); };
 
   // ---- tiles ----
   function listen(f) { try { f.contentWindow.postMessage('{"event":"listening","id":"cw","channel":"widget"}', '*'); } catch (e) {} }
@@ -703,7 +703,7 @@
   // the short addresses (TV_WALLS in build.js)
   function shortTv() { return { mix: 'tv', beach: 'tv/beach', animals: 'tv/animals', ski: 'tv/snow', surf: 'tv/surf', city: 'tv/city', sun: 'tv/sun', christmas: 'tv/christmas', newyear: 'midnight' }[S.mode]; }
   // For the box "Put it on your TV" (ontv.js)
-  window.wtcWallNow = function () { var one = S.mode === 'mine' && S.cams.length ? 'cams=' + S.cams.join(',') + '&' : S.mode === 'mix' || S.mode === 'mine' ? '' : 'mode=' + S.mode + '&'; return { hash: one + 'n=1&rotate=60', cast: location.origin + '/wall#' + enc(true), type: 'watchthiscam.com/' + (shortTv() || 'tv') }; };
+  window.wtcWallNow = function () { var one = S.mode === 'mine' && S.cams.length ? 'cams=' + S.cams.join(',') + '&' : S.mode === 'mix' || S.mode === 'mine' ? '' : 'mode=' + S.mode + '&'; return { hash: one + 'n=' + (S.n === 1 ? 1 : S.n < 6 ? S.n : 6) + '&rotate=60', cast: location.origin + '/wall#' + enc(true), type: 'watchthiscam.com/' + (shortTv() || 'tv') }; };
   function copyLink() {
     var u = SITE + '/wall#' + enc(true), box = $('cwlinkbox'), inp = $('cwlinkurl'), msg = $('cwlinkmsg');
     box.hidden = false; inp.value = u; inp.focus(); inp.select();
