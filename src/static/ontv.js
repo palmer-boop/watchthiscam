@@ -3,6 +3,9 @@
 // casting itself (Presentation API), so the real "Cast" button shows only there, and only when the browser has found a TV.
 (function () {
   if (window.wtcOnTv) return;
+  // Our app at Google Cast (cast.google.com/publish, not published there yet: only TVs we have added there can open it). Until it is, visitors keep the way without it (Chrome and Edge on a computer); a page opened with ?tvtest uses the app.
+  var APP = window.wtcCastApp || (/[?&]tvtest\b/.test(location.search) ? '86A9CFFC' : ''), NS = 'urn:x-cast:com.watchthiscam.wall', ctx = null, asked = false;
+  var CHANNELS = [['mix', 'A mix'], ['newyear', 'New Year'], ['sun', 'Sunrise and sunset'], ['beach', 'Beaches'], ['animals', 'Animals'], ['ski', 'Snow'], ['surf', 'Surf'], ['city', 'Cities']].filter(function (x) { var d = new Date(); return x[0] !== 'newyear' || d.getMonth() === 11 && d.getDate() > 14 || d.getMonth() === 0 && d.getDate() === 1; });
   var ua = navigator.userAgent, TV = /\bTV\b|SmartTV|Web0S|Tizen|BRAVIA|\bAFT/i.test(ua);
   var MINE = /iPhone|iPod|iPad/.test(ua) || /Macintosh/.test(ua) && navigator.maxTouchPoints > 1 ? 'ios' : /Android/.test(ua) ? 'android' : 'pc';
   var NAMES = { ios: 'iPhone', android: 'Android', pc: 'Laptop' }, box, cast, opt = {}, chosen = MINE;
@@ -23,18 +26,23 @@
   }
   function make() {
     var css = document.createElement('style');
-    css.textContent = '.ot{border:0;border-radius:18px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;color:var(--ink,#18212f);background:var(--panel,#fff);box-shadow:0 20px 60px rgba(0,0,0,.35);font-size:18px;line-height:1.5}.ot::backdrop{background:rgba(12,18,28,.6)}.ot-in{padding:20px 22px 24px}.ot h2{margin:0;font-size:25px;line-height:1.25}.ot-top{display:flex;gap:12px;align-items:center;justify-content:space-between}.ot-x{border:0;background:var(--panel-2,#f1f5fb);color:inherit;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer;flex:none}.ot-d{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.ot-d button{font:inherit;font-weight:700;border:1px solid var(--line,#e2e7ef);background:var(--panel-2,#f1f5fb);color:inherit;border-radius:999px;padding:9px 16px;cursor:pointer}.ot-d [aria-pressed=true]{background:var(--blue-2,#1666c9);border-color:var(--blue-2,#1666c9);color:#fff}.ot ol{margin:14px 0 10px;padding-left:26px}.ot li b{white-space:nowrap}.ot li{margin:0 0 12px;padding-left:4px}.ot-no{color:var(--muted,#5d6879);margin:0}@media(max-width:480px){.ot-in{padding:16px 18px 18px}.ot-d button{padding:8px 14px}.ot-a{padding:12px 14px}}.ot-or{font-weight:700;margin:16px 0 0}.ot-a{margin-top:14px;background:var(--panel-2,#f1f5fb);border-radius:14px;padding:14px 16px}.ot-a p{margin:0}.ot-a b.ot-u{display:block;font-size:clamp(18px,5.1vw,26px);line-height:1.3;margin-top:4px;overflow-wrap:anywhere}.ot-c{margin:14px 0 0}.ot-c p{margin:8px 0 0}';
+    css.textContent = '.ot-on .ot-a,.ot-on .ot-or,.ot-on .ot-c~*{display:none}.ot{border:0;border-radius:18px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;color:var(--ink,#18212f);background:var(--panel,#fff);box-shadow:0 20px 60px rgba(0,0,0,.35);font-size:18px;line-height:1.5}.ot::backdrop{background:rgba(12,18,28,.6)}.ot-in{padding:20px 22px 24px}.ot h2{margin:0;font-size:25px;line-height:1.25}.ot-top{display:flex;gap:12px;align-items:center;justify-content:space-between}.ot-x{border:0;background:var(--panel-2,#f1f5fb);color:inherit;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer;flex:none}.ot-d{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.ot-d button{font:inherit;font-weight:700;border:1px solid var(--line,#e2e7ef);background:var(--panel-2,#f1f5fb);color:inherit;border-radius:999px;padding:9px 16px;cursor:pointer}.ot-d [aria-pressed=true]{background:var(--blue-2,#1666c9);border-color:var(--blue-2,#1666c9);color:#fff}.ot ol{margin:14px 0 10px;padding-left:26px}.ot li b{white-space:nowrap}.ot li{margin:0 0 12px;padding-left:4px}.ot-no{color:var(--muted,#5d6879);margin:0}@media(max-width:480px){.ot-in{padding:16px 18px 18px}.ot-d button{padding:8px 14px}.ot-a{padding:12px 14px}}.ot-or{font-weight:700;margin:16px 0 0}.ot-a{margin-top:14px;background:var(--panel-2,#f1f5fb);border-radius:14px;padding:14px 16px}.ot-a p{margin:0}.ot-a b.ot-u{display:block;font-size:clamp(18px,5.1vw,26px);line-height:1.3;margin-top:4px;overflow-wrap:anywhere}.ot-c{margin:14px 0 0}.ot-c p{margin:8px 0 0}';
     document.head.appendChild(css);
     box = document.createElement('dialog'); box.className = 'ot'; box.setAttribute('aria-labelledby', 'ot-h');
     box.innerHTML = '<div class="ot-in"><div class="ot-top"><h2 id="ot-h">Put it on your TV</h2><button type="button" class="ot-x" aria-label="Close">✕</button></div>'
       + '<div class="ot-a"><p>Does your TV have an internet browser? Open it and type:<b class="ot-u"></b></p></div><p class="ot-or">Or send it from here:</p>'
-      + '<div class="ot-c" hidden><button type="button" class="btn big">📺 Cast to your TV</button><p role="status"></p></div>'
+      + '<div class="ot-c" hidden><button type="button" class="btn big">📺 Cast to your TV</button><p role="status"></p><div class="ot-r" hidden><p><b>Your phone is the remote now</b></p><div class="ot-d"><button type="button" data-c="next">⏭ Next cam</button>' + CHANNELS.map(function (x) { return '<button type="button" data-c="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '<button type="button" data-c="stop">■ Stop</button></div></div></div>'
       + '<div class="ot-d" role="group" aria-label="What are you holding?">' + Object.keys(NAMES).map(function (k) { return '<button type="button" data-d="' + k + '">' + NAMES[k] + '</button>'; }).join('') + '</div><ol></ol><p class="ot-no"></p></div>';
     document.body.appendChild(box);
     box.addEventListener('click', function (e) {
       var b = e.target.closest('button,a');
       if (e.target === box || b && b.className === 'ot-x') return shut();
       if (b && b.tagName === 'A') { shut(); return; }
+      if (b && b.dataset.c) {
+        var k = b.dataset.c; box.querySelector('.ot-c p').textContent = '';
+        if (k === 'stop') ctx.endCurrentSession(true); else tell(k === 'next' ? { cmd: 'next' } : { hash: (k === 'mix' ? '' : 'mode=' + k + '&') + 'n=1&rotate=60' }).catch(function () { box.querySelector('.ot-c p').textContent = 'The TV did not answer. Press Cast again.'; });
+        return;
+      }
       if (b && b.dataset.d) { chosen = b.dataset.d; steps(); }
       else if (b && b.closest('.ot-c')) start();
     });
@@ -45,6 +53,7 @@
   // Chrome and Edge on a computer: the browser opens the wall by itself and sends it to the TV
   function ready() {
     var c = box.querySelector('.ot-c'); c.hidden = true; cast = null; c.querySelector('p').textContent = '';
+    if (APP) return google();
     if (!opt.cast || MINE !== 'pc' || !window.PresentationRequest) return;
     try {
       var r = new PresentationRequest([opt.cast]);
@@ -52,7 +61,29 @@
       cast = r;
     } catch (e) {}
   }
+  // Google Cast: Chrome on Android phones and on computers. Google's file is fetched only when somebody opens this box.
+  function google() {
+    if (!/Chrome\//.test(ua) || MINE === 'ios') return;
+    if (ctx) return paint();
+    if (asked) return; asked = true;
+    window.__onGCastApiAvailable = function (ok) {
+      if (!ok || !window.cast) return;
+      ctx = window.cast.framework.CastContext.getInstance();
+      ctx.setOptions({ receiverApplicationId: APP, autoJoinPolicy: chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED });
+      ctx.addEventListener(window.cast.framework.CastContextEventType.CAST_STATE_CHANGED, paint); paint();
+    };
+    var j = document.createElement('script'); j.src = 'https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1'; document.head.appendChild(j);
+  }
+  function paint() {
+    var s = ctx.getCastState(), on = s === 'CONNECTED', c = box.querySelector('.ot-c');
+    c.hidden = s === 'NO_DEVICES_AVAILABLE' || !opt.hash; c.querySelector('.btn.big').hidden = on; c.querySelector('.ot-r').hidden = !on; box.classList.toggle('ot-on', on);
+  }
+  function tell(m) { var s = ctx && ctx.getCurrentSession(); return s ? s.sendMessage(NS, m) : Promise.reject(); }
   function start() {
+    if (APP) {
+      var q = box.querySelector('.ot-c p'); q.textContent = '';
+      return ctx.requestSession().then(function () { return tell({ hash: opt.hash }); }).then(function () { q.textContent = 'It is on your TV. You can use your phone for other things now.'; paint(); }, function (e) { if (e !== 'cancel') q.textContent = 'That did not work. Try the steps below.'; });
+    }
     var p = box.querySelector('.ot-c p');
     p.textContent = 'Pick your TV in the list your browser shows.';
     try { cast.start().then(function () { p.textContent = 'It is on its way to your TV. Keep this computer on.'; }, function (e) { p.textContent = e && e.name === 'NotAllowedError' ? '' : 'That did not work. Try the steps below.'; }); } catch (e) { p.textContent = 'That did not work. Try the steps below.'; }
@@ -70,7 +101,7 @@
     b.hidden = false;
     b.addEventListener('click', function () {
       if (window.wtcWallNow) return window.wtcOnTv(window.wtcWallNow());
-      var w = b.getAttribute('data-ontv'); window.wtcOnTv({ wall: w, cast: location.origin + w + '&screen=1', type: b.getAttribute('data-type') });
+      var w = b.getAttribute('data-ontv'); window.wtcOnTv({ wall: w, cast: location.origin + w + '&screen=1', hash: /mode=\w+/.exec(w)[0] + '&n=1&rotate=60', type: b.getAttribute('data-type') });
     });
   });
 })();

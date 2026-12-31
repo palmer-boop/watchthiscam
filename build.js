@@ -2221,6 +2221,9 @@ fs.writeFileSync(path.join(DIST, 'sunpts.js'), 'window.SUNPTS=' + JSON.stringify
 // small pool of outdoor live cams (the video ones from the sun list) for the mix and sunrise/sunset walls.
 if (cams.some(c => c.id === 'wall')) throw new Error('a cam has the id "wall", which the /embed/wall page needs');
 fs.writeFileSync(path.join(DIST, 'wallpool.json'), JSON.stringify(sunPts.filter(p => p[6]).map(p => [p[0], p[1], p[2], p[4], p[5], p[6]])));
+// The page a TV opens when somebody presses Cast (the Custom Receiver of our Google Cast app): src/static/tvcast.js
+fs.writeFileSync(path.join(DIST, 'tvcast.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Watch This Cam on your TV</title><meta name="robots" content="noindex"><style>html,body{margin:0;height:100%;background:#0b111b;overflow:hidden}iframe{border:0;width:100%;height:100%;display:block}</style></head><body><iframe id="w" title="Live cams" allow="autoplay; encrypted-media; fullscreen"></iframe><script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script><script src="/tvcast.js?v=${versionOf('tvcast.js')}"></script></body></html>
+`);
 fs.writeFileSync(path.join(DIST, 'embed', 'wall.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live webcam wall | Watch This Cam</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${SITE_URL}/wall">
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#fff;font:16px/1.25 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}

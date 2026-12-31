@@ -83,7 +83,7 @@ shBtn.onclick=function(){var u=location.href;if(navigator.share){navigator.share
 
 // "Put it on your TV": steps for the phone or laptop in your hand (ontv.js, fetched at the first press). Not on a television.
 if(!/\bTV\b|SmartTV|Web0S|Tizen|BRAVIA|\bAFT/i.test(navigator.userAgent)){var tvb=document.createElement('button');tvb.type='button';tvb.className='iconbtn';tvb.id='ontv';tvb.textContent='📺 On your TV';shBtn.parentNode.insertBefore(tvb,shBtn);
- tvb.onclick=function(){if(window.wtcOnTv)return window.wtcOnTv({});var j=document.createElement('script');j.src='/ontv.js';j.onload=function(){if(window.wtcOnTv)window.wtcOnTv({});};document.head.appendChild(j);};}
+ tvb.onclick=function(){var o=$('embedbtn')?{hash:'cams='+cur+'&n=1',one:true}:{};if(window.wtcOnTv)return window.wtcOnTv(o);var j=document.createElement('script');j.src='/ontv.js';j.onload=function(){if(window.wtcOnTv)window.wtcOnTv(o);};document.head.appendChild(j);};}
 
 // Embed: show the copy-paste code
 var eb=$('embedbtn'),ebox=$('embedbox');
