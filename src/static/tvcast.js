@@ -2,10 +2,16 @@
 // It shows the wall full screen, twelve cams together (or 6, 24, or one at a time), and does what the phone says: another wall ("hash") or the next cams ("next"). The phone's side is in ontv.js.
 (function () {
   var NS = 'urn:x-cast:com.watchthiscam.wall', w = document.getElementById('w'), was = '';
+  // Many TVs give this page a small screen (853 x 480, say) and the wall would then leave cams out. So it is laid out on a bigger sheet and shrunk to fit.
+  function fit() {
+    var n = +(/(?:^|&)n=(\d+)/.exec(was) || [0, 12])[1], W = innerWidth, H = innerHeight, k = Math.min(1, W / (n > 12 ? 1600 : 1280));
+    w.style.width = Math.round(W / k) + 'px'; w.style.height = Math.round(H / k) + 'px'; w.style.transformOrigin = '0 0'; w.style.transform = k < 1 ? 'scale(' + k + ')' : 'none';
+  }
+  addEventListener('resize', fit);
   function show(h) {
     h = String(h || ''); if (!/^[\w=&,.-]{0,2000}$/.test(h)) return;
     if (!/(^|&)screen=1/.test(h)) h += (h ? '&' : '') + 'screen=1';
-    if (h === was) return; was = h;
+    if (h === was) return; was = h; fit();
     // The wall listens to its own address, so another wall needs no new page
     if (w.contentWindow && w.contentWindow.wtcWallNext) w.contentWindow.location.hash = h; else w.src = '/wall#' + h;
   }

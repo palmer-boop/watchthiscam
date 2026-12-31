@@ -3,8 +3,8 @@
 // casting itself (Presentation API), so the real "Cast" button shows only there, and only when the browser has found a TV.
 (function () {
   if (window.wtcOnTv) return;
-  // Our app at Google Cast (cast.google.com/publish, not published there yet: only TVs we have added there can open it). Until it is, visitors keep the way without it (Chrome and Edge on a computer); a page opened with ?tvtest uses the app.
-  var APP = window.wtcCastApp || (/[?&]tvtest\b/.test(location.search) ? '86A9CFFC' : ''), NS = 'urn:x-cast:com.watchthiscam.wall', ctx = null, asked = false, now = '', many = 12, waited = false;
+  // Our app at Google Cast (cast.google.com/publish). Set it to '' and visitors get the way without it back (Chrome and Edge on a computer).
+  var APP = window.wtcCastApp != null ? window.wtcCastApp : '86A9CFFC', NS = 'urn:x-cast:com.watchthiscam.wall', ctx = null, asked = false, now = '', many = 12, waited = false;
   var CHANNELS = [['mix', 'A mix'], ['newyear', 'New Year'], ['sun', 'Sunrise and sunset'], ['beach', 'Beaches'], ['animals', 'Animals'], ['ski', 'Snow'], ['surf', 'Surf'], ['city', 'Cities']].filter(function (x) { var d = new Date(); return x[0] !== 'newyear' || d.getMonth() === 11 && d.getDate() > 14 || d.getMonth() === 0 && d.getDate() === 1; });
   var ua = navigator.userAgent, TV = /\bTV\b|SmartTV|Web0S|Tizen|BRAVIA|\bAFT/i.test(ua);
   var MINE = /iPhone|iPod|iPad/.test(ua) || /Macintosh/.test(ua) && navigator.maxTouchPoints > 1 ? 'ios' : /Android/.test(ua) ? 'android' : 'pc';
@@ -94,11 +94,13 @@
   // The same cams, as many together as was chosen. A cam page sends one cam: there is nothing to put beside it.
   function view(h) { h = h.replace(/(^|&)(n|rotate|zoom)=\d+/g, '').replace(/^&/, ''); return (h ? h + '&' : '') + 'n=' + many + '&rotate=60'; }
   function single(h) { return /^cams=[^,&]+(&|$)/.test(h); }
+  // The page on the TV may still be opening: try again for a few seconds
+  function first(n) { return tell({ hash: now }).catch(function (e) { if (n < 2 || ctx.getCastState() !== 'CONNECTED') throw e; return new Promise(function (r) { setTimeout(r, 900); }).then(function () { return first(n - 1); }); }); }
   function tell(m) { var s = ctx && ctx.getCurrentSession(); return s ? s.sendMessage(NS, m) : Promise.reject(); }
   function start() {
     if (APP) {
       var q = box.querySelector('.ot-c p'); q.textContent = '';
-      return ctx.requestSession().then(function () { now = opt.hash; many = single(now) ? 12 : +(/(?:^|&)n=(\d+)/.exec(now) || [0, 12])[1]; return tell({ hash: now }); }).then(function () { q.textContent = 'It is on your TV. You can use your phone for other things now.'; paint(); }, function (e) { if (e !== 'cancel') q.textContent = 'That did not work. Try the steps below.'; });
+      return ctx.requestSession().then(function () { now = opt.hash; many = single(now) ? 12 : +(/(?:^|&)n=(\d+)/.exec(now) || [0, 12])[1]; return first(8); }).then(function () { q.textContent = 'It is on your TV. You can use your phone for other things now.'; paint(); }, function (e) { if (e !== 'cancel') q.textContent = ctx.getCastState() === 'CONNECTED' ? 'The TV did not answer. Press one of the buttons below.' : 'That did not work. Try once more, or use the steps below.'; });
     }
     var p = box.querySelector('.ot-c p');
     p.textContent = 'Pick your TV in the list your browser shows.';
