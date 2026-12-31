@@ -4,7 +4,7 @@
 (function () {
   if (window.wtcOnTv) return;
   // Our app at Google Cast (cast.google.com/publish). Set it to '' and visitors get the way without it back (Chrome and Edge on a computer).
-  var APP = window.wtcCastApp != null ? window.wtcCastApp : '86A9CFFC', NS = 'urn:x-cast:com.watchthiscam.wall', ctx = null, asked = false, now = '', many = 12, waited = false;
+  var APP = window.wtcCastApp != null ? window.wtcCastApp : '86A9CFFC', NS = 'urn:x-cast:com.watchthiscam.wall', ctx = null, asked = false, now = '', many = 12, waited = false, loud = false;
   var CHANNELS = [['mix', 'A mix'], ['newyear', 'New Year'], ['sun', 'Sunrise and sunset'], ['beach', 'Beaches'], ['animals', 'Animals'], ['ski', 'Snow'], ['surf', 'Surf'], ['city', 'Cities']].filter(function (x) { var d = new Date(); return x[0] !== 'newyear' || d.getMonth() === 11 && d.getDate() > 14 || d.getMonth() === 0 && d.getDate() === 1; });
   var ua = navigator.userAgent, TV = /\bTV\b|SmartTV|Web0S|Tizen|BRAVIA|\bAFT/i.test(ua);
   var MINE = /iPhone|iPod|iPad/.test(ua) || /Macintosh/.test(ua) && navigator.maxTouchPoints > 1 ? 'ios' : /Android/.test(ua) ? 'android' : 'pc';
@@ -31,7 +31,7 @@
     box = document.createElement('dialog'); box.className = 'ot'; box.setAttribute('aria-labelledby', 'ot-h');
     box.innerHTML = '<div class="ot-in"><div class="ot-top"><h2 id="ot-h">Put it on your TV</h2><button type="button" class="ot-x" aria-label="Close">✕</button></div>'
       + '<div class="ot-a"><p>Does your TV have an internet browser? Open it and type:<b class="ot-u"></b></p></div><p class="ot-or">Or send it from here:</p>'
-      + '<div class="ot-c" hidden><button type="button" class="btn big">📺 Cast to your TV</button><p role="status"></p><div class="ot-r" hidden><p><b>Your phone is the remote now</b></p><div class="ot-d" role="group" aria-label="How many cams on the TV"><button type="button" data-tv="1">One cam</button><button type="button" data-tv="6">6 cams</button><button type="button" data-tv="12">12 cams</button><button type="button" data-tv="24">24 cams</button></div><div class="ot-d"><button type="button" data-c="next"></button>' + CHANNELS.map(function (x) { return '<button type="button" data-c="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '<button type="button" data-c="stop">■ Stop</button></div></div></div>'
+      + '<div class="ot-c" hidden><button type="button" class="btn big">📺 Cast to your TV</button><p role="status"></p><div class="ot-r" hidden><p><b>Your phone is the remote now</b></p><div class="ot-d" role="group" aria-label="How many cams on the TV"><button type="button" data-tv="1">One cam</button><button type="button" data-tv="6">6 cams</button><button type="button" data-tv="12">12 cams</button><button type="button" data-tv="24">24 cams</button></div><div class="ot-d"><button type="button" data-c="next"></button>' + CHANNELS.map(function (x) { return '<button type="button" data-c="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '<button type="button" data-c="sound"></button><button type="button" data-c="stop">■ Stop</button></div></div></div>'
       + '<p class="ot-w" role="status" hidden></p><div class="ot-d" role="group" aria-label="What are you holding?">' + Object.keys(NAMES).map(function (k) { return '<button type="button" data-d="' + k + '">' + NAMES[k] + '</button>'; }).join('') + '</div><ol></ol><p class="ot-no"></p></div>';
     document.body.appendChild(box);
     box.addEventListener('click', function (e) {
@@ -41,6 +41,7 @@
       if (b && (b.dataset.c || b.dataset.tv)) {
         var k = b.dataset.c; box.querySelector('.ot-c p').textContent = '';
         if (k === 'stop') return ctx.endCurrentSession(true);
+        if (k === 'sound') { loud = !loud; paint(); tell({ sound: loud }).catch(function () {}); box.querySelector('.ot-c p').textContent = !loud ? '' : many === 1 || single(now || opt.hash || '') ? 'Sound is on, if this cam has any.' : 'Sound is on. Open a cam with OK on the TV remote to hear it, if it has any.'; return; }
         if (b.dataset.tv) { many = +b.dataset.tv; now = view(now || opt.hash); } else if (k !== 'next') now = view(k === 'mix' ? '' : 'mode=' + k);
         paint(); tell(k === 'next' ? { cmd: 'next' } : { hash: now }).catch(function () { box.querySelector('.ot-c p').textContent = 'The TV did not answer. Press Cast again.'; });
         return;
@@ -88,6 +89,7 @@
     var s = ctx.getCastState(), on = s === 'CONNECTED', c = box.querySelector('.ot-c');
     c.hidden = s === 'NO_DEVICES_AVAILABLE' || !opt.hash; c.querySelector('.btn.big').hidden = on; c.querySelector('.ot-r').hidden = !on; box.classList.toggle('ot-on', on);
     c.querySelector('[data-c=next]').textContent = many === 1 ? '⏭ Next cam' : '⏭ Other cams';
+    c.querySelector('[data-c=sound]').textContent = loud ? '🔊 Sound on' : '🔇 Sound off'; c.querySelector('[data-c=sound]').setAttribute('aria-pressed', String(loud));
     [].forEach.call(c.querySelectorAll('[data-tv]'), function (b) { b.setAttribute('aria-pressed', String(+b.dataset.tv === many)); });
     why(); c.querySelector('[data-tv]').parentNode.hidden = c.querySelector('[data-c=next]').hidden = single(now || opt.hash || '');
   }
@@ -100,7 +102,7 @@
   function start() {
     if (APP) {
       var q = box.querySelector('.ot-c p'); q.textContent = '';
-      return ctx.requestSession().then(function () { now = opt.hash; many = single(now) ? 12 : +(/(?:^|&)n=(\d+)/.exec(now) || [0, 12])[1]; return first(8); }).then(function () { q.textContent = 'It is on your TV. You can use your phone for other things now.'; paint(); }, function (e) { if (e !== 'cancel') q.textContent = ctx.getCastState() === 'CONNECTED' ? 'The TV did not answer. Press one of the buttons below.' : 'That did not work. Try once more, or use the steps below.'; });
+      return ctx.requestSession().then(function () { now = opt.hash; loud = false; many = single(now) ? 12 : +(/(?:^|&)n=(\d+)/.exec(now) || [0, 12])[1]; return first(8); }).then(function () { q.textContent = 'It is on your TV. You can use your phone for other things now.'; paint(); }, function (e) { if (e !== 'cancel') q.textContent = ctx.getCastState() === 'CONNECTED' ? 'The TV did not answer. Press one of the buttons below.' : 'That did not work. Try once more, or use the steps below.'; });
     }
     var p = box.querySelector('.ot-c p');
     p.textContent = 'Pick your TV in the list your browser shows.';

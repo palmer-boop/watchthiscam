@@ -1,7 +1,7 @@
 // Watch This Cam on a TV with Google Cast. This page (/tvcast, the "Custom Receiver" of our Cast app) is opened by the Chromecast or the TV itself, never by a visitor.
 // It shows the wall full screen, twelve cams together (or 6, 24, or one at a time), and does what the phone says: another wall ("hash") or the next cams ("next"). The phone's side is in ontv.js.
 (function () {
-  var NS = 'urn:x-cast:com.watchthiscam.wall', w = document.getElementById('w'), was = '';
+  var NS = 'urn:x-cast:com.watchthiscam.wall', w = document.getElementById('w'), was = '', loud = false;
   // Many TVs give this page a small screen (853 x 480, say) and the wall would then leave cams out. So it is laid out on a bigger sheet and shrunk to fit.
   function fit() {
     var n = +(/(?:^|&)n=(\d+)/.exec(was) || [0, 12])[1], W = innerWidth, H = innerHeight, k = Math.min(1, W / (n > 12 ? 1600 : 1280));
@@ -17,10 +17,13 @@
   }
   // Nobody can press anything on a cast TV: leave out the buttons
   w.addEventListener('load', function () { try { var s = w.contentDocument.createElement('style'); s.textContent = '.cw-acts{display:none!important}body{cursor:none}'; w.contentDocument.head.appendChild(s); } catch (e) {} });
+  function hum() { try { w.contentWindow.wtcWallSound(loud); } catch (e) {} }
+  w.addEventListener('load', hum);
   function obey(d) {
     if (typeof d === 'string') try { d = JSON.parse(d); } catch (e) { return; }
     if (!d) return;
     if (d.hash != null) show(d.hash);
+    if (d.sound != null) { loud = !!d.sound; hum(); }
     if (d.cmd === 'next') try { w.contentWindow.wtcWallNext(); } catch (e) {}
   }
   var c = window.cast && cast.framework && cast.framework.CastReceiverContext && cast.framework.CastReceiverContext.getInstance();

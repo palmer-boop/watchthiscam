@@ -489,6 +489,9 @@
       note();
     }, 1000);
   }
+  // From the phone (tvcast.js). A wall of one cam has nothing to open: there the cam itself is heard, each new one as soon as it plays.
+  window.wtcWallSound = function (on) { if (!!on !== sound) toggleSound(); if (!sound && shown.length === 1) hush(0); };
+  setInterval(function () { var f = sound && S.screen && big < 0 && shown.length === 1 && yt(0); if (f && f._st === 1 && !f._loud) { f._loud = true; say(f, 'unMute'); } }, 1500);
   function toggleSound() { sound = !sound; if (sound) hear(); else hush(big); note(); }
   // ---- remote control and keyboard ----
   function stops() { return [].slice.call(wall.querySelectorAll('.cw-c')).concat([].slice.call(document.querySelectorAll('#cwbrand button')).filter(function (b) { return !b.hidden && b.offsetWidth; })); }
