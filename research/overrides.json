@@ -12252,14 +12252,6 @@
   "area": "Costa Rica",
   "hand": 1
  },
- "T9ERiyU-q-I": {
-  "note": "Playa Hermosa, Costa Rica: the beach near Jacó",
-  "name": "Playa Hermosa, Costa Rica: the beach near Jacó",
-  "country": "CR",
-  "category": "beach",
-  "area": "Jacó",
-  "hand": 1
- },
  "AN5Bjhz6ej0": {
   "note": "Santa Teresa, Costa Rica: the surf from above",
   "name": "Santa Teresa, Costa Rica: the surf from above",
@@ -28273,6 +28265,14 @@
   "country": "IN",
   "category": "landmark",
   "area": "Mumbai, Maharashtra",
+  "hand": 1
+ },
+ "BpgXgkaXtvw": {
+  "note": "Playa Hermosa, Costa Rica: the beach near Jacó",
+  "name": "Playa Hermosa, Costa Rica: the beach near Jacó",
+  "country": "CR",
+  "category": "beach",
+  "area": "Jacó",
   "hand": 1
  }
 }
