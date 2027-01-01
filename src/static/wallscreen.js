@@ -258,10 +258,10 @@
   if (CAST) setInterval(function () {
     if (document.hidden) return;
     if (!stage && shown.length > 1 && frames().length >= Math.min(most, shown.length)) { for (var q = 0; q < shown.length; q++) if (vid(q) && calm(q)) { load(q); break; } }
-    var L = frames(), n = Date.now(), ok = L.filter(function (f) { return f._st === 1 || f._in; }).length;
+    var L = frames(), n = Date.now(), ok = L.filter(function (f) { return f._ever || f._in; }).length;
     if (L.length < most) { for (var i = 0; i < shown.length; i++) if (calm(i)) { unrest(i); return; } }
-    // Half of them or more do not start: this TV can do fewer. Take one away and leave it at that.
-    if (L.length > 1 && ok * 2 <= L.length) for (var k = L.length - 1; k >= 0; k--) if (L[k]._st !== 1 && !L[k]._in && n - L[k]._t0 > 20000 && L[k].parentNode.parentNode !== wall.children[big]) { most = Math.max(1, L.length - 1); rest(L[k].parentNode.parentNode); return; }
+    // Half of them or more never start: this TV can do fewer. Take one away and leave it at that.
+    if (L.length > 1 && ok * 2 <= L.length) for (var k = L.length - 1; k >= 0; k--) if (!L[k]._ever && !L[k]._in && n - L[k]._t0 > 20000 && L[k].parentNode.parentNode !== wall.children[big]) { most = Math.max(1, L.length - 1); rest(L[k].parentNode.parentNode); return; }
   }, 900);
   // The phone's own wall has a rest while its box "Put it on your TV" is open: that makes the box quick
   window.wtcWallRest = function (on) {
@@ -295,10 +295,11 @@
       var pic = new Image(); pic.alt = ''; still(c, pic); p.appendChild(pic); d.className += ' cw-calm';
     } else player(p, c);
     var a = document.createElement('a'); a.className = 'cw-c'; a.href = '/cam/' + c.id + '.html';
-    a.innerHTML = '<b>' + esc(c.n) + '</b>' + (c.co ? '<span>' + esc(c.co) + '</span>' : '');
+    a.innerHTML = caption(c);
     d.appendChild(p); d.appendChild(a);
     return d;
   }
+  function caption(c) { return '<b>' + esc(c.n) + '</b>' + (c.co ? '<span>' + esc(c.co) + '</span>' : ''); }
   function player(p, c) {
       var f = document.createElement('iframe'); f._t0 = Date.now();
       // On a TV the still picture stays until the video really plays (eight seconds at most), so nothing goes black in between
@@ -315,7 +316,14 @@
   function swapAt(i, c) {
     var old = wall.children[i], t;
     if (!c || !old || i >= shown.length || i === big) return;
-    var had = old.contains(document.activeElement);
+    var had = old.contains(document.activeElement), f = CAST && old.querySelector('iframe'), v = c.type === 'youtube' && /\/embed\/([\w-]{11})/.exec(c.src);
+    if (f && v && f._ever && shown[i].type === 'youtube') {   // on a TV the player stays and only changes its video
+      shown[i] = c; old.setAttribute('data-id', c.id); still(c, old.querySelector('.cw-p img')); f.title = c.n; f.style.opacity = 0; f._st = null; f._at = Date.now();
+      old.querySelector('.cw-c').href = '/cam/' + c.id + '.html'; old.querySelector('.cw-c').innerHTML = caption(c);
+      try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'loadVideoById', args: [v[1]] }), '*'); } catch (e) {}
+      setTimeout(function () { f.style.opacity = ''; }, 8000);
+      return;
+    }
     t = tile(c); t.style.gridRow = old.style.gridRow; t.style.gridColumn = old.style.gridColumn;
     wall.replaceChild(t, old); shown[i] = c;
     if (had) t.querySelector('.cw-c').focus({ preventScroll: true });
@@ -336,7 +344,7 @@
     for (var i = 0; i < fs.length; i++) if (fs[i].contentWindow === e.source) {
       if (d.event === 'onError') swapEl(fs[i].parentNode.parentNode);
       else if (d.info && d.info.playbackQuality) fs[i].parentNode.setAttribute('data-q', d.info.playbackQuality);
-      if (d.info && typeof d.info.playerState === 'number') { if (fs[i]._st !== d.info.playerState) { fs[i]._at = Date.now(); if (d.info.playerState === 1) fs[i].style.opacity = ''; if (d.info.playerState === 1 && big >= 0 && fs[i] === yt(big)) setTimeout(hear, 300); } fs[i]._st = d.info.playerState; }
+      if (d.info && typeof d.info.playerState === 'number') { if (fs[i]._st !== d.info.playerState) { fs[i]._at = Date.now(); if (d.info.playerState === 1) { fs[i].style.opacity = ''; fs[i]._ever = true; } if (d.info.playerState === 1 && big >= 0 && fs[i] === yt(big)) setTimeout(hear, 300); } fs[i]._st = d.info.playerState; }
       break;
     }
   });
@@ -430,6 +438,7 @@
   function sched() {
     clearInterval(rotTimer);
     var r = S.rot || (S.screen && order.length > shown.length && S.mode === 'mine' ? 30 : 0);
+    if (CAST && S.zoom) r = 0;   // the slideshow brings new cams already
     if (r && order.length > shown.length && (S.mode !== 'newyear' || S.n === 1)) rotTimer = setInterval(function () {
       if (document.hidden || !shown.length || big >= 0) return;
       // One cam at a time on New Year's Eve: go round the cams of the midnight that is coming
