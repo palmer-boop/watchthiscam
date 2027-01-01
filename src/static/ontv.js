@@ -87,8 +87,9 @@
     if (!m || !Array.isArray(m.cams)) return;
     if (later) return;   // the thumb is still choosing
     var o = m.cams.filter(function (c) { return c.o; })[0];
-    if (gone !== null && m.gone && m.gone !== gone && m.gone === up) box.querySelector('.ot-c p').textContent = 'That cam is off air just now. Another one has taken its place.';
-    gone = m.gone || '';
+    var g = String(m.gone || ''), away = g.split(' ')[0];
+    if (gone !== null && g && g !== gone && away === up) box.querySelector('.ot-c p').textContent = 'That cam is off air just now.' + (m.cams.some(function (c) { return c.id === away; }) ? '' : ' Another one has taken its place.');
+    gone = g;
     up = o ? o.id : '';
     cams = m.cams; loud = !!m.sound; if (pend && cams.some(function (c) { return c.o; })) pend = ''; if (typeof m.hash === 'string' && m.hash) { now = m.hash; if (!single(now)) many = +(/(?:^|&)n=(\d+)/.exec(now) || [0, many])[1]; }
     paint();

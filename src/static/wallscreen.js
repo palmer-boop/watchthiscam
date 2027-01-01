@@ -173,8 +173,8 @@
     var to = nyNow() - NY[i][0];
     if (party && to > OPEN_TO) { party = false; if (big >= 0 && phase !== 'hand') { done = -1; shrink(); } }
     if (to >= -OPEN_FROM - 15000 && to < OPEN_TO && nyOpened !== i && phase !== 'hand') {
-      var n = Math.min(shown.length, cams(NY[i]).length), k = -1;
-      for (var j = 0; j < n && k < 0; j++) if (good(j)) k = j;
+      var own = cams(NY[i]), k = -1;   // by the cam, not by its place: a cam of a later midnight may have taken the place of one that stopped
+      for (var j = 0; j < shown.length && k < 0; j++) if (own.indexOf(shown[j]) >= 0 && good(j)) k = j;
       if (k >= 0 && to < -OPEN_FROM) { if (big !== k) sharp(k, true); if (big < 0) load(k, true); }
       else if (k >= 0) { nyOpened = i; party = true; phase = 'one'; warm = -1; [].forEach.call(wall.children, function (d) { d.classList.remove('cw-next'); }); grow(k, true); }
     }
@@ -236,19 +236,24 @@
       stage.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture'); stage.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       stage.onload = function () { listen(stage); setTimeout(function () { listen(stage); }, 2500); };
       stage._v = v; stage._t = Date.now(); stage.src = c.src + '&enablejsapi=1&origin=' + encodeURIComponent(location.origin); document.body.appendChild(stage);
-    } else if (stage._v !== v || stage._off && Date.now() - stage._off > 20000) {
+    } else if (stage._v !== v || stage._bad === v && !keep || stage._off && Date.now() - stage._off > 20000) {
+      stage._wait = stage._bad === v ? 6000 : 20000;   // one that was off air a moment ago gets a short second chance
       stage._v = v; stage._bad = ''; stage._ok = stage._gap = stage._loud = false; stage._t = Date.now(); order1('mute'); order1('loadVideoById', [v]);
     } else if (stage._st !== 1) order1('playVideo');
+    if (!keep) stage._at = Date.now();   // from now on it has 20 seconds to start playing
     stage._off = 0; stage._keep = keep ? Date.now() + 20000 : 0; curtain();
   }
   function unload() { if (stage) { curtain(); stage._loud = false; order1('mute'); order1('pauseVideo'); stage._off = Date.now(); } }
   // The cam on the stage has stopped, or only an old recording of it plays: another cam gets its place, like everywhere else on the wall.
-  function lost() {
-    var v = stage._v, i; if (stage._bad === v || stage._now && stage._now !== v) return;
+  function lost(sure) {
+    var v = stage._v, i, eve = party; if (stage._bad === v || !sure && stage._now && stage._now !== v) return;
     stage._bad = v; stage._ok = false; curtain(); warm = -1;
-    for (i = shown.length - 1; i >= 0 && vid(i) !== v; i--);
+    if (big >= 0 && vid(big) === v) i = big; else for (i = shown.length - 1; i >= 0 && vid(i) !== v; i--);
     if (i < 0) return;
-    if (i === big) window.wtcWallGone = shown[i].id;   // so that the phone can say why the cam went away
+    if (i === big) {
+      window.wtcWallGone = shown[i].id + ' ' + Date.now();   // so that the phone can say why the cam went away
+      shrink(); if (eve) nyOpened = -1;   // another cam of this midnight may open
+    }
     swapEl(wall.children[i]);
   }
   // The stage lies exactly over the cam that is open, and shows itself once the right video plays. Until then the still picture of that cam is there.
@@ -270,7 +275,7 @@
   if (CAST) setInterval(function () {
     if (document.hidden) return;
     if (!stage && shown.length > 1 && frames().length >= Math.min(most, shown.length)) { for (var q = 0; q < shown.length; q++) if (vid(q) && calm(q)) { load(q); break; } }
-    if (stage && big >= 0 && !stage._ok && vid(big) === stage._v && Date.now() - stage._t > 20000) lost();   // only a turning wheel
+    if (stage && big >= 0 && !stage._ok && vid(big) === stage._v && Date.now() - stage._at > (stage._wait || 20000)) lost(true);   // only a turning wheel
     var L = frames(), n = Date.now(), ok = L.filter(function (f) { return f._ever || f._in; }).length;
     if (L.length < most) { for (var i = 0; i < shown.length; i++) if (calm(i)) { unrest(i); return; } }
     // Half of them or more never start: this TV can do fewer. Take one away and leave it at that.
@@ -341,7 +346,8 @@
     wall.replaceChild(t, old); shown[i] = c;
     if (had) t.querySelector('.cw-c').focus({ preventScroll: true });
   }
-  // A cam that will not play gives its place to the next one.
+  // A cam that will not play gives its place to the next one, forty times an hour at most.
+  setInterval(function () { dead = 0; }, 36e5);
   function swapEl(el) {
     var i = [].indexOf.call(wall.children, el);
     if (i < 0 || i >= shown.length || ++dead > 40) return;

@@ -6,11 +6,11 @@
   "updated": "2027-01-01",
   "until": "2027-01-04",
   "short": "California: New Year storm",
-  "title": "California’s New Year storm, live: the worst is due in Los Angeles on Friday, with blizzards in the Sierra",
+  "title": "California’s New Year storm, live: the worst is due in Los Angeles on Friday, with more snow in the Sierra",
   "metaTitle": "California New Year storm live cams, December 2026 | Watch This Cam",
   "desc": "The New Year storm in California, live: webcams at Donner Summit, Lake Tahoe and Mammoth, the high rivers around San Francisco Bay, and the coast from Mendocino to San Diego, with the official warnings updated live.",
-  "lede": "Friday is forecast to be the most dangerous day of the New Year storm in Southern California. These are the live cameras in the path of the storms, from Lake Tahoe and Mammoth to the rivers of the Bay Area and the beaches of Southern California, with the warnings in force right now and the temperature, snow and wind at each camera. Forecasters in Los Angeles call it “a major winter storm for Southern California with potentially deadly impacts”. The latest computer forecast puts the worst hours on Friday at 4 to 9 am around Santa Barbara, 5 am to noon in Ventura County and 8 am to 4 pm in Los Angeles County. More than 10 inches (25 cm) of rain had fallen in some mountains there by Thursday afternoon, and a small tornado was reported in Altadena. Lake Tahoe, Mammoth and the high mountains of Yosemite have a Blizzard Warning until early on Saturday. The Rose Parade in Pasadena has moved from New Year’s Day to Saturday 2 January. Saturday should bring a short break, before the next storm arrives late that night.",
-  "asOf": "Friday 1 January 2027, 12:20 am Pacific time",
+  "lede": "Friday is forecast to be the most dangerous day of the New Year storm in Southern California. These are the live cameras in the path of the storms, from Lake Tahoe and Mammoth to the rivers of the Bay Area and the beaches of Southern California, with the warnings in force right now and the temperature, snow and wind at each camera. Forecasters in Los Angeles call it “a major winter storm for Southern California with potentially deadly impacts”. The latest computer forecast puts the worst hours on Friday at 4 to 9 am around Santa Barbara, 5 am to noon in Ventura County and 8 am to 4 pm in Los Angeles County. More than 10 inches (25 cm) of rain had fallen in some mountains there by Thursday afternoon, and a small tornado was reported in Altadena. Lake Tahoe and Mammoth have a Winter Storm Warning until early on Saturday, and the high country from Yosemite to Sequoia has a Blizzard Warning. The Rose Parade in Pasadena has moved from New Year’s Day to Saturday 2 January. In Northern California and the Sierra, Saturday should bring a short break before the next storm arrives late that night.",
+  "asOf": "Friday 1 January 2027, 12:40 am Pacific time",
   "facts": [
    {
     "t": "Los Angeles, Ventura and Santa Barbara: Friday is the day with the most danger. The latest computer forecast puts the worst hours at 4 to 9 am around Santa Barbara, 5 am to noon in Ventura County and 8 am to 4 pm in Los Angeles County, with an inch (2.5 cm) of rain an hour on the slopes near the coast, 2 inches (5 cm) in places, thunderstorms, gusts of more than 60 mph (97 km/h) and a chance of tornadoes. Flood Watch until 4 am on Saturday.",
@@ -28,23 +28,23 @@
     "end": "2027-01-02T12:00:00Z"
    },
    {
-    "t": "The mountains behind Santa Barbara, Ventura and Los Angeles, and Interstate 5 where it crosses them: gusts of up to 65 mph (105 km/h). Forecasters expect fallen trees and widespread power cuts. High Wind Warning until 9 am on Saturday, in the eastern San Gabriel Mountains until 3 pm on Friday.",
+    "t": "The mountains behind Santa Barbara, Ventura and Los Angeles, and Interstate 5 where it crosses them: gusts of up to 65 mph (105 km/h). Forecasters expect fallen trees and widespread power cuts. High Wind Warning until 9 am on Saturday; in the north of Ventura County and the eastern San Gabriel Mountains until 3 pm on Friday.",
     "src": "NWS Los Angeles",
     "end": "2027-01-02T17:00:00Z"
    },
    {
-    "t": "Orange County, San Diego and the mountains behind them: Friday has the highest of the four levels of flash flood risk, from the coast to the mountains. Forecasters expect 1 to 1.25 inches (2.5 to 3.2 cm) of rain an hour at times. Flood Watch until Saturday morning.",
+    "t": "Orange County, San Diego and the mountains behind them: Friday has the highest of the four levels of flash flood risk, from the coast to the mountains. Forecasters expect 1 to 1.25 inches (2.5 to 3.2 cm) of rain an hour at times, and up to 2 inches (5 cm) in thunderstorms and on some mountain slopes. Flood Watch until Saturday morning.",
     "src": "NWS San Diego",
     "end": "2027-01-02T16:00:00Z"
    },
    {
-    "t": "The city of San Diego: the San Diego River at Fashion Valley is forecast to rise to about 13 ft (4 m) on Friday evening. At 10 ft (3 m), where flooding starts, there is water in the car parks of the Fashion Valley mall. Flood Watch until Sunday morning.",
+    "t": "The city of San Diego: the San Diego River at Fashion Valley is forecast to rise to about 13 ft (4 m) on Friday evening. At 10 ft (3 m), where flooding starts, there is water in the car parks of the Fashion Valley mall. The river has its own Flood Watch, from Friday afternoon until Sunday morning.",
     "src": "NWS San Diego",
     "end": "2027-01-03T14:44:00Z"
    },
    {
-    "t": "Victorville, in the desert behind the San Bernardino Mountains: major flooding is forecast on the Mojave River from Friday evening, with the highest water, about 19.5 ft (5.9 m), early on Saturday. Flood Warning until 5 am on Sunday. Further down the river, major flooding is forecast at Barstow on Saturday too.",
-    "src": "NWS San Diego",
+    "t": "Victorville, in the desert behind the San Bernardino Mountains: major flooding is forecast on the Mojave River from Friday evening, with the highest water, about 19.5 ft (5.9 m), early on Saturday. Flood Warning until 5 am on Sunday. Further down the river, major flooding is forecast at Barstow on Saturday too, with a Flood Warning there from Friday afternoon until 4 am on Monday.",
+    "src": "NWS San Diego and NWS Las Vegas",
     "end": "2027-01-03T13:00:00Z"
    },
    {
@@ -68,12 +68,12 @@
     "end": "2027-01-02T12:00:00Z"
    },
    {
-    "t": "Lake Tahoe area: another 6 to 12 inches (15 to 30 cm) of heavy, wet snow below 7,000 ft, 1 to 2 ft (30 to 61 cm) above that, and up to 3 ft (0.9 m) on the highest peaks. Ridge top gusts up to 60 mph (97 km/h). Blizzard Warning until 4 am on Saturday.",
+    "t": "Lake Tahoe area: another 2 to 6 inches (5 to 15 cm) of snow below 7,000 ft, and 6 to 10 inches (15 to 25 cm) above that. The wind has gone down, with gusts of up to 35 mph (56 km/h) on the ridges. So the Blizzard Warning has become a Winter Storm Warning, until 4 am on Saturday.",
     "src": "NWS Reno",
     "end": "2027-01-02T12:00:00Z"
    },
    {
-    "t": "Mammoth, June Lake and Highway 395 in Mono County: another 6 to 12 inches (15 to 30 cm) of snow along the highway, and up to 18 inches (46 cm) in places between June Lake and Mammoth Lakes. Above 8,000 ft it is 2 to 3 ft (0.6 to 0.9 m), and up to 5 ft (1.5 m) on the highest peaks. Blizzard Warning until 4 am on Saturday.",
+    "t": "Mammoth, June Lake and Highway 395 in Mono County: another 8 to 12 inches (20 to 30 cm) of snow above 6,000 ft, and up to 18 inches (46 cm) in places between June Lake and Mammoth Lakes. Above 8,000 ft it is 1 to 2 ft (30 to 61 cm). The Blizzard Warning has become a Winter Storm Warning here too, until 4 am on Saturday.",
     "src": "NWS Reno",
     "end": "2027-01-02T12:00:00Z"
    },
@@ -136,9 +136,9 @@
     "nav": "Los Angeles and the south",
     "p": "The storm is forecast to be at its strongest here on New Year’s Day. The Grapevine is where Interstate 5 crosses the mountains north of Los Angeles. Pasadena’s Rose Parade will not be held on New Year’s Day because of the storm. The organisers have moved it to Saturday 2 January, at 8 am.",
     "ids": [
+     "venice-beach-the-boardwalk",
      "santa-monica-beach-pier-california",
      "malibu-beach",
-     "venice-beach-the-boardwalk",
      "huntington-beach-pier",
      "manhattan-beach-and-surf-report",
      "redondo-beach-the-pier",
@@ -159,7 +159,7 @@
    },
    {
     "h": "Big Bear, Snow Valley and Mountain High",
-    "p": "These mountains are east of Los Angeles. A Winter Storm Warning starts here at 1 pm on Friday, but around Big Bear and Snow Valley the forecast is for rain first. Most of the snow is expected on Friday and in the night to Saturday. Mountain High is a little further west, above the Mojave Desert, and Running Springs is a small town on the road up.",
+    "p": "These mountains are east of Los Angeles. Around Big Bear and Snow Valley a Winter Storm Warning starts at 1 pm on Friday, with rain forecast first. At Mountain High one is already in force, until 10 am on Saturday. Most of the snow is expected on Friday and in the night to Saturday. Mountain High is a little further west, above the Mojave Desert, and Running Springs is a small town on the road up.",
     "ids": [
      "snow-summit-slopeside",
      "bear-mountain-big-bear-the-base-area-and-the-slopes",
@@ -173,7 +173,7 @@
    },
    {
     "h": "Interstate 80 and Donner Summit",
-    "p": "The main road over the Sierra. At Donner Summit the Blizzard Warning has ended and a Winter Storm Warning runs until early on Saturday. Around Truckee, further east, the Blizzard Warning goes on. The road views come from Caltrans. Boreal and Donner Ski Ranch are ski areas right by the summit, and the Norden camera looks at the railway over the pass.",
+    "p": "The main road over the Sierra. The Blizzard Warning here has ended, and a Winter Storm Warning runs until early on Saturday. The road views come from Caltrans. Boreal and Donner Ski Ranch are ski areas right by the summit, and the Norden camera looks at the railway over the pass.",
     "ids": [
      "hwy-80-at-soda-springs-eb",
      "castle-peak-high-freeway-near-donner-summit",
@@ -191,7 +191,7 @@
    },
    {
     "h": "Truckee, Palisades, Lake Tahoe and Reno",
-    "p": "Newsweek reports that the ski areas Northstar, Palisades Tahoe and Mt. Rose cancelled their New Year’s Eve parties. Palisades has a camera at High Camp, up on the mountain, and others lower down. Reno is on the dry side of the mountains, where it could be snow or rain.",
+    "p": "Palisades has a camera at High Camp, up on the mountain, and others lower down. Reno is on the dry side of the mountains, where it could be snow or rain.",
     "ids": [
      "palisades-tahoe-snow-at-high-camp",
      "palisades-tahoe-ski-resort-palisades-bas",
@@ -369,7 +369,7 @@
     "https://www.weather.gov/mfr/"
    ]
   ],
-  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check Caltrans before you drive: forecasters warn that travel could be very difficult to impossible, and tell people around Lake Tahoe to be ready to stay where they are for several days. Never drive through a flooded road. On the coast, stay well back from the water: waves can sweep people off beaches, rocks and jetties without warning. Cameras can drop offline in a storm.",
+  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check Caltrans before you drive: forecasters warn that travel in the mountains could be very difficult to impossible. Never drive through a flooded road. On the coast, stay well back from the water: waves can sweep people off beaches, rocks and jetties without warning. Cameras can drop offline in a storm.",
   "coords": {
    "boreal-california-busy-slopes-on-donner-summit": [
     39.336,
@@ -494,8 +494,8 @@
   },
   "start": [
    [
-    "venice-beach-the-boardwalk",
-    "The boardwalk of Los Angeles. The worst hours here are forecast for Friday from 8 am to 4 pm."
+    "i-210-449-lake-ave",
+    "The freeway in Pasadena, near Altadena. The worst hours in Los Angeles County are forecast for Friday from 8 am to 4 pm."
    ],
    [
     "grapevine-steep-mountains-of-tejon-pass",

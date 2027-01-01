@@ -10,7 +10,7 @@
   var P = [];   // one entry per player: f its frame, w its window, live, ok = has been at the live moment, n = how often we moved it
   function say(w, o) { try { w.postMessage(JSON.stringify(o), '*'); } catch (e) {} }
   function entry(w) { for (var i = 0; i < P.length; i++) if (P[i].w === w) return P[i]; return null; }
-  function fresh(p, u) { p.wait = !!p.u; p.u = u; p.slider = !/controls=0/.test(u); p.live = p.ok = p.heard = p.told = p.gone = false; p.n = p.at = p.late = p.asked = p.rec = p.dur = 0; p.st = null; p.v = ''; p.again = false; p.bad = 0; }   // new, or loaded again with sound: then wait until the new one speaks, for the old one may still be talking
+  function fresh(p, u) { p.wait = !!p.u; p.u = u; p.slider = !/controls=0/.test(u); p.live = p.ok = p.heard = p.told = p.gone = false; p.n = p.at = p.late = p.asked = p.rec = p.dur = 0; p.st = null; p.again = false; p.bad = 0; p.v = (/\/embed\/(?!live_stream)([\w-]{11})\?/.exec(u) || [0, ''])[1]; }   // new, or loaded again with sound: then wait until the new one speaks, for the old one may still be talking
   function tell(p, word, why) { var e; try { e = new CustomEvent(word, { bubbles: true, detail: why }); } catch (x) { return; } p.f.dispatchEvent(e); }
   function gone(p, why) {
     var f = p.f, ch = f.getAttribute('data-ch'), u = f.src, old = /\/embed\/[\w-]+\?/, neu = '/embed/live_stream?channel=' + ch + '&', b;
