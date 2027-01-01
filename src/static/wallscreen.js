@@ -195,6 +195,56 @@
     for (var t = 0; t < order.length; t++) { var c = order[ptr % order.length]; ptr++; if (shown.indexOf(c) < 0) return c; }
     return null;
   }
+  // ---- on a cast TV, and while the phone is the remote ----
+  // A TV box cannot play twelve videos together: they all stay black or it freezes. So on a TV (tvcast.js) every cam starts as a still picture, at most four of them play, and they start one
+  // after the other. A cam that is opened gets a player of its own, and the one that has played longest goes back to being a picture.
+  var CAST = (function () { try { return parent !== window && !!parent.wtcCastTv; } catch (e) { return false; } })(), most = 4, resting = false;
+  function still(c, im) {
+    var v = /\/embed\/([\w-]{11})/.exec(c.src), s = /[?&]s=([^&]+)/.exec(c.src), u = '/live.svg';
+    if (c.type === 'image') u = c.src;
+    else if (c.type === 'youtube' && v) u = 'https://i.ytimg.com/vi/' + v[1] + '/hqdefault_live.jpg';
+    else if (s) try { s = decodeURIComponent(s[1]); if (/^(https:\/\/|\/)/.test(s)) u = s; } catch (e) {}
+    if (im) {
+      var other = function () { if (!im._c) { im._c = 1; im.src = v && c.type === 'youtube' ? 'https://i.ytimg.com/vi/' + v[1] + '/hqdefault.jpg' : '/live.svg'; } };
+      im.onload = function () { if (im.naturalWidth === 120 && v) other(); }; im.onerror = other; im.src = u;
+    }
+    return u;
+  }
+  function frames() { return [].slice.call(wall.getElementsByTagName('iframe')); }
+  function calm(i) { var d = wall.children[i]; return !!d && i < shown.length && shown[i].type !== 'image' && !d.querySelector('iframe'); }
+  function unrest(i) { if (calm(i)) { var d = wall.children[i]; d.classList.remove('cw-calm'); player(d.querySelector('.cw-p'), shown[i]); } }
+  function rest(d) {
+    var f = d.querySelector('iframe'), p = d.querySelector('.cw-p'); if (!f) return;
+    if (!p.querySelector('img')) { var im = new Image(); im.alt = ''; still(shown[[].indexOf.call(wall.children, d)], im); p.insertBefore(im, f); }
+    p.removeChild(f); d.classList.add('cw-calm');
+  }
+  function live(i) {
+    if (!CAST || !calm(i)) return;
+    var L = frames().filter(function (f) { var d = f.parentNode.parentNode; return d !== wall.children[big]; }).sort(function (a, b) { return a._t0 - b._t0; });
+    while (L.length && frames().length >= most) rest(L.shift().parentNode.parentNode);
+    unrest(i);
+  }
+  if (CAST) setInterval(function () {
+    if (document.hidden) return;
+    var L = frames(), n = Date.now(), ok = L.filter(function (f) { return f._st === 1 || f._in; }).length;
+    if (L.length < most) { for (var i = 0; i < shown.length; i++) if (calm(i)) { unrest(i); return; } }
+    // Half of them or more do not start: this TV can do fewer. Take one away and leave it at that.
+    if (L.length > 1 && ok * 2 <= L.length) for (var k = L.length - 1; k >= 0; k--) if (L[k]._st !== 1 && !L[k]._in && n - L[k]._t0 > 20000 && L[k].parentNode.parentNode !== wall.children[big]) { most = Math.max(1, L.length - 1); rest(L[k].parentNode.parentNode); return; }
+  }, 900);
+  // The phone's own wall has a rest while its box "Put it on your TV" is open: that makes the box quick
+  window.wtcWallRest = function (on) {
+    if (CAST || !!on === resting) return; resting = !!on;
+    if (on) [].slice.call(wall.children, 0, shown.length).forEach(rest);
+    else shown.forEach(function (c, i) { setTimeout(function () { if (!resting) unrest(i); }, i * 250); });
+  };
+  window.wtcWallList = function () {
+    return shown.map(function (c, i) { var f = wall.children[i] && wall.children[i].querySelector('iframe'); return { id: c.id, n: c.n, co: c.co || '', s: still(c), o: i === big ? 1 : 0, p: c.type === 'image' ? 1 : !f ? -9 : f._in ? 1 : f._st == null ? -5 : f._st }; });
+  };
+  // No id, or the cam that is open already: back to all of them
+  window.wtcWallOpen = function (id) {
+    for (var i = 0; i < shown.length; i++) if (shown[i].id === id && i !== big) { grow(i, false); return; }
+    if (big >= 0) back();
+  };
   // For the phone as a remote control (tvcast.js)
   window.wtcWallNext = function () { if (big >= 0) { back(); return; } for (var i = 0, c; i < shown.length && (c = next()); i++) swapAt(i, c); };
 
@@ -207,8 +257,18 @@
       var im = new Image(); im.alt = c.n; im.setAttribute('data-u', c.src); im._r = (c.r || 15) * 1000; im._at = Date.now();
       im.onerror = function () { im.onerror = null; swapEl(d); };
       im.src = c.src; p.appendChild(im);
-    } else {
-      var f = document.createElement('iframe');
+    } else if (CAST || resting) {
+      var pic = new Image(); pic.alt = ''; still(c, pic); p.appendChild(pic); d.className += ' cw-calm';
+    } else player(p, c);
+    var a = document.createElement('a'); a.className = 'cw-c'; a.href = '/cam/' + c.id + '.html';
+    a.innerHTML = '<b>' + esc(c.n) + '</b>' + (c.co ? '<span>' + esc(c.co) + '</span>' : '');
+    d.appendChild(p); d.appendChild(a);
+    return d;
+  }
+  function player(p, c) {
+      var f = document.createElement('iframe'); f._t0 = Date.now();
+      // On a TV the still picture stays until the video really plays (eight seconds at most), so nothing goes black in between
+      if (CAST) { f.style.opacity = 0; setTimeout(function () { f.style.opacity = ''; }, 8000); }
       f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
       f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       f.title = c.n; f.tabIndex = -1;
@@ -217,11 +277,6 @@
         f._at = Date.now(); f.src = c.src + '&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
       } else { f.onload = function () { f._in = true; }; f.src = c.src; }
       p.appendChild(f);
-    }
-    var a = document.createElement('a'); a.className = 'cw-c'; a.href = '/cam/' + c.id + '.html';
-    a.innerHTML = '<b>' + esc(c.n) + '</b>' + (c.co ? '<span>' + esc(c.co) + '</span>' : '');
-    d.appendChild(p); d.appendChild(a);
-    return d;
   }
   function swapAt(i, c) {
     var old = wall.children[i], t;
@@ -246,7 +301,7 @@
     for (var i = 0; i < fs.length; i++) if (fs[i].contentWindow === e.source) {
       if (d.event === 'onError') swapEl(fs[i].parentNode.parentNode);
       else if (d.info && d.info.playbackQuality) fs[i].parentNode.setAttribute('data-q', d.info.playbackQuality);
-      if (d.info && typeof d.info.playerState === 'number') { if (fs[i]._st !== d.info.playerState) fs[i]._at = Date.now(); fs[i]._st = d.info.playerState; }
+      if (d.info && typeof d.info.playerState === 'number') { if (fs[i]._st !== d.info.playerState) { fs[i]._at = Date.now(); if (d.info.playerState === 1) fs[i].style.opacity = ''; if (d.info.playerState === 1 && big >= 0 && fs[i] === yt(big)) setTimeout(hear, 300); } fs[i]._st = d.info.playerState; }
       break;
     }
   });
@@ -348,7 +403,7 @@
     }, r * 1000);
   }
   function render() {
-    big = -1; party = false; document.body.classList.remove('cw-zoomed');
+    big = -1; party = false; if (phase === 'hand') phase = ''; most = 4; document.body.classList.remove('cw-zoomed');
     buildOrder();
     document.body.classList.toggle('cw-ny', S.mode === 'newyear' && nyShown >= 0);   // the countdown gets its own line in the strip
     var k = Math.min(S.n, order.length);
@@ -379,12 +434,14 @@
   function place(d) { return d.getBoundingClientRect(); }
   // Grow or shrink from where the cam is, so the eye can follow it.
   function glide(d, from) {
+    if (CAST) return;   // a TV box is too slow for it
     var to = place(d); if (!d.animate || !to.width || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     d.animate([{ transformOrigin: '0 0', transform: 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px) scale(' + from.width / to.width + ',' + from.height / to.height + ')' }, { transformOrigin: '0 0', transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.3,.7,.2,1)' });
   }
   function grow(i, auto) {
     if (!S.screen || i < 0 || i >= shown.length || big === i) return;
     var had = big >= 0, old = big; if (had) wall.children[big].classList.remove('cw-big');
+    live(i);
     var d = wall.children[i], from = place(d);
     if (had) hush(old);
     big = i; hear(); d.classList.remove('cw-next'); d.classList.add('cw-big'); document.body.classList.add('cw-zoomed'); if (had) sharp(old, false); sharp(i, true);
@@ -432,9 +489,9 @@
   // out at 1920 wide and scales it to fit, which makes YouTube send the sharp picture. The slideshow does it before a cam's turn comes.
   function sharp(i, on) {
     var fr = yt(i), p = fr && fr.parentNode; if (!fr) return;
-    var w = p.offsetWidth, h = p.offsetHeight, k = 1920 / w, s = fr.style;
+    var w = p.offsetWidth, h = p.offsetHeight, W = CAST ? 1280 : 1920, k = W / w, s = fr.style;
     if (!on || k <= 1.05) { s.width = s.height = s.transform = s.transformOrigin = s.right = s.bottom = ''; return; }
-    s.right = s.bottom = 'auto'; s.width = '1920px'; s.height = Math.round(h * k) + 'px'; s.transformOrigin = '0 0'; s.transform = 'scale(' + 1 / k + ')';
+    s.right = s.bottom = 'auto'; s.width = W + 'px'; s.height = Math.round(h * k) + 'px'; s.transformOrigin = '0 0'; s.transform = 'scale(' + 1 / k + ')';
   }
   // Can this cam be shown full size: a photo that has loaded, a YouTube player that says it is playing, or a player of somebody else that has loaded (those never say anything).
   function good(i) {
@@ -443,7 +500,7 @@
   }
   function startWall() { warm = -1; phase = 'wall'; left = Math.max(12, Math.min(60, S.zoom)); note(); }
   function pickTurn() {
-    for (var t = 0; t < shown.length; t++) { var i = (turn + t) % shown.length; if (good(i)) return i; }
+    for (var t = 0; t < shown.length; t++) { var i = (turn + t) % shown.length; if (good(i) || CAST && left > 4 && calm(i)) return i; }
     return -1;
   }
   var ZOOMS = [30, 60, 120, 300];
@@ -471,7 +528,7 @@
       left--;
       if (phase === 'wall') {
         var i = pickTurn();
-        if (left <= 12 && i >= 0 && i !== warm) { if (warm >= 0) sharp(warm, false); sharp(warm = i, true); }
+        if (left <= 12 && i >= 0 && i !== warm) { if (warm >= 0) sharp(warm, false); live(i); sharp(warm = i, true); }
         [].forEach.call(wall.children, function (d, j) { d.classList.toggle('cw-next', left <= 5 && j === i); });
         if (left <= 0) {
           if (i < 0) left = 3;
