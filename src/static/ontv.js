@@ -5,7 +5,7 @@
   if (window.wtcOnTv) return;
   // Our app at Google Cast (cast.google.com/publish). Set it to '' and visitors get the way without it back (Chrome and Edge on a computer).
   var APP = window.wtcCastApp != null ? window.wtcCastApp : '86A9CFFC', NS = 'urn:x-cast:com.watchthiscam.wall', ctx = null, asked = false, now = '', many = 12, waited = false, loud = false, cams = [], early = false, mini;
-  var CHANNELS = [['mix', 'A mix'], ['newyear', 'New Year'], ['sun', 'Sunrise and sunset'], ['beach', 'Beaches'], ['animals', 'Animals'], ['ski', 'Snow'], ['surf', 'Surf'], ['city', 'Cities']].filter(function (x) { var d = new Date(); return x[0] !== 'newyear' || d.getMonth() === 11 && d.getDate() > 14 || d.getMonth() === 0 && d.getDate() === 1; });
+  var CHANNELS = [['mix', 'A mix'], ['newyear', 'New Year'], ['sun', 'Sunrise and sunset'], ['beach', 'Beaches'], ['animals', 'Animals'], ['ski', 'Snow'], ['surf', 'Surf'], ['city', 'Cities'], ['trains', 'Trains'], ['ships', 'Ships'], ['planes', 'Planes'], ['volcanoes', 'Volcanoes'], ['ireland', 'Ireland']].filter(function (x) { var d = new Date(); return x[0] !== 'newyear' || d.getMonth() === 11 && d.getDate() > 14 || d.getMonth() === 0 && d.getDate() === 1; });
   var ua = navigator.userAgent, TV = /\bTV\b|SmartTV|Web0S|Tizen|BRAVIA|\bAFT/i.test(ua);
   var MINE = /iPhone|iPod|iPad/.test(ua) || /Macintosh/.test(ua) && navigator.maxTouchPoints > 1 ? 'ios' : /Android/.test(ua) ? 'android' : 'pc';
   var NAMES = { ios: 'iPhone', android: 'Android', pc: 'Laptop' }, box, cast, opt = {}, chosen = MINE;
@@ -183,7 +183,7 @@
   window.wtcOnTv = function (o) {
     if (!box) make();
     opt = o || {}; chosen = MINE; steps(); ready(); why(); if (APP && !waited) setTimeout(function () { waited = true; why(); }, 5000);
-    var a = box.querySelector('.ot-a'); a.hidden = box.querySelector('.ot-or').hidden = !opt.type; a.querySelector('.ot-u').textContent = opt.type || '';
+    var a = box.querySelector('.ot-a'); a.hidden = box.querySelector('.ot-or').hidden = !opt.type; var u = a.querySelector('.ot-u'), t = opt.type || '', at = t.indexOf('/'); u.textContent = at > 0 ? t.slice(0, at) : t; if (at > 0) { u.appendChild(document.createElement('wbr')); u.appendChild(document.createTextNode(t.slice(at))); }
     if (window.wtcWallRest) window.wtcWallRest(true);
     if (mini) mini.hidden = true; if (casting()) tell({ ask: 1 }).catch(function () {});
     if (box.showModal) { if (!box.open) box.showModal(); } else box.setAttribute('open', '');

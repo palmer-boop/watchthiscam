@@ -754,6 +754,8 @@
   // ---- controls ----
   function setUI() {
     [].forEach.call(document.querySelectorAll('[data-m]'), function (b) { b.classList.toggle('on', b.getAttribute('data-m') === S.mode); });
+    // on a phone the channels stand in one row that slides: bring the chosen one into sight
+    var row = document.querySelector('.cw-chs'), at = row && row.querySelector('.on'), a = at && at.getBoundingClientRect(), b = a && row.getBoundingClientRect(); if (a && (a.left < b.left || a.right > b.right)) row.scrollLeft += a.left - b.left - 60;
     [].forEach.call(document.querySelectorAll('[data-n]'), function (b) { b.classList.toggle('on', +b.getAttribute('data-n') === S.n); });
     [].forEach.call(document.querySelectorAll('[data-z]'), function (b) { b.classList.toggle('on', +b.getAttribute('data-z') === S.zoom); });
     [].forEach.call(document.querySelectorAll('[data-r]'), function (b) { b.classList.toggle('on', +b.getAttribute('data-r') === S.rot); });
@@ -783,7 +785,7 @@
   }
   // The link somebody gets opens this page with the wall on it, so "Put it on your TV" is there for them too.
   function share() {
-    var h = enc(false), u = SITE + '/wall' + (h ? '#' + h : ''), t = named() || { mix: 'Live cams from all over the world', newyear: 'Follow midnight around the world, live', christmas: 'Christmas squares, live', sun: 'Where the sun is rising and setting right now', beach: 'Beaches, live', surf: 'Surf, live', ski: 'Snow, live', animals: 'Animals, live', city: 'City streets, live', mine: 'My wall of live cams' }[S.mode];
+    var h = enc(false), u = SITE + '/wall' + (h ? '#' + h : ''), t = named() || { mix: 'Live cams from all over the world', newyear: 'Follow midnight around the world, live', christmas: 'Christmas squares, live', sun: 'Where the sun is rising and setting right now', beach: 'Beaches, live', surf: 'Surf, live', ski: 'Snow, live', animals: 'Animals, live', city: 'City streets, live', trains: 'Trains, live', ships: 'Ships and harbours, live', planes: 'Airports, live', volcanoes: 'Volcanoes, live', ireland: 'Ireland, live', mine: 'My wall of live cams' }[S.mode];
     if (navigator.share) { navigator.share({ title: t, text: t, url: u }).catch(function () {}); return; }
     var box = $('cwlinkbox'), inp = $('cwlinkurl'), msg = $('cwlinkmsg'), ok = false;
     box.hidden = false; inp.value = u; inp.focus(); inp.select();
@@ -826,7 +828,7 @@
     else if (b.id === 'cwembed') copyEmbed();
   });
   // the short addresses (TV_WALLS in build.js)
-  function shortTv() { return { mix: 'tv', beach: 'tv/beach', animals: 'tv/animals', ski: 'tv/snow', surf: 'tv/surf', city: 'tv/city', sun: 'tv/sun', christmas: 'tv/christmas', newyear: 'midnight' }[S.mode]; }
+  function shortTv() { return { mix: 'tv', beach: 'tv/beach', animals: 'tv/animals', ski: 'tv/snow', surf: 'tv/surf', city: 'tv/city', trains: 'tv/trains', ships: 'tv/ships', planes: 'tv/planes', volcanoes: 'tv/volcanoes', ireland: 'tv/ireland', sun: 'tv/sun', christmas: 'tv/christmas', newyear: 'midnight' }[S.mode]; }
   // For the box "Put it on your TV" (ontv.js)
   window.wtcWallNow = function () { var one = S.mode === 'mine' && S.cams.length ? 'cams=' + S.cams.join(',') + '&' : S.mode === 'mix' || S.mode === 'mine' ? '' : 'mode=' + S.mode + '&'; return { hash: one + 'n=' + (S.n === 1 ? 1 : Math.max(12, S.n)) + '&rotate=60', cast: location.origin + '/wall#' + enc(true), type: 'watchthiscam.com/' + (shortTv() || 'tv') }; };
   function copyLink() {
