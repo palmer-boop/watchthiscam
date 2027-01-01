@@ -1309,27 +1309,30 @@ const camTitle = c => {
   const hasCam = /web ?cam|\bcams?\b|camera|kamera/i.test(n), hasLive = /\blive\b/i.test(n), local = LOCAL_WORD[c.country];
   const make = (w, l) => hasCam ? n + w : `${n} webcam${l ? ' (' + l + ')' : ''}${w}`;
   // The town and the country when there is room, then without the local word, then the country alone; a name that fills the title stands by itself.
-  const t0 = [[wide, local, 60], [wide, '', 64], [where, local, 70], [where, '', 70]].map(([w, l, max]) => [make(w, l), max]).find(([x, max]) => x.length <= max);
+  const t0 = [[wide, local, 60], [wide, '', 64], [where, local, 65], [where, '', 70]].map(([w, l, max]) => [make(w, l), max]).find(([x, max]) => x.length <= max);
   let t = t0 ? t0[0] : make('', '');
   const live = hasCam ? (hasLive ? '' : ': live webcam') : ': live';
   if (awake(c) && (t + live).length <= 58) t += live;                         // room for it? say it is live
-  if ((t + ' | Watch This Cam').length <= 68) t += ' | Watch This Cam';   // the brand goes first when space is short
+  if ((t + ' | Watch This Cam').length <= 65) t += ' | Watch This Cam';   // the brand goes first when space is short
   return t;
 };
 const feedKind = c => isYT(c) || isPlayer(c) || c.isMjpeg ? 'video' : windyId(c) ? 'windy' : isFW(c) ? 'fw' : 'photo';
 const ONYT = c => isYT(c) && RESTING[c.id] && RESTING[c.id].yt;   // still live on YouTube, but its owner has turned off showing it on other sites
 const noEmbed = c => !!(OWN_PAGE[c.id] || ONYT(c) || OWNSITE(c));   // no embed offered: it would not play on another site
+// The words under the title in search results and shared links. About 160 letters are shown, so: the first beginning that fits, with the longest ending that fits.
+const fitDesc = (starts, ends) => { for (const s of starts) for (const e of [...ends, '']) if ((s + e).length <= 160) return s + e; return starts[starts.length - 1]; };
 const camDesc = c => {
-  if (!awake(c)) return `${withPlace(c)}: ${RESTING[c.id].own ? `this camera can be seen on ${ownYT(c) ? 'its owner’s YouTube channel' : 'its owner’s website'}, one click away from here` : RESTING[c.id].yt ? 'this camera can be seen on YouTube, one click away from here' : 'this camera is having a rest at the moment'}. See where it is, who runs it and other live cameras like it on Watch This Cam. Free, no sign-up.`;
-  const k = feedKind(c), n = seoName(c), local = LOCAL_WORD[c.country];
-  const what = k === 'video' ? 'live video from the camera' : k === 'fw' ? 'a sharp new picture about every 10 minutes, and ' + (framed(c) ? 'you can look back through the day' : 'one click opens the pictures of the whole day') : c.strip ? 'the latest picture from a ring of six cameras out at sea' : pano(c) ? `a wide ${pano(c).full ? 'all-round ' : ''}photo you can drag, updated ${every(c)}` : k === 'windy' ? 'the latest picture from the camera and a timelapse of the day' : `a live photo from the camera, updated ${every(c)}`;
-  const extras = c.loc === 'exact' || c.loc === 'city' ? ' Plus the weather there now, sunrise and sunset, and the local time.' : c.tz ? ' Plus the local time there.' : '';
-  const spot = withPlace(c);
-  if (c.tour) return `${n}: a live stream that moves from one camera to the next, so the view keeps changing. Watch it on Watch This Cam. Free, no sign-up.`;
-  const long = c.why ? `${spot}: ${c.why} See ${what}.` : '';
-  if (long) return long + (long.length + extras.length < 200 ? extras : '') + ' Free, no sign-up.';
-  const base = `See ${spot} right now${local ? ' (' + local + ')' : ''}: ${what}.${extras}`;
-  return base + (base.length < 110 ? ' One of thousands of live cameras from around the world on Watch This Cam.' : '') + ' Free, no sign-up.';
+  const n = seoName(c), spot = withPlace(c);
+  if (!awake(c)) { const rest = `${RESTING[c.id].own ? `this camera can be seen on ${ownYT(c) ? 'its owner’s YouTube channel' : 'its owner’s website'}, one click away from here` : RESTING[c.id].yt ? 'this camera can be seen on YouTube, one click away from here' : 'this camera is having a rest at the moment'}.`; return fitDesc([`${spot}: ${rest}`, `${n}: ${rest}`], [' See where it is, who runs it and other live cameras like it. Free, no sign-up.', ' See where it is and other live cameras like it.']); }
+  if (c.tour) return fitDesc([`${spot}: a live stream that moves from one camera to the next, so the view keeps changing.`, `${n}: a live stream that moves from one camera to the next.`], [' Free, no sign-up.']);
+  const k = feedKind(c), local = LOCAL_WORD[c.country], there = c.loc === 'exact' || c.loc === 'city' ? 'the weather and the local time there' : c.tz ? 'the local time there' : '';
+  const kind = k === 'video' || c.direct || c.moving ? 'Live video' : k === 'fw' ? 'A sharp new picture about every 10 minutes' : c.strip ? 'The latest picture from a ring of six cameras out at sea' : pano(c) ? `A wide ${pano(c).full ? 'all-round ' : ''}photo you can drag` : k === 'windy' ? 'The latest picture and a timelapse of the day' : 'Live picture';
+  const often = kind === 'Live picture' || pano(c) ? `, updated ${every(c)}` : '';
+  // What you see comes first. "Salzburg: the old town from the fortress" gives the place as Salzburg, because the sentence has told the rest.
+  const [, town, rest] = /^([^:]+): ([a-zß-ÿ].*)$/.exec(n) || [], small = p => p.replace(/^The (?=[A-Z])/, 'the '), at = small(town ? spot.replace(': ' + rest, '') : spot), name = small(town || n), end = p => [` ${kind} from ${p}${often}${there ? ', with ' + there : ''}. Free, no sign-up.`, ` ${kind} from ${p}${often}. Free, no sign-up.`, ` ${kind} from ${p}${often}. Free.`, ` ${kind} from ${p}. Free.`];
+  const brief = k === 'windy' ? 'Latest picture' : k === 'fw' ? 'A sharp new picture' : pano(c) ? 'A wide photo you can drag' : kind;
+  if (c.why) return fitDesc([c.why], [...end(at), ...end(name), ` ${brief} from ${name}, free.`, ` ${brief} from ${name}.`, ` ${brief}, free, no sign-up.`, ` ${brief}, free.`]);
+  return fitDesc([`See ${spot} right now${local ? ` (${local})` : ''}.`, `See ${spot} right now.`, `See ${n} right now.`], [` ${kind}${often}${there ? ', with ' + there : ''}. Free, no sign-up.`, ` ${kind}${often}. Free, no sign-up.`, ` ${kind}${often}. Free.`, ` ${kind}.`]);
 };
 const fmtCoord = (la, lo) => `${Math.abs(la).toFixed(2)}°${la >= 0 ? 'N' : 'S'}, ${Math.abs(lo).toFixed(2)}°${lo >= 0 ? 'E' : 'W'}`;
 // Short answers built only from what we actually know about the cam. Shown on the page and mirrored in FAQPage markup.
@@ -1822,7 +1825,11 @@ const watchNow = n => n ? `: watch ${many(n)} ${n === 1 ? 'camera' : 'cameras'} 
 const ogOf = l => { const c = l.find(c => awake(c) && isYT(c)) || l.find(c => awake(c) && !isFW(c)); return c ? sharePic(c) : null; };
 const livecount = l => l.filter(c => awake(c) && !(c.type === 'image' && !c.isMjpeg)).length;
 // One description shape for every place page: long enough to say something, and true for 1 cam or 200.
-const hubDesc = (n, where, cats, local, prep = 'in') => !n ? `The webcams we know ${prep} ${where}${local ? ` (${local})` : ''} are resting: they have stopped for now. See what they show, and the live cams close by. Free to watch, no sign-up.` : `Watch ${many(n)} live ${n === 1 ? 'webcam' : 'webcams'} ${prep} ${where} right now${local ? ` (${local})` : ''}${cats.length ? `: ${cats.slice(0, 3).join(', ')}${cats.length >= 3 ? ' and more' : ''}` : ''}. Pick a camera and see what is happening there this very minute. Free to watch, no sign-up.`;
+const FREE_ENDS = [' Pick a camera and see what is happening there this minute. Free, no sign-up.', ' See what is happening there this minute. Free, no sign-up.', ' Free to watch, no sign-up.', ' Free to watch.'];
+const hubDesc = (n, where, cats, local, prep = 'in') => {
+  const loc = local ? ` (${local})` : '', list = k => cats.length && k ? `: ${cats.slice(0, k).join(', ')}${cats.length > k || cats.length >= 3 ? ' and more' : ''}` : '', first = (l, k) => `Watch ${many(n)} live ${n === 1 ? 'webcam' : 'webcams'} ${prep} ${where} right now${l}${list(k)}.`;
+  return n ? fitDesc([first(loc, 3), first('', 3), first(loc, 2), first('', 2), first('', 0)], FREE_ENDS) : fitDesc([`The webcams we know ${prep} ${where}${loc} are resting: they have stopped for now.`, `The webcams we know ${prep} ${where} are resting for now.`], [' See what they show, and the live cams close by. Free, no sign-up.', ' See what they show, and the live cams close by.']);
+};
 
 // "Live webcams in <country>" the way people there type it (Search Console: "cameras portugal ao vivo", "webkamera").
 const LOCAL_HUB = { PT: ['pt', 'Webcams ao vivo em Portugal'], BR: ['pt', 'Câmeras ao vivo no Brasil'], ES: ['es', 'Webcams en directo en España'], FR: ['fr', 'Webcams en direct en France'],
@@ -2087,7 +2094,7 @@ for (const t of hubThemes) {
   const countries = [...new Set(list.filter(awake).map(c => c.countryLabel).filter(Boolean))], from = countries.length ? ` from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'}` : '';
   writeHub({ dir: 'theme', slug: t.slug, list, say, lede: tip, chips: t.slug === 'snow-stake-cams' ? skiChips() : partChips(list, 'theme=' + t.slug, t.slug === 'national-parks'),
     title: `${pageName}: watch ${many(n)} now | Watch This Cam`,
-    desc: `${what}: ${many(n)} live cameras${from}, free to watch right now on Watch This Cam.${pickLine(list, say)}`,
+    desc: fitDesc([what, pageName].map(w => `${w}: ${many(n)} live cameras${from}, free to watch right now.`), [' See what is happening there this minute, no sign-up.', ' No sign-up.']),
     h1: pageName,
     intro: `${what}. ${many(n)} live cameras${from}${live ? `, ${live} of them live video` : ''}.${restLine(list)}${pickLine(list, say)}`,
     crumbsHtml: `<a href="/">Home</a> › <a href="/browse.html">Browse</a> › ${esc(t.name)}`,
@@ -2110,7 +2117,7 @@ for (const a of SKI) {
   const states = [...new Set(list.filter(awake).map(c => c.state).filter(st => hubStateSet.has(st)))].map(goState), regions = [...new Set(list.map(c => c.region).filter(r => r && r.cc === 'CA'))].map(goRegion), lands = [...new Set(list.map(c => c.country))].filter(co => countrySlug[co]).map(goCountry);
   writeHub({ dir: 'ski', slug: a.slug, list, say, lede: a.text, all: '/browse?kind=ski',
     title: a.title + (a.title.length > 42 ? '' : `: watch ${n} now`) + ' | Watch This Cam',
-    desc: `Live ski cams ${a.at}: ${groups.slice(0, 5).map(g => g[0].split(': ')[0]).join(', ')} and more. See the slopes and the lifts right now, and the new snow in the forecast, resort by resort. ${n} cams, free, no sign-up.`,
+    desc: fitDesc([5, 4, 3, 2].map(k => `Live ski cams ${a.at}: ${groups.slice(0, k).map(g => g[0].split(': ')[0]).join(', ')} and more.`), [` The slopes, the lifts and the snow in the forecast: ${n} cams, free, no sign-up.`, ` The slopes, the lifts and the snow forecast. ${n} cams, free.`]),
     h1: 'Live ski cams ' + a.at,
     intro: `${many(n)} live ski cams${live ? `, ${live === n ? 'all' : live} of them live video` : ''}.${restLine(list)}${pickLine(list, say)}`,
     crumbsHtml: `<a href="/">Home</a> › <a href="/kind/ski.html">${esc(CATS.ski)}</a> › ${esc(a.short)}`,
@@ -2129,7 +2136,7 @@ for (const r of hubRegions) {
   const towns = byNumber(hubCities.filter(d => cityRegion[d.slug] === r).map(goCity));
   writeHub({ dir: 'region', slug: r.slug, list, say, where: r.at, lede: r.lede, chips: n > LONG ? hubChips(r.at, id, list, towns, 'Towns and places') : '',
     title: (t => t.length > 48 ? t : t + watchNow(n))(r.full + ' Live Webcams'),
-    desc: `Watch ${many(n)} live webcams ${where} right now. ${r.lede} Free to watch, no sign-up.`,
+    desc: (w => fitDesc([`${w} ${r.lede}`, `${w} ${r.lede.split(/(?<=[.!?]) (?=[A-Z])/)[0]}`, w], FREE_ENDS.slice(1)))(`Watch ${many(n)} live webcams ${where} right now.`),
     h1: `Live webcams ${r.full === r.name ? r.at : r.at.replace(r.name, r.full)}`,
     intro: `${many(n)} live ${n === 1 ? 'camera' : 'cameras'}${topCats.length ? `: ${topCats.join(', ')}` : ''}.${live ? ` ${live === n ? 'All' : live} of them ${live === 1 ? 'is' : 'are'} live video.` : ''}${restLine(list)}${pickLine(list, say)}`,
     crumbsHtml: `<a href="/">Home</a> › <a href="/place/${countrySlug[r.cc]}.html">${esc(land)}</a> › ${esc(r.name)}`,
