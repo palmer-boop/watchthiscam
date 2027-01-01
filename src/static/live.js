@@ -77,6 +77,52 @@ if(mode==='snow'){(function(){
  snowAt(P,P.length,function(r){c=r;paint();});
 })();}
 
+// ---- Cams inside a warning of the US National Weather Service. warnpts.js: [id, name, place, picture, lat, lon, forecast zone, county, number of the time zone, 1 = plays on a wall + 2 = at the water], the best first ----
+if(mode==='storm'){(function(){
+ var P=window.WARNPTS||[],TZ=window.WARNTZ||[],open={},was=null,
+ // what we show, the most serious first; a 1 at the end: only for cams at the water, because such a warning covers the whole county
+ K=[['Tornado Warning','🌪️','A tornado has been seen, or shows up on the radar.'],['Tsunami Warning','🌊','Big waves after an earthquake may reach this coast.'],['Extreme Wind Warning','🌀','The worst winds of a hurricane are about to arrive.'],
+  ['Hurricane Warning','🌀','Hurricane winds are expected within a day and a half, or are there now.'],['Storm Surge Warning','🌊','A storm is pushing the sea inland, or is about to.',1],['Tropical Storm Warning','🌀','Winds of a tropical storm are expected within a day and a half, or are there now.'],
+  ['Flash Flood Warning','🌊','Water is rising fast, or is about to.'],['Severe Thunderstorm Warning','⛈️','Large hail, or gusts of 58 miles an hour and more.'],['Blizzard Warning','🌨️','Hours of wind and blowing snow, with hardly any view.'],['Ice Storm Warning','🧊','Freezing rain covers roads, trees and power lines with ice.'],
+  ['Snow Squall Warning','🌨️','A short, sharp burst of snow and wind. Bad news on the road.'],['Winter Storm Warning','❄️','Heavy snow or ice.'],['Lake Effect Snow Warning','❄️','Heavy snow in narrow bands beside the Great Lakes.'],['Flood Warning','🌊','A river or stream is over its banks, or soon will be.'],
+  ['Coastal Flood Warning','🌊','The sea comes over the shore at high tide.',1],['Lakeshore Flood Warning','🌊','The wind pushes the lake over its shore.',1],['High Wind Warning','💨','Strong wind for hours, or gusts of 58 miles an hour and more.'],['Dust Storm Warning','💨','Blowing dust, with hardly any view.'],
+  ['High Surf Warning','🌊','Big and dangerous waves on the beaches.',1],['Extreme Cold Warning','🥶','Dangerously cold air.'],['Extreme Heat Warning','🥵','Dangerous heat.']],
+ URL='https://api.weather.gov/alerts/active?status=actual&event='+K.map(function(k){return encodeURIComponent(k[0]);}).join(',');
+ function within(g,la,lo){return (g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[]).some(function(p){for(var r=p[0],c=false,i=0,j=r.length-1;i<r.length;j=i++){var a=r[i],b=r[j];if((a[1]>la)!==(b[1]>la)&&lo<(b[0]-a[0])*(la-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;});}
+ function there(t,z,o){o.timeZone=z;try{return new Date(t).toLocaleString('en-US',o);}catch(e){delete o.timeZone;return new Date(t).toLocaleString('en-US',o);}}
+ function hour(t,z){return there(t,z,{hour:'numeric',minute:'2-digit'}).replace(':00','').replace(/\s?([AP])M/,function(_,x){return ' '+x.toLowerCase()+'m';});}
+ function day(t,z){var d=there(t,z,{weekday:'short'});return d===there(Date.now(),z,{weekday:'short'})&&t-Date.now()<864e5?'there':d+', there';}
+ // the warnings of one cam, the most serious first: {k: number of the kind, a: start, z: end or 0}
+ function sort(feat,now){
+  var shape=[],zone={};
+  feat.forEach(function(f){var p=f.properties,k=-1,i,o;for(i=0;i<K.length;i++)if(K[i][0]===p.event)k=i;if(k<0||p.messageType==='Cancel')return;
+   o={k:k,a:Date.parse(p.onset||p.effective)||0,z:Date.parse(p.ends)||0,x:Date.parse(p.expires)||0};if(o.z?o.z<now:o.x&&o.x<now&&f.geometry)return;
+   if(f.geometry){o.g=f.geometry;shape.push(o);}else((p.geocode||{}).UGC||[]).forEach(function(u){(zone[u]=zone[u]||[]).push(o);});});
+  return P.map(function(p,i){var l=shape.filter(function(o){return within(o.g,p[4],p[5]);}).concat(zone[p[6]]||[],zone[p[7]]||[]).filter(function(o){return !K[o.k][3]||p[9]>1;});l.sort(function(x,y){return (x.a>now)-(y.a>now)||x.k-y.k||(y.z||9e15)-(x.z||9e15);});return l.length?{p:p,i:i,w:l[0],l:l}:null;}).filter(Boolean);
+ }
+ function list(a,now,later){   // in daylight first, then the best pictures; never more than two of one place among the first twelve
+  var seen={},html='',n=later?'later':a[0].w.k,cut=open[n]?a.length:12;
+  a.forEach(function(o){o.d=sunAlt(o.p[4],o.p[5],now)>-4?0:1;});a.sort(function(x,y){return x.d-y.d||x.i-y.i;});
+  a.forEach(function(o,i){seen[o.p[2]]=(seen[o.p[2]]||0)+1;o.s=o.d*1e5+i+(seen[o.p[2]]>2?1e4:0);});a.sort(function(x,y){return x.s-y.s;});
+  a.slice(0,cut).forEach(function(o,i){var z=TZ[o.p[8]]||'America/New_York',w=o.w,also=[];o.l.forEach(function(x){if(x.k!==w.k&&also.indexOf(K[x.k][0])<0)also.push(K[x.k][0]);});
+   html+=row(i+1,'/cam/'+o.p[0]+'.html',o.p[3],o.p[1],(later?K[w.k][0]+'. ':'')+o.p[2]+(o.d?', dark there now':'')+(also.length&&!later?'. Also: '+also.slice(0,2).join(', '):''),later?'from '+hour(w.a,z):w.z?'until '+hour(w.z,z):'for now',later?day(w.a,z):w.z?day(w.z,z):'no end given');});
+  return html+(a.length>cut?'<p class="rankall"><button class="btn ghost" type="button" data-all="'+n+'">Show all '+a.length+'</button></p>':'');
+ }
+ function paint(feat,at){
+  var now=at,all=sort(feat,now),on=all.filter(function(o){return o.w.a<=now;}),to=all.filter(function(o){return o.w.a>now&&o.w.a<now+36*36e5;}),html='',wall=[],k,kinds=[];
+  for(k=0;k<K.length;k++){var a=on.filter(function(o){return o.w.k===k;});if(!a.length)continue;kinds.push([a.length,K[k][0]]);html+='<h2 class="rankhead">'+K[k][1]+' '+K[k][0]+'</h2><p class="rankwhat">'+K[k][2]+'</p>'+list(a,now);wall=wall.concat(a.filter(function(o){return o.p[9]&1;}).slice(0,6));}
+  if(to.length)html+='<h2 class="rankhead">On the way</h2><p class="rankwhat">Here a warning starts later.</p>'+list(to,now,1);
+  var top=kinds.slice().sort(function(x,y){return y[0]-x[0];})[0];$('big').textContent=on.length;
+  $('bigtxt').textContent='of the '+P.length.toLocaleString('en')+' US cams we check '+(on.length===1?'is':'are')+' inside a weather warning right now'+(kinds.length?', '+(kinds.length<2?'for a ':top[0]*2>on.length?'most of them for a ':'most often for a ')+top[1]:'')+(to.length?'. Another '+to.length+(to.length===1?' has':' have')+' one on the way':'')+'.';
+  if(html!==was){was=html;$('rank').innerHTML=html||'<p class="note">It is quiet: no cam of ours is inside a warning at the moment. The cams below are good ones for when the weather turns.</p>';}
+  var b=$('stormwall');if(b){b.hidden=wall.length<4;b.href='/wall#cams='+wall.slice(0,24).map(function(o){return o.p[0];}).join(',')+'&n='+[12,9,6,4].filter(function(x){return x<=wall.length;})[0];}
+  $('stamp').textContent='Checked at '+clock(new Date(at))+' your time. The page looks again every five minutes.';
+  $('rank').onclick=function(e){var t=e.target.getAttribute&&e.target.getAttribute('data-all');if(t){open[t]=1;paint(feat,at);}};
+ }
+ function ask(){fetch(URL,{headers:{Accept:'application/geo+json'}}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){paint(j.features||[],Date.now());}).catch(function(){if(was!==null)return;$('big').textContent='';$('bigtxt').textContent='';$('rank').innerHTML='<p class="note">The weather service did not answer just now. The page tries again in a few minutes.</p>';});}
+ ask();setInterval(function(){if(!document.hidden)ask();},300000);
+})();}
+
 // ---- The menu page: the boxes that can say something about this minute without much asking do so. Without an answer a box keeps its own line and picture. ----
 if(mode==='menu'){(function(){
  function tell(k,text,src){var b=document.querySelector('[data-fact="'+k+'"]');if(!b)return;b.querySelector('span').textContent=text;var i=b.querySelector('img');

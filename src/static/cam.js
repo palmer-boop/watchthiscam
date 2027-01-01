@@ -153,6 +153,17 @@ if(located&&$('nowwx')&&window.fetch){(function(){
   try{sessionStorage.setItem(key,JSON.stringify({at:Date.now(),d:o}))}catch(e){}paintWx(o);
  }).catch(function(){var a=$('nowwx');if(a)a.textContent='Not available';});})();}
 
+// US cams: is a warning of the National Weather Service in force at this very spot? Then a line over the weather says so, with the way to all our cams inside one (/live/storms; the same kinds in the same order as in live.js).
+if(located&&$('now')&&$('now').getAttribute('data-nws')&&window.fetch){(function(){
+ var n=$('now'),sea=n.getAttribute('data-nws')==='2',K='Tornado|Tsunami|Extreme Wind|Hurricane|Storm Surge|Tropical Storm|Flash Flood|Severe Thunderstorm|Blizzard|Ice Storm|Snow Squall|Winter Storm|Lake Effect Snow|Flood|Coastal Flood|Lakeshore Flood|High Wind|Dust Storm|High Surf|Extreme Cold|Extreme Heat'.split('|');
+ fetch('https://api.weather.gov/alerts/active?status=actual&point='+n.getAttribute('data-at')).then(function(r){return r.ok?r.json():{};}).then(function(j){
+  var t=Date.now(),b=null;(j.features||[]).forEach(function(f){var p=f.properties||{},e=p.event||'',k=/ Warning$/.test(e)?K.indexOf(e.slice(0,-8)):-1,z=Date.parse(p.ends||p.expires)||0;
+   if(k<0||(!sea&&/Surge|Coastal|Lakeshore|Surf/.test(e))||p.messageType==='Cancel'||Date.parse(p.onset||p.effective)>t||(z&&z<t))return;if(!b||k<b.k)b={k:k,e:e,z:Date.parse(p.ends)||0};});
+  if(!b)return;var a=document.createElement('a'),day='';a.className='nowstripe here nws';a.href='/live/storms';a.innerHTML='<b>⚠️ '+b.e+'</b><span></span><em>All storm cams →</em>';
+  if(b.z)try{day=' on '+new Date(b.z).toLocaleDateString('en-GB',tz?{weekday:'long',timeZone:tz}:{weekday:'long'});}catch(x){}
+  a.querySelector('span').textContent='in force here'+(b.z?' until '+fmtTime(new Date(b.z))+day:'');n.parentNode.insertBefore(a,n);
+ }).catch(function(){});})();}
+
 // Smart surf: skip cams where it's night there
 var sn=$('skipnight');
 function paintSmart(){sn.classList.toggle('on',smart());sn.innerHTML=(smart()?'☀ ':'🌙 ')+'skip night';}

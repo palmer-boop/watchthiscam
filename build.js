@@ -1108,7 +1108,7 @@ ${hubStates.length >= 4 ? `<div class="section-head"><h2>USA by state</h2></div>
 <div class="guidegrid three">
 <a class="guidecard" href="/live/sunset.html"><b>Watch a sunset right now</b><span>Live cams where the sun is going down</span></a>
 <a class="guidecard" href="/live/warmest.html"><b>The warmest cams in the world right now</b><span>Ranked by live temperature</span></a>
-<a class="guidecard" href="/live/coldest.html"><b>The coldest cams in the world right now</b><span>Ranked by live temperature</span></a>
+<a class="guidecard" href="/live/storms.html"><b>Live storm cams</b><span>Inside a weather warning right now</span></a>
 <a class="guidecard" href="/live/snowing.html"><b>Where is it snowing right now?</b><span>Live cams with snow falling</span></a>
 <a class="guidecard" href="/live/northern-lights.html"><b>Northern lights tonight</b><span>Live aurora forecast and cams in the dark</span></a>
 <a class="guidecard" href="/live/earthquakes.html"><b>Earthquakes this week</b><span>Live map and the nearest cams</span></a>
@@ -1448,6 +1448,14 @@ const EVENTS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 
 const TODAY = new Date().toISOString().slice(0, 10);
 const NOW_ON = EVENTS.filter(ev => ev.status === 'live' && (!ev.until || ev.until >= TODAY)).map(ev => { const ids = new Set(ev.sections.flatMap(s => s.ids || [])); return { ev, ids, n: cams.filter(c => ids.has(c.id) && awake(c)).length }; }).filter(x => x.n >= 3);
 const nowLines = l => l.map(({ ev, n }) => `\n<a class="nowstripe here" href="/news/${ev.slug}.html" data-until="${ev.front || ev.until || ''}"><span class="livedot"></span><b>Happening now</b><span>${esc(ev.short || ev.title)}: see all ${n} cams</span><em>Watch →</em></a>`).join('') + (l.length ? `\n<script>(function(){var d=new Date().toISOString().slice(0,13);[].forEach.call(document.querySelectorAll('.here[data-until]'),function(e){var u=e.dataset.until;if(u&&d>=(u.length<11?u+'T24':u))e.style.display='none'})})();</script>` : '');
+// Cams that look at something indoors: the weather outside means nothing there.
+const SNOW_NOT = new Set(['indoors', 'churches', 'underwater', 'zoos-and-aquariums', 'cat-cams', 'dog-cams']), outdoors = c => !c.themes.some(t => SNOW_NOT.has(t)) && !['space', 'bar', 'other'].includes(c.category) && !/\bindoors\b|\broom\b|\binside a\b|\btank\b|science centre|Academy of Sciences|Butterfly Conservatory|Moody Gardens/i.test(c.name);
+// Warnings of the US National Weather Service, for the page /live/storms and a line on the cam pages. research/nws-zones.json has the forecast zone and the county of every US cam (Puerto Rico and the US Virgin
+// Islands too) and, for a cam out on a pier, the nearest spot on land: the warnings for the coast are for the land. Made by research/nws-zones.js, to be run again after new US cams came in.
+const NWS = (() => { const f = path.join(ROOT, 'research', 'nws-zones.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)) : {}; })();
+const nwsSpot = c => { const z = c.mla != null && /^(exact|city)$/.test(c.loc) && outdoors(c) ? NWS[c.mla.toFixed(2) + ',' + c.mln.toFixed(2)] : null; return z && z[0] && !/^(AM|AN|GM|LC|LE|LH|LM|LO|LS|PH|PK|PM|PS|PZ|SL)Z/.test(z[0]) ? { zone: z[0], county: z[1], at: z.length > 2 ? [z[2], z[3]] : [c.mla, c.mln], sea: /^(beach|surf|harbour)$/.test(c.category) } : null; };
+// cam.js asks for a warning at the very spot; 2 = at the water, where warnings for the coast count as well
+const nwsOf = c => { const s = nwsSpot(c); return s ? ` data-nws="${s.sea ? 2 : 1}" data-at="${s.at.join(',')}"` : ''; };
 const nowOfCam = c => nowLines(NOW_ON.filter(x => x.ids.has(c.id)));
 const nowOfHub = (list, least = 5) => nowLines(NOW_ON.filter(x => { const n = list.filter(c => x.ids.has(c.id)).length; return n >= least || n >= 2 && n * 10 >= list.length; }));   // five of its cams, or every tenth
 
@@ -1517,7 +1525,7 @@ ${c.strip || pano(c) ? '<p class="turnhint">This is a wide view. Drag the pictur
 ${RESTING[c.id] ? `<p class="resting"><b>${OWNSITE(c) ? ownYT(c) ? `This one is on YouTube, not here.` : `This one is on its owner’s website, not here.` : OWN_PAGE[c.id] ? `This one plays on YouTube, not here.` : ONYT(c) ? `This one only plays on YouTube now.` : `This cam is having a rest.`}</b> ${ownTurn(c) ? `${esc(c.channel)} starts a new stream ${turnOften(c)}, each under a new address, so we cannot keep it playing here. <a href="${OWNSITE(c)}" target="_blank" rel="noopener">See what is live on the channel now</a>.` : OWNSITE(c) ? `${esc(c.channel)} ${ownYT(c) ? 'asks other websites not to show this stream without permission' : 'does not want its pictures shown on other sites'}, so we only give you the way there: <a href="${OWNSITE(c)}" target="_blank" rel="noopener">${ownYT(c) ? 'watch it on YouTube' : 'open the camera page'}</a>.` : ONYT(c) ? `Its owner has turned off showing it on other websites. <a href="https://www.youtube.com/watch?v=${c.videoId}" target="_blank" rel="noopener">Watch it on YouTube</a>${OWN_PAGE[c.id] ? ` or see <a href="${OWN_PAGE[c.id]}" target="_blank" rel="noopener">${esc(c.channel)}’s own webcam page</a>` : ''}.` : RESTING[c.id].note ? esc(RESTING[c.id].note) : RESTING[c.id].last ? `Its last new picture was on ${new Date(RESTING[c.id].last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'It was not sending anything when we last checked.'}${OWNSITE(c) || RESTING[c.id].note ? '' : ' We keep its page in case it comes back.'} ${instead.length ? `<span class="instead">On now close by: ${instead.map(o => `<a href="/cam/${o.id}.html">${esc(o.name)}</a>`).join('')}</span>` : near.length || related.length ? `<a href="#others">${near.length ? 'See the cams nearby' : 'See more cams like this'}</a>` : '<a href="/random.html">Try another cam</a>'}</p>` : ''}
 ${awake(c) ? `<p class="about">${esc(c.blurb)}</p>` : ''}${NOTES[c.id] ? `\n<p class="about placenote">${esc(NOTES[c.id])}</p>` : ''}${dayAt(c) ? `\n<figure class="byday"${dayAt(c)} hidden><img data-src="${esc(dayPic(c))}" alt="${esc(c.name)} by daylight" width="400" height="224"><figcaption>It is dark there now. ${ownDay(c) ? `This is what it looks like by day: a picture from ${new Date(ownDay(c)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.` : 'This is the last picture this camera took by daylight.'}</figcaption></figure>` : ''}
 ${angles.length ? `<p class="angles"><span>${c.loc === 'exact' ? 'Other cameras right here' : 'More from this spot'}</span>${angles.map(a => `<a href="/cam/${a.id}.html">${esc(a.name)}</a>`).join('')}</p>` : ''}
-${hasNow ? `<div class="nowstrip" id="now">
+${hasNow ? `<div class="nowstrip" id="now"${nwsOf(c)}>
 <div><span>Local time</span><b id="nowtime">&nbsp;</b></div>
 <div><span>Weather ${c.loc === 'exact' ? 'at the camera' : (/^near /.test(townOf(c)) ? '' : 'in ') + esc(townOf(c))}</span><b id="nowwx">&nbsp;</b><i id="nowwx2"></i></div>
 <div><span>Sunrise</span><b id="nowrise">&nbsp;</b></div>
@@ -2212,7 +2220,6 @@ const nowPts = (() => {
 fs.writeFileSync(path.join(DIST, 'nowpts.js'), 'window.NOWPTS=' + JSON.stringify(nowPts) + ';');
 // The snow page asks about 240 other spots, where it is likely to snow at this time of year: every ski area, then mountains, then towns in the cold parts of the
 // world, spread out. One spot stands for a whole resort; the other cams right there (7th field: [id, name]) share its answer, so they cost the weather service nothing.
-const SNOW_NOT = new Set(['indoors', 'churches', 'underwater', 'zoos-and-aquariums', 'cat-cams', 'dog-cams']);
 const snowPts = (() => {
   const month = new Date().getMonth(), up = c => month > 4 && month < 9 ? -c.mla : c.mla;   // from June to September the winter is in the south
   const fit = cams.filter(c => awake(c) && (c.loc === 'exact' || c.loc === 'city') && !['space', 'bar', 'other', 'traffic'].includes(c.category) && !c.themes.some(t => SNOW_NOT.has(t)) && !/\binside\b|indoor|\broom\b|studio|barn|stable|office/i.test(c.name));
@@ -2284,7 +2291,7 @@ const LIVE_PAGES = [
     desc: 'Live webcams where snow is falling right now, heaviest first, checked every time you load the page. Plus the ski resorts with the most new snow in the forecast.',
     intro: 'Want to watch it snow? We check the weather at our ski and mountain cams and in the colder towns, and list the ones where snow is falling right now. The ones in daylight come first, with the heaviest snow on top. Click any one to watch it live.' },
 ];
-const liveNav = cur => `<nav class="linkrow" style="margin:0 0 18px">${[...LIVE_PAGES.map(l => [l.slug, l.nav]), ['northern-lights', 'Northern lights tonight'], ['earthquakes', 'Earthquakes this week']].filter(x => x[0] !== cur).map(x => `<a href="/live/${x[0]}.html">${x[1]}</a>`).join('')}<a href="/new.html">Newest cams</a></nav>`;
+const liveNav = cur => `<nav class="linkrow" style="margin:0 0 18px">${[...LIVE_PAGES.map(l => [l.slug, l.nav]), ['storms', 'Storm warnings now'], ['northern-lights', 'Northern lights tonight'], ['earthquakes', 'Earthquakes this week']].filter(x => x[0] !== cur).map(x => `<a href="/live/${x[0]}.html">${x[1]}</a>`).join('')}<a href="/new.html">Newest cams</a></nav>`;
 // "8 cams, 3 live video", counted without the resting ones (area headings of the storm pages)
 const evCount = l => { const on = l.filter(awake), v = on.filter(c => !isPhoto(c)).length; return !on.length ? 'resting at the moment' : `${on.length} ${on.length === 1 ? 'cam' : 'cams'}, ${!v ? 'pictures that refresh' : v < on.length ? v + ' live video' : v === 1 ? 'live video' : 'all live video'}`; };
 const liveLd = (title, desc, p) => [
@@ -2292,7 +2299,7 @@ const liveLd = (title, desc, p) => [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' }, { '@type': 'ListItem', position: 2, name: 'Right now', item: SITE_URL + '/live/' }, ...(p === '/live/' ? [] : [{ '@type': 'ListItem', position: 3, name: title }])] }];
 const bodyLive = (html, mode) => html.replace('<body>', `<body data-live="${mode}">`);
-const liveUrls = [];
+const liveUrls = []; let WARN_N = 0;
 for (const l of LIVE_PAGES) {
   const p = `/live/${l.slug}.html`; liveUrls.push(p);
   fs.writeFileSync(path.join(DIST, 'live', l.slug + '.html'), bodyLive(head(l.metaTitle, l.desc, null, p, liveLd(l.title, l.desc, p)), l.mode) + header + `
@@ -2305,6 +2312,36 @@ ${l.sun ? `<p class="note"><span id="stamp"></span> We work out the sun's positi
 ${l.mode === 'snow' && SNOWNEXT.length ? `<div id="snowmark"></div><section id="snownext" hidden><h2 class="subhead">Where the most new snow is on the way</h2><div class="rank" id="nextrank"></div><p class="note">New snow in the forecast for the next three days, at ${SNOWNEXT.length} ski resorts with cams. It comes from weather models, for one spot at each resort. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>.</p></section>\n` : ''}${liveNav(l.slug)}
 </main>
 ${l.sun ? YTNOW() : ''}<script src="/${l.sun ? 'sunpts' : l.mode === 'snow' ? 'snowpts' : 'nowpts'}.js?v=${DATAV}"></script><script src="/live.js?v=${versionOf('live.js')}"></script>${l.mode === 'snow' && SNOWNEXT.length ? `<script>window.SNOWNEXT=${JSON.stringify(SNOWNEXT).replace(/</g, '\\u003c')}</script><script src="/snow.js?v=${versionOf('snow.js')}" defer></script>` : ''}` + footer);
+}
+// Storm warnings: the warnings of the US National Weather Service that are in force, and our cams inside them. The browser asks for the warnings (api.weather.gov, open to everyone) and looks up each cam:
+// by its forecast zone or county (NWS, above), or by the shape of the warning where it has one.
+{
+  const tz = [], tzNo = z => { if (!tz.includes(z)) tz.push(z); return tz.indexOf(z); }, pts = ORDER.filter(c => awake(c) && nwsSpot(c)), none = cams.filter(c => c.country === 'US' && c.mla != null && c.loc !== 'country' && !NWS[c.mla.toFixed(2) + ',' + c.mln.toFixed(2)]).length;
+  if (none) console.log(`Storm page: ${none} US cams have no weather zone yet: node research/nws-zones.js`);
+  fs.writeFileSync(path.join(DIST, 'warnpts.js'), 'window.WARNPTS=' + JSON.stringify(pts.map(c => [c.id, c.name, c.place.replace(/, USA$/, ''), thumb(c), ...nwsSpot(c).at, nwsSpot(c).zone, nwsSpot(c).county, tzNo(clockOf(c.tz)), (isPhoto(c) ? 0 : 1) + (nwsSpot(c).sea ? 2 : 0)])) + ';window.WARNTZ=' + JSON.stringify(tz) + ';');
+  const p = '/live/storms.html'; liveUrls.push(p); WARN_N = pts.length;
+  const title = 'Live storm cams: these are inside a weather warning right now', desc = `Live cams inside a US weather warning right now: tornado, hurricane, flood, blizzard and high wind. ${many(pts.length)} cams checked every five minutes. Free, no sign-up.`;
+  // below the list, and there without the script too: where the weather is known to turn wild, and when (the seasons as the National Weather Service and NOAA give them). The first cam of a place that is awake.
+  const wild = [[['southernmost-point-camera-key-west-flori', 'key-west-harbor-from-ptztv'], 'hurricanes', 'June to November'], [['the-galveston-seawall', 'galveston-texas'], 'hurricanes', 'June to November'], [['nags-head-outer-banks', 'kitty-hawk-outer-banks'], 'nor’easters', 'September to April'],
+    [['oklahoma-city', 'oklahoma-city-freight-trains-and-the-distant-skyline'], 'tornadoes', 'most in May and early June'], [['wichita-kansas'], 'thunderstorms', 'spring and summer'], [['tucson', 'tucson-the-city-below-the-santa-catalina-mountains'], 'monsoon storms', 'mid June to September'],
+    [['boreal-california-busy-slopes-on-donner-summit', 'truckee-river-bridge-and-ski-slopes'], 'heavy snow', 'November to April'], [['lake-erie-the-beach-just-south-of-buffalo', 'buffalo-toronto-public-media-roof'], 'lake effect snow', 'November to February'], [['duluth-canal', 'duluth-the-lighthouse-cam'], 'gales on the lake', 'most in autumn'],
+    [['mount-washington-observatory-deck', 'mount-washington-observatory-the-view-west'], 'wind and ice', 'all winter'], [['seaside-oregon-the-beach', 'newport-oregon-yaquina-bay-and-its-bridge'], 'big waves', 'November to February'], [['banzai-pipeline-surf-north-shore-oahu-ha'], 'giant surf', 'November to February'],
+  ].map(x => [x[0].map(id => pts.find(c => c.id === id)).find(Boolean), x[1], x[2]]).filter(x => x[0]);
+  fs.writeFileSync(path.join(DIST, 'live', 'storms.html'), bodyLive(head('Live storm cams: inside a US weather warning right now', desc, null, p, liveLd(title, desc, p)), 'storm') + header + `
+<main class="wrap article">
+<nav class="crumbs"><a href="/">Home</a> › <a href="/live/">Right now</a> › Storm warnings now</nav>
+<div class="hubhead"><h1>${esc(title)}</h1><p class="lede">We ask the US National Weather Service as you open this page, and list our cams that are inside a warning. The most serious come first.</p><div class="actions"><a class="btn" id="stormwall" href="/wall" hidden>📺 Watch them on one wall</a></div></div>
+<div class="bignum"><b id="big">…</b><span id="bigtxt">Checking the weather warnings at ${many(pts.length)} cams…</span></div>
+<div class="rank" id="rank"></div>
+<p class="note"><span id="stamp"></span> The warnings are those of the <a href="https://www.weather.gov/" target="_blank" rel="noopener">US National Weather Service</a>. Most of them cover a whole county or more, so it can be quieter at a cam than the warning says. If you are there yourself, go by the official warning, not by this page.</p>
+<h2 class="subhead">Where the weather turns wild, and when</h2>
+<div class="rank">${wild.map(([c, what, when], i) => `<a class="rankrow" href="/cam/${c.id}.html"><span class="rk">${i + 1}</span><img loading="lazy" ${ONERR} src="${thumb(c)}" alt=""><span class="nm"><b>${esc(c.name)}</b><i>${esc(c.place.replace(/, USA$/, ''))}</i></span><span class="val">${what}<small>${when}</small></span></a>`).join('')}</div>
+<h2 class="subhead">Watch or warning?</h2>
+<p class="tip">A <b>watch</b> means it could happen in the next hours or days. A <b>warning</b> means it is happening, or about to. This page only lists warnings.</p>
+<p class="tip" style="margin-bottom:24px"><b>And in Ireland and Britain?</b> There the warnings come in yellow, orange (amber in Britain) and red, from <a href="https://www.met.ie/warnings" target="_blank" rel="noopener">Met Éireann</a> and the <a href="https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings" target="_blank" rel="noopener">Met Office</a>. For our cams there: <a href="/place/ireland">Ireland</a> and <a href="/place/uk">the UK</a>.</p>
+${liveNav('storms')}
+</main>
+<script src="/warnpts.js?v=${DATAV}"></script><script src="/live.js?v=${versionOf('live.js')}"></script>` + footer);
 }
 // Northern lights: NOAA's Kp index + the cams far enough north to see them.
 {
@@ -3348,6 +3385,7 @@ ${ev.map !== false ? '<script src="https://cdnjs.cloudflare.com/ajax/libs/leafle
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › Happening now</nav>
 <div class="hubhead"><h1>Happening now</h1><p>When something big is going on and our cameras can see it, we gather them on one page with the official warnings. For the everyday version, see <a href="/live/">Right now</a>.</p></div>
+<a class="nowstripe" style="margin:0 0 22px" href="/live/storms.html"><b>⛈️ Storm cams</b><span>US cams that are inside a weather warning this minute</span><em>Watch →</em></a>
 ${shown.length ? `<div class="menugrid">\n${shown.map(row).join('\n')}\n</div>\n<script>(function(){var d=new Date().toISOString().slice(0,10);[].forEach.call(document.querySelectorAll('.menucard[data-until]'),function(e){if(d>e.dataset.until)e.querySelector('span').textContent=e.dataset.day;});})();</script>\n${MENUPICK}` : '<p class="note">Nothing big near our cameras at the moment.</p>'}
 ${hubFooter}
 </main>` + footer);
@@ -3355,16 +3393,16 @@ ${hubFooter}
 { const used = new Set(), pics = l => menuImg(l, used), ev = [...liveEvents].sort((x, y) => (y.until || '9').localeCompare(x.until || '9'))[0] || EVENTS.filter(e => newsUrls.includes(`/news/${e.slug}.html`)).sort((x, y) => y.published.localeCompare(x.published))[0], kinds = (...k) => ORDER.filter(c => k.includes(c.category));
   const lists = { sunset: kinds('beach', 'harbour'), sunrise: kinds('beach', 'harbour', 'surf'), warm: kinds('beach').filter(c => Math.abs(c.mla) < 20), cold: kinds('nature', 'mountain', 'city').filter(c => c.mla > 60 && !c.themes.includes('northern-lights')), snow: kinds('ski') };
 // "Right now" index
-fs.writeFileSync(path.join(DIST, 'live', 'index.html'), bodyLive(head('Right now: live weather, aurora and earthquakes over the cams | Watch This Cam', 'What is happening right now where the cameras are: sunsets and sunrises, the warmest and coldest cams, tonight’s northern lights forecast and this week’s earthquakes.', null, '/live/', liveLd('Right now', 'Live data laid over the cams.', '/live/')), 'menu') + header + `
+fs.writeFileSync(path.join(DIST, 'live', 'index.html'), bodyLive(head('Right now: live weather, aurora and earthquakes over the cams | Watch This Cam', 'What is happening right now where the cameras are: sunsets and sunrises, the warmest and coldest cams, cams inside a storm warning, tonight’s northern lights and this week’s earthquakes.', null, '/live/', liveLd('Right now', 'Live data laid over the cams.', '/live/')), 'menu') + header + `
 <main class="wrap">
 <nav class="crumbs"><a href="/">Home</a> › Right now</nav>
 <div class="hubhead"><h1>Right now</h1><p>What is happening this minute where the cameras are.</p></div>
 <div class="menugrid">
 ${LIVE_PAGES.map(l => menuBox(`/live/${l.slug}.html`, l.nav, esc(l.sub), pics(lists[l.mode]), l.mode)).join('\n')}
 ${menuBox('/news/', 'Happening now', liveEvents[0] ? 'Now: ' + esc(ev.short || ev.title) : 'Big events, through the cams that can see them', ev ? pics(ev.cams) : '')}
+${menuBox('/live/storms.html', 'Storm warnings now', many(WARN_N) + ' US cams, checked every five minutes', pics(ORDER.filter(c => c.country === 'US' && ['mountain', 'harbour'].includes(c.category))))}
 ${menuBox('/live/northern-lights.html', 'Northern lights tonight', 'NOAA forecast + cams in the dark', pics(ORDER.filter(c => c.themes.includes('northern-lights'))), 'aurora')}
 ${menuBox('/live/earthquakes.html', 'Earthquakes this week', 'Live map + the nearest cams', pics(kinds('volcano')), 'quakes')}
-${menuBox('/new.html', 'Newest cams', newest.length ? newest.length.toLocaleString('en') + ' added since launch' : 'Just added', pics(newest))}
 </div>
 ${MENUPICK}
 </main>
@@ -3393,7 +3431,7 @@ const GUIDE_TAGS = {"ring-of-fire-eclipse-february-2027":"🌑 In Argentina, Chi
     '/tv /wall#n=6&zoom=60&screen=1 302', '/tv/* /wall#n=6&zoom=60&screen=1 302', ...Object.entries(TV_WALLS).map(([a, m]) => `/tv/${a} /wall#mode=${m}&n=6&zoom=60&screen=1 302`),   // TV_WALLS; the part after # may stand in a redirect
     '/page/* / 301', '/feed/* / 301', '/comments/* / 301', '/author/* /about 301',
     '/surf /kind/surf 301', '/beach /kind/beach 301', '/beaches /kind/beach 301', '/animals /kind/wildlife 301', '/volcanoes /kind/volcano 301', '/trains /theme/railways 301', '/airports /theme/airports 301', '/ships /theme/ports-and-ships 301', '/eagles /theme/eagle-cams 301', '/churches /theme/churches 301', '/guides /guide/ 301', '/christmas /guide/christmas-live-cams 301', '/newyear /guide/new-years-eve-live-cams 301', '/sunrise /guide/sunrise-live-cams 301', '/first-sunrise /guide/sunrise-live-cams 301', ...(NEXT_ECLIPSE ? [`/eclipse /guide/${NEXT_ECLIPSE.slug} 302`] : []), '/new-year /guide/new-years-eve-live-cams 301', ...(NY_ON ? [] : ['/midnight /guide/new-years-eve-live-cams 302']), '/search /browse 301', '/cams /browse 301', '/webcams /browse 301', '/countries /places 301',   // short addresses people may type
-    '/now /live/ 301', '/right-now /live/ 301', '/ski /kind/ski 301', '/ski/ /kind/ski 301',   // what people type for the Right now pages
+    '/now /live/ 301', '/storm /live/storms 301', '/storms /live/storms 301', '/warnings /live/storms 301', '/right-now /live/ 301', '/ski /kind/ski 301', '/ski/ /kind/ski 301',   // what people type for the Right now pages
     ...[2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018].map(y => '/' + y + '/* /guide/ 301'),
     // the old numbered camera pages (/10/10.php ...): back to the button
     ...Array.from({ length: 400 }, (_, i) => '/' + (i + 1) + '/' + (i + 1) + '.php / 301'),
@@ -3543,7 +3581,7 @@ fs.writeFileSync(path.join(ROOT, 'fn-data', 'cams.js'), 'export default ' + JSON
   for (const a of SKI) P.push(['Ski cams ' + a.at, '/ski/' + a.slug, awakeIn(a.cams), 'Theme', ['ski skiing snow slopes resort', a.also, ...a.resorts.map(r => r[0].toLowerCase())].join(' ')]);
   for (const a of ARTICLES) if (articleUrls.some(u => u.p === `/guide/${a.slug}.html`)) P.push([a.title, '/guide/' + a.slug, 0, 'Guide', GUIDE_ALSO[a.slug] || '']);
   for (const l of LIVE_PAGES) P.push([l.title, '/live/' + l.slug, 0, 'Right now', '']);
-  P.push(['All places', '/places', 0, 'Page', 'every country region town list index'], ['Northern lights tonight', '/live/northern-lights', 0, 'Right now', 'aurora'], ['Earthquakes this week', '/live/earthquakes', 0, 'Right now', 'quake'], ['Newest cams', '/new', 0, 'Page', 'latest just added'], ['The cam wall', '/wall', 0, 'Page', 'tv screen many cams'], ['World map of cams', '/map', 0, 'Page', 'world map near me'],
+  P.push(['Storm warnings now', '/live/storms', 0, 'Right now', 'storm|storms|storm cams|tornado|hurricane|blizzard|flood|warning|weather warning|severe weather'], ['All places', '/places', 0, 'Page', 'every country region town list index'], ['Northern lights tonight', '/live/northern-lights', 0, 'Right now', 'aurora'], ['Earthquakes this week', '/live/earthquakes', 0, 'Right now', 'quake'], ['Newest cams', '/new', 0, 'Page', 'latest just added'], ['The cam wall', '/wall', 0, 'Page', 'tv screen many cams'], ['World map of cams', '/map', 0, 'Page', 'world map near me'],
     ...(NY_ON ? [['Follow midnight on New Year’s Eve', '/midnight', 0, 'Page', GUIDE_ALSO['new-years-eve-live-cams']]] : []));
   fs.writeFileSync(path.join(DIST, 'places.js'), 'window.WTC_PLACES=' + JSON.stringify(P) + ';');
 }
@@ -3554,7 +3592,7 @@ findPages();
 {
   const U = p => SITE_URL + p.replace(/\.html$/, '');
   const guides = ARTICLES.filter(a => articleUrls.some(u => u.p === `/guide/${a.slug}.html`));
-  const liveTitle = p => { const l = LIVE_PAGES.find(x => `/live/${x.slug}.html` === p); return l ? l.nav : /northern/.test(p) ? 'Northern lights tonight' : /earthquake/.test(p) ? 'Recent earthquakes and the nearest cameras' : p; };
+  const liveTitle = p => { const l = LIVE_PAGES.find(x => `/live/${x.slug}.html` === p); return l ? l.nav : /storms/.test(p) ? 'Live storm cams: inside a US weather warning right now' : /northern/.test(p) ? 'Northern lights tonight' : /earthquake/.test(p) ? 'Recent earthquakes and the nearest cameras' : p; };
   // Each section: a heading, then lines. A line is plain text, or [label, address] for a link.
   const S = [
     ['Camera pages', [

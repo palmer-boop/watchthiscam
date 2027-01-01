@@ -274,9 +274,9 @@ figure.byday figcaption { flex: 1 1 240px; font-size: 18px; line-height: 1.5; co
   .rankrow img { width: 92px; }
   .rankrow .nm b { font-size: 17px; }
   /* long words on the right (snow, sunsets): on a phone they go under the name */
-  [data-live="snow"] .rankrow, [data-live="sunset"] .rankrow, [data-live="sunrise"] .rankrow { grid-template-columns: 20px 92px minmax(0, 1fr); row-gap: 2px; align-items: start; }
-  [data-live="snow"] .rankrow .val, [data-live="sunset"] .rankrow .val, [data-live="sunrise"] .rankrow .val { grid-column: 3; text-align: left; white-space: normal; font-size: 17px; }
-  [data-live="snow"] .rankrow .val small, [data-live="sunset"] .rankrow .val small, [data-live="sunrise"] .rankrow .val small { display: inline-block; margin: 0; }
+  [data-live="snow"] .rankrow, [data-live="storm"] .rankrow, [data-live="sunset"] .rankrow, [data-live="sunrise"] .rankrow { grid-template-columns: 20px 92px minmax(0, 1fr); row-gap: 2px; align-items: start; }
+  [data-live="snow"] .rankrow .val, [data-live="storm"] .rankrow .val, [data-live="sunset"] .rankrow .val, [data-live="sunrise"] .rankrow .val { grid-column: 3; text-align: left; white-space: normal; font-size: 17px; }
+  [data-live="snow"] .rankrow .val small, [data-live="storm"] .rankrow .val small, [data-live="sunset"] .rankrow .val small, [data-live="sunrise"] .rankrow .val small { display: inline-block; margin: 0; }
   .kpdays { grid-template-columns: 1fr 1fr; }
   .kpdays div:nth-child(odd) { border-left: 0; padding-left: 0; }
   .kpdays div:nth-child(n + 3) { border-top: 1px solid var(--line); }
