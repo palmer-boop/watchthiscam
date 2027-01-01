@@ -196,9 +196,9 @@
     return null;
   }
   // ---- on a cast TV, and while the phone is the remote ----
-  // A TV box cannot play twelve videos together: they all stay black or it freezes. So on a TV (tvcast.js) every cam starts as a still picture, at most four of them play, and they start one
-  // after the other. A cam that is opened gets a player of its own, and the one that has played longest goes back to being a picture.
-  var CAST = (function () { try { return parent !== window && !!parent.wtcCastTv; } catch (e) { return false; } })(), most = 4, resting = false;
+  // A TV box cannot play twelve videos together: they all stay black or it freezes. So on a TV (tvcast.js) every cam starts as a still picture, at most three of them play, and they start one
+  // after the other. One more player, the stage, stands ready for the cam that opens full size: it only ever changes its video. A new player takes a TV three to four seconds.
+  var CAST = (function () { try { return parent !== window && !!parent.wtcCastTv; } catch (e) { return false; } })(), most = 3, resting = false;
   function still(c, im) {
     var v = /\/embed\/([\w-]{11})/.exec(c.src), s = /[?&]s=([^&]+)/.exec(c.src), u = '/live.svg';
     if (c.type === 'image') u = c.src;
@@ -224,8 +224,40 @@
     while (L.length && frames().length >= most) rest(L.shift().parentNode.parentNode);
     unrest(i);
   }
+  var stage = null;
+  function vid(i) { var c = shown[i], v = c && c.type === 'youtube' && /\/embed\/([\w-]{11})/.exec(c.src); return v ? v[1] : ''; }
+  function order1(fn, args) { try { stage.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: args || [] }), '*'); } catch (e) {} }
+  function ready(i) { return !!stage && !!stage._v && stage._v === vid(i) && !!stage._ok; }
+  function load(i) {
+    var v = vid(i), c = shown[i]; if (!CAST || !v) return;
+    if (!stage) {
+      stage = document.createElement('iframe'); stage.id = 'cwstage'; stage.tabIndex = -1; stage.title = 'The cam that is open';
+      stage.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture'); stage.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      stage.onload = function () { listen(stage); setTimeout(function () { listen(stage); }, 2500); };
+      stage._v = v; stage._t = Date.now(); stage.src = c.src + '&enablejsapi=1&origin=' + encodeURIComponent(location.origin); document.body.appendChild(stage);
+    } else if (stage._v !== v || stage._off && Date.now() - stage._off > 20000) {
+      stage._v = v; stage._ok = stage._gap = stage._loud = false; stage._t = Date.now(); order1('mute'); order1('loadVideoById', [v]);
+    } else if (stage._st !== 1) order1('playVideo');
+    stage._off = 0; curtain();
+  }
+  // The stage lies exactly over the cam that is open, and shows itself once the right video plays. Until then the still picture of that cam is there.
+  function curtain() {
+    if (!stage) return; var on = big >= 0 && ready(big), s = stage.style, r = on && wall.children[big].querySelector('.cw-p').getBoundingClientRect();
+    if (on) { s.left = r.left + 'px'; s.top = r.top + 'px'; s.width = r.width + 'px'; s.height = r.height + 'px'; }
+    s.opacity = on ? 1 : 0;
+  }
+  function onStage(d) {
+    var f = d.info || {}, st = f.playerState;
+    if (f.videoData && f.videoData.video_id) stage._now = f.videoData.video_id;
+    if (typeof st === 'number') { if (st !== 1) stage._gap = true; stage._st = st; }
+    if (stage._now && stage._now !== stage._v && Date.now() - stage._t > 1500) { stage._t = Date.now(); order1('loadVideoById', [stage._v]); }
+    if (stage._st !== 1 || stage._ok || (stage._now ? stage._now !== stage._v : !stage._gap)) return;
+    stage._ok = true; curtain();
+    if (big >= 0) hear(); else if (!(S.zoom && phase === 'wall' && left <= 13)) { order1('pauseVideo'); stage._off = Date.now(); }
+  }
   if (CAST) setInterval(function () {
     if (document.hidden) return;
+    if (!stage && shown.length > 1 && frames().length >= Math.min(most, shown.length)) { for (var q = 0; q < shown.length; q++) if (vid(q) && calm(q)) { load(q); break; } }
     var L = frames(), n = Date.now(), ok = L.filter(function (f) { return f._st === 1 || f._in; }).length;
     if (L.length < most) { for (var i = 0; i < shown.length; i++) if (calm(i)) { unrest(i); return; } }
     // Half of them or more do not start: this TV can do fewer. Take one away and leave it at that.
@@ -238,11 +270,13 @@
     else shown.forEach(function (c, i) { setTimeout(function () { if (!resting) unrest(i); }, i * 250); });
   };
   window.wtcWallList = function () {
-    return shown.map(function (c, i) { var f = wall.children[i] && wall.children[i].querySelector('iframe'); return { id: c.id, n: c.n, co: c.co || '', s: still(c), o: i === big ? 1 : 0, p: c.type === 'image' ? 1 : !f ? -9 : f._in ? 1 : f._st == null ? -5 : f._st }; });
+    return shown.map(function (c, i) { var f = wall.children[i] && wall.children[i].querySelector('iframe'); return { id: c.id, n: c.n, co: c.co || '', s: still(c), o: i === big ? 1 : 0, x: wall.children[i] && wall.children[i].contains(document.activeElement) && document.body.classList.contains('cw-keys') ? 1 : 0, p: c.type === 'image' ? 1 : CAST && i === big && vid(i) ? (ready(i) ? 1 : 3) : !f ? -9 : f._in ? 1 : f._st == null ? -5 : f._st }; });
   };
   // No id, or the cam that is open already: back to all of them
   window.wtcWallOpen = function (id) {
     for (var i = 0; i < shown.length; i++) if (shown[i].id === id && i !== big) { grow(i, false); return; }
+    // The phone still had a cam in its list that has just left the wall: bring it back
+    for (var k = shown.length - 1, c = id && byId[id]; c && k >= 0 && !(big >= 0 && shown[big].id === id); k--) if (k !== big && calm(k)) { swapAt(k, c); grow(k, false); return; }
     if (big >= 0) back();
   };
   // For the phone as a remote control (tvcast.js)
@@ -297,6 +331,7 @@
     if (!/youtube/.test(e.origin) || typeof e.data !== 'string') return;
     var d; try { d = JSON.parse(e.data); } catch (x) { return; }
     if (!d) return;
+    if (stage && e.source === stage.contentWindow) { onStage(d); return; }
     var fs = wall.getElementsByTagName('iframe');
     for (var i = 0; i < fs.length; i++) if (fs[i].contentWindow === e.source) {
       if (d.event === 'onError') swapEl(fs[i].parentNode.parentNode);
@@ -403,13 +438,13 @@
     }, r * 1000);
   }
   function render() {
-    big = -1; party = false; if (phase === 'hand') phase = ''; most = 4; document.body.classList.remove('cw-zoomed');
+    big = -1; party = false; if (phase === 'hand') phase = ''; most = 3; document.body.classList.remove('cw-zoomed');
     buildOrder();
     document.body.classList.toggle('cw-ny', S.mode === 'newyear' && nyShown >= 0);   // the countdown gets its own line in the strip
     var k = Math.min(S.n, order.length);
     if (S.screen) k = fitCount(k);
     shown = order.slice(0, k); ptr = k; ri = 0;
-    wall.innerHTML = '';
+    wall.innerHTML = ''; curtain();
     shown.forEach(function (c) { wall.appendChild(tile(c)); });
     layout(); sched(); show();
   }
@@ -441,10 +476,10 @@
   function grow(i, auto) {
     if (!S.screen || i < 0 || i >= shown.length || big === i) return;
     var had = big >= 0, old = big; if (had) wall.children[big].classList.remove('cw-big');
-    live(i);
+    if (!vid(i)) live(i);
     var d = wall.children[i], from = place(d);
     if (had) hush(old);
-    big = i; hear(); d.classList.remove('cw-next'); d.classList.add('cw-big'); document.body.classList.add('cw-zoomed'); if (had) sharp(old, false); sharp(i, true);
+    big = i; d.classList.remove('cw-next'); d.classList.add('cw-big'); document.body.classList.add('cw-zoomed'); if (CAST) { load(i); curtain(); } hear(); if (had) sharp(old, false); sharp(i, true);
     if (!had) glide(d, from);
     if (!auto) { party = false; phase = 'hand'; }
     // The slideshow was started with a button of the bar and the frame is still there, where nobody sees it: OK would stop the show now.
@@ -454,12 +489,12 @@
   function shrink() {
     if (big < 0) return;
     var d = wall.children[big], from = place(d);
-    party = false; hush(big); d.classList.remove('cw-big'); document.body.classList.remove('cw-zoomed'); sharp(big, false); big = -1;
+    party = false; hush(big); d.classList.remove('cw-big'); document.body.classList.remove('cw-zoomed'); sharp(big, false); big = -1; if (stage) { curtain(); order1('pauseVideo'); stage._off = Date.now(); }
     glide(d, from); d.style.zIndex = 2; setTimeout(function () { d.style.zIndex = ''; }, 700);
     if (S.zoom) startWall(); else { phase = ''; note(); }
   }
   // Sound: only ever from the cam that is open full size, and only after someone has asked for it with the Sound button.
-  function yt(i) { return shown[i] && shown[i].type === 'youtube' && wall.children[i] ? wall.children[i].querySelector('iframe') : null; }
+  function yt(i) { if (CAST && stage && i >= 0 && i === big && vid(i)) return stage; return shown[i] && shown[i].type === 'youtube' && wall.children[i] ? wall.children[i].querySelector('iframe') : null; }
   function hush(i) { var f = yt(i); if (f && f._loud) { f._loud = false; say(f, 'mute'); } }
   function hear() {
     var f = yt(big); if (!sound || !f) return;
@@ -488,6 +523,7 @@
   // YouTube sends a picture that suits the size of its player, so a cam that was small looks blocky when it opens. This lays the player
   // out at 1920 wide and scales it to fit, which makes YouTube send the sharp picture. The slideshow does it before a cam's turn comes.
   function sharp(i, on) {
+    if (CAST) return;   // there the stage does this
     var fr = yt(i), p = fr && fr.parentNode; if (!fr) return;
     var w = p.offsetWidth, h = p.offsetHeight, W = CAST ? 1280 : 1920, k = W / w, s = fr.style;
     if (!on || k <= 1.05) { s.width = s.height = s.transform = s.transformOrigin = s.right = s.bottom = ''; return; }
@@ -500,7 +536,7 @@
   }
   function startWall() { warm = -1; phase = 'wall'; left = Math.max(12, Math.min(60, S.zoom)); note(); }
   function pickTurn() {
-    for (var t = 0; t < shown.length; t++) { var i = (turn + t) % shown.length; if (good(i) || CAST && left > 4 && calm(i)) return i; }
+    for (var t = 0; t < shown.length; t++) { var i = (turn + t) % shown.length; if (CAST && vid(i) ? left > 4 || ready(i) : good(i) || CAST && left > 4 && calm(i)) return i; }
     return -1;
   }
   var ZOOMS = [30, 60, 120, 300];
@@ -528,10 +564,10 @@
       left--;
       if (phase === 'wall') {
         var i = pickTurn();
-        if (left <= 12 && i >= 0 && i !== warm) { if (warm >= 0) sharp(warm, false); live(i); sharp(warm = i, true); }
+        if (left <= 12 && i >= 0 && i !== warm) { if (warm >= 0) sharp(warm, false); if (vid(i)) load(i); else live(i); sharp(warm = i, true); }
         [].forEach.call(wall.children, function (d, j) { d.classList.toggle('cw-next', left <= 5 && j === i); });
         if (left <= 0) {
-          if (i < 0) left = 3;
+          if (i < 0) { if (CAST) { turn++; warm = -1; left = 12; } else left = 3; }
           else {
             turn = i + 1; phase = 'one'; left = S.zoom; grow(i, true);
             // The cam that had the turn before makes room for a new one. It comes in now, behind the big one, so that YouTube's
