@@ -9,7 +9,7 @@ f = lambda name, size: ImageFont.truetype(os.path.join(os.environ.get('WINDIR', 
 tex = lambda n: np.asarray(Image.open(os.path.join(S, 'globe', n)).convert('RGB'), dtype=np.float32) / 255
 step = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 
-def globe(w, h, cx, cy, r, lon0, lat0, sunlon, sunlat, seed=4, night=2.1, land=.17, sunat=None):
+def globe(w, h, cx, cy, r, lon0, lat0, sunlon, sunlat, seed=4, night=2.1, land=.17, sunat=None, shade=None):      # shade: a function of latitude and longitude (degrees), the part of the daylight that is missing
     day, dark = tex('earth-4k.jpg'), tex('earth-night-2k.jpg'); w, h, cx, cy, r = [int(v * Z) for v in (w, h, cx, cy, r)]
     y, x = np.mgrid[0:h, 0:w].astype(np.float32); X, Y = (x - cx) / r, (cy - y) / r; q = X * X + Y * Y; on = q <= 1; Zc = np.sqrt(np.clip(1 - q, 0, 1))
     a, b = math.radians(lat0), math.radians(lon0); lat = np.arcsin(np.clip(Zc * math.sin(a) + Y * math.cos(a), -1, 1)); lon = b + np.arctan2(X, Zc * math.cos(a) - Y * math.sin(a))
@@ -18,6 +18,7 @@ def globe(w, h, cx, cy, r, lon0, lat0, sunlon, sunlat, seed=4, night=2.1, land=.
     sl, sn = math.radians(sunlat), math.radians(sunlon); mu = np.sin(lat) * math.sin(sl) + np.cos(lat) * math.cos(sl) * np.cos(lon - sn)
     d, n = at(day), at(dark); lit = step(-.1, .2, mu)[..., None]; warm = np.exp(-((mu - .03) / .09) ** 2)[..., None]
     col = d * (.18 + 1.05 * np.clip(mu, 0, 1)[..., None]) * lit + (np.clip(n - .02, 0, 1) * night * np.array([1.05, .96, .8]) + d * land * np.array([.62, .8, 1.25])) * (1 - lit) + warm * d * np.array([.55, .26, .06])
+    if shade: col = col * (1 - lit * shade(np.degrees(lat), (np.degrees(lon) + 180) % 360 - 180)[..., None])
     rim = np.clip(q, 0, 1)[..., None] ** 7; col = col + rim * (np.array([.22, .42, .8]) * (.18 + .8 * lit))
     sky = np.zeros((h, w, 3), np.float32) + np.array([.027, .055, .13]); sky += (y / h)[..., None] * np.array([.015, .03, .07])
     rng = np.random.default_rng(seed)
@@ -105,5 +106,33 @@ def wall():      # a television with six of our own small daylight pictures of U
         x, yy = round((m.width - tw) * ax), (m.height - th) // 2; g.paste(m.crop((x, yy, x + tw, yy + th)), (X + B + (n % 3) * (tw + G), Y + B + (n // 3) * (th + G)))
     card('wall', g, ['A wall of', 'live cams', 'for your TV'], ['Pick your own or let it run.', 'Free, nothing to install'])
 
-CARDS = {'new-year': newyear, 'first-sunrise': sunrise, 'sunrise': anyday, 'map': world, 'california-storm': california, 'wall': wall}
+def eclipse(key, when, size, cx, cy, r, lon0, lat0, labels=()):      # the Earth with the shadow of the Moon at that moment and the path of the middle of the shadow, in its real width; the sums are in src/eclipse.js
+    import json, subprocess
+    js = "const E=require('./src/eclipse.js'),[k,w]=process.argv.slice(1),t=Date.parse(w),g=[],p=[];for(let a=90;a>=-90;a-=.25){const r=[];for(let o=-180;o<=180;o+=.25)r.push(Math.round(1000*E.coveredAt(k,a,o,t)));g.push(r)}for(let m=-240;m<=240;m+=.5){const c=E.middleAt(k,t+m*6e4);if(c)p.push(c)}console.log(JSON.stringify({g,p,s:E.sunOver(k,t)}))"
+    J = json.loads(subprocess.run(['node', '-e', js, key, when], cwd=R0, capture_output=True, text=True, check=True).stdout); G = np.asarray(J['g'], dtype=np.float32) / 1000
+    shade = lambda la, lo: .95 * G[np.clip(np.round((90 - la) * 4), 0, 720).astype(int), np.clip(np.round((lo + 180) * 4), 0, 1440).astype(int)] ** 1.7
+    g, at = globe(size[0], size[1], cx, cy, r, lon0, lat0, J['s'][1], J['s'][0], shade=shade); see = side(at, lon0, lat0); pts = [q for q in (see(lo, la) for la, lo in J['p']) if q]; wide = max(3, round(r * Z * {'ring': 281.5, 'tota': 257.7}[key[:4]] / 6371))
+    for w, c in ((wide, (255, 190, 70, 105)), (max(3, 2 * Z), (255, 214, 120, 255))):
+        m = Image.new('L', g.size, 0); k = ImageDraw.Draw(m); k.line(pts[::4] + pts[-1:], fill=c[3], width=w)      # a mask, so that the joints do not show; a dot on every joint closes the gaps
+        for q in pts[4:-4]: k.ellipse([q[0] - w / 2, q[1] - w / 2, q[0] + w / 2, q[1] + w / 2], fill=c[3])
+        g.paste(Image.new('RGB', g.size, c[:3]), (0, 0), m)
+    d = ImageDraw.Draw(g)
+    for t, la, lo, *dot in labels:
+        if dot: x, y = at(dot[1], dot[0]); d.ellipse([x - 8 * Z, y - 8 * Z, x + 8 * Z, y + 8 * Z], fill='#ffffff', outline='#101a2b', width=3 * Z)
+        x, y = at(lo, la); d.text((x, y), t, font=f('segoeuib.ttf', 44 * Z), fill='#ffffff', anchor='mm', stroke_width=3 * Z, stroke_fill='#101a2b')
+    return g
+
+def path(name, g):      # a picture for the page itself
+    g = g.resize((g.width // Z, g.height // Z), Image.LANCZOS); p = os.path.join(S, name + '.jpg'); g.save(p, quality=84, optimize=True, progressive=True); print(os.path.basename(p), g.size, os.path.getsize(p) // 1024, 'kB')
+
+RING, TOTAL = ('ring-february-2027', '2027-02-06T15:28:00Z'), ('total-august-2027', '2027-08-02T08:48:00Z')
+def ring():
+    path('ring-eclipse-2027', eclipse(*RING, (900, 620), 430, 290, 560, -36, -18, [('Argentina', -27.5, -64), ('Brazil', -9, -52), ('Ghana', 11.5, -2)]))
+    card('ring-eclipse', eclipse(*RING, (W - LEFT, H), 400, 300, 470, -38, -20), ['Ring of fire', 'eclipse, live:', '6 February'], ['Cams in its path, and the', 'minute it gets to each one'])
+
+def total():
+    path('total-eclipse-2027', eclipse(*TOTAL, (900, 620), 440, 330, 620, 15, 27, [('Spain', 42, -3.5), ('Egypt', 22, 26.5), ('Mecca', 26, 45, 21.42, 39.83)]))
+    card('total-eclipse', eclipse(*TOTAL, (W - LEFT, H), 350, 330, 450, 14, 27), ['The day it', 'goes dark:', '2 August 2027'], ['Live cams in the path of the', 'eclipse, with the exact times'])
+
+CARDS = {'ring-eclipse': ring, 'total-eclipse': total, 'new-year': newyear, 'first-sunrise': sunrise, 'sunrise': anyday, 'map': world, 'california-storm': california, 'wall': wall}
 for n in (sys.argv[1:] or CARDS): CARDS[n]()
