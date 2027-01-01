@@ -3604,9 +3604,19 @@ const sitemapUrls = ['/', '/browse.html', '/thrills.html', '/map.html', '/wall.h
   '/guide/', ...articleUrls.map(a => a.p), '/live/', ...liveUrls, '/news/', ...newsUrls, '/new.html', '/widget.html', '/ai.html',
   ...hubUrls,
   ...cams.filter(c => !quiet(c)).map(c => `/cam/${c.id}.html`)];
-fs.writeFileSync(path.join(DIST, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  sitemapUrls.map(u => `<url><loc>${SITE_URL}${cleanPath(u)}</loc></url>`).join('\n') + `\n</urlset>\n`);
+// The site map comes in parts, so that Search Console can show for each kind of page how many of them Google has taken in. /sitemap.xml
+// keeps its address and lists the parts. Tools that need every address read them with research/sitemap-read.js.
+const MAP_PARTS = ['pages', 'places', 'cams-video', 'cams-pictures', 'cams-roads'], MAP_CAM = new Map(cams.map(c => [`/cam/${c.id}`, c]));
+const mapPart = u => { const c = MAP_CAM.get(u); return !c ? (/^\/(?:place|region|state|city|ski)\//.test(u) ? 'places' : 'pages') : c.category === 'traffic' ? 'cams-roads' : isPhoto(c) && !c.direct && !c.moving ? 'cams-pictures' : 'cams-video'; };
+const writeMap = list => {   // list: [address, the day it last changed or '']
+  const parts = {}; for (const x of list) (parts[mapPart(x[0])] = parts[mapPart(x[0])] || []).push(x);
+  const names = MAP_PARTS.filter(p => parts[p]), row = (t, u, day) => `<${t}><loc>${SITE_URL}${u}</loc>${day ? `<lastmod>${day}</lastmod>` : ''}</${t}>`;
+  const file = (f, root, rows) => fs.writeFileSync(path.join(DIST, f), `<?xml version="1.0" encoding="UTF-8"?>\n<${root} xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join('\n')}\n</${root}>\n`);
+  for (const p of names) file(`sitemap-${p}.xml`, 'urlset', parts[p].map(([u, day]) => row('url', u, day)));
+  file('sitemap.xml', 'sitemapindex', names.map(p => row('sitemap', `/sitemap-${p}.xml`, parts[p].map(x => x[1]).sort().pop())));
+  return names.map(p => `${p} ${parts[p].length}`).join(', ');
+};
+writeMap(sitemapUrls.map(u => [cleanPath(u), '']));
 
 console.log('built', cams.length, 'cam pages (', cams.filter(c => c.why).length, 'with a sentence of their own,', Object.keys(SEES).length, 'from sees.json ) +', hubUrls.length, 'hub pages (', hubStates.length, 'states,', hubThemes.length, 'themes ) +', articleUrls.length, 'guides +', liveUrls.length, 'live pages; sitemap', sitemapUrls.length, 'urls');
 
@@ -3648,13 +3658,11 @@ if (!SAMPLE) {
     const ev = u.startsWith('/news/') && EVENTS.find(e => u === '/news/' + e.slug);   // new forecasts on a storm page change neither its cams nor the words that count above, so it takes at least the day the page itself gives
     if (ev && (ev.updated || '') > now[u][1]) { now[u] = [now[u][0], ev.updated]; changed++; }
   }
-  fs.writeFileSync(path.join(DIST, 'sitemap.xml'),
-    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    Object.entries(now).map(([u, [, day]]) => '<url><loc>' + SITE_URL + u + '</loc><lastmod>' + day + '</lastmod></url>').join('\n') + '\n</urlset>\n');
+  const inParts = writeMap(Object.entries(now).map(([u, [, day]]) => [u, day]));
   const out = JSON.stringify(now, null, 0).replace(/\],/g, '],\n') + '\n';
   let prev = ''; try { prev = fs.readFileSync(LM_FILE, 'utf8'); } catch (e) {}
   if (out !== prev) fs.writeFileSync(LM_FILE, out);
-  console.log('sitemap lastmod:', changed, 'of', Object.keys(now).length, 'pages changed since the last build');
+  console.log('sitemap lastmod:', changed, 'of', Object.keys(now).length, 'pages changed since the last build | parts:', inParts);
 }
 
 // ---- Tidy up and count. Pages of cams that have left the site go; and the host (Cloudflare Pages, free plan) refuses a site of more than

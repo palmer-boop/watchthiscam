@@ -7,7 +7,7 @@ const D = path.join(__dirname, '..', 'dist'), SITE = 'https://www.watchthiscam.c
 const dec = t => String(t || '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const pages = [], FILES = new Set();   // every built file, so that a link is checked against this list and not on the disk (that took a million questions)
 (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) walk(p); else { const rel = path.relative(D, p).replace(/\\/g, '/'); FILES.add('/' + rel); if (f.name.endsWith('.html')) pages.push(rel); } } })(D);
-const sitemap = new Set([...fs.readFileSync(path.join(D, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]));
+const sitemap = new Set(require('./sitemap-read.js').fromFolder(D).map(x => x[0]));
 const urlOf = rel => SITE + '/' + (rel === 'index.html' ? '' : rel.endsWith('/index.html') ? rel.slice(0, -10) : rel.slice(0, -5));
 const exists = u => { const f = path.posix.normalize(decodeURIComponent(u)); return FILES.has(f) || FILES.has(f + '.html') || FILES.has(f.replace(/\/$/, '') + '/index.html'); };
 const redirects = new Set(fs.readFileSync(path.join(D, '_redirects'), 'utf8').split('\n').map(l => l.split(' ')[0]).filter(Boolean));
