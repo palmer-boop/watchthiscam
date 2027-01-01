@@ -10,7 +10,7 @@
   var P = [];   // one entry per player: f its frame, w its window, live, ok = has been at the live moment, n = how often we moved it
   function say(w, o) { try { w.postMessage(JSON.stringify(o), '*'); } catch (e) {} }
   function entry(w) { for (var i = 0; i < P.length; i++) if (P[i].w === w) return P[i]; return null; }
-  function fresh(p, u) { p.wait = !!p.u; p.u = u; p.slider = !/controls=0/.test(u); p.live = p.ok = p.heard = p.told = p.gone = false; p.n = p.at = p.late = p.asked = p.rec = p.dur = 0; p.st = null; }   // new, or loaded again with sound: then wait until the new one speaks, for the old one may still be talking
+  function fresh(p, u) { p.wait = !!p.u; p.u = u; p.slider = !/controls=0/.test(u); p.live = p.ok = p.heard = p.told = p.gone = false; p.n = p.at = p.late = p.asked = p.rec = p.dur = 0; p.st = null; p.v = ''; p.again = false; p.bad = 0; }   // new, or loaded again with sound: then wait until the new one speaks, for the old one may still be talking
   function tell(p, word, why) { var e; try { e = new CustomEvent(word, { bubbles: true, detail: why }); } catch (x) { return; } p.f.dispatchEvent(e); }
   function gone(p, why) {
     var f = p.f, ch = f.getAttribute('data-ch'), u = f.src, old = /\/embed\/[\w-]+\?/, neu = '/embed/live_stream?channel=' + ch + '&', b;
@@ -29,6 +29,7 @@
       if (!w || !/^https:\/\/www\.youtube(-nocookie)?\.com\/embed\/.*enablejsapi=1/.test(u)) return;
       p = entry(w); if (!p) { P.push(p = { f: f, w: w }); f.addEventListener('load', function () { var q = entry(f.contentWindow); if (q) { q.heard = false; q.asked = 0; greet(); } }); }
       if (p.u !== u) fresh(p, u);
+      if (p.bad && Date.now() - p.bad > 1200) { p.bad = 0; gone(p, 'error'); }
       if (!p.heard && p.asked < 15) { p.asked++; say(w, { event: 'listening', id: 'now', channel: 'widget' }); }
     });
   }
@@ -41,7 +42,12 @@
     if (m && m.event === 'onError') { if (d === 100 || d === 101 || d === 150) gone(p, 'error'); return; }
     if (!d) return;
     p.heard = true;
-    if (d.videoData) { p.live = !!d.videoData.isLive; p.told = true; }
+    if (d.videoData) {
+      var v = d.videoData.video_id;   // the wall on a TV keeps its players and only changes their video: then everything begins again
+      if (v && v !== p.v) { if (p.v) { if (p.gone) tell(p, 'camback'); p.live = p.ok = p.gone = false; p.n = p.at = p.late = p.rec = p.dur = 0; p.again = true; } p.v = v; }
+      p.live = !!d.videoData.isLive; p.told = true;
+      p.bad = p.again && d.videoData.errorCode ? p.bad || t : 0;   // for a second video the player does not send an error, it only writes one down here, and then says nothing more
+    }
     if (typeof d.playerState === 'number') p.st = d.playerState;
     // It plays, but not live: an old recording. A live stream also begins without the word "live" for a moment, so this has to last. Recordings of a cam are hours long, an advert is not.
     s = d.progressState; if (s) p.dur = s.duration;

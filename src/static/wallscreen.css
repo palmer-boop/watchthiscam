@@ -48,6 +48,8 @@ body.cw-keys:not(.cw-on) .cw-t:focus-within { box-shadow: 0 0 0 4px #ffc83d, 0 0
 .cw-c b { overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
 .cw-c span { color: #9fb0cc; flex: none; }
 #cwstage { position: fixed; left: 0; top: 0; width: 1280px; height: 720px; border: 0; background: #000; pointer-events: none; z-index: 9000; opacity: 0; }   /* only on a cast TV: the player for the cam that is open */
+body.cw-plays .cw-big .cw-c::after { content: none !important; }
+.cw-big.cw-calm .cw-c::after { content: "starting" !important; }
 .cw-calm .cw-c::after { content: "picture"; margin-left: auto; color: #9fb0cc; flex: none; }   /* this one is not playing now: see CAST in wallscreen.js */
 .cw-c:hover { text-decoration: none; }
 .cw-c:hover b { text-decoration: underline; }

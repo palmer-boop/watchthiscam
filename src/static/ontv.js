@@ -26,7 +26,7 @@
   }
   function icon(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
   // What the keys do. The label changes at once; the TV gets a new wall only when the thumb has stopped, because every new wall costs it a few seconds.
-  var later, COUNTS = [1, 6, 12, 24], pend = '';
+  var later, COUNTS = [1, 6, 12, 24], pend = '', up = '', gone = null;   // pend: the cam somebody has just asked for, up: the one that is open, gone: the last one the TV had to take away
   function soonTell() { clearTimeout(later); later = setTimeout(function () { later = 0; send({ hash: now }); }, 650); }
   function send(m) { return tell(m).catch(function () { box.querySelector('.ot-c p').textContent = 'The TV did not answer. Stop, and press Cast again.'; }); }
   function chan() { var m = (/(?:^|&)mode=(\w+)/.exec(now) || [0, /(^|&)cams=/.test(now) ? '' : 'mix'])[1]; for (var i = 0; i < CHANNELS.length; i++) if (CHANNELS[i][0] === m) return i; return -1; }
@@ -86,6 +86,10 @@
     try { if (typeof m === 'string') m = JSON.parse(m); } catch (e) { return; }
     if (!m || !Array.isArray(m.cams)) return;
     if (later) return;   // the thumb is still choosing
+    var o = m.cams.filter(function (c) { return c.o; })[0];
+    if (gone !== null && m.gone && m.gone !== gone && m.gone === up) box.querySelector('.ot-c p').textContent = 'That cam is off air just now. Another one has taken its place.';
+    gone = m.gone || '';
+    up = o ? o.id : '';
     cams = m.cams; loud = !!m.sound; if (pend && cams.some(function (c) { return c.o; })) pend = ''; if (typeof m.hash === 'string' && m.hash) { now = m.hash; if (!single(now)) many = +(/(?:^|&)n=(\d+)/.exec(now) || [0, many])[1]; }
     paint();
   }
@@ -105,7 +109,7 @@
     // The little screen of the remote
     var at = cams.filter(function (c) { return c.o; })[0], on = at || cams.filter(function (c) { return c.id === pend; })[0] || cams.filter(function (c) { return c.x; })[0], one = cams.length === 1 && cams[0], i = chan(), q = box.querySelector('.rm-s img'), c = on || one;
     box.querySelector('.rm-s b').textContent = c ? c.n : cams.length ? cams.length + ' cams' + (i >= 0 ? ': ' + CHANNELS[i][1] : '') : 'One moment';
-    box.querySelector('.rm-s small').textContent = at ? 'Full screen' + (loud ? ', sound on if it has any' : '') : on && on.id === pend ? 'Opening on the TV' : on ? 'Press OK to open it' : one ? 'Left and right: another cam' : cams.length ? 'Use the arrows, or pick a cam' : 'The TV is changing';
+    box.querySelector('.rm-s small').textContent = at ? at.p === 3 ? 'Starting on the TV' : 'Full screen' + (loud ? ', sound on if it has any' : '') : on && on.id === pend ? 'Opening on the TV' : on ? 'Press OK to open it' : one ? 'Left and right: another cam' : cams.length ? 'Use the arrows, or pick a cam' : 'The TV is changing';
     q.hidden = !c; if (c && q._s !== c.s) { q._s = c.s; if (/^(https:\/\/|\/(?!\/))/.test(c.s || '')) { q.onload = function () { var v = /\/vi\/([\w-]{11})\//.exec(q.src); if (v && q.naturalWidth === 120) { q.onload = null; q.src = 'https://i.ytimg.com/vi/' + v[1] + '/mqdefault.jpg'; } }; q.src = c.s; } }
     box.querySelector('.rm-many').textContent = many === 1 || single(now) ? 'One cam' : many + ' cams'; box.querySelector('.rm-ch').textContent = i >= 0 ? CHANNELS[i][1] : 'My cams';
     box.querySelector('.rm-pk').disabled = cams.length < 2;

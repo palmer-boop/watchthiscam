@@ -41,7 +41,7 @@
     if (d.cmd === 'next') try { w.contentWindow.wtcWallNext(); } catch (e) {}
   }
   // Tells every phone what is on the TV, so that it can show the cams as buttons
-  function report(all) { try { var j = JSON.stringify({ hash: was.replace(/(^|&)screen=1/, ''), sound: loud, cams: w.contentWindow.wtcWallList() }); if (all === true || j !== sent) { sent = j; c.sendCustomMessage(NS, undefined, JSON.parse(j)); } } catch (e) {} }
+  function report(all) { try { var j = JSON.stringify({ hash: was.replace(/(^|&)screen=1/, ''), sound: loud, gone: w.contentWindow.wtcWallGone || '', cams: w.contentWindow.wtcWallList() }); if (all === true || j !== sent) { sent = j; c.sendCustomMessage(NS, undefined, JSON.parse(j)); } } catch (e) {} }
   c = window.cast && cast.framework && cast.framework.CastReceiverContext && cast.framework.CastReceiverContext.getInstance();
   if (c) {
     c.addCustomMessageListener(NS, function (e) { obey(e.data); });

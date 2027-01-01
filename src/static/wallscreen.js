@@ -175,7 +175,7 @@
     if (to >= -OPEN_FROM - 15000 && to < OPEN_TO && nyOpened !== i && phase !== 'hand') {
       var n = Math.min(shown.length, cams(NY[i]).length), k = -1;
       for (var j = 0; j < n && k < 0; j++) if (good(j)) k = j;
-      if (k >= 0 && to < -OPEN_FROM) { if (big !== k) sharp(k, true); }
+      if (k >= 0 && to < -OPEN_FROM) { if (big !== k) sharp(k, true); if (big < 0) load(k, true); }
       else if (k >= 0) { nyOpened = i; party = true; phase = 'one'; warm = -1; [].forEach.call(wall.children, function (d) { d.classList.remove('cw-next'); }); grow(k, true); }
     }
     note();
@@ -205,6 +205,7 @@
     else if (c.type === 'youtube' && v) u = 'https://i.ytimg.com/vi/' + v[1] + '/hqdefault_live.jpg';
     else if (s) try { s = decodeURIComponent(s[1]); if (/^(https:\/\/|\/)/.test(s)) u = s; } catch (e) {}
     if (im) {
+      im._c = 0;
       var other = function () { if (!im._c) { im._c = 1; im.src = v && c.type === 'youtube' ? 'https://i.ytimg.com/vi/' + v[1] + '/hqdefault.jpg' : '/live.svg'; } };
       im.onload = function () { if (im.naturalWidth === 120 && v) other(); }; im.onerror = other; im.src = u;
     }
@@ -228,7 +229,7 @@
   function vid(i) { var c = shown[i], v = c && c.type === 'youtube' && /\/embed\/([\w-]{11})/.exec(c.src); return v ? v[1] : ''; }
   function order1(fn, args) { try { stage.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: args || [] }), '*'); } catch (e) {} }
   function ready(i) { return !!stage && !!stage._v && stage._v === vid(i) && !!stage._ok; }
-  function load(i) {
+  function load(i, keep) {   // keep: this cam is about to open, so leave it playing behind the wall
     var v = vid(i), c = shown[i]; if (!CAST || !v) return;
     if (!stage) {
       stage = document.createElement('iframe'); stage.id = 'cwstage'; stage.tabIndex = -1; stage.title = 'The cam that is open';
@@ -236,28 +237,40 @@
       stage.onload = function () { listen(stage); setTimeout(function () { listen(stage); }, 2500); };
       stage._v = v; stage._t = Date.now(); stage.src = c.src + '&enablejsapi=1&origin=' + encodeURIComponent(location.origin); document.body.appendChild(stage);
     } else if (stage._v !== v || stage._off && Date.now() - stage._off > 20000) {
-      stage._v = v; stage._ok = stage._gap = stage._loud = false; stage._t = Date.now(); order1('mute'); order1('loadVideoById', [v]);
+      stage._v = v; stage._bad = ''; stage._ok = stage._gap = stage._loud = false; stage._t = Date.now(); order1('mute'); order1('loadVideoById', [v]);
     } else if (stage._st !== 1) order1('playVideo');
-    stage._off = 0; curtain();
+    stage._off = 0; stage._keep = keep ? Date.now() + 20000 : 0; curtain();
+  }
+  function unload() { if (stage) { curtain(); stage._loud = false; order1('mute'); order1('pauseVideo'); stage._off = Date.now(); } }
+  // The cam on the stage has stopped, or only an old recording of it plays: another cam gets its place, like everywhere else on the wall.
+  function lost() {
+    var v = stage._v, i; if (stage._bad === v || stage._now && stage._now !== v) return;
+    stage._bad = v; stage._ok = false; curtain(); warm = -1;
+    for (i = shown.length - 1; i >= 0 && vid(i) !== v; i--);
+    if (i < 0) return;
+    if (i === big) window.wtcWallGone = shown[i].id;   // so that the phone can say why the cam went away
+    swapEl(wall.children[i]);
   }
   // The stage lies exactly over the cam that is open, and shows itself once the right video plays. Until then the still picture of that cam is there.
   function curtain() {
     if (!stage) return; var on = big >= 0 && ready(big), s = stage.style, r = on && wall.children[big].querySelector('.cw-p').getBoundingClientRect();
     if (on) { s.left = r.left + 'px'; s.top = r.top + 'px'; s.width = r.width + 'px'; s.height = r.height + 'px'; }
-    s.opacity = on ? 1 : 0;
+    s.opacity = on ? 1 : 0; document.body.classList.toggle('cw-plays', on);
   }
   function onStage(d) {
+    if (d.event === 'onError') { lost(); return; }
     var f = d.info || {}, st = f.playerState;
     if (f.videoData && f.videoData.video_id) stage._now = f.videoData.video_id;
     if (typeof st === 'number') { if (st !== 1) stage._gap = true; stage._st = st; }
     if (stage._now && stage._now !== stage._v && Date.now() - stage._t > 1500) { stage._t = Date.now(); order1('loadVideoById', [stage._v]); }
     if (stage._st !== 1 || stage._ok || (stage._now ? stage._now !== stage._v : !stage._gap)) return;
     stage._ok = true; curtain();
-    if (big >= 0) hear(); else if (!(S.zoom && phase === 'wall' && left <= 13)) { order1('pauseVideo'); stage._off = Date.now(); }
+    if (big >= 0) hear(); else if (!(stage._keep > Date.now())) unload();
   }
   if (CAST) setInterval(function () {
     if (document.hidden) return;
     if (!stage && shown.length > 1 && frames().length >= Math.min(most, shown.length)) { for (var q = 0; q < shown.length; q++) if (vid(q) && calm(q)) { load(q); break; } }
+    if (stage && big >= 0 && !stage._ok && vid(big) === stage._v && Date.now() - stage._t > 20000) lost();   // only a turning wheel
     var L = frames(), n = Date.now(), ok = L.filter(function (f) { return f._ever || f._in; }).length;
     if (L.length < most) { for (var i = 0; i < shown.length; i++) if (calm(i)) { unrest(i); return; } }
     // Half of them or more never start: this TV can do fewer. Take one away and leave it at that.
@@ -348,6 +361,7 @@
       break;
     }
   });
+  document.addEventListener('camgone', function (e) { if (stage && e.target === stage) lost(); });
   wall.addEventListener('camgone', function (e) { var t = e.target.parentNode && e.target.parentNode.parentNode; if (t) swapEl(t); });   // ytnow.js: this one only plays an old recording
   // A stream whose owner's computer has stopped is often still called live by YouTube and only shows a turning wheel. After half a minute it gives its place to the next cam:
   // one at a time, at most twice an hour in the same place, and only while most of the others play. A browser that will not start players by itself is not sent round in circles.
@@ -453,7 +467,7 @@
     var k = Math.min(S.n, order.length);
     if (S.screen) k = fitCount(k);
     shown = order.slice(0, k); ptr = k; ri = 0;
-    wall.innerHTML = ''; curtain();
+    wall.innerHTML = ''; unload();
     shown.forEach(function (c) { wall.appendChild(tile(c)); });
     layout(); sched(); show();
   }
@@ -498,7 +512,7 @@
   function shrink() {
     if (big < 0) return;
     var d = wall.children[big], from = place(d);
-    party = false; hush(big); d.classList.remove('cw-big'); document.body.classList.remove('cw-zoomed'); sharp(big, false); big = -1; if (stage) { curtain(); order1('pauseVideo'); stage._off = Date.now(); }
+    party = false; hush(big); d.classList.remove('cw-big'); document.body.classList.remove('cw-zoomed'); sharp(big, false); big = -1; unload();
     glide(d, from); d.style.zIndex = 2; setTimeout(function () { d.style.zIndex = ''; }, 700);
     if (S.zoom) startWall(); else { phase = ''; note(); }
   }
@@ -509,7 +523,7 @@
     var f = yt(big); if (!sound || !f) return;
     f._loud = true; say(f, 'unMute');
     // Some browsers stop a player that starts to make sound by itself. Then carry on without the sound.
-    setTimeout(function () { if (f._loud && f._st === 2) { hush([].indexOf.call(wall.children, f.parentNode.parentNode)); say(f, 'playVideo'); } }, 1800);
+    setTimeout(function () { if (f._loud && f._st === 2) { f._loud = false; say(f, 'mute'); say(f, 'playVideo'); } }, 1800);
   }
   function aim(i) { var a = wall.children[i] && wall.children[i].querySelector('.cw-c'); if (a) a.focus({ preventScroll: true }); }
   function back() { var i = big; shrink(); if (i >= 0) aim(i); }
@@ -573,7 +587,7 @@
       left--;
       if (phase === 'wall') {
         var i = pickTurn();
-        if (left <= 12 && i >= 0 && i !== warm) { if (warm >= 0) sharp(warm, false); if (vid(i)) load(i); else live(i); sharp(warm = i, true); }
+        if (left <= 12 && i >= 0 && i !== warm) { if (warm >= 0) sharp(warm, false); if (vid(i)) load(i, true); else live(i); sharp(warm = i, true); }
         [].forEach.call(wall.children, function (d, j) { d.classList.toggle('cw-next', left <= 5 && j === i); });
         if (left <= 0) {
           if (i < 0) { if (CAST) { turn++; warm = -1; left = 12; } else left = 3; }
