@@ -125,6 +125,12 @@ def eclipse(key, when, size, cx, cy, r, lon0, lat0, labels=()):      # the Earth
 def path(name, g):      # a picture for the page itself
     g = g.resize((g.width // Z, g.height // Z), Image.LANCZOS); p = os.path.join(S, name + '.jpg'); g.save(p, quality=84, optimize=True, progressive=True); print(os.path.basename(p), g.size, os.path.getsize(p) // 1024, 'kB')
 
+def storms():      # the US cams that the page /live/storms watches, as lights on the evening side of the Earth
+    import json, tempfile
+    L = json.load(open(os.environ.get('WTC_DUMP') or os.path.join(tempfile.gettempdir(), 'x9.json'), encoding='utf-8')); pts = [(c['lat'], c['lon']) for c in L if c.get('country') == 'US' and c.get('lat') is not None]
+    g, at = globe(W - LEFT, H, 350, 400, 430, -98, 33, -196, -8, night=.9); g = dots(g, side(at, -98, 33), pts, (255, 206, 84), 2)
+    card('storms', g, ['Live storm', 'cams'], ['Every dot is a live cam. See', 'which are in a storm warning'], top=236, size=64)
+
 RING, TOTAL = ('ring-february-2027', '2027-02-06T15:28:00Z'), ('total-august-2027', '2027-08-02T08:48:00Z')
 def ring():
     path('ring-eclipse-2027', eclipse(*RING, (900, 620), 430, 290, 560, -36, -18, [('Argentina', -27.5, -64), ('Brazil', -9, -52), ('Ghana', 11.5, -2)]))
@@ -134,5 +140,5 @@ def total():
     path('total-eclipse-2027', eclipse(*TOTAL, (900, 620), 440, 330, 620, 15, 27, [('Spain', 42, -3.5), ('Egypt', 22, 26.5), ('Mecca', 26, 45, 21.42, 39.83)]))
     card('total-eclipse', eclipse(*TOTAL, (W - LEFT, H), 350, 330, 450, 14, 27), ['The day it', 'goes dark:', '2 August 2027'], ['Live cams in the path of the', 'eclipse, with the exact times'])
 
-CARDS = {'ring-eclipse': ring, 'total-eclipse': total, 'new-year': newyear, 'first-sunrise': sunrise, 'sunrise': anyday, 'map': world, 'california-storm': california, 'wall': wall}
+CARDS = {'storms': storms, 'ring-eclipse': ring, 'total-eclipse': total, 'new-year': newyear, 'first-sunrise': sunrise, 'sunrise': anyday, 'map': world, 'california-storm': california, 'wall': wall}
 for n in (sys.argv[1:] or CARDS): CARDS[n]()
