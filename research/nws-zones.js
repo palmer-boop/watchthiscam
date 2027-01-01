@@ -1,10 +1,10 @@
 // The forecast zone and the county of the US National Weather Service for every US cam (Puerto Rico and the US Virgin Islands too), for the page /live/storms.
-// research/nws-zones.json: { "39.64,-106.37": ["COZ010", "COC037"] }, the spot rounded to two decimals. Only new spots are asked for, one a second.
+// research/nws-zones.json: { "39.64,-106.37": ["COZ010", "COC037"] }, the spot rounded to three decimals first and then to two, exactly as build.js does it (rounded once, 150 cams were missed). Only new spots are asked for, one a second.
 // A cam out on a pier or a beach can stand in a zone of the sea, and the warnings for the coast are for the land: then we look for the nearest land, and that spot is written down too: ["FLZ173", "FLC086", 25.79, -80.14].
 //   node research/nws-zones.js <the cam list that build.js writes with WTC_DUMP, default %TEMP%/x9.json>
 const fs = require('fs'), path = require('path'), F = path.join(__dirname, 'nws-zones.json'), L = JSON.parse(fs.readFileSync(process.argv[2] || process.env.TEMP + '/x9.json', 'utf8'));
 let Z = {}; try { Z = JSON.parse(fs.readFileSync(F, 'utf8')); } catch (e) {}
-const inUS = c => c.country === 'US' || (c.lat > 17.6 && c.lat < 18.6 && c.lon > -67.4 && c.lon < -64.5), key = c => (+(c.mla ?? c.lat)).toFixed(2) + ',' + (+(c.mln ?? c.lon)).toFixed(2), wait = ms => new Promise(r => setTimeout(r, ms));
+const inUS = c => c.country === 'US' || (c.lat > 17.6 && c.lat < 18.6 && c.lon > -67.4 && c.lon < -64.5), r2 = v => (+(+v).toFixed(3)).toFixed(2), key = c => r2(c.mla ?? c.lat) + ',' + r2(c.mln ?? c.lon), wait = ms => new Promise(r => setTimeout(r, ms));
 const save = () => fs.writeFileSync(F, '{\n' + Object.keys(Z).sort().map(k => JSON.stringify(k) + ':' + JSON.stringify(Z[k])).join(',\n') + '\n}\n');
 (async () => {
   const todo = [...new Set(L.filter(c => c.lat != null && inUS(c)).map(key))].filter(k => !Z[k]); console.log(todo.length, 'spots to ask for,', Object.keys(Z).length, 'known'); let n = 0, bad = 0;
