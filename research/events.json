@@ -313,64 +313,114 @@
   "slug": "california-new-year-snow-storm-december-2026",
   "status": "live",
   "published": "2026-12-28",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "until": "2027-01-04",
   "short": "California: New Year storm",
-  "title": "California’s New Year storm, live: heavy rain in Los Angeles, more snow in the Sierra",
+  "title": "California’s New Year storm, live: flooding in the south, more snow on the way to the Sierra",
   "metaTitle": "California New Year storm live cams, January 2027 | Watch This Cam",
   "desc": "The New Year storm in California, live: webcams at Donner Summit, Lake Tahoe and Mammoth, the high rivers around San Francisco Bay, and the coast from Mendocino to San Diego, with the official warnings updated live.",
-  "lede": "New Year’s Day began with Flash Flood Warnings for much of Los Angeles County. These are the live cameras in the path of the storms, from Lake Tahoe and Mammoth to the rivers of the Bay Area and the beaches of Southern California, with the warnings in force right now and the temperature, snow and wind at each camera. Forecasters in Los Angeles have called it “a major winter storm for Southern California with potentially deadly impacts”. They expected the hours from dawn to early afternoon on Friday to be the most dangerous, and most of the threat to pass on Friday evening. In five days, more than 11 inches (28 cm) of rain had fallen in some mountains there by Thursday evening, and a small tornado pulled down trees in Altadena. Lake Tahoe, Mammoth and the high country from Yosemite to Sequoia have a Winter Storm Warning until early on Saturday. The Rose Parade in Pasadena has moved from New Year’s Day to Saturday 2 January. In Northern California and the Sierra, Saturday should bring a short break before the next storm arrives late that night.",
-  "asOf": "Friday 1 January 2027, 8:30 am Pacific time",
+  "lede": "The next storm reaches Northern California on Saturday evening, with 1 to 2 ft (30 to 61 cm) of new snow forecast in the Sierra Nevada by Sunday evening. In the south the heaviest rain has passed, but some rivers are still in flood. On New Year’s Day the Mojave River went over its levees in Victorville, and forecasters told people there to seek higher ground. Mud and water closed roads from Santa Barbara to San Diego, and two small tornadoes hit Lompoc and Oxnard. These are the live cameras in the path of the storms, from Lake Tahoe and Mammoth to the rivers of the Bay Area and the beaches of Southern California, with the warnings in force right now and the temperature, snow and wind at each camera. The Rose Parade in Pasadena was moved from New Year’s Day to Saturday 2 January. Saturday is the quiet day between two storms, and forecasters in Reno call it the best day of the weekend to travel. A warmer and wetter storm is forecast from Tuesday.",
+  "asOf": "Saturday 2 January 2027, 4:30 am Pacific time",
   "facts": [
    {
-    "t": "Los Angeles, Ventura and Santa Barbara: on Friday morning Flash Flood Warnings covered Downtown Los Angeles, Hollywood, Pasadena, Long Beach and Malibu, and the south of Ventura County with Oxnard and Simi Valley. Forecasters expect the hours from dawn to early afternoon to be the most dangerous, with 1 to 2 inches (2.5 to 5 cm) of rain an hour at times on the slopes near the coast, thunderstorms, and gusts of 60 mph (97 km/h) or more in the mountains. Most of the danger should pass on Friday evening. Flood Watch until 4 am on Saturday.",
-    "src": "NWS Los Angeles",
-    "end": "2027-01-02T12:00:00Z"
+    "t": "Victorville, in the desert behind the San Bernardino Mountains: on Friday afternoon the Mojave River went over its levees near the old town. The Weather Service declared a Flash Flood Emergency for Victorville and Hesperia, its most serious flood alert, and it ended at 4:15 am on Saturday. The river gauge is damaged and sends no numbers. The highest water, about 19.1 ft (5.8 m), was forecast for early on Saturday. Flood Warning until 7 pm on Saturday.",
+    "src": "NWS San Diego",
+    "end": "2027-01-03T03:00:00Z"
    },
    {
-    "t": "Los Angeles, Ventura and Santa Barbara counties: Tornado Watch until noon on Friday. A watch means that tornadoes are possible.",
-    "src": "NWS Los Angeles",
-    "end": "2027-01-01T20:00:00Z"
+    "t": "Barstow, further down the same river: the water was at 5.7 ft (1.7 m) at 3:30 am on Saturday, and flooding starts at 5 ft (1.5 m). It is forecast to reach 5.8 ft late on Saturday evening. That is much less than forecasters expected on Friday. Flood Warning until 3:30 pm on Sunday.",
+    "src": "NWS Las Vegas",
+    "end": "2027-01-03T23:30:00Z"
    },
    {
-    "t": "Reported to the forecasters on Thursday night and early on Friday: flash flooding across Highway 1 near Gaviota in Santa Barbara County, mud near Highway 101 at Los Alamos and on Highway 118 west of Chatsworth, and part of a hillside on Sierra Highway south of Santa Clarita. Boulders and mud blocked Highway 173 in Lake Arrowhead, and a large boulder lay on Highway 18 just west of Big Bear.",
-    "src": "NWS Los Angeles and NWS San Diego",
-    "end": "2027-01-02T20:00:00Z"
+    "t": "The city of San Diego: the San Diego River at Fashion Valley was at 10.7 ft (3.3 m) at 2 am on Saturday and is forecast to reach 11.8 ft (3.6 m) in the morning. Flooding starts at 10 ft (3 m). At 11 ft there can be up to 3 ft (0.9 m) of water on the lowest level of the Fashion Valley mall’s car parks. Flood Warning until 6 am on Sunday.",
+    "src": "NWS San Diego",
+    "end": "2027-01-03T14:00:00Z"
    },
    {
-    "t": "What had fallen around Los Angeles in five days, by 5 pm on Thursday: 11.5 inches (29 cm) of rain at Crystal Lake in the San Gabriel Mountains, 6 inches (15 cm) in Bel Air and 1.4 inches (3.7 cm) in Downtown Los Angeles. On Thursday at 12:15 pm a small tornado, of the weakest kind (EF0), pulled down trees and turned over a camper in Altadena, next to Pasadena. Nobody was hurt.",
-    "src": "NWS Los Angeles",
+    "t": "The Santa Margarita River at Ysidora, near the coast north of Oceanside: it rose to 13.2 ft (4 m) and was falling early on Saturday. Flooding starts at 12.5 ft (3.8 m). Flood Warning until 5 pm on Saturday.",
+    "src": "NWS San Diego",
+    "end": "2027-01-03T01:00:00Z"
+   },
+   {
+    "t": "What was reported on Friday: in Hesperia people had to be rescued from flood water. Interstate 15 was closed southbound near Victorville, and Interstate 10 both ways near San Bernardino. In Silverado Canyon in Orange County, mud and water buried several cars. North of Altadena about 20 yards (18 m) of the Angeles Forest Highway fell into a ravine.",
+    "src": "NWS San Diego and NWS Los Angeles",
+    "end": "2027-01-04T08:00:00Z"
+   },
+   {
+    "t": "Interstate 10 was still closed at Rancho Avenue in Colton, next to San Bernardino, early on Saturday. No closures were reported on Interstate 15 in Southern California. This can change quickly, so look at QuickMap, linked below, before you drive.",
+    "src": "Caltrans",
     "end": "2027-01-03T08:00:00Z"
    },
    {
-    "t": "Still to come around Los Angeles on Friday, by the forecast of that morning: 1.5 to 3 inches (4 to 8 cm) of rain on the coast and in the valleys, and 3 to 8 inches (8 to 20 cm) on the slopes that face south.",
+    "t": "Two small tornadoes on Friday: one in Lompoc at 3:23 am, which pulled a power pole out of the ground, and one in Oxnard at 6:18 am, which tore roofs off carports. The Oxnard one was of the weakest kind (EF0), and nobody was hurt. On Thursday another one had pulled down trees in Altadena.",
     "src": "NWS Los Angeles",
-    "end": "2027-01-02T08:00:00Z"
+    "end": "2027-01-04T08:00:00Z"
    },
    {
-    "t": "The mountains behind Santa Barbara, Ventura and Los Angeles, and Interstate 5 where it crosses them: gusts of up to 65 mph (105 km/h). Forecasters expect fallen trees and widespread power cuts. High Wind Warning until 9 am on Saturday; in the north of Ventura County and the eastern San Gabriel Mountains until 3 pm on Friday.",
+    "t": "How much rain fell: 21.7 inches (55 cm) on Mount Wilson above Los Angeles, 8 inches (20 cm) in Bel Air and 4 inches (10 cm) in Downtown Los Angeles, in five days up to 9 am on Friday. Near Lytle Creek in the San Bernardino Mountains it was 20 inches (51 cm) in three days, up to 6 pm on Friday.",
+    "src": "NWS Los Angeles and NWS San Diego",
+    "end": "2027-01-04T08:00:00Z"
+   },
+   {
+    "t": "The strongest gusts on Friday: 99 mph (159 km/h) in the hills north of Chatsworth, on the edge of Los Angeles, and 93 mph (150 km/h) near Crestline in the San Bernardino Mountains.",
+    "src": "NWS Los Angeles and NWS San Diego",
+    "end": "2027-01-03T08:00:00Z"
+   },
+   {
+    "t": "Interstate 5 in the mountains north of Los Angeles, and the mountains of Ventura County: gusts of up to 60 mph (97 km/h). High Wind Warning until 10 am on Saturday.",
     "src": "NWS Los Angeles",
-    "end": "2027-01-02T17:00:00Z"
+    "end": "2027-01-02T18:00:00Z"
    },
    {
-    "t": "Orange County, San Diego and the mountains behind them: Friday has the highest of the four levels of flash flood risk, from the coast to the mountains. On Friday morning a Flash Flood Warning covered Anaheim, Santa Ana and Irvine. Forecasters expect the heaviest rain between about 8 am and 6 pm, up to 1 inch (2.5 cm) an hour, and more in thunderstorms and on some mountain slopes. Flood Watch until Saturday morning.",
-    "src": "NWS San Diego",
-    "end": "2027-01-02T16:00:00Z"
+    "t": "San Gabriel Mountains above Los Angeles, with Mountain High: Winter Storm Warning until 10 am on Saturday, for snow and gusts of 60 to 70 mph (97 to 113 km/h).",
+    "src": "NWS Los Angeles",
+    "end": "2027-01-02T18:00:00Z"
    },
    {
-    "t": "The city of San Diego: the San Diego River at Fashion Valley is forecast to rise to about 13 ft (4 m) on Friday evening. At 10 ft (3 m), where flooding starts, there is water in the car parks of the Fashion Valley mall. The river has its own Flood Watch, from Friday afternoon until Sunday morning. Further north, the Santa Margarita River at Ysidora is forecast to reach about 13.5 ft (4.1 m). Flooding starts there at 12.5 ft (3.8 m).",
-    "src": "NWS San Diego",
-    "end": "2027-01-03T14:44:00Z"
+    "t": "The next rain in the south: on Sunday and into the night, with about half an inch to an inch (1.3 to 2.5 cm) from San Luis Obispo to Los Angeles. San Diego and Orange County have showers from Sunday to Monday. The ground is so wet that forecasters expect some new flooding, most of all in Orange County.",
+    "src": "NWS Los Angeles and NWS San Diego",
+    "end": "2027-01-04T20:00:00Z"
    },
    {
-    "t": "Victorville, in the desert behind the San Bernardino Mountains: major flooding is forecast on the Mojave River from Friday evening, with the highest water, about 19.3 ft (5.9 m), early on Saturday. Flood Warning until 5 am on Sunday. Further down the river, major flooding is forecast at Barstow on Saturday too, about as high as in March 1983, with a Flood Warning there from Friday afternoon until 4 am on Monday.",
-    "src": "NWS San Diego and NWS Las Vegas",
-    "end": "2027-01-03T13:00:00Z"
+    "t": "The west side of the Sierra Nevada, including Interstate 80 and Highway 50: 1 to 2 ft (30 to 61 cm) of snow is possible above 4,000 ft, and nearly 3 ft (0.9 m) on the highest peaks, at times 2 inches (5 cm) an hour or more. Gusts could reach 60 mph (97 km/h). Winter Storm Watch from 10 pm on Saturday to 10 pm on Sunday.",
+    "src": "NWS Sacramento",
+    "end": "2027-01-04T06:00:00Z"
    },
    {
-    "t": "Big Sur and the south of Monterey County: another 0.5 to 1.5 inches (1.3 to 3.8 cm) of rain is forecast. Life-threatening flash floods are possible on Friday in and around the areas burned by the Timber and Plaskett fires. Flood Watch until 4 am on Saturday.",
+    "t": "Lake Tahoe area: 3 to 12 inches (8 to 30 cm) of snow is possible below 7,000 ft, 8 to 16 inches (20 to 41 cm) above that, and up to 2 ft (61 cm) on the highest peaks. Gusts on the ridges could reach 90 mph (145 km/h). The snow should be heaviest on Sunday from about 6 am to noon. Winter Storm Watch from 10 pm on Saturday to 10 pm on Sunday.",
+    "src": "NWS Reno",
+    "end": "2027-01-04T06:00:00Z"
+   },
+   {
+    "t": "Mammoth, June Lake and the high parts of Mono County: 4 to 12 inches (10 to 30 cm) of snow is possible above 8,000 ft, and up to 18 inches (46 cm) on the highest peaks, with gusts of up to 90 mph (145 km/h) on the ridges. Winter Storm Watch from 10 pm on Saturday to 10 pm on Sunday.",
+    "src": "NWS Reno",
+    "end": "2027-01-04T06:00:00Z"
+   },
+   {
+    "t": "Yosemite, Kings Canyon and Sequoia: 12 to 18 inches (30 to 46 cm) of snow is possible above 6,000 ft, and 3 to 6 inches (8 to 15 cm) lower down, above 4,000 ft, Yosemite Valley included. Winter Storm Watch from 4 am on Sunday to 4 am on Monday.",
+    "src": "NWS Hanford",
+    "end": "2027-01-04T12:00:00Z"
+   },
+   {
+    "t": "Around Mount Shasta, with Interstate 5 from Weed to Dunsmuir: 8 to 16 inches (20 to 41 cm) of snow, and up to 2 ft (61 cm) above 5,000 ft, with gusts of up to 55 mph (89 km/h). Winter Storm Warning from 7 pm on Saturday to 4 am on Monday.",
+    "src": "NWS Medford",
+    "end": "2027-01-04T12:00:00Z"
+   },
+   {
+    "t": "Lassen Volcanic National Park and the mountains east of Redding: 1 to 2 ft (30 to 61 cm) of snow is possible in the park, and 8 to 18 inches (20 to 46 cm) in the mountains around Burney. Winter Storm Watch from 10 pm on Saturday to 10 pm on Sunday.",
+    "src": "NWS Sacramento",
+    "end": "2027-01-04T06:00:00Z"
+   },
+   {
+    "t": "What fell in the Sierra in the 24 hours up to Friday morning: 24 inches (61 cm) of snow at Kingvale on Interstate 80 and near Pinecrest on Highway 108, and 20 inches (51 cm) near Soda Springs.",
+    "src": "NWS Sacramento",
+    "end": "2027-01-03T08:00:00Z"
+   },
+   {
+    "t": "The Bay Area: rain arrives in the north on Saturday evening and spreads south in the night. The heaviest is forecast between 10 pm on Saturday and 4 am on Sunday. Monday and Tuesday could bring another 1 to 2 inches (2.5 to 5 cm), and forecasters say that flooding on the bigger rivers is more likely next week.",
     "src": "NWS San Francisco Bay Area",
-    "end": "2027-01-02T12:00:00Z"
+    "end": "2027-01-04T20:00:00Z"
    },
    {
     "t": "San Jose: the Guadalupe River reached major flood level by Almaden Expressway at midnight on Tuesday night, with 12.2 ft (3.7 m). Major flooding starts there at 12 ft. On Wednesday afternoon Highway 101 was under water near Trimble Road.",
@@ -378,62 +428,17 @@
     "end": "2027-01-03T08:00:00Z"
    },
    {
-    "t": "The Bay Area: only scattered showers on Friday. The next round of rain and wind arrives late on Saturday and lasts into Sunday morning, with 1 to 1.5 inches (2.5 to 3.8 cm) of rain in most places, and gusts of up to 50 mph (80 km/h). More rain is expected next week. Forecasters say that flooding on the bigger rivers is then more likely.",
+    "t": "San Francisco Bay: low ground along the shore can flood by up to 1.8 ft (0.5 m) around high tide, in the morning. At the San Francisco gauge the highest tide is forecast for Sunday at 7:46 am. Coastal Flood Advisory until noon on Tuesday.",
     "src": "NWS San Francisco Bay Area",
-    "end": "2027-01-03T20:00:00Z"
+    "end": "2027-01-05T20:00:00Z"
    },
    {
-    "t": "The west side of the Sierra Nevada above 5,000 ft, including Interstate 80 and Highway 50: another 3 to 8 inches (8 to 20 cm) of snow, and up to 12 inches (30 cm) in places, most of it south of Highway 50. The Blizzard Warning has ended here, and a Winter Storm Warning runs until 4 am on Saturday. The next storm brings more heavy snow from late on Saturday night through Sunday night.",
-    "src": "NWS Sacramento",
-    "end": "2027-01-02T12:00:00Z"
-   },
-   {
-    "t": "Lake Tahoe area: another 2 to 6 inches (5 to 15 cm) of snow below 7,000 ft, and 6 to 10 inches (15 to 25 cm) above that. The wind has gone down, with gusts of up to 35 mph (56 km/h) on the ridges. So the Blizzard Warning has become a Winter Storm Warning, until 4 am on Saturday.",
-    "src": "NWS Reno",
-    "end": "2027-01-02T12:00:00Z"
-   },
-   {
-    "t": "Mammoth, June Lake and Highway 395 in Mono County: another 8 to 12 inches (20 to 30 cm) of snow above 6,000 ft, and up to 18 inches (46 cm) in places between June Lake and Mammoth Lakes. Above 8,000 ft it is 1 to 2 ft (30 to 61 cm). The Blizzard Warning has become a Winter Storm Warning here too, until 4 am on Saturday. In the backcountry from Virginia Lakes to Bishop Creek there is an Avalanche Warning until 7 am on Saturday.",
-    "src": "NWS Reno",
-    "end": "2027-01-02T12:00:00Z"
-   },
-   {
-    "t": "The next storm in the Sierra: snow from the early hours of Sunday, with 8 to 12 inches (20 to 30 cm) along the top of the range and 4 to 8 inches (10 to 20 cm) in the mountain towns, Mammoth Lakes too. On the ridges, gusts of 50 to 65 mph (80 to 105 km/h) start late on Saturday night.",
-    "src": "NWS Reno",
-    "end": "2027-01-04T08:00:00Z"
-   },
-   {
-    "t": "Yosemite outside the valley, Kings Canyon and Sequoia: the Blizzard Warning has become a Winter Storm Warning, until 4 am on Saturday, with up to 28 inches (71 cm) of new snow above 6,000 ft and gusts up to 40 mph (64 km/h). In the foothills below, around Oakhurst and Mariposa, a Flash Flood Warning was issued on Friday morning.",
-    "src": "NWS Hanford",
-    "end": "2027-01-02T12:00:00Z"
-   },
-   {
-    "t": "Lassen Volcanic National Park and the northern Sierra above 4,000 ft: another 3 to 8 inches (8 to 20 cm) of snow. Winter Storm Warning until 4 am on Saturday.",
-    "src": "NWS Sacramento",
-    "end": "2027-01-02T12:00:00Z"
-   },
-   {
-    "t": "Around Mount Shasta: the next storm could bring 6 to 12 inches (15 to 30 cm) of snow, and up to 18 inches (46 cm) above 4,500 ft, also on Interstate 5 from Weed to Dunsmuir. Winter Storm Watch until 4 am on Monday.",
-    "src": "NWS Medford",
-    "end": "2027-01-04T12:00:00Z"
-   },
-   {
-    "t": "San Gabriel Mountains above Los Angeles, with Mountain High: 1 to 2 ft (30 to 61 cm) of snow or more is possible, with gusts of 60 to 70 mph (97 to 113 km/h). Winter Storm Warning until 10 am on Saturday.",
-    "src": "NWS Los Angeles",
-    "end": "2027-01-02T18:00:00Z"
-   },
-   {
-    "t": "San Bernardino Mountains, with Big Bear: up to 10 inches (25 cm) of snow around 6,000 ft, up to 24 inches (61 cm) around 7,000 ft, and up to 3 ft (0.9 m) above 8,000 ft, with gusts up to 65 mph (105 km/h). Winter Storm Warning from 1 pm on Friday to 4 am on Saturday.",
-    "src": "NWS San Diego",
-    "end": "2027-01-02T12:00:00Z"
-   },
-   {
-    "t": "The coast from Bodega Bay and Point Reyes to Big Sur: breaking waves of 25 to 30 ft (7.6 to 9.1 m). High Surf Warning until 10 am on New Year’s Day.",
+    "t": "The coast from Point Reyes to Big Sur: breaking waves of 18 to 22 ft (5.5 to 6.7 m) until 10 am on Saturday, then 14 to 18 ft (4.3 to 5.5 m) until 9 pm. Single waves can run much further up the beach than the rest.",
     "src": "NWS San Francisco Bay Area",
-    "end": "2027-01-01T18:00:00Z"
+    "end": "2027-01-03T05:00:00Z"
    },
    {
-    "t": "Further south, around Morro Bay and San Luis Obispo: breaking waves of 15 to 22 ft (4.6 to 6.7 m), at their highest on Friday and Saturday. High Surf Warning until 2 pm on Saturday.",
+    "t": "Around Morro Bay and San Luis Obispo: breaking waves of 15 to 22 ft (4.6 to 6.7 m), at their highest on Friday and Saturday. High Surf Warning until 2 pm on Saturday.",
     "src": "NWS Los Angeles",
     "end": "2027-01-02T22:00:00Z"
    },
@@ -443,9 +448,9 @@
     "end": "2027-01-02T22:00:00Z"
    },
    {
-    "t": "San Francisco Bay: low ground along the shore can flood by up to 2 ft (0.6 m) around high tide. Coastal Flood Advisory until 10 am on Friday.",
-    "src": "NWS San Francisco Bay Area",
-    "end": "2027-01-01T18:00:00Z"
+    "t": "Next week: a long spell of warmer, wetter weather is forecast from Tuesday, mostly in Northern California. In the mountains rain would then fall on the new snow, up to 7,000 or 8,000 ft. Forecasters in Reno say that flooding on small streams is increasingly likely by Wednesday and Thursday.",
+    "src": "NWS Reno",
+    "end": "2027-01-05T12:00:00Z"
    }
   ],
   "alerts": {
@@ -459,7 +464,7 @@
    {
     "h": "Los Angeles, Santa Barbara and San Diego",
     "nav": "Los Angeles and the south",
-    "p": "The storm is at its strongest here on New Year’s Day. The Grapevine is where Interstate 5 crosses the mountains north of Los Angeles. Pasadena’s Rose Parade was not held on New Year’s Day because of the storm. The organisers moved it to Saturday 2 January, at 8 am.",
+    "p": "The heaviest rain here has passed. The next rain is forecast for Sunday. The Grapevine is where Interstate 5 crosses the mountains north of Los Angeles. Pasadena’s Rose Parade was not held on New Year’s Day because of the storm. The organisers moved it to Saturday 2 January, at 8 am.",
     "ids": [
      "venice-beach-the-boardwalk",
      "santa-monica-beach-pier-california",
@@ -483,8 +488,18 @@
     ]
    },
    {
+    "h": "Victorville, Cajon Pass and Barstow",
+    "nav": "Victorville",
+    "p": "Victorville and Barstow are the desert towns on the Mojave River with a Flood Warning. Cajon Pass is the way through the mountains between them and Los Angeles. These three cameras look at the railway, not at the river.",
+    "ids": [
+     "victorville-california-freight-trains-close-up",
+     "cajon-pass-california-trains-near-the-summit",
+     "barstow-california-the-big-bnsf-railway-yard"
+    ]
+   },
+   {
     "h": "Big Bear, Snow Valley and Mountain High",
-    "p": "These mountains are east of Los Angeles. Around Big Bear and Snow Valley a Winter Storm Warning starts at 1 pm on Friday, with rain forecast first. At Mountain High one is already in force, until 10 am on Saturday. Most of the snow is expected on Friday and in the night to Saturday. Mountain High is a little further west, above the Mojave Desert, and Running Springs is a small town on the road up.",
+    "p": "These mountains are east of Los Angeles. The Winter Storm Warning around Big Bear and Snow Valley has ended, with another 1 to 3 inches (2.5 to 8 cm) of snow possible on Saturday. At Mountain High one is in force until 10 am on Saturday. Mountain High is a little further west, above the Mojave Desert, and Running Springs is a small town on the road up.",
     "ids": [
      "snow-summit-slopeside",
      "bear-mountain-big-bear-the-base-area-and-the-slopes",
@@ -498,7 +513,7 @@
    },
    {
     "h": "Interstate 80 and Donner Summit",
-    "p": "The main road over the Sierra. The Blizzard Warning here has ended, and a Winter Storm Warning runs until early on Saturday. The road views come from Caltrans. Boreal and Donner Ski Ranch are ski areas right by the summit, and the Norden camera looks at the railway over the pass.",
+    "p": "The main road over the Sierra. After a break on Saturday, heavy snow is forecast again from late on Saturday night, with a Winter Storm Watch until 10 pm on Sunday. The road views come from Caltrans. Boreal and Donner Ski Ranch are ski areas right by the summit, and the Norden camera looks at the railway over the pass.",
     "ids": [
      "hwy-80-at-soda-springs-eb",
      "hwy-80-at-old-ag-sta",
@@ -688,6 +703,10 @@
    [
     "National Weather Service Medford (Mount Shasta)",
     "https://www.weather.gov/mfr/"
+   ],
+   [
+    "National Weather Service Las Vegas (Barstow)",
+    "https://www.weather.gov/vef/"
    ]
   ],
   "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check Caltrans before you drive: forecasters warn that travel in the mountains could be very difficult to impossible. Never drive through a flooded road. On the coast, stay well back from the water: waves can sweep people off beaches, rocks and jetties without warning. Cameras can drop offline in a storm.",
@@ -815,16 +834,16 @@
   },
   "start": [
    [
-    "i-210-449-lake-ave",
-    "The freeway in Pasadena, next to Altadena, where a small tornado pulled down trees on Thursday."
-   ],
-   [
-    "grapevine-steep-mountains-of-tejon-pass",
-    "Interstate 5 in the mountains north of Los Angeles, with a High Wind Warning until Saturday morning."
-   ],
-   [
     "hwy-80-at-old-ag-sta",
-    "Interstate 80 near Truckee, where the freeway crosses the Sierra Nevada."
+    "Interstate 80 near Truckee. Heavy snow is forecast here again from the early hours of Sunday."
+   ],
+   [
+    "abrams-lake-nb",
+    "Interstate 5 by Mount Shasta, with a Winter Storm Warning from 7 pm on Saturday."
+   ],
+   [
+    "i-210-449-lake-ave",
+    "The freeway in Pasadena, the city of the Rose Parade, after days of heavy rain."
    ]
   ],
   "pic": "/share-california-storm.jpg"
