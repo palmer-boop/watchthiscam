@@ -1,5 +1,315 @@
 [
  {
+  "slug": "arizona-utah-colorado-snow-storm-january-2027",
+  "status": "live",
+  "published": "2027-01-02",
+  "updated": "2027-01-02",
+  "until": "2027-01-03",
+  "short": "Arizona, Utah and Colorado: snow storm",
+  "title": "Snow storm in Arizona, Utah and Colorado, live: Flagstaff, Bryce Canyon and Telluride",
+  "metaTitle": "Arizona, Utah and Colorado snow storm live cams | Watch This Cam",
+  "desc": "The January 2027 snow storm in the Southwest, live: webcams in Flagstaff, at Arizona Snowbowl, Bryce Canyon, Brighton, Deer Valley, Telluride and Crested Butte, with the official warnings updated live.",
+  "lede": "A strong winter storm crosses the high country of Arizona, Utah and Colorado this Saturday, with 8 to 12 inches (20 to 30 cm) of snow forecast for Flagstaff. These are the live cameras in its path, from Arizona Snowbowl and Bryce Canyon to the ski areas near Salt Lake City, Telluride and Crested Butte, with the warnings in force right now and the temperature, snow and wind at each camera. It moves in from Southern California, where heavy rain brought floods on New Year’s Day. In Arizona and southern Utah the heaviest snow is expected before late morning on Saturday. In Colorado it peaks on Saturday afternoon and evening. On Sunday morning the storm moves away.",
+  "asOf": "Saturday 2 January 2027, 1:30 am Mountain time",
+  "facts": [
+   {
+    "t": "Flagstaff: 8 to 12 inches (20 to 30 cm) of snow is forecast, and the same in Williams. Just to the south, Munds Park and Kachina Village could get 12 to 18 inches (30 to 46 cm). Gusts of 35 to 50 mph (56 to 80 km/h) will blow the snow around. Forecasters say that travel is not recommended. Winter Storm Warning until 8 pm on Saturday.",
+    "src": "NWS Flagstaff",
+    "end": "2027-01-03T03:00:00Z"
+   },
+   {
+    "t": "The White Mountains in the east of Arizona: 12 to 18 inches (30 to 46 cm) of snow in Greer and 8 to 12 inches (20 to 30 cm) in Pinetop-Lakeside. Winter Storm Warning until midnight on Saturday night.",
+    "src": "NWS Flagstaff",
+    "end": "2027-01-03T07:00:00Z"
+   },
+   {
+    "t": "The mountains of southern Utah: 1 to 2 ft (30 to 61 cm) of snow above 8,000 ft, and up to 30 inches (76 cm) near Brian Head. On the ridges, gusts reach 60 mph (97 km/h). Snow can fall at up to 3 inches (8 cm) an hour, and forecasters say that travel around Duck Creek Village and Brian Head will become extremely hazardous. Winter Storm Warning until 11 pm on Saturday.",
+    "src": "NWS Salt Lake City",
+    "end": "2027-01-03T06:00:00Z"
+   },
+   {
+    "t": "Bryce Canyon: 6 to 12 inches (15 to 30 cm) of snow, most of it between about 2 am and 10 am on Saturday. The scenic drive in the national park may close. Winter Storm Warning until 11 pm on Saturday.",
+    "src": "NWS Salt Lake City",
+    "end": "2027-01-03T06:00:00Z"
+   },
+   {
+    "t": "The mountains above Salt Lake City and Park City: 6 to 12 inches (15 to 30 cm) of snow, and up to 18 inches (46 cm) in places at the top of the Cottonwood canyons, where Brighton and Solitude are. Most of it falls between about 9 am and 9 pm on Saturday. Winter Weather Advisory until 5 am on Sunday.",
+    "src": "NWS Salt Lake City",
+    "end": "2027-01-03T12:00:00Z"
+   },
+   {
+    "t": "Silverton and the south-west San Juan Mountains in Colorado: 6 to 16 inches (15 to 41 cm) of snow, with gusts of up to 55 mph (89 km/h). Winter Storm Warning from 5 am on Saturday to 8 am on Sunday.",
+    "src": "NWS Grand Junction",
+    "end": "2027-01-03T15:00:00Z"
+   },
+   {
+    "t": "The eastern San Juan Mountains above 10,000 ft: 10 to 20 inches (25 to 51 cm) of snow, and more in places, with gusts of up to 60 mph (97 km/h). Winter Storm Warning from 5 am on Saturday to 8 am on Sunday.",
+    "src": "NWS Pueblo",
+    "end": "2027-01-03T15:00:00Z"
+   },
+   {
+    "t": "Around Telluride and Ridgway: 4 to 10 inches (10 to 25 cm) of snow above 8,000 ft. Winter Weather Advisory from 5 am on Saturday to 8 am on Sunday.",
+    "src": "NWS Grand Junction",
+    "end": "2027-01-03T15:00:00Z"
+   },
+   {
+    "t": "Around Crested Butte: 6 to 10 inches (15 to 25 cm) of snow, and more in places. Winter Weather Advisory from 10 am on Saturday to noon on Sunday.",
+    "src": "NWS Grand Junction",
+    "end": "2027-01-03T19:00:00Z"
+   },
+   {
+    "t": "Avalanches: in the San Juan Mountains and the West Elk Mountains the danger will rise to high, level 4 of 5. Avalanche Watch from 4 pm on Saturday to 5 pm on Sunday.",
+    "src": "Colorado Avalanche Information Center",
+    "end": "2027-01-04T00:00:00Z"
+   },
+   {
+    "t": "Northern New Mexico, with Red River and the Jemez Mountains: 4 to 8 inches (10 to 20 cm) of snow above 7,500 ft, and up to 10 inches (25 cm) on the peaks. Winter Weather Advisory from 5 am on Saturday to 8 am on Sunday.",
+    "src": "NWS Albuquerque",
+    "end": "2027-01-03T15:00:00Z"
+   },
+   {
+    "t": "Around Cloudcroft in southern New Mexico: 3 to 6 inches (8 to 15 cm) of snow above 7,500 ft. Winter Weather Advisory from 3 am on Saturday to 5 am on Sunday.",
+    "src": "NWS El Paso",
+    "end": "2027-01-03T12:00:00Z"
+   }
+  ],
+  "alerts": {
+   "areas": [
+    "AZ",
+    "UT",
+    "CO",
+    "NM"
+   ],
+   "match": "Winter Storm|Blizzard|Avalanche|Winter Weather Advisory"
+  },
+  "sections": [
+   {
+    "h": "Flagstaff and Arizona Snowbowl",
+    "nav": "Flagstaff",
+    "p": "Flagstaff lies at about 7,000 ft (2,100 m). Arizona Snowbowl is the ski area on the San Francisco Peaks, just north of the town.",
+    "ids": [
+     "flagstaff-arizona",
+     "arizona-snowbowl-the-arizona-gondola",
+     "arizona-snowbowl-the-hart-prairie-slopes",
+     "arizona-snowbowl-the-grand-canyon-express-lift"
+    ]
+   },
+   {
+    "h": "Bryce Canyon and Duck Creek Village",
+    "nav": "Southern Utah",
+    "p": "Southern Utah should get the deepest snow in the state. Duck Creek Village is on Highway 14, in the mountains east of Cedar City. The Bryce Canyon camera sends still pictures and is best by day. So do the two cameras in the red rock country further east, near Moab.",
+    "ids": [
+     "duck-creek-village-utah-highway-14-through-the-pines",
+     "bryce-canyon-national-park",
+     "bald-mesa-red-cliffs-below-the-la-sal-mountains",
+     "canyonlands-island-in-the-sky-and-the-la-sal-peaks"
+    ]
+   },
+   {
+    "h": "Brighton, Solitude and Deer Valley",
+    "nav": "Ski areas near Salt Lake City",
+    "p": "The ski areas in the mountains above Salt Lake City. The snow stakes are boards with a scale on them, so you can read how much has fallen.",
+    "ids": [
+     "solitude-utah-the-snow-stake",
+     "brighton-resort-utah-molly-greens-view",
+     "brighton-utah-the-top-of-the-crest-lift",
+     "brighton-utah-the-ski-runs-at-the-milly-lift",
+     "solitude-utah-the-top-of-the-powderhorn-lift",
+     "honeycomb-canyon",
+     "solitude-utah-skiers-at-the-apex-express-lift",
+     "deer-valley-utah-the-snow-stake-at-ontario",
+     "deer-valley-utah-the-park-peak-snow-stake",
+     "deer-valley-utah-the-empire-express-chairlift",
+     "deer-valley-resort-silver-lake-lodge",
+     "mountain-dell-utah-the-snow-stake-on-the-ski-trails",
+     "woodward-park-city-utah-jumps-and-terrain-parks"
+    ]
+   },
+   {
+    "h": "Telluride, Silverton and Crested Butte",
+    "nav": "Colorado",
+    "p": "Telluride and Silverton are in the San Juan Mountains, in the south-west of Colorado. Crested Butte, Irwin and Gothic are further north, in the Elk Mountains. The Silverton and Ridgway cameras look at rivers and send still pictures.",
+    "ids": [
+     "downtown-telluride-camera",
+     "mountain-village-colorado",
+     "animas-river-at-silverton",
+     "uncompahgre-river-near-ridgway",
+     "crested-butte-colorado",
+     "irwin-colorado-the-snow-stake-in-the-elk-mountains",
+     "irwin-colorado-a-high-ridge-in-the-elk-mountains",
+     "gothic-colorado-rocky-mountain-at-the-weather-station"
+    ]
+   },
+   {
+    "h": "The mountains of New Mexico",
+    "nav": "New Mexico",
+    "p": "Red River is a small ski town in the north. Valles Caldera is a wide, high valley in the Jemez Mountains, and Cloudcroft is a mountain village in the south of the state.",
+    "ids": [
+     "red-river-new-mexico",
+     "valles-caldera-new-mexico-valle-grande",
+     "cloudcroft-new-mexico-burro-street"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "National Weather Service Flagstaff (northern Arizona)",
+    "https://www.weather.gov/fgz/"
+   ],
+   [
+    "National Weather Service Salt Lake City (Utah)",
+    "https://www.weather.gov/slc/"
+   ],
+   [
+    "National Weather Service Grand Junction (western Colorado, eastern Utah)",
+    "https://www.weather.gov/gjt/"
+   ],
+   [
+    "National Weather Service Pueblo (southern Colorado)",
+    "https://www.weather.gov/pub/"
+   ],
+   [
+    "National Weather Service Albuquerque (northern New Mexico)",
+    "https://www.weather.gov/abq/"
+   ],
+   [
+    "Arizona road conditions (AZ511)",
+    "https://www.az511.gov/"
+   ],
+   [
+    "Utah road conditions (UDOT Traffic)",
+    "https://www.udottraffic.utah.gov/"
+   ],
+   [
+    "Colorado road conditions (COtrip)",
+    "https://www.cotrip.org/"
+   ],
+   [
+    "Colorado Avalanche Information Center",
+    "https://avalanche.state.co.us/"
+   ]
+  ],
+  "safety": "This page is not a forecast. If you are in the area, follow the National Weather Service and check the road conditions before you drive: forecasters warn that travel in the mountains could be very difficult to impossible. Cameras can drop offline in a storm.",
+  "coords": {
+   "flagstaff-arizona": [
+    35.2,
+    -111.65
+   ],
+   "arizona-snowbowl-the-arizona-gondola": [
+    35.33,
+    -111.71
+   ],
+   "arizona-snowbowl-the-hart-prairie-slopes": [
+    35.33,
+    -111.71
+   ],
+   "arizona-snowbowl-the-grand-canyon-express-lift": [
+    35.33,
+    -111.71
+   ],
+   "duck-creek-village-utah-highway-14-through-the-pines": [
+    37.529,
+    -112.661
+   ],
+   "bryce-canyon-national-park": [
+    37.5708,
+    -112.1856
+   ],
+   "bald-mesa-red-cliffs-below-the-la-sal-mountains": [
+    38.5261,
+    -109.31234
+   ],
+   "canyonlands-island-in-the-sky-and-the-la-sal-peaks": [
+    38.45825,
+    -109.8212
+   ],
+   "solitude-utah-the-snow-stake": [
+    40.62,
+    -111.595
+   ],
+   "brighton-resort-utah-molly-greens-view": [
+    40.6,
+    -111.58
+   ],
+   "brighton-utah-the-top-of-the-crest-lift": [
+    40.6,
+    -111.58
+   ],
+   "brighton-utah-the-ski-runs-at-the-milly-lift": [
+    40.6,
+    -111.58
+   ],
+   "solitude-utah-the-top-of-the-powderhorn-lift": [
+    40.62,
+    -111.595
+   ],
+   "honeycomb-canyon": [
+    40.62,
+    -111.595
+   ],
+   "solitude-utah-skiers-at-the-apex-express-lift": [
+    40.62,
+    -111.595
+   ],
+   "deer-valley-utah-the-snow-stake-at-ontario": [
+    40.62,
+    -111.49
+   ],
+   "deer-valley-utah-the-park-peak-snow-stake": [
+    40.62,
+    -111.49
+   ],
+   "deer-valley-utah-the-empire-express-chairlift": [
+    40.62,
+    -111.49
+   ],
+   "deer-valley-resort-silver-lake-lodge": [
+    40.62,
+    -111.49
+   ],
+   "mountain-dell-utah-the-snow-stake-on-the-ski-trails": [
+    40.7486,
+    -111.6928
+   ],
+   "woodward-park-city-utah-jumps-and-terrain-parks": [
+    40.7548,
+    -111.5859
+   ],
+   "downtown-telluride-camera": [
+    37.9375,
+    -107.8123
+   ],
+   "mountain-village-colorado": [
+    37.9314,
+    -107.8565
+   ],
+   "crested-butte-colorado": [
+    38.8698,
+    -106.984
+   ],
+   "irwin-colorado-the-snow-stake-in-the-elk-mountains": [
+    38.8797,
+    -107.1044
+   ],
+   "irwin-colorado-a-high-ridge-in-the-elk-mountains": [
+    38.88,
+    -107.1
+   ],
+   "gothic-colorado-rocky-mountain-at-the-weather-station": [
+    38.9592,
+    -106.9903
+   ],
+   "red-river-new-mexico": [
+    36.7086,
+    -105.4063
+   ],
+   "cloudcroft-new-mexico-burro-street": [
+    32.9573,
+    -105.7425
+   ]
+  }
+ },
+ {
   "slug": "california-new-year-snow-storm-december-2026",
   "status": "live",
   "published": "2026-12-28",
@@ -521,7 +831,7 @@
  },
  {
   "slug": "east-coast-noreaster-december-2026",
-  "status": "live",
+  "status": "ended",
   "published": "2026-12-27",
   "updated": "2026-12-31",
   "until": "2026-12-31",
