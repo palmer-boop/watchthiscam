@@ -155,6 +155,9 @@ const tideBox = c => {
   const [la, ln] = s ? [s[1], s[2]] : c.loc === 'exact' ? [c.mla, c.mln] : [t.lat, t.lon];
   return `<section class="tidebox" ${s ? surfLine(c.id, s) : `data-la="${la}" data-ln="${ln}"`}><h2>${s ? 'Surf and tides' : 'Tides'}</h2>${s ? '<p class="wavein" hidden></p>' : ''}<div class="tidein"></div><p><a href="https://tides.watch/${t ? 'spots/' + t.slug + '/' : ''}">${t ? 'All tide times for ' + esc(t.name) : 'Tide times'} on tides.watch →</a></p>${BEACH_AT[c.id] && t ? `<p>${esc(t.name)} is the nearest beach we have tide times for, about ${Math.round(kmBetween(c.lat, c.lon, t.lat, t.lon))} km away.</p>` : ''}${s ? coastMates(c) : ''}</section><script src="/tides.js?v=${versionOf('tides.js')}" defer></script>`;
 };
+// One guide on one of our own sites, chosen by hand where the guide really is about the place on the cam (research/net/sister/make.mjs).
+const GUIDE_AT = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'sister-guides.json')));
+const sisterGuide = c => { const g = GUIDE_AT[c.id]; return g ? `<p class="sister">Thinking of going? <a href="${esc(g.url)}" rel="noopener">${esc(g.text)}</a>, on our own site ${esc(g.site)}.</p>` : ''; };
 // Border cams: the pairs of towns, and the official waiting times at their crossings (src/borders.js; src/static/waits.js fills the table in the browser).
 const BORDERS = require('./src/borders.js'), borderOf = c => (c.themes || []).includes('border-crossings') ? BORDERS.find(b => b.re.test(c.name)) : null;
 const WAITJS = () => `<script src="/waits.js?v=${versionOf('waits.js')}" defer></script>`, waitNote = (us, ca) => `<p class="waitnote">For cars. ${us ? 'Ready Lane is for people whose passport or card has a chip that is read from a distance, SENTRI is for members. ' : ''}<span class="when"></span> The figures come from <a href="https://bwt.cbp.gov/" target="_blank" rel="noopener">US Customs and Border Protection</a>${ca ? ' and the <a href="https://www.cbsa-asfc.gc.ca/bwt-taf/menu-eng.html" target="_blank" rel="noopener">Canada Border Services Agency</a>. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada" target="_blank" rel="noopener">Open Government Licence - Canada</a>' : ''}.</p>`;
@@ -166,7 +169,9 @@ const ODD = { ø: 'o', ł: 'l', đ: 'd', ð: 'd', þ: 'th', ß: 'ss', æ: 'ae', 
 const plainName = s => ' ' + s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[øłđðþßæœ]/g, x => ODD[x]).replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
 TIDES.forEach(s => { s.k = plainName(s.name); });
 // The tides.watch beach for a cam: one named in the cam's own name (40 km at most), else the nearest (25 km at most).
-const tideFor = c => { if (c.lat == null || c.lon == null || !['beach', 'surf', 'harbour', 'nature'].includes(c.category)) return null; const k = plainName(c.name); let best = null, bd = 1e9, named = null, nd = 40; for (const s of TIDES) { const d = kmBetween(c.lat, c.lon, s.lat, s.lon); if (d < bd) { bd = d; best = s; } if (d < nd && s.k.length > 6 && k.includes(s.k)) { nd = d; named = s; } } return named || (bd <= 25 ? best : null); };
+// Set by hand in research/tide-at.json: null where the nearest place lies on other water (high tide can be hours apart there), else the right place. A nature cam has to be close to the shore itself.
+const TIDE_AT = JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'tide-at.json'))), INLAND = /\b(falls|brook|lake|llyn|loch ness|redwoods|forest|horse|valley|cherry|mountains)\b/i, SEASIDE = /\b(sea|ocean|atlantic|coast|waves|bay|isles|island|shore|cliffs?|beach)\b/i;
+const tideFor = c => { if (c.lat == null || c.lon == null || !['beach', 'surf', 'harbour', 'nature'].includes(c.category)) return null; if (c.id in TIDE_AT) return TIDES.find(s => s.slug === TIDE_AT[c.id]) || null; const nature = c.category === 'nature'; if (nature && INLAND.test(c.name)) return null; const k = plainName(c.name); let best = null, bd = 1e9, named = null, nd = 40; for (const s of TIDES) { const d = kmBetween(c.lat, c.lon, s.lat, s.lon); if (d < bd) { bd = d; best = s; } if (d < nd && s.k.length > 6 && k.includes(s.k)) { nd = d; named = s; } } if (nature && bd > 6 && !SEASIDE.test(c.name)) return null; return named || (bd <= 25 ? best : null); };
 const embed = c => `https://www.youtube-nocookie.com/embed/${c.videoId}?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1`;
 // Where the channel shows only this one stream, YouTube's own address for "what is live on this channel" finds the owner's next stream when this one has stopped: src/static/ytnow.js does that.
 const chanAttr = c => CHAN[c.id] ? ` data-ch="${CHAN[c.id][0]}"${CHAN[c.id][1] ? ' data-one' : ''}` : '';
@@ -1532,7 +1537,7 @@ ${hasNow ? `<div class="nowstrip" id="now"${nwsOf(c)}>
 <div><span>Sunset</span><b id="nowset">&nbsp;</b></div>
 </div>
 <p class="nowcredit">Weather from <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>. Sun times are worked out for ${c.loc === 'exact' ? 'the camera’s position' : esc(townOf(c))}.</p>` : ''}
-${tideBox(c)}${waitBox(borderOf(c))}
+${tideBox(c)}${sisterGuide(c)}${waitBox(borderOf(c))}
 <p class="kbd-hint">On a keyboard: <kbd>Space</kbd> for a random cam, <kbd>←</kbd> <kbd>→</kbd> to flick through, <kbd>Esc</kbd> to stop.</p>
 ${near.length ? `<section class="camrow" id="others"><h2>${c.loc === 'exact' || !c.city ? 'Nearby cams' : 'More in ' + esc(c.city.name)}</h2><div class="grid">${near.map(x => cardWith(x.c, x.km != null ? kmLabel(x.km, c.country) + ' away' : x.c.catLabel)).join('')}</div></section>` : ''}
 ${related.length ? `<section class="camrow"${near.length ? '' : ' id="others"'}><h2>More like this</h2><div class="grid">${related.map(r => cardWith(r, r.countryLabel)).join('')}</div></section>` : ''}
